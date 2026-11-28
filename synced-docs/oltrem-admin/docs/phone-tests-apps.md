@@ -107,7 +107,7 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1120 | Apps, on a phone and a computer | Find an app; each card one row with a Connect, Add or Create pill |
+| P1120 | Apps, on a phone and a computer | Find an app; tiles two across on a phone, each on its app's colour with a big logo and a pill; your connections as live cards on top |
 | P1121 | Type "post", then "zzz" | Only PostHog; then "No app by that name here" with Connect any other app |
 | P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
 

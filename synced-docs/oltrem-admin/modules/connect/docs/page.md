@@ -12,13 +12,13 @@ sources: [modules/connect/src/pages.tsx, brands.ts, module.ts, links.ts]
 
 ## The page
 
-Every Connect is a pop-up on `/connect`, never a page of its own. Since 2026-11-28 (the UX laws): a
-find box beside the kinds hides the cards that do not match and offers Any other app when none
-does; each card is one row (its logo on its colour, name, a line, and the same pill: Connect, Add,
-Create or Continue), its edge in the app's colour under the pointer. A connected card has that
-edge, a health dot on its logo and its state, opens what runs (the webhook's page, the link's row,
-the database, or Connected when several), with "Add another" under it. Connected lists what fails
-first, then what waits, then what works.
+Every Connect is a pop-up on `/connect`, never a page of its own. A find box beside the kinds hides
+the cards that do not match and offers Any other app if none does; each card is a tile (a band of
+its app's colour, the logo large, name, two lines, the same pill: Connect, Add, Create or
+Continue), two across on a phone, lifting under the pointer. Over them a live card per connection;
+their actions fold under Manage connections. A connected card has its colour, a health dot on its
+logo and its state, opens what runs, with "Add another" under it. Connected lists what fails first,
+then what waits, then what works.
 
 | Path | Shows |
 |---|---|
