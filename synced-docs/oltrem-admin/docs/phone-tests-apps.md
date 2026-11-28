@@ -110,6 +110,7 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
 | P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
 | P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
+| P1132 | Apps as the Vendor, at the foot | One-step sign-in, N of 7 ready; each app not ready has steps |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
@@ -152,7 +153,6 @@ From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1008 | After the fleet run that follows this push: Apps, Analytics, PostHog | "Continue with PostHog" first in the pop-up, the key boxes second; nothing was typed in Settings |
 
 From [record](../archive/records/2026-11-26-posthog-projects-by-scope.md):
 
