@@ -109,6 +109,7 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1121 | Type "post", then "zzz" | Only PostHog; then "No app by that name here" with Connect any other app |
 | P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
 | P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
+| P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 

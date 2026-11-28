@@ -61,6 +61,9 @@ A service with empty secrets, no seal key, or a service this relay does not know
 answers "not set up" to a listed portal, which offers the other way; otherwise "No such service."
 and no redirect.
 
+`/ready` names the apps it can sign in to (id and secret or PKCE set); a portal offers one step
+for those alone.
+
 ## The seal key
 
 Every answer is sealed with the relay's key, whose public half is at `https://<relay>/key`; the
