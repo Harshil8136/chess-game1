@@ -18,9 +18,9 @@ on 28 November to transform the page and to follow the laws everywhere.
 **Before → after.** Tall cards with the logo on top, four across, a plain word on the right, no
 search → one-row cards, three across at 1440 px and four from about 1800 px, a pill, a find box.
 
-**Trade-off.** Three columns at 1440 px (each name on one line, less to read) over four (more apps
-at once).
+**The gallery (his pick).** Tiles on each app's colour, a live board on top, and a side panel per
+app (what it does, your connections, one Connect); each kind's chip shows its count.
 
 **Checked.** `pnpm verify` (in the commit); screenshots at 390, 1440 and 1840 px, light and dark,
-with a connected app and the find box empty and with no match. Phone tests P1120-P1122. Not
+with a connected app and the find box empty and with no match. Phone tests P1120-P1122, P1130. Not
 checked: a real failing connection on the live portal.

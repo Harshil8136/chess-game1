@@ -17,12 +17,12 @@ the cards that do not match and offers Any other app if none does; each card is 
 its app's colour, the logo large, name, two lines, the same pill: Connect, Add, Create or
 Continue), two across on a phone, lifting under the pointer. Over them a live card per connection;
 their actions fold under Manage connections. A connected card has its colour, a health dot on its
-logo and its state, opens what runs, with "Add another" under it. Connected lists what fails first,
-then what waits, then what works.
+logo and its state. A tile's name opens its side panel: what it does, your connections, Connect.
+Connected lists what fails first, then what waits, then what works.
 
 | Path | Shows |
 |---|---|
-| `/connect` | The find box and the kinds, Connected (its counts on its title), the cards by kind under headings in the kind's colour, "Any other app" |
+| `/connect` | The find box and the kinds with counts, Connected (its counts on its title), the cards by kind under headings in the kind's colour, "Any other app" |
 | `?show=chat` | Four chat cards; a window of numbered steps: "Continue to Slack" when one-click is set, else (or under "Or paste a link instead") the steps with Open <app> and the link; events and name under Options; "Connect and send a test" |
 | `?show=calendar` | Google, Apple, Outlook, "Another calendar app"; once made, the button that adds it (Outlook.com, or work or school) and the link to copy |
 | `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link"; the `=IMPORTDATA("…")` cell or the Excel steps |
@@ -68,7 +68,7 @@ owners.
 |---|---|
 | `test/connect.test.ts` | The manifest; who may link what; a calendar link shown once, hashed, escaped, read hourly, one per app; refused when guessed, of the other kind, blocked, signed out, switched off, deleted or 90 days unread; sheets read as the person and closed with their list; the 20-link limit; privacy and audit. One-click: the trip and its sealed answers, every refusal, the link written once on return |
 | `test/analytics.test.ts` | Each app's answer into one report; refusals in plain words; the routes behind the permission, duplicates refused, no key shown back; sign-in (PostHog's regions and renewal, Google's refusal, another relay refused); Home's line; the daily job |
-| `test/pages.test.ts` | The Data and Analytics cards drawn, locked or absent; the find box, each card's filter words, colour and spoken press; Connected failing first; the connect and connection pages; the way back through the pick page |
+| `test/pages.test.ts` | The Data and Analytics cards drawn, locked or absent; the find box, chip counts, each card's filter words, colour, spoken press and panel; Connected failing first; the connect and connection pages; the way back through the pick page |
 | `test/detect.test.ts` | The Custom card's guess from each address, the links refused, an app's own page pasted by mistake |
 
 Each store's `calendar()` and the invoices' `csv()` are tested in their modules; the template's

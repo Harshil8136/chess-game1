@@ -36,7 +36,6 @@ From [record](../archive/records/2026-11-23-apps-logs-connected-look.md):
 |---|---|---|
 | P470 | With Airtable connected: the Airtable card | It shows Working (or Not answering) with the base's name, how fast it answered and when; tapping it opens that database's page, not Connect. "Add another" under it opens the Airtable connect page |
 | P471 | Connected, at the top | One line such as "2 working, 1 needs a look"; the Airtable base is listed among the rows and opens its page |
-| P472 | A Zapier or Slack card with one connection; then a calendar card with a link made | The card shows that connection's last delivery and opens its page; the calendar card scrolls to its row under Connected |
 | P473 | Open a calendar link in another app (or a browser), then System, Audit log | A row "connect.received" for that link: its name, whose it is, how many events, the address it came from; the link's own address is not in it |
 | P474 | A connected database's page, open a table; then the Audit log | A row "data.read-connections-rows" naming the database, with no rows or search words in it |
 
@@ -99,7 +98,6 @@ From [record](../archive/records/2026-11-26-analytics-sign-in.md):
 | P936 | Sign in with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
 | P937 | A signed-in connection's page | "Sign in again" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
 | P938 | Remove the portal's access in PostHog (or your Google account's third-party access); wait a day, then Home | Under Needs you: "PostHog stopped answering"; it opens the page with Sign in with PostHog at the top; signing in again clears the line |
-| P939 | Admin, Data, with a Supabase database connected (its card has "Add another"); then Apps at full width | The other cards in the row keep their own height; no card grows to match a taller one |
 
 ### The Apps page remade, 28 November
 
@@ -110,6 +108,7 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1120 | Apps, on a phone and a computer | Find an app; tiles two across on a phone, each on its app's colour with a big logo and a pill; your connections as live cards on top |
 | P1121 | Type "post", then "zzz" | Only PostHog; then "No app by that name here" with Connect any other app |
 | P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
+| P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
@@ -120,7 +119,6 @@ From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P941 | Apps, a connected app's card | What it holds as a dot and a word (for example "3 events"), not a grey line |
 | P942 | Apps, Chat, Connect on Slack (or Discord) | A pop-up with numbered steps; with the sign-in service set, Continue with Slack |
 | P943 | Apps, Analytics, Connect on Plausible | A pop-up over the Apps page, never a page of its own; Cancel or Escape leaves you on Apps |
 | P944 | In that pop-up, a wrong key, then Connect | The pop-up opens again with what went wrong and what you typed, still on Apps |
