@@ -169,6 +169,10 @@ Every page has the same three layers (see the design system, `documentation/refe
   password box. Set key (`app.secret`, a fresh sign-in, `apps.manage`) writes the value to the
   app's root-only key file and restarts the app if it runs. The value is write-only: it is never
   shown again, and the box is cleared the moment the action starts.
+- The inspector's **Reset** section (since 2026-11-29), for `apps.manage` on a group whose
+  manifest says `resettable = true` (the trial CRMs only): Reset `<group>` (`app.reset`, the
+  typed name, a fresh sign-in) keeps a root-only copy of its folder, deletes everything in it and
+  starts it as on its first day ([ACTIONS](ACTIONS.md#resetting-an-app-appreset-2026-11-29)).
 - **Updates** (since 2026-11-07), for `apps.manage`: when this console was built with a newer
   version of an app it can install (only `whatsapp-lab`) than the one its member's image names,
   a panel above the apps says so with an **Install `<version>`** button (`app.release`, a fresh

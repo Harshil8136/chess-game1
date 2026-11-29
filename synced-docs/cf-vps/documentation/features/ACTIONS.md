@@ -45,6 +45,7 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `app.image` | `apps.manage` | `<app>[.<member>]:<64 hex digits>` | `upgrade` | yes | Pin the app or member to an exact version of its image by its sha256 digest, in the same repository. It pulls first and changes nothing if the pull fails or takes too long; then it switches, health-checks, and puts the old manifest and unit back at once if the new version is not healthy. A pinned version never updates on its own |
 | `app.secret` | `apps.manage` | `<app>[.<member>]:<KEY>:<stage id>` | none | yes | Write one key the manifest lists in `secrets` into the app's root-only key file, then restart it if it runs. The value is in the request body only (below) |
 | `app.release` | `apps.manage` | `<app>:<version>:<sha256>:<stage id>` | none | yes | The Install button: install the newer version of an app this console was built with (only `whatsapp-lab`). Builds its image on the server, applies the group, health-checks the member it built, and applies the old manifest again at once if it is not healthy (below) |
+| `app.reset` | `apps.manage` | An app group's name | its name | yes | The Reset button: only a group whose manifest says `resettable = true` (the trial CRMs). Stops it, keeps a root-only copy of its folder (the newest 3), empties the folder, gives each member's `reset_secrets` a new value and applies the group again, so it starts empty (below) |
 | `logs.purge` | `logs.purge` | Dates and kinds | `delete` | yes | Delete stored log files for past days |
 | `logs.vacuum` | `logs.purge` | Days | `delete` | yes | Delete journal files (and recordings in them) older than N days |
 | `retention.set` | `retention.manage` | Key and days | none | yes | Change how long one kind of log is kept |
@@ -72,7 +73,8 @@ up to 4 cores, time 10s to 4h, wait 30s to 4h, retries 0 to 2) and `job.schedule
 `parseScheduleTarget` (every 5, 10, 15, 20 or 30 minutes; hourly at a minute; every 2, 3, 4, 6, 8
 or 12 hours at a minute; daily or weekly at a time, UTC);
 the app controls take an app, a group, or a member as `<group>.<member>` (`APP_REF`), and
-`app.deploy` an app or a group only (a member deploys with its group);
+`app.deploy` an app or a group only (a member deploys with its group), and `app.reset` an app name
+(the root script refuses anything but a group whose manifest says `resettable = true`);
 `app.resources` is `<app>[.<member>]:<memory>:<cpu %>:<weight>` (`parseAppResources`: memory 32M to 6G,
 CPU cap 5 to 100 percent of the whole server where 100 is no cap, weight 1 to 10000);
 `app.image` is the ref and 64 lowercase hex digits (`parseAppImageTarget`); `app.secret` is the
@@ -104,7 +106,7 @@ instances, and the action units themselves (`isProtectedUnit`).
 | 2 | Worker (`proxyToAgent`) | The route needs `host.view`; `checkActionRequest` validates the action, target and confirmation; the action's own capability is in the person's list; fresh sign-in where required. Then it adds the action ticket for exactly this unit (below) to the body and signs the body hash, so the agent runs exactly this body, and the actor with the person's role and sign-in time |
 | 3 | Agent (`actions/run`) | Verifies the signature and nonce, repeats `checkActionRequest` and the capability check, then its own checks from the signed actor: a reboot only for the owner or vendor support role, the fresh sign-in where required (refused when the time is missing, old, or more than a minute ahead), and the hourly limit on reboots. It refuses a ticket that names another unit (`bad_ticket`). Then it starts the unit with `systemctl start --no-block` as its own unprivileged user. The job id is the systemd invocation id |
 | 4 | polkit rule | Lets only the agent user start units named `vps-act-*` (fixed oneshot units, and templated ones with a restricted instance name). Any other verb, unit or polkit action is denied |
-| 5 | Root oneshot unit | First `vps-act-ticket.mjs` checks the Worker's ticket (below), then a fixed script that validates its target once more. `vps-act-svc` allows a unit only if it is an app unit created by the platform or is listed in a root-owned allow-list file, and never if it is protected. The app controls run `vps act <verb>:<target>` from `vps-act-app@.service`, which accepts only the ten app verbs, a valid app, group or member, resources within the bounds, a digest, or a key the manifest lists, and refuses to start, restart, pause or deploy a blocked app |
+| 5 | Root oneshot unit | First `vps-act-ticket.mjs` checks the Worker's ticket (below), then a fixed script that validates its target once more. `vps-act-svc` allows a unit only if it is an app unit created by the platform or is listed in a root-owned allow-list file, and never if it is protected. The app controls run `vps act <verb>:<target>` from `vps-act-app@.service`, which accepts only the app verbs (`APP_VERBS`), a valid app, group or member, resources within the bounds, a digest, or a key the manifest lists, and refuses to start, restart, pause or deploy a blocked app |
 
 A caller who skips the console still meets checks 2 to 5. A caller who skips the Worker still
 meets 3 to 5, because the agent trusts only what the Worker signed: the capability list, and the
@@ -297,6 +299,22 @@ run's result with `actions/job` and records it. The server allows that job exact
   cf-admin's request id, so the journal says which job asked.
 - Everything else is the button's path: the Worker's own package, the root unit's checks
   (never an older version), the health check and the rollback. `RELEASE_APPS` is the lab only.
+
+## Resetting an app (`app.reset`, 2026-11-29)
+
+For the CRM trial ([CRMS](CRMS.md)): one press starts a CRM again as on its first day, so it
+can be handed to the next person to try. `vps act reset:<group>` (and `vps app reset <group>
+--confirm <group>` in the terminal) refuses any app whose manifest does not say
+`resettable = true` and a blocked app. Then it stops the group, copies `/srv/apps/<group>/` to
+`/srv/backups/apps/<group>-reset-<time>.tar.gz` (root only; only the newest 3 reset copies of
+that app are kept, and nothing is deleted when the copy fails, the app is started again
+instead), empties the folder, writes a new random value for each key a member lists in
+`reset_secrets` (the other keys stay, so the databases come back with the same passwords), and
+applies the group: the folders are made again, the databases start empty and the CRM installs
+itself. The manifest, the images, the site, the tunnel route and the Access app stay. The new
+values are never shown; EspoCRM's first admin password is read on the server
+([CRMS](CRMS.md#keys)). The plan, and the People tab that comes next:
+[specs/2026-11-29-crm-reset-and-people.md](../specs/2026-11-29-crm-reset-and-people.md).
 
 ## Not in this list
 
