@@ -96,6 +96,7 @@ Every page has the same three layers (see the design system, `documentation/refe
 | Restore tests | Maintain | `host.view` | Do backups restore on the server? |
 | Terminal | Operate | `terminal.ops` | A recorded shell |
 | Files | Operate | `files.view` | Browse and change files |
+| CRM people | Operate | `apps.bridge.view` | Who can sign in to each trial CRM? |
 | Alerts | Security | `security.view` | What did the audit pipeline flag? |
 | Timeline | Security | `audit.view` | Who did what? |
 | Recordings | Security | `sessions.replay` | Replay recorded terminal sessions |
@@ -165,7 +166,8 @@ Every page has the same three layers (see the design system, `documentation/refe
   `sha256:<digits>` or a whole `<image>@sha256:<digits>`). Change version (`app.image`, typed
   word `upgrade`, a fresh sign-in, `apps.manage`) pulls it first, switches, health-checks and
   puts the old version back at once if it is not healthy.
-- The inspector's **Keys** section, when the manifest lists `secrets`: a chip per key name and a
+- The inspector's **Server keys (advanced)** section (called Keys until 2026-11-29, when it was
+  mistaken for a sign-in form beside People), when the manifest lists `secrets`: a chip per key name and a
   password box. Set key (`app.secret`, a fresh sign-in, `apps.manage`) writes the value to the
   app's root-only key file and restarts the app if it runs. The value is write-only: it is never
   shown again, and the box is cleared the moment the action starts.
@@ -173,11 +175,8 @@ Every page has the same three layers (see the design system, `documentation/refe
   manifest says `resettable = true` (the trial CRMs only): Reset `<group>` (`app.reset`, the
   typed name, a fresh sign-in) keeps a root-only copy of its folder, deletes everything in it and
   starts it as on its first day ([ACTIONS](ACTIONS.md#resetting-an-app-appreset-2026-11-29)).
-- The inspector's **People** section (since 2026-11-29), for `apps.bridge.view` on a group with
-  a `people` member that has a bridge (EspoCRM and Odoo): who can sign in to that CRM, with
-  Add person, New password, Make admin or user, Turn off or on, and Remove, each an admin
-  bridge call (`apps.bridge.admin`, a fresh sign-in). A new password is shown once with Copy
-  buttons and a welcome message ([CRMS](CRMS.md#people-espocrm-and-odoo-since-2026-11-29)).
+- The inspector's **People** section, for `apps.bridge.view` on a group with a `people` member
+  that has a bridge: a link to the CRM people page.
 - **Updates** (since 2026-11-07), for `apps.manage`: when this console was built with a newer
   version of an app it can install (only `whatsapp-lab`) than the one its member's image names,
   a panel above the apps says so with an **Install `<version>`** button (`app.release`, a fresh
@@ -394,6 +393,17 @@ redraw it (`memo`), and the terminal fits its size at most once per animation fr
   and delete also a sign-in from the last 10 minutes.
 - About: what the page does, where changes are allowed, what is always refused, the limits and
   the keyboard shortcuts.
+
+**CRM people** (since 2026-11-29, see [CRMS](CRMS.md#people-espocrm-and-odoo-since-2026-11-29))
+
+- Main: a sideways row of tabs, one per trial CRM on the server (EspoCRM, Odoo, Twenty, Monica)
+  and **Add to every CRM**. A CRM's tab lists who can sign in (login, admin, off, last sign-in)
+  with New password, Make admin or user, Turn off or on and Remove, and an add form (name,
+  email, EspoCRM's username, User or Admin). Add to every CRM adds one person to each CRM whose
+  helper is installed and shows each CRM's login and password, with one welcome message.
+- A new password is shown once: the address, the sign-in name and the password, each with a
+  Copy button, and **Copy welcome message**. Every change is an admin bridge call
+  (`apps.bridge.admin`, a fresh sign-in). A CRM whose helper is not installed says so.
 
 ### Security
 
