@@ -184,6 +184,18 @@ arguments that replace the image's command, like `["--appendonly", "yes"]`; each
 letters, digits and `._/:=@+,-` only, so systemd has nothing to split or expand). Added
 2026-11-04 so the hotel's current WhatsApp stack moves in with no change to its workflows.
 
+Since 2026-11-29 (the CRM trial, [CRMS](CRMS.md)) a member may also name `tmpfs` (up to eight
+absolute folders, each a small writable tmpfs, for an image that writes its run files under a
+read-only root, like Apache's `/run/apache2`) and `volumes_from` (another member of the group
+whose volumes it mounts at the same paths, for a worker or cron beside its app). A group may set
+`low_ports = true`, which lets its members listen on ports below 1024 without a capability (the
+pod's own `net.ipv4.ip_unprivileged_port_start=0`, inside its network namespace only).
+
+`vps app rm <app>` keeps the app's data and manifest. `vps app rm <app> --purge --confirm <app>`
+(the CLI only, as root) first packs the manifest, its key files and `/srv/apps/<app>/` into
+`/srv/backups/apps/<app>-<time>.tar.gz` (0600), and only then deletes them and the images no
+other manifest names; when the archive fails, nothing is deleted.
+
 **Change version** (`app.image`) runs as root in `vps-act-app@image:<ref>:<digest>`:
 
 1. Pull `<repository>@sha256:<digest>`. A failed pull changes nothing. A pull that used more
