@@ -173,6 +173,11 @@ Every page has the same three layers (see the design system, `documentation/refe
   manifest says `resettable = true` (the trial CRMs only): Reset `<group>` (`app.reset`, the
   typed name, a fresh sign-in) keeps a root-only copy of its folder, deletes everything in it and
   starts it as on its first day ([ACTIONS](ACTIONS.md#resetting-an-app-appreset-2026-11-29)).
+- The inspector's **People** section (since 2026-11-29), for `apps.bridge.view` on a group with
+  a `people` member that has a bridge (EspoCRM and Odoo): who can sign in to that CRM, with
+  Add person, New password, Make admin or user, Turn off or on, and Remove, each an admin
+  bridge call (`apps.bridge.admin`, a fresh sign-in). A new password is shown once with Copy
+  buttons and a welcome message ([CRMS](CRMS.md#people-espocrm-and-odoo-since-2026-11-29)).
 - **Updates** (since 2026-11-07), for `apps.manage`: when this console was built with a newer
   version of an app it can install (only `whatsapp-lab`) than the one its member's image names,
   a panel above the apps says so with an **Install `<version>`** button (`app.release`, a fresh

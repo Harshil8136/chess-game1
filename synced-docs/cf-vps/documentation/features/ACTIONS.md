@@ -309,7 +309,8 @@ can be handed to the next person to try. `vps act reset:<group>` (and `vps app r
 `/srv/backups/apps/<group>-reset-<time>.tar.gz` (root only; only the newest 3 reset copies of
 that app are kept, and nothing is deleted when the copy fails, the app is started again
 instead), empties the folder, writes a new random value for each key a member lists in
-`reset_secrets` (the other keys stay, so the databases come back with the same passwords), and
+`reset_secrets` (one value per key name, so members that list the same key, like EspoCRM's app
+and its People helper, keep sharing it; the other keys stay, so the databases come back with the same passwords), and
 applies the group: the folders are made again, the databases start empty and the CRM installs
 itself. The manifest, the images, the site, the tunnel route and the Access app stay. The new
 values are never shown; EspoCRM's first admin password is read on the server
