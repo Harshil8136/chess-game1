@@ -112,6 +112,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`specs/2026-10-08-job-controls-and-jobs-page-design.md`](specs/2026-10-08-job-controls-and-jobs-page-design.md) | Job controls (Stop, Restart, Pause, Resume, Block, limits, schedule) on the Apps and Jobs pages, and the rebuilt Jobs page; built, summarised in `features/JOBS.md` | historical |
 | [`specs/2026-10-16-terminal-live-connection-design.md`](specs/2026-10-16-terminal-live-connection-design.md) | The Terminal's live connection (one WebSocket per session, the old stream as fallback), its copy and paste keys and its phone layout; built, summarised in `features/CONSOLE.md` | active |
 | [`specs/2026-11-04-private-app-groups-design.md`](specs/2026-11-04-private-app-groups-design.md) | Private apps, app groups (one pod, a container per member), pinned versions with a rollback, write-only keys and the admin bridge: phase 1 of the WhatsApp bot rebuild; built, summarised in `features/ACTIONS.md` and `reference/API-ROUTES.md` | active |
+| [`specs/2026-11-29-crm-trial-design.md`](specs/2026-11-29-crm-trial-design.md) | Plan to run Monica, EspoCRM and Twenty as fully separate app groups for a client trial: isolation per folder, where they run, addresses on other domains, nightly updates with a backup and a database put-back, the `apps` backup kind; not built, waits on the owner's three decisions | draft |
 
 ## Proposals (not built)
 
