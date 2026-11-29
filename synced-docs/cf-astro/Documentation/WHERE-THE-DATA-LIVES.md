@@ -9,19 +9,13 @@ console. Two hours of forensics later: not a single record was ever lost.
 
 ## The 30-second health check
 
-In the admin portal, open the server's **Jobs** page (`/dashboard/vps/jobs`),
-pick `astro_heartbeat` and press **Run now**. Green = consents are being recorded
-and no booking is stranded. The check itself runs in the Worker
+In the admin portal, open **Scheduled jobs** (`/dashboard/cron`), pick
+**Booking and consent check** and press **Run now**. Green = consents are being
+recorded and no booking is stranded. The check itself runs in the Worker
 (`/api/health/?probe=heartbeat`): the live insert probe, both outboxes and the D1
-audit of consents and bookings; the job then drains both outboxes. The server
-runs it every hour, and cf-admin's `heartbeat-watchdog` job runs the same check
-whenever nobody has for 70 minutes
+audit of consents and bookings; the job then drains both outboxes. The portal
+runs it every hour on its own Cloudflare Cron Trigger
 ([CONSENT-RECORD-SYSTEM.md](./CONSENT-RECORD-SYSTEM.md) §4).
-
-> **Not the GitHub workflow (2026-10-10).** "Consent & booking heartbeat (by
-> hand)" still exists, but Cloudflare's bot protection answers GitHub's runners
-> with a challenge page, so a run from GitHub fails without reaching the site.
-> Its hourly schedule was turned off for that reason.
 
 ## Consent data
 

@@ -129,12 +129,12 @@ matters because `cf_astro_writer` is INSERT-only and cannot delete a duplicate.
 
 | Check                                              | Frequency    | Credential            | Catches                                                                                         |
 | -------------------------------------------------- | ------------ | --------------------- | ----------------------------------------------------------------------------------------------- |
-| `GET /api/health/?probe=heartbeat` (the heartbeat) | hourly       | `HEALTH_CHECK_SECRET` | schema drift, revoked grants, RLS changes, connectivity; D1 error rates, stuck/exhausted replay |
+| `GET /api/health/?probe=heartbeat` (the heartbeat) | hourly       | `REVALIDATION_SECRET` | schema drift, revoked grants, RLS changes, connectivity; D1 error rates, stuck/exhausted replay |
 | `npm run db:check`                                 | every CI run | none                  | schema.ts drifted from the migration chain                                                      |
 | `test/consent-contract.test.ts`                    | every CI run | none                  | a column written but not migrated                                                               |
 | Critical alert from the Worker                     | immediate    | none                  | any failed consent write → email                                                                |
 
-**One endpoint, several runners (since 2026-10-07).** `?probe=heartbeat` runs
+**One endpoint, one runner (since 2026-10-07; one runner since 2026-11-29).** `?probe=heartbeat` runs
 the live insert probe below, reads both outboxes, runs the two D1 audit queries
 (consents and bookings) and applies the pass/fail rules that used to live in the
 workflow, word for word (`src/lib/heartbeat.ts`, `test/heartbeat.test.ts`). It
@@ -153,26 +153,25 @@ then is still a warning, because `/api/booking` mints the real reference first.
 System health checks run every five minutes on the portal's scheduler and stamp
 each run in their state row (`health-state`, `$.tick`). The heartbeat reads that
 stamp and answers it as `heartbeat.portal`; when the checks last ran more than
-30 minutes ago, the answer's verdict is `fail` with a line saying so, so the
-server's job fails and reports it. The recorded run keeps the heartbeat's own
+30 minutes ago, the answer's verdict is `fail` with a line saying so, and
+cf-admin's job reports it. Since the same scheduler now runs the heartbeat, this
+catches the checks job stopping on its own, not the whole scheduler stopping. The recorded run keeps the heartbeat's own
 verdict (consents and bookings only). A missing row or stamp is only a notice
 (`readPortalWatch`, `withPortalWatch` in `src/lib/heartbeat.ts`).
 
-The 2026-08-07 lesson ("losing one credential must never blind the whole
-check") used to be met by two legs with two credentials in one GitHub job. It is
-now met by independent **runners** sharing one narrow credential:
+The runner, since 2026-11-29, is cf-admin's Cron Control job
+`heartbeat-watchdog` ("Booking and consent check"), on cf-admin's own
+five-minute Cloudflare Cron Trigger like every other scheduled job: once
+`heartbeat-last-run` is 60 minutes old it runs the heartbeat through its service
+binding with the secret it already holds, then both drains. A run by hand
+(`HEALTH_CHECK_SECRET`) resets that clock.
 
-- The server job `astro_heartbeat` (cf-vps), the primary: hourly at seven past
-  since 2026-10-08, then both drains.
-- cf-admin's Cron Control job `heartbeat-watchdog`, on cf-admin's existing
-  5-minute tick: whenever `heartbeat-last-run` is older than 70 minutes, it runs
-  the heartbeat itself through its service binding with the secret it already
-  holds.
-- `consent-heartbeat.yml` on GitHub, **by hand only** since 2026-10-10.
-  Cloudflare's bot protection answers GitHub's runners with its "Just a
-  moment..." challenge, so every scheduled run from 2026-10-08 failed without
-  reaching the Worker. With no secret it fails instead of ending green;
-  `test/heartbeat-workflow.test.ts` holds its shape.
+Before that, the VPS job `astro_heartbeat` (cf-vps) was the primary, hourly at
+seven past, and the cf-admin job only the fallback; a GitHub workflow
+(`consent-heartbeat.yml`, by hand only since 2026-10-10 because Cloudflare's bot
+protection challenged GitHub's runners) was a third. Both were removed on
+2026-11-29, so the check no longer depends on the server
+([change record](./records/2026-11-29-heartbeat-runs-on-cloudflare.md)).
 
 No runner needs `CLOUDFLARE_API_TOKEN` any more
 ([change record](./records/2026-10-07-heartbeat-in-the-worker.md)).
