@@ -29,9 +29,9 @@ services are **apps** (`vps app`, [CONSOLE](CONSOLE.md)), which keep running and
 address; they are not jobs. Both share the same server, and the gate below exists so they never
 fight over it.
 
-The first job is `astro_heartbeat`, the public site's hourly heartbeat, moved here from GitHub
-Actions on 2026-10-07 (change record `documentation/records/2026-10-07-jobs-and-the-heartbeat.md`,
-private). The second is `restore_test`, the first `heavy` job and the first that takes input: a
+The first job was `astro_heartbeat`, the public site's hourly heartbeat, moved here from GitHub
+Actions on 2026-10-07 and moved again, to cf-admin's own Cloudflare Cron Trigger, on 2026-11-29
+(below). The jobs now are `restore_test`, the first `heavy` job and the first that takes input: a
 backup copy staged from the console, unlocked, rebuilt and checked
 ([RESTORE-TESTS](RESTORE-TESTS.md)). The third is `selftest`, the platform's own daily check
 (below). The controls and the rebuilt page came on 2026-10-08 (change record
@@ -340,26 +340,16 @@ its schedule was switched on, is older than that, gets one `QUIET` line when it 
 and one "no longer quiet" line when it recovers. A paused, blocked or Run-now-only job is never
 quiet.
 
-## The first job: `astro_heartbeat`
+## Retired: `astro_heartbeat` (2026-10-08 to 2026-11-29)
 
-Hourly, at seven past (with a random delay of up to two minutes), `light`, 128M, 0.25 cores,
-5-minute timeout, 20-minute wait limit, one retry after 5 minutes, network on. It asks the
-public site for its heartbeat (`GET /api/health/?probe=heartbeat&runner=vps`, which runs the
-live consent probe, both audit queries and the pass/fail rules inside cf-astro's Worker), then
-drains the consent and booking replay outboxes, and checks every answer. Both drains run even
-when the check fails: a stranded record is when they matter most. It needs one secret,
-`HEALTH_CHECK_SECRET`.
-
-It has `quiet_after = "3h"`: three hours without a success alerts once, on top of each failed
-run's own alert.
-
-Independence comes from having several runners rather than several credentials in one runner:
-this job is the primary, and cf-admin's `heartbeat-watchdog` job runs the same check whenever
-nobody has for 70 minutes. cf-astro's GitHub workflow runs only by hand since 2026-10-10:
-Cloudflare's bot protection challenges GitHub's runners, so its scheduled runs failed without
-reaching the site, and a hand run meets the same challenge. To run the heartbeat now, use
-**Run now** on the Jobs page. Each runner reports its own failures, so the same hour is never
-alerted twice.
+The public site's hourly heartbeat ran here, hourly at seven past, with cf-admin's
+`heartbeat-watchdog` job as the fallback. On 2026-11-29 the owner asked for no scheduled job to
+depend on the server, so cf-admin's job became its one runner, on the portal's own Cloudflare Cron
+Trigger, and this job was removed (change record
+`documentation/records/2026-11-29-heartbeat-moved-to-cloudflare.md`, private). `66-jobs retire`
+takes it off the server: its timer, manifest, settings, image and secret copy go, and its run
+records in `/var/lib/vps/jobs/runs/astro_heartbeat/` stay. A job retired later is added to
+`RETIRED` in `host/66-jobs/apply.sh` the same way.
 
 ## The self-test: `selftest`
 
@@ -414,9 +404,7 @@ use it to prove every control without stopping or blocking a real job.
   (`WAITING`). If the server is genuinely busy that is the rule working; if it never clears,
   look at what is using the server (Processes, Metrics) rather than raising the limits.
 - **A job keeps failing:** its steps say which one failed, and its output is on the page. A job
-  that fails every attempt alerts once per run. For `astro_heartbeat`, a 401 means the job's
-  `HEALTH_CHECK_SECRET` does not match the site's, and a 403 means Cloudflare refused or
-  challenged the server before the request reached the site.
+  that fails every attempt alerts once per run.
 - **A run has no report:** the job wrote no `/out/result.json`, so it is failed by design.
 - **`66-jobs test` skips a job with input:** it can run only with what its page stages; test it
   from there.
@@ -428,4 +416,5 @@ use it to prove every control without stopping or blocking a real job.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-11-29 | The intro, the retired section and the troubleshooting list against `host/66-jobs` (manifests now `restore_test` and `selftest`, `RETIRED`, `step_retire`) and `test/host-units.test.ts` | The server, before `66-jobs retire` runs there; the rest of the document; `last_verified` left as it was |
 | 2026-10-16 | The whole document against the code, read-only: the busy rule, its settings and bounds, and the run record (`contract/jobs.ts`, `host/66-jobs/files/etc/vps/jobs.conf`); the three manifests and timers, the units and the slice (`host/66-jobs/`); the runner, its line, cancel mark, cleanup check, quiet check and retention (`agent/src/jobs/`, `agent/src/main.ts`); `vps job` (`agent/src/cli/jobs.ts`); the actions, their capabilities, confirmations and fresh sign-in, and the units `vps-act-job@`, `vps-act-jobctl@` and `vps-act-jobstop@` (`contract/actions.ts`, `host/65-actions/`); the capabilities, role defaults, floors and fresh policy reads (`contract/capabilities.ts`, `src/http/router.ts`); the Jobs page, the card and which controls show (`src/ui/`); the alert lines and their levels (Vector configuration in `host/`); in cf-admin, the gateway's page access, Viewer refusal and access notice, the activity-log verbs and the `heartbeat-watchdog` job; in cf-astro, that its heartbeat workflow runs only by hand. Added who may see, run and change jobs; corrected Stop (it works for every job, not only a job with input), the controls' conditions, the page's order and its history ranges, the number of alerts (three) and the root needed by `apply.sh status`; private documents are named, not linked, for the public docs mirror. | The live server: which jobs, images, timers and overrides are installed, and any job's runs. Live Cloudflare and GitHub state. No job or control was run. |
