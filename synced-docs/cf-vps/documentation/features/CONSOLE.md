@@ -397,14 +397,29 @@ redraw it (`memo`), and the terminal fits its size at most once per animation fr
 
 **CRM people** (since 2026-11-29, see [CRMS](CRMS.md#people-all-four-since-2026-11-29))
 
-- Main: a sideways row of tabs, one per trial CRM on the server (EspoCRM, Odoo, Twenty, Monica)
-  and **Add to every CRM**. A CRM's tab lists who can sign in (login, admin, off, last sign-in)
-  with New password, Make admin or user, Turn off or on and Remove, and an add form (name,
-  email, EspoCRM's username, User or Admin). Add to every CRM adds one person to each CRM whose
-  helper is installed and shows each CRM's login and password, with one welcome message.
-- A new password is shown once: the address, the sign-in name and the password, each with a
-  Copy button, and **Copy welcome message**. Every change is an admin bridge call
-  (`apps.bridge.admin`, a fresh sign-in). A CRM whose helper is not installed says so.
+- Status: how many people across how many CRMs, and how many have admin rights somewhere.
+  **Add person** at the top opens a sheet: tick one CRM or several (the open CRM's tab ticks
+  just that one, Everyone ticks all), name, email, EspoCRM's username, an optional password,
+  User or Admin. Adding to several CRMs gives one password in all of them (typed, or made by the
+  first CRM and reused).
+- Main: a sideways row of tabs with counts: **Everyone** (each person once, joined by email,
+  with a label per CRM they are in and the CRMs they are not) and one per trial CRM on the
+  server. A list of more than three people gets a search box. Each person is one row (initials,
+  name, User or Admin, Off, the sign-in line); tapping it opens their sheet:
+  - In a CRM: their details and **New password** (made, or typed: 12 characters or more),
+    **Edit** (name, and email except in Twenty), Make admin or user and Turn off or on (each
+    asking first), **Remove**, and Open the CRM. The console's own account shows as Console
+    account, with no actions.
+  - In Everyone: their role in each CRM with **Manage** (opens that CRM's sheet), New password in
+    every CRM they are in at once (one password), **Add to** the CRMs they are not in, and Remove
+    from all of them.
+- A CRM's tab also has **Admin sign-in** (EspoCRM, Odoo, Twenty: the built-in admin account the
+  helper works through, shown to the owner after a fresh sign-in, with a warning not to change its
+  password inside the CRM) and **Open**, a link to the CRM.
+- New sign-ins show in one pop-up, once: per CRM the sign-in name and the password with Copy
+  buttons and Open, and **Copy welcome message** (one CRM's wording, or all of them together).
+  Every change is an admin bridge call (`apps.bridge.admin`, a fresh sign-in). A CRM whose helper
+  is not installed says so. The explanations are in the page's About sheet.
 
 ### Security
 
