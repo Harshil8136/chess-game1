@@ -408,11 +408,13 @@ redraw it (`memo`), and the terminal fits its size at most once per animation fr
   name, User or Admin, Off, the sign-in line); tapping it opens their sheet:
   - In a CRM: their details and **New password** (made, or typed: 12 characters or more),
     **Edit** (name, and email except in Twenty), Make admin or user and Turn off or on (each
-    asking first), **Remove**, and Open the CRM. The console's own account shows as Console
+    asking first), **Access role** where the CRM has roles (a list of its roles with what each
+    allows; picking one asks first), **Remove**, and Open the CRM. The console's own account shows as Console
     account, with no actions.
   - In Everyone: their role in each CRM with **Manage** (opens that CRM's sheet), New password in
     every CRM they are in at once (one password), **Add to** the CRMs they are not in, and Remove
     from all of them.
+- EspoCRM's tab, while it has no roles, has **Add starting roles** (Sales rep, Manager, Read only).
 - A CRM's tab also has **Admin sign-in** (EspoCRM, Odoo, Twenty: the built-in admin account the
   helper works through, shown to the owner after a fresh sign-in, with a warning not to change its
   password inside the CRM) and **Open**, a link to the CRM.
