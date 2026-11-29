@@ -302,6 +302,7 @@ action onto a cf-admin verb, module `vps`, target type `vps_console`
 | `app.resources` (target `<app>[.<member>]:<memory>:<cpu %>:<weight>`) | `vps_app_resources` |
 | `app.secret` (target `<app>[.<member>]:<KEY>:<stage>`: the key's name, never its value) | `vps_app_secret` |
 | `app.bridge` (`app=`, `level=`, `path=`: a call to a private app's own admin port; reads are not recorded) | `vps_app_bridge` |
+| `app.reset` (target the app's name: a trial app emptied and started as on its first day, after a copy; only a group whose manifest allows it) | `vps_app_reset` |
 | `job.run` | `vps_job_run` |
 | `job.stop`, `job.restart`, `job.pause`, `job.resume` | `vps_job_control` |
 | `job.block`, `job.unblock`, `job.limits` (target `<job>:<limits>` or `<job>:reset`), `job.schedule` (target `<job>:<pattern>` or `<job>:repo`) | `vps_job_manage` |
@@ -404,6 +405,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-11-29 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.reset` (`vps_app_reset`, `test/vps-audit.test.ts`), for cf-vps's Reset button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |
 | 2026-11-07 | claude | §3's system callers and §6's `app.release` row against `src/workers/scheduled-lab-update.ts`, `vpsSystemPost` in `src/lib/vps-proxy.ts` and cf-vps `67b70b2` (`SYSTEM_JOB_ACTIONS`); `test/lab-update.test.ts` and `test/vps-proxy.test.ts` pass | The two paragraphs. Not re-checked: every other section |
 | 2026-11-07 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.release` (43 actions; `test/vps-audit.test.ts` passes), for cf-vps's Install button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |
 | 2026-11-06 | claude | §2's Customers' words and The bot's own AI rows against `CHAT_WORDS_PATHS`, `CHAT_WORDS_TABLES` and `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts` (lab 1.19.0's paths added); the new cases in `test/vps-gateway.test.ts` pass | The two rows. The rest of the document not re-read; `last_verified` left as it was |

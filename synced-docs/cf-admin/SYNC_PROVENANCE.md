@@ -3,9 +3,9 @@
 | Field | Value |
 |-------|-------|
 | source_repo | mascotasmadagascar-cmd/cf-admin-madagascar |
-| source_commit | 7793524cec7934d96d9cedc993e0c44ca7f43614 |
+| source_commit | ab95fc542197e34336e963336dc94c7cefbb76aa |
 | source_ref | main |
 | triggered_by | push |
-| synced_at | 2026-11-27T01:48:05Z |
+| synced_at | 2026-11-29T06:06:54Z |
 | files_copied | 165 |
 | files_skipped | 166 |
