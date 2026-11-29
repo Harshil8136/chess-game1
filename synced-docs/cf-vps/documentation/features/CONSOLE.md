@@ -24,7 +24,8 @@ tags: [feature, console, ui, pages]
   open the page at all; the console decides what each person may do inside it.
 - A bar under the portal header (`src/ui/shell/`) holds the launcher (the current page;
   opens every page as tiles in their groups, with a search box, Enter opening the first match,
-  and the last five pages visited in this browser); from 768 px every page as an icon in its
+  and the last five pages visited in this browser; from 768 px it keeps one width whatever the
+  page's name, so the icons beside it never move from page to page); from 768 px every page as an icon in its
   group, named on hover, in a strip that scrolls sideways when it is narrower than the icons
   (none is ever dropped); a count of things that need a person, which opens their list (Needs
   attention); and the live status as a dot and its words. Under 768 px every page is named in
