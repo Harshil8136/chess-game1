@@ -234,33 +234,39 @@ little. §3e describes it.
 **A human pause can stop anything, including an essential job.** That is a
 deliberate, audited act. Automatic shedding is not, so it never touches them.
 
-## 3a. The heartbeat watchdog (2026-10-07)
+## 3a. The heartbeat job (2026-10-07; the one runner since 2026-11-29)
 
 **Why it exists.** cf-astro has an hourly consent & booking heartbeat: one call,
 `GET /api/health/?probe=heartbeat`, proves the consent write path with a
 rolled-back insert and audits the consent and booking outboxes, and the runner
 then drains both replay outboxes. It ran on GitHub Actions, whose hourly
-schedule skips most runs. The VPS job platform (cf-vps) now runs it every hour,
-and `heartbeat-watchdog` is the fallback: the portal runs the heartbeat itself
-**only when nobody else has run it recently**. Since 2026-10-10 cf-astro's GitHub
-workflow runs only by hand: Cloudflare's bot protection challenges GitHub's
-runners, so its scheduled runs from 2026-10-08 failed without reaching the site.
-It rides the five-minute tick because every account cron slot is taken, and it
-adds no trigger, variable, table or secret.
+schedule skipped most runs, then (2026-10-08 to 2026-11-29) on the VPS job
+platform (cf-vps `astro_heartbeat`), with this job as the fallback. Since
+2026-11-29 `heartbeat-watchdog` ("Booking and consent check") is the **one
+runner**: it runs the heartbeat every hour on the portal's own Cloudflare Cron
+Trigger, like every other job here, and the server job and cf-astro's GitHub
+workflow are gone
+(change record (private)).
+The id is kept so its history and settings carry over. It rides the five-minute
+tick because every account cron slot is taken, and it adds no trigger, variable,
+table or secret.
 
 **How it knows.** cf-astro records every heartbeat run, whoever asked for it, in
 the `admin_portal_settings` row `heartbeat-last-run` (global, JSON
 `{ at, runner, verdict }`, `updated_by` `cf-astro:heartbeat`; the runner is
-`vps`, `cf-admin`, `github` or `manual`). The job's gate (`heartbeatDue`,
-`src/workers/scheduled-heartbeat-watchdog.ts`) runs it only when that row is
-missing, unreadable, more than a minute in the future, or older than the
-threshold, less the same minute of slack every Cron Control gate allows (§4a).
+`cf-admin` or `manual`, and older records may still say `vps` or `github`). The
+job's gate (`heartbeatDue`, `src/workers/scheduled-heartbeat-watchdog.ts`) runs
+it when that row is missing, unreadable, more than a minute in the future, or an
+interval old, less the same minute of slack every Cron Control gate allows
+(§4a). A run by hand resets the clock, so it is not repeated straight after.
 Both rows are the job's gate keys, so the decision costs the one small
 gate-key query the job's invocation already makes (§5) and nothing else.
 
-**Its setting.** `heartbeat-watchdog-stale-minutes` (global) is the threshold:
-default **70** (an hourly runner plus ten minutes), clamped to **30..1440**; a
-value that is not a number reads as 70. Like the other gate bounds it is a code
+**Its setting.** `heartbeat-watchdog-stale-minutes` (global) is the interval:
+default **60** (hourly; 70 before 2026-11-29, when it was a fallback's
+threshold), clamped to **30..1440**; a value that is not a number reads as 60.
+System health calls the heartbeat late ten minutes after a run was due
+(`HEARTBEAT_LATE_GRACE_MINUTES`). Like the other gate bounds it is a code
 default, not a stored row, so changing it is an `INSERT`, not an `UPDATE`
 ([`../operations/OPERATIONS.md`](../operations/OPERATIONS.md) §1, the idle-tick
 gates). It has no screen, like the other job bounds.
@@ -281,20 +287,21 @@ Workers Observability; Sentry is cooled per key):
 
 | Signal | Cooldown key | Cooldown | When |
 |---|---|---|---|
-| The fallback ran | `heartbeat-watchdog:fallback` | 6 hours | every run: the VPS job and GitHub both missed the heartbeat, and somebody should find out why |
 | A human is needed | `heartbeat-watchdog:failure` | 1 hour | a `fail` verdict (with the heartbeat's own error text), a failed run, a failed drain, or a drain reporting `permanent` or `exhausted` records |
 
-A `warn` verdict is logged, not reported, as the workflow treated its warnings.
+A clean run reports nothing (until 2026-11-29 every run was also a "the fallback
+ran" warning, `heartbeat-watchdog:fallback`, cooled 6 hours). A `warn` verdict is
+logged, not reported, as the workflow treated its warnings.
 The handler never throws: a failure is logged and reported, and the job still
 counts as `ran`.
 
-**It sleeps after a run.** The handler reports the threshold from its start as
+**It sleeps after a run.** The handler reports the interval from its start as
 its next due time, which the dispatcher caps at an hour (§4a). While cf-astro
 records each run that changes nothing, because the gate holds for the threshold
 anyway. It matters when a run is *not* recorded — a cf-astro without the
 heartbeat mode, a failed write, an outage — which would otherwise run the
 heartbeat, and its audit queries in cf-astro, on every five-minute tick. So the
-fallback runs at most hourly, like the workflow it replaces.
+job runs at most hourly, like the workflow it replaces.
 
 **Release order.** cf-astro's heartbeat mode must be live first: against a
 cf-astro without it, every run is a failed run (no `heartbeat` object) and is
@@ -594,7 +601,7 @@ job back for two more reasons, and the page shows each:
 every five minutes while a backup is running, otherwise the next slot, chore or
 hour. `blog-scheduled-publish` reports the earliest scheduled post, or an hour
 from now when none is scheduled. `heartbeat-watchdog` (2026-10-07) reports its
-threshold from the start of a run, so it sleeps an hour after each run (§3a).
+interval from the start of a run, so it sleeps an hour after each run (§3a).
 `email-api-sweep` (2026-10-10) sleeps 15 minutes after a sweep that found nothing (§3b).
 `access-change-summary` (2026-10-15) reports the next 14:00 UTC, so it sleeps the hour cap (§3c).
 `audit-seal` (2026-10-16) does the same once it has caught up (§3d). `health-checks`
@@ -761,9 +768,9 @@ figure after a week.
 *Added 2026-10-07.* `heartbeat-watchdog` adds about **288 invocations a day**
 while it only checks: it has no interval, and its gate decides inside its own
 invocation, after one gate-key query of at most two rows (at most about 576
-rows read a day). It writes nothing while it skips. A run adds the fallback
-report's cooldown claim and one clock write for its sleep; while the VPS job
-runs the heartbeat, it never runs. It is deliberately left without a Cron
+rows read a day). It writes nothing while it skips. A run adds one clock write
+for its sleep (since 2026-11-29, 24 runs a day; a failed run also a cooldown
+claim). It is deliberately left without a Cron
 Control interval: a throttle would cut the invocations, but a throttled job's
 clock moves on every `skipped` outcome (§4a), trading cheap reads for writes,
 the scarcer resource. These are figures from the rules above, not a
@@ -1113,6 +1120,7 @@ with no capsules or boxes, when he still saw cards (that record's §9 and §10).
 | 2026-11-07 | claude | `audit-seal` (Sentry CF-ADMIN-25, written 16 against 13 on 2026-11-05): live seals and the day counts read through the Cloudflare D1 connector (two windows a day since 2026-11-04, 8 rows written a seal from `admin_audit_log`'s indexes in `sqlite_master`); `WINDOW_LOOKAHEAD_ROWS` in `src/lib/audit-seal/seal.ts` pinned by `test/audit-seal.test.ts` (every window placed the same as from 501 rows); the budget in `budgets.ts` measured by `test/jobs-budget.test.ts` | §5's audit-seal paragraph; `last_verified` left as it was |
 | 2026-11-07 | claude | `lab-update` added: `src/workers/scheduled-lab-update.ts`, `src/lib/jobs/registry.ts` (its about), `tiers.ts`, `budgets.ts`; `test/lab-update.test.ts` passes | §3's count and tier table, §3i (new) and §4a's sleeping jobs; `last_verified` left as it was |
 | 2026-11-07 | claude | `lab-update`'s first live install: the `vps-lab-update` row (`skipped` at 05:45, `running` at 06:00, `succeeded` at 06:05 UTC) and its two `vps_app_deploy` rows by `system`, read through the Cloudflare D1 connector; the server's own log of the install read by the server session. The rest of §3i not re-read | §3i, "First live install"; `last_verified` left as it was |
+| 2026-11-29 | claude | `heartbeat-watchdog` became the one runner of cf-astro's heartbeat (§3a): `src/workers/scheduled-heartbeat-watchdog.ts` (interval 60, no fallback report), `registry.ts` (about), `tiers.ts`, `budgets.ts` (re-measured); `test/heartbeat-watchdog.test.ts`, `test/jobs-budget.test.ts`, `test/cron-contract.test.ts` pass | The job's first hourly runs in production after the server job is retired; `last_verified` left as it was |
 | 2026-11-06 | claude | `bot-weekly` added: `src/workers/scheduled-bot-weekly.ts`, `src/lib/jobs/registry.ts` (its about and gate), `tiers.ts`, `budgets.ts`; `test/bot-weekly-email.test.ts` and `test/jobs-budget.test.ts` pass | §3's count and tier table, §3h (new) and §4a's sleeping jobs; `last_verified` left as it was |
 | 2026-11-06 | claude | `bot-flags` added: `src/workers/scheduled-bot-flags.ts`, `src/lib/jobs/registry.ts` (its about and gate), `tiers.ts`, `budgets.ts`; `test/bot-flags-email.test.ts` and `test/jobs-budget.test.ts` pass (off: skipped, no query; a run that emails 1 query, 1 read, 1 written); jobs counted in `registry.ts` (19) | §3's count and tier table, §3g (new), §4a's sleeping jobs. Not re-checked: the rest of the document; not checked live (not deployed when written, and switched off) |
 | 2026-10-24 | claude | `log-scan` added: `src/workers/scheduled-log-scan.ts`, `src/lib/health/logscan.ts`, `src/lib/jobs/registry.ts` (its about), `tiers.ts`, `budgets.ts`; `test/log-scan.test.ts` and `test/jobs-budget.test.ts` pass (idle 0 queries; a scan 1 query, 2 read, 3 written); jobs counted in `registry.ts` (18) | §3's count and tier table, §3f (new), §4a's sleeping jobs, §5's line and §7's lease note. Not re-checked: the rest of the document; not checked live (not deployed when written, and Cloudflare refuses the scan until the token has its permission) |

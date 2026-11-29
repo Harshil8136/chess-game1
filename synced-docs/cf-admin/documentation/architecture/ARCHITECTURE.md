@@ -305,8 +305,8 @@ tick rather than given triggers of their own. **Seventeen jobs** are registered 
 
 - **essential** — never shed automatically: `cf-access-audit-poll`,
   `cf-access-reconcile`, `booking-email-retry`, `booking-outbox-poke`,
-  `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog` (the fallback runner for
-  cf-astro's consent & booking heartbeat), `email-api-sweep` and `health-checks`.
+  `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog` (the hourly runner of
+  cf-astro's consent & booking heartbeat, its only one since 2026-11-29), `email-api-sweep` and `health-checks`.
 - **deferrable** — shed under D1 pressure: `storage-notifications`,
   `access-change-summary`, `audit-seal`, `blog-scheduled-publish`, `asset-cleanup`,
   `staff-storage-reconcile` (`redis-ttl-hygiene` was removed on 2026-10-04 with
@@ -402,6 +402,7 @@ tier limits, the environment registry, Sentry integration and deploy commands.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-11-29 | claude | The `heartbeat-watchdog` line of the cron paragraph against `src/lib/jobs/registry.ts` after it became the heartbeat's one runner | One line; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-05 | claude | §2's layer 5 box, §6's Chatbot paragraph and §8's bindings outline against `wrangler.toml` (no `CHATBOT_SERVICE`) and `src/pages/dashboard/chatbot/` | Updated for charlar leaving the portal; the rest not re-read |
 | 2026-10-17 | claude | Read `src/pages/dashboard/`, `src/lib/dal/`, `src/lib/jobs/registry.ts` and `tiers.ts`, `src/workers/cf-entry.ts` (`queue` handler), `src/lib/auth/pipeline.ts`, `src/middleware.ts`, `src/lib/auth/stages/bootstrap.ts`, `eslint.config.js`, `.ratchet.json`, `wrangler.toml` | §5 module list (21 folders, was 19 on 2026-09-19); DAL count 24, not 19; ratchet values removed (they had drifted; `.ratchet.json` owns them); §7 **seventeen** jobs (9 essential, 6 deferrable, 2 idle) and the `queue` row, which named `EMAIL_QUEUE` as consumed here (it is only produced to); §10 outline now counts five service and seven Rate Limiting bindings. Not checked: §1, §2, §4, §8, §9 beyond reading |
 | 2026-10-07 | claude | Read `src/lib/jobs/tiers.ts` and `src/lib/jobs/registry.ts` after adding `heartbeat-watchdog` | The cron paragraph: **thirteen** jobs (7 essential, 4 deferrable, 2 idle), eleven on the five-minute tick; "Two of the thirteen" now true again. Nothing else re-checked |

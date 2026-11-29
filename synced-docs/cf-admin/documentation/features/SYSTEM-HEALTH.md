@@ -130,7 +130,7 @@ rules that turn what a check read into Working, Needs a look or Failing live apa
 | Website's protective headers | Security | Soon | hourly | The public website sends its HTTPS-only and file-type headers, and its content and referrer rules |
 | Activity log | Security | Soon | hourly | The activity log is still being written (it counts up to 100 entries of the last week, shown as "100+") |
 | Activity log seal | Security | Urgent | daily | The newest sealed day of the activity log still matches its seal, follows on from the seal before it, and has its copy in storage; and the day's seal, due at 14:00 UTC, was written. While the job `audit-seal` is switched off in Scheduled Jobs (the owner's choice of 2026-11-20: no warning for a seal he switched off), a late seal passes saying the job is off, no seal at all is skipped, and a sealed day that changed still fails |
-| Server is alive | Server and jobs | Soon | every 15 minutes | The server ran its hourly job recently. When the portal had to run it instead, the server missed it |
+| Server is alive | Server and jobs | Soon | every 15 minutes | The server console answers through its tunnel, and the server's own 15-minute heartbeat ran in the last 40 minutes (read from its diagnostics, as the health-checks job). No answer fails; a late heartbeat or a refused read warns. Until 2026-11-29 it read who ran the website heartbeat, which the server no longer runs |
 | Scheduled jobs on time | Server and jobs | Soon | every 15 minutes | No portal job failed twice in a row since it last ran, and every five-minute job reported within the last 70 minutes (from Analytics Engine, as the Scheduled jobs page reads it) |
 | Server's site checks | Server and jobs | Soon | every 15 minutes | The server's own checks of the website's and the portal's public addresses and certificates, run every 5 minutes from outside Cloudflare, all pass. A check the server calls down (failing twice in a row) fails here; a first failure, results over 15 minutes old or a server console that does not answer are warnings (*Server is alive* says whether the server is up) |
 | Errors and CPU limits | Server and jobs | Soon | hourly | Cloudflare's own count of our seven Workers' last hour: none stopped at a limit (CPU time, memory or requests), and none with 10 errors or more that are also 5% of its requests (fewer errors are a warning). Other Workers in the account are not asked about |
@@ -303,10 +303,12 @@ must have left, are the server's settings. The words name what failed ("the Span
 
 **Who watches the checks.** If the portal's scheduler stops, the checks stop with it and nothing on this page can say so. So
 each run of the checks job stamps the state row with when it ran (`tick`; a person's Test again
-leaves it alone), and the website's hourly heartbeat, which the server runs, reads it
+leaves it alone), and the website's hourly heartbeat reads it
 (`cf-astro/src/lib/heartbeat.ts`). When the job last ran more than 30 minutes ago, the heartbeat's
-answer fails with a line saying so: the server's heartbeat job fails, and the server reports a
-failed job to Sentry. The heartbeat's own record (`heartbeat-last-run`) keeps only its booking and
+answer fails with a line saying so, and the portal's heartbeat job reports it to Sentry. Since
+2026-11-29 the portal's own scheduler runs the heartbeat (it ran on the server before), so this
+catches the checks job stopping on its own, not the whole scheduler stopping
+(`MAINTENANCE.md` (private) CR-8). The heartbeat's own record (`heartbeat-last-run`) keeps only its booking and
 consent verdict, so the *Booking and consent heartbeat* check does not blame the website once the
 portal is back. A state row without a stamp (before 2026-10-17) is only a notice.
 
@@ -491,6 +493,7 @@ heartbeat (§3).
 
 | Date | What was checked | What was not |
 |---|---|---|
+| 2026-11-29 | The *Booking and consent heartbeat* and *Server is alive* rows and "Who watches the checks" against `readHeartbeat`, `readServer` in `src/lib/health/readings.ts` and both checks in `src/lib/health/catalog.ts`, after the heartbeat moved off the server; `test/system-health-readings.test.ts` and `test/system-health-checks.test.ts` pass | The checks' next runs in production; the rest of the document; `last_verified` left as it was |
 | 2026-11-20 | The Activity log seal row against `readSeal` in `src/lib/health/readings.ts`, the check in `src/lib/health/catalog.ts` and `switchedOff` in `src/lib/jobs/control.ts`; the live `cron-control` row (`audit-seal` off) through the D1 connector; `test/system-health-readings.test.ts`, `test/system-health-checks.test.ts` and `test/cron-control-decide.test.ts` pass | The check's next daily run in production; the rest of the document; `last_verified` left as it was |
 | 2026-11-19 | The results row against `applyResults` (`SAMPLE_HOURS`) in `src/lib/health/state.ts` and `KEEP_DAYS`/`STRIP_DAYS` in `src/lib/dal/HealthResultsRepository.ts`, the owner's choice to cut D1 use; the live counts read through the Cloudflare D1 connector (`system_test_results` 19,388 rows, 582 to 606 a day on 15 to 18 November, 25 hourly checks of 24 rows a day each); `test/system-health-state.test.ts`, `test/system-health.test.ts` and `test/health-checks-job.test.ts` pass | The rest of the document; `last_verified` left as it was |
 | 2026-11-18 | The results row's retention in the data table against `src/workers/scheduled-health-checks.ts` and `HealthResultsRepository.prune`: every run now deletes what aged out (Sentry CF-ADMIN-2Z, three warnings at 03:00 UTC on 16 to 18 November, read 1348 and written 696 against 612 and 57); `test/health-checks-job.test.ts` and `test/jobs-budget.test.ts` pass | The rest of the document; `last_verified` left as it was |
