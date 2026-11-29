@@ -394,7 +394,7 @@ redraw it (`memo`), and the terminal fits its size at most once per animation fr
 - About: what the page does, where changes are allowed, what is always refused, the limits and
   the keyboard shortcuts.
 
-**CRM people** (since 2026-11-29, see [CRMS](CRMS.md#people-espocrm-and-odoo-since-2026-11-29))
+**CRM people** (since 2026-11-29, see [CRMS](CRMS.md#people-all-four-since-2026-11-29))
 
 - Main: a sideways row of tabs, one per trial CRM on the server (EspoCRM, Odoo, Twenty, Monica)
   and **Add to every CRM**. A CRM's tab lists who can sign in (login, admin, off, last sign-in)
