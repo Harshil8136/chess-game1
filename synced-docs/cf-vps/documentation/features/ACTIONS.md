@@ -189,7 +189,7 @@ absolute folders, each a small writable tmpfs, for an image that writes its run 
 read-only root, like Apache's `/run/apache2`) and `volumes_from` (another member of the group
 whose volumes it mounts at the same paths, for a worker or cron beside its app). A group may set
 `low_ports = true`, which lets its members listen on ports below 1024 without a capability (the
-pod's own `net.ipv4.ip_unprivileged_port_start=0`, inside its network namespace only).
+pod's own `net.ipv4.ip_unprivileged_port_start=0`, inside its network namespace only). A member may set `restart = "always"` (default `"on-failure"`) when its program exits 0 while it waits for another member, as EspoCRM's daemon does during the app's first install.
 
 `vps app rm <app>` keeps the app's data and manifest. `vps app rm <app> --purge --confirm <app>`
 (the CLI only, as root) first packs the manifest, its key files and `/srv/apps/<app>/` into
