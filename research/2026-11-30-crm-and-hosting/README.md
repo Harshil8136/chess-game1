@@ -13,6 +13,7 @@
 | Can Twenty run fully on Cloudflare's free plan? | No. It needs an always-on Node server, PostgreSQL and Redis | [02](02-twenty-staying-updatable.md#can-twenty-run-on-cloudflare) |
 | Should we build our own full custom CRM? | Not from scratch. Use Twenty now; if custom, build it as Oltrem modules | [03](03-oltrem-crm-feasibility.md) |
 | Can Oltrem sell CRM, Salesforce-like and Jira-like features on Cloudflare? | Yes for CRM, partly for Jira, no for all of Salesforce | [03](03-oltrem-crm-feasibility.md) |
+| Where should Oltrem start to match Salesforce, HubSpot, Jira and Twenty? | With an object engine (Records upgraded: relations, views, timeline, record access); six batches, about 415 to 595 hours, then email sync | [08](08-where-to-start.md) |
 | Which ONE stack: Cloudflare Free, Workers Paid or Oracle OCI? | Oltrem CRM: Cloudflare Free, moving a client to Paid only on a trigger. Twenty: Oracle OCI. AWS is not a cheaper fourth choice | [06](06-choose-one-stack.md) |
 | Oltrem with everything on top: what's the damage on Free and on Paid? | $0 per client up to about 30 staff on Free, $5 a month on Paid; 2,130 to 3,140 build hours; staff sign-in past 50 people is the one big extra cost | [07](07-oltrem-everything-free-vs-paid.md) |
 | Cloudflare Free vs Workers Paid ($5) vs a VPS: the numbers | Free fits small clients; $5 removes the CPU and database ceilings; a VPS runs ready-made apps like Twenty | [04](04-hosting-compared.md) |
@@ -43,6 +44,7 @@ flowchart LR
 | [05-oracle-oci-free-tier.md](05-oracle-oci-free-tier.md) | Oracle's Always Free compute today, its rules, and a second server |
 | [06-choose-one-stack.md](06-choose-one-stack.md) | The decision: which one stack under which conditions, and AWS's free tier if none fits |
 | [07-oltrem-everything-free-vs-paid.md](07-oltrem-everything-free-vs-paid.md) | Oltrem with every feature discussed: allowances, capacity, what each plan gets and drops, best cases, cost at scale, slide summary |
+| [08-where-to-start.md](08-where-to-start.md) | Where to start: what the best CRMs are built on, Records today, the engine's design, the first six batches, where Oltrem can win |
 
 ## How sure each kind of fact is
 
