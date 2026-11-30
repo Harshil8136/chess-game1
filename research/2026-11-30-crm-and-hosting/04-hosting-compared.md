@@ -2,7 +2,10 @@
 
 [Back to the index](README.md)
 
-**Recommendation: a hybrid.**
+> [!NOTE]
+> To pick **one** stack by conditions, see [06-choose-one-stack.md](06-choose-one-stack.md). This file holds the numbers behind that choice.
+
+**If mixing is allowed, a hybrid works best.**
 
 - Oltrem and every custom connector stay on Cloudflare, on the free plan per client account. Move a client to Workers Paid ($5 a month) only when that client outgrows it.
 - Off-the-shelf apps that need a real server (Twenty, Odoo, Postgres) live on the VPS, behind Cloudflare Tunnel and Zero Trust.

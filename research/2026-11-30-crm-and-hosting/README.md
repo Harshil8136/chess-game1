@@ -13,7 +13,8 @@
 | Can Twenty run fully on Cloudflare's free plan? | No. It needs an always-on Node server, PostgreSQL and Redis | [02](02-twenty-staying-updatable.md#can-twenty-run-on-cloudflare) |
 | Should we build our own full custom CRM? | Not from scratch. Use Twenty now; if custom, build it as Oltrem modules | [03](03-oltrem-crm-feasibility.md) |
 | Can Oltrem sell CRM, Salesforce-like and Jira-like features on Cloudflare? | Yes for CRM, partly for Jira, no for all of Salesforce | [03](03-oltrem-crm-feasibility.md) |
-| Cloudflare Free vs Workers Paid ($5) vs a VPS? | Free fits small clients; $5 removes the CPU and database ceilings; a VPS suits off-the-shelf apps like Twenty | [04](04-hosting-compared.md) |
+| Which ONE stack: Cloudflare Free, Workers Paid or Oracle OCI? | Oltrem CRM: Cloudflare Free, moving a client to Paid only on a trigger. Twenty: Oracle OCI. AWS is not a cheaper fourth choice | [06](06-choose-one-stack.md) |
+| Cloudflare Free vs Workers Paid ($5) vs a VPS: the numbers | Free fits small clients; $5 removes the CPU and database ceilings; a VPS runs ready-made apps like Twenty | [04](04-hosting-compared.md) |
 | Host everything on a VPS: what's the best way? | Containers per app, Cloudflare Tunnel and Access in front, backups to R2 | [04](04-hosting-compared.md#hosting-the-whole-thing-on-a-vps) |
 | Can we get a new free Oracle (OCI) server? | Not a second free account for the same person; the free compute is one 2 OCPU / 12 GB pool, already in use | [05](05-oracle-oci-free-tier.md) |
 
@@ -39,6 +40,7 @@ flowchart LR
 | [03-oltrem-crm-feasibility.md](03-oltrem-crm-feasibility.md) | What Oltrem has, the full CRM / Salesforce / Jira feature map, hours, phases, risks |
 | [04-hosting-compared.md](04-hosting-compared.md) | Cloudflare Free vs Workers Paid vs VPS: metrics, limits, pros and cons, what to accept and drop |
 | [05-oracle-oci-free-tier.md](05-oracle-oci-free-tier.md) | Oracle's Always Free compute today, its rules, and a second server |
+| [06-choose-one-stack.md](06-choose-one-stack.md) | The decision: which one stack under which conditions, and AWS's free tier if none fits |
 
 ## How sure each kind of fact is
 
