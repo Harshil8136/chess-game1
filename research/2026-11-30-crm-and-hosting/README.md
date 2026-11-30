@@ -1,0 +1,50 @@
+# CRM, Oltrem and hosting: research pack (30 Nov 2026)
+
+> [!NOTE]
+> This folder answers the questions asked on 29 and 30 November 2026 about the CRM trial, Twenty, a custom CRM inside Oltrem, and where to host it all. It is written by hand and lives outside `synced-docs/`, so no docs sync overwrites it. This repository is **public**, so these files hold no hostnames, account ids, client names or secrets.
+
+## The answers in one table
+
+| Question | Short answer | Read |
+| --- | --- | --- |
+| Did the CRM People tool change the CRMs' own code? | No. It is a separate helper next to each CRM, talking to it from the outside | [01](01-questions-and-answers.md#q4) |
+| Will updating a CRM to its developers' latest version break it? | No for the CRM. At worst one helper action fails until the helper is fixed | [01](01-questions-and-answers.md#q4) |
+| How do we keep Twenty updatable while adding custom code? | Never fork it; customise through settings, workflows, API and webhooks; staging copy first | [02](02-twenty-staying-updatable.md) |
+| Can Twenty run fully on Cloudflare's free plan? | No. It needs an always-on Node server, PostgreSQL and Redis | [02](02-twenty-staying-updatable.md#can-twenty-run-on-cloudflare) |
+| Should we build our own full custom CRM? | Not from scratch. Use Twenty now; if custom, build it as Oltrem modules | [03](03-oltrem-crm-feasibility.md) |
+| Can Oltrem sell CRM, Salesforce-like and Jira-like features on Cloudflare? | Yes for CRM, partly for Jira, no for all of Salesforce | [03](03-oltrem-crm-feasibility.md) |
+| Cloudflare Free vs Workers Paid ($5) vs a VPS? | Free fits small clients; $5 removes the CPU and database ceilings; a VPS suits off-the-shelf apps like Twenty | [04](04-hosting-compared.md) |
+| Host everything on a VPS: what's the best way? | Containers per app, Cloudflare Tunnel and Access in front, backups to R2 | [04](04-hosting-compared.md#hosting-the-whole-thing-on-a-vps) |
+| Can we get a new free Oracle (OCI) server? | Not a second free account for the same person; the free compute is one 2 OCPU / 12 GB pool, already in use | [05](05-oracle-oci-free-tier.md) |
+
+## How the pieces fit
+
+```mermaid
+flowchart LR
+    U[Staff and customers<br/>phone or computer] --> CF[Cloudflare edge<br/>DNS, WAF, Zero Trust Access]
+    CF --> OW[Oltrem portal<br/>one Worker per client<br/>D1, R2, Queues, Workflows]
+    CF --> T[Cloudflare Tunnel]
+    T --> VPS[VPS<br/>Twenty CRM + Postgres + Redis<br/>official image, unchanged]
+    OW -- public API and webhooks --> VPS
+    CW[Custom connectors<br/>Cloudflare Workers, free] -- public API --> VPS
+    VPS -- nightly backup --> R2[(R2 bucket<br/>10 GB free)]
+```
+
+## Files
+
+| File | What it covers |
+| --- | --- |
+| [01-questions-and-answers.md](01-questions-and-answers.md) | Every question asked, with the answer given and the reasoning |
+| [02-twenty-staying-updatable.md](02-twenty-staying-updatable.md) | How to customise Twenty and still take every update; why Twenty can't run on Cloudflare alone |
+| [03-oltrem-crm-feasibility.md](03-oltrem-crm-feasibility.md) | What Oltrem has, the full CRM / Salesforce / Jira feature map, hours, phases, risks |
+| [04-hosting-compared.md](04-hosting-compared.md) | Cloudflare Free vs Workers Paid vs VPS: metrics, limits, pros and cons, what to accept and drop |
+| [05-oracle-oci-free-tier.md](05-oracle-oci-free-tier.md) | Oracle's Always Free compute today, its rules, and a second server |
+
+## How sure each kind of fact is
+
+| Kind of fact | Source | Confidence |
+| --- | --- | --- |
+| Cloudflare and Oracle limits and prices | Their official pages, opened 30 Nov 2026 (linked in each file) | High; prices change, so recheck before quoting a client |
+| Oltrem's modules | The oltrem-admin repository, main on 28 Nov 2026 | High |
+| Hours and calendar time | Estimates from the feature list, not measured | Medium; use as a range |
+| Salesforce, HubSpot, Jira scope | General product knowledge; their pages were not opened | Medium |
