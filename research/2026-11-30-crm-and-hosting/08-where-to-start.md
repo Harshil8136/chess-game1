@@ -133,6 +133,8 @@ After these, follow the phases in [03](03-oltrem-crm-feasibility.md#4-hours-and-
 
 ## 8. Decisions only you can make
 
+The full list of choices, with options and a recommendation for each, is the decision register in [09](09-how-we-build-it.md#3-the-decision-register-batches-0-to-6).
+
 1. **Go ahead with batch 0**, including raising Oltrem's size budgets for the CRM modules.
 2. **Evolve Records into objects in place** (recommended), or build a separate CRM module beside it.
 3. **Which first client tests it beside Twenty.**
