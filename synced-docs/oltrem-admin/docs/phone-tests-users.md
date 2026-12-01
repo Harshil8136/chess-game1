@@ -19,8 +19,8 @@ From [record](../archive/records/2026-12-01-someone-leaves.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1135 | A person's Sessions page (not yours, not an Owner) | When they leave: file links, API keys, outside services, each "ends with the press" or "close by hand" |
-| P1136 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
+| P1143 | A person's Sessions page (not yours, not an Owner) | When they leave: file links, API keys, outside services, each "ends with the press" or "close by hand" |
+| P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
 
 From [record](../archive/records/2026-11-25-api-keys-management.md):
 

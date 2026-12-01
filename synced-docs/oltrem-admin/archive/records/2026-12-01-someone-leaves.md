@@ -26,5 +26,5 @@ Parts: `leaving` in the module contract (core-module), files (links end; an Owne
 links reach every location), iam (keys, listed), providers (connections, listed), the people page
 (screens).
 
-**Checked.** `pnpm verify` (summary in the commit); phone tests P1135-P1136. Not checked on a live
+**Checked.** `pnpm verify` (summary in the commit); phone tests P1143-P1144. Not checked on a live
 portal yet.

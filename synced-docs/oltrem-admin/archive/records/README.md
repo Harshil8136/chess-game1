@@ -158,7 +158,7 @@ The records since 16 November:
 | [PostHog's errors, events and visitors in an app's full view](2026-11-27-website-lists.md) | Errors by how often with their latest visit, every event against the days before, visitors never named with new and returning; P1055-P1058 |
 | [Needs you becomes a watcher](2026-11-28-needs-you-watcher.md) | each open alert one row with its fix (Check again, Back up now, Assign to me); a connection that stops working is an alert, emailed once, closed when it answers; P1080-P1083 |
 | [Sidebar pins and brand buttons](2026-11-28-sidebar-pins-and-brand-buttons.md) | any page pinned under Home by an Owner; `BrandButton` connects in the app's colours, Data's sign-in on its own; P1084-P1086 |
-| [Someone leaves in one press](2026-12-01-someone-leaves.md) | "They left" on a person's Sessions page: account off, file links end, keys and outside services listed to close by hand; P1135-P1136 |
+| [Someone leaves in one press](2026-12-01-someone-leaves.md) | "They left" on a person's Sessions page: account off, file links end, keys and outside services listed to close by hand; P1143-P1144 |
 | [Watched for you](2026-12-01-watched-for-you.md) | Reports' Services tab and the Monday email say what the portal found, fixed and still has open; P1133-P1134 |
 | [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host; each Worker's requests, errors and CPU against the days before; P1076-P1079 |
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
