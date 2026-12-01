@@ -199,5 +199,18 @@ From [record](../archive/records/2026-11-28-apps-apart.md):
 | P1087 | Reports, Website: tap Cloudflare's logo, then PostHog's | Each app alone with its name beside its logo; nothing of the other app's figures |
 | P1088 | On a computer, rest the pointer on a logo | Its full name |
 | P1089 | The same row in the dark theme | PostHog's black logo drawn light |
+
+From [record](../archive/records/2026-12-01-watched-for-you.md):
+
+| # | Open | You should see |
+|---|---|---|
 | P1133 | Reports, Services | "Watched for you": found, fixed, still open |
 | P1134 | Monday summary email | Opens with the same three lines |
+
+From [record](../archive/records/2026-12-01-website-steps-and-logo.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1135 | Reports, Website, PostHog | Its board headed by PostHog's logo, not a globe |
+| P1136 | Funnel, Change the steps, Save the steps | Back on PostHog's board with the new steps, whichever app is first |
+| P1137 | The same board as someone who may read Reports but not change Apps | The funnel without Pick or Change the steps |
