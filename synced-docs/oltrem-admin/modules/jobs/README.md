@@ -37,7 +37,8 @@ Vendor hold all three by their floors. Missing buttons are explained once, in wo
 | `/jobs/:id` | A card in its part's colour: status, part, schedule, why, **Run now**, **Check for work**, **Pause** or **Resume** (confirmed; Run now and Pause ask an optional Why, shown as "Why:"). Tabs (`?tab=`): **Overview** (next run counting down within the hour, last run and cost, runs, share through, last 24 hours, last failure, coming up, what it does), **Runs** (changes by hand and hours it ran), **Schedule** (next five runs, what it does idle, the pause, **Run soon**), **Access**, **About** (part, id, copy link) |
 
 Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Failing**, **Held back**
-(due while a free-plan budget is past its pause line), **Running**, **Sleeping** (idle), **Active**.
+(due while a free-plan budget is past its pause line), **Running**, **Late** (15 minutes
+past due, `LATE_AFTER_MS`; all late makes **Next tick** read **Stopped**), **Sleeping** (idle), **Active**.
 `src/words.ts` words every cell, and the tests pin each sentence.
 
 ## The routes
@@ -62,7 +63,8 @@ also reads the older `developer.job-run`, `.job-pause`, `.job-resume` rows.
 
 **Cost.** The list is one read of the scheduler's table and the switches; a job's page and History
 add one indexed audit read each; nothing is written by looking. **Health**: `jobs.runs` (lane
-`jobs`) warns for jobs whose last run failed and jobs paused by hand, skipping switched-off ones.
+`jobs`) warns for late jobs, jobs whose last run failed and jobs paused by hand, skipping
+switched-off ones.
 
 Not built: a throttle and a run whose log streams to the page; **Run now** answers once the run
 ends, within the free plan's CPU.

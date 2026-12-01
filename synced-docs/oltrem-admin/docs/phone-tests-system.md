@@ -20,22 +20,29 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 | # | Open | You should see |
 |---|---|---|
 | P960 | Admin, Scheduled jobs, on the phone and then a computer | One strip of four tiles at the top (Jobs, Last 24 hours, Next tick, Plan allowance), each with a coloured icon and a green or red line at its foot; Up next and Just ran in their own boxes; each job a row with a coloured pill and an arrow |
-| P961 | Tap anywhere on a job's row | The row lights up and the job opens in a panel from the right (the whole screen on a phone), the list still behind it; X, Escape or a tap outside closes it |
-| P965 | In the panel: its tabs, then Run now and confirm, then Open as a page | The tabs change inside the panel; after Run now a green note shows in the panel; Open as a page opens the job's full page |
+| P961 | Tap a job's row | It opens in a panel from the right (the whole screen on a phone), the list behind it; X, Escape or a tap outside closes it |
+| P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's green note shows there; Open as a page opens the full page |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-panel-polish.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P966 | On a computer, open a job, press J and K, then the arrows under its name; on the phone, open a job and swipe sideways inside the panel | J or the down arrow opens the next job, K or the up arrow the one before, the open job's row is tinted in the list; the panel never moves left or right, and its tabs stay at its top while it scrolls |
+| P966 | Open a job; press J and K, or the arrows under its name; swipe sideways in the panel | J opens the next job, K the one before, its row tinted; the panel never moves sideways; its tabs stay at its top |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-notes-and-pause-all.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P967 | Scheduled jobs: Pause all, pick 1 hour, write a reason, confirm; then Resume all | A green note says every running job is paused, Resume all shows how many; after Resume all every job is back and History lists each change with the reason in quotes |
-| P968 | Open a job, Run now with a reason; then Pause it with a reason | The reason shows under the change in Runs and in History; the paused job's card says "Why:" with it |
-| P969 | Watch Next tick on the Overview, and a job due within the hour | The seconds count down without a reload, and roll on to the next minute after 0 |
+| P967 | Pause all for 1 hour with a reason, then Resume all | A green note each time; History lists each change with the reason |
+| P968 | A job: Run now with a reason, then Pause with one | The reason shows in Runs and History; the paused card says "Why:" |
+| P969 | Watch Next tick, and a job due within the hour | Seconds count down without a reload and roll on after 0 |
+
+From [record](../archive/records/2026-12-01-scheduled-jobs-late-and-stopped.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1140 | Scheduled jobs, a normal day | No job Late; Next tick counts |
+| P1141 | A job 15 min past due | Late in red under Needs you; all late: Next tick reads Stopped |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 
