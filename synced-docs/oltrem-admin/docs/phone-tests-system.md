@@ -166,17 +166,24 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
 | P824 | Open an old link to /search | It lands on Home |
 | P825 | Files: search a folder for a word that is elsewhere, tap Search all of Files | The pop-up opens with the word already typed |
-| P841 | Alerts: look at a row before opening it | Severity and kind on top (CRITICAL · ACCOUNT ACCESS), the title, then Open or Resolved and Unassigned or Assigned to you; the time ends in your zone's short name (EST, IST) |
-| P842 | Open an alert | Observed activity and Recommended response; Timing, Ownership, Notifications, Classification with plain grey headings; times in your zone with its name; Technical details folded, and opened it gives the event fingerprint with a copy button and both times in UTC |
-| P843 | Open a sign-in from a new place alert | Recommended response says what to do if it was them and if it was not, with Open Users and Sign-in history links that open those pages |
-| P844 | Tap Resolve incident, pick Other and press Resolve with no words; then type a few words and Resolve | First: refused, asking for a few words. Then: resolved; under Resolved the row and its Ownership show "Other: your words" |
-| P845 | Write an internal note in the full-width box, Save note; then Remove note | The note shows with your name and time; removed, it is gone. An empty box cannot be saved |
-| P846 | Tick two alerts | A bar appears at the foot: Selected: 2, Assign selected to me, Resolve selected (asks why, optional), Clear selection; Clear selection unticks both and the bar goes |
-| P847 | Mute emails for this alert for 1 day; then Unmute | It reads Emails muted until (date and zone) with Unmute; unmuted, the 1, 7, 30 days track is back. Above the list: Email notifications, Quiet hours, Resolved alerts kept 90 days, Times shown in, Edit notification settings |
+| P841 | Alerts: look at a row | Severity · kind on top, the title, Open or Resolved and who it is assigned to; the time in your zone (EST) |
+| P842 | Open an alert | Observed activity, Recommended response, one band of facts in your zone; Technical details folded, with the fingerprint's copy button and UTC times |
+| P843 | Open a sign-in from a new place alert | What to do if it was them and if not, with Open Users and Sign-in history links |
+| P844 | Resolve incident, pick Other, Resolve with no words; then with words | First refused; then resolved, showing "Other: your words" |
+| P845 | Add a note, Save note; then Remove note | The note shows with your name and time; removed, it is gone; an empty box cannot be saved |
+| P846 | Tick two alerts | A bar at the foot: Selected: 2, Assign selected to me, Resolve selected, Clear selection (unticks both, bar goes) |
+| P847 | Mute emails for 1 day; then Unmute | Emails muted until (date, zone) with Unmute; then the 1, 7, 30 days track. Above the list: the notification settings row |
 | P848 | Open a page inside a section, such as a table in Data, and a page with figures, such as Home | Above the title one link with a back arrow (‹ Data), no lone chevron; every figure reads label then number (Open 3) |
 | P849 | On a computer, rest the pointer on the bell at the top right | A tooltip says Notifications, with how many are unread when some are; the count stays on the bell's corner |
-| P850 | Alerts on a phone and a computer: look at the tick boxes | Each box sits clear of the row's coloured edge, which runs down the whole row, open or closed |
-| P851 | Open a sign-in alert on a computer | It fits one screen: the two panels, the facts in one band of label and value, Technical details folded, the note one box beside Add note, and the action bar |
+| P850 | Alerts: look at the tick boxes | Each box is clear of the row's coloured edge |
+| P851 | Open a sign-in alert on a computer | It fits one screen: two panels, one band of facts, details folded, one note box, the action bar |
+
+From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P852 | Alerts on a phone: open an alert | The tick box is inside the row's head; the open alert uses the full width; the edge runs the full height |
+| P853 | Alerts on a phone: an open alert's mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
 
 From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
 
