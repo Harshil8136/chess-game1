@@ -11,7 +11,7 @@ on, Delete), then every app as a card under a sideways row of filters.
 | Spreadsheets | A list, a form's answers or the invoices in Google Sheets (created in the person's Drive with one-click) or Excel |
 | Automation | Each event starts a Zapier, Make or n8n flow |
 | Data | Where the data part is mounted and readable: its services, opening its `/data/connect/` pages; Supabase and Airtable sign in through the relay |
-| Analytics | PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Matomo or Fathom, by a read-only key or (PostHog, Google) by signing in; feeds the Analytics page |
+| Analytics | PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Matomo or Fathom, by a read-only key or (PostHog, Google, Cloudflare) by signing in; feeds the Analytics page |
 | Any other app | A pasted webhook link, its app worked out from the address (`src/detect.ts`); a link that cannot work (a retired Teams connector, a Slack Workflow link, n8n's test address) is refused with what to paste instead |
 
 A card not the person's to connect is greyed with "Ask an Owner". Each window has **Open <app>**,
@@ -24,5 +24,5 @@ person; calendar and spreadsheet links are this module's.
 | Part | Sections |
 |---|---|
 | [using-it](docs/using-it.md) | Using it; who may do what; a link; one-click sign-in; Supabase and Airtable for the data part |
-| [website-analytics](docs/website-analytics.md) | Website analytics; signing in with PostHog or Google |
+| [website-analytics](docs/website-analytics.md) | Website analytics; signing in with PostHog, Google or Cloudflare |
 | [page](docs/page.md) | The page; the logos; logging, tables, personal data, errors; not built yet; tests |

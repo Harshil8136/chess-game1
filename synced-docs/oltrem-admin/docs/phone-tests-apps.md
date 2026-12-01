@@ -117,6 +117,9 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1153 | Email settings (Mail), with the sign-in service updated | Continue with Resend above the card; on Resend's page approve; back here "Signed in to Resend", type the address, Connect: the steps pass with no key |
 | P1154 | Apps, Analytics, PostHog | A narrow window: title and close only, two tiles with a moving light, three pills; a press on a pill opens the three promises; Use a key instead at the foot's left, a solid Continue with PostHog on the right |
 | P1155 | Apps, Analytics, PostHog, then Use a key instead | The key's window opens; Back to one-press sign-in returns to the first |
+| P1156 | Apps, Analytics, Cloudflare Web Analytics (sign-in service updated) | The card says Continue with Cloudflare, then pick your site; the window's button says Continue with Cloudflare |
+| P1157 | Continue with Cloudflare, allow on Cloudflare's page | Back on the portal, "Signed in to Cloudflare Web Analytics" and your sites listed; Connect: the first check passes with no token made |
+| P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 

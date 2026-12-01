@@ -29,7 +29,8 @@ The routes below, held by whoever runs email, never make, list or touch a `data`
 `providers.manage` cannot replace a client's database, bucket or analytics app. Data guides ask
 for the smallest key (read-only where offered; Supabase's secret key passes row level security,
 which its recipe says). Supabase also takes an access token, Neon and Turso an `api` key, for
-usage. PostHog's and Google Analytics' key is optional: `SIGN_IN_FIELDS` names the secret fields a
+usage. PostHog's, Google Analytics' and Cloudflare Web Analytics' key is optional (Cloudflare's
+named `key` since 2026-12-01; an older connection keeps it as `token`): `SIGN_IN_FIELDS` names the secret fields a
 sign-in fills, never typed in a form and refused when posted. Resend signs in too (2026-12-01):
 its fields marked `signIn` (token, refresh, expires, client) are left off every form, a sign-in's
 `token` stands in for its key in the auth and in the required-field check, and `open` renews the

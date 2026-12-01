@@ -2,7 +2,7 @@
 title: "@oltrem/relay: the services, its secrets, the seal key, setting it up, tests"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-01
 sources: [packages/relay/src/index.ts, providers.ts, wrangler.jsonc, scripts]
 ---
 
@@ -25,6 +25,7 @@ go back, each with the start it must have.
 | Airtable | `data.records:read schema.bases:read`, PKCE, id alone (no secret) | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
 | PostHog | `project:read query:read session_recording:read` (recordings since 2026-11-27, for the portal's player, optional in the client document so a declined or newly added scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens and lifetime; renewed through `/renew/google-analytics` |
+| Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself (2026-12-01) |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself (2026-12-01) |
 
 A new service is one entry with its secrets (and their rows in `tokens.registry.json`), or none for
@@ -36,7 +37,7 @@ relay logs the error and up to 200 characters of `error_description`, never the 
 
 | Flag or case | What it does |
 |---|---|
-| `cimd` (PostHog) | A Client ID Metadata Document at `https://<relay>/client/<id>`: the id, the name "Oltrem", the one way back `https://<relay>/back/<id>`, `token_endpoint_auth_method: none`, the scopes under `com.posthog`, kept an hour; nothing set up at PostHog |
+| `cimd` (PostHog, Resend, Cloudflare) | A Client ID Metadata Document at `https://<relay>/client/<id>`: the id, the name "Oltrem", the one way back `https://<relay>/back/<id>`, `token_endpoint_auth_method: none`, the scopes under `com.posthog`, kept an hour; nothing set up at PostHog |
 | `relayRenews` (Supabase, Google Analytics) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. A service refusal (400, 401) is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service refused |
 | `keepsRefresh` (Google Analytics) | Google answers a renewal without a refresh token, so the one given is handed back; for Supabase, which spends it, that is a failure |
 | No `clientSecret` (Airtable) | The code exchanged with the id and PKCE verifier, no Basic header; the verifier made from the seal key, so it is kept nowhere |

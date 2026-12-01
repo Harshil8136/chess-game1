@@ -2,8 +2,8 @@
 title: "@oltrem/connect: website analytics"
 status: living
 owner: vendor
-last_verified: 2026-11-27
-sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts]
+last_verified: 2026-12-01
+sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts, mcp.ts]
 ---
 
 # @oltrem/connect: website analytics
@@ -130,12 +130,21 @@ Apps page stays inside its 10 queries. Home's Needs you (a module part) lists fa
 connections, "PostHog stopped answering", for `connect.analytics.manage`. The registry audits
 `providers.create`, `.probe`, `.credential`, `.remove`.
 
-## Signing in with PostHog or Google Analytics
+## Signing in with PostHog, Google Analytics or Cloudflare
 
-Through the same relay (entries `posthog`, `google-analytics`), the key in its own window ("Use a
-key instead"). PostHog needs no app registered (its client id is the relay's `/client/posthog`), so
-the portal renews itself; Google reuses the Vendor's app with offline access, renewed through the
-relay's `/renew/google-analytics`, which adds the secret.
+Through the same relay (entries `posthog`, `google-analytics`, `cloudflare`), the key in its own
+window ("Use a key instead"). PostHog needs no app registered (its client id is the relay's
+`/client/posthog`), so the portal renews itself; Google reuses the Vendor's app with offline access,
+renewed through the relay's `/renew/google-analytics`, which adds the secret.
+
+**Cloudflare (2026-12-01)** signs in to Cloudflare's own MCP server (`mcp.cloudflare.com`) with
+the relay's `/client/cloudflare`, so no app is registered or made public. Its token opens that
+server, not the API: every question goes through the server's `execute` tool as one
+`cloudflare.request({method, path, query, body})` the portal builds from data, never typed text
+(`src/mcp.ts`). The sites are each account's Web Analytics sites (up to 4 accounts); the reader
+asks the same GraphQL and `/zones` through it, and renews at `mcp.cloudflare.com/token` with the
+client id. A connection with a key (or an older one whose key is kept as `token`) reads the API as
+before.
 
 1. **Continue with <app>** posts `/connect/start`; the person allows read-only access.
 2. **The sites.** The portal checks the tokens (a lifetime past a day, such as the 7 days PostHog

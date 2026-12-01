@@ -38,7 +38,7 @@ to know Resend.
 | Google Analytics, Supabase, Airtable | one press (relay) | Vendor's one-time app |
 | PostHog | one press, no app | nothing |
 | Resend | one press, no app (batch 3) | |
-| Cloudflare Web Analytics | ready-made token form | |
+| Cloudflare Web Analytics | one press, no app (batch 5), or a ready-made token form | |
 | Teams, Google Chat, Zapier, Make, n8n | paste a link (no sign-in exists) | |
 | Plausible, Umami, Fathom, Matomo | a key, link to the key page | no sign-in offered |
 | Turso, Neon, Upstash, storage, other email | a key, link to the key page | sign-in for approved partners only |
@@ -49,4 +49,9 @@ along; heading and one line under it; three pills (Official sign-in, the access,
 that open the three promises; the key at the foot's left end, Cancel, one solid button with the
 logo in one colour. The Vendor's warning is gone: the checklist reads "Optional" and stays folded.
 
-**Checked.** `pnpm verify` (summary in the commit); phone tests P1150-P1155.
+**Then (batch 5): Continue with Cloudflare.** Cloudflare Web Analytics signs in to Cloudflare's own
+MCP server with the relay's client document, so the Vendor registers nothing and makes nothing
+public. The portal lists each account's sites, and asks every question through the server's
+`execute` tool as one call built from data. The relay must be deployed again to know Cloudflare.
+
+**Checked.** `pnpm verify` (summary in the commit); phone tests P1150-P1158.
