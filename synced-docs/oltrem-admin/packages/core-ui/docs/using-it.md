@@ -38,6 +38,6 @@ page), so a caller never passes a class that fights a primitive's; looks are `cv
 On Node: every primitive rendered with `preact-render-to-string` and read back (roles, ids,
 command attributes, button order, cards and table); the theme compiled with Tailwind's Node API
 (semantic utilities exist, defaults do not); every text-on-colour contrast in light and dark; the
-widgets rendered closed (no inline style, roles, hidden values, locale dates); the Email pieces
+Email pieces
 (`test/mail.test.tsx`); the charts (`test/charts.test.tsx`: scale, moves and colours, the dashed
 period, five shades, shares, no style attribute).

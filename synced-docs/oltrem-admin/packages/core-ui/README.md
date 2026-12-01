@@ -10,5 +10,5 @@ comes in through its variables, never a rebuild.
 |---|---|
 | [tokens](docs/tokens.md) | The tokens; motion |
 | [primitives](docs/primitives.md) | The primitives; page blocks, chips and toasts, the toolbar, the classes the screens wear |
-| [console-pieces](docs/console-pieces.md) | The console pieces and charts; daisyUI; the Email pieces; the three widgets |
+| [console-pieces](docs/console-pieces.md) | The console pieces and charts; daisyUI; the Email pieces |
 | [using-it](docs/using-it.md) | Using it; tests |

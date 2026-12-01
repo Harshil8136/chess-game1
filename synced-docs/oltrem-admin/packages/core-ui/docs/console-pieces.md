@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/core-ui: console pieces, charts, daisyUI, the Email pieces, the three widgets"
+title: "@oltrem/core-ui: console pieces, charts, daisyUI, the Email pieces"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [packages/core-ui/src/console.tsx, charts.tsx, mail.tsx, widgets, theme.css]
+sources: [packages/core-ui/src/console.tsx, charts.tsx, mail.tsx, theme.css]
 ---
 
-# @oltrem/core-ui: console pieces, charts, daisyUI, the Email pieces, the three widgets
+# @oltrem/core-ui: console pieces, charts, daisyUI, the Email pieces
 
 > Part of [the @oltrem/core-ui README](../README.md).
 
@@ -66,18 +66,6 @@ piece never takes a daisyUI name (`hero`, `fab`, `filter`).
 | `ProblemCard` | What stops the work and the one thing to do; an alert only with `tone="danger"` |
 | `SaveBar` | Save and Discard for a form by id, rising once it changes |
 | `UndoToast` | What a change did, with Undo as its own form, inside `Toasts` |
-
-## The three widgets
-
-Zag.js state machines through `@zag-js/preact`, for what native elements cannot do well. The kit
-owns markup and look; the machine owns keyboard, focus and announcements. Each is a Preact island
-rendered closed, so the HTML has no inline style; the popup mounts only while open.
-
-| Widget | Rules it keeps |
-|---|---|
-| `Combobox` | A filtered list (`multiple` allowed); one hidden input per value, never the typed text; filters by label, case-insensitive; no clear button when required; words `triggerLabel`, `clearLabel`, `emptyLabel` |
-| `Menu` | Commands with submenus, a link when it has `href`; destructive last; typeahead and arrows; `label` names trigger and menu |
-| `DateRange` | Two typed dates and one calendar; quick ranges as chips; the form gets `<name>_start` and `<name>_end` as ISO dates; 44 px cells; locale week and names; `min`, `max`; `words` (`open`, `previous`, `next`, `clear`, `chooseMonth`, `chooseYear`) |
 
 Not built yet: the primitives gallery page, and axe, 390 px screenshots and a CSP smoke test.
 Every page's names, labels and viewport are checked on each verify.
