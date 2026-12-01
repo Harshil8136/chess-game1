@@ -173,6 +173,14 @@ From [record](../archive/records/2026-10-27-files-shared-with-customers.md):
 |---|---|---|
 | P26 | A customer's account, Files | the files shared with them open |
 
+### Website forms
+
+From [record](../archive/records/2026-12-01-sturdier-and-lighter.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1156 | A form's public address on a phone set to dark, send it | the thank-you page is dark, its text and link easy to read |
+
 ## Passed
 
 None yet. A line moves here with the date it passed and the phone it was run on.

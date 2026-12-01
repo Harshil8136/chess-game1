@@ -33,34 +33,12 @@ sources: [<commits>]
 Detail (routes, tables, numbers) goes in the document that owns it, not here. Add one row below.
 
 Earlier months: [October 2026](2026-10.md), the 118 records from the first commit to 31 October;
-[November 2026](2026-11.md), its records from the 1st to the 15th so far.
+[November 2026](2026-11.md), its records from the 1st to the 22nd so far.
 
-The records since 16 November:
+The records since 23 November:
 
 | Record | What it tells |
 |---|---|
-| [What did not land is sent again](2026-11-17-outbox-replay.md) | the outbox replay wired to a job, with an end; queue retries wait; two events an invocation |
-| [Four left items finished](2026-11-20-left-items-finished.md) | own request in For you; Alerts buttons; company clock; autoUpdate kept; P295-P298 |
-| [Security and access](2026-11-20-security-and-access.md) | company pages for the company alone; ended sign-ins stay ended; bodies read to their cap; time limits; P299-P301 |
-| [The full codebase review](2026-11-20-codebase-review.md) | the master audit, five batches, measurements, lines, proposals for a yes, directions to expand; P302-P307 |
-| [Safer and calmer](2026-11-21-safer-and-calmer.md) | sign-in alerts, Signed in today, file kinds and room, passcodes on links, the jobs' last day, What changed, read and unread, Service status; four extras off; P310-P320 |
-| [A fuller audit log](2026-11-22-audit-log-fuller.md) | from where on every row; To what by name; from → to; Needs you for whoever looks after access; P321-P324 |
-| [Connect apps](2026-11-22-connect-apps.md) | chat alerts to Slack, Teams, Discord, Google Chat; a calendar link; live spreadsheet links; Make, Zapier, n8n; the services' logos; P325-P331 |
-| [A frame that never moves](2026-11-22-smooth-phone-frame.md) | tabs keep their place, buttons under the tabs, one quick fade, solid bars, a small title, no page wider than the phone; P332-P336 |
-| [A lighter database and a health watch](2026-11-22-lighter-database.md) | audit log 90 days in D1, older days in the bucket; finished sends, ended sign-ins, old records removed; no compile rows; email services probed hourly; web addresses to watch; P348-P353 |
-| [Calm and modern](2026-11-22-calm-and-modern.md) | a plain page, flat buttons, quiet chips, status as a dot, plain figures, a set's buttons under its tabs; later the head on the page, compact head buttons, a faint Aurora; P337-P340, P359-P360 |
-| [Starting setup and imports](2026-11-22-starting-setup-and-imports.md) | Set up for your business in one press; customers from a spreadsheet; invitations from a file; the Monday summary, off at first; migration 0074; P341-P347 |
-| [Five groups and plain names](2026-11-22-five-groups-and-names.md) | Customers, Work, Team, Email, Admin; Lists, Features, Campaigns, Reports, Status, Apps, Email services; same addresses; P354-P358 |
-| [Each section's own Settings tab](2026-11-22-section-settings.md) | a Settings tab last in each section's row, options on top, setup pages under it; the Settings page keeps the company-wide; Email's setups as one; Users and access in four tabs and Settings; My access from the account menu; P361-P368 |
-| [The portal's mail in the main inbox](2026-11-22-main-inbox-step.md) | why Gmail files notices under Updates; the Gmail filter file, the contact card and a test on Notifications; sign-in notices, invitations and alerts point to it; P400-P405 |
-| [Permissions anyone can follow](2026-11-22-permissions.md) | levels None, View, Edit, Manage; Admin, Member and Viewer; one Permissions page with Inherit, Allow or Deny and a confirmed Deny; a role's rank; one count; permission names `area.thing.verb`; Policy JSON to read, copy and import; P369-P375 |
-| [The Apps page and one-click connect](2026-11-22-apps-page-and-one-click-connect.md) | one catalogue with Connected on top; Slack, Discord and Google Sheets in one press through the Vendor's connect relay; Any other app worked out from its link; a calendar link for each app; the seven reviews' fixes; P376-P385 |
-| [Connected data: the Data pages](2026-11-22-connected-data-pages.md) | one paste box or a card per service; a database's tables and rows on a phone; reads held at the company, in the Manage level; a key never shown back; P386-P393 |
-| [Sign in with Supabase](2026-11-22-supabase-one-click.md) | Supabase through the connect relay: the project and its secret key read there, a project picker, "Connect <project>?" before anything is saved; P394-P398 |
-| [Database checks, Rename and one connection per database](2026-11-22-database-checks-and-rename.md) | an hourly check of each database, off until switched on, with Home's Databases line; Rename; a table opened by its name past the 500 listed; Connect pressed twice opens the one already there; P425-P429 |
-| [Sign in with Airtable](2026-11-22-airtable-sign-in.md) | Airtable's card signs in on Airtable's own page, the bases picked there, "Connect Airtable?" confirmed; the relay's fifth service, a public integration, so each portal renews its own tokens; P430-P434 |
-| [First run and Home](2026-11-22-first-run-and-home.md) | "What kind of business do you run?" on Home, "Which of these do you use?" on Set up for your business, picks saved with what each needs; Same access as on the Invite page; every Home line to the exact tab, opened by a test; P410-P415 |
-| [Email settings, Compose and the role editor](2026-11-22-email-settings-compose-role-editor.md) | a gear and a Settings row to Email settings; Compose like Gmail (Send with Schedule send, one More); Inherit, Allow and Deny fixed; permission names with Copy on every row; Policy JSON a tab on a role and a user; a role's page in three tabs, one list; P416-P421 |
 | [Hidden and masked columns on a connected database](2026-11-23-connected-data-hidden-columns.md) | `data.hidden.read`; a manager hides or masks each column per table, kept as the connection's `columns` option; left out or masked on every page, never searched, sorted or changed; P460-P462 |
 | [A locked page layout, the user page remade, Policy JSON you can edit](2026-11-23-locked-layout-user-page-policy-editor.md) | page anatomy rules; a user's overview as 1 Roles, 2 their own Allow and Deny, 3 what they can do (one list); editable Policy JSON with Check and Save; the line under the portal's name; P455-P459 |
 | [The access pages checked against the locked layout](2026-11-24-access-pages-review.md) | a role titled by its name, Assigned to in cards, only the picks the portal saves, a phone's Permissions shorter; the gaps found and the next phases |
@@ -130,7 +108,6 @@ The records since 16 November:
 | [Reports: an Email tab, from Email and Campaigns](2026-11-26-reports-email.md) | Email's sent, delivered, opened, bounced, refused, each integration and the addresses that bounce most; Campaigns' people mailed, opens, clicks and each campaign; P981-P983 |
 | [Reports: a Services tab](2026-11-26-reports-services.md) | storage against its room, webhooks and chat apps, automations, each connection's last check and allowance; P984-P987 |
 | [Reports: smarter readings](2026-11-26-reports-smarter.md) | the trend marks campaigns, invoices and new versions; an unusual day in words and, with the Unusual days extra, on Alerts; money and visitors in the Monday summary; Custom days; migration 0103; P988-P989, P1000-P1002 |
-| [Verification log, 22 November](2026-11-22-verification-log.md) | the log's rows of that day, moved when it reached its size |
 | [Verification log, 23 November](2026-11-23-verification-log.md) | the log's rows of that day, moved when it reached its size |
 | [Verification log, 24 November](2026-11-24-verification-log.md) | the log's rows of that day, moved when it reached its size |
 | [Verification log, 25 and 26 November](2026-11-25-to-26-verification-log.md) | the log's last rows, moved when it was retired |
@@ -172,3 +149,4 @@ The records since 16 November:
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
 | [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | the Vendor told at the top which apps lack sign-in, checklist kept open; Cloudflare token form pre-ticked; every integration's quickest way; P1150-P1151 |
 | [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |
+| [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1156 |
