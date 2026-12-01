@@ -17,6 +17,12 @@ sat folded at the foot of Apps once PostHog (no setup) was ready.
 with a way to the checklist, which stays open while any app is not ready. Cloudflare Web Analytics'
 key step opens Cloudflare's token form with its three read permissions already ticked.
 
+**Then (batch 2, the owner: "not at all modern, smooth and good looking").** Every sign-in
+window opens on the portal and the app joined by a moving line in the app's colour, "Connect X in
+one press", three promises (you sign in on X's own page and the portal never sees your password;
+what it may read or post; it stays connected and disconnects any time), and "Use a key instead"
+as a small link under them. The app's own button stays in the window's foot.
+
 **Audit: the quickest way each integration offers today.**
 
 | Integration | Quickest way | Waiting on |
@@ -30,4 +36,4 @@ key step opens Cloudflare's token form with its three read permissions already t
 | Plausible, Umami, Fathom, Matomo | a key, link to the key page | no sign-in offered |
 | Turso, Neon, Upstash, storage, other email | a key, link to the key page | sign-in for approved partners only |
 
-**Checked.** `pnpm verify` (summary in the commit); phone tests P1150-P1151.
+**Checked.** `pnpm verify` (summary in the commit); phone tests P1150-P1152.
