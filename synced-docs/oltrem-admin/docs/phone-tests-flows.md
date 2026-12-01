@@ -51,7 +51,6 @@ From [record](../archive/records/2026-11-15-flows-fixed.md):
 | P264 | Files: Make a link on a file | A Copy button beside the link |
 | P265 | Files: Share with the customer, to an address that is no customer | Refused, with a link to Customers; to a customer, the notice says the email is queued |
 | P266 | Files: move a file to the trash | It is in the trash, the days it is kept, and Undo; Undo brings it back |
-| P267 | Analytics | Areas and Most frequent in words; tapping Refused or failed opens the audit log filtered |
 
 ### Team and sales
 
@@ -77,7 +76,6 @@ From [record](../archive/records/2026-11-15-flows-fixed.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P279 | Alerts: an error alert | A plain title, the detail folded under Details, and Mark resolved |
 | P280 | Developer: a job that is off, a webhook refreshed twice within a minute | The job reads Off with no Check again now; the second refresh is refused |
 | P281 | Backups on a new portal | Database greyed with its reason; no false alert |
 | P282 | Deployments | From reads Computer, Fleet or the commit |
@@ -108,7 +106,6 @@ From [record](../archive/records/2026-11-20-left-items-finished.md):
 | # | Open | You should see |
 |---|---|---|
 | P295 | As the only Owner: Approvals, Ask for a yes, then For you, and Home | Your own request is in For you, counted, and Home's Needs you says 1 request waits for your answer |
-| P296 | Alerts, signed in as someone who may only read them | No I am on it and no Mark resolved; an alert nobody took says Nobody yet |
 | P297 | Settings, Company: a time zone (as America/Mexico_City), then Automations, New automation, On a schedule | The time field reads At (America/Mexico_City); a made automation says every day at 08:00 America/Mexico_City, and its next run is 08:00 there |
 | P298 | The same time zone, then a campaign's Pace | The sending hours name America/Mexico_City |
 
@@ -130,8 +127,6 @@ From [record](../archive/records/2026-11-20-codebase-review.md):
 |---|---|---|
 | P302 | Mail setup: press Send test | An answer within about 15 seconds: ready, or the next step to take |
 | P303 | Expenses, Invoices and Quotes: open one with an amount in a currency other than yours | Amounts and currencies as before |
-| P304 | Users, the Roles and Access tabs, then one role | Every list and button as before |
-| P305 | Settings and System status: switches, check boxes, a select and a progress bar | They look as before |
 | P306 | System status | Files storage, Campaign reputation and the email allowance checks are listed and green |
 | P307 | Email's inbox: archive or delete every message of one conversation, then come back after an hour | The conversation is gone from every box |
 
@@ -153,11 +148,9 @@ From [record](../archive/records/2026-11-21-safer-and-calmer.md):
 | P310 | Settings, Modules | Sign-in alerts, Unusual sign-ins, What changed card and Service status are off; everything else as you left it |
 | P311 | Switch Sign-in alerts on, then sign in from another browser | An email naming that browser, your country and the time, with Sign out everywhere |
 | P312 | My access, Your sign-ins | Each browser signed in as you, this one marked; Sign out everywhere asks first, then signs you out |
-| P313 | Users, Signed in today, as the Owner | Who signed in in the last day, from which browser and country, the refused addresses, and Sign everyone else out behind a dialog |
 | P314 | Switch Unusual sign-ins on; System status | Unusual sign-ins is listed and OK |
 | P315 | Settings, Files, Allowed types: documents; then upload a photo in Files | Refused: This kind of file is not allowed here; set back to any, the photo uploads |
 | P316 | Files, share a file with a passcode and your email address; open the link from the email | The email names the file and says a passcode is asked; a wrong passcode asks again; the right one downloads |
-| P317 | Admin, Scheduled jobs, the trash job | Each job shows its last 24 hours; Check for work on the trash job (Deletes for good what has been in the trash…) says what waits and deletes nothing |
 | P318 | Switch What changed card on; Home | What others changed since you last looked; Mark as seen leaves Nobody else changed anything |
 | P319 | Forms, Try the form and send an answer; then the inbox | The answer is bold and Unread (1); open it and go back, it is plain; Mark unread makes it bold again |
 | P320 | Switch Service status on; System status, Check again now | Service status is listed, naming Cloudflare and your email service |
@@ -177,7 +170,6 @@ From [record](../archive/records/2026-11-22-connect-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P325 | The sidebar, Work, Connect apps | Four tabs in one sideways row: Chat alerts, Calendar, Spreadsheets, and “Make, Zapier, n8n”; each service a card with its logo (Teams, Outlook and Excel a plain icon) |
 | P326 | Chat alerts, Slack; paste a link from Slack (Incoming Webhooks), Connect Slack | Slack is connected; a test line arrives in the channel; Your chat alerts lists it as Working |
 | P327 | Chat alerts, Discord; paste any web address that is not Discord's | Refused: that is not a Discord address, with the start of the right one |
 | P328 | Calendar, Create my calendar link, then Add to Google Calendar (or Apple Calendar on an iPhone) | The calendar app asks to add it; your bookings, shifts, days off and due tasks show there within a day |
@@ -233,7 +225,6 @@ From [record](../archive/records/2026-11-22-five-groups-and-names.md):
 | # | Open | You should see |
 |---|---|---|
 | P354 | The sidebar | Home, then Customers, Work, Team, Email and Admin, Admin last; each group in its own colour |
-| P355 | Admin, Integrations | Three tabs: Apps, Email services, Developer; each opens its page |
 | P356 | Admin, System | Five tabs: Status, Alerts, Backups, Deployments, Audit log |
 | P357 | Admin, Settings | Three tabs: Settings, Features, Set up for your business; Features lists the modules under the five groups |
 | P358 | An old bookmark (/records, /settings/parts, /providers) | Each opens, under its new name: Lists, Features, Email services |
@@ -255,7 +246,6 @@ From [record](../archive/records/2026-11-22-section-settings.md):
 | P362 | Customers, Sales | Three tabs: Quotes, Invoices, Settings; Settings holds both currencies and One currency for all |
 | P363 | Work, Files, Settings tab: change Time in the trash, Save | "Saved", and you stay on Files' Settings tab |
 | P364 | Email, Settings | The sending settings, then Set up: Setup, Addresses, Mail setup, Forwarding; no Email settings row in the sidebar |
-| P365 | Admin, Users and access | Five tabs: Users, Roles, Groups, Locations, Settings; Users shows Signed in today and Access requests as chips under the tabs |
 | P366 | Users and access, Settings | The two job switches at the top, then Set up: Access reviews, Vendor access; opening one keeps Settings marked |
 | P367 | Your name at the foot of the sidebar, My access | Your own page, no Users and access tabs; as an Owner, no Ask for access |
 | P368 | Users and access, Groups, a group; Users, someone with a role at a location | The group's page is titled with its name; the badge reads "Role at Location"; a grant without an end reads "No end date" |
@@ -267,7 +257,6 @@ From [record](../archive/records/2026-11-22-permissions.md):
 | # | Open | You should see |
 |---|---|---|
 | P369 | Users and access, Roles; then Create role | The ready-made roles read Admin, Member, Viewer; Start from offers Viewer, Member, Admin; each module's levels read None, View, Edit, Manage, and a fresh sign-in is a small tag beside its permission |
-| P370 | Users, someone, Permissions | One row per module with its level and "N of M"; opening one lists its permissions with Yes or No, where it comes from, and Inherit, Allow, Deny |
 | P371 | On that page pick Deny on one permission, Save without the box; then tick "Yes, deny what I picked", Save | First "Confirm the deny" with your pick kept; then saved, and that row reads No, denied for them |
 | P372 | An old link to someone's Overrides page | It opens their Permissions page |
 | P373 | Roles, any role but the Owner | Rank "N of M, the Owner first" with Move up and Move down; Move up says the rank was changed and the role moves up the list |

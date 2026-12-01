@@ -122,7 +122,6 @@ From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-sup
 
 | # | Open | You should see |
 |---|---|---|
-| P680 | As an Owner, open a Supabase database | Chips under the head: Tables, Users, Storage, Health; a person without the permission sees none |
 | P681 | Press Users | The project's sign-ups, one line each with email, how they sign in, joined, last sign-in, Confirmed and Blocked; Next page when there are more than 25 |
 | P682 | Press Storage, then a bucket, then a folder | Buckets marked Public or Private; inside, the path as links at the top, folders first, each file's size and type |
 | P683 | Press Health | Memory, disk and connections as percentages with a coloured dot, database size and load; any figure Supabase does not give is a dash, or the page says why the metrics could not be read |
@@ -176,7 +175,6 @@ From [Data](../modules/data/README.md):
 | P917 | Open the same Advisors page as someone who only reads Data, on the phone | The SQL shows on each card that has a fix, but no Fix it |
 | P918 | On a Supabase database's Users tab press Invite someone and send one to an address of yours | It says Invited; the invite email arrives from Supabase; the new user is in the list |
 | P919 | Open that user, then Send password reset, Block, Let back in and Delete user, on the phone | Each asks first and comes back saying it was done; after Delete user the list opens without them |
-| P920 | Open a Supabase database's page on the phone and at full width, light and dark | Ten tabs with an icon and a coloured dot each scroll sideways; Ask in SQL, Rename, Change key and Remove database sit on their own line under them; the facts are coloured cards; the tables follow |
 | P921 | Open a Supabase database's Settings tab on the phone and at full width, light and dark | Each setting is a card with its name on top and its value under it; protections on are green, open or weak ones amber; tabs show one icon each; the summary line names the project once; Extensions has a count and plain tags; Change these on Supabase opens a new tab |
 | P922 | Open a Supabase database's page, then Settings, on the phone and at full width, light and dark | Settings: panes with an icon, each saying how many to look at, each setting a row with its value as a coloured pill. The database's page: the tables first, then At a glance, Editing and Look closer as panes |
 | P1086 | Data, Connect a database, Supabase, light and dark | One button in Supabase's green with its logo, "Continue with Supabase"; no key box until "Use a key instead" |

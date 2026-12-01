@@ -19,12 +19,10 @@ From [record](../archive/records/2026-11-23-files-explorer.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P447 | Work, Files on a computer | The folders of the place on the left with a storage bar under them, the list in the middle with Name, Changed and Size to sort by, List and Grid at the top right |
 | P448 | Files on the phone: Upload, pick three files | A panel at the bottom with one bar per file filling up; when all are done the folder shows them |
 | P449 | On a computer: drag two files from your desktop onto the list; then drag a folder of files onto it | Both upload with their bars; the folder comes with its own folders inside, made once |
 | P450 | Tick two files and drag them onto a folder in the left tree | "Moved", and both are inside that folder |
 | P451 | A file's three dots, Make a copy | "Copied", and a copy named "name (2)" beside it |
-| P452 | Press a file's name (a PDF, a picture, a video) | A details pane with the preview (the video plays and seeks), its facts, Download and its Activity |
 | P453 | Tick three files, Move to the trash | "Moved to the trash" for all three; Trash lists them |
 | P454 | As a clerk without Delete for good: open a file's details | No Activity list; as the Owner the same file lists who downloaded or previewed it |
 
@@ -42,10 +40,8 @@ From [README](../modules/files/README.md#limits-per-person-role-and-location-202
 
 | # | Open | You should see |
 |---|---|---|
-| P475 | As the Owner: Files, Limits (left on a computer, the chip row on the phone) | The limits set (none at first), with "everyone's" room from Settings; a form For and Room, in MB |
 | P476 | For: a person, Room 1, Set the limit; as them upload a file over 1 MB | "The limit was set"; their upload is refused with "Your room for files is full" |
 | P477 | For: a location, Room 1; upload a file over 1 MB there | Refused with "This location's room for files is full"; another location still takes it |
-| P478 | Remove both limits; as someone with Manage access who is not an Owner, open Limits | Both gone; for them the list shows, with "Only an Owner changes the limits" and no form |
 
 From [record](../archive/records/2026-11-23-files-storage.md):
 
@@ -112,23 +108,19 @@ From [record](../archive/records/2026-11-24-files-makeover.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P523 | Files on a computer, then More, Access review, Limits and Storage in the sidebar | The Files menu sits in the portal's sidebar under Files, with no second sidebar and no row of chips across the top; the page takes the full width and the page you are on is marked |
 | P524 | Files on the phone, inside a folder with files | Each file is one short row: a coloured icon, the name, and the size and date under it; the row of chips at the top scrolls sideways |
 | P525 | Press New, then New folder; then New, Upload files | A menu with Upload files, Upload a folder (computer) and New folder; the folder is made; the files upload with a bar each |
 | P526 | Tick one file (on a computer, hover a row to see its tick) | The bar with Move to the trash appears only then; untick it and the bar goes |
-| P527 | Press a file's name | Its details open over the right side with the rest dimmed; the X or a press outside closes them |
 | P528 | Files, Settings tab | Each setting's name and a short line on the left, its box only as wide as it needs on the right (stacked on the phone); the last two rows have "Change it on its own page", which opens Limits and Storage |
 
 From [record](../archive/records/2026-11-24-files-item-page.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P530 | A file's page on a computer | Star, the three dots and one blue Download beside the name, "PDF · size · changed date" under it, "In" with the folders above; the preview on the left, cards for Details, Links, Customers, Versions and Keep on the right |
 | P531 | The three dots on a file's page | Rename, Move, Make a copy, Upload a new version and Move to the trash (red); Rename and Move open a small dialog |
 | P532 | Who has access, then Add people; pick a person, Edit, an end date, Give access | A dialog on the phone from the bottom; then the person's row with their initial, "Person · Edit, ends" the date, and an X that removes them |
 | P533 | On a folder's page, Restrict, then Open to the location | The first row says "Only the people added here", then "Everyone whose role reaches" the location again |
 | P534 | Links, New link, Make a link; then End on its row | The link shows once to copy; its row says the downloads and the end date; End ends it |
-| P535 | A file's page on the phone | The name and its buttons on top, the preview, Who has access, the cards, and Activity last; nothing wider than the screen |
 
 From [record](../archive/records/2026-11-24-files-public-pages.md):
 

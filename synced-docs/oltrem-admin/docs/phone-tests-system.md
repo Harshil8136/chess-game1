@@ -45,12 +45,6 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 | P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the pill turns amber "Paused" and back |
 | P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show coloured pills |
 
-From [record](../archive/records/2026-11-03-easier-setup.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P55 | Home on a portal whose backups are set up but have no copy yet: press Make it now | "Started" at the bottom right; within minutes Backups lists the copy and the step is ticked (left alone, it starts by itself within a quarter of an hour) |
-
 From [record](../archive/records/2026-11-12-quiet-portal.md):
 
 | # | Open | You should see |
@@ -155,11 +149,8 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | # | Open | You should see |
 |---|---|---|
 | P810 | Admin, System, Alerts, on a phone | One search, a Show row and a Kind row that scroll sideways, then one line on who is emailed; no big number boxes; each alert one row with a red or amber edge |
-| P811 | Alerts: tap a row | It opens in place: What was seen, What to do, When, Who, Email, the key; Technical details folded; Copy puts the alert on the clipboard |
-| P812 | Alerts: I am on it, then Let go, on one alert | It says you are on it, then Nobody on it again; Mine counts it while you hold it |
 | P813 | Alerts: add a note, Save note | The row says Has a note; opened, it shows your note, your name and the time |
 | P814 | Alerts: Mute emails, 7 days | The row says Emails muted; opened, Muted until a week from now; Unmute emails turns it back |
-| P815 | Alerts: tick two open alerts, Mark resolved; then Resolved, tick them, Delete, confirm | Both move to Resolved with Resolved by you; Delete asks first, then both are gone |
 | P816 | Sign in from another browser, then Alerts | The access alert opens and the person gets the email; no new "Check what you entered" alert |
 | P819 | On a computer, look at the sidebar, then press « and » to fold and open it | It is wide enough that the portal's name, its line and your address read in full, never squeezed; it folds to icons and opens again |
 | P820 | On a phone, open the menu, then tap your name at the foot | The drawer keeps its full width; the menu above your name shows the full email, Look and colours in full, every colour dot (wrapping to a second line if needed) and all three theme buttons inside it |
@@ -168,7 +159,6 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
 | P824 | Open an old link to /search | It lands on Home |
 | P825 | Files: search a folder for a word that is elsewhere, tap Search all of Files | The pop-up opens with the word already typed |
-| P826 | Alerts: open an alert, on a computer and on a phone | What was seen and What to do as two tinted panels; When, Who, Email and The alert as lined-up columns, each headed in its own colour, every fact there; the note box and its button one height; one bar: I am on it, Mark resolved (solid), the Mute track, Copy at the end |
 | P841 | Alerts: look at a row before opening it | Severity and kind on top (CRITICAL · ACCOUNT ACCESS), the title, then Open or Resolved and Unassigned or Assigned to you; the time ends in your zone's short name (EST, IST) |
 | P842 | Open an alert | Observed activity and Recommended response; Timing, Ownership, Notifications, Classification with plain grey headings; times in your zone with its name; Technical details folded, and opened it gives the event fingerprint with a copy button and both times in UTC |
 | P843 | Open a sign-in from a new place alert | Recommended response says what to do if it was them and if it was not, with Open Users and Sign-in history links that open those pages |

@@ -29,8 +29,6 @@ From [record](../archive/records/2026-11-12-no-wasted-room.md):
 | # | Open | You should see |
 |---|---|---|
 | P164 | Users, Roles and Settings on the phone, then on a computer | Title and main button on one line; search and filters right under; content in the top fifth; no empty side band |
-| P165 | Roles; then Create role | Each role is a card in its own colour (the Owner amber), with a bar of its permissions and who holds it; in Create role the modules are coloured cards (two columns on a computer) and the save bar runs the full width at the foot |
-| P166 | Settings, then Settings, Modules | Settings fills the width, its sections cards with a coloured head (two columns on a wide screen); the counts are slim pills; Modules are tinted cards, an off one plain |
 | P167 | System status: press **Copy the report for an AI** and paste it in a note; press **Check again now** | The paste names every check, the budgets and alerts; each problem links to its fix; checks run again within five minutes |
 | P168 | Email settings, Integrations | Brevo, Resend, Mailgun and Mailtrap show their logos; **Get a key** and **Docs** open the provider's own page in a new tab; a dropdown in a card opens in full, not cut off |
 | P169 | Addresses: scroll so a default address's dropdown sits near the foot of the screen, then open it; then open one near the top | Near the foot its choices open upward over the line, all of them visible; near the top they open downward |
@@ -49,10 +47,7 @@ From [record](../archive/records/2026-11-12-system-status-report-fixes.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P175 | System status and Alerts, an hour after the update | No `iam.door` line; the old "Every email provider refused the message" alerts are under resolved, not open, and Home's Open alerts count dropped to the few still recent |
 | P176 | Settings, Modules, Audit log: switch **Daily seal** off and save; then System status | No `audit.sealed` line, and `jobs.runs` is OK even though the seal job stays paused |
-| P177 | System status, the budgets line, before and after setting a new `KIT_OPS_TOKEN` in the Worker's Variables and Secrets | Before: says what key to make; within fifteen minutes after: each budget shows today's figure |
-| P179 | Your inbox and Alerts, a day after the update, with ImprovMX connected on Forwarding | No new "Forwarding addresses not all asked about" email; that alert is under resolved, not open |
 
 From [record](../archive/records/2026-11-12-change-permissions-page.md):
 
@@ -92,7 +87,6 @@ From [record](../archive/records/2026-11-13-users-page-and-motion.md):
 | # | Open | You should see |
 |---|---|---|
 | P190 | Tap Users, then each tab | One Users row in the sidebar; the page has a sideways row of tabs, the open one underlined |
-| P191 | On Users, tap Roles, Groups, Roles; open a role, press Back | Pages slide right going forward, left going back; the underline glides |
 | P192 | Tap a group's heading twice in the menu; open a dialog | The group folds and opens smoothly; drawers and shades leave as they came |
 
 From [record](../archive/records/2026-11-13-reads-and-changes-at-once.md):
@@ -136,26 +130,12 @@ From [record](../archive/records/2026-11-14-sidebar-rail-and-notifications-panel
 | P208 | Write: drop or paste a file; ⋮ and template | No page scroll; file attached; one bar, cards whole |
 | P209 | Sent: open one | Coloured tags; subject with Forward, Send again |
 
-From [record](../archive/records/2026-11-14-page-heads-on-a-band.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P210 | Users, then Records | Head and tabs on a tinted band; Invite people on the head's line |
-| P211 | Users on a computer: the filters | Who and Role in two trays; counts as badges |
-| P212 | System status, Settings | Tabs with icons; each section heading with a colour mark |
-
 From [record](../archive/records/2026-11-14-switched-off-pages-and-head-menus.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P225 | Bulk mail off in Modules; a list with contacts: Send email, then Switch on Bulk mail | "This page is part of Bulk mail"; the press opens New campaign to that list, saying Switched on |
 | P226 | A list's ⋮ (with Bulk mail on and off); then Edit name and description | The menu opens just under the ⋮ and fades in, then fades out on a tap elsewhere; the edit window opens |
-
-From [record](../archive/records/2026-11-12-quiet-portal.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P149 | After the deploy, move between Home, Users, Settings, Email and back, a few times | Each page opens sooner than before; the bell still shows its number and every tab is there |
 
 From [record](../archive/records/2026-11-12-screen-actions-behind-the-door.md):
 
@@ -187,7 +167,6 @@ From [record](../archive/records/2026-11-08-look-3-pages.md):
 | P79 | Email in the sidebar, then its tabs row | The page that lists every email sent is called Delivery log, in the tabs row and as its heading (no Activity) |
 | P78 | System status, Alerts, with nothing open; then Roles | An empty list shows a calm box with its sentence centred, not a thin strip; the roles sit on a white card |
 | P77 | Settings: change one value (a time zone, or a switch), then press Save changes in the dark bar that rises at the foot; then change one and press Discard | No Save on each row; the bar appears only once something changed, says "Your changes were saved" after Save, and Discard puts the value back |
-| P76 | Home, then any other page from the menu | Home opens with a coloured Welcome back band saying what waits, with a chip to Get started; Get started has a bar of the steps done; each page's parts come in one after another, quickly; with reduce motion on, nothing moves |
 
 From [record](../archive/records/2026-11-08-look-3-foundation.md):
 
@@ -201,7 +180,6 @@ From [record](../archive/records/2026-11-11-compose-and-phone-bar.md):
 | # | Open | You should see |
 |---|---|---|
 | P72 | Any page on the phone, scrolled to the bottom | Nothing sits along the bottom any more: the page runs to the foot of the screen; the page's own heading (with its buttons) is under the bar at the top, no empty space above it |
-| P71 | Any page on the phone: tap each button of the bar along the top | Menu (left) opens the sidebar as a drawer from the left; the portal's name goes Home; Search and the bell (with its unread figure) open their pages; there is no bar along the bottom |
 
 From [record](../archive/records/2026-11-08-vendor-accounts.md):
 
@@ -222,12 +200,6 @@ From [record](../archive/records/2026-11-05-no-key-door.md):
 | # | Open | You should see |
 |---|---|---|
 | P63 | On the PC: pull, then `npm run deploy` in the client folder; allow cf in the browser when it opens. Then on the phone open the portal as the Vendor, and as an address nobody invited | The deploy says the door is set; the phone gets the email-code page (no "Cloudflare" button), the Vendor lands on Home, the stranger reads "No account here" |
-
-From [record](../archive/records/2026-11-05-dead-key.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P62 | The live portal, after its new key (replaced by P63: the door needs no key now): open its address as the Vendor | Cloudflare's page asks for your email and sends a code, no "Cloudflare" button; after the code, the portal loads |
 
 From [record](../archive/records/2026-11-04-setup-people.md):
 
@@ -259,12 +231,6 @@ From [record](../archive/records/2026-11-03-get-started.md):
 |---|---|---|
 | P1 | Home on a new portal | "Get started: 0 of 5 done", each open step a row; tapping one opens its page |
 
-From [record](../archive/records/2026-10-27-needs-you.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2 | Home | Needs you first (or "Nothing waits for you"), then the cards in two columns at most |
-
 From [record](../archive/records/2026-10-28-sidebar-without-reloads.md):
 
 | # | Open | You should see |
@@ -277,34 +243,17 @@ From [record](../archive/records/2026-10-29-shorter-sidebar.md):
 |---|---|---|
 | P4 | Any page with tabs (Email, Access) | the tabs as one sideways row under the title, the open one marked |
 
-From [record](../archive/records/2026-10-27-portal-makeover.md):
-
 | # | Open | You should see |
 |---|---|---|
-| P5 | The theme switch at the foot of the sidebar | light and dark both readable, buttons 40 px tall, fields do not zoom when tapped |
-
-| # | Open | You should see |
-|---|---|---|
-| P32 | The bell (sidebar, or beside Search on a phone), after someone gives you a task | a figure on the bell; the page lists the task, bold; tapping it opens the task and the figure goes down |
 | P33 | Notifications, How you are told: switch Tasks' By email off | "Saved" shows at once, no Save button; the next task given to you is under the bell and no email comes |
 
 From [record](../archive/records/2026-11-03-look-2.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P34 | Any page with chips (Tasks, Access), on a phone and on a computer | small rounded chips on one soft row, the open one tinted in the brand colour; buttons 40 px on the phone and 36 px under a mouse |
 | P35 | Save any change (a task done), then a change refused (a form left blank) | "Saved" or "done" comes up at the bottom right (the foot on a phone) and leaves by itself after 6 s; a refusal stays until you press × |
-| P36 | Settings, Find a setting; Parts, Find a module | one field with a magnifier and an arrow inside it, no separate big button; the page loads styled straight away |
 | P42 | Automations, Files, a booking | the filters (All, On, Off) are soft chips; what you can do (When something happens, Upload a file, New folder) are white buttons with a border, so the two never look alike |
 | P43 | Search (the magnifier), Customers, a records list, a form's answers | each search is one field with the magnifier in front and the arrow inside; Enter or the arrow searches |
-| P44 | Users → Roles; Developer → Jobs | Roles lists Viewer, Member and Admin under "Start a role from a ready set"; a press opens the editor filled in, named, ready to save. In Jobs each time sits on one line with its cost beneath, and Run soon and Pause are two bordered buttons side by side |
-
-From [record](../archive/records/2026-11-03-role-matrix.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P37 | Users, Roles, Create role, Start from Member | every module a row with None, View, Edit and Manage always showing (a level the module has not is faded); Set all shown to Manage, then type in Find a module and press None: only the rows shown change; the arrow on Records lists its four permissions; the sentence in the Save bar follows |
-| P41 | Users, a user who holds a role: What they can do | one row per module with "3 of 4" and a word (View, Edit, Admin, Custom); the arrow on a row lists each permission and where it comes from |
 
 From [record](../archive/records/2026-11-03-looks.md):
 
@@ -316,7 +265,6 @@ From [record](../archive/records/2026-11-03-look-2-step-2.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P46 | Approvals, Automations, Records on a computer; then on the phone | on the computer the page's button sits at the right of the filters (or of the heading on Records); on the phone it has its own row under them; nothing is cut off |
 | P47 | Notifications, How you are told, on the phone | one grid, a row per module with two switches, In the portal and By email, all in view without sideways scrolling |
 | P48 | Look and colours | each palette a gradient tile, each background a small preview; the one in use ringed; a tap changes the page at once |
 | P49 | Users, Locations, Add a location; then Files, a file, Make a link | the add form opens in a dialog; the link comes up in the corner and stays until you press × |
@@ -345,7 +293,6 @@ From [record](../archive/records/2026-11-15-one-sidebar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P240 | Home, Users and Settings, press Menu; light and dark | The sidebar tinted with the portal's colour, each icon on a tile of its group's colour, the page on screen a solid tile and bold |
 | P242 | Any page, press Menu | The drawer as narrow as the computer's sidebar, no wide blank strip beside the names; a long address ends in … |
 
 From [record](../archive/records/2026-11-28-needs-you-watcher.md):

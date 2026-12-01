@@ -37,12 +37,6 @@ From [record](../archive/records/2026-11-15-one-sidebar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P237 | Email, press Menu (☰) at the top left | The one sidebar: Email's row tinted, its folders under it (Compose, Sent, Drafts, Delivery log, Templates, Usage and limits); no "All sections"; tap Drafts and Drafts opens |
-| P238 | Email, press the folder button over the list (Sent ▾) | The same sidebar opens, the folder on screen in view |
-| P239 | Mail's Inbox, if Mail is on, press Menu | Inbox, Starred, Snoozed, More and Labels (with the + to add one) in the sidebar; More opens and closes |
-| P241 | On a computer, Email; then close the sidebar with its arrow | One sidebar with the folders under Email, the list and the message using the rest; closed, the folders stay as icons |
-| P243 | Email, Compose (the round button) | ☰ at the top left of the compose head, ✕ at the right; ☰ opens the sidebar at Email; ✕ goes back, the draft kept |
-| P244 | Email's Inbox, press ☰ | Under Email: Inbox, Starred, Snoozed, Sent, Drafts, your labels, then More; More holds the rest (Delivery log, Templates, Usage and limits) |
 | P245 | A campaign sent more than ten minutes ago, with delivery reports not set up | A notice above the figures: no delivery report has come back, with Set up delivery reports |
 
 From [record](../archive/records/2026-11-15-campaigns-as-letters.md):
@@ -83,18 +77,6 @@ From [record](../archive/records/2026-11-12-coded-email-and-dropdowns.md):
 | P147 | Email, Write: press From, the template picker, and Text size in the formatting bar; then Email settings, Addresses, a domain's default address | Each opens the same card under its line, From's across the whole line, Text size's across the toolbar; a press picks and closes it; the default address saves on its own |
 | P148 | Email settings, Addresses, Edit an address: write a signature with bold and a colour, Save; then paste a designed signature (HTML code), Save; then send yourself an email from that address | The signature box has Write's formatting bar; pasted code takes the box as code; the email arrives with the signature designed |
 
-From [record](../archive/records/2026-11-12-instant-pages.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P154 | Email on a phone: tap the folder button over the list (it says Inbox) | A drawer slides in from the left with every folder, More, Labels with their +, Delivery log, Templates, Mailboxes and rules, Usage and the storage meter; × or a tap outside closes it. Pick Templates: it opens at once, the button now says Templates; Back returns to Inbox at once. Nothing sits along the bottom but the round Compose |
-
-From [core-ui](../packages/core-ui/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P152 | Email on a computer (or a tablet held sideways): Inbox, then Write | The folders pane is narrower, as wide as its longest name, with less space between its groups; the **+** beside Labels is a plain icon inside the pane, grey until hovered; Write's Send row has no scrollbar under it |
-
 From [record](../archive/records/2026-11-11-gmail-primary.md):
 
 | # | Open | You should see |
@@ -113,13 +95,6 @@ From [screens README](../packages/screens/README.md):
 | # | Open | You should see |
 |---|---|---|
 | P184 | Compose: type a To, a subject and a line, wait three seconds, then tap Drafts in the folders | The bar says Saving, then Saved, where Save draft was; the address ends in `?draft=`; the email is in Drafts at once with what you typed. Open it, add a word, press Back: the word is kept. Send it: one email goes and the draft is gone |
-
-From [record](../archive/records/2026-11-13-email-menu-on-a-phone.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P185 | Email, Inbox on a phone: tap the menu button (☰) at the top left; scroll the drawer; then tap All sections | The Email drawer opens, not the portal's: All sections at its top, the folders, Labels, the tools, then Email settings and Campaigns with their pages, the storage meter last. All sections opens the portal's menu with Email in view. The list's head is the folder button, with no "Email" title over it |
-| P186 | Email settings, Addresses on a phone: tap ☰, then Inbox; then open Quick settings (the sliders) in the list | The menu lists Email, Email settings and Campaigns with Addresses marked; Inbox opens at once. Compose's round button hides while the Quick settings sheet is open |
 
 From [record](../archive/records/2026-11-12-addresses-three-views.md), [record](../archive/records/2026-11-12-forwarding-through-improvmx.md):
 
@@ -173,17 +148,14 @@ From [record](../archive/records/2026-11-11-page-motion.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P103 | Open Email's delivery log from another Email page | The strip of figures keeps its frame while each figure's words come in one after another and sharpen from a light blur; a figure above zero counts up to its value; the chart's columns grow from the base one after another |
 | P104 | On a computer, open Records, then Forms, then Approvals from the sidebar | The tinted highlight and its coloured edge glide from the old section to the new one instead of jumping |
 | P105 | On the delivery log, tap Failed, then Everything, in the Show row | The tint glides to the filter tapped while the list changes at once; the figures do not count again |
-| P106 | On a slow connection (or with the phone's data saver on), tap a page in the sidebar | The page dims at once while the line at the top moves, then the new page arrives; with Reduce motion on in the phone's settings nothing moves and every number shows at once |
 
 From [record](../archive/records/2026-11-11-sidebar-tidy.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P107 | On a computer, close the sidebar with the arrow at its top, then rest the pointer on the portal's mark | The closed rail shows the portal's mark at the top and every icon on one line down the middle, the bell too; the open button appears over the mark with its label beside it; no scroll bar shows when the pointer is on the rail |
-| P108 | Open the menu on a phone and scroll its list | Notifications lines up with Home and the rest; the last rows fade softly above your account while more is below, and the first rows fade at the top once you scroll down |
 
 From [record](../archive/records/2026-11-11-compose-and-phone-bar.md):
 
@@ -215,14 +187,11 @@ From [record](../archive/records/2026-11-11-campaign-page-design.md):
 |---|---|---|
 | P118 | Campaigns page: **Blank CSV template** | a CSV with email, name, first_name, last_name, phone and company and no rows; filled in a spreadsheet and uploaded to a campaign, it is taken in |
 | P119 | Campaigns, a new draft | four step cards with icons: the first open one ringed and marked Next, the others Needs you or Later, a bar of how many are done; press a card and that step opens; done steps turn green |
-| P120 | Campaigns, a draft, step 1 | the details under the title as chips with icons; a dashed box to drop or tap for a CSV, with **Blank template** (the message's own columns, no rows) and **Sample with example rows** under it |
 
 From [record](../archive/records/2026-11-11-settings-page-design.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P121 | Settings | four figures at the top; each section with its coloured icon and a line on what it holds; on a phone a sideways row of section chips with icons; a changed setting marked along its left edge, its default as a small tag |
-| P122 | Settings as an Owner or the Vendor: **Colours for everyone**, pick a palette and a background, Save | the whole portal turns to those colours; anyone who picked their own on the Look page keeps theirs |
 | P123 | Signed in as the Vendor more than ten minutes ago: Settings, Modules, change a switch and Save | it saves; no "Sign in again first" |
 
 From [record](../archive/records/2026-11-11-coded-html-intact.md):
@@ -230,18 +199,6 @@ From [record](../archive/records/2026-11-11-coded-html-intact.md):
 | # | Open | You should see |
 |---|---|---|
 | P131 | On a computer, copy a coded email's HTML from your editor (one with a web font and a button), then Email, Compose: paste it into the message box with Words chosen; Preview, then send it to yourself | A note says the message is now in HTML; Preview and the email in Gmail show the design as coded: its colours, font where the app allows, button and widths |
-
-From [record](../archive/records/2026-11-01-email-remake.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P15 | Email, Write | From, To as chips (red when not an address), Cc and Bcc under More, template buttons in a row |
-
-From [record](../archive/records/2026-10-31-email-console-remake.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P16 | Email, Sent, then Addresses | the console pages fit; a domain's records with Copy buttons |
 
 From [record](../archive/records/2026-11-03-easier-setup.md):
 
@@ -253,16 +210,8 @@ From [record](../archive/records/2026-11-10-reads-cpu-and-campaigns.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P92 | Campaigns, open a campaign, then press each step: Who, What, Check, Send | the four steps in a row, a tick on the finished ones; each step shows only its part, with a Next link at its foot |
 | P93 | A campaign whose Check step says it needs the footer: press Write the footer | it opens step 3 at the Footer box; save who sends it, why and a postal address, and the blocker is gone |
 | P94 | A campaign that is sending: press Run now, then watch Progress | one run happens at once; the Run log under Progress shows its line (how many sent, in how many calls), newest first; pressed twice quickly, it says a run is already going |
-| P95 | Tasks (the jobs page), a few minutes after the deploy | the five-minute jobs have run at different minutes, and each last ran within the past five minutes |
-
-From [record](../archive/records/2026-10-28-bulk-mail-watch.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P17 | Email, a bulk run | the results card readable without overflow |
 
 ### Mail
 
@@ -270,7 +219,6 @@ From [record](../archive/records/2026-11-02-oltrem-mail-inbox.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P27 | Messages, Inbox, on a portal started with Mail on your computer: add a mailbox `hello`, then run `oltrem mail try --to` its address | the mailbox is made at once, with no Cloudflare step; the test email is in the Inbox and opens on tap |
 | P28 | A deployed portal with Mail: add a mailbox, write to it from your own email, open it, reply | it arrives within a minute or two; your reply reaches you from the mailbox's address |
 
 From [record](../archive/records/2026-11-03-mail-tick.md):

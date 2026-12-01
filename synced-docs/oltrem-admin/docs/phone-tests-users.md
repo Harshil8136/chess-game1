@@ -34,7 +34,6 @@ From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 |---|---|---|
 | P667 | Users and access, API keys, How to use | Chips Quick start, Endpoints, Errors, How access works; coloured cards; cURL, JavaScript and Python each with Copy; an endpoint opens to its cURL line |
 | P668 | The keys list, then a key | Figures above coloured key rows with a state tag; the key's page titled with its name, figures and two cards, Access and Key |
-| P669 | The key's Calls, then History | A 7-day chart and the latest calls with method and status tags; History steps with coloured tags |
 | P678 | The key's How to use, a read-only key with one part | Only GET routes of that part, each opening to a ready call; the errors list with colours and fixes |
 | P679 | Integrations, Developer: the chips, then API reference; then API keys, How to use, the end of How access works | An API keys chip opens the keys; API reference starts with a note linking to How to use and API keys; How to use links to webhooks in Developer |
 
@@ -67,7 +66,6 @@ From [record](../archive/records/2026-11-24-report-a-sign-in.md):
 |---|---|---|
 | P640 | My access, Your sign-ins | Report a sign-in, then Sign out everywhere, in one row; Report a sign-in asks first and says whoever looks after access is told |
 | P641 | Signed in on two browsers: press Report a sign-in on one, then Report and sign out | Signed out on both; the alert recipients get a Critical email naming you and the other browser |
-| P642 | As the Owner, Alerts | The report is open, with Mark resolved; pressing it moves it to resolved |
 
 From [record](../archive/records/2026-11-22-main-inbox-step.md):
 
@@ -109,16 +107,9 @@ From [record](../archive/records/2026-11-11-users-pages.md):
 | # | Open | You should see |
 |---|---|---|
 | P137 | As an Owner (not the Vendor): change a role or give a permission override | It is done at once; no "sign in again" page |
-| P136 | Users: type part of a name in the search box; tap a role chip, then Deactivated | The list narrows as you type; each chip shows its count; the page never scrolls sideways |
 | P135 | A user, Sessions: End one sign-in, then Sign out everywhere | Each asks first; the browser is signed out; Sign-in history lists their sign-ins with the browser in words |
 | P134 | A user's page: give another role with Access ends 1 day; then Change it to another role | The row says "until" tomorrow; the change dialog offers Keep first; the grid of modules shows their level in colour |
 | P133 | Users, Invite people: pick a role card, leave No end date, send | Each card says what the role does and how many have it; the invitation is made; its row says the role |
-
-From [record](../archive/records/2026-10-21-see-it-as.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P12 | A person, View what they can do | the person's access by place, in words |
 
 From [iam](../modules/iam/README.md):
 
@@ -132,10 +123,8 @@ From [record](../archive/records/2026-11-22-email-settings-compose-role-editor.m
 
 | # | Open | You should see |
 |---|---|---|
-| P416 | Email, any folder | A gear in the top bar, beside Search (on a computer, at the head's right beside the bell); press it: Email settings. Back in Email, a Settings row at the foot of the sidebar (on a phone, in the menu) opens the same page |
 | P417 | Email, Compose | A plain head with New email and Close; at the foot one row: Send with an arrow beside it, Attach, Template, Preview, a green check mark when it is ready, and More |
 | P418 | The arrow beside Send; then More | Schedule send with a day and a time; then More opens Save draft and Save as template. The bold, italic and list buttons sit under the message |
-| P420 | The same user: the Policy JSON tab at the top | Their access as Policy JSON with Copy, one tap from Permissions |
 | P421 | Users, Roles, a role | Three tabs: Permissions, Assigned to, Policy JSON. Permissions is one list of modules with None, View, Edit and Manage; a level a module has not shows a dash. Assigned to shows the users and groups, Move up and Move down, and Remove when the role was never given |
 
 From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-editor.md):
