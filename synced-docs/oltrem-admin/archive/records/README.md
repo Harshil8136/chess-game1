@@ -171,3 +171,4 @@ The records since 16 November:
 | [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
 | [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | the Vendor told at the top which apps lack sign-in, checklist kept open; Cloudflare token form pre-ticked; every integration's quickest way; P1150-P1151 |
+| [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |

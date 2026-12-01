@@ -32,7 +32,11 @@ installed for you.
 4. **The first install.** The first time, it installs the kit (a few minutes). Its window says
    first what it does: the packages listed in `pnpm-lock.yaml`, downloaded from the public npm
    registry and checked against that file, saved in this folder, with nothing installed for the
-   whole computer. Later starts skip this.
+   whole computer. Later starts skip this. When the install stops, it reads why and fixes what it
+   can before trying again: a file the kit ships that does not match its fingerprint (a fault in
+   the kit) brings in the newest kit first; a bad download clears pnpm's cache; a network drop is
+   waited out twice; a file in use is waited for. A full disk, or a cause it cannot fix, stops with
+   what to do (`scripts/lib/install.mjs`).
 5. **Every start makes this computer ready.** In a git clone, it looks for a newer kit on GitHub
    and brings it in, around files changed here (such as the address a deploy writes); git changes
    nothing when a new change would touch one of them, or when this copy has commits of its own,
