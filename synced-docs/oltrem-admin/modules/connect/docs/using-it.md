@@ -82,7 +82,7 @@ sequenceDiagram
   participant W as Portal (behind Access)
   participant R as Relay
   participant S as Slack, Discord or Google
-  P->>W: Continue to Slack (form post)
+  P->>W: Continue with Slack (form post)
   W-->>P: 303 to the relay, trip cookie (10 min, sealed under the KEK)
   P->>R: /start/slack?state (portal, one-time public key, nonce, expiry)
   R-->>P: 302 to the approval page (portal must be in RELAY_PORTALS)

@@ -19,7 +19,7 @@ From [record](../archive/records/2026-11-22-apps-page-and-one-click-connect.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P377 | Slack, after the relay is set up: Continue to Slack, pick a channel, Allow | Back on Apps, "Slack is connected. A test was sent"; the row is marked for a moment; the test line is in the channel |
+| P377 | Slack, after the relay is set up: Continue with Slack, pick a channel, Allow | Back on Apps, "Slack is connected. A test was sent"; the row is marked for a moment; the test line is in the channel |
 | P378 | Discord the same way; then press Cancel on Discord's page instead of Authorize | First: connected, the test arrives. Then: "You cancelled on the app’s page, so nothing was connected" |
 | P379 | Spreadsheets, Google Sheets, pick a list, Create the sheet in Google | Google asks for your account; a new Google Sheet opens with the list filling in; Connected lists it |
 | P380 | Any other app; paste a Zapier, Make or n8n link (or a Slack Incoming Webhook) | Connected names the app it worked out (Zapier automation, Slack alerts); a Slack Workflow link is refused with what to paste instead |
@@ -78,7 +78,7 @@ From [record](../archive/records/2026-11-26-more-analytics-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P930 | Apps, Analytics, Google Analytics, Or connect with a key; follow its four steps, paste the JSON key file and the property ID, then Connect | Its page with the last 7 days, the live count, and your own events without page_view; pasting a G- ID is refused with what to paste instead |
+| P930 | Apps, Analytics, Google Analytics, Use a key instead; follow its four steps, paste the JSON key file and the property ID, then Connect | Its page with the last 7 days, the live count, and your own events without page_view; pasting a G- ID is refused with what to paste instead |
 | P931 | Apps, Analytics, Matomo; your Matomo's address (with its folder, if any), the site ID and a token, then Connect | Its page with the last 7 days; with a wrong token, "Matomo refused the token" and a link back |
 | P932 | Apps, Analytics, Fathom; the site ID and a read-only API key, then Connect | Its page with visitors, page views, countries and the live count |
 
@@ -124,7 +124,7 @@ From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
 | P942 | Apps, Chat, Connect on Slack (or Discord) | A pop-up with numbered steps; with the sign-in service set, Continue with Slack |
 | P943 | Apps, Analytics, Connect on Plausible | A pop-up over the Apps page, never a page of its own; Cancel or Escape leaves you on Apps |
 | P944 | In that pop-up, a wrong key, then Connect | The pop-up opens again with what went wrong and what you typed, still on Apps |
-| P945 | Apps, Analytics, Connect on PostHog | A pop-up: Continue with PostHog first, the key under "Or connect with a key", closed |
+| P945 | Apps, Analytics, Connect on PostHog | A pop-up: PostHog’s Continue button; Use a key instead opens its own window |
 | P946 | Apps, Data, Connect on Supabase; then Any other database | Each a pop-up over Apps with its fields; the second takes pasted details and finds the database |
 | P947 | Every Connect pop-up, and Customers and Files settings | No box shows the browser's password dots as a password field, and no button says "Sign in with" |
 

@@ -132,8 +132,8 @@ connections, "PostHog stopped answering", for `connect.analytics.manage`. The re
 
 ## Signing in with PostHog or Google Analytics
 
-Through the same relay (entries `posthog`, `google-analytics`), the key folded under "Or connect
-with a key". PostHog needs no app registered (its client id is the relay's `/client/posthog`), so
+Through the same relay (entries `posthog`, `google-analytics`), the key in its own window ("Use a
+key instead"). PostHog needs no app registered (its client id is the relay's `/client/posthog`), so
 the portal renews itself; Google reuses the Vendor's app with offline access, renewed through the
 relay's `/renew/google-analytics`, which adds the secret.
 

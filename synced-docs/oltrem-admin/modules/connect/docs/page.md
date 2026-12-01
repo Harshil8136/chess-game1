@@ -23,7 +23,7 @@ Connected lists what fails first, then what waits, then what works.
 | Path | Shows |
 |---|---|
 | `/connect` | The find box and the kinds with counts, Connected (its counts on its title), the cards by kind under headings in the kind's colour, "Any other app" |
-| `?show=chat` | Four chat cards; a window of numbered steps: "Continue to Slack" when one-click is set, else (or under "Or paste a link instead") the steps with Open <app> and the link; events and name under Options; "Connect and send a test" |
+| `?show=chat` | Four chat cards; a window of numbered steps: "Continue with Slack" when one-click is set, else (or under "Or paste a link instead") the steps with Open <app> and the link; events and name under Options; "Connect and send a test" |
 | `?show=calendar` | Google, Apple, Outlook, "Another calendar app"; once made, the button that adds it (Outlook.com, or work or school) and the link to copy |
 | `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link"; the `=IMPORTDATA("…")` cell or the Excel steps |
 | `?show=automate` | Zapier, Make, n8n, "Any other app" |
