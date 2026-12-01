@@ -62,7 +62,7 @@ person (`files_stars`); **Recent** lists the 50 latest-changed files the person 
 | A location | Every file kept there by anyone (`KIT-E-2409`) |
 | All files | `files.total_room_mb` (10 GB, the free R2 allowance), the portal's own bucket only (`KIT-E-2414`) |
 | One person at most | `files.person_room_max_mb` caps every person's and role's limit |
-| Warning | `files.room_warn_percent` (80) turns a bar amber |
+| Warning | `files.room_warn_percent` (80) turns a bar amber, and Home's Needs you names a room past it: the person's own (to the trash), all files' for `files.limits.manage` (to Limits) |
 
 Uploads are refused before storing when the length is known, removed after when not. Each sum is
 read only when its limit is set. A **People** card lists each person's share used. Changes are

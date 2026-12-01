@@ -16,6 +16,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | Routes | Capability | What they do |
 |---|---|---|
 | `GET /places` | `files.read` | The places the person may see, with files and bytes |
+| `GET /todo` | `files.read` | Needs you: the person's room past the warning share; all files' room for `files.limits.manage` |
 | `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added against the period before, own storage against room, each connection |
 | `GET /items` (`scope`, `folder`, `trash=1`) | `files.read` | A folder or the trash, with what the person may do and the trash's days |
 | `GET /items/:id`, `GET /items/:id/content` (`inline=1`) | `files.read` | One item (path, links, move targets); the file, `Range` answered 206. In place: pictures, PDF, sound, video, and any text as `text/plain`, all sandboxed (a PDF with `default-src 'none'` instead, so the viewer works) |
