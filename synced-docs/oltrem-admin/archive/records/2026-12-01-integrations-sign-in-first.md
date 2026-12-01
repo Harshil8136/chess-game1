@@ -1,0 +1,33 @@
+---
+title: "Integrations: sign-in first, and why it was hidden"
+status: record
+owner: vendor
+last_verified: 2026-12-01
+sources: [this commit; the live portal's settings and the relay's secret names, read 2026-12-01]
+---
+
+# Integrations: sign-in first, and why it was hidden
+
+**Why.** The owner saw no sign-in buttons on his live portal. Checked 2026-12-01: the portal ran
+the latest kit and named the sign-in service, but the service had no Slack, Google or Airtable app
+behind it, so every client got key boxes (by design, d9a5fff). The Vendor's checklist that fixes it
+sat folded at the foot of Apps once PostHog (no setup) was ready.
+
+**Changed.** The Vendor sees "Sign-in buttons are off for N apps" at the top of Apps, naming them,
+with a way to the checklist, which stays open while any app is not ready. Cloudflare Web Analytics'
+key step opens Cloudflare's token form with its three read permissions already ticked.
+
+**Audit: the quickest way each integration offers today.**
+
+| Integration | Quickest way | Waiting on |
+|---|---|---|
+| Slack, Discord, Google Sheets | one press (relay) | Vendor's one-time app |
+| Google Analytics, Supabase, Airtable | one press (relay) | Vendor's one-time app |
+| PostHog | one press, no app | nothing |
+| Resend | none yet; Resend offers sign-in with no app (CIMD) | next batch |
+| Cloudflare Web Analytics | ready-made token form | |
+| Teams, Google Chat, Zapier, Make, n8n | paste a link (no sign-in exists) | |
+| Plausible, Umami, Fathom, Matomo | a key, link to the key page | no sign-in offered |
+| Turso, Neon, Upstash, storage, other email | a key, link to the key page | sign-in for approved partners only |
+
+**Checked.** `pnpm verify` (summary in the commit); phone tests P1150-P1151.

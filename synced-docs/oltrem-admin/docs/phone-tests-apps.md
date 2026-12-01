@@ -111,6 +111,8 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
 | P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
 | P1132 | Apps as the Vendor, at the foot | One-step sign-in, N of 7 ready; each app not ready has steps |
+| P1150 | Apps as the Vendor, with an app not set up | At the top: Sign-in buttons are off for N apps, naming them; Set them up opens the checklist |
+| P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
