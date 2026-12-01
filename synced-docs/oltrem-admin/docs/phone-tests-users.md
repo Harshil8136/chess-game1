@@ -42,7 +42,7 @@ From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
 | # | Open | You should see |
 |---|---|---|
 | P794 | API keys, How to use: tap another part's chip, then open a POST route | One part's routes at a time; the route lists its Body fields (kind, required, limits) and a cURL call with a body of its required fields |
-| P795 | How to use, OpenAPI file; then a key's How to use, OpenAPI file | A JSON file for the section open under Endpoints downloads (portal-iam-openapi.json, then key-…-iam-openapi.json with only that key's routes in it); Postman or Insomnia imports it |
+| P795 | How to use, OpenAPI file; then a key's How to use, OpenAPI file | The open section's JSON file downloads (portal-iam-openapi.json, then key-…-iam-openapi.json) |
 | P796 | Home, as an Owner, with a key that ends within 7 days or one not used for 90 days | Needs you says 1 API key ends this week, or 1 API key unused for 90 days, and opens the key |
 
 From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
@@ -240,6 +240,7 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P995 | A key's page, Rotate | Stop it now is already chosen; Rotate key shows the new secret once |
-| P996 | A key's page and its Requests tab | Rate limit N per minute, Permissions, Sections; Requests per day and Latest requests |
-| P997 | Settings, recent sign-in window on; sign in, wait past it, then make a key | It asks you to sign in again first |
+| P995 | A key's page, Rotate | Stop it now is chosen; the secret shows once |
+| P996 | A key's page, then Requests | Rate limit, Permissions, Sections; Requests per day, Latest requests |
+| P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
+| P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |

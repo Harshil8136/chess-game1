@@ -49,15 +49,13 @@ A hook that throws goes to `report` and leaves the answer as it was.
 ## Idempotency-Key and a key's pace
 
 With `idempotency`, a key's POST, PATCH or DELETE with `Idempotency-Key` (1 to 255 printable
-characters) runs once (`src/idempotency.ts`, the IETF draft): claimed with method, path and body
-hash, the answer kept (body up to `IDEMPOTENCY_KEPT_BYTES`, 8 KB). For `IDEMPOTENCY_KEEP_MS` (a day)
-a repeat gets it with `Idempotent-Replayed: true`; another request under the key is 422; a repeat
-while the first runs, or of an answer too big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees
-the key; a failing store never fails the call. One read and up to two writes, only with the header.
-
-With `limiter`, an answer to a known key carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a
-429 also `RateLimit: "key";r=0;t=60`; a key past its limit writes at most one `iam.key-refused` row
-a minute.
+characters) runs once (`src/idempotency.ts`): claimed with method, path and body hash, the answer
+kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` a repeat gets it with
+`Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too
+big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store never fails the
+call. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
+also `RateLimit`; a key past its limit is one `iam.key-refused` row a minute. A 200 JSON GET up to
+1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, it is a bodiless 304.
 
 ## The inner call
 
