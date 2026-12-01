@@ -74,7 +74,9 @@ the page says anyone with the link reads them.
 Slack (`incoming-webhook`), Discord (`webhook.incoming`) and Google (`drive.file`, online access, no
 refresh token) in one press, the portal holding no app's secret. The Vendor runs one connect relay
 for every portal (`packages/relay`); `ONE_CLICK` lists its services (also Supabase, Airtable,
-PostHog, Google Analytics).
+PostHog, Google Analytics, Resend). Resend (2026-12-01) starts from Mail's Email settings and comes
+back there (`/email/connect?signedin=resend`, or `?trip=<why>`); the finish route saves its tokens
+on the company's Resend service with the providers registry and answers only the service's id.
 
 ```mermaid
 sequenceDiagram

@@ -114,6 +114,7 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1150 | Apps as the Vendor, with an app not set up | At the top: Sign-in buttons are off for N apps, naming them; Set them up opens the checklist |
 | P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
 | P1152 | Apps, PostHog (or any app with sign-in set up) | The window shows the portal and the app joined by a moving line, three promises, Use a key instead as a small link, the app's button at the foot |
+| P1153 | Email settings (Mail), with the sign-in service updated | Continue with Resend above the card; on Resend's page approve; back here "Signed in to Resend", type the address, Connect: the steps pass with no key |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 

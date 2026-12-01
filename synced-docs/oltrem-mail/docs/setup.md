@@ -21,6 +21,12 @@ One card (Email, Set up) does every step in one press and lists each in words.
 - **The From address.** Its domain is read after the @; "Use a different sending subdomain" (or a
   an address typed at `mail.example.com`) sets up that subdomain at the provider. The zone is found by
   walking up the name, and records are written relative to it.
+- **Continue with Resend first** (2026-12-01, the owner: sign-in first, keys last). Where the kit's
+  sign-in service can sign in to Resend, the card opens with Resend's own button, apart from the
+  key box: the person signs in on Resend's page (full access, no app registered), comes back
+  "Signed in to Resend", and types only the address. The token lasts 15 minutes and the registry
+  renews it before each use; a refresh Resend no longer knows says "sign in again". Back with
+  nothing connected, the page says why (cancelled, too slow, not set up, no permission).
 - **The key.** Its start names the provider: `re_` Resend, `xkeysib-` Brevo, `SG.` SendGrid,
   `api-` SMTP2GO, `AKIA` Amazon SES. Otherwise (Mailjet and Postmark keys look generic) the
   domain's DNS preselects one, and only then a sideways row of logos asks for a tap. A key of the

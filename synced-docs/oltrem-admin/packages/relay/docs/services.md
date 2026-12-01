@@ -25,6 +25,7 @@ go back, each with the start it must have.
 | Airtable | `data.records:read schema.bases:read`, PKCE, id alone (no secret) | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
 | PostHog | `project:read query:read session_recording:read` (recordings since 2026-11-27, for the portal's player, optional in the client document so a declined or newly added scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens and lifetime; renewed through `/renew/google-analytics` |
+| Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself (2026-12-01) |
 
 A new service is one entry with its secrets (and their rows in `tokens.registry.json`), or none for
 one that reads a client document.
@@ -117,7 +118,7 @@ A trip on its way at that moment fails, and the person presses again.
    `data.records:read` and `schema.bases:read`. Do not generate a client secret: the portals renew
    the tokens with the id alone, and adding a secret later would stop every portal's renewals.
    Copy its Client ID into `AIRTABLE_CLIENT_ID`.
-7. **PostHog.** Nothing to do: the relay serves its own client document.
+7. **PostHog and Resend.** Nothing to do: the relay serves their own client documents.
 8. **Each portal.** Nothing to do when the portals update through the fleet: each run gives every
    portal with its own address the relay's address and keeps `RELAY_PORTALS` to their list
    (docs/reference/fleet.md, step 6). A portal outside the fleet: add its address to
