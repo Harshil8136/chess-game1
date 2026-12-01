@@ -43,6 +43,11 @@ installed for you.
    and the page says so. It then installs what the new kit needs, builds the `oltrem` tool, and
    runs the template's checks (`oltrem doctor`, a few seconds).
 6. **The start page** opens in your browser, **Run the portal** first, then This computer.
+   - **It starts by itself:** the run picked last, Local on this computer or Production, starts at
+     once, and Production opens the portal picked last with no question (the first time:
+     Production with the template's own portal). **Stop** to pick another; Production pressed
+     asks which portal. Sharing on the Wi-Fi or anywhere is always pressed. The pick is kept in
+     `.oltrem/start.json` (ignored by git).
    - **Run the portal:** two big choices, **Local** (own data) and **Production** (live data), the
      last you picked kept for next time. Local's **Who may open it** is a sideways row; Production
      says first that every save is real. **Start** shows a panel with the address, how long it has

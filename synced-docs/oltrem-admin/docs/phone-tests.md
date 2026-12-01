@@ -179,7 +179,7 @@ From [record](../archive/records/2026-12-01-sturdier-and-lighter.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1156 | A form's public address on a phone set to dark, send it | the thank-you page is dark, its text and link easy to read |
+| P1170 | A form's public address on a phone set to dark, send it | the thank-you page is dark, its text and link easy to read |
 
 ## Passed
 

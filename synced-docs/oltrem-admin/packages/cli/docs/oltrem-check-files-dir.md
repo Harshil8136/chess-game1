@@ -77,8 +77,10 @@ the start page, **Production** beside **Local**).
 
 1. **Sign in:** wrangler's key (`wrangler auth token`), else `wrangler login`; a refused saved
    sign-in is renewed once. `CLOUDFLARE_API_TOKEN` wins when set.
-2. **Pick the portal**, found as `fleet` finds them. It always asks; the list ends with **Another
-   Cloudflare login**. `--portal` names one.
+2. **Pick the portal**, found as `fleet` finds them. `--portal` names one; `--prefer` (the portal
+   picked last, when the start page starts by itself) opens without a question when this login
+   reaches it. Otherwise it asks, the list ending with **Another Cloudflare login**, and the start
+   page keeps the answer.
 3. **Build** `.live/<worker>` (git-ignored) from the template with its choices, on localhost. A
    folder a running portal still holds is named with its fix.
 4. **Connect:** refused while the live database is behind this kit's migrations; then a typed

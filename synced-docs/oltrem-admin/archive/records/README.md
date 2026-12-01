@@ -149,4 +149,5 @@ The records since 23 November:
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
 | [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | the Vendor told at the top which apps lack sign-in, checklist kept open; Cloudflare token form pre-ticked; every integration's quickest way; P1150-P1151 |
 | [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |
-| [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1156 |
+| [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1170 |
+| [The start page starts by itself](2026-12-01-start-by-itself.md) | Production with the Oltrem client portal the first time, then the run and portal picked last; sharing always pressed; P1171 |

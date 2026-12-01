@@ -12,6 +12,12 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 > from [the main list](phone-tests.md) so each list stays small enough to read whole. They run
 > the way that list says; a passed or failed line is noted there.
 
+From [record](../archive/records/2026-12-01-start-by-itself.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1171 | On the PC: `git pull`, then double-click `start-windows.cmd`. Then Stop, pick Local, Start; close the window and open the file again | The page opens with Production already running Oltrem client, no portal asked; the second time Local starts by itself |
+
 From [record](../archive/records/2026-11-12-instant-pages.md):
 
 | # | Open | You should see |

@@ -25,6 +25,6 @@ the request until the platform ended it → it fails with a cause. Light and dar
 already offers Light, Dark and Match device in the sidebar; the form page now follows too.
 
 **Checked.** `pnpm verify` (summary in the commit); new tests for each behaviour; phone test
-P1156. Not checked: `pnpm cpu` end to end (the inspector lost a profile on two runs). Left for a
+P1170. Not checked: `pnpm cpu` end to end (the inspector lost a profile on two runs). Left for a
 yes: the three unused Zag widgets and their five packages; shared helpers for the 12 base64url,
 11 SHA-256 and 18 email-check copies (which email rule wins); Home's Get started reads.
