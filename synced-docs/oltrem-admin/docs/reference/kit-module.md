@@ -58,8 +58,9 @@ Rules the gates hold the module to:
   what people typed from running as a spreadsheet formula; times on the company's clock come from
   `@oltrem/core-config`.
 - A page is one invocation, and the Free plan allows 50 database queries in one (a `batch` counts
-  as one). Home calls every module's `todo` and `home` on each view, so each answers in one query
-  or one batch; the client template's screens test fails when Home makes more than 40 or another
+  as one). Home calls every module's `todo` and `home` on each view. The reads started in the same
+  turn already go as one batch (core-http's `groupReads`), but reads awaited one after another
+  cost one query each, so start a part's reads together; the client template's screens test fails when Home makes more than 40 or another
   page more than 10, and names the page.
 - The Worker code never imports `src/pages.tsx`, and the pages never import `src/module.ts`.
 

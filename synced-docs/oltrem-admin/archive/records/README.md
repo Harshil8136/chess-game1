@@ -152,3 +152,4 @@ The records since 23 November:
 | [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1170 |
 | [The start page starts by itself](2026-12-01-start-by-itself.md) | Production with the Oltrem client portal the first time, then the run and portal picked last; sharing always pressed; P1171 |
 | [The unused Zag.js widgets removed](2026-12-01-zag-widgets-removed.md) | Combobox, Menu and DateRange and their five packages; nothing visible changes |
+| [The reads a page starts together go as one batch](2026-12-01-reads-grouped.md) | core-http groups same-turn SELECTs into one D1 batch; Home 35 queries → 6, every sidebar page 180 → 76; nothing visible changes |
