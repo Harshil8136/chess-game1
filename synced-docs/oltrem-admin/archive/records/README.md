@@ -166,9 +166,6 @@ The records since 16 November:
 | [Reports: charts you can explore](2026-11-27-reports-explore.md) | a finger, the mouse or the keys read a chart day by day against the period before; a tap opens the day in the Audit log or zooms to its week; figures pick the chart; Earlier and Later; P1040-P1046 |
 | [Reports: one pop-up, no blank room, a report for each kind of work](2026-11-27-reports-focus.md) | the browser titles off the chart; panes stacked in three columns; an area or action opens its own report under Showing; Latest in the log for audit.read; P1070-P1075 |
 | [The Apps page remade on the twenty UX laws](2026-11-28-apps-page-remade.md) | a find box, one-row cards with one pill, the app's colour on hover, connected cards marked, failing first; the laws in the design skill; P1120-P1122 |
-<<<<<<< HEAD
 | [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
-=======
 | [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
->>>>>>> 1336456b412bc783a87cc43a766fa66fbfc357a5
