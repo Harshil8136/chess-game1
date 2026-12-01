@@ -2,7 +2,7 @@
 title: "@oltrem/core-module: defining a module"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-01
 sources: [packages/core-module/src/module.ts]
 ---
 
@@ -119,3 +119,11 @@ only what the person may see; `containing(words)` is the escaped `LIKE` pattern.
 search: { title: 'Notes', capability: 'notes.read',
   find: async (words, ctx) => (await notesFor(ctx, containing(words))).map((n) => ({ title: n.title, href: `/notes/${n.id}` })) },
 ```
+
+## When someone leaves
+
+**`leaving`**: a title, a capability, `list(ctx, email)` answering items (title, optional note, a
+portal page) and an optional `end(ctx, email)` answering how many it ended. It adds
+`GET /api/<module>/leaving?email=` (at most `LEAVING_ITEMS`, 20, with the total) and, with `end`,
+`POST /api/<module>/leaving/end`. A person's Sessions page lists every part, and "They left" turns
+the account off, then calls each `end`; a part without one is listed to close by hand.
