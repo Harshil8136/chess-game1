@@ -57,7 +57,7 @@ is untouched; removing the cursors and rows rebuilds the counts.
 An extra (`analytics.summary`) that starts off (migration `0074_parts_summary_off.sql` for saved
 lists). The daily job counts the last full week (Monday to Sunday, UTC) against the week before and
 emails each Owner (active, holding the top role at the company directly or by group, not blocked,
-`summaryTo` 5 at most) "Last week at" the company: a line per `SUMMARY_LINES` work done in either
+`summaryTo` 5 at most) "Last week at" the company: `summary` sections' figures, a line per `SUMMARY_LINES` work done in either
 week, people's changes (the portal's own left out), people who used it, the money sections against
 the week before, the steps from visit to payment, each website app's last 7 days, and how to switch
 it off. Sections are read in-process once, as the first Owner, after their routes' own check; a
@@ -119,7 +119,7 @@ Counts and ids the log already holds, never what changed. No errors of its own: 
 
 | File | What it proves |
 |---|---|
-| `test/analytics.test.ts` | The manifest; counting the log once, in chunks, from its first row; quiet days, the period before, areas and actions; the company check; pruning; whose work and the company clock; an area or action focus (latest rows for `audit.read` only); the apps list, one app's view, right now, recordings, the player and the lists (404, 422, the same check); the Monday summary (timing, the Owners, never twice, a failed send retried with the same keys) |
+| `test/analytics.test.ts` | The manifest; counting the log; periods, areas, actions, focus; the company check; pruning; the company clock; every website route (404, 422); the Monday summary (timing, Owners, never twice, retries, its groups) |
 | `test/unusual.test.ts` | An unusual day, a range with its marks and last full day, the alert raised and resolved |
 | `test/pages.test.ts` | Areas and actions in words linked to the log, what stands out, option rows, the chart's figure; the Website tab hidden, empty or failed, one app at a time (the first by default, an Apps row of logos), every board part with its words, grades and links, kept copy and missing part, funnel, recordings and errors, chart choice, right now every 30 seconds, an app removed; recordings, the player and its times; each list alone with its words and links; the steps saved or refused; Cloudflare's parts; the marks, the unusual line, Custom, the CSV |
 

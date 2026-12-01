@@ -25,6 +25,8 @@ sources: [packages/core-module/src/module.ts, report.ts, pages.ts]
   a `note`;
 - `steps` (`enquiries`, `quoted`, `won`, `paid`) for the Money tab's "From visit to paid".
 
+`summary: true` also makes each figure a line of the Monday summary email.
+
 Helpers: `reportPeriod(days, to)`, `tally(period, rows, pick)` (folds rows by day `d` into both
 totals and daily lines), `mainCurrency(rows)`, `bytes(n)`. The analytics module's `parts` lists the
 sections; the page asks only the open tab's.

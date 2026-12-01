@@ -199,3 +199,5 @@ From [record](../archive/records/2026-11-28-apps-apart.md):
 | P1087 | Reports, Website: tap Cloudflare's logo, then PostHog's | Each app alone with its name beside its logo; nothing of the other app's figures |
 | P1088 | On a computer, rest the pointer on a logo | Its full name |
 | P1089 | The same row in the dark theme | PostHog's black logo drawn light |
+| P1133 | Reports, Services | "Watched for you": found, fixed, still open |
+| P1134 | Monday summary email | Opens with the same three lines |

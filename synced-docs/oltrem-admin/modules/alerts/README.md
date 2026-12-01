@@ -99,7 +99,8 @@ Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`
 | `POST /bulk` | `alerts.manage` | `{ action, ids }`: `acknowledge`, `resolve` or `delete` (resolved, `alerts.delete`), `BULK_MAX` 100; one audit entry; answers `done` |
 
 Each is audited (`alerts.acknowledge`, `.release`, `.resolve`, `.note`, `.mute`, `.delete`). Module
-parts: Home's card (open, critical), Needs you, and Get started (done once someone is named).
+parts: Home's card (open, critical), Needs you, Get started (done once someone is named), and
+Reports' "Watched for you" (found, fixed, open; also emailed Mondays).
 Needs you (`alerts.manage`) lists each untaken alert, critical first, at most `TODO_ALERTS` (5),
 with its "What to do:" line and one press: its `fix` (an API route), else Assign to me.
 

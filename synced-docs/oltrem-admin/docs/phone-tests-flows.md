@@ -3,7 +3,7 @@ title: "Phone tests owed: the flows fixed on 15 November"
 status: living
 owner: vendor
 last_verified: 2026-11-22
-sources: [archive/records/2026-11-15-flows-fixed.md; archive/records/2026-11-21-safer-and-calmer.md; archive/records/2026-11-22-audit-log-fuller.md; archive/records/2026-11-22-first-run-and-home.md; archive/records/2026-11-22-connect-apps.md; archive/records/2026-11-22-smooth-phone-frame.md; archive/records/2026-11-22-calm-and-modern.md; archive/records/2026-11-22-starting-setup-and-imports.md; archive/records/2026-11-22-connected-data-pages.md]
+sources: [the records of 15 to 22 November in archive/records/ named in each table]
 ---
 
 # Phone tests owed: the flows fixed on 15 November
