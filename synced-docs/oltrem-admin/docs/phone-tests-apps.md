@@ -110,11 +110,13 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
 | P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
 | P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
-| P1132 | Apps as the Vendor, at the foot | One-step sign-in, N of 7 ready; each app not ready has steps |
-| P1150 | Apps as the Vendor, with an app not set up | At the top: Sign-in buttons are off for N apps, naming them; Set them up opens the checklist |
+| P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
+| P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
 | P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
 | P1152 | Apps, PostHog (or any app with sign-in set up) | The window shows the portal and the app joined by a moving line, three promises, Use a key instead as a small link, the app's button at the foot |
 | P1153 | Email settings (Mail), with the sign-in service updated | Continue with Resend above the card; on Resend's page approve; back here "Signed in to Resend", type the address, Connect: the steps pass with no key |
+| P1154 | Apps, Analytics, PostHog | A narrow window: title and close only, two tiles with a moving light, three pills; a press on a pill opens the three promises; Use a key instead at the foot's left, a solid Continue with PostHog on the right |
+| P1155 | Apps, Analytics, PostHog, then Use a key instead | The key's window opens; Back to one-press sign-in returns to the first |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
