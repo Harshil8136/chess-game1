@@ -69,13 +69,13 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 (`address`, `method`, `area`) and may answer a `weight` (one call counting as several), or throw a
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`.
 
-**The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`), the Model Context
-Protocol (one JSON answer, no session), with a key or an AI app's sign-in. Tools: `guide` (each
-section's `ai` and the key's limits, also as `guide://` resources and a prompt a job; each read a
-row `mcp.guide-*`), `list_endpoints`, `read`, and `change` for sections at Edit or Manage (never
-`MCP_NEVER_CHANGES` or DELETE; only a listed change; `ask` needs `confirmed`). Calls go back
-through `/hooks/api/` (rows say `via: 'ai'`); `chatgpt` adds `search` and `fetch`. `signIn` serves
-`MCP_RESOURCE_META` and `MCP_SERVER_META`, and the door's 401 points there.
+**The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`), MCP with one JSON answer, by
+key or AI sign-in. Tools `guide` (module `ai`; also `guide://` resources and prompts; rows
+`mcp.guide-*`), `list_endpoints`, `read`, `change` (Edit or Manage; never `MCP_NEVER_CHANGES` or
+DELETE; `ask` needs `confirmed`; an Idempotency-Key from the message); `chatgpt` adds `search`,
+`fetch`. Calls go through `/hooks/api/` (`via: 'ai'`); `PERSONAL` fields masked without
+`personal`; `strike` hears AI refusals. `signIn` serves `MCP_RESOURCE_META`, `MCP_SERVER_META`.
+`MCP_MODERN` (2026-07-28): `server/discover`, the version per request.
 
 ## Startup, session and identity
 

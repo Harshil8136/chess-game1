@@ -80,7 +80,9 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`), note, pause
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
-  guarded `UPDATE` (`KEY_DAY_CAPS`), hours on the company clock, `ai`, and `app` (`KEY_APPS`).
+  guarded `UPDATE` (`KEY_DAY_CAPS`), hours on the company clock, `ai` (2: `aiPersonal`), `app`
+  (`KEY_APPS`). `iam.ai_off` refuses all AI; `strike` pauses a key (`KEY_STRIKES`,
+  `iam.key-auto-paused`, Needs you).
   Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key (`signed_in`, secret
   never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed.

@@ -181,14 +181,15 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem d
 
 | # | Open | You should see |
 |---|---|---|
-| P1270 | API keys | Connect an AI app: the address, Copy |
-| P1271 | Claude, Connectors, Add custom connector: paste it | Allow page, then claude.ai |
-| P1272 | Allow; ask Claude what the portal holds | It answers |
-| P1273 | The key Claude: Revoke | "Signed in from claude.ai"; Claude must sign in again |
-| P1274 | ChatGPT, Developer mode, an app with the address | Allow page |
-| P1275 | Make a key | "Most AI apps need no key"; apps in 3 groups |
-| P1276 | Ask Claude how to add a task | The portal's steps |
-| P1277 | Ask Claude to invite a customer | It asks you first |
-| P1278 | An API key | Buttons by its name; app logo under |
-| P1279 | Permissions | One app tile; sections grouped |
-| P1280 | Search a key's name | Opens; ‹ API keys goes back |
+| P1270 | API keys | AI app address, Copy |
+| P1271 | Claude: add connector, paste it | Allow page |
+| P1272 | Allow; ask what it holds | It answers |
+| P1273 | Revoke the key Claude | Claude signs in again |
+| P1274 | ChatGPT developer mode: add it | Allow page |
+| P1275 | Make a key | "Most AI apps need no key" |
+| P1276 | Ask Claude to add a task | The steps |
+| P1277 | Ask Claude to invite a customer | Asks first |
+| P1278 | An API key | Buttons by name; logo |
+| P1279 | Permissions | One app tile; groups |
+| P1280 | Search a key | Opens; ‹ back |
+| P1281 | Ask Claude an email; tick personal details; Stop all AI | a•••@…; shown; refused |

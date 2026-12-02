@@ -162,6 +162,7 @@ The records since 23 November:
 | [The AI guide in the AI door](2026-12-02-ai-guide.md) | Each module's guide, the key's limits, jobs as prompts; ask-first and never-for-AI changes; app picker remade; P1275-P1277 |
 | [API key pages tightened](2026-12-02-key-pages.md) | Commands on the name's line, limits in two columns, sections in sidebar groups; guides for every section; every brand logo has a row; P1278-P1279 |
 | [A way back and search for keys](2026-12-02-way-back-and-search.md) | ‹ tab on a record's title line; search opens API keys and groups; P1280 |
+| [AI safety switches](2026-12-02-ai-safety-switches.md) | Personal details hidden from AI, Stop all AI, self-pausing keys, MCP 2026-07-28; P1281 |
 | [One look per job on every page](2026-12-02-one-look-everywhere.md) | a role's record head; one toolbar with Filters; states as a dot and a word, plain counts; the one card and one meter; one save bar; icons for letter squares; Mail's old classes kept; P1190-P1197 |
 | [Audit log: an opened entry in one order](2026-12-02-audit-entry-calmer.md) | why and what changed first, two lined-up fact lists with Show all beside each value, ids under Technical details; a run of reads is one row; keys by name; P1260-P1261 |
 | [Audit log: the exact request and error codes explained](2026-12-02-audit-request-and-errors.md) | the address reached with secrets cut, query, referrer, ray, what was sent by field name; unknown /hooks/ addresses logged (5 a minute); a code's meaning and what to do; Export and Tamper check as pop-ups; P1262-P1265 |
