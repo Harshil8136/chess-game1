@@ -71,11 +71,11 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 
 **The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`) speaks the Model
 Context Protocol (Streamable HTTP, one JSON answer, no session; versions `MCP_VERSIONS`) with the
-same key. `keys` is asked with no `area` and may answer `areas`, the key's sections. Two tools,
-both `readOnlyHint`: `list_endpoints` (the GET routes of those sections; one section adds its query
-fields through `schemaOf`) and `read`, which sends a GET back through `/hooks/api/` with the same
-headers, so the key's checks, rate and Requests apply to each read and nothing can change. A read's
-answer is cut at `MCP_ANSWER_MAX` characters. Other messages count once against the rate.
+same key. `keys`, asked with no `area`, answers a `KeyIdentity` (`areas`, `levels`, `app`,
+`readOnly`). `list_endpoints` lists GET routes, and `MCP_CHANGES` of sections at Edit or Manage
+(never `MCP_NEVER_CHANGES`, never DELETE); `read` and `change` call back through `/hooks/api/`
+with the same headers, so every key check applies; rows say `via: 'ai'`. `chatgpt` adds `search`
+and `fetch`; `gemini` gets one type a field. Answers stop at `MCP_ANSWER_MAX` characters.
 
 ## Startup, session and identity
 

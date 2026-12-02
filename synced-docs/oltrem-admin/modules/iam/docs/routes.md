@@ -89,5 +89,5 @@ In the one ledger `oltrem_migrations`, each additive and idempotent:
 | `0065_iam_blocks.sql` | `iam_principals.blocked_until`, `signed_out_at` |
 | `0076_iam_ready_role_names.sql` | Renames the ready roles to Admin, Member and Viewer where free |
 | `0078_iam_drop_policy_compiles.sql` | Drops the unused `iam_policy_compiles` (`-- contract:`) |
-| `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql`, `0105_iam_api_key_controls.sql` | `iam_api_keys`, its limits and its controls (note, pause, daily cap, hours, AI) |
+| `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql`, `0105_iam_api_key_controls.sql`, `0106_iam_api_key_app.sql` | `iam_api_keys`, its limits, its controls (note, pause, daily cap, hours, AI) and its app |
 | `0101_iam_idempotency.sql` | `iam_idempotency`, keyed by key and Idempotency-Key |

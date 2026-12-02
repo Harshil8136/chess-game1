@@ -82,7 +82,7 @@ notes. At most `HOOK_ROWS_A_MINUTE` (30) a route per isolate; the rest are count
 ## Reading and checking
 
 `list({ actor, action, target, module, outcome, kind, q, count, since, until, before, limit })` pages
-newest first (`kind` `people` or `automatic`; `q` anywhere, `%` and `_` literal; `count` adds counts
+newest first (`kind` `people`, `automatic`, `keys` or `ai`, a key call through the AI door; `q` anywhere, `%` and `_` literal; `count` adds counts
 across every page) with a `before` cursor. `range(since, until, limit)` gives a range oldest first.
 `verify({ from, to })` recomputes each row's hash and names those that no longer match, returning the
 stored hashes for the seal. The hash covers every field but the sequence; details are canonical

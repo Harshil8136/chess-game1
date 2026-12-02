@@ -93,12 +93,14 @@ location, optional end).
   changes (`KEY_DAY_CAPS`, counted in one guarded `UPDATE` on the company day, reads never count);
   working hours `<days 1-7>|HH:MM|HH:MM` on the company clock (Bookings' time zone, else UTC); and
   `ai` (off refuses the AI door). The role stays the ceiling: a level only takes away.
+- **App** (migration `0106`): one of `KEY_APPS` or '' (any program); `verify` tells the AI door it
+  with `levels` and `readOnly`.
 - **Managing.** Rotate (`POST /keys/:id/roll`) shows a new secret once and keeps the old one for
   `overlapHours` (`KEY_OVERLAPS` 0, 1, 24, 168). Change access (`POST /keys/:id/access`) grants
   the new role before ending the old. These and Change limits first ask `governance.mayGive`.
   Revoke (`DELETE /keys/:id`) ends it at once; Delete (`POST /keys/:id/remove`) takes a revoked
   or ended key off the list, its account kept off for the audit trail. `GET /keys/:id` adds its
-  last `KEY_ACTIVITY_ROWS` audit rows.
+  last `KEY_ACTIVITY_ROWS` audit rows, its calls and what was done to it.
 - **Rules.** Making and revoking need `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every
   change is audited (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`); addresses
   are counted, never written. `@oltrem/core-health` counts its calls

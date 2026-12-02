@@ -239,8 +239,6 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 |---|---|---|
 | P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
 | P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |
-| P1159 | API keys, How to use, AI assistants | MCP address ending /hooks/api/mcp, a Claude Code line and a Cursor block ([record](../archive/records/2026-12-02-ai-door-read-only.md)) |
-| P1160 | Add that address and a read-only key in Claude Code or Cursor; ask "who am I in the portal" | It lists what it can read, then reads; the call shows in the key's Requests |
 
 ### One look per job on a person's page, 2 December
 
@@ -263,10 +261,21 @@ From [record](../archive/records/2026-12-02-api-keys-remade.md):
 |---|---|---|
 | P1178 | Integrations, API keys, in a company with only the Owner role | "Make a role for keys first" and Make a Viewer role; no empty Make a key |
 | P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; Find a key and state chips; one even list (name, role, sections, last use, state) with At a glance beside it, under it on a phone |
-| P1180 | Make a key | Three cards: 1 Who it acts as, 2 Limits (requests a minute, changes a day, hours, start, end, addresses, AI assistants), 3 What it may do (each section None, View, Edit or Manage); Make the key at the foot |
 | P1181 | Set every section to None, then Make the key | It asks for View, Edit or Manage on one section and keeps what you typed |
 | P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; under the name Works, the role, Never used; tabs Overview, Permissions, Requests, History, How to use |
 | P1183 | Its Overview | What it may do with each level; Limits says 50, Any time, Any address, AI assistants may use it; Key and Note cards |
 | P1184 | Permissions: change one level | Save changes and Discard appear at the foot only now; Save, and Overview shows the new level |
 | P1185 | Pause, then call with the key; Resume | Paused with an amber dot; the call is refused as paused; Resume and it works |
 | P1186 | API keys, Pause all, then Resume all | Every key Paused, then Works; both in each key's History |
+
+### API keys for AI apps, 2 December
+
+From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1230 | Make a key | 1 What will use it: a tile an app with its logo (Claude, ChatGPT, Gemini, Cursor and more); then Who it acts as, Limits, What it may do |
+| P1231 | Pick Cursor, make the key | Under the key, Set up Cursor; Add to Cursor opens Cursor to install it |
+| P1232 | The keys list | That key shows Cursor's logo and "Cursor · role" |
+| P1233 | Its History | Every call, From AI apps, Refused, Changes to the key; a column a day; a row opens to where and how |
+| P1234 | In Claude, ask to add a note in a section the key holds at Edit | It is added; its History row says it came from Claude |
