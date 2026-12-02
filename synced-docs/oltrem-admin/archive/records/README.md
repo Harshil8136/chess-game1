@@ -171,3 +171,4 @@ The records since 23 November:
 | [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: Only yours, and a managed section's rows (`/api/audit/section`, `manages`); never Access's; the owner's pick; P1266 |
 | [Audit log: probes as a signal](2026-12-02-audit-probes.md) | Probes beside Refused, a tap to their rows; a run from one address is one row listing each address tried; P1263 reworded |
 | [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | `audit.refused` every 5 minutes: one address refused 20 times in 15 minutes, twice in a row, opens an alert; extra Watch for refused calls, off at first, migration 0108; P1267 |
+| [Audit log: History on every record's page](2026-12-02-record-history.md) | a History button on each `/x/:id` page, the log at `target=<id>` over 90 days, added by the frame; P1282 |

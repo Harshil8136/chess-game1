@@ -54,6 +54,6 @@ password fields, never put back into a page.
 | Sign out (account menu, `data-reload`) | Behind Access `SIGN_OUT`, `POST /api/iam/me/sign-out`, then `/cdn-cgi/access/logout`; locally `/local/sign-out` | Out of the portal |
 
 Every page sits in the frame (`src/layout.tsx`, [the frame](frame.md#the-frame)): the sections in the
-sidebar only (R-12); a head row (the group's icon, title, a line or `sub`, and `tools`); a set's
-tabs; `ActionRow`, `Stats` from the answers already read, and the sections. Empty lists say so in a
-dashed box.
+sidebar only (R-12); a head row (the group's icon, title, a line or `sub`, and `tools`; a record's
+page, `/x/:id`, adds History: the Audit log at `target=<id>`, 90 days); a set's tabs; `ActionRow`,
+`Stats` from the answers already read, and the sections. Empty lists say so in a dashed box.
