@@ -155,3 +155,4 @@ The records since 23 November:
 | [The reads a page starts together go as one batch](2026-12-01-reads-grouped.md) | core-http groups same-turn SELECTs into one D1 batch; Home 35 queries → 6, every sidebar page 180 → 76; nothing visible changes |
 | [AI assistants read the portal with an API key](2026-12-02-ai-door-read-only.md) | MCP at /hooks/api/mcp: list what the key can read, then read; GET only through the key checks; How to use, AI assistants; P1159-P1160 |
 | [One look per job, starting with a person's page](2026-12-02-one-look-per-job.md) | Design rules as one look per job and a page grammar; owner-rules.md; design-a-screen skill; retired-looks test; a person's page rebuilt; P1172-P1177 |
+| [API keys remade](2026-12-02-api-keys-remade.md) | a level per section, pause and Pause all, daily cap, working hours, AI on or off, note; list, Make a key page and key page in one look per job; the choice part draws a fact, a track or a dropdown; P1178-P1186 |

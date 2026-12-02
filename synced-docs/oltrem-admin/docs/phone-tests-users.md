@@ -26,11 +26,8 @@ From [record](../archive/records/2026-11-25-api-keys-management.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P658 | Users and access, API keys, Make a key: a name, a role, Read only, 15 calls a minute, More limits: one part, an end in 7 days | The key is shown once with Copy; the list shows okey_ and its id, the role, Works until the date; Users does not list it |
-| P659 | Tap the key | Details: state, role, Read only, 15, the part, Any address, Never used; Rotate, Change limits, Change access, Revoke in one row |
 | P660 | On a computer, run the curl line from How to use with the key | A JSON answer; a minute later Calls shows a column and the call with its status and your address |
-| P661 | Run a POST with the read-only key, then add an address in Change limits that is not yours and call again | 403 saying the key only reads, then 403 naming your address; both refused calls show in Calls |
-| P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up; Details shows until when the old one works |
+| P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up |
 | P663 | Change access to another role | The role in Details changes; History lists every step in plain words |
 | P664 | Revoke, then Delete | After Revoke only Delete is offered; after Delete the key leaves the list and the Audit log keeps both |
 | P665 | Open the old key account link you had in Users | It says it belongs to an API key and links to the key's page |
@@ -40,8 +37,6 @@ From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 | # | Open | You should see |
 |---|---|---|
 | P667 | Users and access, API keys, How to use | Chips Quick start, Endpoints, Errors, How access works; coloured cards; cURL, JavaScript and Python each with Copy; an endpoint opens to its cURL line |
-| P668 | The keys list, then a key | Figures above coloured key rows with a state tag; the key's page titled with its name, figures and two cards, Access and Key |
-| P678 | The key's How to use, a read-only key with one part | Only GET routes of that part, each opening to a ready call; the errors list with colours and fixes |
 | P679 | Integrations, Developer: the chips, then API reference; then API keys, How to use, the end of How access works | An API keys chip opens the keys; API reference starts with a note linking to How to use and API keys; How to use links to webhooks in Developer |
 
 From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
@@ -202,7 +197,6 @@ From [record](../archive/records/2026-11-25-dialogs-remade.md):
 |---|---|---|
 | P750 | Customers, Add a customer; on a computer, then a phone, light and dark | A head with a rose icon tile, the title, one line and a close button; email and name side by side on a computer, one under the other on a phone; Cancel and Add the customer in a foot that stays |
 | P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the foot with Claim it stay; Category is one track, the picked one raised in amber |
-| P752 | As an Owner: Users and access, API keys, Make a key | Two parts under small headings, Who it acts as and The key and its limits; Name and Access type side by side; Calls a minute and Access ends as tracks; Make the key in the foot |
 | P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
 | P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |
 
@@ -243,8 +237,6 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P995 | A key's page, Rotate | Stop it now is chosen; the secret shows once |
-| P996 | A key's page, then Requests | Rate limit, Permissions, Sections; Requests per day, Latest requests |
 | P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
 | P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |
 | P1159 | API keys, How to use, AI assistants | MCP address ending /hooks/api/mcp, a Claude Code line and a Cursor block ([record](../archive/records/2026-12-02-ai-door-read-only.md)) |
@@ -262,3 +254,19 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 | P1175 | Open Email, pick Allow on one row | A small blue dot appears at that row's left edge and the row does not move; Access ends and Save changes appear at the card's foot, no Deny tick |
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
 | P1177 | JSON at the top right, then their Overview | Their own policy with List and JSON at the end of its tools; What they can do in the same even rows |
+
+### API keys remade, 2 December
+
+From [record](../archive/records/2026-12-02-api-keys-remade.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1178 | Integrations, API keys, in a company with only the Owner role | "Make a role for keys first" and Make a Viewer role; no empty Make a key |
+| P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; Find a key and state chips; one even list (name, role, sections, last use, state) with At a glance beside it, under it on a phone |
+| P1180 | Make a key | Three cards: 1 Who it acts as, 2 Limits (requests a minute, changes a day, hours, start, end, addresses, AI assistants), 3 What it may do (each section None, View, Edit or Manage); Make the key at the foot |
+| P1181 | Set every section to None, then Make the key | It asks for View, Edit or Manage on one section and keeps what you typed |
+| P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; under the name Works, the role, Never used; tabs Overview, Permissions, Requests, History, How to use |
+| P1183 | Its Overview | What it may do with each level; Limits says 50, Any time, Any address, AI assistants may use it; Key and Note cards |
+| P1184 | Permissions: change one level | Save changes and Discard appear at the foot only now; Save, and Overview shows the new level |
+| P1185 | Pause, then call with the key; Resume | Paused with an amber dot; the call is refused as paused; Resume and it works |
+| P1186 | API keys, Pause all, then Resume all | Every key Paused, then Works; both in each key's History |

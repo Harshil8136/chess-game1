@@ -44,7 +44,7 @@ booleans, never a hash. Create `201` with ids, change or end `204`, read `200`.
 | `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | The company, the registry and every list, filtered by status, scope, role, subject or person; `/bindings?inForce=true`; each binding with `scopeName` and `scopeParentId` |
 | `GET /people/:id/access?scopeId=` | `iam.read` | "See it as": every capability with its `name`, whether the person may use it there and why (`owner`, `allow`, `deny`, `not_granted`, a floor), and its `sources` (`sourcesOf`). Read only; no session made |
 | `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions |
-| `GET /keys`, `POST /keys`, `DELETE /keys/:id`, `GET`, `PATCH /keys/:id`, `POST /keys/:id/roll`, `/access`, `/remove` | `iam.keys.manage` | API keys ([care-on-the-tick](care-on-the-tick.md#api-keys)) |
+| `GET /keys`, `POST /keys`, `DELETE /keys/:id`, `GET`, `PATCH /keys/:id`, `POST /keys/:id/roll`, `/access`, `/pause`, `/resume`, `/remove`, `POST /keys/pause` | `iam.keys.manage` | API keys ([care-on-the-tick](care-on-the-tick.md#api-keys)) |
 | `POST /invitations`, `/invitations/many`, `/invitations/:id/again`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one address (token answered once) or up to 50 (`made`, `refused` with `personId` or `invitationId`); `send` emails each link; send again; withdraw |
 | `POST /requests/:id/decision`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request; open, decide and close a review |
 | `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below your standing, with capabilities you hold |
@@ -89,5 +89,5 @@ In the one ledger `oltrem_migrations`, each additive and idempotent:
 | `0065_iam_blocks.sql` | `iam_principals.blocked_until`, `signed_out_at` |
 | `0076_iam_ready_role_names.sql` | Renames the ready roles to Admin, Member and Viewer where free |
 | `0078_iam_drop_policy_compiles.sql` | Drops the unused `iam_policy_compiles` (`-- contract:`) |
-| `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql` | `iam_api_keys` and its limits |
+| `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql`, `0105_iam_api_key_controls.sql` | `iam_api_keys`, its limits and its controls (note, pause, daily cap, hours, AI) |
 | `0101_iam_idempotency.sql` | `iam_idempotency`, keyed by key and Idempotency-Key |

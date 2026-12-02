@@ -83,9 +83,16 @@ location, optional end).
   (`KEY_USE_EVERY_MS`); 20 keys a company (`KEYS_MAX`).
 - **Limits** (migration `0090`, `PATCH /keys/:id`): calls a minute (`KEY_PACES` 60, 30, 15, 6; a
   slower key counts `weight` times), allowed addresses (up to `KEY_ADDRESSES_MAX`), a start time,
-  read only, and the module ids it may call. Unknown, revoked or ended is 401; a working key
-  outside its limits is `KIT-E-0403` naming why. Asked with no area (the AI door, 2026-12-02),
-  `verify` skips the section check and answers the key's `areas`; its reads are checked again.
+  read only, and its sections. Unknown, revoked or ended is 401; a working key that may not make
+  the call is 403 saying why. At the AI door (no section yet) `verify` skips the section check and
+  answers the key's sections; its reads are checked again.
+- **Controls** (2026-12-02, migration `0105`): each section with a level, `id:view` (GET and HEAD
+  only), `id:edit` (no DELETE) or a bare `id` (all its role allows; `KEY_LEVELS`, `levelOf`); a
+  note; **pause** (`POST /keys/:id/pause`, `/resume`, and `POST /keys/pause` `{paused}` for every
+  working key the actor could give, each audited `iam.key-paused` or `-resumed`); a daily cap on
+  changes (`KEY_DAY_CAPS`, counted in one guarded `UPDATE` on the company day, reads never count);
+  working hours `<days 1-7>|HH:MM|HH:MM` on the company clock (Bookings' time zone, else UTC); and
+  `ai` (off refuses the AI door). The role stays the ceiling: a level only takes away.
 - **Managing.** Rotate (`POST /keys/:id/roll`) shows a new secret once and keeps the old one for
   `overlapHours` (`KEY_OVERLAPS` 0, 1, 24, 168). Change access (`POST /keys/:id/access`) grants
   the new role before ending the old. These and Change limits first ask `governance.mayGive`.
@@ -93,7 +100,7 @@ location, optional end).
   or ended key off the list, its account kept off for the audit trail. `GET /keys/:id` adds its
   last `KEY_ACTIVITY_ROWS` audit rows.
 - **Rules.** Making and revoking need `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every
-  change is audited (`iam.key-made`, `-changed`, `-rolled`, `-revoked`, `-deleted`); addresses
+  change is audited (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`); addresses
   are counted, never written. `@oltrem/core-health` counts its calls
   (`GET /api/health/requests/key/key:<id>`). Tests: `test/keys.test.ts`.
 
