@@ -211,4 +211,5 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1267 | Switch on Watch the Audit log; open 20 made-up /hooks/ | An alert names you |
 | P1291 | Tap Sensitive; change a role | Only those; an alert |
 | P1292 | Audit log on a phone; scroll | The day stays on top; initials |
+| P1293 | Audit log on a computer | A row a line: time, code |
 | P1290 | Open a booking; History | Its name, each change |
