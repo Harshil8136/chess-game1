@@ -187,7 +187,7 @@ From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P780 | Audit log, When: 30 days | A column a day under the count, red where refused; tap one: that day only, "(show all)" returns |
+| P780 | Audit log, When: 30 days | A column a day, red where refused; tap one: that day only |
 | P781 | Sign in from a browser you have not used before, then open the Audit log | Your sign-in row says New browser in amber |
 | P782 | Audit log, search for "approval" or "invoice" | Every row reads as a sentence; no row shows a dotted code like invoices.pay |
 
@@ -195,9 +195,9 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P786 | Audit log | Signals with their counts under the count; tap one: only those rows |
+| P786 | Audit log | Signals with counts; tap one: only those rows |
 | P787 | Open any row you made today | What changed first; then When, Who, Device beside Place, Network, Request; the rest under Technical details |
-| P788 | Download a list as CSV, then open the Audit log | "downloaded <file> from <section>"; open it: File and Size |
+| P788 | Download a list as CSV; open the Audit log | "downloaded <file>"; File and Size |
 | P789 | Change a setting, then open its row | What changed: old value muted, new in green |
 | P790 | With an API key, call the portal once with a wrong secret | A red row naming the key and the reason; Show all beside API key narrows to it |
 | P791 | Open a row; Show all beside Address, then Network | The log narrows to each, "(show all)" returns |
@@ -209,4 +209,4 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
 | P1266 | As staff: My access, Audit log; as a manager, your section in Filters | Your own entries; then all of that section's |
 | P1267 | Switch on Watch for refused calls; open 20 made-up /hooks/ addresses | An alert names you |
-| P1282 | Open a booking; tap History | Only that booking's rows |
+| P1290 | Open a booking; tap History | Its name, each change (before → after) |
