@@ -242,3 +242,9 @@ From [screens](../packages/screens/README.md):
 | # | Open | You should see |
 |---|---|---|
 | P422 | Pick a colour from the dots in the sidebar's account menu; then Admin, Settings, Colours for everyone: pick another palette, Save changes | Saved, and the portal turns to the colours just saved on your phone too; the card says saving clears your own pick |
+
+From [record](../archive/records/2026-12-02-one-look-everywhere.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1197 | Email: Compose a message, then Templates, then Campaigns' lists | Ready to send opens its details as before; the template form, sender and list cards keep a plain card edge |

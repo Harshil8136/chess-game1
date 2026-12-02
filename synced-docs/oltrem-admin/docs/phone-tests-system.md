@@ -19,7 +19,7 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P960 | Admin, Scheduled jobs, on the phone and then a computer | One strip of four tiles at the top (Jobs, Last 24 hours, Next tick, Plan allowance), each with a coloured icon and a green or red line at its foot; Up next and Just ran in their own boxes; each job a row with a coloured pill and an arrow |
+| P960 | Admin, Scheduled jobs, on the phone and then a computer | One strip of four tiles at the top (Jobs, Last 24 hours, Next tick, Plan allowance), each with a coloured icon and a green or red line at its foot; Up next and Just ran in their own boxes; each job a row with a dot, a word and an arrow |
 | P961 | Tap a job's row | It opens in a panel from the right (the whole screen on a phone), the list behind it; X, Escape or a tap outside closes it |
 | P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's green note shows there; Open as a page opens the full page |
 
@@ -49,8 +49,8 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 | # | Open | You should see |
 |---|---|---|
 | P962 | All jobs | A box for each part with its letter in the part's colour; each job's row shows its schedule, last run, next run and a thin strip of its last 24 hours |
-| P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the pill turns amber "Paused" and back |
-| P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show coloured pills |
+| P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the dot turns amber, "Paused", and back |
+| P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show dots and words |
 
 From [record](../archive/records/2026-11-12-quiet-portal.md):
 

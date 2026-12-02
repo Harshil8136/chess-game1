@@ -248,12 +248,12 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1172 | Open a user, on a computer then a phone | Under the name one line of words: Active with a green dot, their role as a link, last sign-in, member since; then Overview, Permissions, Sessions, Activity as underlined tabs, smaller than the section's; no capsules, no boxed row |
-| P1173 | Their Permissions on a computer, light and dark | Permissions (List or JSON at its top right, Find a permission, one even list: icon, name, level as a dot and a word, "2 of 9", arrow) with What they have beside it; no tiles, bars, ring or coloured pills |
+| P1172 | Open a user, on a computer then a phone | Under the name one line of words (state with a dot, role, last sign-in, member since), then underlined tabs; no capsules or boxed row |
+| P1173 | Their Permissions on a computer | One even list (icon, name, level as a dot and a word, "2 of 9", arrow) beside What they have; List or JSON at its top right; no tiles, bars, ring or pills |
 | P1174 | The same on a phone | One column, the list first and What they have under it; no area name cut short |
 | P1175 | Open Email, pick Allow on one row | A small blue dot appears at that row's left edge and the row does not move; Access ends and Save changes appear at the card's foot, no Deny tick |
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
-| P1177 | JSON at the top right, then their Overview | Their own policy with List and JSON at the end of its tools; What they can do in the same even rows |
+| P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same even rows |
 
 ### API keys remade, 2 December
 

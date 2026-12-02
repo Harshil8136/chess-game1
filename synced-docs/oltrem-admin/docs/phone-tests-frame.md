@@ -108,7 +108,7 @@ From [record](../archive/records/2026-11-14-home-makeover-and-header-bell.md):
 | # | Open | You should see |
 |---|---|---|
 | P196 | On a computer, any page; then Notifications | A round bell at the head's right with the unread figure; no Notifications row in the sidebar |
-| P197 | Home on the phone | A greeting with today's date; three dials whose rings draw; a dial jumps to its part |
+| P197 | Home on the phone | A greeting with today's date; three figures as plain numbers, no rings; a figure jumps to its part |
 | P198 | Home, At a glance | One lined-up list, what needs a look first; a tap opens the page |
 
 From [record](../archive/records/2026-11-14-quiet-off-and-switches.md):
@@ -311,3 +311,15 @@ From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 | P1083 | Home when backups are two days late | A row with Back up now; it starts a copy, and the row leaves once done |
 | P1084 | As Owner, open an app's board in Reports and press the pin by its title | It shows under Home in the sidebar, by the app's name; the pin again removes it |
 | P1085 | As a Member, the same portal | The pinned page shows if you may open it; no pin by titles |
+
+From [record](../archive/records/2026-12-02-one-look-everywhere.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1190 | Roles: open a role, then the Roles list | Name and one line of words, then Permissions, Assigned to, Policy JSON as underlined tabs; the list counts as plain "12 of 76" |
+| P1191 | Settings: change a field, then Discard | The save bar appears at the form's end with Discard and Save changes; Discard puts the value back and hides it |
+| P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
+| P1193 | Audit log, Tasks, Reports on a phone | The find box and one row of chips, the rest behind Filters; a filter left on keeps Filters open and stays in the link |
+| P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
+| P1195 | Home, Settings, Files, Data, light and dark | Every group the same plain card, its title and tools inside; one meter only where an amount matters |
+| P1196 | Apps and Data on a phone | Each row shows its section's icon or the service's logo, no letter squares |

@@ -19,13 +19,13 @@ marks identity only.
 | Piece | Rule it keeps |
 |---|---|
 | `Toolbar`, `Segmented` | The page's options in one sideways row on a phone, wrapping when wide; current marked, with counts |
-| `PaneGrid`, `Pane` | One column on a phone, two from 44 rem, three when asked from 60 rem; `span="all"`, or `"wide"` for two of three columns (a chart with a pane beside it); a pane is a size container with its own heading, icon and tools, its head wrapping |
+| `PaneGrid`, `Pane` | One column on a phone, two from 44 rem, three when asked from 60 rem; `span="all"`, or `"wide"` for two of three columns (a chart with a pane beside it); the one card (`ui-panel`; `Card`, `Panel`, a `Section` with `panel`): a size container, title, icon, tools, one line |
 | `PaneStacks` | Up to twelve panes, each with a `size` (its height guessed from its rows), put in the shortest of three columns from 60 rem so no pane leaves a gap beside a tall one; two columns from 44 rem, and one in their order on a phone. Never CSS columns (2026-11-24) |
 | `Figures` | A `<dl>` row: label, number, note (no note on a phone); a tone colours the number; `href` links the whole figure; `current` underlines the one a chart below draws |
 | `Rows`, `Row` | A lead, a one-line title, a line, an aside, a tone bar; a row's buttons outside its link; rows on the page sit on a card |
 | `Avatar`, `initialsOf`, `hueFor` | Two letters on the hue the address always picks |
 | `Timeline` | Each step an icon, state, time and detail |
-| `Meter` | `<meter>`: green under 70%, amber to 90%, red above, with the figures in words |
+| `Meter` | The one `<meter>`, only where the amount matters: green under 70%, amber to 90%, red above, words |
 | `CopyField` | The value whole and selectable; a `data-copy` button naming what it copies |
 | `Facts` | Label above value, side by side from 26 rem |
 | `ColumnChart` | An SVG sized by attributes, stacked columns by series, a key with totals, a table for a screen reader |
@@ -56,7 +56,7 @@ piece never takes a daisyUI name (`hero`, `fab`, `filter`).
 
 | Piece | What it draws |
 |---|---|
-| `MailShell` | Folders with Compose and counts, the list, and the conversation beside it from 1024 px. Folders take a `group` (`main`, `more`, `labels`, `tools`): More folds, Labels with dots and `labels.add`, tools after a line; `apart`, `ownTabs`, `wide`; `meters` (`MailMeter`) drawn by `MeterLine` in `meterTone` colours. Inside the screens' frame it leaves its menu in the `SideMenu` slot (`SideMenuData`) and the frame draws it with `PageMenu` (`data-in-side`); alone, it draws its 13 rem pane and a phone drawer. Marked `data-preload` (`data-preload-skip` on Compose and +) |
+| `MailShell` | Folders with Compose and counts, the list, and the conversation beside it from 1024 px. Folders take a `group` (`main`, `more`, `labels`, `tools`): More folds, Labels with dots and `labels.add`, tools after a line; `apart`, `ownTabs`, `wide`; `meters` (`MailMeter`) drawn by `MeterLine` on the one meter. Inside the screens' frame it leaves its menu in the `SideMenu` slot (`SideMenuData`) and the frame draws it with `PageMenu` (`data-in-side`); alone, it draws its 13 rem pane and a phone drawer. Marked `data-preload` (`data-preload-skip` on Compose and +) |
 | `SideMenu`, `PageMenu` | The slot, and the row under the page's head: Compose (round on a phone), a `ui-chip-row` of main folders and labels with counts, **More** (other folders, tools, New label, meters), a Settings chip when passed, the foot; gives way to an open email or Compose on a phone |
 | `MailBar` | Tick-all, the commands for ticked rows and `end`; menus are `details.ui-menu`, a bottom sheet on a phone only here and in Write's Send bar (others open under their icon); `details.ui-drop` options `ui-drop-opt`, `ui-drop-check`, `ui-drop-chev` |
 | `LABEL_COLORS`, `labelColor` | Nine label colours, `gray` first and the fallback |
@@ -64,7 +64,6 @@ piece never takes a daisyUI name (`hero`, `fab`, `filter`).
 | `ComposeSheet` | A dialog docked bottom right from 640 px, full screen on a phone; a plain head, `aside` for a status; `mode="page"` in the flow with `ui-compose-grow`; `back` puts Menu (`PORTAL_MENU`) and Close in its head on a phone |
 | `SidePanel` | A drawer `Dialog` from the side |
 | `ProblemCard` | What stops the work and the one thing to do; an alert only with `tone="danger"` |
-| `SaveBar` | Save and Discard for a form by id, rising once it changes |
 | `UndoToast` | What a change did, with Undo as its own form, inside `Toasts` |
 
 Not built yet: the primitives gallery page, and axe, 390 px screenshots and a CSP smoke test.

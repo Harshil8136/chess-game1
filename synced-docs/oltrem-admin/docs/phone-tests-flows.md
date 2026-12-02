@@ -248,7 +248,7 @@ From [record](../archive/records/2026-11-22-section-settings.md):
 | P364 | Email, Settings | The sending settings, then Set up: Setup, Addresses, Mail setup, Forwarding; no Email settings row in the sidebar |
 | P366 | Users and access, Settings | The two job switches at the top, then Set up: Access reviews, Vendor access; opening one keeps Settings marked |
 | P367 | Your name at the foot of the sidebar, My access | Your own page, no Users and access tabs; as an Owner, no Ask for access |
-| P368 | Users and access, Groups, a group; Users, someone with a role at a location | The group's page is titled with its name; the badge reads "Role at Location"; a grant without an end reads "No end date" |
+| P368 | Users and access, Groups, a group; Users, someone with a role at a location | The group's page is titled with its name; the role reads "Role at Location"; a grant without an end reads "No end date" |
 
 ### Permissions anyone can follow, 22 November
 

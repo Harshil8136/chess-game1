@@ -156,7 +156,7 @@ From [record](../archive/records/2026-11-24-files-details-panel.md):
 | # | Open | You should see |
 |---|---|---|
 | P556 | Press a file's name, as the Vendor or Owner | Type in words ("Program (EXE)", "PDF document"); Changed in your own time, by your name if you set one under Users; Who has access with its rows and the open links |
-| P557 | In the panel: Add people, pick A group (or A role), pick one, Edit, Give access | Only that list shows; you come back to the same panel with "Access given" and a row with an amber Edit badge |
+| P557 | In the panel: Add people, pick A group (or A role), pick one, Edit, Give access | Only that list shows; you come back to the same panel with "Access given" and a row with Edit by a green dot |
 | P558 | Look at Activity in the panel | Each line has a coloured icon, your name, plain words ("gave Edit access", "uploaded") and your local time, no files.access-grant |
 
 From [record](../archive/records/2026-11-25-files-one-title.md):

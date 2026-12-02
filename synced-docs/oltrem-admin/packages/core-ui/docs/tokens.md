@@ -23,7 +23,7 @@ and shadows are reset (`bg-blue-500` does not exist; a test proves it).
 | Radius | `sm` 4, `md` the brand radius (10), `lg` 12, `full` |
 | Type | `xs` 12/16 to `2xl` 24/32; weights 400, 500, 600; `tabular-nums` for data |
 | Shadows, motion | `sm`, `md`; `fast` 120 ms, `base` 200 ms, one `ease-out` |
-| Group colours | `--ui-hue-blue`, `green`, `amber`, `rose`, `cyan`, `violet`, `teal`, `slate`, each 3:1 or better in both themes; `data-hue` sets the element's `--hue` (`ui-hue-tile`, `ui-hue-card`) |
+| Group colours | `--ui-hue-blue`, `green`, `amber`, `rose`, `cyan`, `violet`, `teal`, `slate`, each 3:1 or better in both themes; `data-hue` sets the element's `--hue` (`ui-hue-tile`, `ui-panel-icon`) |
 | Surfaces | `ui-canvas` (the plain page), `ui-glass` (a solid bar), `ui-page` (the content a page change moves, a size container for `@xl:`; full width beside the sidebar with a 16, 24 (1024 px) or 32 px (1536 px) gutter; `data-kind="form"` 64 rem under a full-width head, `"door"` 40 rem), `ui-head` (`-row`, `-text`, `-tools`, `-tile`, `-set`) and `ui-crumbs`. Below 1024 px a head with `data-bar` drops its tile and line under `ui-phone-bar`. `scrollbar-gutter: stable` |
 | The frame | `ui-frame` (`data-side` open or closed), `ui-side` (`-head`, `-search`, `-nav`, `-group`, `-row`, `-foot`, `-me`, `-menu`, `-themes`, `-tip`), `ui-side-drawer`, `ui-wait` and `ui-orb` (loading); 18 px icons on one column, a 64 px rail when closed |
 
