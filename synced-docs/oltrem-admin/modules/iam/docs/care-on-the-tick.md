@@ -99,8 +99,8 @@ location, optional end).
   `overlapHours` (`KEY_OVERLAPS` 0, 1, 24, 168). Change access (`POST /keys/:id/access`) grants
   the new role before ending the old. These and Change limits first ask `governance.mayGive`.
   Revoke (`DELETE /keys/:id`) ends it at once; Delete (`POST /keys/:id/remove`) takes a revoked
-  or ended key off the list, its account kept off for the audit trail. `GET /keys/:id` adds its
-  last `KEY_ACTIVITY_ROWS` audit rows, its calls and what was done to it.
+  or ended key off the list, its account kept off for the audit trail. `GET /keys/:id` with
+  `activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows; it says its `account`, the log's actor.
 - **Rules.** Making and revoking need `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every
   change is audited (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`); addresses
   are counted, never written. `@oltrem/core-health` counts its calls

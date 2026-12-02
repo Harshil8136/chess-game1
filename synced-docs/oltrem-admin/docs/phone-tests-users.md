@@ -261,9 +261,7 @@ From [record](../archive/records/2026-12-02-api-keys-remade.md):
 |---|---|---|
 | P1178 | Integrations, API keys, in a company with only the Owner role | "Make a role for keys first" and Make a Viewer role; no empty Make a key |
 | P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; Find a key and state chips; one even list (name, role, sections, last use, state) with At a glance beside it, under it on a phone |
-| P1181 | Set every section to None, then Make the key | It asks for View, Edit or Manage on one section and keeps what you typed |
 | P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; under the name Works, the role, Never used; tabs Overview, Permissions, Requests, History, How to use |
-| P1183 | Its Overview | What it may do with each level; Limits says 50, Any time, Any address, AI assistants may use it; Key and Note cards |
 | P1184 | Permissions: change one level | Save changes and Discard appear at the foot only now; Save, and Overview shows the new level |
 | P1185 | Pause, then call with the key; Resume | Paused with an amber dot; the call is refused as paused; Resume and it works |
 | P1186 | API keys, Pause all, then Resume all | Every key Paused, then Works; both in each key's History |
@@ -274,8 +272,11 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1230 | Make a key | 1 What will use it: a tile an app with its logo (Claude, ChatGPT, Gemini, Cursor and more); then Who it acts as, Limits, What it may do |
+| P1230 | Make a key | 1 What will use it: an app a tile with its logo; then Who it acts as, Limits, What it may do |
 | P1231 | Pick Cursor, make the key | Under the key, Set up Cursor; Add to Cursor opens Cursor to install it |
 | P1232 | The keys list | That key shows Cursor's logo and "Cursor · role" |
 | P1233 | Its History | Every call, From AI apps, Refused, Changes to the key; a column a day; a row opens to where and how |
 | P1234 | In Claude, ask to add a note in a section the key holds at Edit | It is added; its History row says it came from Claude |
+| P1235 | A key's Overview | A row a level (Manage Tasks; View every section but Tasks); Used with: the app's logo, Setup steps |
+| P1236 | Make a key: Set all shown to Manage; find tas, Set all shown to None | All Manage, then Tasks None |
+| P1237 | Make a key for Claude, no name | It is named Claude |
