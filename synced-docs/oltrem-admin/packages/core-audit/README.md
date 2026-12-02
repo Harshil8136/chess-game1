@@ -118,7 +118,9 @@ Home's card (a module part): the last 24 hours' rows and the seal, nothing about
 
 The seal is an extra (`audit.seal`) that starts off; off, the seal, recheck and `audit.sealed`
 stop and the log keeps every row. `audit.sealed` (lane `audit`) fails on a broken seal, warns before
-the first and when the last is over two days old (its message points at Features). The export reads
+the first and when the last is over two days old (its message points at Features). `audit.refused`
+(extra `audit.watch`, off at first) fails on one address refused `REFUSED_ALERT` times in
+`REFUSED_WINDOW_MS`. The export reads
 archive files for older days, at most `ARCHIVE_FILES` (40), and fails by name (`KIT-E-0500`) on a
 missing or wrong file. Archived rows are personal data kept in the bucket until removed by hand;
 the privacy search reads only the database's 90 days.

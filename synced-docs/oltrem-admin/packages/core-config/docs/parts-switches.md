@@ -42,6 +42,7 @@ should start off everywhere also needs a migration adding it to saved lists.
 | `settings.get-started` | Home's Get started card | On |
 | `audit.seal` | The daily seal, its recheck and check | Off |
 | `audit.since` | Home's What changed card | Off |
+| `audit.watch` | Watch for refused calls | Off |
 | `health.status-pages` | Service status | Off |
 | `data.watch` | The hourly database checks | Off |
 | `analytics.summary` | The Monday summary email | Off |
@@ -65,7 +66,7 @@ were ever saved.
 | Migration | Does |
 |---|---|
 | `0001_settings.sql` | `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`; the ledger is `oltrem_migrations` |
-| `0067_parts_quiet_extras.sql`, `0074_parts_summary_off.sql`, `0077_parts_data_watch_off.sql`, `0103_parts_unusual_off.sql` | Add later starts-off extras to a saved list, move the version and write history once; a portal with no saved list gets no row |
+| `0067_parts_quiet_extras.sql`, `0074_parts_summary_off.sql`, `0077_parts_data_watch_off.sql`, `0103_parts_unusual_off.sql`, `0108_parts_audit_watch_off.sql` | Add later starts-off extras to a saved list, move the version and write history once; a portal with no saved list gets no row |
 | `0085_parts_sign_in_alerts_on.sql` | Takes Sign-in alerts out of a saved list, unless history shows an admin switched them off after they were on |
 
 ## Tests

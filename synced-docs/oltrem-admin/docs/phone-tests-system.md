@@ -187,7 +187,7 @@ From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P780 | Admin, System, Audit log, When: 30 days | Under the count, a small chart with a column a day, red where something was refused; tap a column: only that day's rows, the count says that day, "Only Yesterday (show all)" returns |
+| P780 | Audit log, When: 30 days | A column a day under the count, red where refused; tap one: that day only, "(show all)" returns |
 | P781 | Sign in from a browser you have not used before, then open the Audit log | Your sign-in row says New browser in amber |
 | P782 | Audit log, search for "approval" or "invoice" | Every row reads as a sentence; no row shows a dotted code like invoices.pay |
 
@@ -195,16 +195,17 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P786 | Audit log | Under the count, a row of signals: Refused, API key calls, Downloads, New places, each with a number; tap one: only those rows |
+| P786 | Audit log | Signals with their counts under the count; tap one: only those rows |
 | P787 | Open any row you made today | Why or what changed first; then When, Who, Sign-in, Device beside Place, Network, Address, Request; Action, Entry and Fingerprint folded under Technical details |
-| P788 | Download a list as CSV (a list in Records, or a form's answers), then open the Audit log | A row "downloaded <file> from <section>" with the file named under it; open it: File and Size |
-| P789 | Change a setting (for example a daily limit), then open its row | What changed: the old value muted, the new one in green |
-| P790 | With an API key, call the portal once with a wrong secret | A red row "Someone outside the portal was refused a call with the API key …", the reason in its words; Show all beside API key narrows to that key |
+| P788 | Download a list as CSV, then open the Audit log | "downloaded <file> from <section>"; open it: File and Size |
+| P789 | Change a setting, then open its row | What changed: old value muted, new in green |
+| P790 | With an API key, call the portal once with a wrong secret | A red row naming the key and the reason; Show all beside API key narrows to it |
 | P791 | Open a row, tap Show all beside the Address, then beside the Network | The log narrows to that address, then that network, with a "(show all)" to return |
 | P1260 | Let an AI app read a few pages, then open the Audit log | One row "<key name> made N reads in <sections>"; open it: each read with its time |
 | P1261 | Open a row for an AI assistant call | Came in: Through the AI assistant door |
 | P1262 | Open a webhook or form call's row | Request: the exact address, any secret cut to a few letters; Sent: kind, size and field names, never values |
-| P1263 | Open two made-up /hooks/ addresses | One red row "tried 2 public addresses that do not exist", each listed; Probes 2 |
+| P1263 | Open two made-up /hooks/ addresses | One red row "tried 2 public addresses…", each listed; Probes 2 |
 | P1264 | Open a refused row | Request: "403 Not allowed (KIT-E-0403)"; under the reason, what it means and what to do |
 | P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
 | P1266 | As staff: My access, Audit log; as a manager, your section in Filters | Your own entries; then all of that section's |
+| P1267 | Switch on Watch for refused calls; open 20 made-up /hooks/ addresses | An alert names you |
