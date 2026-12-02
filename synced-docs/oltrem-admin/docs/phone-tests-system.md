@@ -198,8 +198,10 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | # | Open | You should see |
 |---|---|---|
 | P786 | Audit log, after the next deploy | Under the count, a row of signals: Refused, API key calls, Downloads, New places, each with a number; tap one: only those rows |
-| P787 | Open any row you made today | Who and how shows your sign-in time; Where from shows Place (city, region, country) and Network; The entry shows a Fingerprint |
+| P787 | Open any row you made today | First why or what changed, if any; then two lined-up lists: When (your time and UTC), Who, Sign-in, Device on the left, Place, Network, Address, Request on the right; Technical details, folded, holds Action, Entry and Fingerprint |
 | P788 | Download a list as CSV (a list in Records, or a form's answers), then open the Audit log | A row "downloaded <file> from <section>" with the file named under it; open it: File and Size |
 | P789 | Change a setting (for example a daily limit), then open its row | What changed: the old value muted, the new one in green |
 | P790 | With an API key, call the portal once with a wrong secret (or ask the Vendor to) | A red row "Someone outside the portal was refused a call with the API key …", the reason in its words; tap Everything this API key did |
-| P791 | Open a row, tap Everything from this address, then Everything from <network> | The log narrows to that address, then that network, with a "(show all)" to return |
+| P791 | Open a row, tap Show all beside the Address, then beside the Network | The log narrows to that address, then that network, with a "(show all)" to return |
+| P1260 | Let an API key or AI assistant read a few pages within a minute, then open the Audit log | One row "<key name> made N reads in <sections>", the key by its name, not its id; open it: each read with its time, then where it came from |
+| P1261 | Open a row for an AI assistant call | Came in: Through the AI assistant door; no "A browser that gave no name" anywhere |
