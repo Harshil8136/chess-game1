@@ -101,7 +101,7 @@ const audit = createAuditModule<Env>({
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (index `oltrem_audit_log_target`, migration `0059`), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`), `q` (100 characters); `count=1` adds `counts`, `signals` and `days` (in the reader's clock by `offset`, over `countSince`); `before` pages; `errors`, `byStatus`: its codes in words |
+| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (index `oltrem_audit_log_target`, migration `0059`), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`), `q` (100 characters); `count=1` adds `counts`, `signals` and `days` (in the reader's clock by `offset`, over `countSince`); `before` pages; `errors`, `byStatus`: its codes in words |
 | `GET /mine`, `/section?module=` | `audit.self` | As `/entries`: one's own rows; a managed section's |
 | `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes that went through since `at` (a day back by default, `SINCE_DAYS` 7 at most), by action, the first `SINCE_KINDS` (6) with counts and the total; not the asker, refusals, the system, or sign-ins and sign-outs; one grouped read on `oltrem_audit_log_at`; an extra that starts off (`audit.since`) |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |

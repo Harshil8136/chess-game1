@@ -201,10 +201,10 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P789 | Change a setting (for example a daily limit), then open its row | What changed: the old value muted, the new one in green |
 | P790 | With an API key, call the portal once with a wrong secret | A red row "Someone outside the portal was refused a call with the API key …", the reason in its words; Show all beside API key narrows to that key |
 | P791 | Open a row, tap Show all beside the Address, then beside the Network | The log narrows to that address, then that network, with a "(show all)" to return |
-| P1260 | Let an API key or AI assistant read a few pages within a minute, then open the Audit log | One row "<key name> made N reads in <sections>"; open it: each read with its time |
+| P1260 | Let an AI app read a few pages, then open the Audit log | One row "<key name> made N reads in <sections>"; open it: each read with its time |
 | P1261 | Open a row for an AI assistant call | Came in: Through the AI assistant door |
-| P1262 | Open a row of a call to a public address (a webhook, a form) | Request: the exact address, any secret cut to a few letters; Sent: kind, size and field names, never values |
-| P1263 | Open a made-up /hooks/ address | A red row "tried a public address that does not exist" |
+| P1262 | Open a webhook or form call's row | Request: the exact address, any secret cut to a few letters; Sent: kind, size and field names, never values |
+| P1263 | Open two made-up /hooks/ addresses | One red row "tried 2 public addresses that do not exist", each listed; Probes 2 |
 | P1264 | Open a refused row | Request: "403 Not allowed (KIT-E-0403)"; under the reason, what it means and what to do |
 | P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
 | P1266 | As staff: My access, Audit log; as a manager, your section in Filters | Your own entries; then all of that section's |
