@@ -207,4 +207,4 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1263 | Open a made-up /hooks/ address | A red row "tried a public address that does not exist" |
 | P1264 | Open a refused row | Request: "403 Not allowed (KIT-E-0403)"; under the reason, what it means and what to do |
 | P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
-| P1266 | As staff, My access | What you did: your 30 days of entries |
+| P1266 | As staff: My access, Audit log; as a manager, your section in Filters | Your own entries; then all of that section's |
