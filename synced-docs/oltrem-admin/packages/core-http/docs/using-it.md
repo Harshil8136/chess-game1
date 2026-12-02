@@ -71,11 +71,13 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 
 **The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`), MCP with one JSON answer, by
 key or AI sign-in. Tools `guide` (module `ai`; also `guide://` resources and prompts; rows
-`mcp.guide-*`), `list_endpoints`, `read`, `change` (Edit or Manage; never `MCP_NEVER_CHANGES` or
-DELETE; `ask` needs `confirmed`; an Idempotency-Key from the message); `chatgpt` adds `search`,
-`fetch`. Calls go through `/hooks/api/` (`via: 'ai'`); `PERSONAL` fields masked without
-`personal`; `strike` hears AI refusals. `signIn` serves `MCP_RESOURCE_META`, `MCP_SERVER_META`.
-`MCP_MODERN` (2026-07-28): `server/discover`, the version per request.
+`mcp.guide-*`), `list_endpoints`, `read`, `change` (Edit or Manage; never `MCP_NEVER_CHANGES`,
+`MCP_NEVER_PATHS` or DELETE; an Idempotency-Key from the message). `aiHold` (Approvals on) holds `ask`
+routes and `MCP_HELD_CHANGES` for a yes, run once on `approval`; else `ask` needs `confirmed` and
+held sections read; `chatgpt` adds `search`, `fetch`. Calls go through `/hooks/api/` (`via: 'ai'`); `PERSONAL` fields
+masked without `personal`; `strike` hears AI refusals (`oat_` by `cause.key`). `signIn`
+serves `MCP_RESOURCE_META`, `MCP_SERVER_META`, CORS on token and register. `MCP_MODERN`
+(2026-07-28): `server/discover`, the version per request.
 
 ## Startup, session and identity
 

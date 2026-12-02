@@ -36,6 +36,9 @@ the other); at most `deciders` (10) are checked, and with more it waits. The aud
 `self: true` and no email goes. While another person decides there, `KIT-E-3001`. Anyone else whose
 request nobody can answer is told so, with a link to invite the right person.
 
+**AI changes** (`aiHolds`, core-http's `aiHold`): `askForAi` files one as the key at its place;
+resent with `approval`, it runs once if approved, unchanged, within `AI_YES_HOURS`.
+
 ## A request
 
 Limits are `LIMITS` in `src/approvals.ts`.

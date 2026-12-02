@@ -259,12 +259,12 @@ From [record](../archive/records/2026-12-02-api-keys-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1178 | Integrations, API keys, in a company with only the Owner role | "Make a role for keys first" and Make a Viewer role; no empty Make a key |
-| P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; one even list with At a glance beside it, under it on a phone |
-| P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; tabs Overview, Permissions, Requests, History, How to use |
-| P1184 | Permissions: change one level | Save changes and Discard appear at the foot only now; Save, and Overview shows the new level |
-| P1185 | Pause, then call with the key; Resume | Paused with an amber dot; the call is refused as paused; Resume and it works |
-| P1186 | API keys, Pause all, then Resume all | Every key Paused, then Works; both in each key's History |
+| P1178 | API keys, only the Owner role | "Make a role for keys first"; Make a Viewer role |
+| P1179 | API keys, computer then phone | Buttons in one row; At a glance beside, then under |
+| P1182 | Make one: a section at Edit, 50 a day | Shown once; five tabs |
+| P1184 | Permissions: change a level | Save and Discard appear; saved level on Overview |
+| P1185 | Pause, call with it, Resume | Amber dot; refused; works again |
+| P1186 | Pause all, Resume all | All Paused, then Works; in History |
 
 ### API keys for AI apps, 2 December
 
@@ -272,9 +272,9 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1231 | Pick Cursor, make the key | Set up Cursor under it; Add to Cursor installs it; the list shows Cursor's logo |
-| P1233 | Its History | Every call, From AI apps, Refused, Changes; a row opens to where and how |
-| P1234 | In Claude, ask to add a note in a section the key holds at Edit | It is added; its History row says it came from Claude |
-| P1235 | A key's Overview | A row a level (Manage Tasks; View every section but Tasks); Used with |
-| P1236 | Make a key: Set all shown to Manage; find tas, Set all shown to None | All Manage, then Tasks None |
-| P1237 | Make a key for Claude, no name | It is named Claude |
+| P1231 | Make a key for Cursor | Add to Cursor; its logo |
+| P1233 | Its History | From AI apps, Refused, Changes |
+| P1234 | Claude: add a note (Edit) | Added; History says Claude |
+| P1235 | A key's Overview | A row a level; Used with |
+| P1236 | Set all shown to Manage; find tas, None | All Manage, Tasks None |
+| P1237 | Make a key for Claude, no name | Named Claude |

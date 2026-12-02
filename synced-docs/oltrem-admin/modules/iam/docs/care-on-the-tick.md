@@ -85,7 +85,8 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `iam.key-auto-paused`, Needs you).
   Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key (`signed_in`, secret
-  never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed.
+  never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed. One with
+  no live token after `KEY_SIGN_IN_GRACE_MS` is not counted in `KEYS_MAX`. `keys.holder`: for `aiHolds`.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off

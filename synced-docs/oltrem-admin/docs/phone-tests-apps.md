@@ -193,3 +193,4 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem d
 | P1279 | Permissions | One app tile; groups |
 | P1280 | Search a key | Opens; ‹ back |
 | P1281 | Ask Claude an email; tick personal details; Stop all AI | a•••@…; shown; refused |
+| P1282 | Claude: change a template; Approve it; ask again | Waits; done once |
