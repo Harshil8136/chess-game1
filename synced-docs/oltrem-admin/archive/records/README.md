@@ -174,3 +174,4 @@ The records since 23 November:
 | [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | `audit.refused` every 5 minutes: one address refused 20 times in 15 minutes, twice in a row, opens an alert; extra Watch for refused calls, off at first, migration 0108; P1267 |
 | [Audit log: History on every record's page](2026-12-02-record-history.md) | a History button on each `/x/:id` page, the log at `target=<id>` over 90 days, added by the frame; P1282 |
 | [Audit log: a record's History tells its changes first](2026-12-02-record-timeline.md) | narrowed to one record: its name, each change by whom with before → after, then its rows; P1290 (was P1282) |
+| [Audit log: sensitive changes as a signal and an alert](2026-12-02-audit-sensitive.md) | Sensitive signal (`SENSITIVE`, `signal=sensitive`); `audit.sensitive` in the extra, renamed Watch the Audit log; P1291 |

@@ -101,7 +101,7 @@ const audit = createAuditModule<Env>({
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (index `oltrem_audit_log_target`, migration `0059`), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`), `q` (100 characters); `count=1` adds `counts`, `signals` and `days` (in the reader's clock by `offset`, over `countSince`); `before` pages; `errors`, `byStatus`: its codes in words |
+| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (index `oltrem_audit_log_target`, migration `0059`), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`, `sensitive`: `SENSITIVE`), `q` (100 characters); `count=1` adds `counts`, `signals` and `days` (in the reader's clock by `offset`, over `countSince`); `before` pages; `errors`, `byStatus`: its codes in words |
 | `GET /mine`, `/section?module=` | `audit.self` | As `/entries`: one's own rows; a managed section's |
 | `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes that went through since `at` (a day back by default, `SINCE_DAYS` 7 at most), by action, the first `SINCE_KINDS` (6) with counts and the total; not the asker, refusals, the system, or sign-ins and sign-outs; one grouped read on `oltrem_audit_log_at`; an extra that starts off (`audit.since`) |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |
@@ -120,17 +120,14 @@ The seal is an extra (`audit.seal`) that starts off; off, the seal, recheck and 
 stop and the log keeps every row. `audit.sealed` (lane `audit`) fails on a broken seal, warns before
 the first and when the last is over two days old (its message points at Features). `audit.refused`
 (extra `audit.watch`, off at first) fails on one address refused `REFUSED_ALERT` times in
-`REFUSED_WINDOW_MS`. The export reads
-archive files for older days, at most `ARCHIVE_FILES` (40), and fails by name (`KIT-E-0500`) on a
+`REFUSED_WINDOW_MS`; `audit.sensitive` (same extra) on a person's sensitive change in
+`SENSITIVE_WINDOW_MS`. The export reads archive files for older days, at most `ARCHIVE_FILES` (40), and fails by name (`KIT-E-0500`) on a
 missing or wrong file. Archived rows are personal data kept in the bucket until removed by hand;
 the privacy search reads only the database's 90 days.
 
 ## Tests
 
-Inside the Workers runtime on a local D1: `test/audit.test.ts` (a full row and its hash; bad
-actor, kind, action, outcome or size; credential fields at any depth while `tokenCount` passes; the
-deferred write; filters and paging; a hand-changed row found), `test/changes.test.ts` (the
-automatic row, held-back reads, `notLoggedBefore`), `test/hooks.test.ts` (hook rows and their
-limit), `test/module.test.ts` (the seal chained, copied, once a day, an empty day; changes and
-removals found; a large seal over three runs; What changed by kind and its exclusions; entries;
-the archive and the export reading it; the CSV export and its formula guard; Home with and without the seal).
+Inside the Workers runtime on a local D1: `test/audit.test.ts` (rows, hashes, refusals of bad
+entries, credential fields, filters, signals, paging), `test/changes.test.ts` (the automatic row,
+held-back reads), `test/hooks.test.ts` (hook rows, their limit), `test/module.test.ts` (seals,
+rechecks, What changed, entries, access, the archive, the export, the checks, Home).

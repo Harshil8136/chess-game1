@@ -42,7 +42,7 @@ should start off everywhere also needs a migration adding it to saved lists.
 | `settings.get-started` | Home's Get started card | On |
 | `audit.seal` | The daily seal, its recheck and check | Off |
 | `audit.since` | Home's What changed card | Off |
-| `audit.watch` | Watch for refused calls | Off |
+| `audit.watch` | Watch the Audit log: refusals, sensitive changes | Off |
 | `health.status-pages` | Service status | Off |
 | `data.watch` | The hourly database checks | Off |
 | `analytics.summary` | The Monday summary email | Off |

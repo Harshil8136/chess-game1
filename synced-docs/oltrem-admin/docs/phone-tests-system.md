@@ -208,5 +208,6 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1264 | Open a refused row | Request: "403 Not allowed (KIT-E-0403)"; under the reason, what it means and what to do |
 | P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
 | P1266 | As staff: My access, Audit log; as a manager, your section in Filters | Your own entries; then all of that section's |
-| P1267 | Switch on Watch for refused calls; open 20 made-up /hooks/ addresses | An alert names you |
+| P1267 | Switch on Watch the Audit log; open 20 made-up /hooks/ addresses | An alert names you |
+| P1291 | Audit log: tap Sensitive; change a role | Only such changes; then an alert |
 | P1290 | Open a booking; tap History | Its name, each change (before → after) |
