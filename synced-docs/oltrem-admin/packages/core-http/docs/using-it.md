@@ -54,7 +54,7 @@ successful GET asking `immutable`; a thrown `KitError` is a problem.
 
 | Option | What it does |
 |---|---|
-| `onHook` | Each call as a `HookCall`: module, method, route as declared (never the address), status, outcome, time, bytes, address, country, browser, and `ctx.note` facts; the template passes `createHookAudit` |
+| `onHook` | Each call, and an unknown `/hooks/*` address, as a `HookCall` (its fields say what each holds; secrets cut, body values never kept); the template passes `createHookAudit` |
 | `shed` | While it returns a reason (the template's `health.shed`), 503 `KIT-E-0503` with `Retry-After` to midnight UTC (60 s at least), before the body is read |
 | `limiter` | The `LIMITS` binding, `KEY_CALLS_A_MINUTE` (60) per module per address: past it 429 `KIT-E-0429`, `Retry-After: 60`; no address or a failing binding lets the call in |
 | `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time and status; the path's first part as index; a key's call adds the key's subject and the address. Failed writes ignored |

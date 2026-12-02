@@ -8,10 +8,9 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 
 # Phone tests owed: Backups and System status
 
-> **In plain words.** The phone tests still owed on Home's backup step, the Backups page and
-> System status, split from [Phone tests owed](phone-tests.md) on 2026-11-15 so each list stays
-> small enough to read whole. They run the same way, and a passed or failed line moves to that
-> list's "Passed" or "Failed, to fix" with the date.
+> **In plain words.** The phone tests still owed on backups and the System pages (status, jobs,
+> alerts, the Audit log). [Phone tests owed](phone-tests.md) says how to run them and where a
+> passed or failed line goes.
 
 ## Owed
 
@@ -119,7 +118,6 @@ From [record](../archive/records/2026-11-24-audit-log-remade-and-full-width.md):
 | P540 | Admin, System, Audit log | Rows read as sentences under Today, Yesterday and dates, at your own clock's times; the summary line says how many entries and refused |
 | P541 | Audit log: type a person's name or a record's name in the search, press Enter | Only rows that mention it; the chips keep the search |
 | P542 | Audit log: tap 7 days, then People, then Refused | Each narrows the list; the summary line's count changes with it |
-| P543 | Audit log: tap a row that changed something (a role or a setting) | It opens to What changed with Before and After, then the entry; Everything they did lists only that person's rows |
 | P544 | Sign in twice, then open the Audit log | Your sign-ins are one row with "2 times" |
 | P545 | Users and access, Settings, on a computer | The Options card and the settings card each run the full width, every option with its words |
 | P546 | Integrations, Email services, a provider's setup, on a computer | The key steps and the paste form side by side, filling the width; on a phone, one under the other |
@@ -197,11 +195,15 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P786 | Audit log, after the next deploy | Under the count, a row of signals: Refused, API key calls, Downloads, New places, each with a number; tap one: only those rows |
-| P787 | Open any row you made today | First why or what changed, if any; then two lined-up lists: When (your time and UTC), Who, Sign-in, Device on the left, Place, Network, Address, Request on the right; Technical details, folded, holds Action, Entry and Fingerprint |
+| P786 | Audit log | Under the count, a row of signals: Refused, API key calls, Downloads, New places, each with a number; tap one: only those rows |
+| P787 | Open any row you made today | Why or what changed first; then When, Who, Sign-in, Device beside Place, Network, Address, Request; Action, Entry and Fingerprint folded under Technical details |
 | P788 | Download a list as CSV (a list in Records, or a form's answers), then open the Audit log | A row "downloaded <file> from <section>" with the file named under it; open it: File and Size |
 | P789 | Change a setting (for example a daily limit), then open its row | What changed: the old value muted, the new one in green |
-| P790 | With an API key, call the portal once with a wrong secret (or ask the Vendor to) | A red row "Someone outside the portal was refused a call with the API key …", the reason in its words; tap Everything this API key did |
+| P790 | With an API key, call the portal once with a wrong secret | A red row "Someone outside the portal was refused a call with the API key …", the reason in its words; Show all beside API key narrows to that key |
 | P791 | Open a row, tap Show all beside the Address, then beside the Network | The log narrows to that address, then that network, with a "(show all)" to return |
-| P1260 | Let an API key or AI assistant read a few pages within a minute, then open the Audit log | One row "<key name> made N reads in <sections>", the key by its name, not its id; open it: each read with its time, then where it came from |
+| P1260 | Let an API key or AI assistant read a few pages within a minute, then open the Audit log | One row "<key name> made N reads in <sections>"; open it: each read with its time |
 | P1261 | Open a row for an AI assistant call | Came in: Through the AI assistant door; no "A browser that gave no name" anywhere |
+| P1262 | Open a row of a call to a public address (a webhook, a form) | Request: the exact address, any secret cut to a few letters; Sent: kind, size and field names, never values |
+| P1263 | In a browser, open a made-up address under /hooks/ | A red row "tried a public address that does not exist" with the whole address |
+| P1264 | Open a refused row (a page you may not open) | Request: "403 Not allowed (KIT-E-0403)"; under the reason, the code, what it means and what to do |
+| P1265 | Tap Tamper check under the count, then Export | Each opens a pop-up: the seals; From, To, Download as CSV |
