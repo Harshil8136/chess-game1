@@ -84,7 +84,8 @@ location, optional end).
 - **Limits** (migration `0090`, `PATCH /keys/:id`): calls a minute (`KEY_PACES` 60, 30, 15, 6; a
   slower key counts `weight` times), allowed addresses (up to `KEY_ADDRESSES_MAX`), a start time,
   read only, and the module ids it may call. Unknown, revoked or ended is 401; a working key
-  outside its limits is `KIT-E-0403` naming why.
+  outside its limits is `KIT-E-0403` naming why. Asked with no area (the AI door, 2026-12-02),
+  `verify` skips the section check and answers the key's `areas`; its reads are checked again.
 - **Managing.** Rotate (`POST /keys/:id/roll`) shows a new secret once and keeps the old one for
   `overlapHours` (`KEY_OVERLAPS` 0, 1, 24, 168). Change access (`POST /keys/:id/access`) grants
   the new role before ending the old. These and Change limits first ask `governance.mayGive`.

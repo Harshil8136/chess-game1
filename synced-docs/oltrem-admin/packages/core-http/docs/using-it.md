@@ -67,7 +67,15 @@ the call runs the route `/api/<module><path>` with session hook, capability, sch
 same-origin check. A missing, wrong, ended or revoked key is 401 `KIT-E-0401`; a part off or
 unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys` gets the call
 (`address`, `method`, `area`) and may answer a `weight` (one call counting as several), or throw a
-`KitError` (a 403 with its detail). A module may not take the id `api`.
+`KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`.
+
+**The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`) speaks the Model
+Context Protocol (Streamable HTTP, one JSON answer, no session; versions `MCP_VERSIONS`) with the
+same key. `keys` is asked with no `area` and may answer `areas`, the key's sections. Two tools,
+both `readOnlyHint`: `list_endpoints` (the GET routes of those sections; one section adds its query
+fields through `schemaOf`) and `read`, which sends a GET back through `/hooks/api/` with the same
+headers, so the key's checks, rate and Requests apply to each read and nothing can change. A read's
+answer is cut at `MCP_ANSWER_MAX` characters. Other messages count once against the rate.
 
 ## Startup, session and identity
 

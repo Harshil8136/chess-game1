@@ -251,3 +251,5 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 | P996 | A key's page, then Requests | Rate limit, Permissions, Sections; Requests per day, Latest requests |
 | P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
 | P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |
+| P1159 | API keys, How to use, AI assistants | MCP address ending /hooks/api/mcp, a Claude Code line and a Cursor block ([record](../archive/records/2026-12-02-ai-door-read-only.md)) |
+| P1160 | Add that address and a read-only key in Claude Code or Cursor; ask "who am I in the portal" | It lists what it can read, then reads; the call shows in the key's Requests |
