@@ -69,43 +69,33 @@ account or invitation); the Vendor is never asked for a second person
 
 ## API keys
 
-Another system calls `/hooks/api/...` with a key (`src/keys.ts`, `iam.keys`; `@oltrem/core-http`'s
-`keys`). An Owner makes one under Users and access, Settings, API keys (`POST /keys`: name, role,
-location, optional end).
+Another system calls `/hooks/api/...` with a key (`src/keys.ts`; core-http's `keys`), made under
+Integrations, API keys (`POST /keys`: name, role, location, optional end).
 
-- **What a key is.** A service account (`iam_principals` kind `service`, `key-<id>@keys.invalid`)
-  given its role through the grant rules, so never more than its maker may give and **never the
-  Owner role** (422). The key `okey_<16 hex>_<48 hex>` shows once; only the SHA-256 of its secret
-  is kept, compared in constant time. Its account takes a role only through its key (`forKey`);
-  any other grant to it is `KIT-E-2018`.
-- **Using it.** The session hook gives a key's identity with no device, sign-in row, alert or
-  fresh sign-in, and checks capabilities as anyone's. Last use is written at most hourly
-  (`KEY_USE_EVERY_MS`); 20 keys a company (`KEYS_MAX`).
-- **Limits** (migration `0090`, `PATCH /keys/:id`): calls a minute (`KEY_PACES` 60, 30, 15, 6; a
-  slower key counts `weight` times), allowed addresses (up to `KEY_ADDRESSES_MAX`), a start time,
-  read only, and its sections. Unknown, revoked or ended is 401; a working key that may not make
-  the call is 403 saying why. At the AI door (no section yet) `verify` skips the section check and
-  answers the key's sections; its reads are checked again.
-- **Controls** (2026-12-02, migration `0105`): each section with a level, `id:view` (GET and HEAD
-  only), `id:edit` (no DELETE) or a bare `id` (all its role allows; `KEY_LEVELS`, `levelOf`); a
-  note; **pause** (`POST /keys/:id/pause`, `/resume`, and `POST /keys/pause` `{paused}` for every
-  working key the actor could give, each audited `iam.key-paused` or `-resumed`); a daily cap on
-  changes (`KEY_DAY_CAPS`, counted in one guarded `UPDATE` on the company day, reads never count);
-  working hours `<days 1-7>|HH:MM|HH:MM` on the company clock (Bookings' time zone, else UTC); and
-  `ai` (off refuses the AI door). The role stays the ceiling: a level only takes away.
-- **App** (migration `0106`): one of `KEY_APPS` or '' (any program); `verify` tells the AI door it
-  with `levels` and `readOnly`.
-- **Managing.** Rotate (`POST /keys/:id/roll`) shows a new secret once and keeps the old one for
-  `overlapHours` (`KEY_OVERLAPS` 0, 1, 24, 168). Change access (`POST /keys/:id/access`) grants
-  the new role before ending the old. These and Change limits first ask `governance.mayGive`.
-  Revoke (`DELETE /keys/:id`) ends it at once; Delete (`POST /keys/:id/remove`) takes a revoked
-  or ended key off the list, its account kept off for the audit trail. `GET /keys/:id` with
-  `activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows; it says its `account`, the log's actor.
-- **Rules.** Making and revoking need `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every
-  change is audited (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`); addresses
-  are counted, never written. `@oltrem/core-health` counts its calls
-  (`GET /api/health/requests/key/key:<id>`). Tests: `test/keys.test.ts`.
+- **What a key is.** A service account (`iam_principals` kind `service`, `key-<id>@keys.invalid`,
+  its `account`) given its role by the grant rules (`forKey`; any other grant is `KIT-E-2018`):
+  never more than its maker may give, **never Owner** (422). `okey_<16 hex>_<48 hex>` shows once;
+  only its SHA-256 is kept, compared in constant time. Calls get no device, sign-in row or alert;
+  last use is written at most hourly (`KEY_USE_EVERY_MS`); 20 a company (`KEYS_MAX`).
+- **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (`KEY_PACES`; slower
+  counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
+  (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`), note, pause
+  (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
+  guarded `UPDATE` (`KEY_DAY_CAPS`), hours on the company clock, `ai`, and `app` (`KEY_APPS`).
+  Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why. At
+  the AI door (no section yet) `verify` answers `areas`, `levels`, `app`, `readOnly`.
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key (`signed_in`, secret
+  never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed.
+- **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
+  (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
+  ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes a revoked or ended
+  key off the list, its account kept off. Revoke, rotate and delete end its AI sign-ins.
+  `GET /keys/:id?activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows.
+- **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited
+  (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`);
+  addresses are counted, never written. `@oltrem/core-health` counts its calls. Tests:
+  `test/keys.test.ts`, `test/app-sign-in.test.ts`.
 
 **Idempotency-Key** (`src/idempotency.ts`, `iam.idempotency`): first answers kept in
-`iam_idempotency`, removed after a day by the daily `iam.tidy`. Tests:
+`iam_idempotency`, removed after a day by the daily `iam.tidy`, which also prunes `iam_app_tokens`. Tests:
 `test/idempotency.test.ts`.

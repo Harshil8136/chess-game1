@@ -272,11 +272,10 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1230 | Make a key | 1 What will use it: an app a tile with its logo; then Who it acts as, Limits, What it may do |
-| P1231 | Pick Cursor, make the key | Under the key, Set up Cursor; Add to Cursor opens Cursor to install it |
-| P1232 | The keys list | That key shows Cursor's logo and "Cursor · role" |
-| P1233 | Its History | Every call, From AI apps, Refused, Changes to the key; a column a day; a row opens to where and how |
+| P1230 | Make a key | 1 What will use it: an app a tile with its logo |
+| P1231 | Pick Cursor, make the key | Set up Cursor under it; Add to Cursor installs it; the list shows Cursor's logo |
+| P1233 | Its History | Every call, From AI apps, Refused, Changes; a row opens to where and how |
 | P1234 | In Claude, ask to add a note in a section the key holds at Edit | It is added; its History row says it came from Claude |
-| P1235 | A key's Overview | A row a level (Manage Tasks; View every section but Tasks); Used with: the app's logo, Setup steps |
+| P1235 | A key's Overview | A row a level (Manage Tasks; View every section but Tasks); Used with |
 | P1236 | Make a key: Set all shown to Manage; find tas, Set all shown to None | All Manage, then Tasks None |
 | P1237 | Make a key for Claude, no name | It is named Claude |

@@ -3,7 +3,7 @@ title: "Phone tests owed: the Apps page"
 status: living
 owner: vendor
 last_verified: 2026-11-25
-sources: [archive/records/2026-11-22-apps-page-and-one-click-connect.md; archive/records/2026-11-26-analytics-sign-in.md; archive/records/2026-11-26-relay-linked-by-fleet.md; archive/records/2026-11-23-apps-logs-connected-look.md; archive/records/2026-11-24-everyones-links.md; modules/connect/README.md; modules/developer/README.md]
+sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11-22-apps-page-and-one-click-connect.md; archive/records/2026-11-26-analytics-sign-in.md; archive/records/2026-11-26-relay-linked-by-fleet.md; archive/records/2026-11-23-apps-logs-connected-look.md; archive/records/2026-11-24-everyones-links.md; modules/connect/README.md; modules/developer/README.md]
 ---
 
 # Phone tests owed: the Apps page
@@ -174,3 +174,15 @@ From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
 | # | Open | You should see |
 |---|---|---|
 | P1010 | After the fleet run that follows this push: Apps, Analytics, PostHog, Continue with PostHog, allow on PostHog's page | "Pick your PostHog project" with your project; Connect saves it. If anything fails: Audit log, Integrations, a "failed" row for the sign-in that says which step stopped it |
+
+### AI apps sign in without a key, 2 December
+
+From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem deploy` once:
+
+| # | Open | You should see |
+|---|---|---|
+| P1270 | API keys | Connect an AI app: the AI door's address, Copy |
+| P1271 | Claude, Connectors, Add custom connector: paste it | Allow page: Claude's logo, back to claude.ai |
+| P1272 | Allow; ask Claude what the portal holds | It answers |
+| P1273 | API keys, the key Claude: Revoke | "Signed in from claude.ai"; then Claude asks to sign in again |
+| P1274 | ChatGPT, Developer mode, an app with the address | The Allow page for ChatGPT |

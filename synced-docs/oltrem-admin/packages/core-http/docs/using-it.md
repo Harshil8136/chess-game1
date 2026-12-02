@@ -69,13 +69,13 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 (`address`, `method`, `area`) and may answer a `weight` (one call counting as several), or throw a
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`.
 
-**The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`) speaks the Model
-Context Protocol (Streamable HTTP, one JSON answer, no session; versions `MCP_VERSIONS`) with the
-same key. `keys`, asked with no `area`, answers a `KeyIdentity` (`areas`, `levels`, `app`,
-`readOnly`). `list_endpoints` lists GET routes, and `MCP_CHANGES` of sections at Edit or Manage
-(never `MCP_NEVER_CHANGES`, never DELETE); `read` and `change` call back through `/hooks/api/`
-with the same headers, so every key check applies; rows say `via: 'ai'`. `chatgpt` adds `search`
-and `fetch`; `gemini` gets one type a field. Answers stop at `MCP_ANSWER_MAX` characters.
+**The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`), the Model Context
+Protocol (one JSON answer, no session; `MCP_VERSIONS`), with a key or an AI app's sign-in. `keys`,
+asked with no `area` and `ai`, answers `areas`, `levels`, `app`, `readOnly`. `list_endpoints`
+lists GETs and `MCP_CHANGES` of sections at Edit or Manage (never `MCP_NEVER_CHANGES` or DELETE);
+`read` and `change` call back through `/hooks/api/` with the same headers; rows say `via: 'ai'`.
+`chatgpt` adds `search` and `fetch`; `gemini` gets one type a field; `MCP_ANSWER_MAX` cuts answers.
+`signIn` serves `MCP_RESOURCE_META` and `MCP_SERVER_META`, and the door's 401 points there.
 
 ## Startup, session and identity
 
