@@ -181,13 +181,14 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem d
 
 | # | Open | You should see |
 |---|---|---|
-| P1270 | API keys | Connect an AI app: the AI door's address, Copy |
-| P1271 | Claude, Connectors, Add custom connector: paste it | Allow page: Claude's logo, back to claude.ai |
+| P1270 | API keys | Connect an AI app: the address, Copy |
+| P1271 | Claude, Connectors, Add custom connector: paste it | Allow page, then claude.ai |
 | P1272 | Allow; ask Claude what the portal holds | It answers |
-| P1273 | API keys, the key Claude: Revoke | "Signed in from claude.ai"; Claude must sign in again |
-| P1274 | ChatGPT, Developer mode, an app with the address | The Allow page for ChatGPT |
+| P1273 | The key Claude: Revoke | "Signed in from claude.ai"; Claude must sign in again |
+| P1274 | ChatGPT, Developer mode, an app with the address | Allow page |
 | P1275 | Make a key | "Most AI apps need no key"; apps in 3 groups |
-| P1276 | Ask Claude how to add a task | Steps from the portal's guide |
+| P1276 | Ask Claude how to add a task | The portal's steps |
 | P1277 | Ask Claude to invite a customer | It asks you first |
 | P1278 | An API key | Buttons by its name; app logo under |
 | P1279 | Permissions | One app tile; sections grouped |
+| P1280 | Search a key's name | Opens; ‹ API keys goes back |
