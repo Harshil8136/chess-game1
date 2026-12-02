@@ -260,8 +260,8 @@ From [record](../archive/records/2026-12-02-api-keys-remade.md):
 | # | Open | You should see |
 |---|---|---|
 | P1178 | Integrations, API keys, in a company with only the Owner role | "Make a role for keys first" and Make a Viewer role; no empty Make a key |
-| P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; Find a key and state chips; one even list (name, role, sections, last use, state) with At a glance beside it, under it on a phone |
-| P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; under the name Works, the role, Never used; tabs Overview, Permissions, Requests, History, How to use |
+| P1179 | API keys on a computer, then a phone | Make a key, How to use, Pause all in one row; one even list with At a glance beside it, under it on a phone |
+| P1182 | Make it with one section at Edit and 50 changes a day | The key shows once; tabs Overview, Permissions, Requests, History, How to use |
 | P1184 | Permissions: change one level | Save changes and Discard appear at the foot only now; Save, and Overview shows the new level |
 | P1185 | Pause, then call with the key; Resume | Paused with an amber dot; the call is refused as paused; Resume and it works |
 | P1186 | API keys, Pause all, then Resume all | Every key Paused, then Works; both in each key's History |
@@ -272,7 +272,6 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1230 | Make a key | 1 What will use it: an app a tile with its logo |
 | P1231 | Pick Cursor, make the key | Set up Cursor under it; Add to Cursor installs it; the list shows Cursor's logo |
 | P1233 | Its History | Every call, From AI apps, Refused, Changes; a row opens to where and how |
 | P1234 | In Claude, ask to add a note in a section the key holds at Edit | It is added; its History row says it came from Claude |

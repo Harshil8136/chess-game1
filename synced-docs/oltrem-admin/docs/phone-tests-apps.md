@@ -186,3 +186,6 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem d
 | P1272 | Allow; ask Claude what the portal holds | It answers |
 | P1273 | API keys, the key Claude: Revoke | "Signed in from claude.ai"; then Claude asks to sign in again |
 | P1274 | ChatGPT, Developer mode, an app with the address | The Allow page for ChatGPT |
+| P1275 | Make a key | "Most AI apps need no key" and the address; apps in 3 groups |
+| P1276 | Ask Claude "how do I add a task here?" | Steps from the portal's guide |
+| P1277 | Ask Claude to invite a customer | It asks you first |

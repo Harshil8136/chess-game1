@@ -72,24 +72,22 @@ account or invitation); the Vendor is never asked for a second person
 Another system calls `/hooks/api/...` with a key (`src/keys.ts`; core-http's `keys`), made under
 Integrations, API keys (`POST /keys`: name, role, location, optional end).
 
-- **What a key is.** A service account (`iam_principals` kind `service`, `key-<id>@keys.invalid`,
-  its `account`) given its role by the grant rules (`forKey`; any other grant is `KIT-E-2018`):
-  never more than its maker may give, **never Owner** (422). `okey_<16 hex>_<48 hex>` shows once;
-  only its SHA-256 is kept, compared in constant time. Calls get no device, sign-in row or alert;
-  last use is written at most hourly (`KEY_USE_EVERY_MS`); 20 a company (`KEYS_MAX`).
+- **What a key is.** A service account (kind `service`) given its role by the grant rules
+  (`forKey`; else `KIT-E-2018`): never more than its maker may give, **never Owner**. `okey_` shows
+  once; only its SHA-256 is kept. No device, sign-in row or alert; last use at most hourly; 20 a
+  company (`KEYS_MAX`).
 - **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (`KEY_PACES`; slower
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`), note, pause
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
   guarded `UPDATE` (`KEY_DAY_CAPS`), hours on the company clock, `ai`, and `app` (`KEY_APPS`).
-  Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why. At
-  the AI door (no section yet) `verify` answers `areas`, `levels`, `app`, `readOnly`.
+  Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key (`signed_in`, secret
   never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
-  ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes a revoked or ended
-  key off the list, its account kept off. Revoke, rotate and delete end its AI sign-ins.
+  ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
+  the list. Revoke, rotate and delete end its AI sign-ins.
   `GET /keys/:id?activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows.
 - **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited
   (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`);

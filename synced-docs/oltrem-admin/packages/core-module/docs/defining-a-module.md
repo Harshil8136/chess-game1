@@ -70,6 +70,8 @@ mode), the validated input, path parameters, request id and `waitUntil`.
   written where a reviewer reads it.
 - **`company: true`** counts the capability only where held at the root: for what belongs to the
   whole company (the audit log, settings and modules, providers, backups, customer sign-in).
+- **`ai`** on a change: `ask` (sent through the AI door only after the person's yes) or `never`
+  (not offered to AI apps, like bulk and leaving). A module's `ai` (`AiGuide`) is its AI guide.
 
 ## Capabilities
 

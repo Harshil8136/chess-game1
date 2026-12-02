@@ -70,12 +70,12 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`.
 
 **The AI door** (`src/mcp.ts`, 2026-12-02): `POST /hooks/api/mcp` (`MCP_PATH`), the Model Context
-Protocol (one JSON answer, no session; `MCP_VERSIONS`), with a key or an AI app's sign-in. `keys`,
-asked with no `area` and `ai`, answers `areas`, `levels`, `app`, `readOnly`. `list_endpoints`
-lists GETs and `MCP_CHANGES` of sections at Edit or Manage (never `MCP_NEVER_CHANGES` or DELETE);
-`read` and `change` call back through `/hooks/api/` with the same headers; rows say `via: 'ai'`.
-`chatgpt` adds `search` and `fetch`; `gemini` gets one type a field; `MCP_ANSWER_MAX` cuts answers.
-`signIn` serves `MCP_RESOURCE_META` and `MCP_SERVER_META`, and the door's 401 points there.
+Protocol (one JSON answer, no session), with a key or an AI app's sign-in. Tools: `guide` (each
+section's `ai` and the key's limits, also as `guide://` resources and a prompt a job; each read a
+row `mcp.guide-*`), `list_endpoints`, `read`, and `change` for sections at Edit or Manage (never
+`MCP_NEVER_CHANGES` or DELETE; only a listed change; `ask` needs `confirmed`). Calls go back
+through `/hooks/api/` (rows say `via: 'ai'`); `chatgpt` adds `search` and `fetch`. `signIn` serves
+`MCP_RESOURCE_META` and `MCP_SERVER_META`, and the door's 401 points there.
 
 ## Startup, session and identity
 
