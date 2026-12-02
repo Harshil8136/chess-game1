@@ -80,13 +80,14 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`), note, pause
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
-  guarded `UPDATE` (`KEY_DAY_CAPS`), hours on the company clock, `ai` (2: `aiPersonal`), `app`
-  (`KEY_APPS`). `iam.ai_off` refuses all AI; `strike` pauses a key (`KEY_STRIKES`,
-  `iam.key-auto-paused`, Needs you).
-  Unknown, revoked or ended is 401; a working key that may not make the call is 403 saying why.
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key (`signed_in`, secret
-  never shown); the app holds `oat_` (an hour, AI door only) and `ort_` (once), hashed. One with
-  no live token after `KEY_SIGN_IN_GRACE_MS` is not counted in `KEYS_MAX`. `keys.holder`: for `aiHolds`.
+  guarded `UPDATE` (`KEY_DAY_CAPS`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
+  `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, Needs you).
+  Unknown, revoked or ended: 401; a working key that may not make the call: 403 saying why.
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key, secret never shown; the
+  app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
+  not counted in `KEYS_MAX`.
+- **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
+  ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off

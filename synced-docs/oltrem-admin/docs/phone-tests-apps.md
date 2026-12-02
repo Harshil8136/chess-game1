@@ -177,20 +177,21 @@ From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
 
 ### AI apps sign in without a key, 2 December
 
-From [record](../archive/records/2026-12-02-ai-apps-sign-in.md), after `oltrem deploy` once:
+From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1270 | API keys | AI app address, Copy |
-| P1271 | Claude: add connector, paste it | Allow page |
+| P1270 | API keys | AI app address |
+| P1271 | Claude: add it | Allow page |
 | P1272 | Allow; ask what it holds | It answers |
-| P1273 | Revoke the key Claude | Claude signs in again |
-| P1274 | ChatGPT developer mode: add it | Allow page |
+| P1273 | Revoke Claude's key | Signs in again |
+| P1274 | ChatGPT: add it | Allow page |
 | P1275 | Make a key | "Most AI apps need no key" |
 | P1276 | Ask Claude to add a task | The steps |
 | P1277 | Ask Claude to invite a customer | Asks first |
-| P1278 | An API key | Buttons by name; logo |
-| P1279 | Permissions | One app tile; groups |
-| P1280 | Search a key | Opens; ‹ back |
-| P1281 | Ask Claude an email; tick personal details; Stop all AI | a•••@…; shown; refused |
-| P1282 | Claude: change a template; Approve it; ask again | Waits; done once |
+| P1278 | An API key | Buttons; logo |
+| P1279 | Permissions | One tile; groups |
+| P1280 | Search a key | Opens; back |
+| P1281 | Claude: an email; tick personal; Stop all AI | a•••@…; shown; refused |
+| P1282 | Claude: change a template; Approve; ask again | Waits; done once |
+| P1283 | Tick Manage people; Claude invites; untick | Invited; locked |

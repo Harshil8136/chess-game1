@@ -92,3 +92,4 @@ In the one ledger `oltrem_migrations`, each additive and idempotent:
 | `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql`, `0105_iam_api_key_controls.sql`, `0106_iam_api_key_app.sql` | `iam_api_keys`, its limits, its controls (note, pause, daily cap, hours, AI) and its app |
 | `0101_iam_idempotency.sql` | `iam_idempotency`, keyed by key and Idempotency-Key |
 | `0107_iam_app_tokens.sql` | `iam_app_tokens` (hashed), `iam_api_keys.signed_in` |
+| `0109_iam_api_key_powers.sql` | `iam_api_keys.powers` |
