@@ -229,23 +229,25 @@ reads well on a phone too: a ten-line summary first, short tables, no wide table
 
 No room is wasted, on a phone or a computer (the owner's golden rule of 2026-11-12):
 
-- **The sides.** A page uses the full width beside the sidebar; nothing is held to a narrow column
-  with empty space beside it. Wide screens get more columns, never wider margins.
-- **The top.** The page's title, its search, filters and main action share as few lines as fit,
-  so the page's own content starts within the top fifth of the screen. Compact, never cramped.
-- **No big boxes for small facts.** A count is a slim pill in a row, never a tall box of its own.
-- **Colour that helps.** Logos, icons and the system's own colours, as soft one-colour gradients,
-  so a person tells things apart at a glance. Never a two-colour purple-into-blue gradient or a
-  coloured glow.
+- **The sides.** A page uses the full width beside the sidebar. Wide screens get more columns,
+  never wider margins.
+- **The top.** Title, search, filters and main action share as few lines as fit, so content
+  starts within the top fifth. Compact, never cramped.
+- **Small facts stay small.** A count is a plain number in its row, never a tall box.
+- **One look per job** (2026-12-02). Each job (go to a view, narrow a list, a state, a count,
+  saving) has one look on every page; a change removes a look before it adds one. The table is
+  in the skill `ui-design-system`.
+- **Colour that helps.** Logos, icons and soft one-colour gradients; never a two-colour
+  purple-into-blue gradient or a glow.
 
 **Why.** The owner tests only on a phone, and the clients' staff work from one. On 2026-11-12 he
 found pages wasting about 40% of the width and much of the top on empty space and tall boxes.
 
 **Scope.** Every screen of the kit and every document.
 
-**Enforced by.** The screen gates of the user-interface package in phase 1 (viewport tests and
-the dialog allow-list), and since 2026-11-24 `scripts/widths.test.mjs` in the `tests` gate: no
-page, card, form, column or grid caps its width. For documents, the owner's review.
+**Enforced by.** The screen gates of the user-interface package (viewport tests, the dialog
+allow-list), `scripts/widths.test.mjs` (no page or grid caps its width) and
+`scripts/looks.test.mjs` (a retired look never comes back). For documents, the owner's review.
 
 ## The owner's standing orders
 

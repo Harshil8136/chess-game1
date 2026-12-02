@@ -138,7 +138,7 @@ From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-edito
 
 | # | Open | You should see |
 |---|---|---|
-| P457 | The same user, Permissions, then Policy JSON at the right end of the row | Their own policy in a box with Format, Copy and Download at the top right; From roles beside it (under it on a phone) with each role's Policy JSON link |
+| P457 | The same user, Permissions, then JSON at the top right of its card | Their own policy in a box with Format, Copy and Download at the top right; From roles beside it (under it on a phone) with each role's Policy JSON link |
 | P458 | Policy JSON: delete a comma | The line under the box says Not valid JSON at line N, column N; press Format: back in order once fixed. Press Check with a valid edit: what Save would add and end; Save: Their permissions were saved |
 | P459 | Settings, Name and icon | A preview of the sidebar, the phone bar and the browser tab; type a name and a Line under the name (Front desk): all three change as you type; Save: the sidebar shows Front desk under the name |
 
@@ -148,9 +148,9 @@ From [record](../archive/records/2026-11-24-access-pages-review.md):
 |---|---|---|
 | P505 | Users, Roles, a role, Assigned to | The role's name as the page title; a card Assigned to (Pick a user when no one holds it), and beside it (under it on a phone) Rank with Move up and Move down, and Remove |
 | P506 | Users, Groups with no groups | One empty state, No groups yet, saying what a group is for |
-| P507 | As the Vendor: an Owner, Permissions, on a phone | One line, "N of M permissions at ... As an Owner they have all but the Vendor's", then the search, then the modules near the top; no blue box |
-| P508 | The same page, open Users and access, then a module with the Owner's own | Each row shows only what can be saved: the Owner's own as Inherit and Deny; nothing that would be refused on Save |
-| P509 | As an Owner (not the Vendor): another Owner, Permissions, Users and access | Its rows offer Inherit and Allow only; the line says only the Vendor or another Owner can deny one |
+| P507 | As the Vendor: an Owner, Permissions, on a phone | One line, "N of M permissions at ... As an Owner they have all but the Vendor's", then the search, then the areas near the top; no blue box |
+| P508 | The same page, open Users and access, then a module with the Owner's own | Each row shows only what can be saved: the Owner's own as From roles and Deny; nothing that would be refused on Save |
+| P509 | As an Owner (not the Vendor): another Owner, Permissions, Users and access | Its rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
 
 From [screens](../packages/screens/README.md):
 
@@ -236,10 +236,6 @@ From the 2026-11-26 row in the [verification log](../archive/records/2026-11-25-
 | # | Open | You should see |
 |---|---|---|
 | P990 | Users and access, Users, on a computer then a phone | Each user one row: name, roles, last sign-in with a clock and any state but Active in lined-up columns; on a phone the roles and sign-in under the name |
-| P991 | Open a user | Under the name: the facts as pills with icons (state, role, last sign-in, member since); Overview, Permissions, Sessions and Activity in one track with icons, Permissions or Policy JSON at its right |
-| P992 | Their Permissions, light and dark | A ring and "N of M permissions" beside Find a permission; the modules as tiles side by side, each with a coloured bar and a coloured level pill; no full-width row per module |
-| P993 | Open Alerts on it, then pick Deny on one row | Alerts takes the whole row, its permissions compact, two side by side on a computer, each with a green tick or a dash; Deny turns red |
-| P994 | Their Overview, then Sessions | Roles with a shield tile; What they can do with each area's tile, a short bar and its level; each session with a computer or phone tile |
 
 ### API keys made safer, webhook replay, 26 November
 
@@ -253,3 +249,16 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 | P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |
 | P1159 | API keys, How to use, AI assistants | MCP address ending /hooks/api/mcp, a Claude Code line and a Cursor block ([record](../archive/records/2026-12-02-ai-door-read-only.md)) |
 | P1160 | Add that address and a read-only key in Claude Code or Cursor; ask "who am I in the portal" | It lists what it can read, then reads; the call shows in the key's Requests |
+
+### One look per job on a person's page, 2 December
+
+From [record](../archive/records/2026-12-02-one-look-per-job.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1172 | Open a user, on a computer then a phone | Under the name one line of words: Active with a green dot, their role as a link, last sign-in, member since; then Overview, Permissions, Sessions, Activity as underlined tabs, smaller than the section's; no capsules, no boxed row |
+| P1173 | Their Permissions on a computer, light and dark | Permissions (List or JSON at its top right, Find a permission, one even list: icon, name, level as a dot and a word, "2 of 9", arrow) with What they have beside it; no tiles, bars, ring or coloured pills |
+| P1174 | The same on a phone | One column, the list first and What they have under it; no area name cut short |
+| P1175 | Open Email, pick Allow on one row | A small blue dot appears at that row's left edge and the row does not move; Access ends and Save changes appear at the card's foot, no Deny tick |
+| P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
+| P1177 | JSON at the top right, then their Overview | Their own policy with List and JSON at the end of its tools; What they can do in the same even rows |
