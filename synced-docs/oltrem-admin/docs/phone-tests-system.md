@@ -47,7 +47,7 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P962 | All jobs | A box for each part with its letter in the part's colour; each job's row shows its schedule, last run, next run and a thin strip of its last 24 hours |
+| P962 | All jobs | One list, grey head, a part's jobs together; each row's schedule, last and next run, 24-hour strip, state |
 | P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the dot turns amber, "Paused", and back |
 | P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show dots and words |
 
