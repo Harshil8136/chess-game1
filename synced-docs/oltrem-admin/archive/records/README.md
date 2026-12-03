@@ -149,4 +149,5 @@ The records since 25 November:
 | [Two-way Google Calendar](2026-12-03-google-calendar.md) | sign in; a portal calendar kept in step; busy blocks bookings; P1306–P1308 |
 | [AI apps: ready-made actions](2026-12-03-ai-actions.md) | a tool per job; P1310 |
 | [The size gate holds startup time and the real limit](2026-12-03-startup-gate.md) | startup ≤ 500 ms, ≤ 64 MiB; compressed size only printed |
+| [Keys locked to their AI app; Cloudflare protection](2026-12-03-ai-app-lock-and-protection.md) | `seen`, `0112`; one press; P1320–P1322 |
 | [Each portal is built with only the add-ons it has](2026-12-03-add-ons.md) | `src/addons.ts`, `oltrem addons`; Parts lists Not installed |

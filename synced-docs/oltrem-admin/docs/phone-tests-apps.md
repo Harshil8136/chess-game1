@@ -55,7 +55,7 @@ From [Developer](../modules/developer/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P797 | Connect a Slack or Discord alert, then delete the channel or the app's link at the other end; wait for the next change in the portal; then Home | Under Needs you: "<name> is failing", which opens the alert's page; after ten failures in a row it reads "<name> stopped sending" |
+| P797 | A Slack or Discord alert; delete its channel; after the next change, Home | Needs you: "<name> is failing", opening the alert; after ten: "<name> stopped sending" |
 | P798 | The same Home, as someone who cannot keep the webhooks | No such line |
 | P895 | Admin, Developer, open a webhook that has deliveries | Above the deliveries: the share delivered, how many wait, the typical and slowest answer |
 | P896 | The same, for a webhook whose last delivery failed (for example a wrong address) | A notice with when it failed, the answer, and what to do, such as checking the address in Settings |
@@ -72,7 +72,7 @@ From [record](../archive/records/2026-11-26-website-analytics-apps.md):
 | P913 | On that page, Check now; then Open in PostHog | Checked; PostHog's web analytics opens in a new tab |
 | P914 | Change the key with a wrong key, then Save and check | "Saved, but PostHog did not answer" with "PostHog refused the key"; Apps shows it under Connected as Not answering |
 | P915 | Disconnect, then Disconnect again in the window; then as someone without the permission, Apps, Analytics | Disconnected, the card back to Connect; the other person sees the four cards greyed with "Ask an Owner" |
-| P916 | Connect PostHog again, then Admin, Reports, tap the Website tab, and switch between 7, 30 and 90 days | A Website tab with PostHog's visitors, page views and top lists for that period, and Open in PostHog; a refused key reads "could not be read" with a link to its connection |
+| P916 | Connect PostHog; Reports, Website; 7, 30, 90 days | Visitors, page views, top lists, Open in PostHog; a refused key: "could not be read" with a link |
 
 From [record](../archive/records/2026-11-26-more-analytics-apps.md):
 
@@ -97,7 +97,7 @@ From [record](../archive/records/2026-11-26-analytics-sign-in.md):
 | P935 | Apps, Analytics, Google Analytics, Continue with Google, pick your account, Allow | Your GA4 properties listed; Connect on one opens its page with the last 7 days |
 | P936 | Continue with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
 | P937 | A signed-in connection's page | "Reconnect" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
-| P938 | Remove the portal's access in PostHog (or your Google account's third-party access); wait a day, then Home | Under Needs you: "PostHog stopped answering"; it opens the page with Continue with PostHog at the top; signing in again clears the line |
+| P938 | Remove the portal's access in PostHog; a day later, Home | Needs you: "PostHog stopped answering", opening Continue with PostHog; signing in clears it |
 
 ### The Apps page remade, 28 November
 
@@ -149,10 +149,10 @@ From [record](../archive/records/2026-11-26-vendor-checkup.md):
 | # | Open | You should see |
 |---|---|---|
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
-| P1004 | Status, Checkup | Every connected service (email, databases, storage, analytics), the failing first, each with its logo, what its last check said and when, and Open |
-| P1005 | Status, Checkup, Check every connection now | Back on the page with "Checked every connection", each row checked just now; with more than six, "Press again for the rest" |
-| P1006 | Status, Checkup, Checks in the audit log | The audit log narrowed to Integrations: a row for each check of a service, the daily ones by providers.checkup |
-| P1007 | Status, Checkup, on a phone | No sideways scroll; each row's name wraps, the Open link and the state stay on screen |
+| P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
+| P1005 | Check every connection now | "Checked every connection"; over six, "Press again for the rest" |
+| P1006 | Checks in the audit log | Integrations rows, one a check; daily ones by providers.checkup |
+| P1007 | Checkup on a phone | No sideways scroll; names wrap, Open and state on screen |
 
 From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
 
@@ -163,13 +163,13 @@ From [record](../archive/records/2026-11-26-posthog-projects-by-scope.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1009 | After the fleet run that follows this push: Apps, Analytics, PostHog, Continue with PostHog; on PostHog's page pick your project and allow | Back on Connect with your project's name to pick; pick it and the connection is saved. Reload the page after any failure: the old notice is gone |
+| P1009 | Apps, Analytics, PostHog, Continue with PostHog; pick your project, allow | Back on Connect with your project to pick; picked, it is saved. After a failure, a reload clears the notice |
 
 From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1010 | After the fleet run that follows this push: Apps, Analytics, PostHog, Continue with PostHog, allow on PostHog's page | "Pick your PostHog project" with your project; Connect saves it. If anything fails: Audit log, Integrations, a "failed" row for the sign-in that says which step stopped it |
+| P1010 | The same, allow | "Pick your PostHog project"; Connect saves it. A failure: an Audit log row naming the step |
 
 ### AI apps sign in without a key, 2 December
 
@@ -185,6 +185,9 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1295 | Key Permissions: tick Manage people; Change | Unlocked; small tiles |
 | P1310 | Claude: test a template | test_template |
 | P1311 | Add a task; ask Claude what changed | The task, once |
+| P1320 | New key from Claude; its Audit row | App, model, Connection |
+| P1321 | Same key from ChatGPT | Paused; Needs you |
+| P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 
 ### Automations as an integration hub, 3 December
 

@@ -77,6 +77,7 @@ and each guide action the key may call, as a tool.
 needs `confirmed`. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds.
 `chatgpt` adds `search`, `fetch`; `aiChanges`, `what_changed`. Calls go via `/hooks/api/` (`via: 'ai'`); `PERSONAL` masked
 without `personal`; `strike` hears refusals. `signIn`: metadata, CORS. `MCP_MODERN`: 2026-07-28.
+`mcpClientOf` names the app for `keys` (with `tlsPrint`); `guide`'s `model` is logged as said.
 
 ## Startup, session and identity
 
