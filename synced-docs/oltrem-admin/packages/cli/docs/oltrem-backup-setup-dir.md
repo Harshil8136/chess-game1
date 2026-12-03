@@ -101,8 +101,7 @@ everything` switches all on. Backups is always on. `src/parts.ts` exports `PARTS
 
 Exit `0` written or already so, `1` a write failed, `3` a refused list or an unreadable database.
 
-## `oltrem addons list [dir]`, `add <ids...>`, `remove <ids...>`
+## Add-ons (`src/addons.ts`)
 
-The add-ons built: `src/addons.ts` imports only those (the template's has all). A list missing a
-need is refused (quotes, invoices need customers); the next deploy brings it and records it for the
-fleet. Exit `0` written, `1` refused.
+Each release and `npm run deploy` writes the Parts page's ticks (`build_addons`) into
+`src/addons.ts` first: `applyStoredAddons`.
