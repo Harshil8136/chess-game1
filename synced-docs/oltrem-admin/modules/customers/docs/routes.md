@@ -63,10 +63,6 @@ bounds is `KIT-E-0422`, not there `KIT-E-0404`. The door answers in pages, never
 
 ## Tests
 
-| File | What it proves |
-|---|---|
-| `test/customers.test.ts` | The manifest; adding (once an address, the link when asked, refusals); list and search; a code typed with a space signing in with the `__Host-` cookie, once; the cookie refused by staff routes and Access refused by the door; a stranger's address answered the same with no email; cross-site forms refused; five wrong tries, a new code ending the last, ten-minute expiry; five codes an hour an address, thirty requests a network; signing out here and elsewhere; staff ending sign-ins, off and on; privacy. With a stand-in OpenID service: connecting refused without the KEK, the capability, `https://` or the same issuer; the secret only sealed; PKCE trip and return; returns refused for another state, late, cancelled, another nonce, unverified or unknown address; off gone from the door; removed; audited. The account page with two modules: own items only, twenty with "more", a failing part shown as unreadable; open and act for the owner only. The import's rows, skips and refusals with the counts audited |
-| `test/pages.test.ts` | Quotes and invoices with "Make a quote for them", the link after a refused add, the notice when no email service took the link, the door's Decline asked once more |
-
+`test/customers.test.ts` and `test/pages.test.ts` say in their opening comments what they prove.
 The template's screens journey adds a customer, signs them in with the outbox's code, and shows
 their messages, a shared file and a quote accepted there, then its invoice owed and paid.

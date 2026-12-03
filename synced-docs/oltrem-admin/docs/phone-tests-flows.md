@@ -295,6 +295,9 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P413 | Users, Invite | "Same access as" with a chip per user; press one: their role is picked and the location reads theirs, with a line saying it is copied |
 | P414 | Home, Get started: Switch on backups (Nightly backup off) | System, Settings, with Nightly backup among the switches at the top |
 | P415 | Home, Get started: Invite a second person; then Name who gets alerts by email | The Invite page; then System, Settings, scrolled to the Alerts card |
+| P1303 | Invoices, Card payments: paste a Stripe test restricted key, Connect Stripe | Test mode, connected; a publishable key is refused with what to paste |
+| P1304 | As a customer, Account: an invoice To pay, Pay by card, card 4242 4242 4242 4242 | Back on Account, "being confirmed"; a minute later Paid, and the thank-you email |
+| P1305 | Card payments: Disconnect | Pay by card gone from Account; Stripe's Webhooks list no longer has the portal's |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

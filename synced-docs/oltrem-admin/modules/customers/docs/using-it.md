@@ -160,6 +160,6 @@ Bit plane `26`, across the company. A customer holds none: the door is all they 
 | `/account/code` | The code, with the one-time-code keyboard, and a link for a new one |
 | `/account` | Name, address, Sign out; a section per module (the newest 20 with state, date and replies; "Nothing yet"; an unreadable section said, the rest shown); an item's first button posts at once, others (Decline) ask "Are you sure? Your answer is final." first, without a script; devices (this one marked) and **Sign out on the other devices** |
 | `/account/open/<module>/<id>` | One item (a file to download); the module checks it is theirs, else back with "That is no longer open to you" |
-| `/account/act/<module>/<id>/<action>` | A button posted by the customer; the module checks again, then "Thank you: we have your answer", or "That is no longer open to you" |
+| `/account/act/<module>/<id>/<action>` | A button posted by the customer; the module checks again, then "Thank you: we have your answer", or "That is no longer open to you"; a module that failed, "That did not work just now"; `{ go }` sends them on to an `https://` page outside, as an invoice's card payment (2026-12-03), which comes back to `?done=paying` |
 
 The door's pages use the portal's look without the staff sidebar; the mark leads to `/account`.

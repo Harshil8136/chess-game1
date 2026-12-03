@@ -117,11 +117,5 @@ Counts and ids the log already holds, never what changed. No errors of its own: 
 
 ## Tests
 
-| File | What it proves |
-|---|---|
-| `test/analytics.test.ts` | The manifest; counting the log; periods, areas, actions, focus; the company check; pruning; the company clock; every website route (404, 422); the Monday summary (timing, Owners, never twice, retries, its groups) |
-| `test/unusual.test.ts` | An unusual day, a range with its marks and last full day, the alert raised and resolved |
-| `test/pages.test.ts` | Areas and actions in words linked to the log, what stands out, option rows, the chart's figure; the Website tab hidden, empty or failed, one app at a time (the first by default, an Apps row of logos), every board part with its words, grades and links, kept copy and missing part, funnel, recordings and errors, chart choice, right now every 30 seconds, an app removed; recordings, the player and its times; each list alone with its words and links; the steps saved or refused; Cloudflare's parts; the marks, the unusual line, Custom, the CSV |
-
-The template's screens test opens the page before any count, then reads it after a tick and
-downloads the CSV.
+Under `test/`, each file's opening comment says what it proves. The template's screens test opens
+the page before any count, then reads it after a tick and downloads the CSV.

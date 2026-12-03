@@ -19,13 +19,14 @@ sources: [modules/providers/src/definition.ts, definitions/, registry.ts]
 | `data` | `src/definitions/data.ts` | 5, read by [`@oltrem/data`](../../data/README.md) in their `data` block's dialect: Turso (`libsql`), Neon (`neon`), Supabase (`postgrest`), Airtable (`airtable`), Upstash Redis (`upstash-redis`) |
 | `analytics` | `src/definitions/analytics.ts` | 7, read by [`@oltrem/connect`](../../connect/README.md) for `web-report`: PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Matomo, Fathom |
 | `storage` | `src/definitions/storage.ts` | 7, S3 with `sigv4` for [`@oltrem/files`](../../files/README.md): Amazon S3, Cloudflare R2 elsewhere, Backblaze B2, Wasabi, DigitalOcean Spaces, Supabase Storage, any S3 service |
+| `payments` | `src/definitions/payments.ts` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) card payments: one restricted key; the webhook's secret and id are filled by the portal, never typed |
 
 Each definition is written from the provider's public reference; nothing is guessed. A
 fingerprint (SPF includes, DKIM selectors, CNAME suffix, verification TXT prefix) is written only
 where research confirmed it.
 
-The routes below, held by whoever runs email, never make, list or touch a `data`, `analytics` or
-`storage` connection (setting one up is an unknown definition; any instance route answers 404), so
+The routes below, held by whoever runs email, never make, list or touch a `data`, `analytics`,
+`storage` or `payments` connection (setting one up is an unknown definition; any instance route answers 404), so
 `providers.manage` cannot replace a client's database, bucket or analytics app. Data guides ask
 for the smallest key (read-only where offered; Supabase's secret key passes row level security,
 which its recipe says). Supabase also takes an access token, Neon and Turso an `api` key, for
