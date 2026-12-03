@@ -162,6 +162,8 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P821 | Tap Search (sidebar, folded icon or the phone bar's) with nothing typed | A pop-up over the page, not a new page: the box on top, then Opened last (or Go to), each row a coloured icon tile with the page's name over its section; key hints on a computer |
 | P822 | Type set in the pop-up | Pages first, then what the portal finds (Settings, Roles), each with its section's icon; no Search everything row; tap one and the pop-up closes on that page |
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
+| P1301 | Computer, Automations: J, J, Enter; ? | Row 2 marked, opens; keys sheet |
+| P1302 | Users, a session's "5 min ago": hover or tap | The exact time |
 | P824 | Open an old link to /search | It lands on Home |
 | P825 | Files: search a folder for a word that is elsewhere, tap Search all of Files | The pop-up opens with the word already typed |
 | P841 | Alerts: look at a row | Severity · kind on top, the title, Open or Resolved and who it is assigned to; the time in your zone (EST) |

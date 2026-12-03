@@ -113,11 +113,10 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
 | P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
-| P1152 | Apps, PostHog (or any app with sign-in set up) | The window shows the portal and the app joined by a moving line, three promises, Use a key instead as a small link, the app's button at the foot |
-| P1153 | Email settings (Mail), with the sign-in service updated | Continue with Resend above the card; on Resend's page approve; back here "Signed in to Resend", type the address, Connect: the steps pass with no key |
+| P1153 | Email settings (Mail) | Continue with Resend, approve; back, "Signed in to Resend"; Connect passes with no key |
 | P1154 | Apps, Analytics, PostHog | A narrow window: title and close only, two tiles with a moving light, three facts; a press on one opens the three promises; Use a key instead at the foot's left, a solid Continue with PostHog on the right |
 | P1155 | Apps, Analytics, PostHog, then Use a key instead | The key's window opens; Back to one-press sign-in returns to the first |
-| P1156 | Apps, Analytics, Cloudflare Web Analytics (sign-in service updated) | The card says Continue with Cloudflare, then pick your site; the window's button says Continue with Cloudflare |
+| P1156 | Apps, Analytics, Cloudflare Web Analytics | Continue with Cloudflare (card and window), then pick your site |
 | P1157 | Continue with Cloudflare, allow on Cloudflare's page | Back on the portal, "Signed in to Cloudflare Web Analytics" and your sites listed; Connect: the first check passes with no token made |
 | P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
 

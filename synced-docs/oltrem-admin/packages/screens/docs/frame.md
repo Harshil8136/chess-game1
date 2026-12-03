@@ -61,6 +61,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   open), then what `/search?as=json` finds; empty, the pages opened last (`oltrem_recent` in the
   browser, cleared at sign out). `data-palette data-q` opens it with words. There is no search
   page.
+- **Keys** (`KEYS`): `J`/`K` mark a list row, `Enter` opens it, `X` ticks it, `?` opens `dialog#portal-keys`; not while typing. A `time[datetime]` shows its exact local time on hover or tap.
 - **Groups**, in order: Customers (rose), Work (green), Team (amber), Email (cyan), Admin
   (violet). A module joins its group at its `before`; an unknown group sits before Admin
   (`groupRank` in `src/layout.tsx`). Each group's colour (`hueOf`) tints its heading, dot and each
