@@ -43,3 +43,14 @@ selector went. The stylesheet fits back under 218 KiB (its cap restored).
 **Clean-up pass 2**, ten minutes later: rules with the same body side by side are one rule (the
 head's gear and bell, the three close buttons, the chevrons, the chart lines, the trend and heat
 grids), and a level's dot is one `LevelDot`. The stylesheet is 221,799 bytes.
+
+**Round 3** (the owner: "other pages inside users... every small detail"). A set page's buttons
+sit at the end of its tabs' line (anchor positioning; a browser without it keeps their line). A
+role's head shows Permissions and Modules on tiles, its modules boxed by sidebar group with Find a
+module and the levels' key, the Owner's read-only list in the person's area rows. A group gets the
+record card and its Members and Roles cards side by side, each form inside its card. Locations
+get kind icons, Invite two columns, dropdowns a 24rem cap, ready sets lose the capsule; the open
+tab's line grows in and row arrows nudge. P1331 to P1334.
+Its clean-up: one `inSidebarGroups`, `AreaGroup` and `LevelKey` serve a person's and a role's
+lists; the unused one-line record facts and their styles, dead `details.ui-spec-group` rules, an
+unused `AccessEnds` name and eight stale comments went.

@@ -255,3 +255,14 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 | P1235 | A key's Overview | A row a level; Used with |
 | P1236 | Set all shown to Manage; find tas, None | All Manage, Tasks None |
 | P1237 | Make a key for Claude, no name | Named Claude |
+
+### Users and access, the whole section, 3 December
+
+From [record](../archive/records/2026-12-03-framed-desktop.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1331 | Users, Roles, Locations on a computer | Invite, Create role, Add a location at the tabs' right end, no row of their own |
+| P1332 | A role, then the Owner role | Permissions and Modules on coloured tiles; modules in boxes by sidebar group; Find a module |
+| P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
+| P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
