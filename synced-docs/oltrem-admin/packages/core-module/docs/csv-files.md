@@ -60,6 +60,9 @@ totals them.
 `@oltrem/core-module/fields`: `fieldInput` checks a new field (a name, a known kind, two choices
 or more) and `fieldValue` one value of its kind; Records and Forms pass their limits and error.
 
+`companyOf(session)`: the company a session acts in, refused as invalid input before one is made;
+every module's store reads it so.
+
 ## Where a request came from
 
 `deviceName(userAgent)` names a browser and system in plain words (`Chrome on Android`), and a

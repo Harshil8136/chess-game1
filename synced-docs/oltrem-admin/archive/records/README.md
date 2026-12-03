@@ -157,3 +157,4 @@ The records since 25 November:
 | [One copy of the helpers every package repeated](2026-12-03-shared-helpers.md) | `core-crypto/bytes`, `core-ui/words`, `connect/types` |
 | [One field check, one who-else-decides, old phone tests archived](2026-12-03-shared-checks.md) | `core-module/fields`, `someoneElseDecides`; `archive/phone-tests/` |
 | [Quote and invoice lines shared; three silent failures made loud](2026-12-03-priced-lines-and-louder-failures.md) | `pricedLines`, `PriceLines`; alerts, backup, providers |
+| [One sign-in renewal, one key box, one field designer, one link look](2026-12-03-shared-integration-code.md) | `renewSignIn`, `envelopeOnce`, `companyOf`, `TextLink`; P1340–P1341 |

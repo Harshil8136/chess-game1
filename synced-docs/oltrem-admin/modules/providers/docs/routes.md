@@ -35,6 +35,13 @@ Module parts: Reports' Services section (last checks, failing first, allowance u
 belong to a tenant (the Vendor is refused). An unlisted or empty field is `422`; a missing listed one
 is `KIT-E-1403` naming it.
 
+## Renewing a sign-in
+
+`renewSignIn({ url, form, waitMs, fetch })` posts the refresh token to a service or the connect
+relay and reads either's names for the answer: `tokens`, `nothing` (no answer), `refusal` (status
+and OAuth `error` code) or `odd`. Email settings, the Website board, Google Calendar, Airtable and
+Supabase use it, and each says its own refusal in its own words.
+
 ## The adapters
 
 `createEmailAdapter({ fetch?, connect?, now? })` gives one `send(opened, message)` and one

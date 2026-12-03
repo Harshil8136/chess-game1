@@ -105,6 +105,9 @@ seal or open asked without its tenant and row; `1307` a recipient that is not an
 `b64url`, `fromB64url` (unpadded only), `hex`, `sha256Hex` and `verifyHmac`: the one copy every
 package imports, so an encoding never drifts between writer and reader.
 
+`envelopeOnce(kekOf, noKey?)` (main entry): the envelope made once per isolate from the first
+request's secret and made again after a failure; every store that seals uses it.
+
 ## Tests
 
 Each file under `test/` says what it covers in its first lines.

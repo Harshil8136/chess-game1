@@ -28,7 +28,7 @@ sources: [packages/screens/src/screens.tsx, start.tsx, look-page.tsx, looks.ts, 
 | `/records/new` | Name, location, a starting shape (blank, contacts, tasks, stock, orders, equipment) | `/api/records/lists` |
 | `/records/:id?q=&field=&value=&sort=&dir=&page=` | Records searched, narrowed by chips, sorted, paged; add and Add from a spreadsheet | `/api/records/lists/:id`, `items` |
 | `/records/:id/items/:item` | One record with who added and changed it; change and Remove | `.../items/:item` |
-| `/records/:id/fields` | The designer: fields with up, down, Remove; Add a field; name and location; Remove an empty list | `/api/records/lists/:id` |
+| `/records/:id/fields` | The designer (`field-designer.tsx`, shared with Forms): fields with up, down, Remove; Add a field; name and location; Remove an empty list | `/api/records/lists/:id` |
 | `/forms` | Visible forms with new answers and whether open; Make a form where allowed | `/api/forms/forms` |
 | `/forms/new` | Name, location, a starting shape (contact us, quote request, feedback, sign-up, blank) | `/api/forms/forms` |
 | `/forms/:id?view=&mine=&q=&page=` | The inbox: status chips with counts (to do, new, open, done, all, Unread), unread in bold, the person's own, search, paged; Try, design, download | `/api/forms/forms/:id`, `entries` |

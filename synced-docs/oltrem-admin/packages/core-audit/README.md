@@ -88,6 +88,8 @@ across every page) with a `before` cursor. `range(since, until, limit)` gives a 
 `verify({ from, to })` recomputes each row's hash and names those that no longer match, returning the
 stored hashes for the seal. The hash covers every field but the sequence; details are canonical
 JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`).
+`actionPatterns(raw, most)` checks what a webhook or an automation listens for (`*`,
+`<module>.*` or one action) and `matchesAction(patterns, action)` matches an action to them.
 
 ## The audit module
 

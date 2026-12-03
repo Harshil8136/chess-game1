@@ -42,3 +42,10 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 | P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
 | P1195 | Home, Settings, Files, Data, light and dark | Every group the same plain card, its title and tools inside; one meter only where an amount matters |
 | P1196 | Apps and Data on a phone | Each row shows its section's icon or the service's logo, no letter squares |
+
+From [record](../archive/records/2026-12-03-shared-integration-code.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1340 | Customers, Data, Files, Invoices: a link inside a notice or a line of text | Every one the same: bold, the brand colour, underlined |
+| P1341 | Records and Forms: open a designer, add a Choice field, move it up, remove it | Same as before; each said in a notice |
