@@ -71,6 +71,10 @@ const decision = can(access, index, 'rooms.cancel', scopeId); // { allowed, reas
 const scopes = allowedScopes(access, index, 'rooms.read'); // for WHERE scope_id IN (...)
 ```
 
+`someoneElseDecides(db, index, { tenantId, me, capability, scopeId })` says whether another person
+decides at a place (at most `DECIDERS_CHECKED` compiled); with `mayAnswerOwn` it lets an Owner or
+the Vendor answer their own request in Approvals, Time off and Expenses.
+
 The compiler reads the tenant, its tree, the person's groups, the bindings in force now for the
 person and those groups, the bound roles' capabilities and the person's overrides, in one batch,
 then ORs each role's bits into `allow` or `deny` per scope and module. The map holds the tree

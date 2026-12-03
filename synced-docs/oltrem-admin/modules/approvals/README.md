@@ -32,7 +32,7 @@ Two capabilities on bit plane 19, read at the request's place: `approvals.ask` a
 
 **One's own request.** An Owner or the Vendor may answer their own when no other person of the
 company decides at its place, read from each active person's access now (the Vendor never counts as
-the other); at most `deciders` (10) are checked, and with more it waits. The audit row says
+the other); at most `DECIDERS_CHECKED` (10, `@oltrem/iam`) are checked, and with more it waits. The audit row says
 `self: true` and no email goes. While another person decides there, `KIT-E-3001`. Anyone else whose
 request nobody can answer is told so, with a link to invite the right person.
 

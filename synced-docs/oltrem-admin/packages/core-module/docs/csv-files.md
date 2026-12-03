@@ -3,7 +3,7 @@ title: "@oltrem/core-module: CSV, calendar, print, amounts, devices, and what a 
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [packages/core-module/src/csv.ts, paper.ts, money.ts, device.ts, module.ts, standard-schema.ts]
+sources: [packages/core-module/src/csv.ts, fields.ts, paper.ts, money.ts, device.ts, module.ts, standard-schema.ts]
 ---
 
 # @oltrem/core-module: CSV, calendar, print, amounts, devices, and what a manifest names
@@ -53,6 +53,11 @@ it for people with the code (`USD 1,234.50`), `plain(units, currency)` for a spr
 `decimals(currency)` and `isCurrency(code)` answer what they say. They name no Workers or DOM type,
 so a store imports them from `@oltrem/core-module` and its pages from `@oltrem/core-module/pages`.
 Expenses, invoices and quotes use them.
+
+## Fields a person defines
+
+`@oltrem/core-module/fields`: `fieldInput` checks a new field (a name, a known kind, two choices
+or more) and `fieldValue` one value of its kind; Records and Forms pass their limits and error.
 
 ## Where a request came from
 
