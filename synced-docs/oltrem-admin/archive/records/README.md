@@ -33,37 +33,14 @@ sources: [<commits>]
 Detail (routes, tables, numbers) goes in the document that owns it, not here. Add one row below.
 
 Earlier months: [October 2026](2026-10.md), the 118 records from the first commit to 31 October;
-[November 2026](2026-11.md), its records from the 1st to the 22nd so far.
+[November 2026](2026-11.md), its records from the 1st to the 24th so far.
 
-The records since 23 November:
+The records since 25 November:
 
 | Record | What it tells |
 |---|---|
-| [Hidden and masked columns on a connected database](2026-11-23-connected-data-hidden-columns.md) | `data.hidden.read`; a manager hides or masks each column per table, kept as the connection's `columns` option; left out or masked on every page, never searched, sorted or changed; P460-P462 |
-| [A locked page layout, the user page remade, Policy JSON you can edit](2026-11-23-locked-layout-user-page-policy-editor.md) | page anatomy rules; a user's overview as 1 Roles, 2 their own Allow and Deny, 3 what they can do (one list); editable Policy JSON with Check and Save; the line under the portal's name; P455-P459 |
-| [The access pages checked against the locked layout](2026-11-24-access-pages-review.md) | a role titled by its name, Assigned to in cards, only the picks the portal saves, a phone's Permissions shorter; the gaps found and the next phases |
-| [One toolbar line and coloured chips](2026-11-24-one-line-toolbar-and-colour.md) | filter rows fold behind one Filters button beside the search; states and sections as colour dots |
 | [One title, no wrapping, a lighter dark theme](2026-11-25-one-title-no-wrap-lighter-dark.md) | a view of a tab keeps the tab's head; words never wrap in a control; dark greys lifted, the section tile on a phone |
 | [A solid sidebar, brighter colours, page menus inside the page](2026-11-25-solid-sidebar-and-page-menus.md) | the sidebar one solid colour with bare bright icons; Email's folders a row under its title; the group colours brighter; API keys a tab of Integrations; P674-P677 |
-| [Questions in SQL on a connected database](2026-11-23-connected-data-questions.md) | `data.questions.run`: one statement that only reads on Neon (read-only batch, cursor) and Turso (described first), 100 rows; the text box now shows its value on every edit form; P443-P446 |
-| [Editing a connected database](2026-11-23-connected-data-edits.md) | Turn on editing per database, off at first; a row's own page to change it only while it holds what was seen; deleting an Owner's alone; each change audited without its values and undone for 30 days from Recent changes; P435-P442 |
-| [Everyone's links, and a link read too often](2026-11-24-everyones-links.md) | `connect.links.manage`: every link in the company on `/connect/links`, whose it is, Delete any, audited; a link read more than 60 times in ten minutes refused for the rest of them; P512-P514 |
-| [The Apps page: logos, what is running, a log of everything outside](2026-11-23-apps-logs-connected-look.md) | logos on a dark tile in dark mode; a connected card shows its health and what is running; every public address and connected-database read audited, the flood capped; P468-P474 |
-| [Files as a file manager, batch 1](2026-11-23-files-explorer.md) | a folder tree, List or Grid with sorting, ticks to trash many, drop, paste or folder upload with a bar each, drag rows into a folder, Make a copy, a details pane with a preview and who opened the file; staff downloads audited; P447-P454 |
-| [Files: Manage access, batch 2](2026-11-23-files-access.md) | None, View, Edit or Manage on a folder or file for a person, group or role, View only and an end date; restricted folders hidden from all not listed; Shared with me; `files.access`; migration 0079; P463-P467 |
-| [Files: Storage locations, batch 3](2026-11-23-files-storage.md) | a location's files in a bucket of the company's own: Amazon S3, R2, Backblaze B2, Wasabi, Spaces or any S3 service, joined and checked on Files, Storage; migration 0080; P479-P483 |
-| [Files: Held for review and Shared links, batch 4](2026-11-23-files-safety.md) | uploads with a program, macros, a password or a PDF's active content kept but held until Manage releases them; names that hide their ending refused; every open link on one page; migration 0081; P484-P487 |
-| [Files: Versions, Starred and Recent, batch 5](2026-11-23-files-versions.md) | a file's new version keeps its name and links, the newest ten earlier versions kept and restorable; a star per person; the newest files at the person's locations; migration 0082; P488-P491 |
-| [Files: File requests, batch 6](2026-11-23-files-requests.md) | people outside send files into a folder by link, with an end, a file count, an optional passcode and the upload checks; public hooks may read their own body; migration 0083; P492-P495 |
-| [Files: tidy, safer writes and earlier versions, phase 7](2026-11-24-files-tidy.md) | repeated code folded into helpers; stored content deleted again when its row fails; earlier versions counted in rooms and downloadable; P496-P497 |
-| [Files: access review, request emails and activity export, phase 8](2026-11-24-files-access-review.md) | every extra access at one's locations with End access in bulk; a file request's maker emailed; activity as CSV; P498-P501 |
-| [Files: keep for and legal hold, phase 9a](2026-11-24-files-keep.md) | a folder keeps its files a set time and a legal hold freezes what it covers; trash, delete, move and the trash job refused; migration 0084; P502-P504 |
-| [Files: the page made over, and its Settings tab](2026-11-24-files-makeover.md) | the Files menu in the sidebar, the folder as one panel, compact rows, ticks only when needed; Settings as one plain list; P523-P528 |
-| [Files: a file's page made over](2026-11-24-files-item-page.md) | a file's or folder's page as cards: its buttons beside the title, Who has access with one row per person and Add people in a dialog, links, customers, versions and Keep each with its form in a dialog, the activity |
-| [Files: the public pages made over](2026-11-24-files-public-pages.md) | the passcode, file request and ended link pages as one card in light or dark; an ended link says so on a page; dates in words |
-| [Files: the details panel made clear](2026-11-24-files-details-panel.md) | the type in words, times in the viewer's zone, names from Users, Who has access in the panel with Add people by person, group or role, Activity with coloured icons and words; P556-P558 |
-| [Files: reviewing a held file](2026-11-24-files-held-review.md) | Release and Move to the trash on a held file's notice, its details panel and its menu; Held for review lists them for whoever manages the location; P553-P554 |
-| [Files: moving a location's files, and bringing in a bucket's](2026-11-24-files-storage-moves.md) | Move takes a location's old files to the storage it uses now, ten a press; Bring in makes a bucket's files files of a location, with no copy |
 | [Files: one title on every page, and colour in the lists](2026-11-25-files-one-title.md) | every Files page keeps the title Files at one size, its list or part named in a card with a coloured tile and count; a file's page heads its content with its name and buttons; P563, P564 |
 | [Files: the file page, the details panel and New made over](2026-11-25-files-file-page-makeover.md) | New opens under itself; no blank preview box (text files show their text, served as plain text); the page's and the panel's head in the file's colour, a coloured tile on every card; P567-P569 |
 | [API keys: limits, rotation, a page per key](2026-11-25-api-keys-management.md) | read only, parts, addresses, pace, start and end; rotate with an overlap, change access, delete; every call and change logged; How to use |
@@ -83,17 +60,7 @@ The records since 23 November:
 | [Scheduled jobs in a side panel](2026-11-26-scheduled-jobs-side-panel.md) | a job opens beside the list, a summary strip; P960, P961, P965 |
 | [The jobs panel polished](2026-11-26-scheduled-jobs-panel-polish.md) | no sideways scroll, previous and next, sticky tabs; P966 |
 | [Scheduled jobs: reasons, Pause all, countdowns](2026-11-26-scheduled-jobs-notes-and-pause-all.md) | a why with each change, pause or resume every job, live times; P967-P969 |
-| [Public addresses rest before a limit](2026-11-24-public-hooks-rest.md) | the fleet's edge rule `oltrem_hooks`, 60 hook calls a minute per address, 503 near the day's D1 limit, migration rules as a test, one Analytics Engine figure per request; P510-P511 |
-| [Which day today is follows the company time zone](2026-11-24-company-time-zone.md) | invoices, quotes, expenses and time off read today from `bookings.time_zone`, now titled Company time zone; P529 |
-| [System status shows the last day of requests](2026-11-24-request-charts.md) | `GET /api/health/requests` from Analytics Engine: requests, failures and the 95th percentile by hour, the five slowest routes; P560 |
-| [Report a sign-in that was not you](2026-11-24-report-a-sign-in.md) | one press on My access signs out everywhere and raises a critical alert; P640-P642 |
-| [The Audit log remade, and every page full width](2026-11-24-audit-log-remade-and-full-width.md) | one sentence a row under its day in your clock, search and quick filters, repeats folded, a row opens to what changed; a lone card or form fills the page width; P540-P546 |
-| [Sign-in alerts on for everyone](2026-11-24-sign-in-alerts-on.md) | the owner's pick: on, unless an admin switched them off; migration 0085; P643 |
 | [A sign-in used from another country or browser](2026-11-25-sign-in-used-elsewhere.md) | the person emailed and an alert raised once per other place; local times in sign-in emails; P644-P645 |
-| [API keys: another system calls the portal](2026-11-24-api-keys.md) | an Owner makes a key with a role at a location, never the Owner role; `/hooks/api/...` as its service account; shown once, kept as a hash, revoked at once; migration 0089; P650-P651 |
-| [A second backup copy outside Cloudflare](2026-11-24-backup-second-copy.md) | each database copy also kept, still encrypted, in a storage connection of Files an Owner picks on the Backups page; off until one is picked; P652 |
-| [Layout rules: card grids, no width caps, four page layouts](2026-11-24-layout-rules.md) | cards in a set fill the row as a grid; no page, card or form caps its width (a check refuses it); every page body one of four layouts; each library one job; P547-P548 |
-| [The Audit log in colour, and sign-ins by browser](2026-11-24-audit-log-colour.md) | each row's section in its sidebar colour, refused and failed rows edged red and amber, a sign-in's browser in a few words; P565-P566 |
 | [A real portal on this computer, and the rules for Antigravity](2026-11-25-live-portal-and-antigravity.md) | `npm run live` copies a client's live data into the local database, the live portal only read; `.agents/` gives Antigravity the rule and the skills; the owner's standing orders in rules.md |
 | [The start page for local testing, and connected to live](2026-11-25-start-page-local-and-connected.md) | no deploy on the start page; which data: new, a copy of the live portal, or connected to it after a typed yes; `live-windows.cmd` |
 | [Local or Production: no copy of live data on a computer](2026-11-26-local-or-production.md) | which data is Local or Production; `npm run live` runs on the live resources after a typed yes, never a copy; the portal always asked, with another Cloudflare login; a sign-in through Cloudflare Access with the person's own login |
@@ -108,8 +75,6 @@ The records since 23 November:
 | [Reports: an Email tab, from Email and Campaigns](2026-11-26-reports-email.md) | Email's sent, delivered, opened, bounced, refused, each integration and the addresses that bounce most; Campaigns' people mailed, opens, clicks and each campaign; P981-P983 |
 | [Reports: a Services tab](2026-11-26-reports-services.md) | storage against its room, webhooks and chat apps, automations, each connection's last check and allowance; P984-P987 |
 | [Reports: smarter readings](2026-11-26-reports-smarter.md) | the trend marks campaigns, invoices and new versions; an unusual day in words and, with the Unusual days extra, on Alerts; money and visitors in the Monday summary; Custom days; migration 0103; P988-P989, P1000-P1002 |
-| [Verification log, 23 November](2026-11-23-verification-log.md) | the log's rows of that day, moved when it reached its size |
-| [Verification log, 24 November](2026-11-24-verification-log.md) | the log's rows of that day, moved when it reached its size |
 | [Verification log, 25 and 26 November](2026-11-25-to-26-verification-log.md) | the log's last rows, moved when it was retired |
 | [Where things stood, to 26 November](2026-11-26-status-history.md) | every phase's parts and every round since 27 October, each with its record |
 | [Living documents trimmed](2026-11-26-living-docs-trimmed.md) | proposals, the verification log and done work out of the living set; phone-test sources once; wrong names fixed |
@@ -182,3 +147,4 @@ The records since 23 November:
 | [Lists by the keyboard, exact times](2026-12-03-keyboard-lists.md) | J, K, Enter, X, ? sheet; time tooltips; P1301–P1302 |
 | [Invoices paid by card through Stripe](2026-12-03-card-payments.md) | `payments` kind; Pay by card; signed hook; P1303–P1305 |
 | [AI apps: ready-made actions](2026-12-03-ai-actions.md) | a tool per job; P1310 |
+| [The size gate holds startup time and the real limit](2026-12-03-startup-gate.md) | startup ≤ 500 ms, ≤ 64 MiB; compressed size only printed |
