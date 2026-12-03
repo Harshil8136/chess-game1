@@ -22,7 +22,7 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `PUT /definitions/:id`, `DELETE /definitions/:id` | definitions | The client's own or its change to the kit's, checked, as a row; removing the row brings the kit's back (`KIT-E-1406` with no row) |
 | `GET /instances?kind=`, `GET /instances/:id` | read | Instances with status, failover order, config and whether a credential is set; never the credential, a data connection, a bucket or an analytics app |
 | `POST /instances` | manage | Sets one up from a definition, a label and every listed field; `201` |
-| `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one; a suggestion becomes confirmed |
+| `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one (a database error stops the save, never dropping it); a suggestion becomes confirmed |
 | `POST /instances/:id/activate`, `/disable` | manage | This one sends (the old active one becomes the first failover); out of the order |
 | `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long and its words kept, audited `providers.probe` |
 | `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`; never a key. `probe=1` reads nothing |

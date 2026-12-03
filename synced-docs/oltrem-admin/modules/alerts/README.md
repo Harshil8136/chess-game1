@@ -53,7 +53,7 @@ hands it to `reportError` under `waitUntil`.
 | `none` | Nobody in `alerts.recipients`: only listed |
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
-one message out of quiet hours; it sleeps otherwise (`'idle'`, 6 h), woken in the same write that
+one message out of quiet hours (a send that fails fails the run, so the jobs page shows it); it sleeps otherwise (`'idle'`, 6 h), woken in the same write that
 leaves one waiting (`wakeJobsStatement`). It deletes resolved alerts after 90 days
 (`KEEP_RESOLVED_MS`). Waiting and resolved alerts are read through partial indexes.
 

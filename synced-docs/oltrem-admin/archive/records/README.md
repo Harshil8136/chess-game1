@@ -156,3 +156,4 @@ The records since 25 November:
 | [Audit log: its code trimmed and made harder to break](2026-12-03-audit-code-trim.md) | `facts()`, `readView()`, one limiter; bad filter, cookie, date safe; P1330 |
 | [One copy of the helpers every package repeated](2026-12-03-shared-helpers.md) | `core-crypto/bytes`, `core-ui/words`, `connect/types` |
 | [One field check, one who-else-decides, old phone tests archived](2026-12-03-shared-checks.md) | `core-module/fields`, `someoneElseDecides`; `archive/phone-tests/` |
+| [Quote and invoice lines shared; three silent failures made loud](2026-12-03-priced-lines-and-louder-failures.md) | `pricedLines`, `PriceLines`; alerts, backup, providers |
