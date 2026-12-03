@@ -61,3 +61,5 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1346 | A task | One card: Mark done beside the name; Status, Given to, Due, Location on tiles; Comments and History boxed |
 | P1347 | Tasks on a computer | New task beside the title; under Open, location chips read Main site 0 |
 | P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |
+| P1349 | A time-off request, then an expense | One card each; Approve beside the name; Note, Receipt and History boxed |
+| P1350 | A piece of equipment, then an announcement | Hand it over or Mark as read beside the name; tiles for who holds it or who posted it |

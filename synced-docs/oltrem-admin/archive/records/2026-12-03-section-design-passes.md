@@ -1,5 +1,5 @@
 ---
-title: "Section by section: the framed look on every page, Customers first"
+title: "Section by section: the framed look on every page"
 status: record
 owner: vendor
 last_verified: 2026-12-03
@@ -34,6 +34,10 @@ moves beside the Tasks title; location chips and Approvals' For you and Asked by
 plain number; a list lost its second way back ("All lists"). Files, Data and Reports had their
 pass already (their records).
 
+**Team.** Time off, an expense, a piece of equipment and an announcement get the same card, each
+with its one main action beside its name (Approve, Hand it over, Mark as read) and its sections
+boxed; `STATE_HUE` gives a state's tile its pill's colour. Their chips count with a plain number.
+
 **Checked.** Typecheck; the customers, bookings, quotes, invoices, screens and client tests; the
 pages at 390 px light and 1440 px dark on the local portal; the tab-line buttons stay with the
-sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1348.
+sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1350.
