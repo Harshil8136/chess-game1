@@ -81,12 +81,12 @@ on the company's Resend service with the providers registry and answers only the
 ### Two-way Google Calendar
 
 **Continue with Google** (relay `google-calendar`: `calendar.app.created`, `calendar.freebusy`)
-needs only `connect.self`. The portal makes `<company> portal` in the person's account; the job
-`connect.google-calendar` (5 minutes, a person due each 15) puts, changes or removes up to
-`SYNC.changes` (12) events from a day back to 90 ahead, and remakes a deleted calendar.
-`connect.google.busy` gives Bookings `KIT-E-3103`; Google silent 3 s never refuses. Disconnect
-revokes; ended by Google, the source becomes `calendar:google-sync:ended`. Routes: `GET`, `POST`
-(Sync now), `DELETE /google-calendar`.
+needs `connect.self`. The portal makes `<company> portal` in the person's account; the job
+`connect.google-calendar` (5 min, a person due each 15) puts, changes or removes up to
+`SYNC.changes` (12) events a day back to 90 ahead, and remakes a deleted calendar.
+`connect.google.busy` gives Bookings `KIT-E-3103`; Google silent 3 s never refuses. Disconnect,
+or a sign-in to another account, removes and revokes; ended by Google, the source becomes
+`calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `DELETE`.
 
 ```mermaid
 sequenceDiagram
