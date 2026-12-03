@@ -246,9 +246,9 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1172 | Open a user, on a computer then a phone | Under the name one line of words (state with a dot, role, last sign-in, member since), then underlined tabs; no capsules or boxed row |
-| P1173 | Their Permissions on a computer | One even list (icon, name, level as a dot and a word, "2 of 9", arrow) beside What they have; List or JSON at its top right; no tiles, bars, ring or pills |
-| P1174 | The same on a phone | One column, the list first and What they have under it; no area name cut short |
+| P1172 | Open a user, computer then phone | Title and tabs on a band; the user in one card: name, then Status, Role, Last sign-in, Member since as labelled cells, tabs at its foot; at 1840 px it keeps to the middle |
+| P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON at its top right; no tiles, bars or pills |
+| P1174 | The same on a phone | One column, the list first, What they have under it; no name cut short |
 | P1175 | Open Email, pick Allow on one row | A small blue dot appears at that row's left edge and the row does not move; Access ends and Save changes appear at the card's foot, no Deny tick |
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
 | P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same even rows |

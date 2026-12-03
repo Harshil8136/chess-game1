@@ -151,4 +151,5 @@ The records since 25 November:
 | [The size gate holds startup time and the real limit](2026-12-03-startup-gate.md) | startup ≤ 500 ms, ≤ 64 MiB; compressed size only printed |
 | [Keys locked to their AI app; Cloudflare protection](2026-12-03-ai-app-lock-and-protection.md) | `seen`, `0112`; one press; P1320–P1322 |
 | [Each portal is built with only the add-ons it has](2026-12-03-add-ons.md) | `src/addons.ts`, `oltrem addons`; Parts lists Not installed |
+| [The framed look on every page](2026-12-03-framed-desktop.md) | head band, record cards, graphite dark, 1440 px cap; P1172 |
 | [The Vendor picks add-ons on the portal](2026-12-03-add-ons-on-the-page.md) | Parts page, no command; the release builds them |
