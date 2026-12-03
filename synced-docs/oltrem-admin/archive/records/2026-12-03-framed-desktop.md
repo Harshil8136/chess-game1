@@ -34,3 +34,8 @@ is centred, its icon on its own colour's tile. Card heads carry a coloured icon 
 numbers. What they can do is boxed by sidebar group in the group's colour, with Find an area and
 the levels' key above; the areas no longer go two to a line (the boxes do). Colour washes mix in
 oklab, so violet stays violet. Checked like round 1; P1172 rewritten.
+
+**Clean-up pass 1** (the owner: "code compression ... boilerplate for repetitive code"). Seven
+classes that each drew the same icon tile are one rule sized by `--tile`; every hover tint is one
+token, `--ui-hover`; the module list shares the area list's rule; two unused tokens and a dead
+selector went. The stylesheet fits back under 218 KiB (its cap restored).
