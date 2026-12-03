@@ -72,6 +72,7 @@ DigitalOcean Spaces, Supabase Storage (projects joined under Data offered by nam
 **Files, Storage** (`/files?show=storage`; changes are an Owner's): pick the service in a sideways
 row, follow its steps, paste bucket, region and key. The key is a storage connection of
 [`@oltrem/providers`](../../providers/README.md), sealed and sent only to its saved address.
+`@oltrem/files/stores` exports the S3 helpers alone, for a portal built without Files.
 
 - **Check.** On Join and each **Check**: list, write a test file, read it back, ask for it without
   the key (must be refused), delete it, read versioning. Six calls, each said in words. Only

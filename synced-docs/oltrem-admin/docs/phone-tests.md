@@ -46,6 +46,12 @@ From [record](../archive/records/2026-11-03-bulk-actions.md):
 
 ### Settings
 
+From [record](../archive/records/2026-12-03-add-ons.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1172 | Settings, then Modules | every module as before; no **Not installed** section |
+
 From [record](../archive/records/2026-11-12-quiet-portal.md):
 
 | # | Open | You should see |

@@ -30,7 +30,8 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    client is touched.
 4. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
    and the choices is kept after a good update; a docs-only push updates nobody.
-5. **Updates the rest**: copies the client template to `.fleet/`, writes the choices, and runs
+5. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (add-ons
+   too, when not all), and runs
    `oltrem release` (restore point, migrations, deploy, health check, step back). The database is
    never stepped back: kit migrations only add (`scripts/migrations.test.mjs`). On a portal's own
    address it then makes sure the zone has the rate-limit rule `oltrem_hooks` (30 calls to `/hooks/`

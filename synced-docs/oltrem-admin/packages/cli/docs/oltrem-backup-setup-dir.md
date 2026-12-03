@@ -95,18 +95,14 @@ unset from unreadable. Tested in `test/door.test.ts`.
 Which modules are off: `settings.parts_off`, also changed on the portal's Features page. `list`
 prints each part `on`, `off` or `always on` with its needs; `set` switches off exactly those
 named; `preset email` keeps email, its integrations, Deployments and the core; `preset
-everything` switches all on. Backups is always on. `src/parts.ts` exports:
-
-| Export | What it is |
-|---|---|
-| `PARTS` | `{ id, label, description, core, requires, features }` per kit part, equal to `KIT_PARTS` (`test/parts.test.ts`) |
-| `ADD_ONS`, `BASE_PARTS`, `partsHere(dir)` | Parts only an install brings (`mail`), parts every portal has, and this repository's (Mail only where `src/mail.ts` wires it) |
-| `PART_PRESETS`, `PARTS_KEY` | The presets; `'settings.parts_off'` |
-| `partsRefusal(off)` | Why a list cannot be written (a bad name, a core part, a need left on), or null |
-| `readParts(dir, run)` | `{ off?, problem? }`; before any write, `EXTRAS_OFF_AT_FIRST` |
-| `writeParts(dir, off, run, now?)` | Refused by the rule before any read; keeps stored extras (ids with a dot); writes nothing when already so; else `writeSetting` |
-| `partsQuestion(off)` | The deploy's question: items with their sidebar group (`partGroup`, `OWN_GROUP` for a client's own), presets `everything`, `email`, `core` |
-| `switchPart(items, off, id, on)` | One switch: on with its needs, off with what needs it; core never moves |
-| `partsLines`, `partsTyped`, `partsQuestionLines` | The terminal's lines and its typed answers (numbers, names, a preset) |
+everything` switches all on. Backups is always on. `src/parts.ts` exports `PARTS` (equal to
+`KIT_PARTS`), `partsHere(dir)` (the add-ons built, Mail where wired), the presets, `partsRefusal`,
+`readParts`, `writeParts`, `partsQuestion`, `switchPart` and the terminal's lines.
 
 Exit `0` written or already so, `1` a write failed, `3` a refused list or an unreadable database.
+
+## `oltrem addons list [dir]`, `add <ids...>`, `remove <ids...>`
+
+The add-ons built: `src/addons.ts` imports only those (the template's has all). A list missing a
+need is refused (quotes, invoices need customers); the next deploy brings it and records it for the
+fleet. Exit `0` written, `1` refused.
