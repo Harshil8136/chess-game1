@@ -39,3 +39,7 @@ oklab, so violet stays violet. Checked like round 1; P1172 rewritten.
 classes that each drew the same icon tile are one rule sized by `--tile`; every hover tint is one
 token, `--ui-hover`; the module list shares the area list's rule; two unused tokens and a dead
 selector went. The stylesheet fits back under 218 KiB (its cap restored).
+
+**Clean-up pass 2**, ten minutes later: rules with the same body side by side are one rule (the
+head's gear and bell, the three close buttons, the chevrons, the chart lines, the trend and heat
+grids), and a level's dot is one `LevelDot`. The stylesheet is 221,799 bytes.
