@@ -100,10 +100,11 @@ a key this Worker lacks (503); `1304` a wrapped key or sealed value in a shape t
 not write; `1305` a sealed value that did not open (moved, altered, or another key); `1306` a
 seal or open asked without its tenant and row; `1307` a recipient that is not an `age1…` key.
 
+## Bytes (`@oltrem/core-crypto/bytes`)
+
+`b64url`, `fromB64url` (unpadded only), `hex`, `sha256Hex` and `verifyHmac`: the one copy every
+package imports, so an encoding never drifts between writer and reader.
+
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/envelope.test.ts` | Sealed and opened at its address, two seals different, the empty value allowed; refused at another tenant or row, altered, under another data key, malformed or without its address; a key opened under the next KEK with the old beside it, rewrapped, refused once the old is gone; the secret refused when missing, malformed, repeated or three keys long |
-| `test/age.test.ts` | A known-answer file the age tool decrypted, pinned by digest; the header's shape and `AGE_HEADER_SIZE`; the size formula at every chunk boundary; a stream in uneven pieces equal to one written at once; bad recipients refused |
-| `test/one-time.test.ts` | Opened by its key for its trip, two seals different; refused with another key, trip or service, altered or malformed; a named sender's seal only |
+Each file under `test/` says what it covers in its first lines.

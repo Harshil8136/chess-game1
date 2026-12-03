@@ -153,3 +153,4 @@ The records since 25 November:
 | [Each portal is built with only the add-ons it has](2026-12-03-add-ons.md) | `src/addons.ts`, `oltrem addons`; Parts lists Not installed |
 | [The framed look on every page](2026-12-03-framed-desktop.md) | head band, record cards, graphite dark, 1440 px cap; P1172 |
 | [The Vendor picks add-ons on the portal](2026-12-03-add-ons-on-the-page.md) | Parts page, no command; the release builds them |
+| [One copy of the helpers every package repeated](2026-12-03-shared-helpers.md) | `core-crypto/bytes`, `core-ui/words`, `connect/types` |

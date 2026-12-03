@@ -2,7 +2,8 @@
 
 The design kit of every client portal: a short token list as a Tailwind v4 theme, and phone-first
 primitives as Preact components on native elements. One look across every client; a client's brand
-comes in through its variables, never a rebuild.
+comes in through its variables, never a rebuild. `@oltrem/core-ui/words` holds `MONTHS` and
+`countryName`, shared by pages and Workers.
 
 ## Contents
 
