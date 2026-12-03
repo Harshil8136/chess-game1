@@ -258,7 +258,7 @@ From [record](../archive/records/2026-11-03-look-2.md):
 | # | Open | You should see |
 |---|---|---|
 | P35 | Save any change (a task done), then a change refused (a form left blank) | "Saved" or "done" comes up at the bottom right (the foot on a phone) and leaves by itself after 6 s; a refusal stays until you press × |
-| P42 | Automations, Files, a booking | the filters (All, On, Off) are soft chips; what you can do (When something happens, Upload a file, New folder) are white buttons with a border, so the two never look alike |
+| P42 | Automations, Files, a booking | the filters (All, On, Off) are soft chips; what you can do (New automation, Upload a file, New folder) are white buttons with a border, so the two never look alike |
 | P43 | Search (the magnifier), Customers, a records list, a form's answers | each search is one field with the magnifier in front and the arrow inside; Enter or the arrow searches |
 
 From [record](../archive/records/2026-11-03-looks.md):

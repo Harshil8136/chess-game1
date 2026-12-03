@@ -47,7 +47,7 @@ From [record](../archive/records/2026-11-15-flows-fixed.md):
 | P260 | Bookings: pick a room, choose Fri, book a taken time | The refusal stays on Fri, not Today; Another day picks a later day, shown as its own chip |
 | P261 | Approvals, as the only Owner: ask for a yes, open it | You answer this one yourself, with Approve; Approve asks first, then it is approved |
 | P262 | Tasks, Mine: New task, Give it to me, Make it (also as the Vendor) | The task is yours, under Mine |
-| P263 | Automations: Send an email, tick A website form is answered, fill To, Subject and Message, keep Switch it on now, Make it | It lands on the automation, on, with a done notice; with a value missing, Run now is greyed |
+| P263 | New automation: Something happens, Send an email; fill To, Subject, Message; Create automation | It opens on, with a done notice; with a value missing, Run now is greyed |
 | P264 | Files: Make a link on a file | A Copy button beside the link |
 | P265 | Files: Share with the customer, to an address that is no customer | Refused, with a link to Customers; to a customer, the notice says the email is queued |
 | P266 | Files: move a file to the trash | It is in the trash, the days it is kept, and Undo; Undo brings it back |

@@ -15,9 +15,12 @@ const automations = createAutomations<Env>({
     alertAction(alerts),
     taskAction(tasks.store),
     announceAction(announcements.store),
+    chatAction(connections, chatApps), // a Slack, Teams, Discord or Google Chat connection
+    webhookAction(connections, hookApps), // Zapier, Make, n8n or any webhook URL
     // a client's own: defineAction({ id, title, summary, fields, check?, run })
   ],
   timeZone: async (env) => 'America/Mexico_City', // the company's clock (UTC when left out)
+  kek: (env) => env.KEK, // seals each webhook URL and signing secret
 });
 const modules = [iam.module, /* ... */ withPages(automations.module, automationsPages)];
 ```
@@ -35,6 +38,7 @@ Limits are `LIMITS` in `src/automations.ts`.
 |---|---|
 | When something happens | Audited actions that went through: chips by plain names (a form answered, a file shared, anything in Files, a task made, a yes asked for, approved or declined, something booked, any change), others under "Other events" (`customers.add`, `<part>.*`); `events` (20). The API takes `forms.answer`, `files.*`, `*`. One optional condition: a value (`name`, `target`, `actor`, or a detail such as `form`) equals a text, any case |
 | On a schedule | Every hour at a minute, every day, or one weekday at a time, on the company's clock (named on the form and page). A skipped time runs an hour later, a repeated one the first time; a run starts within five minutes, and a time missed while down runs once |
+| Another app calls it | Its own webhook URL (`/hooks/automations/<token>`, the token hashed and sealed under the KEK). An optional Standard Webhooks, Stripe, GitHub or Shopify signature check. The body (64 KB; JSON, a form or text) is the event's `details`; the page lists the last call's field paths. Once per sender id, taken only from signed material when signed; 202, run after the answer |
 | Then | One action with its values; text may name the event: `{{target}}`, `{{actor}}`, `{{at}}`, `{{type}}`, `{{automation}}`, `{{details.<name>}}` or `{{<name>}}` |
 | Switched on | Only with the action's required fields valid (`KIT-E-2702` names what is missing); made off unless `on`, which the dialog ticks by default. Switching on restarts the failure count and the schedule from then |
 | Run now | An event automation on the newest matching row of the last 300, or a stand-in `automations.test`; a schedule as if due, its next time kept |
@@ -45,8 +49,9 @@ Limits are `LIMITS` in `src/automations.ts`.
 | `alert` | Title, How serious, Detail | Under `automations.<automation>`, so a second run while open counts on it |
 | `task` | What, Given to, Due in days (0–365), Notes | At the company, to someone who may see tasks there, told by email; once per run |
 | `announce` | Title, What it says, Each person confirms, Shown for days (1–365) | At the company, on Home; the run's key its id. On a schedule, a reminder that comes back |
+| `chat`, `webhook` | Channel or Send to, Message | Through one of the company's developer connections that is on (chat, or Zapier, Make, n8n, any URL), once per run key; the connection is never filled from what came in |
 
-`defineAction` fields are `text`, `textarea`, `emails` or `choice` (with options); `run` gets the
+`defineAction` fields are `text`, `textarea`, `emails`, `choice` (with options) or `connection`; `run` gets the
 env, company, automation, event, filled values and a run key, returns the run's note, and throws to
 fail.
 
@@ -71,15 +76,18 @@ counted on the automation, and the system's `automations.run` in the audit log.
 
 | Path | Shows |
 |---|---|
-| `/automations` | Chips All, On, Off, Failing; the automations with state, trigger in words, action, last run; a command per action, each a dialog (name, **When something happens** with event chips or **On a schedule**, the action's fields, **Switch it on now**), landing on the new one |
-| `/automations/:id` | State and trigger in words; what is missing; **Run now** (held while something is), **Switch on** or off, **Delete**; the form; the newest `listed` (50) runs |
+| `/automations` | Chips All, On, Off, Failing; the automations with state, trigger in words, action, last run; **New automation** beside the title |
+| `/automations/new` | **When** and **Then** cards (an app's with its logo), then **Details**; a chat app with no channel offers **Continue with Slack** (or Discord), back here with it chosen |
+| `/automations/:id` | State and trigger in words; what is missing; **Run now** (held while something is), **Switch on** or off, **Delete**; **Webhook URL** and **New webhook URL**; the form; the newest `listed` (50) runs, each call's **Received data** and **Replay** for a manager |
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /actions`, `GET /automations`, `GET /automations/:id` | `automations.read` | The actions and fields; the automations; one with what it needs and its runs; each with `timeZone` |
-| `POST /automations` (`name`, `trigger`, `events` or `schedule`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/run` | `automations.manage` | Make, change, delete, run now |
+| `POST /automations` (`name`, `trigger` event, schedule or hook, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/run`, `POST /automations/:id/runs/:run/replay`, `POST /automations/:id/address` | `automations.manage` | Make, change, delete, run now, replay a call, a new webhook URL |
+| Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
-Module parts: search (by name, at the company) and Reports' Services section (runs through, failed,
+Module parts: search (by name, at the company), the privacy search (what other apps sent that
+names the person), and Reports' Services section (runs through, failed,
 skipped, each automation). Audited: `automations.create`, `.update` (fields changed, never values),
 `.delete`, `.run-now`, and the system's `automations.run`. Health: `automations.runs` (lane `jobs`)
 warns for each automation on whose last run failed, with how many in a row.
@@ -88,20 +96,16 @@ warns for each automation on whose last run failed, with how many in a row.
 
 Migration `0023`: `automations` (name, on, events and condition or schedule and next time, action
 and values, counts, last run) and `automations_runs` (what set it off, state, note, time taken, by
-hand, when).
+hand, when). `0110`: the webhook URL and signature, sealed; on a run, the sender's id and what
+came in (16 KB, managers only, gone with the run).
 
 Block `2700`–`2799`: `KIT-E-2701` an action the portal does not have, `2702` not ready to switch
-on, `2703` the company has `max` (50).
+on, `2703` the company has `max` (50), `2704` no KEK to seal a webhook URL (503).
 
 Not built: chains of steps (they belong in the one Workflow); actions on the company's own data
 (they wait for functions callable without a person's session).
 
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/automations.test.ts` | The manifest; schedules (next hour, day, weekday, in words, bad ones refused) on the clocks of Mexico City and India and across summer time; event values filled in, missing fields named; capabilities at the company; unknown actions and bad events refused; switched on only when ready; new matching rows acted on, not the past, refusals, its own rows or a differing condition; 20 a tick with whole rows; the hourly cap; schedules run and moved on, by hand kept; failures and the check; an alert with event values; run now; the audit; pruning |
-| `test/pages.test.ts` | A dialog per action, events by name, what it sends and the notice; one automation in words, Run now held |
-
-The client template's screens test makes an automation from the pages and runs it on the forms
-journey's website answer.
+Each file under `test/` opens with what it covers; the client template's screens test makes an
+automation from the pages and runs it on the forms journey's website answer.

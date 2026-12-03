@@ -36,6 +36,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | Retries | `backoffMinutes`: 5, 30, 120, 480, 1440; after the sixth attempt, failed for good. **Try again** sends one now |
 | Switched off | `offAfter` (10) failures for good in a row, audited as the system's `developer.webhook-off`; switching on restarts the count. `stopped_seq` and `delivered_seq` keep where it was |
 | Resend missed events | `POST /webhooks/:id/replay` queues the events after `fromSeq` (default the newest it took) up to where the job read, never one it took or still waits on; `replayMax` (1,000) a press, made by one `INSERT ... SELECT` so the Worker spends no CPU; sent ten a run (1,000 take about eight hours). Switches it on and wakes the job. Offered with the count while it is off or failing |
+| Automations | `post(env, tenantId, id, {key, type, text?, data})`: one delivery per connection and key, a chat with the automation's own text; an `automationsOnly` connection takes no audit events |
 | Kept | Deliveries `keptDays` (30), pruned daily by `developer.prune`; a waiting one stays |
 | Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event one plain line (`LINE_MAX` 300) in the service's body, built just before the request; unsigned; no mentions (brackets replaced, Discord parses none) and no addresses hidden behind link words. The test posts one line |
 
@@ -81,10 +82,6 @@ per place.
 
 ## Tests
 
-`test/developer.test.ts`, in the Workers runtime with the real scheduler and a receiver that checks
-each signature: the manifest; addresses and patterns; the signature against the spec's example;
-capabilities at the company; the secret once and sealed; a test; audit rows to deliveries, a
-refused change not sent; the retry ladder, a failure for good, a retry by hand; ten failures
-switching off; rotation with both signatures; the body's id and version; Resend missed events
-(managers only, once each, the job's body, the cap, switched on); pruning; no KEK; chat alerts; the
-reference. The client template's screens test opens the pages.
+`test/developer.test.ts` opens with what it covers, in the Workers runtime with the real
+scheduler and a receiver that checks each signature. The client template's screens test opens the
+pages.

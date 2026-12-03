@@ -20,7 +20,7 @@ marks identity only.
 |---|---|
 | `Toolbar`, `Segmented` | The page's options in one sideways row on a phone, wrapping when wide; current marked, with counts |
 | `PaneGrid`, `Pane` | One column on a phone, two from 44 rem, three when asked from 60 rem; `span="all"`, or `"wide"` for two of three columns (a chart with a pane beside it); the one card (`ui-panel`; `Card`, `Panel`, a `Section` with `panel`): a size container, title, icon, tools, one line |
-| `PaneStacks` | Up to twelve panes, each with a `size` (its height guessed from its rows), put in the shortest of three columns from 60 rem so no pane leaves a gap beside a tall one; two columns from 44 rem, and one in their order on a phone. Never CSS columns (2026-11-24) |
+| `PaneStacks` | Up to twelve panes, each with a `size` (its height guessed from its rows), put in the shortest of three columns from 60 rem so no pane leaves a gap beside a tall one; two columns from 44 rem, and one in their order on a phone. Never CSS columns |
 | `Figures` | A `<dl>` row: label, number, note (no note on a phone); a tone colours the number; `href` links the whole figure; `current` underlines the one a chart below draws |
 | `Rows`, `Row` | A lead, a one-line title, a line, an aside, a tone bar; a row's buttons outside its link; rows on the page sit on a card |
 | `Avatar`, `initialsOf`, `hueFor` | Two letters on the hue the address always picks |

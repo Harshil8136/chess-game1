@@ -93,11 +93,11 @@ From [record](../archive/records/2026-11-26-analytics-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P934 | Sign in with PostHog, Authorize on PostHog's page | Back on the portal: "Signed in to PostHog." and your projects; Connect on one opens its page with the last 7 days, and no key was asked for |
-| P935 | Apps, Analytics, Google Analytics, Sign in with Google, pick your account, Allow | Your GA4 properties listed; Connect on one opens its page with the last 7 days |
-| P936 | Sign in with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
-| P937 | A signed-in connection's page | "Sign in again" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
-| P938 | Remove the portal's access in PostHog (or your Google account's third-party access); wait a day, then Home | Under Needs you: "PostHog stopped answering"; it opens the page with Sign in with PostHog at the top; signing in again clears the line |
+| P934 | Continue with PostHog, Authorize on PostHog's page | Back on the portal: "Signed in to PostHog." and your projects; Connect on one opens its page with the last 7 days, and no key was asked for |
+| P935 | Apps, Analytics, Google Analytics, Continue with Google, pick your account, Allow | Your GA4 properties listed; Connect on one opens its page with the last 7 days |
+| P936 | Continue with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
+| P937 | A signed-in connection's page | "Reconnect" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
+| P938 | Remove the portal's access in PostHog (or your Google account's third-party access); wait a day, then Home | Under Needs you: "PostHog stopped answering"; it opens the page with Continue with PostHog at the top; signing in again clears the line |
 
 ### The Apps page remade, 28 November
 
@@ -122,9 +122,6 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
-
-Since this batch, P934 to P938 read "Continue with PostHog" (or Google Analytics) and "Reconnect"
-where they say "Sign in with" and "Sign in again".
 
 From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
 
@@ -195,3 +192,14 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1283 | Tick Manage people; Claude invites; untick | Invited; locked |
 | P1295 | Key Permissions; tick Manage people | Unlocked |
 | P1296 | Key Permissions: Change | Small tiles; Gemini |
+
+### Automations as an integration hub, 3 December
+
+From [record](../archive/records/2026-12-03-automations-hub.md):
+
+| # | Do | See |
+|---|---|---|
+| P1297 | New automation: Another app calls it, Slack, Continue with Slack | Back on Details, channel chosen |
+| P1298 | Its Webhook URL called from Zapier, then again | Slack gets it once |
+| P1299 | Stripe signature check; a Stripe test event | Runs; unsigned refused |
+| P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |

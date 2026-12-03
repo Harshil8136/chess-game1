@@ -64,12 +64,6 @@ owners.
 
 ## Tests
 
-| File | What it proves |
-|---|---|
-| `test/connect.test.ts` | The manifest; who may link what; a calendar link shown once, hashed, escaped, read hourly, one per app; refused when guessed, of the other kind, blocked, signed out, switched off, deleted or 90 days unread; sheets read as the person and closed with their list; the 20-link limit; privacy and audit. One-click: the trip and its sealed answers, every refusal, the link written once on return |
-| `test/analytics.test.ts` | Each app's answer into one report; refusals in plain words; the routes behind the permission, duplicates refused, no key shown back; sign-in (PostHog's regions and renewal, Google's refusal, another relay refused); Home's line; the daily job |
-| `test/pages.test.ts` | The Data and Analytics cards drawn, locked or absent; the find box, chip counts, each card's filter words, colour, spoken press and panel; Connected failing first; the connect and connection pages; the way back through the pick page |
-| `test/detect.test.ts` | The Custom card's guess from each address, the links refused, an app's own page pasted by mistake |
-
-Each store's `calendar()` and the invoices' `csv()` are tested in their modules; the template's
-screens test walks a calendar and a sheet link, and one-click with the relay set.
+Each file under `test/` opens with what it proves. Each store's `calendar()` and the invoices'
+`csv()` are tested in their modules; the template's screens test walks a calendar and a sheet
+link, and one-click with the relay set.

@@ -74,7 +74,7 @@ the page says anyone with the link reads them.
 Slack (`incoming-webhook`), Discord (`webhook.incoming`) and Google (`drive.file`, online access, no
 refresh token) in one press, the portal holding no app's secret. The Vendor runs one connect relay
 for every portal (`packages/relay`); `ONE_CLICK` lists its services (also Supabase, Airtable,
-PostHog, Google Analytics, Resend). Resend (2026-12-01) starts from Mail's Email settings and comes
+PostHog, Google Analytics, Resend). Resend starts from Mail's Email settings and comes
 back there (`/email/connect?signedin=resend`, or `?trip=<why>`); the finish route saves its tokens
 on the company's Resend service with the providers registry and answers only the service's id.
 
@@ -109,6 +109,7 @@ sequenceDiagram
 | No Google token in a portal | The portal picks the link's secret first and sends its address sealed to the relay, which creates the sheet and returns only its address; the link is written only then |
 | Never a dead end | One step only for an app the relay names at `/ready`; the rest get the other way, and a "not set up" trip names the app |
 | Setup checklist | At the foot of Apps the Vendor sees each one-step app Ready, or its steps |
+| Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone and the person returns there with it |
 | Every failure said | A trip that brings nothing back writes `connect.oneclick-finish` to the audit log as `failed` (`refused` when the person cancelled) with the step that stopped it (`why`, never a value it carried), and logs it; the page shows only the reason's notice |
 
 Teams and Google Chat would need Microsoft's and Google's verification and a kept refresh token;
