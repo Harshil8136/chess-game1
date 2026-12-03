@@ -30,3 +30,7 @@ client template's mail guides. No table, secret, binding or dependency.
 
 **Checked.** `pnpm verify`; tests in core-module `module.test.ts`, core-http `mcp.test.ts`,
 template `mail-guides.test.ts`. Phone test P1310.
+
+**Then: what changed.** `what_changed` gives an app the changes in its key's sections since the
+`next` it kept (core-audit `changesAfter`, by seq, a bounded window, no IP or device), so it
+reacts without reading every list again. Tests: core-audit `feed.test.ts`. Phone test P1311.

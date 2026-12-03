@@ -178,14 +178,13 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | # | Open | You should see |
 |---|---|---|
 | P1271 | Claude: add the AI address; Allow | It answers |
-| P1275 | Make a key | "Most AI apps need no key" |
 | P1277 | Ask Claude to invite a customer | Asks first |
 | P1281 | Claude reads an email; Stop all AI | a•••@…; refused |
 | P1282 | Claude edits a template; Approve | Waits; done once |
 | P1283 | Tick Manage people; Claude invites; untick | Invited; locked |
-| P1295 | Key Permissions; tick Manage people | Unlocked |
-| P1296 | Key Permissions: Change | Small tiles; Gemini |
+| P1295 | Key Permissions: tick Manage people; Change | Unlocked; small tiles |
 | P1310 | Claude: test a template | test_template |
+| P1311 | Add a task; ask Claude what changed | The task, once |
 
 ### Automations as an integration hub, 3 December
 
