@@ -30,7 +30,8 @@ Limits are `LIMITS` in `src/bookings.ts`.
 | What for, who | `title` (120); the booker, seen by anyone who may book there |
 
 A booking is written only when no other of the resource covers its time, in the same statement
-(`KIT-E-3101`). An ended one cannot be made or cancelled. Bookings are cancelled, never deleted; a
+(`KIT-E-3101`), and not when the option `busy` names a reason (the template: the booker's synced Google
+Calendar, `KIT-E-3103`). An ended one cannot be made or cancelled. Bookings are cancelled, never deleted; a
 resource is removed only with nothing booked from now on (`KIT-E-3102`), its past kept.
 
 ## Pages and routes
@@ -57,7 +58,7 @@ too: `bookings.add`, `.remove`, `.book`, `.cancel`.
 
 Migration `0029`: `bookings_resources` (place, name, notes, who added, removed) and `bookings_items`
 (resource, what for, from and to in UTC, booker, canceller). Block `31xx`: `KIT-E-3101` already
-booked, `3102` bookings to come. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
+booked, `3102` bookings to come, `3103` busy in Google. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
 
 Not built: opening hours and weekly repeats; a yes before a booking (an automation can ask); a week
 or month view across resources; reminders.

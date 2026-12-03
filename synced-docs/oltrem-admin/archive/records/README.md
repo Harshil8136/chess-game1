@@ -130,9 +130,9 @@ The records since 25 November:
 | [AI safety switches](2026-12-02-ai-safety-switches.md) | Personal details hidden from AI, Stop all AI, self-pausing keys, MCP 2026-07-28; P1281 |
 | [AI changes wait for a yes](2026-12-02-ai-changes-wait-for-a-yes.md) | held under Approvals, Mail opened to AI, sign-in fixes; P1282 |
 | [Key powers and AI guides](2026-12-02-key-powers-and-ai-guides.md) | people and keys locked until ticked on a key; mail, people and access guides; P1283 |
-| [One look per job on every page](2026-12-02-one-look-everywhere.md) | a role's record head; one toolbar with Filters; states as a dot and a word, plain counts; the one card and one meter; one save bar; icons for letter squares; Mail's old classes kept; P1190-P1197 |
+| [One look per job on every page](2026-12-02-one-look-everywhere.md) | record heads, one toolbar, dot-and-word states, one card, meter and save bar; P1190-P1197 |
 | [Audit log: an opened entry in one order](2026-12-02-audit-entry-calmer.md) | why and what changed first, two lined-up fact lists with Show all beside each value, ids under Technical details; a run of reads is one row; keys by name; P1260-P1261 |
-| [Audit log: the exact request and error codes explained](2026-12-02-audit-request-and-errors.md) | the address reached with secrets cut, query, referrer, ray, what was sent by field name; unknown /hooks/ addresses logged (5 a minute); a code's meaning and what to do; Export and Tamper check as pop-ups; P1262-P1265 |
+| [Audit log: the exact request and error codes explained](2026-12-02-audit-request-and-errors.md) | address with secrets cut, what was sent by field; unknown /hooks/ logged; code meanings; Export and Tamper check pop-ups; P1262-P1265 |
 | [Audit log: everyone sees what they did](2026-12-02-audit-my-activity.md) | My access, What you did: one's own entries of 30 days, `GET /api/audit/mine` (`audit.self`); section managers wait on the owner's pick; P1266 |
 | [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: Only yours, and a managed section's rows (`/api/audit/section`, `manages`); never Access's; the owner's pick; P1266 |
 | [Audit log: probes as a signal](2026-12-02-audit-probes.md) | Probes beside Refused, a tap to their rows; a run from one address is one row listing each address tried; P1263 reworded |
@@ -146,5 +146,6 @@ The records since 25 November:
 | [Automations: an integration hub](2026-12-03-automations-hub.md) | signed webhook URL in, chat and app actions out, builder, Replay; P1297–P1300 |
 | [Lists by the keyboard, exact times](2026-12-03-keyboard-lists.md) | J, K, Enter, X, ? sheet; time tooltips; P1301–P1302 |
 | [Invoices paid by card through Stripe](2026-12-03-card-payments.md) | `payments` kind; Pay by card; signed hook; P1303–P1305 |
+| [Two-way Google Calendar](2026-12-03-google-calendar.md) | sign in; a portal calendar kept in step; busy blocks bookings; P1306–P1308 |
 | [AI apps: ready-made actions](2026-12-03-ai-actions.md) | a tool per job; P1310 |
 | [The size gate holds startup time and the real limit](2026-12-03-startup-gate.md) | startup ≤ 500 ms, ≤ 64 MiB; compressed size only printed |

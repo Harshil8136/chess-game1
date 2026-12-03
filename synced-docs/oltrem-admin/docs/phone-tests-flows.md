@@ -298,6 +298,9 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1303 | Invoices, Card payments: paste a Stripe test restricted key, Connect Stripe | Test mode, connected; a publishable key is refused with what to paste |
 | P1304 | As a customer, Account: an invoice To pay, Pay by card, card 4242 4242 4242 4242 | Back on Account, "being confirmed"; a minute later Paid, and the thank-you email |
 | P1305 | Card payments: Disconnect | Pay by card gone from Account; Stripe's Webhooks list no longer has the portal's |
+| P1306 | Apps, Calendar: Continue with Google, allow | A company calendar in Google holds your bookings, shifts and days off |
+| P1307 | Book something; Calendar card: Sync now | It shows in that Google calendar; cancelled, it goes |
+| P1308 | Add a Google event, then book over its time | Refused as busy; Disconnect removes the calendar |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

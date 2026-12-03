@@ -48,7 +48,8 @@ owners.
   link's id, name, owner, events or rows sent, caller's address and bytes; never the address. Page
   changes go through `onChange`.
 - **Table.** Migration `0073_connect.sql`: `connect_links` (company, person, kind, source, name,
-  secret's hash, made, last read), indexed by hash and person. No secret is kept.
+  secret's hash, made, last read), indexed by hash and person. No secret is kept. `0111` adds
+  `sealed`: a Google Calendar sync's tokens and calendar id under the KEK, NULL on a link.
 - **Personal data** (`personal`): each link's kind, name, made and last read.
 - **Errors.** None of its own: a kind or source the person may not make is `KIT-E-0422`, a sheet
   without `connect.share` `KIT-E-0403`, another's link `KIT-E-0404`, too many reads `KIT-E-0429`.

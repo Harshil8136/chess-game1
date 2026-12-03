@@ -78,6 +78,16 @@ PostHog, Google Analytics, Resend). Resend starts from Mail's Email settings and
 back there (`/email/connect?signedin=resend`, or `?trip=<why>`); the finish route saves its tokens
 on the company's Resend service with the providers registry and answers only the service's id.
 
+### Two-way Google Calendar
+
+**Continue with Google** (relay `google-calendar`: `calendar.app.created`, `calendar.freebusy`)
+needs only `connect.self`. The portal makes `<company> portal` in the person's account; the job
+`connect.google-calendar` (5 minutes, a person due each 15) puts, changes or removes up to
+`SYNC.changes` (12) events from a day back to 90 ahead, and remakes a deleted calendar.
+`connect.google.busy` gives Bookings `KIT-E-3103`; Google silent 3 s never refuses. Disconnect
+revokes; ended by Google, the source becomes `calendar:google-sync:ended`. Routes: `GET`, `POST`
+(Sync now), `DELETE /google-calendar`.
+
 ```mermaid
 sequenceDiagram
   participant P as Browser

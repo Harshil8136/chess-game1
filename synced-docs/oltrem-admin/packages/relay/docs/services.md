@@ -25,6 +25,7 @@ go back, each with the start it must have.
 | Airtable | `data.records:read schema.bases:read`, PKCE, id alone (no secret) | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
 | PostHog | `project:read query:read session_recording:read` (recordings since 2026-11-27, for the portal's player, optional in the client document so a declined or newly added scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens and lifetime; renewed through `/renew/google-analytics` |
+| Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens and lifetime; renewed through `/renew/google-calendar` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
 
@@ -107,7 +108,8 @@ A trip on its way at that moment fails, and the person presses again.
    the scope `.../auth/analytics.readonly` under Data access (Google lists it as sensitive: until
    the app is verified, people see "Google hasn't verified this app" and press Advanced, then
    Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
-   client.
+   client. Google Calendar: enable its API, add its two scopes and
+   `https://<relay>/back/google-calendar`.
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
    application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
    permissions set Projects to Read and Secrets to Read, and, for the project's other sections in

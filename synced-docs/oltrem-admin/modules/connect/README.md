@@ -7,7 +7,7 @@ on, Delete), then every app as a card under a sideways row of filters.
 | Filter | What it connects |
 |---|---|
 | Chat | A line in a Slack, Microsoft Teams, Discord or Google Chat channel per event; Slack and Discord in one press through the Vendor's relay, any of them by a pasted webhook link |
-| Calendar | The person's bookings, shifts, days off and tasks' due days in Google Calendar, Apple Calendar, Outlook or any other app, a link each |
+| Calendar | The person's bookings, shifts, days off and tasks' due days in Google Calendar, Apple Calendar, Outlook or any other app, a link each; Google two-way by signing in |
 | Spreadsheets | A list, a form's answers or the invoices in Google Sheets (created in the person's Drive with one-click) or Excel |
 | Automation | Each event starts a Zapier, Make or n8n flow |
 | Data | Where the data part is mounted and readable: its services, opening its `/data/connect/` pages; Supabase and Airtable sign in through the relay |
