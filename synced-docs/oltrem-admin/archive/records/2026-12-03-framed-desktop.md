@@ -25,3 +25,12 @@ a before-and-after mock-up modelled on Vercel's, Stripe's, GitHub's and Cloudfla
 
 **Checked.** `pnpm verify` before the push; the person, role, Home, Email and ten other pages
 looked at at 390, 1440 and 1840 px, light and dark, on the local portal; phone test P1172 (edited).
+
+**Round 2, same day** (the owner: "go way more further"; a centred fact box, the underline "not
+completely 100% under it", "Users | Roles | Groups", "a little bit of color magic", someone new
+"cannot find something specific"). A thin line parts every two tabs; the marked tab's underline
+runs its whole width with its hue rising from it. The person's name has their avatar; each fact
+is centred, its icon on its own colour's tile. Card heads carry a coloured icon in place of step
+numbers. What they can do is boxed by sidebar group in the group's colour, with Find an area and
+the levels' key above; the areas no longer go two to a line (the boxes do). Colour washes mix in
+oklab, so violet stays violet. Checked like round 1; P1172 rewritten.
