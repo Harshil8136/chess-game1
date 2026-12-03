@@ -3,7 +3,7 @@ title: "Section by section: the framed look on every page, Customers first"
 status: record
 owner: vendor
 last_verified: 2026-12-03
-sources: [modules/customers/src/pages.tsx, modules/bookings/src/pages.tsx, packages/screens/src/inbox.tsx, packages/core-ui/src/console.tsx, packages/core-module/src/pages.ts]
+sources: [modules/customers/src/pages.tsx, modules/tasks/src/pages.tsx, modules/bookings/src/pages.tsx, packages/screens/src/inbox.tsx, packages/core-ui/src/console.tsx, packages/core-module/src/pages.ts]
 ---
 
 # Section by section: the framed look on every page, Customers first
@@ -28,6 +28,12 @@ on the UTC clock" shows only under a list of times.
 | "All (0)", "To do (1)" | All 0, To do 1 |
 | Solid red Remove on every field | Bin icon, red in the dialog |
 
+**Work.** A task's page is the same card: Mark done beside its name, Status, Given to, Due and
+Location on tiles, Change it and Remove it under it, Notes, Comments and History boxed. New task
+moves beside the Tasks title; location chips and Approvals' For you and Asked by you count with a
+plain number; a list lost its second way back ("All lists"). Files, Data and Reports had their
+pass already (their records).
+
 **Checked.** Typecheck; the customers, bookings, quotes, invoices, screens and client tests; the
 pages at 390 px light and 1440 px dark on the local portal; the tab-line buttons stay with the
-sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1345.
+sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1348.

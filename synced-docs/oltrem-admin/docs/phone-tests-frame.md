@@ -58,3 +58,6 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1343 | Customers on a computer, then Quotes and Invoices | Add a customer at the tabs' right end; chips read All 0, not All (0) |
 | P1344 | A form, then its fields | No "All forms" link under the name; each field's Remove is a bin icon |
 | P1345 | Bookings, then a room | No UTC line under "Nothing to book yet"; Book it beside the name, Remove it last |
+| P1346 | A task | One card: Mark done beside the name; Status, Given to, Due, Location on tiles; Comments and History boxed |
+| P1347 | Tasks on a computer | New task beside the title; under Open, location chips read Main site 0 |
+| P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |

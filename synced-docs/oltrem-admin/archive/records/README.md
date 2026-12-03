@@ -152,7 +152,7 @@ The records since 25 November:
 | [Keys locked to their AI app; Cloudflare protection](2026-12-03-ai-app-lock-and-protection.md) | `seen`, `0112`; one press; P1320–P1322 |
 | [Each portal is built with only the add-ons it has](2026-12-03-add-ons.md) | `src/addons.ts`, `oltrem addons`; Parts lists Not installed |
 | [The framed look on every page](2026-12-03-framed-desktop.md) | head band, record cards, graphite dark, 1440 px cap; P1172 |
-| [Section by section, Customers first](2026-12-03-section-design-passes.md) | `RecordHead` in core-ui, page `lead`; P1342–P1345 |
+| [Section by section: Customers, Work](2026-12-03-section-design-passes.md) | `RecordHead` in core-ui, page `lead`; Customers, Work; P1342–P1348 |
 | [The Vendor picks add-ons on the portal](2026-12-03-add-ons-on-the-page.md) | Parts page, no command; the release builds them |
 | [Audit log: its code trimmed and made harder to break](2026-12-03-audit-code-trim.md) | `facts()`, `readView()`, one limiter; bad filter, cookie, date safe; P1330 |
 | [One copy of the helpers every package repeated](2026-12-03-shared-helpers.md) | `core-crypto/bytes`, `core-ui/words`, `connect/types` |
