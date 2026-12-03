@@ -180,3 +180,4 @@ The records since 23 November:
 | [Every list in a developer console's look](2026-12-02-console-lists.md) | `Table`: grey head, `mono`; All jobs one list |
 | [Automations: an integration hub](2026-12-03-automations-hub.md) | signed webhook URL in, chat and app actions out, builder, Replay; P1297–P1300 |
 | [Lists by the keyboard, exact times](2026-12-03-keyboard-lists.md) | J, K, Enter, X, ? sheet; time tooltips; P1301–P1302 |
+| [AI apps: ready-made actions](2026-12-03-ai-actions.md) | a tool per job; P1310 |

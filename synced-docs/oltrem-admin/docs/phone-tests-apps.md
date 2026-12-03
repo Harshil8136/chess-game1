@@ -177,20 +177,15 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1270 | API keys | AI app address |
-| P1271 | Claude: add it | Allow page |
-| P1272 | Allow; ask what it holds | It answers |
-| P1273 | Revoke Claude's key | Signs in again |
+| P1271 | Claude: add the AI address; Allow | It answers |
 | P1275 | Make a key | "Most AI apps need no key" |
-| P1276 | Ask Claude to add a task | The steps |
 | P1277 | Ask Claude to invite a customer | Asks first |
-| P1278 | An API key | Buttons; logo |
-| P1280 | Search a key | Opens; back |
 | P1281 | Claude reads an email; Stop all AI | a•••@…; refused |
 | P1282 | Claude edits a template; Approve | Waits; done once |
 | P1283 | Tick Manage people; Claude invites; untick | Invited; locked |
 | P1295 | Key Permissions; tick Manage people | Unlocked |
 | P1296 | Key Permissions: Change | Small tiles; Gemini |
+| P1310 | Claude: test a template | test_template |
 
 ### Automations as an integration hub, 3 December
 

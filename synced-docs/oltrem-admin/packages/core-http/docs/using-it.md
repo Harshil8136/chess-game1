@@ -71,7 +71,8 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 
 **The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`), by key or AI sign-in. Tools
 `guide` (module `ai`, also as resources and prompts), `list_endpoints`, `read`, `change` (Edit or
-Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message).
+Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message),
+and each guide action the key's endpoints list, as a tool with its route's fields, sent the same way.
 `aiHold` holds `ask` routes and `MCP_HELD_CHANGES` for a yes, run once on `approval`; else `ask`
 needs `confirmed`. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds.
 `chatgpt` adds `search`, `fetch`. Calls go via `/hooks/api/` (`via: 'ai'`); `PERSONAL` masked
