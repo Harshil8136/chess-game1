@@ -151,8 +151,8 @@ From [record](../archive/records/2026-11-26-vendor-checkup.md):
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
 | P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
 | P1005 | Check every connection now | "Checked every connection"; over six, "Press again for the rest" |
-| P1006 | Checks in the audit log | Integrations rows, one a check; daily ones by providers.checkup |
-| P1007 | Checkup on a phone | No sideways scroll; names wrap, Open and state on screen |
+| P1006 | Checks in the audit log | A row a check; daily by providers.checkup |
+| P1007 | Checkup on a phone | No sideways scroll; names wrap |
 
 From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
 
@@ -187,6 +187,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1311 | Add a task; ask Claude what changed | The task, once |
 | P1320 | New key from Claude; its Audit row | App, model, Connection |
 | P1321 | Same key from ChatGPT | Paused; Needs you |
+| P1323 | Say another model; Audit row | Changed: model |
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 
 ### Automations as an integration hub, 3 December
