@@ -189,6 +189,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1321 | Same key from ChatGPT | Paused; Needs you |
 | P1323 | Say another model; Audit row | Changed: model |
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
+| P1363 | API keys, Connect an AI app, Gemini | 3 steps, Address |
 
 ### Automations as an integration hub, 3 December
 

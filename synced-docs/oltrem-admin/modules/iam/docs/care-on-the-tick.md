@@ -86,7 +86,9 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   Unknown, revoked or ended: 401; a working key that may not make the call: 403 saying why.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key, secret never shown; the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
-  not counted in `KEYS_MAX`.
+  not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
+  app (2026-12-04) only on Google's per-person relay form, its id also taken from a Basic header. The keys page's Connect an AI app
+  gives each app's three steps (screens `signInSteps`, `?ai=`): copy, add in the app, Allow.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
