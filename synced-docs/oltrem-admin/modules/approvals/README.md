@@ -37,7 +37,8 @@ the other); at most `DECIDERS_CHECKED` (10, `@oltrem/iam`) are checked, and with
 request nobody can answer is told so, with a link to invite the right person.
 
 **AI changes** (`aiHolds`): `askForAi` files one as the key at its place;
-resent with `approval`, it runs once if approved, unchanged, within `AI_YES_HOURS`.
+Approve sends it at once as the key (`attach`); resent with `approval` within `AI_YES_HOURS`,
+unchanged, it shares that Idempotency-Key, so it runs once.
 
 ## A request
 

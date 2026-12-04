@@ -15,6 +15,7 @@ that never came is resent under the same key or left to a person; three refusals
 and bounces past the providers' limits, pause it with an alert. A large send waits for an approver,
 or the Owner's own yes when nobody else may. When done, the starter is emailed how it went.
 What an AI app is told about it, its guide and ready-made actions, is in `src/guide.ts`.
+Starting a campaign counts the people waiting (`mails`), so an API key's mail limits hold it.
 
 ## Contents
 

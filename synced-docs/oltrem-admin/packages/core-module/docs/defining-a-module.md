@@ -73,6 +73,7 @@ mode), the validated input, path parameters, request id and `waitUntil`.
 - **`ai`** on a change: `ask` (sent through the AI door only after the person's yes) or `never`
   (not offered to AI apps, like bulk and leaving). A module's `ai` (`AiGuide`) is its AI guide;
   its `actions` (8, `AI_ACTION_NAME`) each name one of its own routes, checked at definition.
+- **`mails`** on a POST counts the people it emails: a key's mail limits hold it (core-http).
 
 ## Capabilities
 

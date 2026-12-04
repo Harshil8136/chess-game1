@@ -74,8 +74,8 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message),
 and each guide action the key may call, as a tool. A `body: 'bytes'` change is listed with `file`
 (`FILE_HINT`): its `rows` or `text` go as CSV (`asFile`), its other fields as the query.
-`aiHold` holds `ask` routes and `MCP_HELD_CHANGES` for a yes, run once on `approval`; else `ask`
-needs `confirmed`. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds.
+`aiHold` holds `ask` routes and `MCP_HELD_CHANGES` for a yes; the yes sends it (`attach`, `HeldRun`), once with `approval`; else `ask`
+needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` counts its day. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds.
 `chatgpt` adds `search`, `fetch`; `aiChanges`, `what_changed`. Calls go via `/hooks/api/` (`via: 'ai'`); `PERSONAL` masked
 without `personal`; `strike` hears refusals. `signIn`: metadata, CORS. `MCP_MODERN`: 2026-07-28.
 `mcpClientOf`, `modelOf` give `keys` the app and model said; the model goes on each key row.

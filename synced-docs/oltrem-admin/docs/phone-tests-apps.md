@@ -192,7 +192,10 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1363 | API keys, Connect an AI app, Gemini | 3 steps, Address |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
 | P1365 | Connect an AI app, Gemini: press Copy and open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
-| P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve and the AI sends it again, the list shows 2 people |
+| P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve the list shows 2 people |
+| P1368 | In Claude: "email a@example.com hello"; Approve it under Approvals; ask Claude to send it again | Sent shows it once, right after Approve |
+| P1369 | API keys, Claude's key, Limits | Email: 200 people a send, 5 sends a day, made today |
+| P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

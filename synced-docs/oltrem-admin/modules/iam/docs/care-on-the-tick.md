@@ -92,6 +92,9 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   gives each app's three steps (screens `signInSteps`, `?ai=`): one press copies the address and opens the app (`a[data-copy]` in frame.js), paste, Allow.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
+- **Mail limits** (`0113`, `mail` JSON): people a send (`KEY_MAIL_PEOPLE`) and sends a day
+  (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
+  guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off

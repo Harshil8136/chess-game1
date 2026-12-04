@@ -10,6 +10,7 @@ sender addresses on them live here too: who may send from which address, and whe
 is set up well enough for bulk mail; and the company's saved templates and lists, the designs
 bulk mail is written with and the people it goes to.
 What an AI app is told about it, its guide and ready-made actions, is in `src/guide.ts`.
+`POST /write` counts its people (`mails`), so an API key's mail limits hold it.
 
 ## Contents
 
