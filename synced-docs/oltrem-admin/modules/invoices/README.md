@@ -53,7 +53,7 @@ Limits are `LIMITS` in `src/invoices.ts`.
 | Currency | `invoices.currency` at the draft; kept |
 | Due by | Today to `dueDays` (365) ahead |
 | How to pay | `note` (2,000), shown until paid |
-| State | `STATES`: draft, sent (To be paid), paid (with how, `paidNote` 200), void |
+| State | `STATES`: draft, sent (Unpaid), paid (with how, `paidNote` 200), void |
 
 Only a draft changes or is sent (one past its day is changed first); only a sent one is paid, once;
 a paid one is never voided (`KIT-E-3901`). A voided draft never reaches the customer; a voided sent

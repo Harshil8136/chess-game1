@@ -50,7 +50,7 @@ nobody holds it.
 
 | Path | Shows |
 |---|---|
-| `/assets` | Chips In service, Yours, Retired with counts; **Add equipment** in a dialog (place as chips, name, tag, notes); a used tag links the item that has it; items with state (Available, In use, To collect when the holder is off, Retired), holder and since when, tag and place |
+| `/assets` | Chips In service, Yours, Retired with counts; **Add equipment** in a dialog (place as chips, name, tag, notes); a used tag links the item that has it; items with state (Available, In use, Return due when the holder is off, Retired), holder and since when, tag and place |
 | `/assets/:id` | The holder; **Hand it over** or **Hand it to someone else** (addresses offered, the reader first, a note), **Take it back** (confirmed), **Retire it** (with reason); notes; moves |
 
 | Route | Needs | What it does |

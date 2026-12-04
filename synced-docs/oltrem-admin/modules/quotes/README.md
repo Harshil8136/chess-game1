@@ -51,7 +51,7 @@ Limits are `LIMITS` in `src/quotes.ts`.
 | Currency | `quotes.currency` (default `USD`, set by the Owner) at the draft; kept |
 | Last day | Today to `validDays` (365) ahead; after it no answer, shown as Expired |
 | Note | Terms, what is included, how to pay; `note` (2,000) |
-| State | `STATES`: draft, sent (Waiting for the customer), accepted, declined, withdrawn |
+| State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |
 
 Only a draft changes or is sent (one past its last day is changed first); a draft or sent quote is
 withdrawn; an answered one stays (`KIT-E-3801`). The answer is one write that checks it is still

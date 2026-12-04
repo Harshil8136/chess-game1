@@ -36,9 +36,9 @@ Vendor hold all three by their floors. Missing buttons are explained once, in wo
 | `/jobs` | Tiles: **Jobs** (active, paused or off, needing a look), **Last 24 hours** (worked, idle, failed), **Next tick** (counting down, `data-count-to`), **Plan allowance** (Normal or Holding back with why). Views (`?view=`): **Overview** (Needs you with Run now or Resume in place, Up next, Just ran with time and queries), **All jobs** (search; chips All, Needs a look, Paused or off, Active; one list, a part's jobs together: schedule, last and next run, 24-hour strip, state; then the Workflow's flows), **Timeline** (an hour a cell), **History** (the newest `HISTORY_ROWS` 50 changes by hand). Managers get **Pause all** and **Resume all (N)**, asked in a dialog with an optional Why. A row opens the job in a side panel (whole screen on a phone; K and J or arrows for next and previous; **Open as a page**). Refreshes every minute (`data-live`), never while a dialog is open or someone types |
 | `/jobs/:id` | A card in its part's colour: status, part, schedule, why, **Run now**, **Check for work**, **Pause** or **Resume** (confirmed; Run now and Pause ask an optional Why, shown as "Why:"). Tabs (`?tab=`): **Overview** (next run counting down within the hour, last run and cost, runs, share through, last 24 hours, last failure, coming up, what it does), **Runs** (changes by hand and hours it ran), **Schedule** (next five runs, what it does idle, the pause, **Run soon**), **Access**, **About** (part, id, copy link) |
 
-Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Failing**, **Held back**
-(due while a free-plan budget is past its pause line), **Running**, **Late** (15 minutes
-past due, `LATE_AFTER_MS`; all late makes **Next tick** read **Stopped**), **Sleeping** (idle), **Active**.
+Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Failing**, **On hold**
+(due while a free-plan budget is past its pause line), **Running**, **Overdue** (15 minutes
+past due, `LATE_AFTER_MS`; all late makes **Next tick** read **Stopped**), **Idle**, **Active**.
 `src/words.ts` words every cell, and the tests pin each sentence.
 
 ## The routes
