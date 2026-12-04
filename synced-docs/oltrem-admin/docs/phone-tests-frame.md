@@ -95,3 +95,9 @@ From [record](../archive/records/2026-12-04-status-in-plain-words.md):
 |---|---|---|
 | P1361 | System, Status | Each check named in words (no `jobs.runs`); late jobs by name; budgets counted, not listed as codes |
 | P1362 | System, Backups, while something is missing | No command to type; an unnamed account or database has Open the setting, which opens it on Settings |
+
+From [record](../archive/records/2026-12-04-api-keys-page.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1363 | Integrations, API keys, on a computer and the phone | Five coloured counts across the top; the keys the page's width; Connect an AI app under them |
