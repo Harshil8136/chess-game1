@@ -6,7 +6,7 @@ audience: [owner, operator, ai, technical]
 last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
-related_code: [src/lib/jobs/dispatch.ts, src/workers/job-runner.ts, src/lib/jobs/control.ts, src/lib/jobs/job-log.ts, src/lib/jobs/tiers.ts, src/lib/jobs/registry.ts, src/lib/jobs/runJob.ts, src/lib/jobs/read-model.ts, src/lib/jobs/cron-expr.ts, src/lib/jobs/schedule.ts, src/lib/jobs/check.ts, src/lib/jobs/health.ts, src/lib/jobs/history.ts, src/lib/dal/CronControlRepository.ts, src/workers/scheduled-usage-probe.ts, src/lib/auth/surface-guards.ts, src/lib/auth/guard.ts, src/pages/api/cron/index.ts, src/pages/api/cron/state.ts, src/pages/api/cron/config.ts, src/pages/api/cron/sync.ts, src/pages/api/cron/jobs/[id]/check.ts, src/pages/api/cron/jobs/[id]/history.ts, src/pages/api/cron/jobs/[id]/stream.ts, src/components/admin/cron/CronDashboard.tsx, src/components/admin/cron/Overview.tsx, src/components/admin/cron/JobRow.tsx, src/components/admin/cron/JobDrawer.tsx, src/components/admin/cron/JobHistory.tsx, src/components/admin/cron/ManageForm.tsx, src/components/admin/cron/RunPrecheck.tsx, src/components/admin/cron/AccessSummary.tsx, src/components/admin/cron/JobFilter.tsx, src/components/admin/cron/RunConsole.tsx, src/components/admin/cron/status.ts, src/components/admin/cron/run-log.ts, src/components/admin/cron/DrawerOverview.tsx, src/components/admin/cron/DrawerHow.tsx, src/components/admin/cron/RunTrace.tsx, src/components/admin/cron/CheckResult.tsx, src/lib/jobs/run-steps.ts, src/lib/jobs/telemetry.ts, src/pages/dashboard/cron/index.astro, migrations/0056_cron_action_roles.sql, src/workers/scheduled-backup-tick.ts, src/workers/scheduled-heartbeat-watchdog.ts, src/workers/scheduled-email-api-sweep.ts, src/workers/scheduled-access-summary.ts, src/workers/scheduled-health-checks.ts, src/workers/scheduled-log-scan.ts, src/workers/scheduled-bot-flags.ts, src/workers/scheduled-bot-weekly.ts, src/workers/scheduled-lab-update.ts, src/lib/blog/publish-scheduled.ts]
+related_code: [src/lib/jobs/dispatch.ts, src/workers/job-runner.ts, src/lib/jobs/control.ts, src/lib/jobs/job-log.ts, src/lib/jobs/tiers.ts, src/lib/jobs/registry.ts, src/lib/jobs/runJob.ts, src/lib/jobs/read-model.ts, src/lib/jobs/cron-expr.ts, src/lib/jobs/schedule.ts, src/lib/jobs/check.ts, src/lib/jobs/health.ts, src/lib/jobs/history.ts, src/lib/dal/CronControlRepository.ts, src/workers/scheduled-usage-probe.ts, src/lib/auth/surface-guards.ts, src/lib/auth/guard.ts, src/pages/api/cron/index.ts, src/pages/api/cron/state.ts, src/pages/api/cron/config.ts, src/pages/api/cron/sync.ts, src/pages/api/cron/jobs/[id]/check.ts, src/pages/api/cron/jobs/[id]/history.ts, src/pages/api/cron/jobs/[id]/stream.ts, src/components/admin/cron/CronDashboard.tsx, src/components/admin/cron/Overview.tsx, src/components/admin/cron/JobRow.tsx, src/components/admin/cron/JobDrawer.tsx, src/components/admin/cron/JobHistory.tsx, src/components/admin/cron/ManageForm.tsx, src/components/admin/cron/RunPrecheck.tsx, src/components/admin/cron/AccessSummary.tsx, src/components/admin/cron/JobFilter.tsx, src/components/admin/cron/RunConsole.tsx, src/components/admin/cron/status.ts, src/components/admin/cron/run-log.ts, src/components/admin/cron/DrawerOverview.tsx, src/components/admin/cron/DrawerHow.tsx, src/components/admin/cron/RunTrace.tsx, src/components/admin/cron/CheckResult.tsx, src/lib/jobs/run-steps.ts, src/lib/jobs/telemetry.ts, src/pages/dashboard/cron/index.astro, migrations/0056_cron_action_roles.sql, src/workers/scheduled-backup-tick.ts, src/workers/scheduled-heartbeat-watchdog.ts, src/workers/scheduled-email-api-sweep.ts, src/workers/scheduled-access-summary.ts, src/workers/scheduled-health-checks.ts, src/workers/scheduled-log-scan.ts, src/workers/scheduled-bot-flags.ts, src/workers/scheduled-bot-weekly.ts, src/workers/scheduled-lab-update.ts, src/workers/scheduled-account-watch.ts, src/lib/blog/publish-scheduled.ts]
 related_docs: [../records/reports/2026-11-19-scheduled-jobs-details-and-run-log.md, ../records/reports/2026-10-09-scheduled-jobs-page-rebuild.md, ../operations/OPERATIONS.md, ../operations/incidents/2026-09-26-cron-exceeded-cpu.md, ../architecture/PERMISSIONS-SYSTEM.md, ../MAINTENANCE.md, ../specs/2026-09-16-cron-control-plane-design.md, ../specs/2026-09-20-cron-control-improvement-plan.md, ../records/reports/2026-10-04-resource-usage-optimisation.md, ../records/reports/2026-10-07-heartbeat-watchdog.md]
 tags: [cron, jobs, control-plane, plac, operations]
 ---
@@ -168,7 +168,7 @@ than a gap in it.
 
 ## 3. Tiers
 
-There are **21 registered jobs** (`src/lib/jobs/registry.ts`): 19 on the
+There are **22 registered jobs** (`src/lib/jobs/registry.ts`): 20 on the
 `*/5 * * * *` tick and 2 more on the Sunday `0 2 * * SUN` tick (`asset-cleanup`
 and `staff-storage-reconcile`, both dispatched through the same `dispatchCronJobs`,
 each due job in its own invocation — §5). `redis-ttl-hygiene`, the third Sunday
@@ -179,14 +179,15 @@ job, was removed on 2026-10-04 when cf-admin stopped using Upstash
 thirteenth, on 2026-10-15 (§3c); `audit-seal`, the fourteenth, on 2026-10-16 (§3d);
 `health-checks`, the fifteenth, on 2026-10-17 (§3e); `log-scan`, the sixteenth, on
 2026-10-24 (§3f); `bot-flags`, the seventeenth, on 2026-11-06 (§3g); `bot-weekly`, the
-eighteenth, the same day (§3h); `lab-update`, the nineteenth, on 2026-11-07 (§3i).
+eighteenth, the same day (§3h); `lab-update`, the nineteenth, on 2026-11-07 (§3i);
+`account-watch`, the twentieth, on 2026-12-04 (§3j).
 
 Tiers live in **code** (`src/lib/jobs/tiers.ts`), not in the control document, so
 a corrupt or hand-edited row cannot mark a security job as sheddable.
 
 | Tier | Jobs | Automatic shedding |
 |---|---|---|
-| `essential` | `cf-access-audit-poll`, `cf-access-reconcile`, `booking-email-retry`, `booking-outbox-poke`, `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog`, `email-api-sweep`, `health-checks`, `bot-flags` | never |
+| `essential` | `cf-access-audit-poll`, `cf-access-reconcile`, `booking-email-retry`, `booking-outbox-poke`, `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog`, `email-api-sweep`, `health-checks`, `bot-flags`, `account-watch` | never |
 | `deferrable` | `storage-notifications`, `access-change-summary`, `audit-seal`, `log-scan`, `bot-weekly`, `lab-update`, `blog-scheduled-publish`, `asset-cleanup`, `staff-storage-reconcile` | yes |
 | `idle` | `gsc-sync`, `pagespeed-sync` | yes |
 
@@ -230,6 +231,11 @@ by the next one, which seals every day it missed. §3d describes it.
 pressure is exactly when a failing database or website should still be found and
 reported, and its usual run reads and writes one row, so shedding it would relieve
 little. §3e describes it.
+
+`account-watch` (added 2026-12-04) is essential because it is a watcher too: a stolen
+Cloudflare login is most likely to be used when something else is already going wrong, and
+its run is one question to Cloudflare and one row written every 15 minutes, so shedding it
+would relieve almost nothing. §3j describes it.
 
 **A human pause can stop anything, including an essential job.** That is a
 deliberate, audited act. Automatic shedding is not, so it never touches them.
@@ -584,6 +590,28 @@ found the lab already on 1.24.2 and wrote `skipped`. Lab 1.24.3 reached the cons
 and the second activity-log row. Read back through the Cloudflare D1 connector: the state row and
 the two `vps_app_deploy` rows by `system`.
 
+## 3j. The Cloudflare account watch (2026-12-04)
+
+`account-watch` (`src/workers/scheduled-account-watch.ts`) reads Cloudflare's account log every
+15 minutes and emails the alert list about a new member or API token, or a change to Access,
+DNS, firewall rules, Worker secrets or a Worker outside a build. What it keeps, what it emails
+and why is owned by [`SENTRY.md`](SENTRY.md) §16a; this section says how the job runs.
+
+Its one gate key is its state row, `account-watch-state` in `admin_portal_settings`: where the
+log is read to, when it last asked, how the last read went and the 30 newest changes. A run
+whose read is not due (15 minutes after the last) returns that time as its due time, so the
+dispatcher lets it sleep. A due run asks Cloudflare at most two questions, from ten minutes
+before where the last read ended to now, writes the row once, compare-and-swap, and queues
+one email only when that write won and it found something new. Without the log-reading key or
+the account id it writes nothing and sleeps an hour. While it is still more than five minutes
+behind it asks to run again at the next tick.
+
+It is essential (§3). It takes no lease: two reads at once ask the same question, and the
+second write of the row loses its compare-and-swap, so it emails nothing. A failed read keeps
+the row's place in the log, says why on the Security page, and reaches Sentry at most every six
+hours (`reportOnceCooled`, key `account-watch:read`); Cloudflare refusing the key (401 or 403)
+is a setup step, shown on the page and never sent to Sentry.
+
 ## 4a. When a job runs: intervals, next due times and wakes (2026-10-04)
 
 Being on the five-minute tick does not mean running every five minutes. After
@@ -612,7 +640,8 @@ is on, and sleeps half an hour while the bot's record is not installed (§3g). `
 (2026-11-06) reports the next Monday at 15:00 UTC once its week is sent, so it sleeps the hour
 cap until then, and six hours while the bot's record is not installed (§3h). `lab-update`
 (2026-11-07) runs on every tick, sleeps an hour after a refusal and six hours while the lab is not
-installed (§3i). The page shows a
+installed (§3i). `account-watch` (2026-12-04) reports 15 minutes after its last read, five
+minutes while it is still catching up, and an hour without a key or account id (§3j). The page shows a
 sleeping job as **Sleeping until HH:MM**, and gives the time it wakes as its next run (§7).
 Until 2026-10-09 a seeded catalog row (`scripts/lib/cron-catalog.mjs`, now deleted) said this
 in prose, which had to be re-seeded whenever it changed.
@@ -855,6 +884,14 @@ Cloudflare's API allows 1,200 requests every five minutes per token. The CPU is
 Cloudflare's grouped answer (at most 200 rows) and the state row (at most 60 groups),
 inside its own invocation's 10 ms. Counts from the code and the test, not a live day.
 
+*Added 2026-12-04.* `account-watch` adds **96 invocations a day** that read (one every 15
+minutes; the ticks between are held back by its sleep and cost nothing here), each one
+question to Cloudflare's account log (two at most while it catches up) and one write of its
+state row: measured at 2 rows read and 3 written with the row's indexes (`budgets.ts`), so
+about 290 rows written a day, plus one queued email when it found a change. The CPU is at
+most 1,000 log entries sorted into at most 30 kept changes, inside its own invocation's
+10 ms. Counts from the code and the test, not a live day.
+
 Why: until 2026-09-26 all ten jobs shared the scheduled invocation's 10 ms. The
 tick measured 22 ms on 2026-09-16, and from 22:45 UTC on 2026-09-26 Cloudflare
 ended every run at the limit — see
@@ -1064,10 +1101,10 @@ with no capsules or boxes, when he still saw cards (that record's §9 and §10).
   a manual run bypasses the control document by design — two deleters walking the
   same bucket is the one overlap worth a D1 write. (`redis-ttl-hygiene`, which
   took none, was removed on 2026-10-04: `../MAINTENANCE.md` (private)
-  R-1, RU-2, RU-8.) The sixteen five-minute jobs
+  R-1, RU-2, RU-8.) The twenty five-minute jobs
   declare none: a lease is a write, writes are the scarcer resource, and 288
   writes a day each to protect idempotent work is the wrong trade. So a manual
-  trigger *can* still overlap a scheduled tick for those sixteen. The Run-now route
+  trigger *can* still overlap a scheduled tick for those twenty. The Run-now route
   is an SSE stream: it returns 200 and reports `leaseHeld` in its `done` event —
   there is no 409 path. *Corrected 2026-09-19: this section previously promised
   that Run now "still honours the lease … you get a 409 rather than a duplicate
@@ -1111,6 +1148,7 @@ with no capsules or boxes, when he still saw cards (that record's §9 and §10).
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | `account-watch` added: `src/workers/scheduled-account-watch.ts`, `src/lib/security/account-log.ts`, `src/lib/jobs/registry.ts` (its about), `tiers.ts`, `budgets.ts`; `test/account-watch.test.ts`, `test/jobs-budget.test.ts` (idle 0 queries; a quiet read 1 query, 2 read, 3 written; a read that emails 2 queries, 1 read, 1 written) and `test/cron-contract.test.ts` pass; jobs counted in `registry.ts` (22) | §3's count, tier table and reason, §3j (new), §4a's sleeping jobs, §5's line and §7's lease note (its count, stale at sixteen, now twenty). Not re-checked: the rest of the document; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); all 21 job ids in `src/lib/jobs/registry.ts` are described | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | **Drawn and looked at, with Harshil's yes (01:52Z) to a local headless browser:** the real components bundled with sample data built from the registry, the production stylesheets from `npm run build`, at 390 px and 1280 px, dark and light, main page, Details' Overview, How it works and Settings | Found and fixed: phone rows four lines tall with the strip and three buttons crowding the name (now two lines), Details' fourth tab cut off on a phone and a focus ring drawn round the whole tab row on opening (the browser focused the scrolling row; it now focuses the open tab), a gap under the overview figures, Settings still boxed with capsule choices. Not checked: Activity and Check against live answers (the harness has none) |
 | 2026-11-20 | claude | The job list made a plain table after Harshil still saw cards and called the Details tabs capsules: `src/components/admin/cron/JobRow.tsx`, `CronDashboard.tsx`, `JobFilter.tsx`, `JobDrawer.tsx` (own tabs, the shared `Tabs` list no longer used here), `status.ts` (`lastCell`, `nextCell`), `src/styles/pages/cron.css`; `test/cron-job-row.test.ts` and `test/cron-status-view.test.ts` pass; deploy of `d92cec4` confirmed live through the Cloudflare API (version of 15:19 UTC, 2026-11-19); `npm run verify` | §7: the table bullet, the overview, the filter and the Details look. Not checked: the page in a browser. Not re-checked: the rest of the document |

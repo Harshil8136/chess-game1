@@ -22,6 +22,8 @@ related_code:
 - src/lib/sentry/security.ts
 - src/lib/sentry/security-record.ts
 - src/components/dashboard/sentry/security-view.ts
+- src/lib/security/account-log.ts
+- src/workers/scheduled-account-watch.ts
 - src/components/dashboard/sentry/frame.tsx
 - src/components/admin/control-plane/useConfigEdit.ts
 - src/components/admin/control-plane/SettingRows.tsx
@@ -71,6 +73,8 @@ related_code:
 - test/sentry-console.test.ts
 - test/sentry-console-look.test.ts
 - test/sentry-threats.test.ts
+- test/sentry-security.test.ts
+- test/account-watch.test.ts
 related_docs:
 - POSTHOG.md
 - CONTROL-PLANE.md
@@ -84,6 +88,8 @@ related_docs:
 - ../records/reports/2026-10-29-sentry-console-look.md
 - ../specs/2026-10-29-sentry-threats.md
 - ../records/reports/2026-10-29-sentry-threats.md
+- ../records/reports/2026-12-04-cloudflare-account-watch.md
+- CRON-CONTROL.md
 - ../architecture/PERMISSIONS-SYSTEM.md
 - ../security/SECURITY.md
 - ../security/RoPA.md
@@ -118,7 +124,10 @@ tags: [feature, sentry, errors, issues, logs, speed, trends, monitors, alerts, r
 > colour with the few things to do first, the owner's steps with their dates and a link to where
 > each is done, live checks from System health, Sentry and the sign-in records, what Cloudflare's
 > protections stopped by day, country, page and site name, the alert emails, and the keys and open
-> doors closed on 2026-11-19 (§16).
+> doors closed on 2026-11-19 (§16). Since 2026-12-04 it also watches the hotel's Cloudflare
+> account itself: every 15 minutes the portal reads Cloudflare's account log and emails the alert
+> list when someone adds a member or an API token, or changes Access, DNS, firewall rules, a
+> Worker's keys or a Worker outside a normal update, and the part lists the changes (§16a).
 
 Asked for by Harshil on 2026-10-28: "completely scrap `/dashboard/control-plane` and put sentry
 systems there! for logs, analytics, trends, info, errors, permission based config changes and
@@ -555,7 +564,7 @@ their rows.
 | Monitors and alerts | Sentry's `/organizations/{org}/uptime/`, `uptime-summary/` (both periods, every check in one question each), each check's `checks/`, `/organizations/{org}/monitors/` and `/organizations/{org}/workflows/` |
 | Releases and updates | Sentry's `/organizations/{org}/releases/` (every project, newest 30) and `/organizations/{org}/sdk-updates/` (every project), with the project list to name a project by its id |
 | Threats | Cloudflare's GraphQL for the zone (`httpRequestsAdaptiveGroups` filtered by path patterns, by address and by country, and by day; `firewallEventsAdaptiveGroups` by action and protection, by address, by country and by day: four questions, each answering at most 30 days, which Cloudflare keeps on every plan); Sentry's spans, its `event.type:csp` errors and `stats_v2` filtered by reason |
-| Security | Cloudflare's GraphQL for the zone (`httpRequestsAdaptiveGroups` by `securitySource` and `securityAction`, by day, country, page and site name, 14 days: one question of seven aliases); Sentry's `/organizations/{org}/workflows/`; D1's `health-state` and `cron-control` rows and three counts (sign-ins, refused sign-ins, refused actions, seven days); the portal's own Supabase key by its first characters; the rest from `src/lib/sentry/security-record.ts` |
+| Security | Cloudflare's GraphQL for the zone (`httpRequestsAdaptiveGroups` by `securitySource` and `securityAction`, by day, country, page and site name, 14 days: one question of seven aliases); Sentry's `/organizations/{org}/workflows/`; D1's `health-state`, `cron-control` and `account-watch-state` rows and three counts (sign-ins, refused sign-ins, refused actions, seven days); the portal's own Supabase key by its first characters; the rest from `src/lib/sentry/security-record.ts` |
 
 - **One way to Sentry** (`src/lib/sentry/client.ts`). Every call has 9 seconds. A 5xx, a dropped
   connection, or a 429 asking for at most 2 seconds is asked once more in the Worker (a `POST`,
@@ -618,6 +627,8 @@ did), nor an up-time check's headers, body
 or owner, nor an alert's targets (§9), nor a release's authors, owner, last commit or data (§10),
 nor any IP address from Cloudflare (Threats asks for paths, sites, answers, countries and counts
 only, §11),
+nor anything of the Cloudflare account's log but what §16a keeps (a masked address or a token's
+name for who made a change, never an IP address),
 nor anything but `auth.scopes` of Sentry's answer about the
 token (which also names the token's owner); a library's line of code is not passed on, only our
 own; and texts are cut at 2,000 characters. A note someone adds is sent to Sentry and not
@@ -695,7 +706,19 @@ page as drawn (each focus and figure links to an id on the page, outside links o
 read, the protections' names kept in the chart's line); the Security key, exactly; and the route
 with seeded D1 and a fetch stub (401 and 403 before any question, one Cloudflare question and one
 Sentry call, the sign-in and refusal counts from the last seven days only, the key never in the
-answer, Cloudflare's plan refusal said while the rest still shows).
+answer, Cloudflare's plan refusal said while the rest still shows). Since 2026-12-04 it also
+checks the account watch's word (switched off, not run yet, refused, failed, late, read) and its
+panel (the changes newest first, a refused one marked, the first read's note).
+`test/account-watch.test.ts` (2026-12-04): which entries of the account log are kept and as what,
+from entries shaped as the live ones (views, Cloudflare's own renewals, Workers Builds, the
+portal's own Access sync and the backup runner's uploads left out; a member's address and the
+actor's masked; control characters and long text cut); the window each read asks for; a first
+read listing and emailing nothing, a later one emailing only what is new and never a sign-in; the
+question sent to Cloudflare (its filters, one `limit`, the cursor followed for two pages at most,
+stopping short at the last entry read); 401 and 403 as a setup step that reaches neither Sentry nor
+anyone's inbox, other failures said and sent to Sentry at most every six hours; the email (escaped,
+at most 20 lines, the rest counted); and the job (no key, not due, catching up, and a write that
+loses its compare-and-swap emailing nothing).
 `test/action-keys-enforced.test.ts` checks that
 `#triage`, `#refresh`, `#details`, `#sampling` and `#provider-write` are enforced.
 
@@ -775,10 +798,72 @@ batch 1 record (private), [OPERATIONS.md](../operations/OPERATIONS.md)
 commit as the document that owns the fact. The words and states are worked out in
 `src/components/dashboard/sentry/security-view.ts`, so they are tested apart from the drawing.
 
+## 16a. The Cloudflare account watch
+
+2026-12-04, the security plan's next phase, chosen by Claude on Harshil's "As per you think begin
+next phases. Think deep" (change record (private)).
+A stolen Cloudflare login is the likeliest way into the whole platform: whoever holds one can add
+themselves as a member, make an API token, open Access, point DNS elsewhere or change a Worker's
+code or keys. Cloudflare's free plan emails none of that, but it keeps an account log of every
+action, readable with one permission.
+
+**What it does.** The job `account-watch` ([CRON-CONTROL.md](CRON-CONTROL.md) §3j) reads the log
+every 15 minutes, from ten minutes before where it last stopped, and keeps what is a change to who
+can get in or what answers our sites:
+
+| Kind | What counts |
+|---|---|
+| Account members | a member added, changed or removed |
+| API tokens | a token made, changed, rolled or deleted, by anyone |
+| Account and sign-in settings | the account's own settings and a person's sign-in settings (two-step sign-in, password) |
+| Access: who may reach the portal | any change to Access, except the portal's own list sync and force sign-out |
+| DNS | a record, the registrar |
+| Firewall and site rules | rules, the firewall, certificates, zone settings, bots, rate limits |
+| Worker secrets | a Worker's secret added, changed or removed |
+| Workers | a Worker's code, route or domain changed outside Workers Builds |
+| The server's tunnel | the tunnel to the server |
+| Storage and databases | a bucket, a D1 database or its time travel, a KV namespace (never a file or a row) |
+| Email routing, Cloudflare alerts, Billing and plans | any change |
+| Dashboard sign-in | listed only, never emailed |
+
+Left out: every view, Cloudflare's own work (certificate renewals and their DNS checks), Workers
+Builds' deploys (a push to GitHub, watched there), the backup runner's and the website's file
+uploads, and the portal's own analytics questions. A change Cloudflare refused is kept and marked
+refused: an attempt can matter as much as a change. Read live on 2026-12-04 through Cloudflare's
+API connector over the 30 days before: 71 entries kept, 19 of them sign-ins, and an email would
+have gone on 9 of the 30 days, each a change the owner or an AI helper made.
+
+**The email.** One email for what a read found, to the sign-in alert list (Security → Sessions →
+Alert policy, as the other security alerts), through the email queue: "Cloudflare account change:
+API tokens" for one, "Cloudflare account: 3 changes" for more, one line a change (what, by whom,
+how, when in UTC), at most 20, the rest counted and on the page. It says that a change the owner or
+an AI helper they asked made needs nothing, and what to do if nobody they know made it. The
+first read only lists what it finds: it happened before anyone was watching. Only the run whose
+compare-and-swap write of the state row won sends, so a change is never emailed twice.
+
+**On the page.** The Checks list a **Cloudflare account watch** line (read how long ago, and how
+many changes in the last 7 days; Switched off when its job is off; a warning when the last read
+failed, is more than an hour old, or Cloudflare refused the key, with a link to Cloudflare's API
+tokens); the Alert emails list it; and a panel, **The Cloudflare account**, lists the 12 newest of
+the 30 changes kept: the kind, Cloudflare's words and what it acted on, who and how, and how long
+ago.
+
+**What it reads with.** `CF_API_TOKEN_READ_LOGS`, the key the refused sign-in monitor already reads
+Access's log with, and `CF_ACCOUNT_ID`; no new key, variable, table or trigger. It needs that key's
+"Audit Logs: Read" ([OPERATIONS.md](../operations/OPERATIONS.md) §6). Without it Cloudflare answers
+403, and the watch only says so on the page (MAINTENANCE.md (private) SP-7). Its state
+is one `admin_portal_settings` row, `account-watch-state`: where the log is read to, when it last
+asked, how that went, and the 30 newest changes. Who made a change is kept only as the first letter
+and domain of their address or a token's name, never an IP address, and nothing Cloudflare attaches
+beyond a name ([RoPA.md](../security/RoPA.md) §3). The rules are in
+`src/lib/security/account-log.ts`, the job and its email in
+`src/workers/scheduled-account-watch.ts`.
+
 ## Verification log
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | The TL;DR's last sentence, §12's Security row, §14, §15's two test paragraphs and the new §16a, against `account-log.ts`, `scheduled-account-watch.ts`, `security.ts`, `security-record.ts`, `security-view.ts` and `Security.tsx`. Live through Cloudflare's API connector (this session's own sign-in): the account log for the 30 days before, sorted by the watch's rules (the figures in §16a), and the log-reading key's three permissions (no value read). `test/account-watch.test.ts` and `test/sentry-security.test.ts` pass | The watch reading with the portal's own key, which lacks "Audit Logs: Read" until it is added (MAINTENANCE SP-7); an email received; the part in a phone browser; the rest of the document; `last_verified` left as it was |
 | 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | The redrawn Security part: the TL;DR's last sentence, §12's Security row, §15's test paragraph and §16 rewritten, against `Security.tsx`, `security-view.ts`, `security.ts`, `security-record.ts`, `frame.tsx` (Panel and Stat tones, DayBars `names`), `AuditLogRepository.countActionSince` and `sentry.css`. Live through Cloudflare's API connector: the seven-alias question answered on the zone in about two seconds (by protection, day, country, page and site name). Live through the D1 connector: the `health-state` row's security checks, the `cron-control` row (`audit-seal` off, last run 2026-11-10) and the newest `audit_seal` entry (2026-11-09 14:00 UTC). Each step's link checked by its host and path in the test only, not opened. `test/sentry-security.test.ts`, `test/sentry-console-look.test.ts` and `test/sentry-console.test.ts` pass | The part in a phone browser (no screenshot taken: a headless browser was refused in this session); Sentry's workflows call and the three D1 counts with the portal's own token and binding, which the tests stub; the rest of the document; `last_verified` left as it was |
 | 2026-11-20 | The TL;DR's last sentence, §1's Security row and paragraph, §12's route list and Security row, §15's new test and the new §16, against `Security.tsx`, `security.ts`, `security-record.ts`, `[part].ts`, `surface-guards.ts` and migration `0101` (applied and read back through the D1 connector). Live through Cloudflare's API connector (this session's own sign-in, not the portal's token): the zone's request records by `securitySource` and `securityAction` for seven days, the figures quoted in §16, and the zone's custom rules. `test/sentry-security.test.ts` passes | The part in a phone browser; the portal's own token against that question (it holds Zone Analytics: Read, which Threats' scanner panels already use on the same dataset); the rest of the document; `last_verified` left as it was |
