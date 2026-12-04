@@ -88,3 +88,10 @@ From [record](../archive/records/2026-12-04-bigger-portal-mark.md):
 | # | Open | You should see |
 |---|---|---|
 | P1360 | Any page, on the phone and on a computer | The portal's logo larger, with rounded corners and a soft shadow; the name beside it a little larger |
+
+From [record](../archive/records/2026-12-04-status-in-plain-words.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1361 | System, Status | Each check named in words (no `jobs.runs`); late jobs by name; budgets counted, not listed as codes |
+| P1362 | System, Backups, while something is missing | No command to type; an unnamed account or database has Open the setting, which opens it on Settings |

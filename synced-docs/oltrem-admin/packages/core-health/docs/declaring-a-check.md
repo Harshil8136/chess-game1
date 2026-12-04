@@ -34,7 +34,7 @@ export const notes = defineModule({
 |---|---|
 | `id` | `<module>.<name>`, stable: the key of its row |
 | `lane` | The group on the page (`storage`, `email`, `access`): lower-case letters, digits, dashes |
-| `summary` | A few words for Status |
+| `summary` | A few words for Status: each row's name, `/checks` hands it in as `summary` |
 | `every` | Optional interval (`5m`, `1h`), else `CHECK_EVERY` (15m); a check that failed runs on every run until it passes |
 | `run(env, ctx)` | `{ status: 'ok' \| 'warn' \| 'fail', message? }`; a throw, no answer in `DEFAULT_TIMEOUT_MS` (5 s) or another shape is a failure with the reason |
 
