@@ -101,3 +101,5 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 | # | Open | You should see |
 |---|---|---|
 | P1363 | Integrations, API keys, on a computer and the phone | Five coloured counts across the top; the keys the page's width; Connect an AI app under them |
+| P1374 | Integrations, API keys, Connect an AI app, on a computer and the phone | On a computer the steps sit side by side, joined by a line, with no wide empty field; on the phone they stay stacked |
+| P1375 | Allow an AI app (start a sign-in from Claude or Gemini), on a computer and the phone | One centred column: logo and question on top, the warning, Who is asking, What it may do, then Cancel and Allow side by side |

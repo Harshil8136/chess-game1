@@ -164,3 +164,4 @@ The records since 25 November:
 | [The portal's mark: bigger and finished](2026-12-04-bigger-portal-mark.md) | 40 px, one-hue fade, soft shadow; P1360 |
 | [System pages in plain words, without commands](2026-12-04-status-in-plain-words.md) | check summaries, budget and job names, backup settings buttons; P1361-P1362 |
 | [The API keys page: counts across the top](2026-12-04-api-keys-page.md) | count tiles, keys full width, AI card under them; P1363 |
+| [Connect an AI app and Allow an AI app: no wide empty bands](2026-12-04-ai-steps-side-by-side.md) | `Steps` `row`, a column a step from 56rem; the Allow page one centred column; CSS 219 KiB; P1374-P1375 |
