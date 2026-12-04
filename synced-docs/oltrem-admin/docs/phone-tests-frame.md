@@ -82,3 +82,9 @@ From [record](../archive/records/2026-12-04-record-card-on-a-phone.md):
 | P1357 | Integrations, API keys, a key, History, on the phone | Pause, Rotate, Change role, Revoke in two even columns; Made across the card's width, centred |
 | P1358 | The same key's History | 30 small stubs along the base, the busy days as bars |
 | P1359 | A customer on the phone | Status and Last signed in side by side; Email and Added each on a row of their own |
+
+From [record](../archive/records/2026-12-04-bigger-portal-mark.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1360 | Any page, on the phone and on a computer | The portal's logo larger, with rounded corners and a soft shadow; the name beside it a little larger |
