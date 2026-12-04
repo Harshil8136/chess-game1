@@ -850,8 +850,11 @@ ago.
 
 **What it reads with.** `CF_API_TOKEN_READ_LOGS`, the key the refused sign-in monitor already reads
 Access's log with, and `CF_ACCOUNT_ID`; no new key, variable, table or trigger. It needs that key's
-"Audit Logs: Read" ([OPERATIONS.md](../operations/OPERATIONS.md) §6). Without it Cloudflare answers
-403, and the watch only says so on the page (MAINTENANCE.md (private) SP-7). Its state
+"Audit Logs: Read" ([OPERATIONS.md](../operations/OPERATIONS.md) §6), added on the owner's yes on
+2026-12-04: the first run, before it, wrote `setup` (Cloudflare answered 403, and the watch only said
+so on the page); the next, at 01:40 UTC, read the log and wrote `ok`. The run at 01:55 UTC found the
+permission change itself (Cloudflare filed it about five minutes late, inside the ten-minute
+overlap) and sent the first email, "Cloudflare account change: API tokens", delivered at 01:55 UTC. Its state
 is one `admin_portal_settings` row, `account-watch-state`: where the log is read to, when it last
 asked, how that went, and the 30 newest changes. Who made a change is kept only as the first letter
 and domain of their address or a token's name, never an IP address, and nothing Cloudflare attaches
@@ -863,6 +866,7 @@ beyond a name ([RoPA.md](../security/RoPA.md) §3). The rules are in
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | §16a's permission sentence: the `account-watch-state` row read through the D1 connector (`setup` at 01:25 UTC, `ok` at 01:40 UTC, after the permission was added; the token change listed at 01:55 UTC); the first email's row in Supabase `email_audit_logs` (subject and `delivered` only) through the Supabase connector | The email in an inbox; the rest of the document |
 | 2026-12-04 | The TL;DR's last sentence, §12's Security row, §14, §15's two test paragraphs and the new §16a, against `account-log.ts`, `scheduled-account-watch.ts`, `security.ts`, `security-record.ts`, `security-view.ts` and `Security.tsx`. Live through Cloudflare's API connector (this session's own sign-in): the account log for the 30 days before, sorted by the watch's rules (the figures in §16a), and the log-reading key's three permissions (no value read). `test/account-watch.test.ts` and `test/sentry-security.test.ts` pass | The watch reading with the portal's own key, which lacks "Audit Logs: Read" until it is added (MAINTENANCE SP-7); an email received; the part in a phone browser; the rest of the document; `last_verified` left as it was |
 | 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | The redrawn Security part: the TL;DR's last sentence, §12's Security row, §15's test paragraph and §16 rewritten, against `Security.tsx`, `security-view.ts`, `security.ts`, `security-record.ts`, `frame.tsx` (Panel and Stat tones, DayBars `names`), `AuditLogRepository.countActionSince` and `sentry.css`. Live through Cloudflare's API connector: the seven-alias question answered on the zone in about two seconds (by protection, day, country, page and site name). Live through the D1 connector: the `health-state` row's security checks, the `cron-control` row (`audit-seal` off, last run 2026-11-10) and the newest `audit_seal` entry (2026-11-09 14:00 UTC). Each step's link checked by its host and path in the test only, not opened. `test/sentry-security.test.ts`, `test/sentry-console-look.test.ts` and `test/sentry-console.test.ts` pass | The part in a phone browser (no screenshot taken: a headless browser was refused in this session); Sentry's workflows call and the three D1 counts with the portal's own token and binding, which the tests stub; the rest of the document; `last_verified` left as it was |

@@ -27,6 +27,7 @@ tags: [operations, bindings, cloudflare]
 
 | Date | Method | Result |
 |------|--------|--------|
+| 2026-12-04 | §6's `cf-admin: Zero Trust Audit Read` after "Audit Logs: Read" was added on the owner's yes: its four permissions read back through Cloudflare's API connector, and the account watch's first read `ok` (01:40 UTC, D1 connector) | Nothing else re-checked; `last_verified` left as it was |
 | 2026-12-04 | §1's five-minute row against `FIVE_MIN_JOBS` in `src/lib/jobs/registry.ts` (20 jobs) after `account-watch` was added; §5's and §6's `CF_API_TOKEN_READ_LOGS` against `src/workers/scheduled-account-watch.ts` and the token read through Cloudflare's API connector (its name, one policy on the hotel's account, three permissions; no value read) | `account-watch` added. No binding, secret, variable or cron trigger added: it rides the existing `*/5` tick, `CF_API_TOKEN_READ_LOGS`, `CF_ACCOUNT_ID` and `EMAIL_QUEUE`. Nothing else re-checked; `last_verified` left as it was |
 | 2026-11-27 | Scope-limited pass for the 45-day gate: §1 against `wrangler.toml` (all 12 `binding =` names, the 3 queue names and both cron expressions appear here); `madagascar-db` and `ADMIN_SESSION` read back by ID through the Cloudflare connector (names match; the D1 database reports 31 tables) | Match; nothing changed. Not checked: §2 to §8, the secret list, the other accounts' namespaces |
 | 2026-11-19 | §5's `CLOUDFLARE_API_TOKEN` row and §5.2 against the token and the Worker's secret names read back through Cloudflare's API connector after the owner's yes (token cut to 10 permissions; five unread secrets deleted) | Both, and §5.1's chatbot row removed. Not checked: the rest of the document |
@@ -688,10 +689,10 @@ following `result_info.cursor` for at most two pages.
 | Access: Audit Logs | Read |
 | Access: SCIM Logs | Read |
 | Logs | Read |
-| Audit Logs | Read — needed by the account watch (2026-12-04); until it is added Cloudflare answers 403 and the Security page says so (`MAINTENANCE.md` (private) SP-7) |
+| Audit Logs | Read — the account watch's (added 2026-12-04 on the owner's yes; without it Cloudflare answers 403 and the Security page says so) |
 
-The three rows above "Audit Logs" were read back through Cloudflare's API connector on
-2026-12-04 (one account policy, the hotel's account only; no value read).
+All four rows were read back through Cloudflare's API connector on 2026-12-04, after "Audit Logs"
+was added (one account policy, the hotel's account only; no value read).
 
 **API endpoint:** `GET /accounts/{id}/access/logs/access-requests?since={ts}&until={ts}&limit=100&direction=asc`
 — the poller sets `until` as well as `since` and pages forward on `created_at`
