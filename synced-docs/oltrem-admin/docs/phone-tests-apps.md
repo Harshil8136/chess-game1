@@ -193,6 +193,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
 | P1365 | Connect an AI app, Gemini: press Copy and open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
 | P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve and the AI sends it again, the list shows 2 people |
+| P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December
 

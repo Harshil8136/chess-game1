@@ -87,7 +87,7 @@ All need `email.senders.use`; see [Write](write.md).
 | Route | Capability | What it does |
 | --- | --- | --- |
 | `GET /templates?archived=&use=` | `email.templates.read` | Newest change first; `use=bulk` or `everyday` |
-| `POST /templates` | `email.templates.write` | New (`name`, `kind`, `style`, `uses`, a letter's `subject` and `body`) |
+| `POST /templates` | `email.templates.write` | New (`name`, `kind`, `style`, `uses`, a letter's `subject` and `body`; a bulk one's `subject`, `heading` and `body` make it from text, with no starter button) |
 | `GET /templates/:id?version=` | `email.templates.read` | With checks, merge fields and versions |
 | `PATCH /templates/:id` | `email.templates.write` | Save fields with the `version` edited; code needs `.html` |
 | `POST /templates/:id/copy` | `email.templates.write` | A copy |
