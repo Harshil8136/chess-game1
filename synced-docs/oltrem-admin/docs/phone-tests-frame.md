@@ -63,3 +63,5 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |
 | P1349 | A time-off request, then an expense | One card each; Approve beside the name; Note, Receipt and History boxed |
 | P1350 | A piece of equipment, then an announcement | Hand it over or Mark as read beside the name; tiles for who holds it or who posted it |
+| P1351 | Email, then More, Templates, on a computer | New template at the right end of the Compose, Sent, Drafts line; the chips under it all visible |
+| P1352 | Settings, then Features | Chips read Changed 0, On 33, Off 0 |

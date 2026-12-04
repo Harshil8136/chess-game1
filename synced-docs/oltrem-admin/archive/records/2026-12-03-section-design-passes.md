@@ -38,6 +38,11 @@ pass already (their records).
 with its one main action beside its name (Approve, Hand it over, Mark as read) and its sections
 boxed; `STATE_HUE` gives a state's tile its pill's colour. Their chips count with a plain number.
 
+**Email and Admin.** Email hides the tabs row (its menu holds the set), so a page's button there
+lay over its chips under the head's band (Templates' New template): it now sits at the end of
+Email's menu line. Features (On, Off) and Settings (Changed) count with a plain number. The rest
+of Integrations, Settings and System had their passes already.
+
 **Checked.** Typecheck; the customers, bookings, quotes, invoices, screens and client tests; the
 pages at 390 px light and 1440 px dark on the local portal; the tab-line buttons stay with the
-sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1350.
+sticky tabs on scroll (Chrome, 1440 px). `pnpm verify` before the push. Phone tests P1342-P1352.
