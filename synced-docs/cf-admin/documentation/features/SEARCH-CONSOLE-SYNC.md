@@ -3,7 +3,7 @@
 title: "Search Console Sync"
 status: active
 audience: [non-technical, ai, technical, operator, owner]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -208,5 +208,6 @@ Researched against current freelance/agency rate data rather than estimated: API
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-26 | `src/lib/gsc/ops-alert.ts` after it moved to `src/lib/email/layout.ts` (subject unchanged, body on the layout); pinned by `test/system-mail-queue.test.ts` | Everything else in this document; `last_verified` left as it was |
 | 2026-10-17 | The nine routes under `src/pages/api/seo/` and their floors (`viewer` on the two readiness GETs), the components under `src/components/admin/seo/`, `GscValidationWidget.tsx`'s place, the setting keys and code defaults in `src/lib/gsc/sync.ts` (12 h) and `src/lib/pagespeed/sync.ts` (168 h), `src/lib/gsc/ops-alert.ts` (email queue), migrations `0047`, `0049`, `0050`; live through the D1 connector: `gsc-sync-enabled` and `pagespeed-check-enabled` still `false`, `pagespeed-check-interval-hours` 24, both jobs `off` in the `cron-control` row. §1 said PageSpeed runs once a week; corrected | Google's quotas and the vendor prices in §9 (not re-fetched); a live sync (both are off) |

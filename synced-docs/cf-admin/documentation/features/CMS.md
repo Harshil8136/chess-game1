@@ -3,7 +3,7 @@
 title: "CMS, Image, Blog & Bookings Management"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-30
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/lib/blog/studio.ts, src/lib/blog/link-ideas.ts, src/lib/blog/photo-alt.ts, src/pages/api/content/blog/describe-photo.ts, src/components/dashboard/content/BlogGaps.tsx, src/lib/blog/reach.ts, src/pages/api/content/blog/studio.ts, src/pages/api/content/blog/reach.ts, src/components/dashboard/content/Blog.tsx, src/components/dashboard/content/BlogEditor.tsx, src/components/dashboard/content/ArticleText.tsx, src/lib/content/sections.ts, src/lib/content/studio.ts, src/lib/content/overview.ts, src/pages/api/content/sections/[id].ts, src/pages/api/content/overview.ts, src/components/dashboard/content/Content.tsx, src/workers/scheduled-asset-cleanup.ts, src/lib/cms/revalidate.ts, src/lib/blog/revalidation-paths.ts, src/lib/blog/publish-scheduled.ts, src/lib/blog/spread-schedule.ts, src/pages/api/content/blog/schedule.ts, src/lib/cms/storage.ts, src/lib/blog/article-schema.ts, src/lib/blog/seo-gate.ts, src/lib/blog/ai-prompt-template.ts, src/lib/ai-knowledge.ts, src/pages/api/bookings/index.ts, src/components/admin/content/BlogAiCopilotModal.tsx]
@@ -494,6 +494,7 @@ Direct answers from the writer, from the visibility audit and on every save pass
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-13 | The bookings status paragraph against `BookingDashboard.tsx` (`showStatus`, `optimistic`), `src/pages/api/bookings/batch.ts` and `BookingStateRepository` (`softDeleteMany`, `upsertStateMany`) | The rest of the page |
 | 2026-11-05 | The AI generator's grounding sentence against `src/lib/ai-knowledge.ts` (the website's facts only), `src/pages/api/content/ai-generate-stream.ts` and the assistant's banner in `src/components/admin/content/BlogAiCopilotModal.tsx`; `test/ai-knowledge.test.ts` passes | The rest of the page |
 | 2026-10-31 | §1's purge paragraph and §3.4's views, needs table, Write, Cover and "Who may do what" sentences against `src/lib/blog/revalidation-paths.ts`, `link-ideas.ts`, `photo-alt.ts`, `studio.ts`, `src/pages/api/content/blog/describe-photo.ts`, `studio.ts` (route), `Blog.tsx`, `BlogGaps.tsx`, `BlogEditor.tsx` and `ArticleText.tsx`, with `test/blog-articles-found.test.ts`, `test/blog-publish-effects.test.ts` and `test/content-blog-studio.test.ts` | A live photo description (no article has a cover yet); the pages on a phone (the owner's test); the rest of the page |

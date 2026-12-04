@@ -3,7 +3,7 @@
 title: "Code Quality Rules"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [eslint.config.js, scripts/ratchet.py, scripts/rules_check.py, scripts/a11y_check.py, src/lib/dal/]
@@ -421,6 +421,7 @@ because the pattern it guards against has already recurred enough times to earn 
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | §0, §2 and §3 re-measured: the SEC-03 exempt list in `scripts/rules_check.py` is 9 handlers (was 18; a tenth entry named the deleted `users/access.ts` and was removed, with a test), `src/lib/dal/` holds 28 repositories (was 19), 130 of 279 components are over 200 lines (was 105 of 196) with the three largest named; `eslint.config.js` (`max-lines` off, the 600-line warn list) and `.ratchet.json` A14 (20) re-read; §2's examples swapped for files that exist; `a11y_check` (6 rules) and `rules_check` (11 rules) as `npm run verify` prints them | §4 to §8 not re-read line by line; Sentry client-side dedup behaviour (an SDK claim) |
 | 2026-10-30 | §3's largest-files sentence: `BlogManager.tsx` is gone (`git rm`, the Blog Studio rebuild) | The file counts, not re-measured |
 | 2026-09-14 | `tsconfig.json`, `eslint.config.js` (max-lines off, 600-line warn list, `prerender` guard), `scripts/ratchet.py` + `.ratchet.json` (A1 history), RULE #0.6 and §8.1 in `RULESAd.md`, every file and repository method this doc names, the motion token names in `global.css`. Five corrections above. | Whether `admin_sessions` / `privacy_requests` are dead on the Supabase side; Sentry dedup behaviour |

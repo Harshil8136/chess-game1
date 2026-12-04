@@ -3,7 +3,7 @@
 title: "Staff Managed Storage"
 status: active
 audience: [non-technical, ai, technical, operator]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -273,6 +273,7 @@ No database schema here by design — see the migration files themselves (`migra
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-13 | §6a's listing paragraph against `src/pages/api/storage/requests/index.ts`, `StorageFileRequestRepository.markExpired`, `src/workers/scheduled-storage-notifications.ts` and `src/lib/storage/config.ts` | The rest of the page; the live tables (no file requests exist on 2026-11-13) |
 | 2026-10-26 | The three storage emails and the share-link email against `src/lib/storage/notify.ts`, `share-email.ts`, `src/workers/scheduled-storage-notifications.ts` and `src/pages/api/storage/request/[token]/confirm.ts` after they moved to `src/lib/email/layout.ts`; pinned by `test/system-mail-queue.test.ts` and `test/email-layout.test.ts` | Everything else in this document; `last_verified` left as it was |
 | 2026-10-17 | The live `storage_config` row again (D1 connector: quotas, the 16 extensions, 5 GiB upload, 7 GiB pool, share lifetimes, `auto_delete`), all unchanged since 2026-09-06; `scheduled-asset-cleanup.ts` (180-day share-log purge), `leaseSeconds` (two jobs), `storage-notify-interval-minutes` (60), `TRASH_RETENTION_DAYS` (30), the components named in §11. Closed MAINTENANCE S-1, which §10 said should be closed | Vendor pricing in §9a; live share-log volume |

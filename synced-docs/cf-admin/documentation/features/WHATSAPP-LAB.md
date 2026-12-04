@@ -2,7 +2,7 @@
 title: "Test bot (the WhatsApp lab) — testing the hotel's WhatsApp bot from the Chatbot section"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-11-07
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/components/admin/chatbot/whatsapp/, src/components/admin/chatbot/insights/BotModels.tsx, src/components/admin/chatbot/PageBar.tsx, src/lib/auth/registry-tabs.ts, src/pages/dashboard/chatbot/whatsapp/, src/layouts/ChatbotLayout.astro, src/styles/pages/chatbot.css, migrations/0093_whatsapp_lab_pages.sql, "src/pages/dashboard/vps/app/[...path].ts", src/lib/vps-proxy.ts, test/whatsapp-lab-pages.test.ts, test/whatsapp-lab-look.test.ts, test/whatsapp-lab-ssr.test.ts]
@@ -280,6 +280,7 @@ beyond the audit row per change.
 
 | Date | Who | What was checked | Not checked |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-07 | claude | The words on screen (the owner's "difficult for me to understand: Lab, door"): the title, TL;DR, §1's tabs (Test bot, Setup, from migration `0098`), How the bot is sent's names, Use bot settings, the Short prompt and Date and price checks paragraphs and the reply safety list, against `ChatModels.tsx`, `ChatInfo.tsx` and `LabChat.tsx` after the rename; `test/whatsapp-lab-pages.test.ts`, `test/whatsapp-lab-look.test.ts` | The pages on a phone (the owner's test); §2 and §3 not re-read beyond the diagram's label |
 | 2026-11-07 | claude | §1's Safety and hours in a chat's info (`rulesRows` and the older chat's note in `ChatInfo.tsx`), against cf-vps lab 1.26.1's `record/settings` shapes; `test/whatsapp-bot-hotel.test.ts` | The panel on a phone (the owner's test) |
 | 2026-11-07 | claude | §1's chat info on the bot's settings: `ChatInfo.tsx` (each step's model and `settingsSwitches`, the version and the brake, the chat's own switches hidden), the switches in `ChatModels.tsx`'s step lines, `.wl-steps` in `chatbot.css`; `test/whatsapp-lab-pages.test.ts` | The panel on a phone (the owner's test) |

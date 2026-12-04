@@ -1,6 +1,6 @@
 ---
 title: "The WhatsApp bot's analytics in the Chatbot section — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-11-05
 verified_against: [code, infra]

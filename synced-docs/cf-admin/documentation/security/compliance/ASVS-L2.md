@@ -3,7 +3,7 @@
 title: "OWASP ASVS v4.0.3 Level 2 Verification Matrix"
 status: active
 audience: [technical, operator, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config, mcp]
 owner: harshil
 related_docs: [../SECURITY.md, CSA-CAIQ-v4.md, SOC2-TSC-mapping.md, ../../../RULESAd.md]
@@ -221,7 +221,7 @@ purge. `wrangler.toml` records the isolation reasoning in the binding comment.
 | ID | Control | Status | Evidence |
 |----|---------|--------|----------|
 | 14.1.1 | Build reproducible | ✅ | `package-lock.json` pinned; wrangler builds are deterministic. |
-| 14.1.2 | Deps clean | 🟡 | 0 high/critical advisories and no exceptions (2026-11-03); `audit_gate.py` fails the build on any new one. Still partial: 5 moderate and 1 low advisories in the production tree sit below the gate. *(Re-stated 2026-11-03; on 2026-09-14 it was 6 documented exceptions.)* |
+| 14.1.2 | Deps clean | 🟡 | 0 high/critical advisories and no exceptions (2026-12-04); `audit_gate.py` fails the build on any new one. Still partial: 2 moderate advisories (`glob`, `minimatch`) in the production tree sit below the gate. *(Re-stated 2026-12-04; 5 moderate and 1 low on 2026-11-03; on 2026-09-14 it was 6 documented exceptions.)* |
 | 14.1.3–14.1.5 | Build hardening | ✅ | TypeScript strict mode; no debug endpoints exposed in prod. |
 | 14.2.1 | Latest patched libraries | ✅ | Weekly `npm audit` cron; Dependabot enabled (`.github/dependabot.yml`, monthly npm + github-actions groups). |
 | 14.2.2 | Unused features removed | ✅ | Recent E-1/E-2/E-3 cleanup; `MAINTENANCE.md` tracks. |
@@ -288,6 +288,7 @@ Residual partials are documented and tracked in `MAINTENANCE.md`.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); 14.1.2 updated: no exceptions, 2 moderate advisories (`npm audit --omit=dev --package-lock-only`) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-05 | Row 1.2.2 against `wrangler.toml`'s `[[services]]` (four bindings, no `CHATBOT_SERVICE`) | The rest of the sheet |
 | 2026-11-03 | Every file, path and symbol the sheet cites resolves (a scripted check of each backticked name); rows 3.2.1–3.3.4 against `src/lib/auth/session.ts` (`createSession`, `crypto.randomUUID`, `httpOnly`, `sameSite: 'strict'`, `needsRoleRecheck`), 7.1.1 and 14.3.1 (`sendDefaultPii: false` in both Sentry configs, no `X-Powered-By`), 8.2.1 (`SessionWatchdog.tsx` and every `sessionStorage` use in `src/`), 10.1.1 and 14.1.2 (`npm audit --omit=dev`, `python3 scripts/audit_gate.py`), 10.3.1 (`scripts/secret_scan.py` in `scripts/lib/verify-runner.mjs`) | Four rows corrected: 8.2.1 (one `sessionStorage` entry since 2026-11-03), 10.1.1 and 14.1.2 (no exceptions, and where the gate runs since CI left the push), 10.3.1 (the secret scan before every push); statuses and the TL;DR's counts unchanged. Not re-derived: the other rows' statuses, which were last re-derived on 2026-09-19 |
 | 2026-10-30 | Row 5.2.6: the SEC-08 `exempt` list in `scripts/rules_check.py` (two files; `TiptapRichEditor.tsx` removed); no `dangerouslySetInnerHTML` in `src/components/dashboard/content/` | Every other row |

@@ -3,7 +3,7 @@
 title: "Silent Blank Screen (SSR Hydration Failure)"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 tags: [runbook, ssr, preact, observability]
@@ -180,6 +180,7 @@ If a blank screen recurs, follow this checklist in order:
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-03 | `src/components/ui/ErrorBoundary.tsx` read (the prefixes, tags, Spanish strings and the `window.Sentry` condition); `grep -rln "<ErrorBoundary" src/`; `grep` for an assignment to `window.Sentry` in `src/` and `public/` (none); `public/scripts/error-capture.js` and its tag in `AdminLayout.astro`; `src/workers/cf-entry.ts` (`withSentry`, `consoleLoggingIntegration`); `sentry.client.config.ts`; `src/lib/health/catalog.ts` | Layer 1: one mounting page now, not two, and the box's "reported automatically" text is not to be trusted (MAINTENANCE DOC-4, new). Every playbook string still exists. Not re-derived: the three crash patterns and the April 2026 post-mortem (history) |
 | 2026-10-27 | `public/scripts/error-capture.js` read after the change; `test/error-capture.test.ts` run against it and against the previous version (the old one printed and kept all 50 test errors) | Layer 2 and playbook step 1 rewritten: the queue and its console prefixes are gone, the chunk-404 reload stays. Nothing else re-checked |
 | 2026-10-17 | `src/lib/health/catalog.ts` and `src/pages/dashboard/health.astro` read | Step 3 now points to System health, which replaced Diagnostics. Nothing else re-checked |

@@ -3,7 +3,7 @@
 title: "Runbook: Public Share-Link Architecture (Single-Domain Access Bypass)"
 status: active
 audience: [technical, operator]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_docs: [../features/STAFF-MANAGED-STORAGE.md, brevo-webhook.md, ../security/SECURITY.md]
@@ -175,5 +175,6 @@ Notes a future maintainer needs:
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-03 | claude: `src/lib/auth/routes.ts` (`PUBLIC_API_ROUTES`, `PUBLIC_API_PREFIXES`), `astro.config.ts` `checkOrigin: false`, `validateCsrf` in `src/lib/auth/stages/classify.ts`, the three HKDF labels, the 30-day cap in `src/lib/schemas/storage.ts`; live shares and request links counted (D1 connector: 0 and 0 unexpired) | The expired share-token fallback removed from `src/lib/storage/share-token.ts` in this commit, with its tests; §3 says so. Not re-checked: the live probes of the four paths and the Access application's three hostnames (this session's network refuses the portal's host) |
 | 2026-09-19 | Unauthenticated `curl` from outside the tenant against `/api/storage/share/<invalid>`, `/api/storage/request/<invalid>`, `/api/emails/unsubscribe`, `/api/emails/send`, `/api/health` and `/api/emails/webhook`; `grep -rn validateCsrf src/lib/auth/`; `src/lib/storage/share-token.ts` read | 404 / 404 / 200 / 302 / 302 / **302**. Bypass scope confirmed unchanged and correctly narrow. Three stale banners collapsed into the resolved note above; §1 and §2 rewritten to state the configuration rather than ask about it; `validateCsrf` path corrected to `stages/classify.ts`; the expired share-token legacy window flagged; the RULE #0.8 number dropped. New: `/api/emails/webhook` has **no** Access bypass — recorded here and in `brevo-webhook.md` |

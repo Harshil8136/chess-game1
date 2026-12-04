@@ -2,7 +2,7 @@
 title: "Analytics — how the website and the platform are doing, from every source"
 status: active
 audience: [owner, ai, technical, operator]
-last_verified: 2026-10-29
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -278,6 +278,7 @@ Visitors, and the place split on Google search.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-18 | §2's caching, retry, loading and summary bullets and the queries paragraph against `load.ts`, `queries.ts`, `Analytics.tsx` and `src/pages/api/analytics/[part].ts`. Live through the PostHog connector: `query_log` for the portal's questions over 7 days (Visitors p50 6.4 s, p95 12.3 s, 5 of 18 past PostHog's time limit; Speed p95 7.5 s; Booking journey p95 6.5 s); the old and new Visitors and Speed questions run on the same 30 days give the same numbers (only the order of ties at a list's last place differs), Visitors 25.9 million rows and 1.8 GB of memory before, 2.0 million rows and 137 MB for the one pass; through the Sentry connector `/api/analytics/summary` p50 1.7 s and p95 7.6 s over 14 days. `test/analytics.test.ts` and `test/loading-screens-look.test.ts` pass | The page in a phone browser; PostHog's timings for the new questions under load (only quiet-hour runs); `last_verified` left as it was (only §2 re-checked) |
 | 2026-11-08 | `related_code` after `experience.ts` was renamed `experience-model.ts`: beside `Experience.tsx` the two names differ only in case, so on Windows `./Experience` resolved to the `.ts` file and broke typecheck and ESLint. Imports in `Experience.tsx` and `test/analytics-experience.test.ts` updated; `npm run typecheck` and the test pass | Every section's content; the page in a phone browser; `last_verified` left as it was |
 | 2026-11-03 | §2's summary-side-by-side and loading bullets against `Analytics.tsx`, `AnalyticsCharts.tsx` (`usePack`), `load.ts` and `src/pages/api/analytics/[part].ts`; the times quoted read live through the Sentry connector (`/api/analytics/summary` p50 4,990 ms and p95 13,931 ms over 50 requests, `visitors` p50 31 ms and p95 2,013 ms, `traffic` 32 ms, `search` 20 ms, `email` 12 ms, 30 days); `test/loading-screens.test.ts` and `test/loading-screens-look.test.ts` pass | The summary's time after the change (LS-1); the page in a phone browser; `last_verified` left as it was |

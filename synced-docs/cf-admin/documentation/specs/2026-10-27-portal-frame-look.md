@@ -1,6 +1,6 @@
 ---
 title: "The portal's frame: sidebar, top bar and phone menu — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-27
 verified_against: [code]

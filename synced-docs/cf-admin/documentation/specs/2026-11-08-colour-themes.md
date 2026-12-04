@@ -1,6 +1,6 @@
 ---
 title: "Colour themes: built-in palettes, your own colours, shared themes — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-11-08
 verified_against: [code, infra]

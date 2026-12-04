@@ -3,7 +3,7 @@
 title: "Accessibility Conformance Statement (WCAG 2.2 AA)"
 status: active
 audience: [owner, operator, technical, ai]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config]
 owner: harshil
 related_docs: [../../reference/DESIGN-SYSTEM.md, ../../MAINTENANCE.md, ../../records/reviews/2026-07-22-compliance-certification-audit-all-frameworks-and-roadmap.md]
@@ -183,4 +183,5 @@ would be worse than stating none.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | `python3 scripts/a11y_check.py` (6 rules over 362 files, 0 findings); where it runs: `scripts/lib/verify-runner.mjs` and `.github/workflows/quality.yml` (its triggers since 2026-10-18); `RULESAd.md` §7.3 for the dependency reason in §5 | The criteria of §4: still never tested by a person, a screen reader or a browser; the feedback address and the roadmap's costs |

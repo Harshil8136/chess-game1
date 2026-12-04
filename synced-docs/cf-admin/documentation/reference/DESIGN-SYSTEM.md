@@ -3,7 +3,7 @@
 title: "Design System — 'Midnight Slate'"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/styles/, src/components/ui/, src/components/navigation/Sidebar/]
@@ -553,7 +553,7 @@ box-shadow:  0 0 0 1px rgba(34,211,238,0.06),
 - **Health dots** pulse only when healthy (green, 3s); static red = down; amber slow-pulse = degraded — *shipped*
 - **Stat counters** animate from 0 → real value using a `useAnimatedCounter` hook (ease-out curve, 800ms) — *target; `useAnimatedCounter` does not exist anywhere in `src/`*
 - **Quota bars** animate width to real usage percentage; color changes at warning/critical thresholds — *target*
-- **Activity feed** new items slide in from top with `slideInFromTop` + spring easing — *target, and a live defect:* `slideInFromTop` appears exactly once, as an inline `animation:` in `src/components/navigation/CommandPalette.tsx`, and **no `@keyframes slideInFromTop` is defined anywhere in the repo** — it is not among the `@keyframes` blocks in `src/`. The command palette therefore has no entrance animation, and nothing in an activity feed uses it.
+- **Activity feed** new items slide in from top with `slideInFromTop` + spring easing — *target:* no `@keyframes slideInFromTop` is defined in `src/` and nothing uses the name (re-checked 2026-12-04: the inline `animation:` that `src/components/navigation/CommandPalette.tsx` once had is gone, so the old missing-keyframes defect no longer exists).
 
 ### 6.3 Standard Patterns *(target — `useAnimatedCounter`, `slideInFromTop`, `.bento-card:nth-child` stagger and `.skeleton` do not exist in the code as of 2026-09-14; only `fadeIn` in `utilities.css` does)*
 
@@ -932,6 +932,7 @@ body) a basis is a height, and it made a tall empty box around the field
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §6.2's `slideInFromTop` note corrected: `CommandPalette.tsx` no longer names it | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-08 | **Scope-limited to §9.8's sentence on `CodeDialog.tsx` and `OtpInput.tsx`, and §4.4's account menu and page motion** against the components, Dialog.css's code boxes and verify screen, `SidebarProfile.tsx`, shell.css's `.sh-theme*` and `src/styles/components/motion.css`; `test/code-dialog.test.ts`, `test/dialog-look.test.ts` and `test/theme-engine.test.ts` pass | The rest of the document; `last_verified` left as it was |
 | 2026-11-08 | **Scope-limited to the new §4.4** against `src/lib/themes/`, `AdminLayout.astro`, `theme-client.ts`, `theme-init.js`, `dark.css`, `light.css` and `Dialog.css`; `test/theme-engine.test.ts` and `test/shell-look.test.ts` pass | The rest of the document; `last_verified` left as it was |
 | 2026-11-05 | §3's `pages/chatbot-insights.css` line and §9.9's note on the bot's scene, against `ChatbotLayout.astro` (`scene`), `src/styles/pages/chatbot-insights.css` and `test/chatbot-look.test.ts` | Every other section; the look in a browser, which Harshil checks on his phone (local screenshots at 390 px and 1,280 px were looked at) |

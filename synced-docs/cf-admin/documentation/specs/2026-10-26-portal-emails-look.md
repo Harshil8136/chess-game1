@@ -1,6 +1,6 @@
 ---
 title: "The portal's emails — one layout for every email written in code"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-26
 verified_against: [code]

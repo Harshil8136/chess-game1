@@ -3,7 +3,7 @@
 title: "Developer Debug Portal (Edge Command Center) — Architecture & Security Reference"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 tags: []
@@ -308,6 +308,7 @@ System Debugging is **DEV-exclusive** (Feature Configuration was too, until it w
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-31 | §3 after the makeover: `src/pages/dashboard/debug/index.astro` (figures and the grouped list) and `components/admin/debug/tools/` (`ToolHead`, `ToolTile`, `ToolRow`, `HandoffCopy`) | Everything else; the pages in a browser (the owner's phone test) |
 | 2026-10-31 | §3.1 and §3.3 after wave 2: the three new pages under `src/pages/dashboard/debug/` and the hub's cards | Everything else; the pages in a browser (the owner's phone test) |
 | 2026-10-31 | The naming note and §3.1 and §3.3 after the hub gained its tools: `src/pages/dashboard/debug/` (the heading is `page.label`, and was before), the live `/dashboard/debug` row (label Developer Tools) read through the D1 connector | §1, §2 and §4 onward; §7's table, a record of the old rename, left as it was; the pages in a browser (the owner's phone test) |

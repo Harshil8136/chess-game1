@@ -1,6 +1,6 @@
 ---
 title: "Loading screens on the dashboard pages — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-11-03
 verified_against: [code, infra]

@@ -3,7 +3,7 @@
 title: "Overview — the portal's home page"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-26
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code:
@@ -267,6 +267,7 @@ third-party chart library — `uplot` is **not** in `package.json` and is not us
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | **Scope-limited to the health ring.** The Platform health row against `Overview.tsx` (the "Checked …" line moved out of the ring to `.ov-ring__foot`) and `overview.css`, with `test/overview-look.test.ts` | The rest of the document; the page in a phone browser; `last_verified` left as it was |
 | 2026-11-03 | §0's loading paragraph against `src/pages/dashboard/index.astro`, `Overview.tsx`, `format.ts` (`clockIn`, `firstName`), `src/styles/pages/overview.css` and `NativeNavigationState.astro`; `test/loading-screens.test.ts`, `test/loading-screens-look.test.ts` and `test/overview.test.ts` pass | The rest of the document; the page in a phone browser; `last_verified` left as it was |
 | 2026-10-28 | **Scope-limited to the snapshot's readers.** The detailed-views paragraph and the Scope line after Control Plane was retired, against every importer of `fetchAllAnalytics` and `AnalyticsMetrics` (`src/pages/api/dashboard/overview.ts`, `src/lib/overview/sections.ts`) and the removed `SupabaseWidgets.tsx` | The rest of the document; `last_verified` left as it was |

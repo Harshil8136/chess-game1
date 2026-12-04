@@ -3,7 +3,7 @@
 title: "Session Management (Security section)"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/pages/dashboard/sessions/[...section].astro, src/lib/sessions-section.ts, src/lib/login-log-filters.ts, src/styles/pages/sessions.css, src/components/admin/users/sessions/SessionsConsole.tsx, src/components/admin/users/sessions/SessionsBar.tsx, src/lib/auth/session-ref.ts, src/components/admin/users/sessions/SignInAlertsCard.tsx, src/components/admin/users/sessions/AlertPolicyPanel.tsx, src/pages/api/sessions/sign-in-alerts.ts, src/pages/api/sessions/alert-policy.ts, src/pages/api/sessions/active-sessions.ts, src/pages/api/sessions/active-revocations.ts, src/pages/api/sessions/flush-sessions.ts, src/lib/auth/surface-guards.ts, src/lib/auth/routes.ts, src/lib/approvals/ask.ts, src/pages/api/users/force-kick.ts]
@@ -430,6 +430,7 @@ confirm it stops by itself after 5 minutes.
 
 | Date | Checked by | Result |
 |---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written). Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-13 | claude | Scope-limited: the Sessions page's and `session-status`'s KV reads are one bulk read per 100 sessions (`readSessionRecords` in `src/lib/auth/session.ts`, used by `getAllActiveSessions`, `session-status.ts` and the force-kick lookup in `plac.ts`), where each session was one read (record (private)). The rest of the page was not re-checked. |
 | 2026-10-24 | claude | **Scope-limited to the redesign: the bar, the addresses, the tabs, the Signed in, history and blocks tabs, and the layout of Your alerts and Alert policy.** Read every file in `src/components/admin/users/sessions/`, `src/pages/dashboard/sessions/[...section].astro`, `src/lib/sessions-section.ts`, `src/lib/login-log-filters.ts`, `src/pages/api/audit/login-logs.ts`, `src/lib/shell-state.ts` and `src/lib/auth/page-registry.ts` (`pageFor`); `test/sessions-section.test.ts` and `test/sessions-console.test.ts` pass. Live D1 (read only): the stored `login_method` values (google, github, unknown and the April `magic_link`; no `otp` row yet) and the three event types the filters map to. Not re-read: the alert rules and the authorization sections. Not rendered in a browser; `last_verified` left as it was. |
 | 2026-10-23 | claude | **Scope-limited to Ways you sign in, the one-tap fix, What gets emailed and the policy's per-way rules (evening).** Read `src/lib/login-alerts/decide.ts` (`expectations`, the way rule), `policy.ts` (`WAY_RULES`, `wayRule`, `withWay`), `emailed.ts`, `handlers.ts` (`set-way`, `table`), `policy-handlers.ts`, `SignInWays.tsx`, `SignInAlertsCard.tsx`, `AlertPolicyPanel.tsx`; `test/login-alert-ways-in.test.ts` and the other sign-in alert tests pass. Live D1 (read only): the 18:52 UTC GitHub sign-in from Toronto was `queued-method` with no rule saved. Not rendered in a browser. |

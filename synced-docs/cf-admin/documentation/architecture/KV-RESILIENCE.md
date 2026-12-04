@@ -3,7 +3,7 @@
 title: "KV Resilience & Fallback Chain"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/lib/cms/revalidate.ts, src/lib/cms-status.ts, src/lib/sync-outbox.ts, src/workers/sync-revalidate-consumer.ts]
@@ -321,6 +321,7 @@ To check current KV namespace status: Cloudflare Dashboard → Workers & Pages �
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); `SESSION` is still the one KV binding in `wrangler.toml` | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-17 | `src/lib/cms/revalidate.ts` (`expandPathsWithLocales`, 3 attempts, 5 s, 300 ms × attempt backoff, outbox fallback); in the cf-astro sibling, `src/pages/api/revalidate.ts` (deletes the current build's key by name, lists only paginated paths and the feed keys, `Promise.allSettled`, `CMS_KV_TTL_SECONDS` = 24 h), `CMS_KEY_ALLOWLIST` in `sync-contract.ts` (18 keys, unchanged), `@logtail/edge` in `logger.ts`, `s-maxage=86400` in `middleware.ts` | The `cms:*` TTL (24 h, not 1 h) and the per-publish KV operations corrected. Not checked: live KV state; §3b's section resolvers |
 | 2026-09-19 | Re-derived the quota table against `../operations/OPERATIONS.md` §3.2 and the Cloudflare pricing page (free reads are 100,000/day, and deletes and lists are separately metered); re-read `src/lib/cms/revalidate.ts` end to end, including `revalidateAstro`'s outbox + `SYNC_QUEUE` fallback and the `verifyCmsLive` read-back; confirmed cf-admin has no `ISR_CACHE` binding in `wrangler.toml`; checked the `CMS.md` anchor. §2, §3a, §4, §7 and §8 corrected; scope note added for cf-admin's own `SESSION` KV | Live KV key state (the connector has no key-level read); §3b's cf-astro resolvers were corrected from the 2026-09-14 reading, not re-read today |
 | 2026-09-14 | `cf-astro/src/pages/api/revalidate.ts`: `Promise.allSettled` batch with per-promise `.catch()` (§5), `expirationTtl: 3600` on `cms:*` writes (§4), `log.warn('Rejected disallowed CMS key')` (§6/§7), BetterStack logger is `@logtail/edge` in `cf-astro/src/lib/logger.ts`; the 18-key allowlist plus the `blog_draft_*` regex against `sync-contract.ts`; `s-maxage=86400` set in `cf-astro/src/middleware.ts`; `cf-admin/src/lib/cms/revalidate.ts`: 3 attempts, 5 s timeout, `Sentry.captureMessage` on exhausted retries (§7 — the message is now "Edge purge failed — queued for redrive", because exhausted retries hand off to the queue consumer rather than giving up). | Live KV key state (the connector has no key-level read); the failure walk-through in §3 was not re-induced |

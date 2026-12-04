@@ -2,7 +2,7 @@
 title: "Email API page (overview, tokens, clients, activity, usage, templates and settings)"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/lib/auth/routes.ts, src/pages/dashboard/email-api/[...section].astro, src/components/admin/email-api/EmailApiPage.tsx, src/lib/email-api-section.ts, migrations/0062_email_api_page.sql, src/lib/auth/guard.ts, src/lib/email/sender-identities.ts, migrations/0061_email_sender_identities_seed.sql, src/lib/email-console.ts, src/lib/email-console-types.ts, src/lib/email-api-route.ts, src/lib/auth/surface-guards.ts, src/pages/api/emails/api-tokens.ts, src/pages/api/emails/api-activity.ts, src/pages/api/emails/api-messages.ts, src/pages/api/emails/api-settings.ts, src/pages/api/emails/api-overview.ts, src/pages/api/emails/api-templates.ts, src/pages/api/emails/api-hotel-mail.ts, src/pages/api/emails/api-clients.ts, src/pages/api/emails/api-usage.ts, src/pages/api/emails/api-export.ts, src/pages/api/emails/api-attachments.ts, src/components/admin/emails/api-access/ApiAttachmentsPanel.tsx, src/components/admin/emails/api-access/ApiMessageModal.tsx, src/components/admin/emails/api-access/ApiWebhookSecretDialog.tsx, src/components/admin/emails/api-access/ApiAccessView.tsx, src/components/admin/emails/api-access/ApiClientsPanel.tsx, src/components/admin/emails/api-access/ApiClientFormDialog.tsx, src/components/admin/emails/api-access/ApiUsagePanel.tsx, src/components/admin/emails/api-access/ApiTokenFormModal.tsx, src/components/admin/emails/api-access/ApiTokenDrawer.tsx, src/components/admin/emails/api-access/api-clients-model.ts, src/components/admin/emails/api-access/ApiOverviewPanel.tsx, src/components/admin/emails/api-access/ApiActivityPanel.tsx, src/components/admin/emails/api-access/ApiTemplatesPanel.tsx, src/components/admin/emails/api-access/ApiHotelMailPanel.tsx, src/components/admin/emails/api-access/ApiTemplateEditor.tsx, src/components/admin/emails/api-access/ApiSettingsPanel.tsx, src/pages/dashboard/emails/[...section].astro, migrations/0060_email_api_access_pages.sql, wrangler.toml]
@@ -280,6 +280,7 @@ new one is sent, and cf-admin sends both.
 
 ## Verification log
 
+- 2026-12-04: 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written). Not checked: behaviour on the live site, live data and counts not tied to a path, symbol or address.
 - 2026-11-04: §3's email code sentence, for the hour, checked against `userActor` in `src/lib/email-console.ts` and `confirmedAt` in `src/lib/auth/fresh-sign-in.ts`; `test/confirm-code.test.ts` passes. The rest not re-read; nothing in cf-email-consumer changed.
 - 2026-10-17: §3's testing pass sentence checked against `userActor` in `src/lib/email-console.ts` and `confirmedAt` in `src/lib/auth/fresh-sign-in.ts`; `test/testing-pass.test.ts` passes. The rest not re-read; nothing in cf-email-consumer changed.
 - 2026-10-25: §3's email code sentence checked against `userActor` in `src/lib/email-console.ts` and `confirmedAt` in `src/lib/auth/fresh-sign-in.ts`; `test/confirm-code.test.ts` passes. The rest not re-read; nothing in cf-email-consumer changed.

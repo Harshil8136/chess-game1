@@ -2,7 +2,7 @@
 title: "Backup Console (cf-backup, embedded)"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/lib/backup-proxy.ts, src/lib/backup-audit.ts, src/pages/dashboard/backup/app/[...path].ts, src/lib/access-changes/notify.ts, src/lib/dal/VpsAccessRepository.ts, src/pages/dashboard/backup/[...section].astro, src/lib/backup-section.ts, src/workers/scheduled-backup-tick.ts, src/lib/security/csp.ts, src/lib/jobs/registry.ts, src/lib/jobs/tiers.ts, src/lib/jobs/budgets.ts, src/lib/audit.ts, src/lib/auth/stages/bootstrap.ts, migrations/0057_backup_runs.sql]
@@ -308,6 +308,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-04 | claude | §3's email code sentence, for the hour, against `confirmedAt` and `codeConfirmedActive` in `src/lib/auth/fresh-sign-in.ts`; `test/confirm-code.test.ts` passes; `cf-backup/src/lib/fresh.ts` keeps its 10-minute check | The sentence. The rest of the document not re-read |
 | 2026-10-23 | claude | §6's failure reporting and §8's "Tick fails" row against `src/workers/scheduled-backup-tick.ts` (`CALL_REPORT_AFTER_MS`) and `reportIfPersistent` in `src/lib/observability.ts`; `test/backup-tick.test.ts` passes | Those two places. The rest not re-read; not checked live (not deployed when written) |
 | 2026-10-17 | claude | §1 and §5 to §9 against `src/lib/backup-section.ts`, `FRAMEABLE_PREFIXES` in `src/lib/security/csp.ts`, `src/workers/scheduled-backup-tick.ts` (`TICK_TIMEOUT_MS` 25 s, the one-hour `nextTickAt` ceiling, the report cooldown), `src/lib/jobs/tiers.ts` (`essential`), `MAX_REQUEST_BYTES` and `API_TIMEOUT_MS` in `src/lib/backup-proxy.ts`, `scripts/d1_schema_snapshot.mjs`; cf-backup's `tick-deadman.yml` present | §5 named only the backup prefix: the server console's frame is the other one, now said. With the 2026-10-16 rows, the whole page has been re-read against the code. Not checked: the account's trigger count (§6), the console in a phone browser |

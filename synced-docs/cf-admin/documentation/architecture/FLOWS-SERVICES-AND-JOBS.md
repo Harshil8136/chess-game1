@@ -2,7 +2,7 @@
 title: "Flows: the consoles, scheduled jobs, email and every switch"
 status: active
 audience: [owner, ai, technical, operator]
-last_verified: 2026-10-25
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [wrangler.toml, src/workers/cf-entry.ts, src/lib/backup-proxy.ts, src/lib/vps-proxy.ts, src/lib/email-console.ts, src/lib/console-signature.ts, src/pages/dashboard/backup/app/[...path].ts, src/pages/dashboard/vps/app/[...path].ts, src/lib/jobs/dispatch.ts, src/lib/jobs/control.ts, src/lib/jobs/runJob.ts, src/workers/scheduled-backup-tick.ts, src/lib/email/queue-mail.ts, src/workers/sync-revalidate-consumer.ts, src/lib/configuration.ts, src/lib/approvals/store.ts]
@@ -245,6 +245,7 @@ predate that rule and are deploy-time on purpose.
 
 | Date | Who | What was checked | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | The backup-tick arrow to the email queue against `alertToEmail` in `scheduled-backup-tick.ts` (every alert a `custom_email` since the portal-design emails) | The other diagrams not re-read |
 | 2026-11-05 | claude | The services diagram against `wrangler.toml`: the `CHATBOT_SERVICE` arrow removed with charlar's proxy | The other diagrams not re-read |
 | 2026-11-04 | claude | The `signedInAt` sentence under the actor diagram, for the one-hour email code, against `confirmedAt` and `codeConfirmedActive` in `src/lib/auth/fresh-sign-in.ts`; `test/confirm-code.test.ts` passes | The rest of the document not re-read |

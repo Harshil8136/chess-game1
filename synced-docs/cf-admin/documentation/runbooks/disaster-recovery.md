@@ -3,7 +3,7 @@
 title: "Disaster Recovery & Backup Restore Runbook"
 status: active
 audience: [operator, technical, ai, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config, infra, live-mcp]
 owner: harshil
 related_docs: [incident-response.md, ../operations/OPERATIONS.md, ../architecture/KV-RESILIENCE.md, ../security/compliance/SOC2-TSC-mapping.md]
@@ -357,6 +357,7 @@ a dated snapshot.
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-03 | claude: D1 `backup_runs` (25 succeeded backups, 2026-09-26 to 2026-11-01), `backup:config` schedule and `backup:restore-tests` verdicts and scores read through the D1 connector (no names or keys); Supabase `get_organization` (plan `free`); cf-backup `docs/RESTORE.md` and remediation 09 §5 | §0, §1, §2.1, §3, §3.1, §7's first row and §8 rewritten from the deleted `backups.yml` to cf-backup's copies and the restore tests. Not checked: §4, §5 beyond D-13's state, §6, a timed recovery (none exists) |
 | 2026-10-17 | claude: `backup_runs` grouped by kind and status (D1 connector: 19 successful backups, 2026-09-26 to 2026-10-14) | The TL;DR still said there was no backup file to restore from. Corrected. Not checked: anything in §1–§8 |
 | 2026-10-16 | claude: `backup:config`'s schedule read live (D1 connector: full backups on weekdays 0 and 3 at 09:17 UTC, the daily Supabase-only backup off); cf-backup `.github/workflows/secondary-pipeline.yml` (its daily fallback and when it stands down) | The superseded banner said backups ran daily at 09:17 UTC; it now names the schedule's days and the fallback. Not re-checked: the rest of the banner |

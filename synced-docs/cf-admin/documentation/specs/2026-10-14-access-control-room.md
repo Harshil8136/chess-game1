@@ -1,6 +1,6 @@
 ---
 title: "Access control room — the person Access page and the Page Registry"
-status: active
+status: historical
 audience: [owner, ai, technical, operator]
 last_verified: 2026-10-15
 verified_against: [code, infra]

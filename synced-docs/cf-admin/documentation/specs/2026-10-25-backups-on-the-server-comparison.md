@@ -1,6 +1,6 @@
 ---
 title: "Should backups run on our own server instead of GitHub? A comparison"
-status: active
+status: historical
 audience: [owner, non-technical, technical, ai, operator]
 last_verified: 2026-10-25
 verified_against: [code, infra]

@@ -1,6 +1,6 @@
 ---
 title: "PostHog in the portal: the plan"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-28
 verified_against: [code, infra, docs]

@@ -1,6 +1,6 @@
 ---
 title: "Website Content and the blog, remade — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-30
 verified_against: [code, infra]

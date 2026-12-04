@@ -2,7 +2,7 @@
 title: "Sentry — errors, logs and Sentry's own tools in the portal"
 status: active
 audience: [owner, ai, technical, operator]
-last_verified: 2026-10-28
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -779,6 +779,7 @@ commit as the document that owns the fact. The words and states are worked out i
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | The redrawn Security part: the TL;DR's last sentence, §12's Security row, §15's test paragraph and §16 rewritten, against `Security.tsx`, `security-view.ts`, `security.ts`, `security-record.ts`, `frame.tsx` (Panel and Stat tones, DayBars `names`), `AuditLogRepository.countActionSince` and `sentry.css`. Live through Cloudflare's API connector: the seven-alias question answered on the zone in about two seconds (by protection, day, country, page and site name). Live through the D1 connector: the `health-state` row's security checks, the `cron-control` row (`audit-seal` off, last run 2026-11-10) and the newest `audit_seal` entry (2026-11-09 14:00 UTC). Each step's link checked by its host and path in the test only, not opened. `test/sentry-security.test.ts`, `test/sentry-console-look.test.ts` and `test/sentry-console.test.ts` pass | The part in a phone browser (no screenshot taken: a headless browser was refused in this session); Sentry's workflows call and the three D1 counts with the portal's own token and binding, which the tests stub; the rest of the document; `last_verified` left as it was |
 | 2026-11-20 | The TL;DR's last sentence, §1's Security row and paragraph, §12's route list and Security row, §15's new test and the new §16, against `Security.tsx`, `security.ts`, `security-record.ts`, `[part].ts`, `surface-guards.ts` and migration `0101` (applied and read back through the D1 connector). Live through Cloudflare's API connector (this session's own sign-in, not the portal's token): the zone's request records by `securitySource` and `securityAction` for seven days, the figures quoted in §16, and the zone's custom rules. `test/sentry-security.test.ts` passes | The part in a phone browser; the portal's own token against that question (it holds Zone Analytics: Read, which Threats' scanner panels already use on the same dataset); the rest of the document; `last_verified` left as it was |
 | 2026-11-13 | The "Changing an issue" paragraph against `Issues.tsx` (`Triage`, `optimistic`) and `src/lib/sentry/types.ts` (`TRIAGE_BODY`, re-exported by `issues.ts`) | The rest of the page; not rendered on a phone |

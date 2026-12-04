@@ -154,7 +154,8 @@ Now:
 ### The one that deserves extra care
 
 `asset-cleanup` **deletes R2 objects**. If a reference source fails to load, assets
-can look orphaned. Two protections: `PROTECTED_PREFIXES` always excludes
+can look orphaned. Two protections: the cleanup lists only the portal's photo folders
+(`DELETABLE_PREFIXES`, `src/lib/content/photos.ts`), so it never touches
 `email-attachments/` regardless of what failed, and since chunk 7 every
 reference-load failure reports. **If you see `cron.asset_cleanup.*` in Sentry,
 check what it deleted that week before assuming it was fine.**
@@ -230,6 +231,7 @@ blog for this to hold (cf-astro `AGENTS.md` invariant 7).
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | claude: §3's asset-cleanup paragraph against `src/workers/scheduled-asset-cleanup.ts` and `src/lib/content/photos.ts` (`PROTECTED_PREFIXES` became the `DELETABLE_PREFIXES` allow-list) | One sentence corrected; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-29 | claude: the `booking-outbox-poke` and `heartbeat-watchdog` rows against `src/workers/scheduled-heartbeat-watchdog.ts` after the job became the heartbeat's one runner (no fallback report, no server job) | Two rows' wording; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-19 | claude: `src/lib/jobs/registry.ts` (21 jobs, 19 + 2); the live `cron-control` row through the D1 connector (`cf-access-reconcile` on, every 60 minutes; `gsc-sync` and `pagespeed-sync` off) | The job count corrected; the five jobs without a row named and logged in MAINTENANCE. Not re-checked: the rows themselves, §1, §2, §4 to §6 |
 | 2026-10-16 | claude: cf-backup `.github/workflows/secondary-pipeline.yml` and `scripts/secondary-pipeline/schedule-guard.ts` (the daily fallback backs up when it cannot read the schedule) | The `backup-tick` row named a weekly Monday safety net (the retired engine's fallback); it now names the engine's daily one. Not re-checked: the other rows |

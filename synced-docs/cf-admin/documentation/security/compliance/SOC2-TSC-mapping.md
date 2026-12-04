@@ -3,7 +3,7 @@
 title: "SOC 2 Type I Readiness — TSC Control Mapping (cf-admin-madagascar)"
 status: active
 audience: [technical, operator, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config, mcp]
 owner: harshil
 related_docs: [ASVS-L2.md, CSA-CAIQ-v4.md, ../SECURITY.md]
@@ -216,6 +216,7 @@ small-scope, single-service report.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | Every file, path and symbol the mapping cites resolves (a scripted check of each backticked name); CC3.4, CC4.1, CC6.8, CC8.1 and gap 5 against `.github/workflows/quality.yml` (`on:` since 2026-10-18) and `scripts/lib/verify-runner.mjs` (with `secret_scan` since 2026-11-03); CC7.1's `sessionRisk.ts` (`src/components/admin/users/sessions/`); CC7.4's twelve runbooks; CC9.2 against RoPA §3 (eleven entries now); gap 8 against `MAINTENANCE.md` C-9 (closed 2026-10-16); a `review log` grep over `documentation/` (still none) | Seven places corrected: CI no longer runs on push, so CC8.1's compensating control is the local gate and says so; the secret scan now runs before every push; Upstash left the scope; RoPA's count is no longer restated; gap 8 is half done. Statuses unchanged. Not re-derived: the other rows, vendor reports, GitHub settings |
 | 2026-10-17 | A1.3: `backup_runs` grouped by kind and status through the Cloudflare D1 connector (19 succeeded, last 2026-10-14), cf-backup `.github/workflows/secondary-pipeline.yml` (restore-verification steps), `ls .github/workflows/` here (no `backups.yml`), the disaster-recovery runbook's 2026-09-27 banner | The cf-backup run reports themselves, and every other row |
 | 2026-10-16 | CC1.5's trail half, for the daily seal: `src/pages/api/audit/logs.ts` (no `DELETE`), `src/lib/retention-tables.ts` (`minDays`), `src/lib/audit-seal/`, and a count of `admin_audit_log` through the D1 connector (95 rows, oldest 2026-09-20) | The review half (still no review log); the other rows |

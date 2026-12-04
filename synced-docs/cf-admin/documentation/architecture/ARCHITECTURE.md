@@ -3,7 +3,7 @@
 title: "CF-Admin Architecture"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/workers/cf-entry.ts, src/lib/auth/pipeline.ts, src/lib/dal, src/lib/jobs, src/lib/signalsCore.ts, wrangler.toml, eslint.config.js]
@@ -402,6 +402,7 @@ tier limits, the environment registry, Sentry integration and deploy commands.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §10's bindings outline against `wrangler.toml` (one D1, one KV, two R2, two queues, four services, seven rate limits, AI, Analytics Engine, assets) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-29 | claude | The `heartbeat-watchdog` line of the cron paragraph against `src/lib/jobs/registry.ts` after it became the heartbeat's one runner | One line; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-05 | claude | §2's layer 5 box, §6's Chatbot paragraph and §8's bindings outline against `wrangler.toml` (no `CHATBOT_SERVICE`) and `src/pages/dashboard/chatbot/` | Updated for charlar leaving the portal; the rest not re-read |
 | 2026-10-17 | claude | Read `src/pages/dashboard/`, `src/lib/dal/`, `src/lib/jobs/registry.ts` and `tiers.ts`, `src/workers/cf-entry.ts` (`queue` handler), `src/lib/auth/pipeline.ts`, `src/middleware.ts`, `src/lib/auth/stages/bootstrap.ts`, `eslint.config.js`, `.ratchet.json`, `wrangler.toml` | §5 module list (21 folders, was 19 on 2026-09-19); DAL count 24, not 19; ratchet values removed (they had drifted; `.ratchet.json` owns them); §7 **seventeen** jobs (9 essential, 6 deferrable, 2 idle) and the `queue` row, which named `EMAIL_QUEUE` as consumed here (it is only produced to); §10 outline now counts five service and seven Rate Limiting bindings. Not checked: §1, §2, §4, §8, §9 beyond reading |

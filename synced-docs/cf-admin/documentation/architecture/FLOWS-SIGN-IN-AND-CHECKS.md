@@ -2,7 +2,7 @@
 title: "Flows: how a request is signed in and checked"
 status: active
 audience: [owner, ai, technical, operator]
-last_verified: 2026-10-25
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/middleware.ts, src/lib/auth/pipeline.ts, src/lib/auth/stages/classify.ts, src/lib/auth/stages/session-stage.ts, src/lib/auth/stages/refresh-role.ts, src/lib/auth/stages/assertion.ts, src/lib/auth/stages/bootstrap.ts, src/lib/auth/stages/access-map.ts, src/lib/auth/stages/decide.ts, src/lib/auth/decide-access.ts, src/lib/auth/plac.ts, src/lib/auth/guard.ts, src/lib/auth/surface-guards.ts, src/lib/auth/fresh-sign-in.ts, src/lib/fresh-sign-in-client.ts, src/pages/api/settings/confirm-code.ts, src/lib/approvals/ask.ts]
@@ -367,6 +367,7 @@ compare-and-swap, checks it again as the asker, then makes it as the approver
 
 | Date | Who | What was checked | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-04 | claude | Section 9's diagram line and paragraph, for the one-hour email code, against `confirmedAt` and `codeConfirmedActive` in `src/lib/auth/fresh-sign-in.ts`; `test/confirm-code.test.ts` passes | The rest of the document not re-read |
 | 2026-10-25 | claude | Section 2's lifetime paragraph, after the 24-hour re-sign-in fix, against `SessionWatchdog.tsx` and `landing.ts` (`RENEW_CODES`, `renewSignInPath`). Not checked: the diagrams again | pass |
 | 2026-10-25 | claude | Every diagram against the code named in it: `src/middleware.ts`; `src/lib/auth/pipeline.ts` and all nine stage files (each branch, status, redirect code and audit action); `decide-access.ts`, `plac.ts` `computeAccessMap`, `guard.ts`, `surface-guards.ts`, `routes.ts`, `session.ts` (lifetime), `fresh-sign-in.ts`, `confirm-code.ts`, `fresh-sign-in-client.ts`, `src/lib/approvals/`; the two-person and revocation rules against PERMISSIONS-SYSTEM §10.7 and §11. Every mermaid block parsed with mermaid 11.4.1. Not checked: GitHub's own renderer, and live traffic | pass |

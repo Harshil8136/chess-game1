@@ -1,6 +1,6 @@
 ---
 title: "Server access notice — design"
-status: active
+status: historical
 audience: [owner, ai, technical, operator, non-technical]
 last_verified: 2026-11-05
 verified_against: [code]

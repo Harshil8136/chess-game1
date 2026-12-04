@@ -3,7 +3,7 @@
 title: "Sync System — Architecture Review & Improvement Plan"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, live-d1, live-supabase]
 owner: harshil
 related_code: [src/lib/cms/revalidate.ts, src/lib/sync-outbox.ts, src/workers/sync-revalidate-consumer.ts, src/lib/sync-contract.ts, src/workers/scheduled-log-sync.ts]
@@ -406,6 +406,7 @@ Tracking which roadmap items have shipped to the review branch
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-17 | §0 against `src/lib/cms/revalidate.ts`, `config-publisher.ts` (both `https://internal`) and, in the cf-astro sibling, `src/pages/api/revalidate.ts` (`CMS_KV_TTL_SECONDS` 24 h, deletes by build key) and `runtime-config.ts` (`Cache-Tag`); the CMS writers under `src/pages/api/content/` and `media/` and `recordCmsHistory` in `src/lib/cms/storage.ts`; live D1 (connector): `cms_content_history` 0, `service_config_history` 30, `sync_outbox` 0, newest `cms_content` row 2026-04-29 | §0's `cms:*` TTL corrected (24 h); C2, S1, S2 and S3 marked closed where §6 already said so; C1 gained the three routes that bypass history (MAINTENANCE DOC-3). Not checked: S4 (no signature on the revalidate body seen in cf-astro, so treat it as open) |
 | 2026-08-23 | Original 2026-06-09 review re-stamped; cross-references updated for the control-plane archive move. §2's R1/R2 were already closed by §6's item 1.1 at that date and were not corrected — that is the drift this 2026-09-20 pass repaired. | — |
 | 2026-09-20 | **cf-admin code:** `src/lib/cms/revalidate.ts` (outbox fallback on `attempts > 0`, "queued for redrive"), `src/lib/sync-outbox.ts` and `src/workers/sync-revalidate-consumer.ts` both present; `src/workers/scheduled-log-sync.ts` header (**D1** `admin_portal_settings` watermark, not KV) and `src/lib/jobs/registry.ts` (`handleScheduled` runs in **cf-admin** as `cf-access-audit-poll`). **Live D1:** `cms_content_history` **0** rows, `service_config_history` **30** rows (was 3), `sync_outbox` 0. **Result:** R1–R4 restated as closed; the §0 login-sync row corrected on both counts; C1 restated as wired-but-unexercised; bare migration numbers `0026`/`0033`/`0034` replaced with full `database/legacy_migrations/` paths (those numbers now name the blog tables in `migrations/`); S5 split into its three parts; item 0.2 marked unsettled and deferred to the runbook; the partial D1 database id removed from the two places the mirror's redactor does not catch; §6/§7 renumbered so the document runs 0–8. | The **cf-astro** side throughout: S1 (`http://` vs `https://internal`), S2 (`/api/runtime-config` cache tag), S3 pagination, and whether Phase 4.1 (HMAC on the revalidate body, S4) landed there. That repo is out of scope for a cf-admin pass — treat every cf-astro claim in this doc as dated 2026-06-09. |

@@ -2,7 +2,7 @@
 title: "Cloudflare Deploy Fails: Queue Handler Is Missing (code 11001)"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [wrangler.toml, src/workers/cf-entry.ts, src/workers/sync-revalidate-consumer.ts, test/worker-entry-contract.test.ts]
@@ -143,6 +143,7 @@ why the guard test exists.
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-03 | `wrangler.toml` (`main`, the two crons, the `madagascar-sync-revalidate` consumers), `src/workers/cf-entry.ts` (`handle` from `@astrojs/cloudflare/handler`, `fetch`, `scheduled`, `queue`, `withSentry`), the adapter's `main` fallback and its `entrypoints/server.js`, `.env.build`, `package.json` `build` and `verify`, `.github/workflows/quality.yml` triggers; `npm run build`, then the two checks of "Verify before pushing" | Built `main` is `entry.mjs` and it holds `fetch`, `queue` and `scheduled`. Two corrections: the adapter's fallback is quoted as the file now reads (same meaning), and the guard's paragraph says the gate is `npm run verify`, since `quality.yml` no longer runs on every push. Not re-checked: `wrangler deploy --dry-run`, and the dashboard checks after deploying |
 | 2026-09-19 | `src/lib/jobs/registry.ts` re-counted; `package.json` `build` script and `.env.build` read; front-matter re-parsed | The job arithmetic was stale again (9 + 2, not 8 + 2) and is now replaced by a pointer to `registry.ts`; the `CLOUDFLARE_VITE_FORCE_LOCAL=` prefix dropped as redundant and PowerShell-invalid; `related_code:` converted to the inline list form so the key parses. **Not re-checked:** whether `dist/server/entry.mjs` still emits all three handlers flat — building is out of scope for this pass; the 2026-09-14 row below is the last evidence for it |
 | 2026-09-14 | `wrangler.toml` read; `CLOUDFLARE_VITE_FORCE_LOCAL=true npm run build`; `node -e "…dist/server/wrangler.json…main"`; `grep -oE 'async (fetch\|scheduled\|queue)\(' dist/server/entry.mjs`; `ls test/` | `main = "./src/workers/cf-entry.ts"` present; built `main` resolves to `entry.mjs`, which exports `fetch`, `queue` and `scheduled`; `test/worker-entry-contract.test.ts` present and in `npm run test:run`. Three lines corrected above: the cron count (two triggers since chunk 7), the Astro version, and the grep path for the bundled handlers |

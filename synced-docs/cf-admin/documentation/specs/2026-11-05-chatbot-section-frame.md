@@ -1,6 +1,6 @@
 ---
 title: "The Chatbot section's frame, remade — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-11-05
 verified_against: [code]

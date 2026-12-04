@@ -3,7 +3,7 @@
 title: "Permissions System — RBAC, PLAC and ACM End to End"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_docs: [plac-and-audit.md, ARCHITECTURE.md, ../features/USER-MANAGEMENT.md, ../features/SESSION-MANAGEMENT.md, ../security/SECURITY.md, ../reference/RBAC-AT-SCALE.md]
@@ -1562,6 +1562,7 @@ mismatches, closed on 2026-09-16.
 
 | Date | Checked by | Method | Result |
 |------------|-----------|-------------------------------|------------------------|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §4's role ladder against `ROLES`, the stored values and `ROLE_VOCABULARY` (`legacy`) in `src/lib/auth/rbac.ts` | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | **Scope-limited to the 2026-11-20 note on the Sentry Security part**: read `migrations/0101_sentry_security.sql` (its row read back live through the Cloudflare D1 connector), `SENTRY_PARTS` and `denySentry` in `src/lib/auth/surface-guards.ts` and `src/pages/api/sentry/[part].ts`; `test/sentry-security.test.ts` passes (the part refused without its own key, given alone) | The rest of the document not re-read |
 | 2026-11-08 | claude | **Scope-limited to §10.5's 2026-11-08 note on the code boxes**: read `src/components/ui/CodeDialog.tsx`, `src/lib/fresh-sign-in-client.ts` (`codeDialog`, `submitCode`, `resendCode`) and Dialog.css's code boxes; `test/code-dialog.test.ts` and `test/confirm-code.test.ts` pass | The rest of the document not re-read |
 | 2026-11-08 | claude | **Scope-limited to the 2026-11-08 note on `#themes` and `#colours`**: read `migrations/0099_colour_themes.sql` (and both rows read back live through the Cloudflare D1 connector), `src/pages/api/settings/themes.ts`, `src/pages/api/settings/user.ts` and `src/pages/dashboard/settings/index.astro`; `test/api-settings-themes.test.ts` and `test/api-settings-user.test.ts` pass (both keys refused without a grant, the role ceiling) | The rest of the document not re-read |

@@ -1,6 +1,6 @@
 ---
 title: "The Chatbot section in plain words, and the Settings page remade — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-11-07
 verified_against: [code]

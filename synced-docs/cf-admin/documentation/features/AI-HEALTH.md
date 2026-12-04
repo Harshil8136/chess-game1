@@ -2,7 +2,7 @@
 title: "AI Health & Telemetry Subsystem (/api/ai/health)"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/pages/api/ai/health.ts, src/lib/ai/telemetry.ts, src/lib/ratelimit.ts, src/lib/dal/RateLimitRepository.ts, src/lib/ai-pricing.ts, src/components/admin/logs/AiHealthPanel.tsx, src/components/admin/logs/ActivityCenter.tsx, src/lib/auth/routes.ts, test/api-authz-mapping.test.ts]
@@ -317,6 +317,7 @@ The primary consumer of `/api/ai/health` is `src/components/admin/logs/AiHealthP
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-05 | The `grounding` field, its example and the panel's rows against `src/lib/ai/telemetry.ts` (`site` added) and `src/components/admin/logs/AiHealthPanel.tsx`; `test/ai-telemetry.test.ts` passes | The rest of the page |
 | 2026-10-17 | The flow diagram, the `softLimit` example and field, and "Budget alerting" after the alert fix: `alertOnNeuronThreshold` in `src/lib/ai/telemetry.ts`, the constants in `src/lib/ai-pricing.ts` (soft limit 8,100, warning 8,000), `checkNeuronBudget` in `src/lib/ratelimit.ts`, the severity channels in `src/lib/alert-gate.ts`; `test/ai-telemetry.test.ts` | The rest of the page; a live generation end to end |
 | 2026-10-16 | The durability caveat only, for the daily seal (#21): `src/pages/api/audit/logs.ts` (no `DELETE`), the deleted `prune.ts`, `src/lib/retention-tables.ts` (`minDays: 180`) | The rest of the page; `last_verified` left at 2026-10-04 |

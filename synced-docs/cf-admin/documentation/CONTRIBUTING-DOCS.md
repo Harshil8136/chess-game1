@@ -3,7 +3,7 @@
 title: "Documentation Conventions & Governance"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_docs: [README.md,_templates/doc-template.md,commercial/MODULE-PRICING-CATALOG.md]
@@ -204,4 +204,5 @@ so always give the directory too — see `operations/OPERATIONS.md` §7.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); `SYNC_INCLUDE_PREFIXES` still in `.github/workflows/sync-docs.yml` | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | §6's mirror lists against `SYNC_EXCLUDE_PREFIXES` and the include prefixes in `.github/workflows/sync-docs.yml`; §8's checks against `scripts/docs_check.py` (the 45-day gate, the 14-day warning, the root-file list, the two markers, the absence cues, the batch-stamp warning); the 19 numbers shared by `migrations/` and `database/legacy_migrations/` | The folder map row by row, and the templates under `_templates/` |

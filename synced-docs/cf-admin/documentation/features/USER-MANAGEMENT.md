@@ -3,7 +3,7 @@
 title: "Manage Users & RBAC Architecture"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-26
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/pages/api/users/manage.ts, src/components/admin/users/InviteUserModal.tsx, src/components/admin/users/invite/InviteRoles.tsx, src/components/admin/users/invite/InvitePages.tsx, src/lib/access-center/invite-pages.ts, src/pages/api/users/pages.ts, src/styles/components/invite.css, src/pages/api/users/approvals.ts, src/lib/approvals/handlers.ts, src/lib/users/manage-apply.ts, src/components/admin/users/SecondPersonPanel.tsx, src/lib/auth/stages/decide.ts, supabase/migrations/20261016000000_role_check_add_viewer.sql, src/components/admin/users/UsersConsole.tsx, src/components/admin/users/PersonDrawer.tsx, src/components/admin/users/people.ts, src/pages/api/users/access-data.ts, src/lib/access-center/counts.ts, src/lib/access-review/handlers.ts, src/components/admin/users/AccessReviewPanel.tsx, src/lib/unused-accounts.ts, src/workers/scheduled-unused-accounts.ts, src/pages/api/settings/user.ts, src/pages/api/users/force-kick.ts, src/pages/api/users/resend-invite.ts, src/lib/access-requests/handlers.ts, src/lib/access-requests/keys.ts, src/components/admin/settings/AskForPermission.tsx, src/lib/auth/plac.ts, src/lib/auth/rbac.ts, src/lib/auth/authz-signal.ts, src/lib/auth/cf-access-reconcile.ts, src/lib/auth/routes.ts, src/lib/email/templates/invite-template.ts, src/lib/email/layout.ts]
@@ -832,6 +832,7 @@ CREATE INDEX IF NOT EXISTS idx_authorized_users_cf_sub_id
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-13 | The 2026-11-13 note under the route table against `session-status.ts`, `src/pages/api/users/index.ts`, `src/lib/auth/session.ts` (`readSessionRecords`), `AccessRequestRepository.getPendingBadgeCount` and `AdminLayout.astro`; `test/pending-badge-cache.test.ts` | The rest of the page |
 | 2026-10-26 | §5.1's invitation email, against `src/lib/email/templates/invite-template.ts`, `manage.ts` and `resend-invite.ts`, with `test/email-layout.test.ts` and `test/system-mail-queue.test.ts` (the role label, the Google steps, the inviter; a Manager refused when re-inviting an Admin stored as `super_admin`); the live stored role names in `admin_authorized_users` (Supabase connector, read only) | The rest of the document; the email in a phone's mail app (the owner's test) |
 | 2026-10-26 | **§5.2's third step and the pages screen**, against `InviteUserModal.tsx`, `invite/InvitePages.tsx`, `invite-pages.ts` and `invite.css`, with `test/invite-pages.test.ts` (the arrangement on paths shaped like the live registry's) and `test/invite-look.test.ts`; the arrangement rendered with the 117 active `admin_pages` rows (D1 connector, read that day): 7 groups of 1 to 8 pages | The pop-up in a phone browser (the owner's test) |

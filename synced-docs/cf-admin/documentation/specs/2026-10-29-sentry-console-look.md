@@ -1,6 +1,6 @@
 ---
 title: "The Sentry page's console look — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-29
 verified_against: [code]

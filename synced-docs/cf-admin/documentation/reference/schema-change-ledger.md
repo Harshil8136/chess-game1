@@ -3,7 +3,7 @@
 title: "Schema Change Ledger"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-07
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_docs: [../../RULESAd.md, ../records/reviews/2026-08-06-data-infrastructure-audit-and-reuse-policy.md]
@@ -182,6 +182,7 @@ even when the change is data rather than schema.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | The `0101` row and the scope paragraph: 79 files in `migrations/` (to `0101`) and 79 rows here; the production ledger read through the Cloudflare D1 connector before and after `0101` was applied (136 rows, then 137) | The other rows and the other stores' counts |
 | 2026-11-13 | The `0100` row and the scope paragraph: 78 files in `migrations/` (to `0100`) and 78 rows here; the production ledger read through the Cloudflare D1 connector before and after `0100` was applied (135 rows, then 136) | The other rows and the other stores' counts |
 | 2026-11-07 | The `0098` row and the scope paragraph: 76 files in `migrations/` (to `0098`) and 76 rows here; the production ledger read through the Cloudflare D1 connector before and after `0098` was applied (133 rows, then 134) | The other rows and the other stores' counts |

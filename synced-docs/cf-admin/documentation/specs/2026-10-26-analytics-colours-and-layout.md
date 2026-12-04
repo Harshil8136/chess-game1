@@ -1,6 +1,6 @@
 ---
 title: "The Analytics page, round 2 — colours per part and a packed layout"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-26
 verified_against: [code]

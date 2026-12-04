@@ -2,7 +2,7 @@
 title: "Console signature: the portal signs who you are for the three consoles"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/lib/console-signature.ts, src/lib/backup-proxy.ts, src/lib/vps-proxy.ts, src/lib/email-console.ts, src/lib/access-center/console-client.ts, src/env.d.ts, test/console-signature.test.ts]
@@ -167,5 +167,6 @@ Both are microseconds, far inside the 10 ms CPU budget.
 
 | Date | Checked | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-10-16 | Re-read against `src/lib/console-signature.ts` (`signedText`, `signingBinding`, `consoleSigningKey`), every caller of `backupBinding`, `vpsBinding` and `emailConsoleBinding` in `src/`, `cf-backup/src/gateway/signature.ts` and `src/http/router.ts` (`refuseUnsigned`), `cf-vps/src/gateway/signature.ts` and `src/http/router.ts`, `cf-email-consumer/api/src/signature.ts` and `api/src/console.ts` (`handleConsole`); the `[secrets] required` lists in the four `wrangler` files; the test names in `test/console-signature.test.ts` | The caller list now names the Email API routes, Registered Senders, access requests, the approved retention change and removing a person; a console checks only a request with an actor header; the refusal log names corrected per console. No test run (shared checkout). Not checked: whether the key is set on any Worker (the Cloudflare connector did not answer), and §5's cost figures |
 | 2026-10-16 | The code and tests above in all four repositories; the dashboard steps against Cloudflare's "Secrets" documentation (Settings → Variables and Secrets → Add → Secret → Deploy) | Built and tested. Not checked: a signed request in production, which waits for the owner to set the key |

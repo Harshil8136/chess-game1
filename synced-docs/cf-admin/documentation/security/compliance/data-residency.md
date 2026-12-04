@@ -3,7 +3,7 @@
 title: "Data Residency & Cross-Border Transfers"
 status: active
 audience: [owner, operator, technical, ai]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config]
 owner: harshil
 related_docs: [../RoPA.md, ../SECURITY.md, ISO-27017-27018.md, ../../records/reviews/2026-07-22-compliance-certification-audit-all-frameworks-and-roadmap.md]
@@ -183,6 +183,7 @@ having even where there is nothing to opt out of.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §1 against the live account: `r2_buckets_list` still lists six buckets | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | §1 against the live account: `r2_buckets_list` → **six** buckets, and `r2_bucket_get` on the three new ones (`madagascar-backups`, `madagascar-email-files`, `madagascar-vps-audit`: location ENAM, default jurisdiction); their contents from cf-backup `docs/RESTORE.md`, cf-email-consumer `docs/reference/CONFIG.md` and cf-vps's log-storage design; GitHub and the cf-vps server from `../RoPA.md` §3 | §2's transfer mechanisms for GitHub and Oracle Cloud (not assessed here); §3 to §6 |
 | 2026-10-07 | The Upstash sub-processor row (changed 2026-10-04): no Upstash import or client under `src/` (`grep -rni "upstash" src/` finds only historical comments), the `[[ratelimits]]` bindings in `wrangler.toml`, `RoPA.md` §3's matching row | The Upstash instance itself (no connector reaches it); cf-astro's and cf-chatbot's use of it; every other row |
 | 2026-09-19 | §1 against the live account: `r2_buckets_list` → **three** buckets (`arco-documents`, `madagascar-images`, `madagascar-staff-storage`), so `arco-documents` was added; `wrangler.toml` KV block (namespace `ADMIN_SESSION`, binding `SESSION`) — the name `cf-admin-session` does not exist and was removed. §2 Upstash row against `src/lib/ratelimit.ts` (keys are the raw client IP on session-less routes such as `auth/logout`, and the user UUID elsewhere) and `src/lib/audit-helpers.ts` (`hashIp` is on the D1 write path); Google added to match `RoPA.md` §3; OpenRouter marked not-configured against `wrangler.toml` `[secrets] required`. §4 D1 residency mechanism (jurisdiction, not location hint) and the D1 topology (three databases). §5/§6 GPC against `src/lib/security/gpc.ts` and its single caller in `src/lib/security/csp.ts` — detection only, nothing persisted. **Dated snapshot:** D1 `madagascar-db` holds 30 application tables; `admin_audit_log` held 7 rows, oldest `2026-09-18 04:49:11` UTC. | The DPA filing status in §2 (an owner action); Supabase's actual region (still inferred from a connection string in `cf-astro`); §3's commercial assertions; §4's cost estimates |

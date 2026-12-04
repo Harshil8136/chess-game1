@@ -1,6 +1,6 @@
 ---
 title: "System health's own look (\"Vital Signs\") — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-17
 verified_against: [code]

@@ -3,7 +3,7 @@
 title: "AI Governance — Model Inventory, Human Oversight & NIST AI RMF Self-Map"
 status: active
 audience: [owner, operator, technical, ai]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config]
 owner: harshil
 related_docs: [../RoPA.md, ../../features/CHATBOT.md, ../../records/reviews/2026-07-22-compliance-certification-audit-all-frameworks-and-roadmap.md]
@@ -266,6 +266,7 @@ buyers actually ask for first.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-05 | §1's row 6 for charlar's proxy leaving and the Chatbot Overview's PostHog read (`src/pages/api/whatsapp-bot/insights.ts`, `src/lib/posthog/bot.ts`); rows 1 and 5 still ground in `src/lib/ai-knowledge.ts`, now the website's facts only | The rest of the document |
 | 2026-11-03 | §1's inventory against every inference call in `src/` (`runGuidedInference`, `env.AI.run` and the OpenRouter branch): `content/ai-generate.ts` gone (2b2c489, 2026-10-30), `content/blog/describe-photo.ts` new (f2bb6fc, 2026-10-31), still five routes; their gates (four `requireAuth` without a minimum, `ai-visibility` with `'admin'`, `describe-photo` with `placRequireGrant`); the override's `#edit-ai-prompts` key in `ai-generate-stream.ts`; `AI_MODELS` (three models, rates and context windows unchanged); the prompt caps; `GET /api/ai/health` and `AiHealthPanel.tsx`; no `OPENROUTER_API_KEY` in `wrangler.toml` `[secrets] required`; today against the Art. 50 date, and the row mirrored into `MAINTENANCE.md` (C-28) | The live Worker's secret list (the connector does not list it); whether `cf-chatbot` now carries a user-visible AI disclosure (different repository); §3's risk ratings and §5's scores, kept as they were |
 | 2026-09-19 | §2's access statements against `src/pages/api/content/ai-generate-stream.ts`, `content/ai-generate.ts`, `emails/ai-generate.ts`, `content/ai-visibility.ts` and `src/lib/auth/guard.ts` (only the last passes a minimum role), against `src/pages/api/chatbot/[...path].ts` (`RBAC_RULES` ladder + fail-closed default) and against the live `admin_pages` rows for `/dashboard/content/blog` and `/dashboard/emails` (`required_role = admin` in the stored vocabulary = canonical **manager**); prompt caps in `src/lib/schemas/ai.ts` (2,000) and `src/lib/schemas/ai-content.ts` (3,000); injection-screen coverage across the prompt-taking routes; `AI_MODELS`, `AI_NEURON_DAILY_CAP`/`RESERVE` and `calculateNeurons()` returning 0 for unknown ids in `src/lib/ai-pricing.ts`; the absence of an OpenRouter key in `wrangler.toml`'s `[secrets] required` and in the live Worker inventory; today's date against the Art. 50 deadline. | Whether `cf-chatbot` now carries a user-visible AI disclosure (different repository — this is the overdue item in §4); the claim at §3 that the fabricated-content risk "was realised once, on 2026-08-30"; the chatbot's own model inventory |

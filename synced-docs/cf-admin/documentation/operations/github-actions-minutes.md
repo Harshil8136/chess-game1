@@ -2,7 +2,7 @@
 title: "GitHub Actions minutes: where they go, and the rules that keep them low"
 status: active
 audience: [owner, non-technical, technical, ai, operator]
-last_verified: 2026-10-25
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [.github/workflows/quality.yml, .github/workflows/sync-docs.yml]
@@ -149,4 +149,5 @@ and its backups, because they are how a stopped tick or a missed backup is notic
 
 | Date | Who | What was checked | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-10-25 | claude | Every run since 2026-10-01 on the seven repositories, through the GitHub Actions API (per job, rounded up); every workflow file's triggers, timeouts and concurrency in all seven repositories; which Workers Builds connections run `npm run verify`, from each repository's own contract and deploy documents (the Cloudflare dashboard was not read). Not checked: the billing page itself, which a connector cannot read | pass |

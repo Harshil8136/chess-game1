@@ -2,7 +2,7 @@
 title: "Cloudflare Zero Trust Edge Authentication & Single-Sign Architecture"
 status: active
 audience: [operator, technical, ai]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code, infra, tests]
 owner: harshil
 related_docs: [./CF-ACCESS-SYNC.md, ../runbooks/public-share-links-domain-isolation.md, ../runbooks/release-and-rollback.md, ../security/SECURITY.md, ../architecture/ARCHITECTURE.md, ../architecture/PERMISSIONS-SYSTEM.md, ../MAINTENANCE.md, ../../RULESAd.md]
@@ -481,6 +481,7 @@ re-fetched once on rotation, and `exp`, `iat` skew, `iss` and `aud` all checked.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-26 | claude, scope-limited to the Admin Portal application's `/*` path note in §3, against `src/lib/auth/stages/classify.ts` and `test/middleware-public-paths.test.ts`; the address itself from Sentry's CSP report for 14:46:39 UTC (document address `/*`) | The rest of the document; the App Launcher's own URL setting (dashboard-only) |
 | 2026-10-25 | claude, scope-limited to §4.1's `session_expired` row and the note under it, against `src/components/auth/SessionWatchdog.tsx`, `src/lib/auth/landing.ts`, `src/layouts/AdminLayout.astro`, `src/pages/index.astro`, `src/lib/auth/session.ts` (`getSession` hard expiry) and `test/landing.test.ts` | The rest of the document; the Access app session duration in the dashboard; a real expiry on a phone |
 | 2026-10-23 | claude, scope-limited to §3's emergency-way-in paragraph again, for the per-way rules (evening), against `src/lib/login-alerts/decide.ts` and `policy.ts` (`wayRule`) | The rest of the document; the dashboard's identity providers |

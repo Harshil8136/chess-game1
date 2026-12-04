@@ -2,7 +2,7 @@
 title: "VPS Console (cf-vps, embedded)"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/lib/vps-proxy.ts, src/pages/dashboard/vps/app/[...path].ts, src/lib/access-changes/notify.ts, src/lib/users/manage-apply.ts, src/lib/approvals/retention.ts, test/two-person-rule.test.ts, src/lib/vps-audit.ts, src/lib/vps-section.ts, src/lib/vps-notice.ts, src/lib/vps-notice-record.ts, src/components/admin/vps/ServerNotice.tsx, src/pages/api/vps/notice.ts, test/vps-notice.test.ts, src/pages/dashboard/vps/[...section].astro, src/lib/security/csp.ts, src/lib/audit.ts, migrations/0059_vps_console_page.sql, src/components/admin/users/access-editor/, src/lib/access-center/, src/lib/dal/VpsAccessRepository.ts, test/vps-gateway.test.ts, test/vps-chain.test.ts, test/vps-access.test.ts, test/access-center-api.test.ts]
@@ -405,6 +405,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-29 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.reset` (`vps_app_reset`, `test/vps-audit.test.ts`), for cf-vps's Reset button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |
 | 2026-11-07 | claude | §3's system callers and §6's `app.release` row against `src/workers/scheduled-lab-update.ts`, `vpsSystemPost` in `src/lib/vps-proxy.ts` and cf-vps `67b70b2` (`SYSTEM_JOB_ACTIONS`); `test/lab-update.test.ts` and `test/vps-proxy.test.ts` pass | The two paragraphs. Not re-checked: every other section |
 | 2026-11-07 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.release` (43 actions; `test/vps-audit.test.ts` passes), for cf-vps's Install button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |

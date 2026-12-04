@@ -2,7 +2,7 @@
 title: "Access Center (the per-person access editor)"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/components/admin/users/access-editor/, src/lib/access-center/, src/pages/api/users/access-center.ts, src/pages/api/users/access-templates.ts, test/access-templates.test.ts, src/pages/api/users/access-history.ts, src/pages/dashboard/users/[id]/access.astro, src/styles/components/access-editor.css, src/components/admin/debug/ConsoleFeatures.tsx, src/components/admin/debug/registry/, src/pages/api/system/console-features.ts, test/access-center-end-dates.test.ts, test/access-history.test.ts, test/registry-ui-logic.test.ts, test/access-center-rules.test.ts, test/access-center-draft.test.ts, test/access-center-profile.test.ts, test/access-center-api.test.ts, test/access-page-gates.test.ts, test/access-why.test.ts, test/see-as.test.ts, test/access-console-requests.test.ts]
@@ -297,6 +297,7 @@ correlation id.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-17 | **Scope-limited to §2's Page Registry note and §4's Consoles paragraph.** `isGrantOnlyPage`, `roleOnPage` and `pageFloorOpens` (`page-floors.ts`), `pageItem` (`pages.ts`), `pageEditability` (`rules.ts`), `grantRefusal` (`page-gates.ts`) and `canUsePageRegistry`; `test/access-why.test.ts`, `test/registry-access.test.ts` and `test/registry-console-features.test.ts` pass | Everything else; the screens in a phone browser |
 | 2026-10-16 | **Scope-limited (`claude`): the TL;DR, §3.2's answers and emails, §3.3's statuses, §4's recent sign-in.** Who may save, against `gate`, `personWhyNot` and `pageEditability` (`src/lib/access-center/handlers.ts`, `rules.ts`, `page-gates.ts`) and `manager` in `templates.ts`; the `read_only` and `fresh_sign_in` refusals, the shared `plac` limit and the 502 on a directory failure in `postAccessSave`; what a save emails (`accessChanges`, `src/lib/access-changes/notify.ts`); Page Registry's sign-in rule in `postPageAccess` (`registry-access.ts`), `saveConsoleFeature` (`registry.ts`) and `PATCH /api/system/pages`; templates (#32) and permissions given for a while (#22) re-read against `templates.ts`, `limits.ts`, `toGrantInput`, `grantIssues` and `AccessSections.tsx` | No test run (shared checkout); §2 and §5 not re-derived; the screens in a phone browser |
 | 2026-10-16 | **Scope-limited to §6's target header (#35).** `consoleTarget` in `profile.ts` and its callers (`handlers.ts`, `role-preview.ts`); `grantFor` and the person route in cf-backup and cf-vps; `test/access-center-api.test.ts`, `access-center-profile.test.ts` and `role-preview.test.ts` pass | The screen itself: nothing on it changed |

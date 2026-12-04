@@ -3,7 +3,7 @@
 title: "Incident Response & Breach Notification Runbook"
 status: active
 audience: [operator, technical, ai, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config, live-mcp]
 owner: harshil
 related_docs: [disaster-recovery.md, ../security/SECURITY.md, ../security/RoPA.md, ../security/compliance/SOC2-TSC-mapping.md, ../MAINTENANCE.md]
@@ -377,6 +377,7 @@ Stated plainly, because an assessor will find these anyway:
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-19 | claude: §3's Cloudflare row again, against the account's six notification policies and the custom rule's version 2, both read back through Cloudflare's API connector | Scope-limited to that row |
 | 2026-11-19 | claude: §3's new Cloudflare row against the account's notification policies and the zone's custom rules, read back through Cloudflare's API connector after they were made | Cloudflare's alert emails and the scanner rule listed as a detection source. Not re-checked: the rest; `last_verified` left as it was |
 | 2026-11-19 | claude: §3's Sentry row against both Sentry rules read back through the Sentry connector after they were pointed at the hotel's Sentry account, and against `integrity` having left the security rule the same day; §4 switch 1 against Cloudflare's configuration-rule page | §3's Sentry row names the one recipient and drops "changed files"; switch 1 now builds the rule on the spot instead of relying on a draft saved in advance (the owner asked for the fewest setup steps). Not re-checked: the rest; `last_verified` left as it was |

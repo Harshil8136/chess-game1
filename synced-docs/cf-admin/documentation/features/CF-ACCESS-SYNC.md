@@ -3,7 +3,7 @@
 title: "CF Access Group Sync — Architecture, Root-Cause Fix & Hardening"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/lib/auth/cf-access-sync.ts, src/lib/auth/cf-access-sync-log.ts, src/lib/auth/cf-access-reconcile.ts, src/lib/jobs/registry.ts, src/lib/jobs/tiers.ts, src/pages/api/users/manage.ts, src/lib/users/manage-apply.ts, src/lib/approvals/handlers.ts, src/workers/scheduled-unused-accounts.ts, src/components/admin/users/UsersConsole.tsx, src/components/admin/users/PersonDrawer.tsx, src/pages/api/users/cf-resync.ts, src/pages/api/users/cf-access-audit.ts, src/pages/api/sessions/active-sessions.ts, src/workers/cf-entry.ts, test/cf-access-sync.test.ts, test/cf-access-reconcile-gate.test.ts]
@@ -401,6 +401,7 @@ Access Groups → confirm only **one** group exists with that exact name.
 | 2026-10-04 | claude    | Read-only D1 query of the live `cron-control` row: `cf-access-reconcile` throttled to 60 minutes; `src/pages/api/users/manage.ts` still syncs on every user change | The TL;DR's recovery times and the reconcile heading note updated. Nothing else re-checked |
 | 2026-10-16 | claude    | Scope-limited to the Users page parts ("Visibility" and the code map), against `UsersConsole.tsx` and `PersonDrawer.tsx` after the Users page rebuild | pass; the sync code, cron and live state were not re-checked |
 | 2026-10-16 | claude    | Re-derived the whole document after the permission changes of 2026-10-14..16. Read `cf-access-sync.ts` (`fetchWithRetry`, `findSyncGroup`, `parseCfResponse`, every `reportOnceCooled` fingerprint, the missing-token branch, the placeholder rule), `observability.ts` (`reportOnceCooled`: Workers Logs every time, Sentry once an hour, no `platform_alerts` row), `cf-access-sync-log.ts`, `cf-access-reconcile.ts`, the callers (`manage.ts` POST, `src/lib/users/manage-apply.ts`, `src/lib/approvals/handlers.ts`, `cf-resync.ts`, `active-sessions.ts` `block_account`, and `src/workers/scheduled-unused-accounts.ts`, which does not sync), `jobs/registry.ts`, `jobs/tiers.ts`, `cf-entry.ts`, `wrangler.toml` (`[triggers]`, `[observability.logs]`, the variable and the required secret), `UsersConsole.tsx` and `PersonDrawer.tsx`. Live: the `cron-control` row (D1 connector: `cf-access-reconcile` on, 60-minute interval), `cf_access_sync_log` (645 rows; the latest `cron_reconcile` row a success on 2026-10-15, the gated runs since writing nothing; the job last ran 2026-10-16 10:05 UTC), the three `cf_sync_*` columns (Supabase connector) | pass after the corrections: hourly, not five-minute; the call sites; Re-send to Cloudflare; the unused-accounts suspension; what `reportOnceCooled` writes; console output is kept in Workers Logs. No test run (shared checkout). The dashboard Policy→Group wiring is still not verified |
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 
 ## Related
 

@@ -2,7 +2,7 @@
 title: "Developer Tools: migrations, switches, documents, deploys, keys, private links and Copy for Claude"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-31
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/pages/dashboard/debug/index.astro, src/pages/dashboard/debug/migrations.astro, src/pages/dashboard/debug/switches.astro, src/pages/dashboard/debug/documents.astro, src/pages/dashboard/debug/deploys.astro, src/pages/dashboard/debug/keys.astro, src/pages/dashboard/debug/links.astro, src/pages/api/debug/handoff.ts, src/components/admin/debug/tools/, src/lib/devtools/, src/lib/dal/DevToolsRepository.ts, src/lib/auth/surface-guards.ts, src/lib/auth/routes.ts, scripts/lib/docs-freshness.mjs, src/styles/pages/devtools.css, migrations/0091_developer_tools.sql, migrations/0092_developer_tools_wave2.sql, test/devtools.test.ts, test/devtools-docs-plugin.test.ts, test/devtools-wave2.test.ts, test/devtools-keys.test.ts]
@@ -178,6 +178,7 @@ Tracked in `MAINTENANCE.md` (private), "Developer Tools follow-ups".
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-29 | §8's list of checks that use a private connection, after *Server is alive* moved to the server's diagnostics: `PRIVATE_CHECKS` and `test/devtools-wave2.test.ts` | The rest of the document; `last_verified` left as it was |
 | 2026-11-05 | §8's list of checks that use a private connection, after the chat assistant's check left with charlar: `PRIVATE_CHECKS` and `test/devtools-wave2.test.ts` | The rest of the page |
 | 2026-10-31 | §1 and §5 after the makeover: the seven pages under `src/pages/dashboard/debug/` (all but `pages.astro`), `ToolHead.astro`, `ToolTile.astro`, `ToolRow.astro`, `HandoffCopy.tsx` and `devtools.css`; `npm run build` builds them; the data each page reads is unchanged | The pages in a phone browser (the owner's test) |

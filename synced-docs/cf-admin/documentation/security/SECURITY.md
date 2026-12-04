@@ -3,7 +3,7 @@
 title: "Security Architecture — CF-Admin"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_docs: [THREAT-MODEL.md, RoPA.md, ../architecture/PERMISSIONS-SYSTEM.md, ../architecture/plac-and-audit.md, ../operations/OPERATIONS.md]
@@ -1376,6 +1376,7 @@ This pass re-verified every deferred item from the 2026-05-25 review and closed 
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §0's PLAC row re-counted (50 prefixes in `API_PAGE_MAPPING`, 172 route files) and the 9 files `grep -rn "jsonError(500, message)" src/pages/api` finds | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-20 | §6a's `GET /api/sentry/{part}` row for the redrawn `security` part (what it asks Cloudflare, Sentry and the database), against `src/lib/sentry/security.ts` and `AuditLogRepository.countActionSince`; `test/sentry-security.test.ts` passes (one Cloudflare question with no IP asked, one Sentry call, counts only) | The rest of the document; `last_verified` left as it was |
 | 2026-11-20 | §6a's `GET /api/sentry/{part}` row for `security`, against `src/pages/api/sentry/[part].ts`, `src/lib/sentry/security.ts` and `denySentry` in `src/lib/auth/surface-guards.ts`; `test/sentry-security.test.ts` passes (401 and 403 before any question, the key never in the answer) | The rest of the document; `last_verified` left as it was |
 | 2026-11-19 | §6a's Cron Control check and history row, against `src/pages/api/cron/state.ts` (`denyCron` with `trigger` for a wake, the bounds), `src/lib/jobs/check.ts` (`reads`) and `test/cron-api.test.ts` (403 for a wake with `#pause` alone, 200 and a `cron_wake` audit row with `#trigger`, 400 out of bounds) | Every other section; `last_verified` left as it was |

@@ -1,6 +1,6 @@
 ---
 title: "The Analytics page — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-26
 verified_against: [code]

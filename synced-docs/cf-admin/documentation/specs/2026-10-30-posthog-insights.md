@@ -1,6 +1,6 @@
 ---
 title: "The PostHog page's Overview in plain words, with the paths through the website — design"
-status: active
+status: historical
 audience: [owner, ai, technical]
 last_verified: 2026-10-30
 verified_against: [code, infra]

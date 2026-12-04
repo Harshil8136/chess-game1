@@ -2,7 +2,7 @@
 title: "Optimization To-Do — Runtime Cost, Duplicated Code and Repo Size"
 status: active
 audience: [ai, technical, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/lib/api.ts, src/lib/supabase.ts, src/lib/observability.ts, src/lib/jobs/runJob.ts, src/lib/jobs/registry.ts, src/lib/dal/HealthResultsRepository.ts, src/lib/gsc/client.ts, src/lib/formatters.ts, src/stores/dialogStore.ts, scripts/ratchet.py, wrangler.toml]
@@ -679,7 +679,7 @@ spreadsheet; light and dark screenshots for OPT-D43.
 | OPT-S4 | `email-templates/` (7 Supabase Auth HTML templates) | 68,512 B | **Zero references** anywhere in the repo, docs included; Supabase Auth sign-in was removed (Cloudflare Access replaced it) | Confirm in the Supabase dashboard that no Auth email template is in use, then delete | P2 |
 | OPT-S5 | Seven dead API routes (OPT-D6) | ~857 lines | see OPT-D6 | delete with the A18 fix | P1 |
 | OPT-S6 | `scripts/import_legacy_blog_posts.py` | 292 lines | One-shot import applied 2026-08-30 (schema-change ledger); referenced by 2 records only | Delete (medium-high confidence) | P3 |
-| OPT-S7 | A tracked `.pyc` (`scripts/__pycache__/a11y_check.cpython-313.pyc`) | 1 file | Tracked despite `.gitignore` | `git rm --cached` | P3 |
+| OPT-S7 | A tracked `.pyc` (`scripts/__pycache__/a11y_check.cpython-313.pyc`) | 1 file | Tracked despite `.gitignore` | **Done** by 2026-12-04: `git ls-files scripts/__pycache__` lists nothing | P3 |
 | OPT-S8 | Documentation | 3.73 MB / 157 files | 74 active (1.66 MB), 24 draft (0.62 MB), **58 historical (1.44 MB)** | **Keep.** Records are the project's memory and are already out of the public mirror and out of `main.md`'s reading path. Text costs little in git; moving them would break links for little gain | — |
 | OPT-S9 | Git history | 10.52 MB packed | Largest deleted blob: a 1.48 MB SVG; ~20 versions of `package-lock.json` | **Do not rewrite history** — it forces every clone to re-sync for ~1–2 MB. Locally, `git gc` merges the 12 packs and 444 loose objects (safe, local only) | — |
 | OPT-S10 | Keep as is | — | `package-lock.json` (needed), `database/legacy_migrations/` (documented by RULE #0.7b), `.ratchet.json`'s `increases` log (the audit trail), load-bearing comments | Keep | — |
@@ -722,6 +722,7 @@ the unused images and templates (OPT-S1–S4); the sitemap pings (OPT-R18).
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); OPT-S7 marked done (`git ls-files scripts/__pycache__` is empty); the other rows' proposed files are proposals and were left as written | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-03 | claude (docs pass) | `wrangler.toml` `[observability.traces]`; `src/lib/supabase.ts` `createAdminClient`; `withTimeout` in `src/lib/gsc/client.ts` and `src/lib/pagespeed/client.ts`; `src/workers/scheduled-asset-cleanup.ts`; `src/workers/cf-entry.ts`; `src/lib/seo/pings.ts` | OPT-R2 marked done (`head_sampling_rate = 0.1` since 2026-10-04). Still open as written: R6 (no fetch timeout), R7 (the `AbortController` is never passed on), R9 (the payload `select`, its prefix name corrected), R17 (the static registry import), R18 (`pings.ts` is still there). Not re-checked: the other R items, Part B's counts, Part C's sizes |
 | 2026-11-08 | claude | `npm run knip` before and after the dead-code pass; a word search of `src/` and `test/` for each CSS class (scratch script, not committed) | OPT-D8 marked done in part, OPT-D39 and OPT-D41 done; `knip` now lists only the two kept cases. Not re-checked: the other OPT rows, Part B's counts |
 | 2026-10-30 | claude | `git status` (`BlogManager.tsx` removed with the old Blog Studio) | OPT-D42's `BlogManager` figure struck; the other figures not re-measured |

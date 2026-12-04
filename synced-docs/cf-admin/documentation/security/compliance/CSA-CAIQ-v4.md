@@ -3,7 +3,7 @@
 title: "CSA STAR Level 1 — CAIQ v4.0.3 (cf-admin-madagascar)"
 status: active
 audience: [technical, operator, owner]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code, config, mcp]
 owner: harshil
 related_docs: [ASVS-L2.md, SOC2-TSC-mapping.md, ../SECURITY.md]
@@ -206,7 +206,7 @@ CSA-canonical column headers.
 | # | Question | Ans | Evidence |
 |---|----------|-----|----------|
 | TVM-01 | Are vulnerabilities scanned? | Yes | Weekly `npm audit`, Supabase advisor MCP, `rules_check.py`. |
-| TVM-02 | Are patches applied timely? | Yes | `audit_gate.py` blocking before every push and in the weekly CI run; Dependabot monthly groups; 0 high/critical advisories and no exceptions on 2026-11-03 (`MAINTENANCE.md` DA-3). |
+| TVM-02 | Are patches applied timely? | Yes | `audit_gate.py` blocking before every push and in the weekly CI run; Dependabot monthly groups; 0 high/critical advisories and no exceptions on 2026-12-04, in the production and development trees (`MAINTENANCE.md` DA-6, DA-8). |
 | TVM-03 | Are pen tests performed? | No | Follow-up — external engagement not yet budgeted. |
 | TVM-04 | Are secure defaults used? | Yes | Fail-closed API deny; SameSite=Strict cookies; nonce-based CSP. |
 
@@ -273,3 +273,5 @@ The scope paragraph and **DSP-07/STA-01** no longer state RoPA's sub-processor c
 (nine on 2026-09-19, eleven on 2026-11-03), and the scope says cf-admin left Upstash.
 Not re-checked: every other row's answer, vendor reports, DPAs, GitHub repository
 settings and Cloudflare Access policy contents.
+
+*2026-12-04 pass.* 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); TVM-02 updated: no audit exceptions on 2026-12-04. Not re-checked: behaviour on the live site, live data and counts not tied to a path, symbol or address, and every row not named here.

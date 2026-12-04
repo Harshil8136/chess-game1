@@ -2,7 +2,7 @@
 title: "PostHog — PostHog's own tools in the portal"
 status: active
 audience: [owner, ai, technical, operator]
-last_verified: 2026-10-29
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -411,6 +411,7 @@ legend or table for every chart, and the player's library loaded only on Play.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-18 | §5's copies against `src/lib/posthog/cache.ts` (`kept`, `STALE_KEEP`), `board.ts`, `overview.ts` (`settled`), `src/pages/api/posthog/[part].ts` and `src/components/dashboard/posthog/shared.tsx` (`useRead`); the times quoted read live through the Sentry connector (`/api/posthog/overview` over 14 days: 960 requests, p50 143 ms, p95 9,064 ms) and PostHog's `query_log` through the PostHog connector (board p95 6.3 s and 26 million rows a look, paths p95 3.4 s); `test/posthog.test.ts` passes | The page in a phone browser; the board's own question, still one breakdown per list (MAINTENANCE LS-2); `last_verified` left as it was |
 | 2026-11-18 | §4's Overview row: the billing address in `src/lib/posthog/overview.ts` moved to `/api/billing/?organization_id=`, after the old one answered 404 in the Worker's logs; PostHog's API docs name the new one, with the same answer shape. A 402 (the Activity log check on the free plan) is now a setup answer in `refusal` (`src/lib/posthog/client.ts`), so the key check is kept an hour instead of re-asked every 20 seconds; `test/posthog.test.ts` passes | The new billing answer from the portal's own key; the rest of the document; `last_verified` left as it was |
 | 2026-11-03 | §3's loading paragraph against `src/components/dashboard/posthog/shared.tsx` (`useAddress`, `AddressProvider`), `frame.tsx` (`Loading`, `Pending`), the parts' call sites and `src/styles/pages/posthog.css`; `test/loading-screens-look.test.ts` and `test/posthog-lab-look.test.ts` pass | The rest of the document; the parts in a phone browser; `last_verified` left as it was |

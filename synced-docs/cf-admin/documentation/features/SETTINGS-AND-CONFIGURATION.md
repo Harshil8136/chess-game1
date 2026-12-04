@@ -2,7 +2,7 @@
 title: "Settings and Configuration"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-10-28
+last_verified: 2026-12-04
 verified_against: [code, local-test]
 owner: harshil
 related_code: [src/pages/dashboard/settings/index.astro, src/pages/dashboard/configuration.astro, src/lib/configuration.ts, src/pages/api/configuration.ts, src/pages/api/settings/user.ts, src/components/admin/configuration/ConfigurationPanel.tsx, src/components/admin/configuration/WebsiteLimits.tsx, src/components/admin/configuration/CloudflareSection.tsx, src/lib/control-plane/website-limits.ts, src/pages/api/configuration/limits.ts, src/pages/api/configuration/cloudflare.ts, src/components/admin/settings/UserSettingsPanel.tsx, src/components/admin/settings/OtherProfilesPanel.tsx, src/components/admin/settings/SettingsHeader.tsx, src/components/admin/settings/AccessPanel.tsx, src/components/admin/settings/AskForPermission.tsx, src/components/admin/settings/TestingPassPanel.tsx, src/pages/api/settings/testing-pass.ts, src/components/admin/settings/settingsView.ts, src/styles/pages/settings.css, src/styles/components/console.css, src/lib/access-center/your-access.ts, src/lib/access-center/your-consoles.ts, public/scripts/theme-init.js, migrations/0068_configuration_page.sql, migrations/0069_settings_cleanup.sql, migrations/0083_configuration_cloudflare.sql, src/components/admin/settings/ColourThemesPanel.tsx, src/pages/api/settings/themes.ts, src/lib/themes/shared.ts, migrations/0099_colour_themes.sql]
@@ -225,6 +225,7 @@ is named.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-08 | **Scope-limited to the new Colours bullet and the paragraph on `POST /api/settings/user`.** Against `ColourThemesPanel.tsx`, `index.astro`, `src/pages/api/settings/user.ts`, `src/pages/api/settings/themes.ts`, `src/lib/themes/` and migration `0099`; `test/theme-engine.test.ts`, `test/api-settings-user.test.ts` and `test/api-settings-themes.test.ts` pass | The other bullets and the Configuration section; the panel on a phone, which Harshil tests after the deploy |
 | 2026-10-28 | The Cloudflare section's sentence on Control Plane's two Cloudflare rows, against migration `0084` and the rows read back | The rest of the document; `last_verified` left as it was |
 | 2026-10-28 | **Scope-limited to the Configuration section** (the keys, the request limits, Cloudflare, the list of settings kept elsewhere) against `configuration.astro`, `WebsiteLimits.tsx`, `CloudflareSection.tsx`, `website-limits.ts`, `settings-routes.ts`, the two routes and `0083`; `cf-astro/src/lib/rate-limit.ts` (`RATE_LIMIT_BINDING_LIMITS`) and `cf-astro/src/lib/isr-cache-key.ts` (`pageCacheTag`) read on its main (53b1bd7); the `0083` row read back live (D1 connector); `test/configuration-limits-cloudflare.test.ts`, `test/overview.test.ts` and `test/action-keys-enforced.test.ts` pass | The Settings section; the Cloudflare reads against the live account; the page in a phone browser, which Harshil tests after the deploy |

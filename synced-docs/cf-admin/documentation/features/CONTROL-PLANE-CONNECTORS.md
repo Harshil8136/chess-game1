@@ -3,7 +3,7 @@
 title: "Service Control Plane — Connectors (Layer B)"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-28
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_code: [src/lib/control-plane/provider-result.ts, src/lib/control-plane/cloudflare-admin.ts, src/lib/control-plane/sentry-admin.ts, src/lib/control-plane/supabase-admin.ts, src/lib/control-plane/config-publisher.ts]
@@ -282,6 +282,7 @@ audit) rather than wiring the UI to anything MCP-side.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-28 | §3's link into SENTRY.md, whose sections after §9 moved down one when Releases and updates was added (§11 is now where each part reads from) | The rest of the document; `last_verified` left as it was |
 | 2026-10-28 | After Control Plane was retired: the files left in `src/lib/control-plane/` and who imports each connector (`grep -rln`); `sentry-admin.ts` now `getSentryUsage` and `getOrgIssues` only; `resolveToken(env)` still called 8 times in `cloudflare-admin.ts` (the §3.1 warning stands); `supabase-admin.ts` used only by System health's catalog; `posthog-admin.ts` and `preflight.ts` deleted; `src/lib/posthog/client.ts` reads `POSTHOG_PROJECT_ID`, else `PUBLIC_POSTHOG_PROJECT_ID`; `flushAstroConfigCache`'s callers (`settings-routes.ts`, `src/pages/api/configuration/limits.ts`) | The live secret list and token scopes (no connector used in this pass); provider API behaviour; §6 |
 | 2026-10-17 | The 11 files under `src/lib/control-plane/`: every exported function named in §2 and §3 and its API base; `errorStatus`, `httpError`, `networkError`; `resolveToken(env)` still called 8 times in `cloudflare-admin.ts` (the §3.1 warning stands); `resolveProjectId()` still falls back to the first listed project (the §3.3 warning stands); `tokenStatus()` (7 entries, label, purpose, presence); `flushAstroConfigCache` and its transport. No corrections needed | The live secret list and token scopes (no connector used in this pass); provider API behaviour; §6 |

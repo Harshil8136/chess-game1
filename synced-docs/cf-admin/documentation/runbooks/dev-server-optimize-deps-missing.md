@@ -3,7 +3,7 @@
 title: "Dev server: file missing from the optimize deps directory"
 status: active
 audience: [ai, technical, operator]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_docs: [ssr-silent-blank-screen.md, ../operations/DEV-TOOLS.md]
@@ -270,6 +270,7 @@ Two traps when verifying:
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | No other change. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-08 | Failure 5 against `astro/dist/core/sync/index.js` (`createTempViteServer`), `astro.config.ts` (`isSyncCommand`) and `.vite`/`.vite-check` timestamps around a live `npm run typecheck` beside a running dev server | Failure 5 added. Not re-checked: the other four failures |
 | 2026-11-03 | `astro.config.ts` (`optimizeDeps.exclude` only `@astrojs/cloudflare`, `ssr.optimizeDeps` with `noDiscovery: true` and `include` naming `lucide-preact`, `@astrojs/preact/server.js`, `astro/logger/console`, `astro/assets/services/noop`), `vitest.config.ts` `cacheDir`, the `predev` and `dev` scripts, `scripts/predev-guard.mjs`, `test/vite-optimize-deps-contract.test.ts`, Astro's `noDiscovery === false` branch in `astro/dist/vite-plugin-environment/index.js`; `grep -rln "lib/ratelimit" src/pages/api` (53) | Every configuration claim holds. One line added: Upstash left cf-admin on 2026-10-04 (`src/lib/ratelimit.ts`), the CommonJS rule stays. Not re-checked: the dev server itself (`npm run dev` not run in this pass) |
 | 2026-09-19 | `astro.config.ts` `ssr.optimizeDeps`, `vitest.config.ts` `cacheDir`, the `predev`/`dev` scripts and `test/vite-optimize-deps-contract.test.ts` re-checked; `grep -rln "lib/ratelimit" src/pages/api` | Every configuration claim still holds exactly as written. Two corrections: the blast-radius figure (28 → ~50 routes, now derived rather than stated) and a shell note on the POSIX-only verification block. **Not re-checked:** the dev-server behaviour itself — running `npm run dev` was out of scope for this pass |

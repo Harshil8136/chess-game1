@@ -2,7 +2,7 @@
 title: "Email Portal"
 status: active
 audience: [non-technical, ai, technical, operator, owner]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code:
@@ -554,9 +554,9 @@ demonstrated to a paying client.
 - **There is no orphan sweep for attachments.** *Corrected 2026-09-19 — this said
   the Sunday R2 cleanup "garbage-collects `email-attachments/` against
   `cms_content`, active drafts and the ledger".* It does the opposite:
-  `email-attachments/` is in `PROTECTED_PREFIXES` in
-  `src/workers/scheduled-asset-cleanup.ts` and is **always excluded** from
-  deletion, deliberately, because the DB reference queries may be incomplete if
+  the cleanup in `src/workers/scheduled-asset-cleanup.ts` lists only the
+  portal's photo folders (`DELETABLE_PREFIXES`, `src/lib/content/photos.ts`), so
+  `email-attachments/` is **always excluded** from deletion, deliberately, because the DB reference queries may be incomplete if
   Supabase is down. Orphaned attachment blobs therefore accumulate indefinitely.
   Tracked as **E-1** in `../MAINTENANCE.md` (private).
 - **Server errors reach Sentry via `@sentry/cloudflare`** (`withSentry` in
@@ -590,6 +590,7 @@ RULE #0.9 working as intended. Two standing items, both predating it:
 
 | Date | Checked by | Method | Result |
 |------------|-----------|-------------------------------|------------------------|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); the attachments note corrected: the cleanup's `PROTECTED_PREFIXES` became the `DELETABLE_PREFIXES` allow-list (`src/lib/content/photos.ts`) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-13 | claude | Re-read `engine.ts` `save_settings` | The engine settings are saved in one D1 batch (`PortalSettingsRepository.updateSettings`), all or none, and a failed save answers 500 instead of reporting success (record (private)). Nothing else re-checked |
 | 2026-10-17 | claude | Re-read against `send.ts` (suppression of To, Cc and Bcc; pipeline order), `engine.ts` (five actions), `src/lib/email/sender-identities.ts`, the `brevo_api_key` reads; live D1 (connector): `0061` applied 2026-10-01 02:53 UTC, `email_sender_identities` stored, the nine branding and limit keys still absent, `admin_email_templates` still read by nothing | Closed §0 and §3.3, which still read as open; §5 step 15 and §6 updated. Not re-checked: Supabase, Brevo plan prices, §7 to §9's figures |
 | 2026-10-15 | claude | §3.5 and §4 only, against `src/pages/api/emails/ai-generate.ts`, `templates.ts` and `test/action-keys-enforced.test.ts` | `#ai-generate` and `#templates` are now checked on the server; `#preview` stays screen-only by design; nothing else re-checked |

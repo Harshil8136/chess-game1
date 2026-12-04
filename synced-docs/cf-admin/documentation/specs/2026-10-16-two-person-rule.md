@@ -1,6 +1,6 @@
 ---
 title: "Two-person rule — design"
-status: active
+status: historical
 audience: [owner, ai, technical, operator]
 last_verified: 2026-10-16
 verified_against: [code]

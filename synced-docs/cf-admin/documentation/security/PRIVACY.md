@@ -3,7 +3,7 @@
 title: "Data Privacy Dashboard"
 status: active
 audience: [ai, technical]
-last_verified: 2026-11-03
+last_verified: 2026-12-04
 verified_against: [code]
 owner: harshil
 related_docs: [RoPA.md, SECURITY.md, ../architecture/plac-and-audit.md, ../features/USER-MANAGEMENT.md]
@@ -276,6 +276,7 @@ count in prose goes stale on the next commit.)*
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-03 | Every code path in the document resolves (50 checked); the `consent_records` access rules re-read on production Supabase: policies `Service role full access` (ALL, `service_role`) and `cf_astro_writer_insert` (INSERT, `cf_astro_writer`), row-level security on, no `anon` grant or policy, `authenticated` granted but without a policy (added to §RLS Policy); the metric cards' colours still come from `.consent-metric-card--{variant}` (`PrivacyMetrics.tsx`, `privacy-dashboard.css`), with no `colorVar` prop anywhere in `src/` | The dashboard's screens in a browser; the receipts query fan-out and cache figures in §3; the 10K-records-a-month scaling claim |
 | 2026-10-17 | §3's Delete paragraph against `src/pages/api/audit/delete.ts` (Owner, PLAC `#delete`, fresh sign-in, still no `auditLog()` naming the record) and `receipts.ts` (`requireAuth(context)` with no role, `METRICS_TTL_MS` 60 s) | The rest of §2–§4 |
 | 2026-10-16 | §1's new "Who opened them" bullet, against `src/pages/api/audit/enrich.ts`, `src/lib/audit-views.ts` and `test/sensitive-views.test.ts` | Everything else in this document |

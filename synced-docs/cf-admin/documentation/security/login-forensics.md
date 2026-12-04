@@ -3,7 +3,7 @@
 title: "Login Forensics — Security Audit Subsystem"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-16
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_docs: [SECURITY.md, RoPA.md, ../specs/2026-10-03-sign-in-alerts-v2-design.md, ../specs/2026-10-03-sign-in-alert-settings-design.md, ../architecture/plac-and-audit.md, ../features/USER-MANAGEMENT.md]
@@ -651,6 +651,7 @@ of the applied history.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-10-26 | claude, scope-limited to §7's template sentences and §8's XSS line, for the shared email layout: `renderAlertEmail`, `buildSecurityAlertHtml`, `sendAlertSettingsEmail` and `sendAlertTestEmail` in `src/lib/auth/security-logging.ts` against `src/lib/email/layout.ts`; `test/login-alerts.test.ts` and the other alert tests pass | The rest of §7; the rest of the document; how each mail app draws the email |
 | 2026-10-23 | claude, scope-limited to §7's without-Google row, for the per-way rules (evening): `src/lib/login-alerts/decide.ts` and `policy.ts` (`WAY_RULES`, `wayRule`); `test/login-alert-ways-in.test.ts` | The rest of the document |
 | 2026-10-23 | claude, scope-limited to §7's emergency-way-in row, for the alert policy's `normalWaysIn`: `src/lib/login-alerts/decide.ts` (`otherWayIn`) and `policy.ts`; `test/login-alert-ways-in.test.ts`. Live D1 (read only): 10 of the 12 alerts emailed since 2026-10-09 were GitHub sign-ins (`queued-method`) | The rest of the document |

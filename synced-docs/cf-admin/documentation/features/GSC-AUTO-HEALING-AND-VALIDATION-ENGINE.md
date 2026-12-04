@@ -2,7 +2,7 @@
 title: "GSC Validation Readiness Engine"
 status: active
 audience: [ai, technical, operator, owner]
-last_verified: 2026-10-17
+last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
 related_code: [src/lib/seo/validation-readiness.ts, src/lib/seo/discovery-inspector.ts, src/pages/api/seo/validation-readiness.ts, src/pages/api/seo/discovery-health.ts, src/components/admin/seo/DiscoveryCoveragePanel.tsx, src/components/dashboard/widgets/GscValidationWidget.tsx, src/pages/dashboard/seo/index.astro]
@@ -192,6 +192,7 @@ route map.*
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-10-26 | claude | §5 against `src/pages/dashboard/seo/index.astro` (the report mounted there) and `GscValidationWidget.tsx` (the badge still a literal), after the old Overview's files were removed | §5 rewritten; nothing else re-checked, `last_verified` left as it was |
 | 2026-10-17 | claude | Re-read against `src/lib/seo/validation-readiness.ts` (weights, 180-word line, the literals at the two placeholder categories), `validation-readiness.ts` route (`fresh`, no rate limit), `GscValidationWidget.tsx` and `ServiceStatusStrip.tsx` (the literal strings), `DashboardController.tsx` (KPI cards, tab labels); live `seo-validation-readiness-latest` row (D1 connector) | Matches; every defect in §3 and §5 is still in the code. Wording on the report's age updated |
 | 2026-09-19 | claude | Re-derived the whole document against the code and live D1 | Cron heartbeat, KPI card, `gsc` tab and §6 Vite guidance all found false and removed; two of five categories confirmed hard-coded; live cached readiness 76% (60/87 URLs thin), last written 2026-08-26 17:22 UTC |
