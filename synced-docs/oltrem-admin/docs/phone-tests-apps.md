@@ -192,6 +192,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1363 | API keys, Connect an AI app, Gemini | 3 steps, Address |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
 | P1365 | Connect an AI app, Gemini: press Copy and open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
+| P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve and the AI sends it again, the list shows 2 people |
 
 ### Automations as an integration hub, 3 December
 
