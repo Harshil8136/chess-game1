@@ -166,3 +166,4 @@ The records since 25 November:
 | [The API keys page: counts across the top](2026-12-04-api-keys-page.md) | count tiles, keys full width, AI card under them; P1363 |
 | [Connect an AI app and Allow an AI app: no wide empty bands](2026-12-04-ai-steps-side-by-side.md) | `Steps` `row`, a column a step from 56rem; the Allow page one centred column; CSS 219 KiB; P1374-P1375 |
 | [A key's head led by its app's logo; standard status words](2026-12-04-key-head-and-standard-words.md) | `AiAppLogo large`, key facts on tiles, Active/Pending/Healthy and the rest; P1378-P1379 |
+| [No flicker on a stuck tabs row or a fixed background; one word per state](2026-12-04-flicker-and-one-word-per-state.md) | solid sticky tabs, Aurora and Sunrise on a fixed layer, Enabled/Healthy/Succeeded everywhere; P1380-P1381 |

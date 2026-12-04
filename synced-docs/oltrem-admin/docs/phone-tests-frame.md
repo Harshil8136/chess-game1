@@ -105,3 +105,5 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 | P1375 | Allow an AI app (start a sign-in from Claude or Gemini), on a computer and the phone | One centred column: logo and question on top, the warning, Who is asking, What it may do, then Cancel and Allow side by side |
 | P1378 | Integrations, API keys, a key for an AI app, on a computer and the phone | The app's logo large before the key's name; Status (Active), Role, Last used and Made each on a coloured tile |
 | P1379 | Approvals, Time off, Apps, Jobs, Invoices, Quotes | Standard words: Pending, Healthy, Unreachable, Succeeded, Overdue, Idle, Unpaid, Awaiting response, Enabled or Disabled |
+| P1380 | Any page with tabs, dark, on a computer; then Look, Aurora | Scrolling past the tabs row, and scrolling with Aurora on: no flicker or flash |
+| P1381 | Automations, Jobs, Status, Email services, Approvals | One word per state: Enabled or Disabled, Healthy, Warning, Failing, Succeeded, Pending |
