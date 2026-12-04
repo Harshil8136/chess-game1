@@ -190,6 +190,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1323 | Say another model; Audit row | Changed: model |
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 | P1363 | API keys, Connect an AI app, Gemini | 3 steps, Address |
+| P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
 
 ### Automations as an integration hub, 3 December
 
