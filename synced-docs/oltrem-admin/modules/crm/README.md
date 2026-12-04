@@ -3,9 +3,9 @@
 The CRM: companies, contacts and deals, and the activities logged on them (notes, calls, meetings,
 emails, tasks), linked to each other. Deals move through the stages of a pipeline, each stage with
 its chance of winning, so a deal's amount is also shown weighted; a deal that sits in an open stage
-longer than its stage allows is stalled. Any object takes custom fields. This is phase 1 of the
-CRM plan (2026-12-04): the data core and the first pages; the record page's timeline, the board
-and the views come in the next phases.
+longer than its stage allows is stalled. Any object takes custom fields. Phases 1 and 2 of the
+CRM plan (2026-12-04): the data core, the lists, and each record's page with its timeline, files,
+followers and mentions; the board and the saved views come in the next phases.
 
 ## Using it
 
@@ -14,6 +14,8 @@ const crm = createCrm<Env>({
   index: iam.index,
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // crm.currency
+  bucket: (env) => env.FILES, // a record's files, under crm/
+  send: tell('crm', CRM_MESSAGE.id), // followers and mentions, by notification and email
   report: (error) => report(error, 'crm'),
 });
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
@@ -21,7 +23,8 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds one setting
 (`crm.currency`, default `USD`, set by the Owner; a deal keeps the currency it was made in), no
-binding, secret, variable or job.
+secret, variable or job. Files use the portal's one bucket (`FILES`); without `bucket` they are
+refused, without `send` nobody is told.
 
 Four capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (remove) and
@@ -49,6 +52,24 @@ Custom fields (up to 100 an object) take any kind of the shared field kinds in
 them). Values sit on the record as JSON; up to 8 fields an object are filterable, with an index
 row a value, filled from the existing records when a field becomes filterable.
 
+## Timeline, files, followers and mentions
+
+Each company, contact and deal keeps a timeline, newest first, 20 a page: made, fields changed
+(the standard ones with their old and new words, custom ones by name only), moved to a stage,
+linked and unlinked, an activity logged on it, a file attached. Removing an activity or a file
+takes its line; removing the record takes its timeline, files and followers.
+
+Files: pictures (PNG, JPEG, WebP, GIF), PDF, plain text and CSV (`FILE_TYPES`), 10 MB each and 50
+a record, kept in the bucket under `crm/<company>/<id>`. A download is always an attachment with
+a sandboxing policy and no type sniffing; only a picture may open in place (`?inline=1`).
+
+Following: whoever makes a record follows it; anyone who can read it may follow or stop. A
+change, a stage move, an activity or a file reaches each follower (never the person who did it)
+through `send`, so the portal's Notifications page and their own choice decide between a
+notification and an email. A note may mention up to 10 people of the company who can read the
+CRM (`GET /people`); they are told the same way. The message names the record and links to it,
+never the note's words.
+
 ## The pages
 
 | Path | Shows |
@@ -56,7 +77,12 @@ row a value, filled from the existing records when a field becomes filterable.
 | `/crm/deals` | With no pipeline, one press makes the common one. Then stage chips (and pipeline chips when there are more), search, **Add a deal**, the table: stage (stalled said), amount, company, close date, days in stage |
 | `/crm/contacts` | Lifecycle chips, search, **Add a contact**, the table: email, company, lifecycle stage |
 | `/crm/companies` | Search, **Add a company**, the table: domain, city |
-| `/crm/:object/:id` | The facts at the head; a deal's **Move to** a stage; the linked records by kind with **Unlink**; the activities; custom fields read only; **Change**, **Link a record**, **Log an activity**, **Remove** (confirmed) |
+| `/crm/:object/:id` | Three parts, side by side on a computer and one at a time by a row of chips on a phone (`?tab=`): **About** (the facts, a deal's **Move to**, custom fields, **Follow**), **Activity** (log a note, call, meeting, email or task with mentions; the timeline with **Show older**), **Related** (linked records as cards with what tells them apart, a deal's amount, **Unlink**; the files). **Change** (custom fields included), **Link a record**, **Attach a file**, **Remove** (confirmed) |
+| `/crm/fields` | Each object's custom fields by a row of chips; **Add a field** (name, kind, choices, the record it links to, needed, filterable); **Remove** (confirmed: it takes the values) |
+
+A record opened from a list opens in a panel beside it (the frame's `data-peek`), with previous
+and next; its forms post from the panel, and **Open as a page** leads to the full page (to attach
+a file). The add and change dialogs ask for the object's custom fields.
 
 The sidebar shows Deals, Contacts and Companies under Customers, as tabs of one Sales row.
 
@@ -67,23 +93,28 @@ All under `/api/crm`. Each object (`companies`, `contacts`, `deals`, `activities
 `value`, `sort`, `dir`, `limit`, `offset`), `GET`, `PATCH` and `DELETE /<object>/:id`, `POST
 /<object>/:id/links` and `DELETE /<object>/:id/links/:object/:to`. Pipelines: `GET` and `POST
 /pipelines`, `PATCH` and `DELETE /pipelines/:id`, `POST /pipelines/:id/stages`, `PATCH` and
-`DELETE /stages/:id`. Fields: `GET`, `POST`, `PATCH` and `DELETE /fields`.
+`DELETE /stages/:id`. Fields: `GET`, `POST`, `PATCH` and `DELETE /fields`. Companies, contacts and
+deals also have `GET /<object>/:id/timeline?offset=`, `PUT` and `DELETE /<object>/:id/follow`
+(body `{}`), and `PUT /<object>/:id/files?name=` (the bytes, their type as the content type);
+`GET /files/:id` (`?inline=1`), `DELETE /files/:id` and `GET /people` (who may be mentioned).
 
 Module parts: search (companies, contacts and deals), and the privacy answer (contacts by email).
 Every change is audited with ids and field keys only, never values: `crm.<object>-create`,
-`-update`, `-remove`, `crm.pipeline-*`, `crm.stage-*`, `crm.field-*`, `crm.link`, `crm.unlink`.
+`-update`, `-remove`, `crm.pipeline-*`, `crm.stage-*`, `crm.field-*`, `crm.link`, `crm.unlink`,
+`crm.follow`, `crm.unfollow`, `crm.file-add`, `crm.file-remove`.
 
 ## Tables and errors
 
 | Migration | Adds |
 |---|---|
 | `0114` | `crm_pipelines`, `crm_stages`, `crm_companies`, `crm_contacts`, `crm_deals`, `crm_activities`, `crm_links`, `crm_fields`, `crm_field_values` |
+| `0115` | `crm_timeline` (filled with the activities already linked), `crm_files`, `crm_follows` |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key).
 
-Not built yet: the custom field designer on a page (fields are made through the API in phase 1),
-the timeline and the board (phases 2 and 3), record access by owner and team (phase 5), import and
+Not built yet: email sync (an email on the timeline is one logged by hand), the board and saved
+views (phase 3), record access by owner and team (phase 5), import and
 duplicates (phase 6), undo and a bin, full-text search, links to the Records module's own lists.
 
 ## Tests
@@ -91,6 +122,8 @@ duplicates (phase 6), undo and a bin, full-text search, links to the Records mod
 | File | Covers |
 |---|---|
 | `test/crm.test.ts` | The manifest; pipelines and stages; companies and contacts checked, the domain link; deals placed, weighted, timed, stalled, won; links both ways and the primary; every custom field kind, the filterable index; lists searched, narrowed, sorted, paged; who may do what, the audit without values, the privacy answer |
-| `test/pages.test.ts` | The pages against the real API: the pipeline made in one press, a deal added, moved and logged on, a contact linked and unlinked, refused forms |
+| `test/timeline.test.ts` | The timeline's lines and words, paged; follow and unfollow; who is told of what, never the actor; mentions checked and told; files checked by type, size and right, downloaded safely, removed with their record |
+| `test/pages.test.ts` | The pages against the real API: the pipeline made in one press, a deal added, moved and logged on, a contact linked and unlinked, refused forms; a record's three parts and chips, the panel, follow, a mention, a file attached and removed, older events; custom fields added, filled, shown, changed, removed |
 
-The client template's screens test opens each list and a record within a page's 10 queries.
+The client template's screens test opens each list, a record and the fields page within a page's
+10 queries.

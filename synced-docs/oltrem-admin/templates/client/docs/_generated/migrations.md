@@ -118,6 +118,7 @@ before each deploy and records them in the `oltrem_migrations` table.
 | `0112_iam_api_key_seen.sql` | `@oltrem/iam` | `sha256-wu1cuAqDvmakYs7pk4BNWXtscYQLo6uloi5kfygLac0=` |
 | `0113_iam_api_key_mail.sql` | `@oltrem/iam` | `sha256-eqfLNJ7UQpAKAuFlOozeNUSBmvI/62yNOBiTxUfj0DM=` |
 | `0114_crm.sql` | `@oltrem/crm` | `sha256-FMI8wgolCeAOHhucFPm2DzvwxlWIWprTjgXPJ7wIlbA=` |
+| `0115_crm_timeline.sql` | `@oltrem/crm` | `sha256-RGx9XZ194TGQmFnDpmH8zVRnTlce9H+h0vRfHadwv5c=` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` | `sha256-CfXP4wNdiMgs31I0e+t723DpNjNZvJe+jUV9fulYpYA=` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` | `sha256-FFNWuD9hyyhaEEw6hDEuZ+k57wauc5IbaqNY6PVTp5g=` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` | `sha256-BCT8vtG7kEmrHTlsYgqyUv/cafoVLTrGWrX/hblgNG8=` |

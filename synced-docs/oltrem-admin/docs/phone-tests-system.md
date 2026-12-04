@@ -26,6 +26,17 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1394 | Sales, Companies, then Contacts | Add a company with a domain, then a contact whose email has that domain: the contact's page lists the company without picking it |
 | P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |
 
+From [record](../archive/records/2026-12-04-crm-record-page.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1396 | A deal's page on the phone | Chips About, Activity, Related; Activity is chosen; each chip shows its part alone |
+| P1397 | A deal's page on a computer | The three parts side by side, no chips; the timeline says who added the deal and when |
+| P1398 | Activity, log a call with a mention | It tops the timeline with "Mentioned" and the address; that person gets a notification |
+| P1399 | Attach a file (a photo or PDF) | "The file is attached."; it is listed under Files in Related and opens when tapped |
+| P1400 | Deals list, tap a deal's name | It opens in a panel from the side; the arrows go to the next deal; Open as a page works |
+| P1401 | Deals, Custom fields, Add a field (Choice) | It is listed; the deal's Change dialog asks for it; saved, it shows under More fields |
+
 From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |

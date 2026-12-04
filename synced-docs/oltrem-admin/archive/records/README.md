@@ -169,3 +169,4 @@ The records since 25 November:
 | [No flicker on a stuck tabs row or a fixed background; one word per state](2026-12-04-flicker-and-one-word-per-state.md) | solid sticky tabs, Aurora and Sunrise on a fixed layer, Enabled/Healthy/Succeeded everywhere; P1380-P1381 |
 | [CRM phase 0: room measured, a storage meter](2026-12-04-crm-phase-0-room.md) | startup 132 ms of 500, 454 idle job runs, size warning at 400 MB; P1390 |
 | [CRM phase 1: the data core and the first Sales pages](2026-12-04-crm-data-core.md) | `@oltrem/crm`, migration 0114, plane 34, errors 4300; Deals, Contacts, Companies; P1391-P1395 |
+| [CRM phase 2: the record page, its timeline, files, followers and custom fields](2026-12-04-crm-record-page.md) | Migration 0115; About, Activity, Related; side panel; `/crm/fields`; P1396-P1401 |
