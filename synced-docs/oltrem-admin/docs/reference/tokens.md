@@ -36,12 +36,12 @@ planned; Airtable, the Vendor's Airtable OAuth integration (airtable.com/create/
 
 ## BACKUP_PUBLIC_KEY
 
-planned; none: a key pair generated offline by the vendor, the client's Worker holds the public half; the private half stays offline with the vendor. Source: plan section 9.3.
+planned; none: a key pair the portal makes on Backups, Download the backup key, the portal keeps the public half; the Vendor gets the private half once, as a file. Source: plan section 9.3.
 
 - **May do:** none: a public encryption key; it can encrypt a copy and nothing else
 - **Used by:** the backup module, when it encrypts the nightly export
-- **Stored in:** a Worker secret (wrangler secret put)
-- **Rotation:** generate a new key pair offline, set the new public key, keep the old private key for the copies made under it
+- **Stored in:** oltrem_meta backup_public_key, or a Worker secret (which wins)
+- **Rotation:** a new pair; keep the old private key for the copies made under it
 - **Why:** A copy in storage must be useless without the offline key.
 
 ## CLOUDFLARE_ACCOUNT_ID
@@ -156,13 +156,13 @@ planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 
 ## OLTREM_FLEET_TOKEN
 
-planned; Cloudflare, the Vendor's own Cloudflare login (a user token), which is a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
+planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- **Used by:** oltrem fleet, the deploy command of the kit's one Workers Builds connection in the Vendor's account: finds every portal and releases each one (docs/reference/fleet.md)
+- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
+- **Used by:** oltrem fleet, the deploy command of the kit's Workers Builds connection: releases every portal (docs/reference/fleet.md); and installs the first portal of an account named in OLTREM_FLEET_NEW
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
-- **Rotation:** make a new token with the same permissions in the Vendor's profile, replace the build secret, delete the old token; yearly, or at once if exposed
-- **Why:** The owner chose that every push to the kit updates every client's portal. Cloudflare's builder connects to the kit repository from one account only, so one key reaches the clients' accounts from there. It replaces the client repositories' CLOUDFLARE_API_TOKEN for portals the fleet updates.
+- **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
+- **Why:** Every push to the kit updates every portal (the owner's choice); Cloudflare's builder connects from one account only, so one key reaches the clients' accounts. It replaces CLOUDFLARE_API_TOKEN for portals the fleet updates.
 
 ## PERSONAL_PAT
 

@@ -2,7 +2,7 @@
 title: "@oltrem/backup: using it, a run, routes, health, the drill"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-04
 sources: [modules/backup/src/backup.ts, cloudflare.ts]
 ---
 
@@ -26,7 +26,10 @@ const backup = createBackup<Env>({
       databaseId: config.get<string>('backup.database_id'),
     };
   },
+  // May be async: the client template reads the key the portal made from oltrem_meta (2026-12-04).
   secrets: (env) => ({ opsToken: env.KIT_OPS_TOKEN, publicKey: env.BACKUP_PUBLIC_KEY }),
+  // Where POST /key keeps the public half it makes; without it the route is not offered.
+  keyStore: { put: (env, publicKey) => saveBackupKey(env, publicKey) },
   // What a run copies when it was not told: the two settings below, read by the client.
   choice: async (env) => {
     const config = await settingsFor(env);
@@ -107,6 +110,7 @@ Under `/api/backup`.
 | `GET /status` | `backup.read` | `ready` and what is missing, nightly on and its schedule, `choice`, the run now |
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |
+| `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now, for `wrangler d1 time-travel restore` |
 
 Home's card (a module part) says how long ago the newest copy started and how it ended, or a quiet

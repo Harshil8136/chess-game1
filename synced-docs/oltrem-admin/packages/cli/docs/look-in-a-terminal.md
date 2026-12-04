@@ -2,7 +2,7 @@
 title: "@oltrem/cli: the look in a terminal, manifest check, migrations"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-04
 sources: [packages/cli/look/index.js, packages/cli/src/manifest.ts, manifest-check.ts, migrations.ts]
 ---
 
@@ -56,6 +56,9 @@ It refuses:
 - a Secrets Store binding other than `<NAME>_STORE` for a listed secret `NAME`: that one stands in
   for the secret, which may then be missing from `secrets.required` (the master key, `KEK_STORE`,
   2026-11-27), and `env.<NAME>_STORE` counts as listed;
+- an `optionalSecrets` name that is also in `secrets` or in `secrets.required`: an optional secret
+  (2026-12-04, the backup key the portal can keep in its database) may be set on the Worker and
+  read as `env.NAME`, but a deploy goes on without it, and it counts against the secret cap;
 - named environments (`env`), and a `wrangler.toml`;
 - an `env.NAME` or `env['NAME']` in the code the manifest does not list. The scan is textual and
   skips `process.env`, `import.meta.env`, tests, `*.d.ts`, `node_modules`, `dist`, `.wrangler`; a
@@ -74,7 +77,8 @@ It refuses:
   "durableObjectClasses": [],
   "crons": ["* * * * *"],
   "vars": ["CLIENT_ID", "PUBLIC_HOST", "ENVIRONMENT"],
-  "secrets": ["ACCESS_AUD", "BACKUP_PUBLIC_KEY", "KEK", "KIT_OPS_TOKEN"],
+  "secrets": ["ACCESS_AUD", "KEK", "KIT_OPS_TOKEN"],
+  "optionalSecrets": ["BACKUP_PUBLIC_KEY"],
   "exceptions": []
 }
 ```

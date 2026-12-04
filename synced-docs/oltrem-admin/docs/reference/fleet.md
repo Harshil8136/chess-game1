@@ -2,8 +2,8 @@
 title: "The fleet: every push to the kit updates every client's portal"
 status: living
 owner: vendor
-last_verified: 2026-11-26
-sources: [packages/cli/src/fleet.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choice of 2026-11-11]
+last_verified: 2026-12-04
+sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11 and 2026-12-04]
 ---
 
 # The fleet
@@ -21,6 +21,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 
 ## What one run does
 
+0. **Installs a new client's first portal** when `OLTREM_FLEET_NEW` names its account (below).
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
    `CLIENT_ID` `<worker>`. Anything else is left alone.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
@@ -53,6 +54,27 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 to return. A repository with modules of its own records them as `ownModules` with `autoUpdate` false,
 since the fleet does not build them; it stays on `npm run deploy` from its repository.
 
+## A new client (2026-12-04)
+
+A new client needs no command line. The Vendor joins the client's account (setup step 1), adds the
+account to the fleet key's Account Resources, and adds a line to the build variable
+`OLTREM_FLEET_NEW`, one per client: `account id | client name | Vendor email`. The next run (Retry
+in Deployments, or any push) installs the portal as `npm run deploy` would: its workers.dev address
+(the account's workers.dev name made when it has none), the master key in Secrets Store, the
+portal's own key (D1 Write, Account Analytics Read) made by the fleet key in the client's account,
+the database and its migrations, the deploy and health check, the Vendor's email, alerts to it,
+the backup's settings and the Access door for the Vendor's email. Each step looks first, so a run
+that stopped carries on; once the portal exists, the line only keeps its door, and the release
+updates it like any other. An account not named there is never given a portal.
+
+- **The client's account needs a card on file**: R2 (the portal's files) and Zero Trust (its door)
+  stay off on an account without one, even on the free plans. The run names the one that is off.
+- **The backup key is the Vendor's**: after the first sign-in, Backups, Download the backup key.
+  The portal keeps only the public half; the file is the only way to open a copy, so no private key
+  passes through a build.
+- **One Builds connection only**: the kit is never connected to Workers Builds inside a client's
+  account (its default deploy fails with `wrangler: not found`); the fleet reaches it from here.
+
 ## The one-time setup
 
 Nothing is written in a repository; the key lives only in Cloudflare's build secrets.
@@ -67,6 +89,9 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
      binds a portal's master key once `npm run deploy` has moved it there; a key
      without it can still read nothing there, so such a portal's release is refused by wrangler,
      never run without its key. An existing key gets it by Edit on the token: its value stays.
+   - Account, for new clients (2026-12-04): Account API Tokens Edit (the portal's own key),
+     Access: Apps and Policies Edit and Access: Organizations, Identity Providers, and Groups Edit
+     (the door).
    - Zone: Workers Routes Edit, Zone WAF Edit.
    - User: Memberships Read, User Details Read.
    - Account Resources: the accounts with portals, or All (the fleet acts only on portals and
@@ -81,15 +106,16 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
 5. **Try it**: Deployments, Retry; the log lists every portal. `npm run oltrem -- fleet --check` with
    the key set says the same from a computer, changing nothing.
 
-**The key** can deploy Workers, change their databases, storage and queues and a zone's rate-limit
-rule, and nothing else (not members, billing, DNS or Access). Rotate it yearly, or at once if seen:
+**The key** can deploy Workers, change their databases, storage and queues, a zone's rate-limit
+rule, Access apps and account-owned keys, and nothing else (not members, billing or DNS). Rotate it yearly, or at once if seen:
 a new key with the same permissions, replace the secret, delete the old one. Its row is in the
 [token registry](tokens.md).
 
 ## Not done yet
 
-- **The door**: an update keeps the portal's Access (the key cannot change it); a door change needs
-  `npm run deploy`, so nothing the screens need signed in may sit on a path an older door opened.
+- **The door**: an update keeps an existing portal's Access; only a portal named in
+  `OLTREM_FLEET_NEW` has its door kept by the fleet. Elsewhere a door change needs `npm run deploy`,
+  so nothing the screens need signed in may sit on a path an older door opened.
 - **Client modules**: built only by the client's own `npm run deploy` (above).
 
-Tested with stand-ins in `packages/cli/test/fleet.test.ts`.
+Tested with stand-ins in `packages/cli/test/fleet.test.ts` and `fleet-install.test.ts`.

@@ -134,6 +134,13 @@ From [record](../archive/records/2026-11-24-backup-second-copy.md):
 |---|---|---|
 | P652 | As an Owner with a bucket joined under Files, Storage: Backups, A second copy outside Cloudflare, pick it, Save, then Back up now | Saved; once the run ends, its row under Runs says a second copy was kept at that bucket and checked by size |
 
+From [record](../archive/records/2026-12-04-fleet-installs-new-clients.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
+| P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |
+
 From [record](../archive/records/2026-11-24-audit-log-colour.md):
 
 | # | Open | You should see |

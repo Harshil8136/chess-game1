@@ -2,8 +2,8 @@
 title: "@oltrem/cli: the client checks, release, fleet, live and operate"
 status: living
 owner: vendor
-last_verified: 2026-11-26
-sources: [packages/cli/src/checks.ts, client-modules.ts, client-secrets.ts, upgrade.ts, release.ts, fleet.ts, choices.ts, live.ts, operations.ts]
+last_verified: 2026-12-04
+sources: [packages/cli/src/checks.ts, client-modules.ts, client-secrets.ts, upgrade.ts, release.ts, fleet.ts, fleet-install.ts, choices.ts, live.ts, operations.ts]
 ---
 
 # @oltrem/cli: the client checks, release, fleet, live and operate
@@ -52,6 +52,12 @@ The deploy command of the kit's one Workers Builds connection ([the
 fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FLEET_TOKEN` (or
 `CLOUDFLARE_API_TOKEN`).
 
+0. **New portals** (`src/fleet-install.ts`, 2026-12-04): each line of `OLTREM_FLEET_NEW`
+   (`account id | client name | Vendor email`) whose account has no portal gets one, as
+   `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
+   key made by the fleet key, database, migrations, deploy with its secrets, Vendor, alerts,
+   backup settings and the door. Each step looks first; an installed portal only has its door kept.
+   A line that does not read turns the run red.
 1. **Find the portals:** in every account the key opens, a D1 database `<worker>-db` whose Worker
    has `CLIENT_ID` `<worker>`.
 2. **Read the choices** (`src/choices.ts`): the `build_choices` row of `oltrem_meta`, written by

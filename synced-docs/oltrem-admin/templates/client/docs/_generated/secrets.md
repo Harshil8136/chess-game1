@@ -9,8 +9,8 @@ source: `src/index.ts` and the manifests of the modules it mounts
 > Written by `oltrem docs` from the files named above; never edited by hand. `oltrem docs --check` in verify refuses a stale copy.
 
 Every Worker secret the mounted modules need: what it is for, how to make it, test it, rotate
-it and live without it. `secrets.required` in the Worker configuration lists exactly
-these names, so wrangler refuses a deploy with one missing; `oltrem doctor` (CF-SEC-02)
+it and live without it. `secrets.required` in the Worker configuration lists these
+names (an optional one may be left out), so wrangler refuses a deploy with one missing; `oltrem doctor` (CF-SEC-02)
 checks the two agree. A provider's own key is not here: it is pasted on the portal, stored
 sealed, and its recipe is on the provider's definition.
 
@@ -33,11 +33,12 @@ sealed, and its recipe is on the provider's definition.
 |---|---|
 | Needed by | `backup` |
 | Purpose | The age public key every backup copy is encrypted to. Only its private half, kept offline by the vendor, opens a copy, so a copy in the bucket is useless to anyone else. |
-| Create | On your own computer, with the free age tool: age-keygen -o oltrem-backup-key.txt. Keep that file offline, in the vendor's password manager and one more safe place: without it no copy can ever be opened. The command prints the public key, a line starting age1. Run npx wrangler secret put BACKUP_PUBLIC_KEY and paste that line. |
+| Create | On the Backups page, the Vendor presses Download the backup key: the portal makes the pair, keeps only the public half and gives the private half once, as a file. Keep that file offline, in the vendor's password manager and one more safe place: without it no copy can ever be opened. Or, on your own computer, with the free age tool: age-keygen -o oltrem-backup-key.txt prints the public key (a line starting age1); run npx wrangler secret put BACKUP_PUBLIC_KEY and paste that line. The Worker secret, when set, comes first. |
 | Scopes | none: the kit makes it |
 | Test | Make a backup by hand, download the copy with npx wrangler r2 object get <bucket>/<key> --remote --file copy.sql.age, then run age -d -i oltrem-backup-key.txt copy.sql.age: the SQL comes out. The monthly restore drill does the same. |
 | Rotate | Make a new pair the same way and set the new public key. Keep every old private key for as long as copies made under it are kept. Rotate when the private key may have been seen. |
 | Without it | No copy is made, since an unencrypted copy is never written: each run is recorded as failed with KIT-E-1601, or KIT-E-1307 when the key is not an age1 public key. |
+| Required | no: the portal keeps it elsewhere too, so a deploy goes on without it |
 
 ## `KEK`
 

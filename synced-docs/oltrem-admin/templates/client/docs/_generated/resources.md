@@ -27,6 +27,6 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | Durable Object classes | none |
 | Crons | `* * * * *` |
 | Vars | `CLIENT_ID`, `ENVIRONMENT`, `PUBLIC_HOST` |
-| Secrets (by name) | `ACCESS_AUD`, `BACKUP_PUBLIC_KEY`, `KEK`, `KIT_OPS_TOKEN` |
+| Secrets (by name) | `ACCESS_AUD`, `KEK`, `KIT_OPS_TOKEN` |
 
 No exception to the caps.

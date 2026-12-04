@@ -2,7 +2,7 @@
 title: "@oltrem/backup: settings and secrets, the table, error codes, tests"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-04
 sources: [modules/backup/src/backup.ts, errors.ts, migrations]
 ---
 
@@ -20,7 +20,7 @@ sources: [modules/backup/src/backup.ts, errors.ts, migrations]
 | `backup.copy_files` | setting, system layer, owner | whether a run copies the files when it is not told; off |
 | `backup.outside_store` | setting, system layer, owner | the storage connection a second copy of each database copy goes to; empty for none |
 | `KIT_OPS_TOKEN` | Worker secret | an account token with two permissions, Account, D1, Edit for the export and Account, Account Analytics, Read for Status's budgets: the only Cloudflare token inside the Worker; its recipe is `@oltrem/core-health`'s |
-| `BACKUP_PUBLIC_KEY` | Worker secret | the age public key every copy is encrypted to; its private half stays offline with the vendor |
+| `BACKUP_PUBLIC_KEY` | Worker secret, optional | the age public key every copy is encrypted to; its private half stays offline with the vendor. Since 2026-12-04 the portal makes the pair itself when the Vendor presses Download the backup key (`POST /key`), keeps the public half in its database (the client's `keyStore`), and gives the private half once, as a file; a Worker secret of this name wins when set |
 
 The two settings exist only once the account and the database do: `oltrem backup setup`, run
 once after the first deploy, writes them, puts a bucket lock on `backups/` (no copy can be
@@ -48,6 +48,8 @@ age -d -i oltrem-backup-key.txt copy.sql.age > copy.sql
 | `KIT-E-1604` | `COPY_FAILED` | 502 | the dump could not be downloaded or stored |
 | `KIT-E-1605` | `NOT_VERIFIED` | 502 | a stored copy did not have the size or checksum the run sent |
 | `KIT-E-1606` | `NOTHING_CHOSEN` | 422 | a backup was asked for with neither the database nor the files ticked |
+| `KIT-E-1607` | `KEY_EXISTS` | 409 | the backup key was asked for once one is set: a second would leave the copies made so far unopenable with the new file |
+| `KIT-E-1608` | `KEY_VENDOR_ONLY` | 403 | someone other than a Vendor asked for the backup key |
 
 A public key that is not an `age1` recipient is `KIT-E-1307` (`@oltrem/core-crypto`).
 
