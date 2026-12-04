@@ -55,7 +55,7 @@ deletes and aborted uploads are free). A budget that pauses stops every job but 
 |---|---|---|---|
 | `d1.rows_read` | 5,000,000 | 70% | Yes |
 | `d1.rows_written` | 100,000 | 70% | Yes |
-| `d1.size` | 500 MB | 60% | Yes |
+| `d1.size` | 500 MB | 80% (400 MB, where a client moves up; the meter on Status) | Yes |
 | `kv.writes` | 1,000 | 70% | Yes |
 | `queues.operations` | 10,000 | 70% | Yes |
 | `workers.requests` | 100,000 | 70% | Yes |

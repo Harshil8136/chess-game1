@@ -16,6 +16,12 @@ Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
+From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1390 | Admin, System, Status | A Storage box above the budgets: a bar and "N MB of 500.0 MB used, … left", with "A warning shows at 80% of the room." |
+
 From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 
 | # | Open | You should see |
