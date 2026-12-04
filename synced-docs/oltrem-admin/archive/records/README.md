@@ -159,3 +159,4 @@ The records since 25 November:
 | [One field check, one who-else-decides, old phone tests archived](2026-12-03-shared-checks.md) | `core-module/fields`, `someoneElseDecides`; `archive/phone-tests/` |
 | [Quote and invoice lines shared; three silent failures made loud](2026-12-03-priced-lines-and-louder-failures.md) | `pricedLines`, `PriceLines`; alerts, backup, providers |
 | [One sign-in renewal, one key box, one field designer, one link look](2026-12-03-shared-integration-code.md) | `renewSignIn`, `envelopeOnce`, `companyOf`, `TextLink`; P1340–P1341 |
+| [No row of its own for one small button](2026-12-04-no-row-for-one-button.md) | record commands on the title's line, head buttons wrap; P1353–P1356 |

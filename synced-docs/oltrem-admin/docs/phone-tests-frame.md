@@ -65,3 +65,12 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1350 | A piece of equipment, then an announcement | Hand it over or Mark as read beside the name; tiles for who holds it or who posted it |
 | P1351 | Email, then More, Templates, on a computer | New template at the right end of the Compose, Sent, Drafts line; the chips under it all visible |
 | P1352 | Settings, then Features | Chips read Changed 0, On 33, Off 0 |
+
+From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1353 | Integrations, API keys, a key, Permissions, on the phone | Pause, Rotate, Change role, Revoke wrap inside the card; the page never slides sideways |
+| P1354 | A task on a computer | History, Change it, Remove it, Mark done on the title's line; no row under the card |
+| P1355 | Scheduled jobs, a job | Run now and Pause beside History; the top card holds only its state and why |
+| P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside the Sign-ins heading; Add the comment as wide as its words |
