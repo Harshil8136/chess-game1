@@ -168,3 +168,4 @@ The records since 25 November:
 | [A key's head led by its app's logo; standard status words](2026-12-04-key-head-and-standard-words.md) | `AiAppLogo large`, key facts on tiles, Active/Pending/Healthy and the rest; P1378-P1379 |
 | [No flicker on a stuck tabs row or a fixed background; one word per state](2026-12-04-flicker-and-one-word-per-state.md) | solid sticky tabs, Aurora and Sunrise on a fixed layer, Enabled/Healthy/Succeeded everywhere; P1380-P1381 |
 | [CRM phase 0: room measured, a storage meter](2026-12-04-crm-phase-0-room.md) | startup 132 ms of 500, 454 idle job runs, size warning at 400 MB; P1390 |
+| [CRM phase 1: the data core and the first Sales pages](2026-12-04-crm-data-core.md) | `@oltrem/crm`, migration 0114, plane 34, errors 4300; Deals, Contacts, Companies; P1391-P1395 |

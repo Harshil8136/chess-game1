@@ -16,6 +16,16 @@ Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
+From [record](../archive/records/2026-12-04-crm-data-core.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1391 | Customers, Sales (Deals) | "Make the sales pipeline first" with one button; pressing it shows stage chips Lead to Lost and "The sales pipeline is made" |
+| P1392 | Deals, Add a deal | A dialog with name, amount in USD, close date, stage (with its %) and company; saving opens the deal's page with "Added." |
+| P1393 | A deal's page | Move to Proposal: "Moved to the new stage."; Log an activity (a call): it shows under What happened |
+| P1394 | Sales, Companies, then Contacts | Add a company with a domain, then a contact whose email has that domain: the contact's page lists the company without picking it |
+| P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |
+
 From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |
