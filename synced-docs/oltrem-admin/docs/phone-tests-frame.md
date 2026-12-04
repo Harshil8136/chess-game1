@@ -74,3 +74,11 @@ From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
 | P1354 | A task on a computer | History, Change it, Remove it, Mark done on the title's line; no row under the card |
 | P1355 | Scheduled jobs, a job | Run now and Pause beside History; the top card holds only its state and why |
 | P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside the Sign-ins heading; Add the comment as wide as its words |
+
+From [record](../archive/records/2026-12-04-record-card-on-a-phone.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1357 | Integrations, API keys, a key, History, on the phone | Pause, Rotate, Change role, Revoke in two even columns; Made across the card's width, centred |
+| P1358 | The same key's History | 30 small stubs along the base, the busy days as bars |
+| P1359 | A customer on the phone | Status and Last signed in side by side; Email and Added each on a row of their own |
