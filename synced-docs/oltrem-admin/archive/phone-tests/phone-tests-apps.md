@@ -14,3 +14,14 @@ From [record](../records/2026-11-26-analytics-sign-in.md):
 | P936 | Continue with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
 | P937 | A signed-in connection's page | "Reconnect" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
 | P938 | Remove the portal's access in PostHog; a day later, Home | Needs you: "PostHog stopped answering", opening Continue with PostHog; signing in clears it |
+
+### AI apps sign in without a key, 2 December (older rows)
+
+From [record](../records/2026-12-02-ai-apps-sign-in.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1283 | Tick Manage people; Claude invites; untick | Invited; locked |
+| P1295 | Key Permissions: tick Manage people; Change | Unlocked; small tiles |
+| P1310 | Claude: test a template | test_template |
+| P1311 | Add a task; ask Claude what changed | The task, once |

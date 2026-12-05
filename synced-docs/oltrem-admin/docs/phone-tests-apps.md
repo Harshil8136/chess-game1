@@ -97,22 +97,20 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1277 | Ask Claude to invite a customer | Asks first |
 | P1281 | Claude reads an email; Stop all AI | a•••@…; refused |
 | P1282 | Claude edits a template; Approve | Waits; done once |
-| P1283 | Tick Manage people; Claude invites; untick | Invited; locked |
-| P1295 | Key Permissions: tick Manage people; Change | Unlocked; small tiles |
-| P1310 | Claude: test a template | test_template |
-| P1311 | Add a task; ask Claude what changed | The task, once |
 | P1320 | New key from Claude; its Audit row | App, model, Connection |
 | P1321 | Same key from ChatGPT | Paused; Needs you |
 | P1323 | Say another model; Audit row | Changed: model |
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
-| P1363 | API keys, Connect an AI app, Gemini | 3 steps, Address |
+| P1363 | API keys, Connect an AI app: tap Gemini, then Grok | A window each; the page never moves |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
-| P1365 | Connect an AI app, Gemini: press Copy and open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
+| P1365 | Connect an AI app, Gemini: press Open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
 | P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve the list shows 2 people |
 | P1368 | In Claude: "email a@example.com hello"; Approve it under Approvals; ask Claude to send it again | Sent shows it once, right after Approve |
 | P1369 | API keys, Claude's key, Limits | Email: 200 people a send, 5 sends a day, made today |
 | P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
-| P1371 | Connect an AI app, Gemini: Copy and open, paste in Gemini, Allow | Gemini's devmode page opens; after Allow you land back in Gemini, connected, no red notice |
+| P1371 | Connect an AI app, Gemini: Open Gemini, paste, Allow | Gemini's devmode page opens; after Allow you land back in Gemini, connected, no red notice |
+| P1524 | Connect an AI app with Claude connected | Claude's tile: 1 connected |
+| P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December
