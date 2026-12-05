@@ -170,4 +170,5 @@ The records since 25 November:
 | [CRM phase 0: room measured, a storage meter](2026-12-04-crm-phase-0-room.md) | startup 132 ms of 500, 454 idle job runs, size warning at 400 MB; P1390 |
 | [CRM phase 1: the data core and the first Sales pages](2026-12-04-crm-data-core.md) | `@oltrem/crm`, migration 0114, plane 34, errors 4300; Deals, Contacts, Companies; P1391-P1395 |
 | [CRM phase 2: the record page, its timeline, files, followers and custom fields](2026-12-04-crm-record-page.md) | Migration 0115; About, Activity, Related; side panel; `/crm/fields`; P1396-P1401 |
+| [CRM phase 3: views, filters, the deal board, bulk changes and the calendar](2026-12-05-crm-views-board.md) | Board with Move to and drag, views, filters, columns, bulk with Undo, calendar; `ctx.all`; P1410-P1416 |
 | [The fleet installs a new client's first portal; the backup key made on the portal](2026-12-04-fleet-installs-new-clients.md) | `OLTREM_FLEET_NEW`, the fleet key's three new rights, `POST /api/backup/key`, `optionalSecrets`; P1405-P1406 |

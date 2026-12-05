@@ -33,6 +33,10 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   rem, full screen on a phone, its own 20 px gutter, tabs pinned at its top). The open row is
   marked (`data-peeked`); `data-peek-step="-1"`/`"1"` buttons and the keys K and J step through
   the list. Without the script every link opens the record's page. Used by Scheduled jobs.
+- **Drag to move** (frame script, 2026-12-05): an element `data-drag="<form id>"` dropped on
+  another `[data-drop="<value>"]` puts that value in the form's `[data-drop-into]` input and sends
+  the form; the lane under it is marked `data-drop-over`. Without a mouse or the script, the
+  page's own buttons do the same. Used by the CRM's deal board.
 - **A time that counts down** (frame script): `data-count-to="<ISO time>"` is rewritten each
   second ("in 4 min 12 s", "Due now"); `data-count="tick"` rolls on to the next minute. The server
   writes the first value. Used by Scheduled jobs.

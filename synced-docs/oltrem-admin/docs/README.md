@@ -53,7 +53,8 @@ redacted: all of it is written as if public (R-04).
 [Email and Mail](phone-tests-email.md), [Users and access](phone-tests-users.md),
 [Connected data](phone-tests-data.md), [Apps](phone-tests-apps.md),
 [Home and the frame](phone-tests-frame.md), [Files](phone-tests-files.md),
-[Reports](phone-tests-reports.md), [Backups and Status](phone-tests-system.md), and
+[Reports](phone-tests-reports.md), [Backups and Status](phone-tests-system.md),
+[the CRM](phone-tests-crm.md), and
 [the flows fixed on 15 November](phone-tests-flows.md).
 
 **Packages**, each README beside its code: [core-module](../packages/core-module/README.md) (the
