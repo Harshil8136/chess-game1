@@ -273,3 +273,11 @@ From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 |---|---|---|
 | P1450 | A role, then the Owner role, on a phone and a computer | Beside Permissions and Modules a third tile, Held by, with the count ("Nobody yet" when none), on every view |
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
+
+From [record](../archive/records/2026-12-05-greyed-out-roles.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1483 | New role, Viewer, with a Deny of your own | "Left out what you can’t give"; that box greyed, "Denied to you" |
+| P1484 | Invite, then a user's Permissions | The role carrying it greyed, who to ask; no Allow or Deny on it |
+| P1485 | New key when every role carries it | "No role you can give a key", Make a Viewer role |
