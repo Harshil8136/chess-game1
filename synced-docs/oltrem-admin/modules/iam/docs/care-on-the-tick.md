@@ -95,6 +95,12 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
 - **Mail limits** (`0113`, `mail` JSON): people a send (`KEY_MAIL_PEOPLE`) and sends a day
   (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
   guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
+- **Guards** (`0120`, `guard` JSON, 2026-12-05): `askFirst` refuses any change but an approved
+  run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
+  `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
+  `daily`. A key tightens guards, never loosens them. An AI app's change to `MCP_MONEY_CHANGES`
+  needs a yes. `keys.care` in `iam.tidy` pauses sign-ins unused `KEY_SIGN_IN_IDLE_DAYS`
+  (`iam.key-idle-paused`) and emails `daily` keys' makers the day's changes.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off

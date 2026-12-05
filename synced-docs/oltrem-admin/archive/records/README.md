@@ -174,3 +174,4 @@ The records since 25 November:
 | [The fleet installs a new client's first portal; the backup key made on the portal](2026-12-04-fleet-installs-new-clients.md) | `OLTREM_FLEET_NEW`, the fleet key's three new rights, `POST /api/backup/key`, `optionalSecrets`; P1405-P1406 |
 | [The free plan's daily allowances: fewer rows read and written](2026-12-05-free-plan-resource-cut.md) | live costs measured; migrations 0116-0117; switched-off jobs parked; Reports counts every 15 min; P1420-P1421 |
 | [Clients get kit updates once a day; the test portal on every push](2026-12-05-clients-once-a-day.md) | `fleet_released_at`, 20 hours, `[release now]`; build minutes last past 20 clients |
+| [API keys get safety guards](2026-12-05-ai-key-guards.md) | `guard` column (0120): ask first, no downloads, records a day, daily email; money asks; idle sign-ins pause; P1425-P1429 |

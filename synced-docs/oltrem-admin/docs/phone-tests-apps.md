@@ -177,3 +177,8 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |
 | P1423 | API keys, Connect an AI app, Gemini: sign in with a second Google account, Allow | The Allow page says you already have a sign-in; after Allow the list shows Gemini and Gemini 2, both used, each with its own history |
 | P1424 | API keys list | No big tiles: one row of chips (All, Active, Paused, Expiring soon, Never used, Open to AI, Revoked) with counts, only those above 0; each filters the list |
+| P1425 | A key's page, Change: tick Ask before every change, Save; ask its AI app to add a task | It says the change waits under Approvals; approving it there adds the task |
+| P1426 | Ask an AI app to change an invoice, quote or expense | It waits under Approvals, even with Read and change |
+| P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
+| P1428 | Block downloads; ask the AI for a CSV export | Refused: this key may not download files |
+| P1429 | Email me what it did; the AI changes something | The next day, one email listing its changes |
