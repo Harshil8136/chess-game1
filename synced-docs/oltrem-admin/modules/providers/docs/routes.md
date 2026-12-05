@@ -40,7 +40,8 @@ is `KIT-E-1403` naming it.
 `renewSignIn({ url, form, waitMs, fetch })` posts the refresh token to a service or the connect
 relay and reads either's names for the answer: `tokens`, `nothing` (no answer), `refusal` (status
 and OAuth `error` code) or `odd`. Email settings, the Website board, Google Calendar, Airtable and
-Supabase use it, and each says its own refusal in its own words.
+Supabase use it, and each says its own refusal in its own words; Gmail through the relay
+(`createProviders({ relay })`).
 
 ## The adapters
 
@@ -60,6 +61,6 @@ provider.
 | Refusals | `KIT-E-1407` with the status and a one-line answer, secrets blanked, `details` with the status and `Retry-After`. `SEND_TIMEOUT_MS` (20 s), `BATCH_TIMEOUT_MS` (30 s). `failureOf(error)`: `network` (may have sent), `speed` (429), `allowance` (402 or a quota 429), `account` (401, 403), `message` (4xx), `provider` (5xx), `other`; an SMTP reply before `DATA` sent nothing |
 | Probes | Never throw: `{ ok, checkedAt, latencyMs, detail }`, with `sunset` (RFC 8594) and `deprecated` (RFC 9745) via `retiringOf`. `probe.ready` (up to five `{ path, is, problem }`) fails an account that cannot send yet (Brevo's `relay.enabled`) |
 | Batches | A `batch` block (`path`, `max`, `idsPath`, `idPath`, `idempotencyHeader`) lets `sendBatch(opened, messages, key)` send `max` at once; `batchSize` is 1 without it. Resend: 100 a call, `Idempotency-Key` honoured 24 h; Brevo has neither |
-| Usage | A `usage` block reads `day`, `month` and `plan` windows (`used`, `limit`, `left`, `resets`, a `when`); `usage(opened)` never throws, a refused read is the `problem`; `left` only from a used count and limit given together. Header counts (Resend's quotas) come back from sends as `quota`; `withQuota` moves kept figures on; `leftOf` is the tightest window. Read for Resend, Brevo, SendGrid, SES, SMTP2GO |
+| Usage | A `usage` block reads `day`, `month` and `plan` windows (`used`, `limit`, `left`, `resets`, a `when`); `usage(opened)` never throws (a refused read is the `problem`); `left` only from a used count and limit. Header counts (Resend's quotas) come back from sends as `quota`; `withQuota` moves kept figures on; `leftOf` is the tightest window. Read for Resend, Brevo, SendGrid, SES, SMTP2GO |
 | Test inbox | `testInbox` (Resend's `delivered@resend.dev`): `@oltrem/email` sends one there while a domain is unproven, since each counts against the allowance |
 | Domains | `createDomainClient({ fetch?, now? })`: `supports`, `create`, `read`, `verify` (id, verified, status, records with full hosts by `hostOf`); an existing domain is read instead; refusals `KIT-E-1410`. `identities` (and `readIdentities`) lists each domain and address once, naming lists skipped for an empty field |

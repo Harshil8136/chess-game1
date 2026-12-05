@@ -22,20 +22,19 @@ recordings among its figures; entry and exit pages, regions, cities, systems, ca
 among its lists; visits by weekday and hour on the company's clock (`hours`, `zone`); kinds of
 source with their bounce and visit length (`channels`); page speed per device at 3 visits in 4
 (`speed`); pages where visitors got stuck (`trouble`); right now (`now`); and the app's own page
-for each part (`links`). PostHog adds the five recordings worth watching (`recordings`: most
-errors, then most clicks) and the five errors met most (`issues`), each opening itself in PostHog,
-and a funnel (`funnel`) from two to five steps picked on the Reports page, and the window before
-day for day (`previousDaily`, the chart's dashed line). A figure an app does not keep is left out,
+for each part (`links`). PostHog adds five recordings (`recordings`: most errors, then most
+clicks), the five errors met most (`issues`), each opening in PostHog, a funnel (`funnel`) of two
+to five steps, and the window before day for day (`previousDaily`). A figure an app does not keep is left out,
 never estimated.
 
 **PostHog** is asked four HogQL questions, two at a time (it answers three at once per project):
 the figures (which must answer), where visitors came from, where they are and what they use with
 the hours, and speed with stuck taps, right now, recordings, errors and the funnel. Right now is
-also asked on its own, one question (`web.live`), for an app's full view every 30 seconds; a
-refusal there answers null and the page keeps the last one. Its recordings are two more questions
+also one question of its own (`web.live`), every 30 seconds on an app's full view; a refusal
+answers null and the page keeps the last. Its recordings are two more questions
 side by side (`web.recordings`): the latest `RECORDINGS_MAX` (50) visits of the window from
-`session_replay_events`, each joined with its events (pages, stuck taps, device, country, the
-funnel's first and last step), narrowed by errors, stuck taps, a minute active, a phone or a funnel
+`session_replay_events`, each joined with its events (pages, stuck taps, device, country, funnel
+steps), narrowed by errors, stuck taps, a minute active, a phone or a funnel
 left unfinished; and one visit's first 200 events (`VISIT_ID` checks its id) told as steps, a
 stuck or repeated tap folded into the tap it marks. A funnel step is
 a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote, so
@@ -79,11 +78,11 @@ one (`links`, `linksOf` in `web.ts`).
 |---|---|---|---|
 | PostHog | Four HogQL questions, `POST /api/projects/<id>/query/` (Query Read key) | All of them, with recordings, errors and the funnel | Goals (its events stand in) |
 | Plausible | Stats API v2, `POST /api/v2/query`, 10 calls, then one per part | Channels, hours (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Speed, stuck taps, minutes |
-| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`; older servers read too) | Channels, hours (company clock), entry and exit pages, right now with minutes, regions, cities, systems, campaigns | Speed, stuck taps |
-| Cloudflare Web Analytics | GraphQL `rumPageloadEventsAdaptiveGroups`, then `rumWebVitalsEventsAdaptiveGroups` (Account Analytics Read); the domain's `httpRequests1dGroups`, `httpRequestsAdaptiveGroups`, `firewallEventsAdaptive`, `dnsAnalyticsAdaptiveGroups` and `emailRoutingAdaptiveGroups` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Hours (company clock), systems, speed (microseconds), right now with minutes, the domain's part (`edge`) with its security, bots, DNS, routed mail and Turnstile | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
-| Google Analytics 4 | Data API `batchRunReports` twice and `runRealtimeReport`, then two batches and two realtime reports, with a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Channels, hours (property's clock), landing pages, goals (`keyEvents`), regions, cities, systems, campaigns, right now with minutes | Exit pages, speed; its built-in events and `(not set)` left out |
-| Matomo | One `API.getBulkRequest` POST with all reports, the token in the body; a part switched off leaves only itself out | Channels, entry and exit pages, goals, regions, cities, systems, campaigns, all in the same request | Visitors over a range unless turned on, hours, speed, right now |
-| Fathom | `/aggregations` and `/current_visitors?detailed=true`, nine calls in turns of `FATHOM_AT_ONCE` (5), then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Visits apart from visitors, events, channels, speed |
+| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`) | Channels, hours (company clock), entry and exit pages, right now with minutes, regions, cities, systems, campaigns | Speed, stuck taps |
+| Cloudflare Web Analytics | GraphQL `rum*AdaptiveGroups` (Account Analytics Read); the domain's `httpRequests*`, `firewallEventsAdaptive`, `dnsAnalytics*`, `emailRouting*` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Hours (company clock), systems, speed (microseconds), right now with minutes, the domain's part (`edge`) with its security, bots, DNS, routed mail and Turnstile | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
+| Google Analytics 4 | Data API batches and realtime reports, a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Channels, hours (property's clock), landing pages, goals (`keyEvents`), regions, cities, systems, campaigns, right now with minutes | Exit pages, speed; its built-in events and `(not set)` left out |
+| Matomo | One `API.getBulkRequest` POST, the token in the body; a part switched off leaves only itself out | Channels, entry and exit pages, goals, regions, cities, systems, campaigns | Visitors over a range unless turned on, hours, speed, right now |
+| Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Visits apart from visitors, events, channels, speed |
 
 An answer past `ANSWER_MAX` (2 MB) is refused unread. A report is kept in the Cache API, keyed by
 connection, window, clock and the key's last change; nothing goes to KV. It is fresh for

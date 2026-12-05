@@ -27,6 +27,12 @@ One card (Email, Set up) does every step in one press and lists each in words.
   "Signed in to Resend", and types only the address. The token lasts 15 minutes and the registry
   renews it before each use; a refresh Resend no longer knows says "sign in again". Back with
   nothing connected, the page says why (cancelled, too slow, not set up, no permission).
+- **Continue with Google for Gmail** (2026-12-05, the owner: Google's review-free scopes only).
+  Beside Resend's button where the sign-in service offers `gmail`: the scope is `gmail.send`,
+  which reads no mail. Back "Signed in to Google", the card asks for nothing but the name; the
+  sender is the Google account's own address, its domain vouched for by Gmail (no records, no
+  dashboard step), no delivery reports (a bounce comes back to that inbox), and at most 500 a
+  day, counted by the portal. Gmail is never a tap choice: it has no key.
 - **The key.** Its start names the provider: `re_` Resend, `xkeysib-` Brevo, `SG.` SendGrid,
   `api-` SMTP2GO, `AKIA` Amazon SES. Otherwise (Mailjet and Postmark keys look generic) the
   domain's DNS preselects one, and only then a sideways row of logos asks for a tap. A key of the

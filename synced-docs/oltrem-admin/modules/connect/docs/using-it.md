@@ -84,9 +84,8 @@ on the company's Resend service with the providers registry and answers only the
 needs `connect.self`. The portal makes `<company> portal` in the person's account; the job
 `connect.google-calendar` (5 min, a person due each 15) puts, changes or removes up to
 `SYNC.changes` (12) events a day back to 90 ahead, and remakes a deleted calendar.
-`connect.google.busy` gives Bookings `KIT-E-3103`; Google silent 3 s never refuses. Disconnect,
-or a sign-in to another account, removes and revokes; ended by Google, the source becomes
-`calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
+`connect.google.busy` gives Bookings `KIT-E-3103` (Google silent 3 s never refuses). Disconnect or
+another account removes and revokes; ended by Google: `calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
 The card's choices, sealed with the tokens (`SyncSettings`, audited `connect.calendar-settings`):
 sources left out, busy check on or off, reminders (Google's, none, 10 or 60 min), and Meet links
 (`off`, `ticked`: bookings with `meet`, `all`: every entry with a `meet` field; never shifts).
@@ -143,7 +142,7 @@ carry `data-reload`.
 
 | Service | What the relay returns | Saved as |
 |---|---|---|
-| Supabase (Projects Read, Secrets Read) | Address, name and secret key (checked again: `<ref>.supabase.co`, `sb_secret_…`); several projects give a page of buttons, each signing in again with its ref sealed; none with a key gives where to make one | The key, plus `access`, `refresh`, `expires` when all three read right (printable, at most 4,096 characters, at most a day) |
+| Supabase (Projects Read, Secrets Read) | Address, name and secret key (checked again: `<ref>.supabase.co`, `sb_secret_…`); several give a page of buttons, each signing in again with its ref sealed; none with a key says where to make one | The key, plus `access`, `refresh`, `expires` when all three read right (printable, at most 4,096 characters, at most a day) |
 | Airtable (`data.records:read`, `schema.bases:read`, PKCE without a client secret) | The access token (an hour), the refresh token (60 days, replaced on use) and the integration's id; the page asks "Connect Airtable?" | `token`, `refresh`, `expires`, `client`; each portal renews itself |
 
 The way back, confirm page and Cancel carry the service (`?p=airtable`), so a stale trip lands on

@@ -48,10 +48,11 @@ a refresh Resend refuses says sign in again, unless another request just renewed
 | Auth | `bearer`, `basic`, `api-key-header`, `sigv4`, `smtp-plain`, `none` |
 | Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced (Brevo's `xsmtpsib-` SMTP key as the API key, `xkeysib-` as the SMTP password); `optional` ones (the webhook keys) may be left out; `pattern` (a regular expression and the problem) matched whole, on at most `PATTERN_VALUE_MAX` (500) characters, before any call |
 | Recipe | Where to make the key, its scopes, test and rotation, what stops without it, and a `guide` (`src/definitions/guides.ts`): the dashboard steps for the key, the domain and reports, each linked and dated, with the provider's own guide |
-| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic` (Brevo's Apple proxy opens); a `severity` path reads for-good from the report (Resend `bounce.type`, Postmark `Type`, SendGrid `type`, Mailgun `severity`, SES `bounceType`, Mailjet `hard_bounce`, SMTP2GO `bounce`); `eventsPath` where events sit in an object (Mailtrap) |
+| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic` (Brevo's Apple proxy opens); a `severity` path reads for-good from the report (Resend `bounce.type`, SES `bounceType`, and so on); `eventsPath` where events sit in an object (Mailtrap) |
 | `domains` | `create`, `read`, `verify` (method, path, body with `{{domain.name}}`, `{{domain.id}}`), `idPath`, the verified path and values, and the records' paths and found values. Resend and Brevo |
 | `identities` | Up to three lists of what the account may send from (`itemsPath`, `namePath` with `*@domain`, `okPath` and `ok`, the display name), `needs`, and `auth: false` with `headers` for a second key. Resend, Brevo, SendGrid, Postmark, Mailgun, SES, Mailjet, SMTP2GO |
 | `status` | The provider's status page (`https://` host, `/api/v2/status.json`) for System status's Service status: Resend, Brevo, Mailgun, Mailjet, SMTP2GO |
+| `identityField`, `allowance` | The one address a sign-in sends from, and a `day` limit the portal counts itself. Gmail |
 | `batch`, `usage`, `testInbox`, `probe.ready`, `alwaysTracks` | See [the adapters](routes.md#the-adapters) |
 
 A data, analytics or storage definition must put a `pattern` on its `host` field and every field
@@ -66,6 +67,7 @@ also pinned in the seal.
 | Sender | One recipient a message (`oneRecipient`): more, or a copy, is refused before any call (`KIT-E-1408`) and fails over, or uses the relay. Reply-To goes among headers (`{{message.headersWithReplyTo}}`). No published webhook signature, allowance or domain API: it sends, is probed and counted, and its domain is set up in its dashboard |
 | Mailjet | `POST /v3.1/send`, the `MessageUUID` kept; the key pair as basic auth; probe lists senders; unsigned reports matched by `Message_GUID`; no allowance |
 | Mailtrap | `POST /api/send` on `send.api.mailtrap.io` with a `User-Agent`; a bearer token; no probe (the canary is the test); `hmac-body` reports in `events`; no allowance; its identities need an account number no field holds |
+| Gmail | Sign-in only; base64url MIME (`body: 'mime'`); empty-send probe; from `who`; 500 a day |
 | SMTP2GO | `POST /v3/email/send`, Reply-To in `custom_headers`; a 200 counts only while `data.failed` is 0 (`send.acceptedWhen`); `X-Smtp2go-Api-Key`; unsigned reports by `email_id`; the month's cycle as allowance |
 
 Mailjet, Mailtrap and SMTP2GO have no `batch` or `domains` block yet.
