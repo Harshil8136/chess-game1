@@ -44,6 +44,7 @@ export const ROOMS = defineCapabilities({
 | `label` | a few words a person reads, in English at least |
 | `floor` | `owner`: granted only through the Owner role or by the Vendor; `vendor`: the Vendor's alone |
 | `freshSignIn`, `secondPerson` | the route runs those gates after an allow |
+| `joins` | another capability of the module, declared before it: when this one is new to the registry it also joins every role holding that one, so a right split out of one already held changes nothing on the day it ships (the CRM's money and owner rights, 2026-12-05) |
 
 `defineCapabilities` refuses a bad declaration when the module loads (`KIT-E-2001`). A module
 declares the same thing on its manifest, as `bitPlane` and `capabilities` in `defineModule`
