@@ -83,7 +83,7 @@ schema; the template's tests run it, not the Worker at load.
 | `setOn` | The page where a value the Settings page cannot draw is set (`/files?show=limits`) |
 
 Settings meaning the same in several modules keep a key each (`invoices.currency`,
-`quotes.currency`), shown together.
+`quotes.currency`), shown together; empty follows the region.
 
 ## The settings routes
 
@@ -107,6 +107,10 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines, pinned under Home by the pin beside a page's title |
 
 All five are Owner-editable, immediate, and read from memory with the parts on every request.
+
+The region (`region.ts`), on Company, `admin`: `settings.currency` `CAD`, `.country` `CA`,
+`.time_zone` `America/Toronto`, `.locale` `en-CA`. `regionOf`,
+`currencyFor`, `timeZoneFor` read them.
 
 ## The company's clock
 

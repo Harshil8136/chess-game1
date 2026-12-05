@@ -10,7 +10,7 @@ clocked in after a long day shows in Needs you.
 ```ts
 const timeclock = createTimeClock<Env>({
   bindings: (env) => ({ db: env.DB }),
-  timeZone: async (env) => (await settingsFor(env)).get<string>('bookings.time_zone'), // one clock a portal
+  timeZone: clock, // the company clock (regionOf, timeZoneFor)
 });
 const modules = [iam.module, /* ... */ withPages(timeclock.module, timeclockPages)];
 ```

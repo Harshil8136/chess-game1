@@ -17,7 +17,7 @@ secret or variable. Two capabilities on bit plane 21, read at the resource's pla
 
 | Setting | Default | What it is |
 |---|---|---|
-| `bookings.time_zone` | `UTC` | Company time zone, as `America/Mexico_City`: one clock a portal, also read by the time clock, shifts, send later, and today's day in invoices, quotes, expenses and time off. An Owner changes it on Settings; a booking keeps its moment, only its display moves |
+| `bookings.time_zone` | empty | Own clock, else `settings.time_zone` |
 
 ## A booking
 

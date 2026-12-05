@@ -22,7 +22,7 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds one setting
-(`crm.currency`, default `USD`) and one job, `crm.purge`; no secret or variable. Without
+(`crm.currency`, empty: the portal's currency) and one job, `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,

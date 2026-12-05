@@ -11,7 +11,7 @@ maker is told. An answer is final. Every step is audited, so an automation can f
 const quotes = createQuotes<Env>({
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // quotes.currency
-  timeZone: async (env) => (await settingsFor(env)).get<string>('bookings.time_zone'), // UTC when left out
+  timeZone: clock, // the company clock (regionOf, timeZoneFor)
   isCustomer: async (env, tenantId, address) =>
     (await customers.store.customerByEmail(env, address))?.tenantId === tenantId,
   send: async (env, m) =>
@@ -48,7 +48,7 @@ Limits are `LIMITS` in `src/quotes.ts`.
 | Number | 1, 2, 3 within the company, given at the draft |
 | Customer, title | The address they sign in with; `title` (200) |
 | Lines | 1 to `lines` (30): what (`line`, 200), how many (whole, from 1), the price of one (1200 or 1200.50); the total is their sum, kept in the smallest unit |
-| Currency | `quotes.currency` (default `USD`, set by the Owner) at the draft; kept |
+| Currency | `quotes.currency` (empty: the portal's currency) at the draft; kept |
 | Last day | Today to `validDays` (365) ahead; after it no answer, shown as Expired |
 | Note | Terms, what is included, how to pay; `note` (2,000) |
 | State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |

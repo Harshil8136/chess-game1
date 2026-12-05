@@ -205,3 +205,8 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1293 | Audit log on a computer | A row a line: time, code |
 | P1330 | Audit log, bad link | `/audit?module=Nope`: log, no error |
 | P1290 | Open a booking; History | Its name, each change |
+| P1490 | Settings, Company | CAD, CA, America/Toronto, en-CA |
+| P1491 | USD; Add a deal | In USD; old deals keep theirs |
+| P1492 | Format en-GB; a list | 5 Dec 2026 |
+| P1493 | Add a company | Canada |
+| P1494 | Company: tap United States | USD, New York, en-US |

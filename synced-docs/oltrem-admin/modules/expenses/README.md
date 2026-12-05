@@ -13,7 +13,7 @@ accountant.
 const expenses = createExpenses<Env>({
   bindings: (env) => ({ db: env.DB, bucket: env.FILES }), // receipts under `expenses/`
   config: settingsFor, // expenses.currency
-  timeZone: async (env) => (await settingsFor(env)).get<string>('bookings.time_zone'), // UTC when left out
+  timeZone: clock, // the company clock (regionOf, timeZoneFor)
   send: async (env, m) => {
     await email.send(env, {
       tenantId: m.tenantId,
@@ -49,7 +49,7 @@ Limits are `LIMITS` in `src/expenses.ts`.
 | Part | What it is |
 |---|---|
 | Amount | 12.50 or 12,50, never a thousands separator; kept in the smallest unit |
-| Currency | `expenses.currency` (default `USD`, an Owner's setting) at the claim; kept; sums by currency |
+| Currency | `expenses.currency` (empty: the portal's currency) at the claim; kept; sums by currency |
 | Category | `CATEGORIES`: travel, meals, supplies, equipment, services, other |
 | What for, where | `description` (1,000), `merchant` (200); the day spent is today or before |
 | Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`) |

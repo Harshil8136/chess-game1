@@ -12,7 +12,7 @@ otherwise the note says how to pay. Each invoice opens as one plain page to prin
 const invoices = createInvoices<Env>({
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // invoices.currency
-  timeZone: async (env) => (await settingsFor(env)).get<string>('bookings.time_zone'), // UTC when left out
+  timeZone: clock, // the company clock (regionOf, timeZoneFor)
   isCustomer: async (env, tenantId, address) =>
     (await customers.store.customerByEmail(env, address))?.tenantId === tenantId,
   send: async (env, m) =>
@@ -61,7 +61,7 @@ one shows as cancelled.
 
 | Setting | Default | What it is |
 |---|---|---|
-| `invoices.currency` | `USD` | The currency of new invoices |
+| `invoices.currency` | empty | New invoices'; empty, the portal's |
 | `invoices.reminders` | off | The reminder emails below |
 | `invoices.issuer` | empty | Legal name, address and tax number under the company name on each page, 500 characters |
 

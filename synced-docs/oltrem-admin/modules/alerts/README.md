@@ -83,7 +83,7 @@ System settings an Owner changes on Settings, at once:
 |---|---|---|
 | `alerts.recipients` | empty | Addresses, comma separated; while empty `oltrem deploy` writes the Vendor's (and a real Owner's), never changing a written list |
 | `alerts.quiet_hours` | empty | `22-07`, may pass midnight; empty or the same hour twice is none |
-| `alerts.time_zone` | `UTC` | The zone quiet hours are read in; an unknown one is refused |
+| `alerts.time_zone` | empty | Quiet hours' zone; empty, the portal's |
 
 Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`, `alerts.delete`
 (every Owner role has it; any role can).

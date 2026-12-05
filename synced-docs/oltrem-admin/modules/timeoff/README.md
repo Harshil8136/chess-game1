@@ -12,7 +12,7 @@ left. Colleagues see who is off in the next two weeks, never why.
 const timeoff = createTimeOff<Env>({
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // timeoff.days_per_year
-  timeZone: async (env) => (await settingsFor(env)).get<string>('bookings.time_zone'), // UTC when left out
+  timeZone: clock, // the company clock (regionOf, timeZoneFor)
   send: async (env, m) => {
     await email.send(env, {
       tenantId: m.tenantId,
