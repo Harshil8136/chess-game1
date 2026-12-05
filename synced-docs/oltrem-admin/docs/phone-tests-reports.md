@@ -214,3 +214,11 @@ From [record](../archive/records/2026-12-01-website-steps-and-logo.md):
 | P1135 | Reports, Website, PostHog | Its board headed by PostHog's logo, not a globe |
 | P1136 | Funnel, Change the steps, Save the steps | Back on PostHog's board with the new steps, whichever app is first |
 | P1137 | The same board as someone who may read Reports but not change Apps | The funnel without Pick or Change the steps |
+
+From [record](../archive/records/2026-12-05-monthly-report.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1505 | Features, Reports | "Monthly report", off on a new portal |
+| P1506 | Reports, Services | "Backed up", "Who has access" beside "Watched for you" |
+| P1507 | Switch on Monthly report; the email on the 1st | "Last month at" your company: watched, backed up, access, how to stop |

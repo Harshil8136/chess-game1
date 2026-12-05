@@ -184,3 +184,5 @@ The records since 25 November:
 | [The fleet moves a lost master key](2026-12-05-fleet-moves-master-key.md) | new stored key; data keys rewrapped hourly; old secret then removed |
 | [What you can't give is greyed out, with why](2026-12-05-greyed-out-roles.md) | `mine`, `denied`, `lacking`; checked where a role is given; P1483-P1485 |
 | [Calmer colours](2026-12-05-calmer-tokens.md) | fields match the card, radius 6/8, lighter shadows, `.ui-pill`; P1479 |
+| [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
+| [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |

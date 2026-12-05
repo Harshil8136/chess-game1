@@ -15,21 +15,19 @@ sources: [modules/providers/src/webhooks, detection, registry.ts, module.ts, err
 `createWebhookVerifier({ now?, fetchCertificate? }).verify(opened, { headers, body })` checks a
 report against the instance's definition and returns `{ deliveryId, payload, subscribeUrl? }`;
 `deliveryEvents(definition, payload)` turns it into the kit's events (`kind`, the provider's event
-name, message id, recipient, ISO time, reason; `permanent`, true, false or null when the provider
-did not say, for a bounce or a refusal only; `automatic` for a machine's open or click) and lists
-the event names the map does not name as `ignored`. The body is the raw text: a signature covers the
-bytes as they came. Where a provider's report names only the message's recipients (Resend's
-`data.to`, SES's `mail.destination`), the recipient is null when there are several: which one
-bounced is not said, and the first is not assumed.
+name, message id, recipient, ISO time, reason; `permanent` for a bounce or refusal only, null when
+not said; `automatic` for a machine's open or click) and lists unmapped event names as `ignored`.
+The body is the raw text: a signature covers the bytes as they came. Where a report names only the
+message's recipients, the recipient is null when there are several: the first is not assumed.
 
 | Scheme | Provider | What is checked | Key field |
 |---|---|---|---|
 | `standard-webhooks` | Resend | HMAC-SHA256 of `id.timestamp.body`, any listed `v1` signature, `svix-` or `webhook-` headers | secret `webhookSecret` |
 | `hmac-timestamp-token` | Mailgun | HMAC-SHA256 of timestamp and token, hex, in the body | secret `webhookSigningKey` |
 | `ecdsa-public-key` | SendGrid | ECDSA P-256 over timestamp and body, a DER signature | config `webhookPublicKey` |
-| `sns` | Amazon SES | RSA (SHA-1 or SHA-256) over the documented fields, the certificate fetched from an `sns.*.amazonaws.com` address and cached, the topic equal to the instance's | config `topicArn` |
+| `sns` | Amazon SES | RSA over the documented fields, the certificate fetched from an `sns.*.amazonaws.com` address and cached, the topic equal to the instance's | config `topicArn` |
 | `shared-secret` | Postmark | the password of the basic auth on the webhook's address, compared in constant time | secret `webhookSecret` |
-| `hmac-body` | Mailtrap | HMAC-SHA256 of the body alone, hex, in the header the definition names (`signatureHeader`); it carries no time, so a copy sent again verifies again | secret `webhookSecret` |
+| `hmac-body` | Mailtrap | HMAC-SHA256 of the body alone, hex, in the header the definition names (`signatureHeader`); no time, so a copy sent again verifies | secret `webhookSecret` |
 | `none` | Brevo, Mailjet, SMTP2GO | nothing: the token in the hook's address is the only guard | none |
 
 A signed timestamp more than five minutes off is refused (SNS's `Timestamp` too). An SNS
@@ -46,7 +44,10 @@ its verification record); **weak** only shows a DKIM key at a common selector. A
 (`notmailgun.org`) is no match. `POST /detect` writes one `suggested` instance per new provider,
 "(found in DNS)", no credential, evidence in `detectedBy`; it never sends until a person pastes its
 key and activates it. `providers.refingerprint` rereads detected domains daily (`now`, `evidence`,
-`checkedAt`, `drift` when less is seen), and `providers.dns` (lane `email`) warns on drift.
+`checkedAt`, `drift` when less is seen), and `providers.dns` (lane `email`) warns on drift. The extra `providers.domains` (off at first, daily,
+lane `email`) reads at most 10 detected domains, three at a time: one `v=spf1` TXT and a `v=DMARC1`
+TXT at `_dmarc.<domain>`; it only warns, naming each domain and what is missing, with a "What to
+do:" line.
 
 ## Status and the failover order
 
@@ -58,8 +59,8 @@ failover. Activating needs a credential; a suggestion is never activated by itse
 
 | Check | What it does |
 | --- | --- |
-| `providers.connections` (Status, email lane, `CONNECTIONS_EVERY` 1 h) | Probes each email instance set to send (`CONNECTIONS_MAX` 5) side by side within `CONNECTION_WAIT_MS` (4 s), keeps `last_probe` (only when changed, or daily) without an audit row, and says it in words (`connectionSaid`): 401 or 403 a refused key with the fix, 429 a warning. The active one failing fails the check (two hours open a problem); a failover only warns. A failed write warns, never blaming the service |
-| `providers.checkup` (job, hourly) | The `CHECKUP_BATCH` (3) connections of this part's kinds with a key and no check in `CHECKUP_DUE_MS` (20 h), never-checked first. A passing failure (`passingFailure`: timeout, lost connection, 408, 425, 429, 5xx) is retried after `CHECKUP_RETRY_MS` (2 s) and kept as `fixed`. Audited as `providers.checkup`; `GET /checkup` lists every kind |
+| `providers.connections` (Status, email lane, `CONNECTIONS_EVERY` 1 h) | Probes each email instance set to send (`CONNECTIONS_MAX` 5) side by side within `CONNECTION_WAIT_MS` (4 s), keeps `last_probe` (when changed, or daily) without an audit row, and says it in words (`connectionSaid`): 401 or 403 a refused key with the fix, 429 a warning. The active one failing fails the check; a failover only warns |
+| `providers.checkup` (job, hourly) | The `CHECKUP_BATCH` (3) connections with a key and no check in `CHECKUP_DUE_MS` (20 h), never-checked first. A passing failure (`passingFailure`: timeout, 408, 425, 429, 5xx) is retried after `CHECKUP_RETRY_MS` (2 s) and kept as `fixed`. Audited; `GET /checkup` lists every kind |
 | The watcher (`watch`) | After each checkup run, every connection's last check goes through `connectionAlert`: a failure raises `connection.<id>` (`WATCH_RAISE` 2 a run) with a Check again fix by kind; an answer, or a working Check again (`checked`), resolves it |
 
 ## Credentials
@@ -75,8 +76,7 @@ with the value. The seal also holds:
   name another; a paste to a new host keeps no stored secret. A key from before hosts were kept
   opens only where the kit's own definition sends.
 
-A secret left out of a new paste keeps the stored one. `registry.instance(db, id)` finds one by id
-for the public address.
+A secret left out of a new paste keeps the stored one.
 
 | Function | What it does |
 | --- | --- |
@@ -112,14 +112,10 @@ campaigns one call a message.
 
 ## Tests
 
-In the Workers runtime beside IAM. `definitions.test.ts`: every kit definition passes the contract,
-a bad one fails with its path, data and storage patterns and dialects. `providers.test.ts`: sealed
-credentials never in a response or the table; fields missing, unknown, empty or not matching;
-data, storage and analytics connections untouched by these routes; activation, failover, `pick`;
-client definitions by the Vendor only; host pinning; audit rows; a moved credential refused; rewrap
-after a KEK change; the probe. `adapters.test.ts`: the template engine against every definition,
-request shapes, blanked refusals, SigV4 against AWS's vector, the SMTP client on 587 and 465
-refusing to sign in without TLS. `webhooks.test.ts`: signatures made outside the kit (Standard
-Webhooks' vector, Python HMAC, openssl ECDSA and SNS), tampering, old timestamps, wrong keys, the
-field maps. `detection.test.ts`: strong and weak evidence, look-alikes, DNS shapes, suggestions and
-drift. `domains.test.ts`: the domain client.
+In the Workers runtime beside IAM. `definitions.test.ts`: every kit definition passes the contract.
+`providers.test.ts`: sealed credentials never in a response; fields checked; activation, failover,
+`pick`; client definitions by the Vendor only; host pinning; audit rows; rewrap after a KEK change;
+the probe. `adapters.test.ts`: the template engine, request shapes, SigV4 against AWS's vector, the
+SMTP client refusing to sign in without TLS. `webhooks.test.ts`: signatures made outside the kit,
+tampering, old timestamps, wrong keys. `detection.test.ts`: evidence, look-alikes, drift.
+`mail-dns.test.ts`: SPF and DMARC, the limits. `domains.test.ts`: the domain client.

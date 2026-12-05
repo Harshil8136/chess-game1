@@ -23,7 +23,7 @@ Next, ranked by what makes someone pay:
 
 1. **Needs you as a real watcher**: every service, backup, email domain and alert in one list,
    each with its fix and a one-press action; a break is emailed once and closes itself.
-2. **The owner's monthly report**: what was watched, fixed and backed up, who has access.
+2. **The owner's monthly report**: watched, fixed, backed up, who has access (built).
 3. **Someone leaves, in one press**: every way in ends at once, with the outside accounts listed.
 
 ## Editions

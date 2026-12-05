@@ -22,10 +22,10 @@ sign-in to read or save) changes it.
 | `KIT_PARTS` | Each kit module's name, line, `core`, `requires` and `features` (the screens' copy in `packages/screens/src/names.ts` is held to it by a test) |
 | `CORE_PARTS` | Never off: iam, users, settings, audit, health, alerts, jobs, backup |
 | `PART_PRESETS` | Everything; Email only (the email parts and Deployments); the route adds Nothing optional |
-| `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a hand-written list stays safe |
+| `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a written list stays safe |
 | `partsRefusal(wanted, mounted)` | Why a list cannot be saved, in the page's words |
 | `createPartsReader` | Rebuilds the set only when the snapshot's list changes: one comparison, no I/O |
-| `BUSINESS_KINDS`, `kindOff` | Five kinds (Services by appointment, Shop, Office, Field team, Something else), each with the parts it does not use and a starter Lists list (Services, Products, Projects or Sites); never a core part or Lists; Something else leaves the parts |
+| `BUSINESS_KINDS`, `kindOff` | Five kinds (Services by appointment, Shop, Office, Field team, Something else), each with the parts it does not use and a starter Lists list; never a core part or Lists; Something else leaves the parts |
 
 **Optional extras.** A part may list `features` the portal works without, each with the jobs and
 checks it stops, kept in the same list by its id (no new setting; nothing they wrote is deleted;
@@ -44,8 +44,10 @@ should start off everywhere also needs a migration adding it to saved lists.
 | `audit.since` | Home's What changed card | Off |
 | `audit.watch` | Watch the Audit log: refusals, sensitive changes | Off |
 | `health.status-pages` | Service status | Off |
+| `providers.domains` | Email domain checks (SPF, DMARC) | Off |
 | `data.watch` | The hourly database checks | Off |
 | `analytics.summary` | The Monday summary email | Off |
+| `analytics.monthly` | The Monthly report email | Off |
 | `analytics.unusual` | The Unusual days warning | Off |
 | `backup.nightly` | The nightly schedule, a first copy, the age check (a copy by hand still runs) | Off |
 | `backup.drill` | The restore-drill warning | Off |
@@ -66,7 +68,7 @@ were ever saved.
 | Migration | Does |
 |---|---|
 | `0001_settings.sql` | `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`; the ledger is `oltrem_migrations` |
-| `0067_parts_quiet_extras.sql`, `0074_parts_summary_off.sql`, `0077_parts_data_watch_off.sql`, `0103_parts_unusual_off.sql`, `0108_parts_audit_watch_off.sql` | Add later starts-off extras to a saved list, move the version and write history once; a portal with no saved list gets no row |
+| `0067_parts_quiet_extras.sql`, `0074_parts_summary_off.sql`, `0077_parts_data_watch_off.sql`, `0103_parts_unusual_off.sql`, `0108_parts_audit_watch_off.sql`, `0124_parts_domains_off.sql`, `0125_parts_monthly_off.sql` | Add later starts-off extras to a saved list, move the version and write history once; a portal with no saved list gets no row |
 | `0085_parts_sign_in_alerts_on.sql` | Takes Sign-in alerts out of a saved list, unless history shows an admin switched them off after they were on |
 
 ## Tests

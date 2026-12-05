@@ -114,7 +114,8 @@ Under `/api/backup`.
 | `GET /time-travel` | `backup.read` | The bookmark now, for `wrangler d1 time-travel restore` |
 
 Home's card (a module part) says how long ago the newest copy started and how it ended, or a quiet
-Off while the nightly backup is off.
+Off while the nightly backup is off. `GET /report` (`backup.read`) gives Reports and the monthly
+report "Backed up": copies made and failed, drills passed, days since one.
 
 ## Health
 

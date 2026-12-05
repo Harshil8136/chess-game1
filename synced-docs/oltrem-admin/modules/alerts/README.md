@@ -23,8 +23,8 @@ await alerts.resolve(env, 'health.backup.fresh');
 Mount `alerts.module` beside IAM; it does not depend on email. The client template sends through
 `@oltrem/email` with the plain `alerts.notice` template, and raises a warning for each System health
 problem (a check failed twice in a row), resolved when it passes. Every email opens "Hello,", names
-each alert with severity, detail and when it opened, and ends with the Alerts page's address
-(`address`, else `https://` and `PUBLIC_HOST`, else none) and `@oltrem/iam`'s `mainInbox` line.
+each alert with severity, detail and open time, and ends with the Alerts page's address (`address`,
+else `PUBLIC_HOST`) and `mainInbox`.
 
 ## Server errors
 
@@ -34,10 +34,10 @@ occurrence writes both).
 
 | Part | What it does |
 |---|---|
-| Key | `error.<area>.<fingerprint>`: name and message without numbers, long ids (a word of 8 characters or more with a digit) and quoted values, hashed to 7 characters, so one failure counts up on one alert. An id inside the area moves to the reference |
-| Title | Plain words for Needs you: a kit error's definition title, else "An unexpected error", then the area in brackets (a module by name, `request` as "a page or a call", a job, flow or queue by kind) |
+| Key | `error.<area>.<fingerprint>`: name and message without numbers, long ids and quoted values, hashed to 7 characters, so one failure counts up on one alert |
+| Title | A kit error's definition title, else "An unexpected error", then the area in brackets |
 | Detail | The message with its code, a kit error's action as "What to do", the reference, last seen, 15 lines of stack (`DETAIL_MAX` 2,000) |
-| Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, at most `ERROR_KEYS_MAX` 200 keys remembered), the occurrences between added to the next |
+| Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, `ERROR_KEYS_MAX` 200 keys), the occurrences between added to the next |
 | Ending | The release job resolves one not seen for a day (`ERROR_QUIET_MS`); `resolveErrors(env, area)` closes every open error of exactly that area at once |
 
 The client template's `report`, which every module and the pipeline call, prints the error and
@@ -53,27 +53,27 @@ hands it to `reportError` under `waitUntil`.
 | `none` | Nobody in `alerts.recipients`: only listed |
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
-one message out of quiet hours (a send that fails fails the run, so the jobs page shows it); it sleeps otherwise (`'idle'`, 6 h), woken in the same write that
-leaves one waiting (`wakeJobsStatement`). It deletes resolved alerts after 90 days
+one message out of quiet hours (a failed send fails the run); it sleeps otherwise (`'idle'`, 6 h),
+woken in the write that leaves one waiting (`wakeJobsStatement`). It deletes resolved alerts after 90 days
 (`KEEP_RESOLVED_MS`). Waiting and resolved alerts are read through partial indexes.
 
 ## The Alerts page
 
-`packages/screens/src/alerts.tsx`: one row per alert under its day, in the viewer's zone ("Nov 26,
-12:18 AM EST"; UTC only in the technical details), with a severity edge, title, times seen, the
-section in its sidebar colour, who is on it and its email.
+`packages/screens/src/alerts.tsx`: one row per alert under its day, in the viewer's zone (UTC only
+in the technical details), with a severity edge, title, times seen, its section, who is on it and
+its email.
 
 | Part | What it does |
 |---|---|
 | Chips | View (Open, Unassigned, Assigned to me, Critical, Resolved, Everything) and kind (Checks, Errors, Account access); a search over title, detail, section, key, assignee and note |
-| A row opened | Observed activity, Recommended response (for account access, what to do if it was them or not, linking Users and sign-in history), the facts in one band (not repeating the head), technical details folded (fingerprint with Copy, id, source, UTC times), an internal note (Add note, Remove note) |
-| Actions (`alerts.manage`) | Assign to me or Unassign; Resolve incident, which asks why (`RESOLUTIONS`: Legitimate activity verified, Unauthorized activity contained, False positive, Duplicate, Problem fixed, Other with 200 characters), kept as `resolution`; Mute emails for 1, 7 or 30 days or Unmute; Copy alert details |
+| A row opened | Observed activity, Recommended response (for account access, what to do if it was them or not), the facts in one band, technical details folded (fingerprint with Copy, id, source, UTC times), an internal note |
+| Actions (`alerts.manage`) | Assign to me or Unassign; Resolve incident, which asks why (`RESOLUTIONS`: Legitimate activity verified, Unauthorized activity contained, False positive, Duplicate, Problem fixed, Other with 200 characters), kept as `resolution`; Mute emails 1, 7 or 30 days or Unmute; Copy alert details |
 | Ticked rows | A bar with the count and Clear selection: assign, resolve (Other for one alert only) or delete together |
 | Delete (`alerts.delete`) | A resolved alert, through the kit's confirm dialog |
 | The row above | Recipients, quiet hours, kept time and zone, **Edit notification settings** (recipients only for managers) |
 
-A mute belongs to the key: a new alert under it while muted is listed, not emailed, and a waiting
-one is dropped; Unmute ends it for every alert under the key.
+A mute belongs to the key: a new alert under it is listed, not emailed, and a waiting one is
+dropped; Unmute ends it for the key.
 
 ## Settings and routes
 
@@ -81,7 +81,7 @@ System settings an Owner changes on Settings, at once:
 
 | Key | Default | What it holds |
 |---|---|---|
-| `alerts.recipients` | empty | Addresses, comma separated; while empty `oltrem deploy` writes the Vendor's (and a real Owner's from `oltrem.config.ts`), never changing a written list |
+| `alerts.recipients` | empty | Addresses, comma separated; while empty `oltrem deploy` writes the Vendor's (and a real Owner's), never changing a written list |
 | `alerts.quiet_hours` | empty | `22-07`, may pass midnight; empty or the same hour twice is none |
 | `alerts.time_zone` | `UTC` | The zone quiet hours are read in; an unknown one is refused |
 
@@ -101,8 +101,9 @@ Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`
 Each is audited (`alerts.acknowledge`, `.release`, `.resolve`, `.note`, `.mute`, `.delete`). Module
 parts: Home's card (open, critical), Needs you, Get started (done once someone is named), and
 Reports' "Watched for you" (found, fixed, open; also emailed Mondays).
-Needs you (`alerts.manage`) lists each untaken alert, critical first, at most `TODO_ALERTS` (5),
-with its "What to do:" line and one press: its `fix` (an API route), else Assign to me.
+Needs you (`alerts.manage`) lists open alerts, at most `TODO_ALERTS` (5): untaken ones first,
+critical first, then taken ones (noted "Taken by you" or "Taken by someone else", no Assign to me) until resolved;
+each with its "What to do:" line and one press: its `fix` (an API route), else Assign to me.
 
 ## The table
 

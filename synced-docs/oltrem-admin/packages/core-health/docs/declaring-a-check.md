@@ -54,23 +54,27 @@ leaves them unmeasured), `GET /requests` and `GET /requests/key/:subject`
 ([request figures](cloudflare-plans-budgets.md#request-figures)). Home's Status card is a module
 part (how many fail or need a look).
 
-Each run takes, in this order, checks waiting to confirm a failure, checks never run, then the
-longest overdue, at most `CHECKS_PER_RUN` (12), so it fits the tick's query budget; the rest come
-five minutes later. A run with nothing to confirm or waiting answers `'idle'` and sleeps
-`HEALTH_IDLE` (30m); a first failure brings it back in five minutes, so a problem opens within
-about 35 minutes. Run now checks at once.
+Each run takes checks waiting to confirm a failure, then checks never run, then the longest
+overdue, at most `CHECKS_PER_RUN` (12); the rest come five minutes later. A run with nothing to
+confirm or wait for answers `'idle'` and sleeps `HEALTH_IDLE` (30m); a first failure brings it back
+in five minutes, so a problem opens within about 35 minutes. Run now checks at once.
 
 Rows are written in one batch only when a check's status, message (first `MESSAGE_MAX`, 400
 characters) or failure count changed, plus one row `STAMPS_ID` (`~checked`, never listed) holding
-when each check last ran and how long it took. A pass or a warning resets the count. On the second
+when each check last ran. A pass or a warning resets the count. On the second
 failure `onOpen(row, env)` is called once; on the next pass `onClose(row, env)`; a hook's failure
 goes to `report(error, checkId)` and the run goes on.
 
+`POST /checks/:id/run` (Check again) runs one check now through the job's own path, so two
+failures open its problem and a pass closes it; a check run in the last `CHECK_AGAIN_MS` (60 s) is
+answered, not run (`ran: false`). Unknown or switched-off ids are 404; `mayRun(ctx)` narrows it (the template: `alerts.manage`). `problemOf(row, fix)` words the
+alert: title is lane and first sentence of the message, a "What to do:" line is added, and the fix
+is the check's own or Check again, so Needs you never offers Assign to me for a problem.
+
 `run(env, ctx)` runs every check at once and returns the ids by status, opened and closed.
-`list(env)` returns rows by lane then id, leaving out checks no mounted module declares. Given
-`off` (`@oltrem/core-config`), a switched-off module's checks (or a check whose own id is off,
-such as `audit.sealed`) are not run or listed, and an open problem of theirs, or of an undeclared
-check, is closed through `onClose`.
+`list(env)` returns rows by lane then id, leaving out undeclared checks. Given `off`
+(`@oltrem/core-config`), a switched-off module's checks (or a check whose own id is off) are not run
+or listed, and an open problem of theirs, or of an undeclared check, is closed through `onClose`.
 
 ## Service status
 
@@ -86,8 +90,8 @@ words are kept plain, 80 characters. It is an extra that starts off; off, no pag
 
 Given `watched` (`addresses(env)`, and `fetch` for tests), the check `health.addresses` (lane
 `services`, `WATCHED_EVERY`, 15m) and the Owner's setting `health.watched_addresses`
-(`WATCHED_SETTING`, Settings, Company): up to `WATCHED_MAX` (10) lines, each `https://…`, optionally
-` | ` and words its page must hold (`https://shop.example.com | Add to cart`).
+(`WATCHED_SETTING`): up to `WATCHED_MAX` (10) lines, each `https://…`, optionally ` | ` and words
+its page must hold (`https://shop.example.com | Add to cart`).
 
 | Result | When |
 |---|---|
@@ -110,8 +114,9 @@ show host and path, never the query.
 
 | File | What it proves |
 |---|---|
-| `test/health.test.ts` | Rows written; a problem opened on the second failure, `onOpen` once, `onClose` on a pass, a warning resetting the count; throws, timeouts and nonsense recorded with the reason; undeclared rows left out; the tick running the job, writing only changes, sleeping, twelve a run; the contract's refusals |
-| `test/budgets.test.ts` | With a stand-in for Cloudflare: one call per measure, every figure read, CPU in ms, size from D1; warn and fail lines; jobs paused and resumed after midnight UTC; a refused or missing key named with its fix, never shown; the key's steps; Workers Paid's month, no pause past 90%; an unreadable plan as free; the queue's backlog |
-| `test/status-pages.test.ts` | Declared only with pages; minor OK, major warns without an alert; no answer, 404, another shape, a move or a large answer said and OK; plain words; nothing asked while off |
+| `test/health.test.ts` | Rows; a problem opens on the second failure, closes on a pass; throws and timeouts recorded; undeclared rows left out; the tick's job; the contract's refusals |
+| `test/budgets.test.ts` | A stand-in for Cloudflare: every figure read, warn and fail lines, jobs paused and resumed, a missing key named with its fix, Workers Paid, the queue's backlog |
+| `test/status-pages.test.ts` | Only with pages; minor OK, major warns; no answer or another shape said and OK |
 | `test/watched.test.ts` | Each failure and warning; public addresses only; the query never shown |
-| `test/parts.test.ts` | A switched-off module's checks not run or listed, its open problem closed, running again when back on |
+| `test/parts.test.ts` | A switched-off module's checks not run or listed, its problem closed |
+| `test/check-again.test.ts` | Check again: a minute's rest, 404 and 403, a pass closing; `problemOf` titles, fixes and What to do |

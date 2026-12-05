@@ -24,7 +24,7 @@ is new or changed (even under the same version) has its capabilities registered,
 Owner role, each tenant's policy version moved and the index replaced. A seen version costs one
 read. IAM's own nine capabilities sit on plane `0`, so a new client's registry fills itself.
 
-76 JSON routes under `/api/iam` (74 here, plus core-module's `GET /home` and `GET /todo`). Each
+77 JSON routes under `/api/iam` (74 here, plus core-module's `GET /home`, `GET /todo` and `GET /report`). Each
 names the capability the pipeline checks; the function behind it checks the rest (standing, own
 grants, second person, fresh sign-in). Bodies and queries are schema-checked (`KIT-E-0422` names
 the field); lists take `limit` (50, at most 200) and `offset`; rows are camel case, flags
@@ -39,6 +39,7 @@ booleans, never a hash. Create `201` with ids, change or end `204`, read `200`.
 | `GET /me/grants`, `POST /me/grants/:id/activate` | `iam.self` | My grants; bring an eligible one into force |
 | `GET /me/options` | `iam.self` | What I may ask for: every role but Owner, every place |
 | `GET /todo` | `iam.self` | Home's Needs you (`waitingFor`) |
+| `GET /report?days=&to=` | `iam.read` | "Who has access" (Reports, monthly report): people who can sign in, added, switched off, API keys in use |
 | `GET`, `POST /me/requests`, `DELETE /me/requests/:id` | `iam.self` | My access requests |
 | `GET`, `POST /me/approvals`, `POST /approvals/:id/decision` | `iam.self` | Approvals I asked for; ask; decide one (same power, not the asker) |
 | `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | The company, the registry and every list, filtered by status, scope, role, subject or person; `/bindings?inForce=true`; each binding with `scopeName` and `scopeParentId` |
