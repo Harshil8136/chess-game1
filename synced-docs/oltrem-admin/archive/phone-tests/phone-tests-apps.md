@@ -1,0 +1,50 @@
+---
+title: "Phone tests owed: the Apps page: owed before 2026-11-25"
+status: record
+owner: vendor
+last_verified: 2026-12-05
+sources: [docs/phone-tests-apps.md, which held these lines until 2026-12-05]
+---
+
+# Phone tests owed: the Apps page: owed before 2026-11-25
+
+> **In plain words.** The phone tests of changes made before 2026-11-25, moved here from
+> [the living list](../../docs/phone-tests-apps.md) on 2026-12-05 to give the documents room. They still run
+> the same way; a line that passes or fails is noted in the living list.
+
+### The Apps page and one-click connect, 22 November
+
+From [record](../records/2026-11-22-apps-page-and-one-click-connect.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P377 | Slack, after the relay is set up: Continue with Slack, pick a channel, Allow | Back on Apps, "Slack is connected. A test was sent"; the row is marked for a moment; the test line is in the channel |
+| P378 | Discord the same way; then press Cancel on Discord's page instead of Authorize | First: connected, the test arrives. Then: "You cancelled on the app’s page, so nothing was connected" |
+| P379 | Spreadsheets, Google Sheets, pick a list, Create the sheet in Google | Google asks for your account; a new Google Sheet opens with the list filling in; Connected lists it |
+| P380 | Any other app; paste a Zapier, Make or n8n link (or a Slack Incoming Webhook) | Connected names the app it worked out (Zapier automation, Slack alerts); a Slack Workflow link is refused with what to paste instead |
+| P381 | A row under Connected: Send test, Pause, Turn on, Delete | Each says what it did; Paused shows a grey dot; Delete asks first |
+| P382 | Calendar, Outlook, Create my link; then Google Calendar | Outlook's panel offers Outlook.com and work or school; Google's link is a second one, and both rows are listed |
+| P383 | As a person without the Developer permission | The chat and automation cards are greyed with "Ask an Owner"; Calendar still works |
+| P385 | Any other app; paste the address of a Slack channel page (app.slack.com/…) | Refused: it says this is a Slack page and where the webhook link is |
+
+### The Apps page: logos, what is running, logs, 23 November
+
+From [record](../records/2026-11-23-apps-logs-connected-look.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P470 | With Airtable connected: the Airtable card | It shows Working (or Not answering) with the base's name, how fast it answered and when; tapping it opens that database's page, not Connect. "Add another" under it opens the Airtable connect page |
+| P471 | Connected, at the top | One line such as "2 working, 1 needs a look"; the Airtable base is listed among the rows and opens its page |
+| P473 | Open a calendar link in another app (or a browser), then System, Audit log | A row "connect.received" for that link: its name, whose it is, how many events, the address it came from; the link's own address is not in it |
+| P474 | A connected database's page, open a table; then the Audit log | A row "data.read-connections-rows" naming the database, with no rows or search words in it |
+
+### Everyone's links, 24 November
+
+From [record](../records/2026-11-24-everyones-links.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P512 | As an Owner, Admin, Integrations, Apps, then "Links your team made" in the Calendar part | It opens Everyone's links: it lists every calendar and spreadsheet link, whose it is and when it was last used |
+| P513 | Delete on someone else's link, then Delete link | It asks first, then says the link is deleted; the list no longer has it, and the Audit log has "connect.end" naming whose it was |
+| P514 | As a person without that permission, Apps | No "Links your team made"; their own links still under Connected |
+
