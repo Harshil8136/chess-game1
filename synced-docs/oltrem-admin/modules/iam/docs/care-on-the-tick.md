@@ -84,7 +84,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, Needs you).
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`) and model said.
   Unknown, revoked or ended: 401; a working key that may not make the call: 403 saying why.
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds a key named `<App> 2` and never revokes or deletes the first (2026-12-05); the
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds a key named `<App> 2` (`keyNameOf`, the Allow page's Name box, which the person may change) and never revokes or deletes the first (2026-12-05); the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app (2026-12-04) only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one

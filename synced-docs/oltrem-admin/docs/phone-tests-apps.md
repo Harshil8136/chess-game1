@@ -182,3 +182,4 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
 | P1428 | Block downloads; ask the AI for a CSV export | Refused: this key may not download files |
 | P1429 | Email me what it did; the AI changes something | The next day, one email listing its changes |
+| P1430 | Connect an AI app again, on the Allow page | A Name box filled in with "Gemini 2"; type Gemini (work), Allow: the list shows that name |
