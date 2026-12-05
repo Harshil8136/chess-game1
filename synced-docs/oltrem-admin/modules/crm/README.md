@@ -84,12 +84,12 @@ the record, never the note's words.
 |---|---|
 | `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or the move button; a phone shows stage chips and one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, then **+N more**, **No close date (N)**; an agenda on a phone) |
 | `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
-| `/crm/:object/:id` | Three columns on a computer (About with a pencil per field, Activity with **Upcoming** above history, Related), `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **Change**, **Remove** |
+| `/crm/:object/:id` | Three columns (About: a pencil per field, empty ones folded; a one-line note box, **Upcoming** above history; Related), `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | Overdue, due today and stalled deals, each with **Done** or **Open** |
 | `/crm/reports` | Open pipeline by stage, won and lost by owner (90 days), activities per person (7 days); **Download CSV** each |
-| `/crm/contacts/import` | **Continue with Google** (Contacts, read once) or a CSV; known emails skipped, 100 a press |
+| `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
-| `/crm/fields` | Each object's custom fields; **Add a field**, **Remove** |
+| `/crm/fields` | Each object's custom fields; **Add a field** (also on a record, an add form, a table's +), **Remove** |
 
 `/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
 Owner, **Remove for good** (confirmed); every list links to it. **Download CSV** (with

@@ -56,7 +56,7 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
 | P1490 | Deals, Board on a phone | Stage chips with counts; a chip shows that one lane; the move button opens Move to |
 | P1491 | Deals, Calendar | Month grid, today circled, "+1 more", **No close date (N)**; a phone shows a list |
-| P1492 | Add a contact | Name, email, company only; **Show all fields** opens the rest in sections |
+| P1492 | Add a contact | A few fields, **Show all fields**; as Owner, **+ Add field** adds one |
 | P1494 | Contacts table | Count beside the views; name column stays when scrolled; pills in colour |
 | P1508 | A company on a computer | Three columns; a field's pencil changes only it |
 | P1509 | Sales, Today and Reports | Today: overdue, due, stalled; Reports: bars and CSV |
