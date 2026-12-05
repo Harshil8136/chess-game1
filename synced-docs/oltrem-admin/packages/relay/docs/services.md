@@ -27,6 +27,7 @@ go back, each with the start it must have.
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens, lifetime, `who`; renewed through `/renew/google-analytics` |
 | Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/google-calendar` |
 | Gmail | `openid email …/auth/gmail.send` (no assessment), as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/gmail` |
+| Google Contacts | `openid email …/auth/contacts.readonly`, online | Token, lifetime, `who` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
 
@@ -108,8 +109,8 @@ A trip on its way at that moment fails, and the person presses again.
    the scope `.../auth/analytics.readonly` under Data access (sensitive: until the app is
    verified, people press Advanced, then Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
    client. Google Calendar: enable its API, add its two scopes and
-   `https://<relay>/back/google-calendar`. Gmail: enable the Gmail API, add `.../auth/gmail.send`
-   and `https://<relay>/back/gmail`.
+   `https://<relay>/back/google-calendar`. Gmail and Google Contacts: enable the Gmail and People APIs, add
+   `.../auth/gmail.send`, `.../auth/contacts.readonly`, `https://<relay>/back/gmail` and `/back/google-contacts`.
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
    application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
    permissions set Projects to Read and Secrets to Read, and, for the project's other sections in

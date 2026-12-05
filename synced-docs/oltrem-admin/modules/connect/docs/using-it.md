@@ -74,9 +74,11 @@ the page says anyone with the link reads them.
 Slack (`incoming-webhook`), Discord (`webhook.incoming`) and Google (`drive.file`, online access, no
 refresh token) in one press, the portal holding no app's secret. The Vendor runs one connect relay
 for every portal (`packages/relay`); `ONE_CLICK` lists its services (also Supabase, Airtable,
-PostHog, Google Analytics, Resend). Resend starts from Mail's Email settings and comes
-back there (`/email/connect?signedin=resend`, or `?trip=<why>`); the finish route saves its tokens
-on the company's Resend service with the providers registry and answers only the service's id.
+PostHog, Google Analytics, Resend, Gmail, Google Contacts). Resend and Gmail start from Email
+settings and come back there (`?signedin=<service>` or `?trip=<why>`), saved as the company's email
+service (only its id answered). Google Contacts (`contacts.readonly`, an hour, no refresh) starts
+with `then` (a `/crm` page), comes back `?contacts=<held>`, and `POST /google-contacts/people`
+reads 100 a page (`page` = `next`) or `{expired: true}`; nothing is stored.
 
 ### Two-way Google Calendar
 

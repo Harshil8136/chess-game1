@@ -47,31 +47,25 @@ else UTC.
 **Cloudflare's domain** (`src/edge.ts`, 2026-11-27): beside Web Analytics' site tag, or alone,
 a Cloudflare connection reads its website's domain (`zone`, else the token's only domain, found
 with `GET /zones`; a token made for Web Analytics alone is left quiet). `edge` holds every request
-Cloudflare answered, people and bots alike: requests, data, the cache's share, threats, HTTPS,
-distinct visitors, each against the window before, and each day (`httpRequests1dGroups`, a year
-kept), status codes, countries with threats, content types, HTTP and TLS versions; then, over the
-last 30 days at most (`httpRequestsAdaptiveGroups`), subdomains, pages, how the cache answered and
-the pages that failed. Its security over the same days (`edgeSecurityQuery`): what each
+Cloudflare answered, people and bots alike: requests, data, cache share, threats, HTTPS, distinct
+visitors against the window before, each day (`httpRequests1dGroups`, a year kept), status codes,
+countries, content types, HTTP and TLS versions; over 30 days at most
+(`httpRequestsAdaptiveGroups`), subdomains, pages, cache answers and failed pages. Its security over the same days (`edgeSecurityQuery`): what each
 protection did (`securityAction` and `securitySource`, allowed and logged requests left out), the
 pages and countries it acted on most, verified bots by kind, and the latest 10 events
 (`firewallEventsAdaptive`) with their rule; `ipClassMap` says what Cloudflare knows of the
-addresses. Over the same days, its DNS lookups (`edgeMoreQuery`: all, by name, kind of record and
-answer) and the mail Email Routing handled (by what happened, and SPF, DKIM and DMARC passes); and
-the account's Turnstile checks on the domain and its subdomains over the last week at most
-(`turnstileQuery`, the free plan's widest span; left quiet when the token lacks Account Analytics
-Read). No visitor's address or browser string is asked for. The domain alone fills the board's
-figures too (distinct visitors, HTML pages), and the board's "In plain words" gains the domain's
-sentences (`edgeReading`). Six calls: the zone, its year question, then its detail, its security,
+addresses. Also its DNS lookups (`edgeMoreQuery`), Email Routing's mail (outcome, SPF, DKIM, DMARC), and
+Turnstile checks over a week at most (`turnstileQuery`; quiet without Account Analytics Read). No visitor's address or browser string is asked for. The domain alone fills the board's
+figures too, and "In plain words" gains its sentences (`edgeReading`). Six calls: the zone, its year question, then its detail, its security,
 DNS and mail, and Turnstile side by side.
 
 **The other six apps** fill the same parts where their APIs allow (the table below). A report's
 calls are shared: `WEB_CALLS` (40 of the 50 a free-plan request may make) split evenly between the
 apps connected (`how.calls`). Each app asks its first answer, then its other parts in order of
 worth (channels, the hours, where visits start, right now, regions, systems, campaigns, where
-visits end, cities) while its share lasts, so four apps get fewer parts than one. A part the app's
-version does not know (400, 404) is left out quietly; any other failure is named in `missing`.
-Hours an app keeps on its own clock (Plausible, Google Analytics, Fathom) carry no `zone`, and the
-page says they are on the clock set in the app. Each part opens the app's own report where it has
+visits end, cities) while its share lasts, so four apps get fewer parts than one. A part the app does
+not know (400, 404) is left out quietly; other failures are named in `missing`. Hours on the app's
+own clock (Plausible, Google Analytics, Fathom) carry no `zone`. Each part opens the app's own report where it has
 one (`links`, `linksOf` in `web.ts`).
 
 | App | Asked through | Other parts | Not given |
