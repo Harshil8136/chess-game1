@@ -60,8 +60,8 @@ since the fleet does not build them; it stays on `npm run deploy` from its repos
 
 ## A new client (2026-12-04, found by itself since 2026-12-05)
 
-A new client needs no command line. The client adds the Vendor as Super Administrator and a card;
-the key reaches it when its Account Resources are All accounts. The next run (any push, or Retry)
+The client adds the Vendor as Super Administrator and a card; the key reaches it when its Account
+Resources are All accounts. The next run (any push, or Retry)
 gives every account with no portal and no other Worker a portal named after the account (Info@acme's
 account is Acme, `acme-portal`; a name another portal has gets a number, `acme-2-portal`), signed in
 to first by the Vendor of the portals already there. An account that runs other Workers is only
@@ -70,7 +70,7 @@ said. `OLTREM_FLEET_NEW` overrides, one line each: `account id | client name | V
 made when missing. Then it installs as `npm run deploy` would: workers.dev address, master key in
 Secrets Store, the portal's own key (D1 Write, Account Analytics Read), database, deploy and health
 check, the Vendor's email, alerts, the backup's settings and the Access door. Each step looks first,
-so a run that stopped carries on; later runs keep its door, and the release updates it.
+so a stopped run carries on. Each release keeps the door (email code, Cloudflare login).
 
 - **The client's account needs a card on file**: R2 stays off without one, even on the free plan;
   the run says so and installs nothing until it is on.
@@ -107,9 +107,10 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
      watch paths `packages/*`, `modules/*`, `vendor/*`, `templates/*`.
    - `OLTREM_FLEET_TOKEN` (secret, the key); `OLTREM_FLEET_FIRST` (the test portal's Worker, commas
      for several); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
-     kit only) and `OLTREM_FLEET_REPO` (`owner/name`).
+     kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
+     email, set on every portal; else copied from a portal).
 5. **Try it**: Deployments, Retry; the log lists every portal. `npm run oltrem -- fleet --check` with
-   the key set says the same from a computer, changing nothing.
+   the key set says the same, changing nothing.
 
 **The key** can deploy Workers, change their databases, storage and queues, a zone's rate-limit
 rule, Access apps and account-owned keys, and nothing else (not members, billing or DNS). Rotate it yearly, or at once if seen:

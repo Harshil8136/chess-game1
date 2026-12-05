@@ -51,7 +51,8 @@ Links join any two records, kept once a pair (the lower object first) and read f
 with an optional label; `Primary` is the company a contact or deal belongs to, kept equal to its
 `companyId`. 
 Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
-`BIN_DAYS` (30) the daily `crm.purge` job erases it (50 a run; none while writes are low); its
+`BIN_DAYS` (30) the daily `crm.purge` job erases it (50 a run; none while writes are low; an
+empty bin sleeps a week); its
 files are not served meanwhile. A company with over 500 records on it is refused (`4308`). Put back, links
 return where the other end remains; a taken address is refused (`4305`). Removed for good, its
 timeline, files, followers and notes logged only on it go too. The privacy answer finds the bin.
@@ -102,12 +103,10 @@ The sidebar shows them under Customers, as tabs of one Sales row.
 
 ## The routes
 
-All under `/api/crm` (the manifest lists each with its summary). Each object has `GET` and `POST
-/<object>` (list with `q`, `owner`, `company`, `lifecycle`, `pipeline`, `stage`, `view`, `filter`,
-`month`, `sort`, `dir`, `limit`, `offset`), `/<object>/export`, `/<object>/bulk`, `/<object>/:id`
-and its links; companies, contacts and deals their `timeline`, `follow` and `files`. Then
-`/pipelines`, `/stages/:id`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch` (one's
-own bulk change, 15 minutes; `{ undone, of }`), `/rights` and `/bin`.
+All under `/api/crm`; the manifest lists each with its summary. Each object has its list
+(`q`, `owner`, `view`, `filter`, `sort` and more), `export`, `bulk`, `/:id` and links; then
+`/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`.
+AI apps ask first for bulk, Undo and restore.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase` and so on). A stage move keeps the stages by id and
@@ -122,6 +121,7 @@ the days in the old one (`stage` on its line). A bulk change writes one timeline
 | `0115` | `crm_timeline` (filled with the activities already linked), `crm_files`, `crm_follows` |
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
 | `0121` | Indexes: linked lines by the other record, bin by age, board lanes, closed deals |
+| `0122` | Drops `crm_deals_board`, a prefix of the lane index |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs

@@ -45,12 +45,12 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1391 | Customers, Sales (Deals) | "Make the sales pipeline first" with one button; pressing it shows stage chips Lead to Lost and "The sales pipeline is made" |
 | P1392 | Deals, Add a deal | A dialog with name, amount in USD, close date, stage (with its %) and company; saving opens the deal's page with "Added." |
 | P1393 | A deal's page | Move to Proposal: "Moved to the new stage."; Log an activity (a call): it shows under What happened |
-| P1394 | Sales, Companies, then Contacts | Add a company with a domain, then a contact whose email has that domain: the contact's page lists the company without picking it |
+| P1394 | Companies, then Contacts | A contact whose email has a company's domain lists that company |
 | P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |
 | P1430 | A company's page, Remove | "Move this company to the bin?"; after it, the list says "Moved to the bin" and its contacts show no company |
 | P1431 | Deals, Bin (in the buttons row) | The company with "Goes for good on" a date 30 days ahead; Put back opens it with "Put back", its contacts linked again |
 | P1432 | Bin as the Owner, Remove for good | A confirm that says it cannot be undone; then "Removed for good." |
-| P1433 | Deals as the Owner, Download CSV | A CSV file of the list as filtered, with amounts; a person whose role lacks "See deal amounts" sees no amount on the list, board or deal page, and no amount box in Add a deal |
+| P1433 | Deals as the Owner, Download CSV | The filtered list with amounts; without "See deal amounts" no amount anywhere |
 | P1434 | Deals, tick two, Move to stage Lost | The dialog chooses nothing; without a reason it says the stage needs why it was lost; with Price both move and Undo is offered |
 | P1460 | Sales, Companies | Coloured status pills, logo tiles, Last contacted, Next activity (overdue in red); chips Leads, Clients, Mine |
 | P1461 | Add a company | Status, source, LinkedIn, size: saved, then shown under Details |
@@ -61,3 +61,5 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1471 | Deals, Board, Move to on a card | Only that card shows its stages; a press moves it |
 | P1472 | Sign in as a clerk without amounts | A custom money field is not shown on a company or its list |
 | P1473 | Search a very long name | It narrows, no error |
+| P1474 | Contacts, Deals tables | One line a row; owner as a face and name; dates as 19 Jan 2027; "No activity" in amber |
+| P1475 | Deals | Four views and More views; one Filters button |
