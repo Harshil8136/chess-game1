@@ -159,7 +159,7 @@ planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
 - **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- **Used by:** oltrem fleet, the deploy command of the kit's Workers Builds connection: releases every portal (docs/reference/fleet.md); and installs the first portal of an account named in OLTREM_FLEET_NEW
+- **Used by:** oltrem fleet, the deploy command of the kit's Workers Builds connection: releases every portal (docs/reference/fleet.md); and installs each new client's first portal
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
 - **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
 - **Why:** Every push to the kit updates every portal (the owner's choice); Cloudflare's builder connects from one account only, so one key reaches the clients' accounts. It replaces CLOUDFLARE_API_TOKEN for portals the fleet updates.

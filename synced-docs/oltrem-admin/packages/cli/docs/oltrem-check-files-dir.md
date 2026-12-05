@@ -53,8 +53,9 @@ fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FL
 `CLOUDFLARE_API_TOKEN`).
 
 0. **New portals** (`src/fleet-install.ts`, 2026-12-04): each line of `OLTREM_FLEET_NEW`
-   (`account id | client name | Vendor email`) whose account has no portal gets one, as
-   `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
+   (`account id | client name | Vendor email`, or `| skip`), and since 2026-12-05 each account
+   with no portal and no other Worker (named after the account, numbered when taken), gets one
+   once R2 is on and Zero Trust is set up (made when missing), as `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
    key made by the fleet key, database, migrations, deploy with its secrets, Vendor, alerts,
    backup settings and the door. Each step looks first; an installed portal only has its door kept.
    A line that does not read turns the run red.

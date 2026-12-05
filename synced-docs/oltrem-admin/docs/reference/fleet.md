@@ -58,21 +58,22 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 to return. A repository with modules of its own records them as `ownModules` with `autoUpdate` false,
 since the fleet does not build them; it stays on `npm run deploy` from its repository.
 
-## A new client (2026-12-04)
+## A new client (2026-12-04, found by itself since 2026-12-05)
 
-A new client needs no command line. The Vendor joins the client's account (setup step 1), adds the
-account to the fleet key's Account Resources, and adds a line to the build variable
-`OLTREM_FLEET_NEW`, one per client: `account id | client name | Vendor email`. The next run (Retry
-in Deployments, or any push) installs the portal as `npm run deploy` would: its workers.dev address
-(the account's workers.dev name made when it has none), the master key in Secrets Store, the
-portal's own key (D1 Write, Account Analytics Read) made by the fleet key in the client's account,
-the database and its migrations, the deploy and health check, the Vendor's email, alerts to it,
-the backup's settings and the Access door for the Vendor's email. Each step looks first, so a run
-that stopped carries on; once the portal exists, the line only keeps its door, and the release
-updates it like any other. An account not named there is never given a portal.
+A new client needs no command line. The client adds the Vendor as Super Administrator and a card;
+the key reaches it when its Account Resources are All accounts. The next run (any push, or Retry)
+gives every account with no portal and no other Worker a portal named after the account (Info@acme's
+account is Acme, `acme-portal`; a name another portal has gets a number, `acme-2-portal`), signed in
+to first by the Vendor of the portals already there. An account that runs other Workers is only
+said. `OLTREM_FLEET_NEW` overrides, one line each: `account id | client name | Vendor email`, or
+`account id | skip`. First the account is checked: R2 must be on, and a Zero Trust organization is
+made when missing. Then it installs as `npm run deploy` would: workers.dev address, master key in
+Secrets Store, the portal's own key (D1 Write, Account Analytics Read), database, deploy and health
+check, the Vendor's email, alerts, the backup's settings and the Access door. Each step looks first,
+so a run that stopped carries on; later runs keep its door, and the release updates it.
 
-- **The client's account needs a card on file**: R2 (the portal's files) and Zero Trust (its door)
-  stay off on an account without one, even on the free plans. The run names the one that is off.
+- **The client's account needs a card on file**: R2 stays off without one, even on the free plan;
+  the run says so and installs nothing until it is on.
 - **The backup key is the Vendor's**: after the first sign-in, Backups, Download the backup key.
   The portal keeps only the public half; the file is the only way to open a copy, so no private key
   passes through a build.
