@@ -69,7 +69,7 @@ failed send fails the job and is made up the next day.
 An extra (`analytics.monthly`) that starts off (migration `0125_parts_monthly_off.sql` for saved
 lists): the Monday summary's code for the last calendar month (UTC) against the month before,
 "Last month at" the company, from the 1st at 01:00 UTC: same Owners, `send` and lines, sections
-read for the month's days ("the N days before", the website's last 30). Beside the alerts' "Watched
+read for the month's days against the calendar month before (the website: its last 30). Beside the alerts' "Watched
 for you" it carries `backup`'s "Backed up" (copies made and failed, restore drills passed, days
 since one passed) and `iam`'s "Who has access" (people who can sign in, added and switched off, API
 keys in use). Marked in `analytics.summary_month`, keyed by month and Owner; a day not due costs

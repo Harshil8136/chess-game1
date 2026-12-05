@@ -67,7 +67,7 @@ goes to `report(error, checkId)` and the run goes on.
 
 `POST /checks/:id/run` (Check again) runs one check now through the job's own path, so two
 failures open its problem and a pass closes it; a check run in the last `CHECK_AGAIN_MS` (60 s) is
-answered, not run (`ran: false`). Unknown or switched-off ids are 404; `mayRun(ctx)` narrows it (the template: `alerts.manage`). `problemOf(row, fix)` words the
+answered, not run (`ran: false`), and that minute is the lease: of two presses at once one runs. Unknown or switched-off ids are 404; `mayRun(ctx)` narrows it (the template: `alerts.manage`). `problemOf(row, fix)` words the
 alert: title is lane and first sentence of the message, a "What to do:" line is added, and the fix
 is the check's own or Check again, so Needs you never offers Assign to me for a problem.
 
