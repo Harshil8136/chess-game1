@@ -22,12 +22,12 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency` and `crm.form_answers` and one job, `crm.purge`; no secret or variable. Without
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (who owns website leads) and job `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
-and, in `deal` mode, a deal; each only when none is open. The audit actor is the system.
+and, in `deal` mode, a deal; each only when none is open, owned by the lead owner. The audit actor is the system.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin,
@@ -87,9 +87,9 @@ the record, never the note's words.
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or the move button; a phone shows stage chips and one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, then **+N more**, **No close date (N)**; an agenda on a phone) |
+| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
-| `/crm/:object/:id` | Three columns (About: a pencil per field, empty ones folded; a one-line note box, **Upcoming** above history; Related), `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **More** (Remove) |
+| `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | Overdue, due today and stalled deals, each with **Done** or **Open** |
 | `/crm/reports` | Open pipeline by stage, won and lost by owner (90 days), activities per person (7 days); **Download CSV** each |
 | `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
