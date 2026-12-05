@@ -60,8 +60,7 @@ capabilities, kept as the module row's version); `capabilitySets(modules)` is th
 reads the rows; a `capabilityIndexSource` reads them once per isolate and replaces them after a
 registration, and the sessions, the governance and the handover share one, so the compiler and
 the check read the same index. `createIam(...).index` hands that one to the other modules (their
-`index` option), so a module's own checks use it too instead of reading the registry into a copy
-of their own on first use; the client template passes it to every module that takes one.
+`index` option), so their own checks use it too; the client template passes it to each.
 
 ## Compiling and checking
 
@@ -75,6 +74,9 @@ const scopes = allowedScopes(access, index, 'rooms.read'); // for WHERE scope_id
 `someoneElseDecides(db, index, { tenantId, me, capability, scopeId })` says whether another person
 decides at a place (at most `DECIDERS_CHECKED` compiled); with `mayAnswerOwn` it lets an Owner or
 the Vendor answer their own request in Approvals, Time off and Expenses.
+
+`locationsOf(db, tenantId)` (`locationsQuery` in a batch) lists the company's locations;
+`mustBeLocation` refuses another's as 404.
 
 The compiler reads the tenant, its tree, the person's groups, the bindings in force now for the
 person and those groups, the bound roles' capabilities and the person's overrides, in one batch,

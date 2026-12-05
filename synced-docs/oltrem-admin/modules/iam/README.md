@@ -8,7 +8,7 @@ authorizer, the governance: every write that changes who may do what, each refus
 actor could stand behind it, and the handover: the Vendor creates the one company and invites its
 first Owner, who takes it over, and the routes: the JSON side of all of it under `/api/iam`, with
 one call, `createIam`, that builds the sessions, the governance, the handover and the module the
-pipeline mounts. The phone screens follow.
+pipeline mounts.
 
 ## Contents
 
