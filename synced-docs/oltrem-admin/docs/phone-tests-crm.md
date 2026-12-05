@@ -57,3 +57,7 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1462 | A company's page | Colour facts, Call, Add a deal; on a phone one part at a time by the chips |
 | P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
+| P1470 | A company's page on a phone | Head buttons fit two rows; Link a record and + Attach on the panels; "Contacts 1"; times read "2 h ago" |
+| P1471 | Deals, Board, Move to on a card | Only that card shows its stages; a press moves it |
+| P1472 | Sign in as a clerk without amounts | A custom money field is not shown on a company or its list |
+| P1473 | Search a very long name | It narrows, no error |
