@@ -125,7 +125,7 @@ Stripe.
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | Marks an invoice paid by card, above |
 
-Module parts: search (title or address), Needs you (overdue at places the person makes invoices),
+Module parts: search (title or address), related (a client's invoices, by email), Needs you (overdue at places the person makes invoices),
 Reports under Money (sent, invoiced, paid, overdue, days to paid, paid per day, each currency once
 a second is used; paid is the funnel's last step), and the privacy answer (each invoice to a person,
 linking `/invoices?email=`). `store.csv(env, session)` gives the viewable invoices, newest 500, for

@@ -124,6 +124,12 @@ search: { title: 'Notes', capability: 'notes.read',
   find: async (words, ctx) => (await notesFor(ctx, containing(words))).map((n) => ({ title: n.title, href: `/notes/${n.id}` })) },
 ```
 
+**`related`**: a title, a capability and `find({ emails }, ctx)` answering `{ items, more }`
+(title, day, optional state and amount, a portal page). It adds `GET /api/<module>/related?email=`
+(`RELATED_EMAILS`, 20; `RELATED_ROWS`, 5). A page's `ctx.related(emails, only?)` asks every other
+part and drops the ones the person may not read; core-ui `HeldPanes` draws them. A CRM client shows
+their quotes, invoices and portal access; those pages link back to the client.
+
 ## When someone leaves
 
 **`leaving`**: a title, a capability, `list(ctx, email)` answering items (title, optional note, a

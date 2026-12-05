@@ -82,7 +82,7 @@ the printable page through `/account/open/quotes/<id>` once sent and while not w
 | `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft, or emails an open one again under a new message key; each answers `told` and `waiting` |
 | `POST /quotes/:id/withdraw` | `quotes.make` at its place | Withdraws a draft or sent quote |
 
-Module parts: search (title or address), Needs you (accepted in the last week where the person makes
+Module parts: search (title or address), related (a client's quotes, by email), Needs you (accepted in the last week where the person makes
 quotes), Reports under Money (sent, accepted and their value, win rate of those answered, sent per
 day, waiting oldest first, each currency once a second is used; sent and accepted are funnel steps),
 and the privacy answer (each quote to a person, linking `/quotes?email=`).

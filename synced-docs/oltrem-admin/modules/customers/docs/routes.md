@@ -28,6 +28,7 @@ Under `/api/customers`. `view` is `customers.view`, `manage` `customers.manage`,
 | `GET /services` | view | The sign-in services, never their secrets |
 | `POST /services` | services | Connects one by issuer, client id and secret, after reading its published details |
 | `POST /services/:id/on`, `/off`, `/remove` | services | Offer again, stop offering (its sign-ins stay), or remove it and its sealed secret |
+| `GET /related?email=` | view | Portal access for those addresses, for a CRM page |
 
 Search (customers by name or address) and the Reports section (new and all customers, who signed
 in, a line a day; sign-ins kept 30 days after they end) are module parts. Audited:

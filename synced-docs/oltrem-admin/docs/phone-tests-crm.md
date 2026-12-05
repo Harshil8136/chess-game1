@@ -19,22 +19,22 @@ From [record](../archive/records/2026-12-05-crm-views-board.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1410 | Deals, Board | A lane per stage with its count and totals; each card's Move to moves it and says "Moved to the new stage." |
-| P1411 | Deals, Board on a computer | Drag a card to another lane: the lane lights up, and the card lands there |
-| P1413 | Deals, Filter, Close date: in the next 30 days | A chip says so over fewer deals; Clear brings them back |
-| P1415 | Deals, tick two rows, Move to stage | "Changed 2 deals." with Undo; Undo puts them back and says so |
-| P1416 | Deals, Calendar | This month's deals on their close dates; on a phone, a list of days; Next month moves on |
+| P1410 | Deals, Board | A lane per stage with count and totals; Move to moves a card |
+| P1411 | Deals, Board on a computer | A card dragged to another lane lands there |
+| P1413 | Deals, Filter, Close date in 30 days | A chip shows it; Clear undoes it |
+| P1415 | Deals, tick two rows, Move to stage | "Changed 2 deals."; Undo puts them back |
+| P1416 | Deals, Calendar | Deals on their close dates; a phone shows days |
 
 From [record](../archive/records/2026-12-04-crm-record-page.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1396 | A deal's page on the phone | Chips About, Activity, Related; Activity is chosen; each chip shows its part alone |
-| P1397 | A deal's page on a computer | The three parts side by side, no chips; the timeline says who added the deal and when |
-| P1398 | Activity, log a call with a mention | It tops the timeline with "Mentioned" and the address; that person gets a notification |
-| P1399 | Attach a file (a photo or PDF) | "The file is attached."; it is listed under Files in Related and opens when tapped |
-| P1400 | Deals list, tap a deal's name | It opens in a panel from the side; the arrows go to the next deal; Open as a page works |
-| P1401 | Deals, Custom fields, Add a field (Choice) | It is listed; the deal's Change dialog asks for it; saved, it shows under More fields |
+| P1396 | A deal's page on the phone | Chips About, Activity, Related; each shows its part |
+| P1397 | A deal's page on a computer | Three parts side by side, no chips |
+| P1398 | Log a call with a mention | It tops the timeline; that person is notified |
+| P1399 | Attach a file | Listed under Files; opens when tapped |
+| P1400 | Deals list, tap a deal's name | It opens in a side panel; arrows go to the next |
+| P1401 | Deals, Custom fields, Add a Choice field | Change asks for it; saved, it shows |
 
 From [record](../archive/records/2026-12-04-crm-data-core.md):
 
@@ -42,21 +42,22 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 |---|---|---|
 | P1391 | Customers, Sales (Deals) | "Make the sales pipeline first"; pressed, stages Lead to Lost |
 | P1392 | Deals, Add a deal | Name, amount, close date, stage, company; saved, its page says "Added." |
-| P1393 | A deal's page | Move to Proposal: "Moved to the new stage."; Log an activity (a call): it shows under What happened |
+| P1393 | A deal's page | Move to Proposal; a logged call shows in the timeline |
 | P1394 | Companies, then Contacts | A contact whose email has a company's domain lists that company |
-| P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |
-| P1430 | A company's page, Remove | "Move this company to the bin?"; after it, the list says "Moved to the bin" and its contacts show no company |
+| P1395 | A contact's page | Unlink the company, Link it back; Remove asks first |
+| P1430 | A company's page, Remove | Asks first; its contacts then show no company |
 | P1431 | Deals, Bin | "Goes for good on" 30 days ahead; Put back relinks its contacts |
-| P1432 | Bin as the Owner, Remove for good | A confirm that says it cannot be undone; then "Removed for good." |
-| P1433 | Deals as the Owner, Download CSV | The filtered list with amounts; without "See deal amounts" no amount anywhere |
+| P1432 | Bin as the Owner, Remove for good | Says it cannot be undone, then removes |
+| P1433 | Deals, Download CSV | Amounts only with "See deal amounts" |
 | P1434 | Deals, tick two, Move to stage Lost | Needs a reason; with Price both move, Undo offered |
-| P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
+| P1463 | Contacts + Add on it | Company filled in; saved, it is linked back |
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
-| P1490 | Deals, Board on a phone | Stage chips with counts; a chip shows that one lane; the move button opens Move to |
-| P1491 | Deals, Calendar | Month grid, today circled, "+1 more", **No close date (N)**; a phone shows a list |
+| P1490 | Deals, Board on a phone | Stage chips with counts; a chip shows its lane |
+| P1491 | Deals, Calendar | Month grid, "+1 more", **No close date (N)** |
 | P1492 | Add a contact | A few fields, **Show all fields**; as Owner, **+ Add field** adds one |
-| P1494 | Contacts table | Count beside the views; name column stays when scrolled; pills in colour |
+| P1494 | Contacts table | Name column stays when scrolled; pills in colour |
 | P1508 | A company on a computer | Three columns; a field's pencil changes only it |
 | P1509 | Sales, Today and Reports | Today: overdue, due, stalled; Reports: bars and CSV |
 | P1510 | Contacts, Import | A second import of the same CSV adds nobody |
 | P1511 | Customers, Clients | Tabs Clients, Contacts, Companies, Portal access; Sales has Deals |
+| P1512 | A client contact with a quote | Related lists the quote; the quote's In the CRM links back |

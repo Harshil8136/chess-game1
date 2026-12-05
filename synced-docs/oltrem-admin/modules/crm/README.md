@@ -107,7 +107,8 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
 A record opened from a list opens in a panel beside it (`data-peek`), with previous and next.
 The sidebar shows two rows under Customers: **Clients** (an overview, Contacts, Companies, and the customers module's Portal access and
-Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices).
+Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or company
+shows what the other parts hold for its people (`related`); the CRM answers the same for them.
 
 ## The routes
 
