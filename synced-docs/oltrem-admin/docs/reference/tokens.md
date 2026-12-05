@@ -12,7 +12,7 @@ sources: [tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 1 active, 21 planned (nothing created yet), 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 2 active, 21 planned (nothing created yet), 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -30,9 +30,9 @@ planned; Airtable, the Vendor's Airtable OAuth integration (airtable.com/create/
 
 - **May do:** none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
 - **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in; each portal's Airtable connections made by signing in, which renew their tokens with it (modules/data)
-- **Stored in:** a Worker secret of the relay (wrangler secret put or the Cloudflare dashboard); the relay hands it to the portal, sealed with the connection's tokens
+- **Stored in:** a Worker secret of the relay; the relay hands it to the portal, sealed with the connection's tokens
 - **Rotation:** changes only when the integration is made again; set the new id, and the connections signed in with the old one sign in again
-- **Why:** Airtable gives an app no lasting key: a sign-in gives an hour's access token and a refresh token, and a public integration (PKCE, no secret) lets each portal renew them with this id, so no portal or relay endpoint holds a secret for it.
+- **Why:** Airtable gives no lasting key: a public integration (PKCE, no secret) lets each portal renew its hour-long tokens with this id, so nothing holds a secret for it.
 
 ## BACKUP_PUBLIC_KEY
 
@@ -62,7 +62,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client, 
 - **Used by:** as CLOUDFLARE_ACCOUNT_ID
 - **Stored in:** as CLOUDFLARE_ACCOUNT_ID
 - **Rotation:** make a new token from the same template in the client's dashboard, replace the repository secret, delete the old token; yearly, or at once if exposed
-- **Why:** GitHub Actions runs the gate and then the deploy, so it needs a token for that one account; a token cannot make a token, so this one is made by hand at setup. Retired if GitHub's short-lived identity (OIDC) can replace it.
+- **Why:** GitHub Actions runs the gate and the deploy, so it needs a token for that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
 
 ## DISCORD_CLIENT_ID
 
@@ -112,7 +112,7 @@ planned; Google, the Vendor's Google Cloud OAuth client (a Web application). Sou
 - **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in
 - **Stored in:** a Worker secret of the relay (its README says how to set it)
 - **Rotation:** changes only when the app is made again; set the new id
-- **Why:** Google exchanges the sign-in code for a one-time access token, used once by the portal to create the sheet, only with the client's id and secret.
+- **Why:** Google exchanges the sign-in code for a one-time token (the portal makes the sheet with it) only with the client's id and secret.
 
 ## GOOGLE_CLIENT_SECRET
 
@@ -139,10 +139,10 @@ planned; none: generated locally, the client's Worker. Source: plan section 8.4.
 planned; Cloudflare, the client's own Cloudflare account; account-owned, not tied to a person. Source: plan section 9.3.
 
 - **May do:** Account, D1: Edit (for the database export API); Account, Account Analytics: Read (for Status's budgets)
-- **Used by:** the jobs workflow inside the client's Worker: the nightly database export; the backup module's Time Travel bookmark route; Status's measure job: the day's use of the free plan and R2's month, from the GraphQL Analytics API, shown on Status and Files, Storage
+- **Used by:** the nightly database export (jobs workflow); the backup module's Time Travel bookmark route; Status's measure job: the free plan's use from the GraphQL Analytics API
 - **Stored in:** a Worker secret (wrangler secret put)
 - **Rotation:** make a new token with the same two scopes (the form npm run deploy shows), set it with wrangler secret put, delete the old one; yearly
-- **Why:** The nightly export calls the database export API, which needs an account token; widened with Account Analytics Read for Status's budgets. It is the only token that lives inside a Worker.
+- **Why:** The database export API needs an account token; Account Analytics Read was added for Status's budgets. The only token inside a Worker.
 
 ## OLTREM_FLEET_GITHUB_TOKEN
 
@@ -152,27 +152,37 @@ planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 - **Used by:** oltrem fleet: an issue for each portal that did not update, closed when a later run updates it
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account; optional
 - **Rotation:** make a new fine-grained token with the same access, replace the build secret, delete the old one
-- **Why:** A failed update must reach someone: an issue emails the Vendor and the kit's agents can read it. The builder's own access cannot write to GitHub.
+- **Why:** A failed update must reach someone: an issue emails the Vendor. The builder cannot write to GitHub.
+
+## OLTREM_FLEET_HOOK
+
+active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fleet; created 2026-12-05. Source: as OLTREM_FLEET_GITHUB_TOKEN.
+
+- **May do:** none: starts one fleet build on main
+- **Used by:** oltrem fleet copies it to a portal whose Vendor turned on Start the fleet every day; that portal's job github.daily-update calls it
+- **Stored in:** a build secret of oltrem-fleet; a copy in that portal's database
+- **Rotation:** make a new hook, replace the build secret; the next run copies it
+- **Why:** Builds run only on a push; a quiet day needs a hook to start one.
 
 ## OLTREM_FLEET_TOKEN
 
 planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
 - **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- **Used by:** oltrem fleet, the deploy command of the kit's Workers Builds connection: releases every portal (docs/reference/fleet.md); and installs each new client's first portal
+- **Used by:** oltrem fleet, the fleet build's deploy command: releases every portal and installs new ones (docs/reference/fleet.md)
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
 - **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
-- **Why:** Every push to the kit updates every portal (the owner's choice); Cloudflare's builder connects from one account only, so one key reaches the clients' accounts. It replaces CLOUDFLARE_API_TOKEN for portals the fleet updates.
+- **Why:** Every push updates every portal (the owner's choice); the builder connects from one account, so one key reaches the clients' accounts. It replaces CLOUDFLARE_API_TOKEN for fleet portals.
 
 ## PERSONAL_PAT
 
-active; GitHub, the vendor's own GitHub account; the token that already publishes the other repositories' documentation to the mirror, reused under the same name; created 2026-10-19. Source: plan section 15.5.
+active; GitHub, the vendor's own GitHub account; the token that already publishes the other repositories' docs to the mirror; created 2026-10-19. Source: plan section 15.5.
 
 - **May do:** write to the contents of the public docs mirror repository, all the job needs; its exact scopes were set by the vendor, who confirms they are no wider
 - **Used by:** the mirror-docs job of .github/workflows/verify.yml, after the identifiers gate on a push to main
 - **Stored in:** an Actions secret of this repository (Settings, Secrets and variables, Actions)
 - **Rotation:** make a new token with the same access in the GitHub account, replace the secret in every repository whose mirror job uses it, delete the old token
-- **Why:** The run's own token cannot write to another repository, and the mirror is one. A token with that access already existed, so it was reused.
+- **Why:** The run's own token cannot write to another repository; this existing token could, so it was reused.
 
 ## RELAY_PORTALS
 
@@ -192,7 +202,7 @@ planned; as RELAY_PORTALS. Source: as RELAY_PORTALS.
 - **Used by:** as RELAY_PORTALS
 - **Stored in:** a Worker secret of the relay, piped from the script into wrangler secret put so it never shows
 - **Rotation:** run the script again into wrangler secret put; sign-ins under way at that moment fail and the person presses again
-- **Why:** A trip's state travels in addresses others can see; without the relay's own key anyone who read it could seal an answer of their own to it (the security review of 2026-11-22).
+- **Why:** A trip's state travels in visible addresses; without the relay's key anyone who read it could seal an answer to it (security review 2026-11-22).
 
 ## SESSION_KEY
 
@@ -232,7 +242,7 @@ planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth
 - **Used by:** as SLACK_CLIENT_ID
 - **Stored in:** as SLACK_CLIENT_ID
 - **Rotation:** changes only when the app is made again; set the new id
-- **Why:** Supabase exchanges the sign-in code for a Management API token, used once by the relay to read the picked project's secret key, only with the app's id and secret.
+- **Why:** Supabase exchanges the sign-in code for a Management API token (used once, to read the picked project's secret key) only with the app's id and secret.
 
 ## SUPABASE_CLIENT_SECRET
 

@@ -15,9 +15,8 @@ sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages
 > saves a restore point, applies migrations, deploys, checks the portal answers, and steps back when
 > it does not. A portal that did not update gets a GitHub issue, closed by a later good run.
 
-No client repository and no GitHub Actions minutes are needed. The kit repository is connected once,
-to the Vendor's account (a GitHub account should point at one Cloudflare account), and reaches the
-clients' accounts with a key. It uses the Vendor's free build minutes (3,000 a month, one build at a
+No client repository and no GitHub Actions minutes are needed. The kit is connected once, to the
+Vendor's account, and reaches the clients' accounts with a key. It uses the Vendor's free build minutes (3,000 a month, one build at a
 time, 20 minutes each); a portal takes one to two minutes, and an unchanged one is skipped.
 
 ## What one run does
@@ -59,8 +58,8 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    by the first run that updates it.
 
 **Kept out**: `autoUpdate` false in `build_choices` (a later `npm run deploy` keeps it); set it true
-to return. A repository with modules of its own records them as `ownModules` with `autoUpdate` false,
-since the fleet does not build them; it stays on `npm run deploy` from its repository.
+to return. A repository with its own modules (`ownModules`) is kept out too: the fleet does not
+build them, so it stays on `npm run deploy`.
 
 ## A new client (2026-12-04, found by itself since 2026-12-05)
 
@@ -105,13 +104,13 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
      `oltrem-relay`). Zone Resources: All zones. TTL: at least a year.
 4. **Connect the kit once**: Workers and Pages, Create, Import a repository, the kit, project
    `oltrem-fleet`:
-   - Branch `main`, root `/`; build `npm install && npm run build`; deploy `npm run oltrem -- fleet`;
+   - Branch `main`, root `/`; build `npm run build`; deploy `npm run oltrem -- fleet`;
      watch paths `packages/*`, `modules/*`, `vendor/*`, `templates/*`.
    - `OLTREM_FLEET_TOKEN` (secret, the key); `OLTREM_FLEET_FIRST` (the test portal's Worker, commas
      for several); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
      email, set on every portal, else copied from one; more addresses after commas are named there as
-     Vendors).
+     Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook, for Start the fleet every day).
 5. **Try it**: Deployments, Retry; the log lists every portal. `npm run oltrem -- fleet --check` with
    the key set says the same, changing nothing.
 
@@ -119,10 +118,5 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
 rule, Access apps and account-owned keys, and nothing else (not members, billing or DNS). Rotate it yearly, or at once if seen:
 a new key with the same permissions, replace the secret, delete the old one. Its row is in the
 [token registry](tokens.md).
-
-## Not done yet
-
-- **No push**: a waiting client comes with the next push or a Retry.
-- **Client modules**: built only by the client's own `npm run deploy` (above).
 
 Tests: `packages/cli/test/fleet.test.ts`, `fleet-install.test.ts`.
