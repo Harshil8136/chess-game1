@@ -29,7 +29,7 @@ const apiKey = await envelope.open(wrapped, sealed, { tenant, row: instanceId })
 **Where the KEK lives** (2026-11-27, the owner's pick): in the account's Cloudflare Secrets Store,
 bound as `KEK_STORE`, where a change shows in the account's audit log and a person who may deploy
 Workers cannot replace it; portals set up before keep the `KEK` Worker secret until `npm run
-deploy` moves it (`@oltrem/cli` kek-store.ts). A Worker can only read a stored secret, so the
+deploy` or the fleet moves it (`@oltrem/cli` kek-store.ts). A Worker can only read a stored secret, so the
 credentials themselves stay sealed in the database: Secrets Store holds one key per portal, never
 the keys people add.
 

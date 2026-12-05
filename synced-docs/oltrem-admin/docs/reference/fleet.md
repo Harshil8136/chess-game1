@@ -33,9 +33,11 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 4. **Once a day for clients** (2026-12-05, the owner's pick): a client released less than 20 hours
    ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the day's
    pushes. Test portals get every push; `[release now]` in the commit's message releases every client.
-5. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
+5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
+   is released to bind it; the old secret goes once no data key names it (kek-store.ts `fleetKek`).
+6. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
    and the choices is kept after a good update; a docs-only push updates nobody.
-6. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
+7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    Parts page's add-ons), and runs
    `oltrem release` (restore point, migrations, deploy, health check, step back). The database is
    never stepped back: kit migrations only add (`scripts/migrations.test.mjs`). On a portal's own
@@ -43,12 +45,12 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    in 10 s from one address at one location, refused 10 s at the edge); a zone with a rule of the
    client's own is left as it is (the free plan allows one), and a key without Zone WAF Edit is
    named with the fix.
-7. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
+8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
    reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
    address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
    relay's `RELAY_PORTALS` is rewritten only when the portal list changes (`relay_mark`). No relay
    is only said; a relay in two accounts links nothing and turns the build red.
-8. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
+9. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
    per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error
    lines on a failed deploy. Red when any portal failed or was held, or none was found. With the
    GitHub token, an issue `Fleet: <worker> did not update` per portal (a comment when open), closed
@@ -90,10 +92,8 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
 3. **Make the fleet key** under My Profile, API Tokens, Custom token (not an account's own API Tokens
    page, which reaches one account only):
    - Account: Workers Scripts Edit, D1 Edit, Workers KV Storage Edit, Workers R2 Storage Edit,
-     Queues Edit, Account Secrets Store Edit, Account Settings Read. Secrets Store Edit is what
-     binds a portal's master key once `npm run deploy` has moved it there; a key
-     without it can still read nothing there, so such a portal's release is refused by wrangler,
-     never run without its key. An existing key gets it by Edit on the token: its value stays.
+     Queues Edit, Account Secrets Store Edit, Account Settings Read. Secrets Store Edit binds and
+     moves a portal's master key; without it such a portal's release is refused by wrangler. An existing key gets it by Edit on the token: its value stays.
    - Account, for new clients (2026-12-04): Account API Tokens Edit (the portal's own key),
      Access: Apps and Policies Edit and Access: Organizations, Identity Providers, and Groups Edit
      (the door).

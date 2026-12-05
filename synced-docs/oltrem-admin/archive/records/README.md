@@ -181,3 +181,4 @@ The records since 25 November:
 | [API keys: money hidden, delete with a yes, one clear card](2026-12-05-key-permissions-and-safeguards.md) | `guard` money/api, powers delete 8 and run 16, Permissions and safeguards; P1466-P1470 |
 | [CRM pages rebuilt](2026-12-05-crm-pages-rebuild.md) | details, colour, add from a record; migration 0119; P1460-P1464 |
 | [Section icons in four styles](2026-12-05-icon-styles.md) | Phosphor duotone default, Solid, Outline, Classic; look's third part; P1476-P1478 |
+| [The fleet moves a lost master key](2026-12-05-fleet-moves-master-key.md) | new stored key; data keys rewrapped hourly; old secret then removed |
