@@ -22,7 +22,8 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 
 ## What one run does
 
-0. **Installs a new client's first portal** when `OLTREM_FLEET_NEW` names its account (below).
+0. **Order** (2026-12-05): test portals, clients oldest first, then up to 2 new portals (none while
+   a test portal fails). Nothing starts after 12 min; a throw stops one portal only.
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
    `CLIENT_ID` `<worker>`. Anything else is left alone.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
@@ -52,7 +53,8 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    is only said; a relay in two accounts links nothing and turns the build red.
 9. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
    per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error
-   lines on a failed deploy. Red when any portal failed or was held, or none was found. With the
+   lines on a failed deploy. Red when any portal failed or was held, a door or Vendor could not be
+   set, or none was found. A failed update is a `failure` row in the portal's Deployments. With the
    GitHub token, an issue `Fleet: <worker> did not update` per portal (a comment when open), closed
    by the first run that updates it.
 
@@ -120,9 +122,7 @@ a new key with the same permissions, replace the secret, delete the old one. Its
 
 ## Not done yet
 
-- **The door**: an update keeps an existing portal's Access; only a portal named in
-  `OLTREM_FLEET_NEW` has its door kept by the fleet. Elsewhere a door change needs `npm run deploy`,
-  so nothing the screens need signed in may sit on a path an older door opened.
+- **No push**: a waiting client comes with the next push or a Retry.
 - **Client modules**: built only by the client's own `npm run deploy` (above).
 
-Tested with stand-ins in `packages/cli/test/fleet.test.ts` and `fleet-install.test.ts`.
+Tests: `packages/cli/test/fleet.test.ts`, `fleet-install.test.ts`.

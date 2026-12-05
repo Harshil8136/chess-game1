@@ -54,7 +54,7 @@ Under `/api/github`, through the IAM module's sessions and check.
 ## Health
 
 `github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, since
-production may then be behind the code, with the run's link; **warn** when a newer kit is
+production may then be behind the code, with the run's link (fleet: its build log); **warn** when a newer kit is
 published than production runs, and before any run is reported; **ok** otherwise, with the kit
 version and the commit (or, for a deploy from a computer or the fleet, the way it was put up).
 A newer kit says how it arrives: the fleet brings it, or `pnpm exec oltrem upgrade` and
