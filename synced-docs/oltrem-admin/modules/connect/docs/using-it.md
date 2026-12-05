@@ -120,7 +120,7 @@ sequenceDiagram
 | Never a dead end | One step only for an app the relay names at `/ready`; the rest get the other way, and a "not set up" trip names the app |
 | Setup checklist | At the foot of Apps the Vendor sees each one-step app Ready, or its steps |
 | Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone and the person returns there with it |
-| Every failure said | A trip that brings nothing back writes `connect.oneclick-finish` to the audit log as `failed` (`refused` when the person cancelled) with the step that stopped it (`why`, never a value it carried), and logs it; the page shows only the reason's notice |
+| Every trip said | `connect.oneclick-finish` in the audit log: `ok` with `account` (Google's verified email, Slack's workspace, PostHog's organizations), or `failed`/`refused` with the step that stopped it (`why`) |
 
 Teams and Google Chat would need Microsoft's and Google's verification and a kept refresh token;
 Zapier and Make only for store-listed apps. They stay on the pasted link.

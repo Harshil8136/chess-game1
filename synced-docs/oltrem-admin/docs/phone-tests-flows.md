@@ -217,6 +217,7 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1306 | Apps, Calendar: Continue with Google, allow | A company calendar in Google holds your bookings, shifts and days off |
 | P1307 | Book something; Calendar card: Sync now | It shows in that Google calendar; cancelled, it goes |
 | P1308 | Add a Google event, then book over its time | Refused as busy; Disconnect removes the calendar |
+| P1470 | Calendar card after Continue with Google | "Linked to" your Google email, as in Audit |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

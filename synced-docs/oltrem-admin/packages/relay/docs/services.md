@@ -20,12 +20,12 @@ go back, each with the start it must have.
 |---|---|---|
 | Slack | `incoming-webhook` | The picked channel's webhook address, its name, the workspace's name (the token dropped) |
 | Discord | `webhook.incoming` | The picked channel's webhook address (no bot joins) |
-| Google | `…/auth/drive.file`, online, PKCE | Only the new sheet's address: the relay creates it with the token, used once |
+| Google | `openid email …/auth/drive.file`, online, PKCE | Only the new sheet's address (the relay creates it with the token, used once) and `who` |
 | Supabase | None sent (the app has Projects and Secrets read), PKCE, id and secret as HTTP Basic | The project's address, name and `sb_secret_…` key, plus the Management API token (an hour), refresh token and lifetime; with several projects and none picked, the list (ref, name) and no token |
 | Airtable | `data.records:read schema.bases:read`, PKCE, id alone (no secret) | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
 | PostHog | `project:read query:read session_recording:read` (recordings since 2026-11-27, for the portal's player, optional in the client document so a declined or newly added scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
-| Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens and lifetime; renewed through `/renew/google-analytics` |
-| Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens and lifetime; renewed through `/renew/google-calendar` |
+| Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens, lifetime, `who`; renewed through `/renew/google-analytics` |
+| Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/google-calendar` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
 
@@ -101,13 +101,11 @@ A trip on its way at that moment fails, and the person presses again.
    redirect `https://<relay>/back/discord` and copy the Client ID and Client Secret.
 4. **Google.** In console.cloud.google.com make a project and enable the Google Sheets API. Under
    Google Auth Platform: Branding (the app's name and a support address), Audience External and
-   Publish app, Data access with the `.../auth/drive.file` scope (Google's non-sensitive level, so
-   no verification), then Clients, Create client, Web application, with the authorized redirect URI
+   Publish app, Data access with `openid`, `email` and `.../auth/drive.file` (non-sensitive), then Clients, Create client, Web application, with the authorized redirect URI
    `https://<relay>/back/google`. Copy its Client ID and secret. For Sign in with Google Analytics,
    in the same project enable the Google Analytics Data API and the Google Analytics Admin API, add
-   the scope `.../auth/analytics.readonly` under Data access (Google lists it as sensitive: until
-   the app is verified, people see "Google hasn't verified this app" and press Advanced, then
-   Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
+   the scope `.../auth/analytics.readonly` under Data access (sensitive: until the app is
+   verified, people press Advanced, then Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
    client. Google Calendar: enable its API, add its two scopes and
    `https://<relay>/back/google-calendar`.
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
