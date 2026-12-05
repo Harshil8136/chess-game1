@@ -45,7 +45,7 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `app.image` | `apps.manage` | `<app>[.<member>]:<64 hex digits>` | `upgrade` | yes | Pin the app or member to an exact version of its image by its sha256 digest, in the same repository. It pulls first and changes nothing if the pull fails or takes too long; then it switches, health-checks, and puts the old manifest and unit back at once if the new version is not healthy. A pinned version never updates on its own |
 | `app.secret` | `apps.manage` | `<app>[.<member>]:<KEY>:<stage id>` | none | yes | Write one key the manifest lists in `secrets` into the app's root-only key file, then restart it if it runs. The value is in the request body only (below) |
 | `app.release` | `apps.manage` | `<app>:<version>:<sha256>:<stage id>` | none | yes | The Install button: install the newer version of an app this console was built with (only `whatsapp-lab`). Builds its image on the server, applies the group, health-checks the member it built, and applies the old manifest again at once if it is not healthy (below) |
-| `app.reset` | `apps.manage` | An app group's name | its name | yes | The Reset button: only a group whose manifest says `resettable = true` (the trial CRMs). Stops it, keeps a root-only copy of its folder (the newest 3), empties the folder, gives each member's `reset_secrets` a new value and applies the group again, so it starts empty (below) |
+| `app.reset` | `apps.manage` | An app group's name | its name | yes | The Reset button: only a group whose manifest says `resettable = true` (none since the CRM trial ended on 2026-12-05). Stops it, keeps a root-only copy of its folder (the newest 3), empties the folder, gives each member's `reset_secrets` a new value and applies the group again, so it starts empty (below) |
 | `logs.purge` | `logs.purge` | Dates and kinds | `delete` | yes | Delete stored log files for past days |
 | `logs.vacuum` | `logs.purge` | Days | `delete` | yes | Delete journal files (and recordings in them) older than N days |
 | `retention.set` | `retention.manage` | Key and days | none | yes | Change how long one kind of log is kept |
@@ -186,12 +186,12 @@ arguments that replace the image's command, like `["--appendonly", "yes"]`; each
 letters, digits and `._/:=@+,-` only, so systemd has nothing to split or expand). Added
 2026-11-04 so the hotel's current WhatsApp stack moves in with no change to its workflows.
 
-Since 2026-11-29 (the CRM trial, [CRMS](CRMS.md)) a member may also name `tmpfs` (up to eight
+Since 2026-11-29 (added for the CRM trial, which ended 2026-12-05) a member may also name `tmpfs` (up to eight
 absolute folders, each a small writable tmpfs, for an image that writes its run files under a
 read-only root, like Apache's `/run/apache2`) and `volumes_from` (another member of the group
 whose volumes it mounts at the same paths, for a worker or cron beside its app). A group may set
 `low_ports = true`, which lets its members listen on ports below 1024 without a capability (the
-pod's own `net.ipv4.ip_unprivileged_port_start=0`, inside its network namespace only). A member may set `restart = "always"` (default `"on-failure"`) when its program exits 0 while it waits for another member, as EspoCRM's daemon does during the app's first install.
+pod's own `net.ipv4.ip_unprivileged_port_start=0`, inside its network namespace only). A member may set `restart = "always"` (default `"on-failure"`) when its program exits 0 while it waits for another member, as a background worker may while its app installs itself.
 
 `vps app rm <app>` keeps the app's data and manifest. `vps app rm <app> --purge --confirm <app>`
 (the CLI only, as root) first packs the manifest, its key files and `/srv/apps/<app>/` into
@@ -302,19 +302,17 @@ run's result with `actions/job` and records it. The server allows that job exact
 
 ## Resetting an app (`app.reset`, 2026-11-29)
 
-For the CRM trial ([CRMS](CRMS.md)): one press starts a CRM again as on its first day, so it
-can be handed to the next person to try. `vps act reset:<group>` (and `vps app reset <group>
+Built for the CRM trial (ended 2026-12-05; no group is resettable now): one press starts an app
+group again as on its first day. `vps act reset:<group>` (and `vps app reset <group>
 --confirm <group>` in the terminal) refuses any app whose manifest does not say
 `resettable = true` and a blocked app. Then it stops the group, copies `/srv/apps/<group>/` to
 `/srv/backups/apps/<group>-reset-<time>.tar.gz` (root only; only the newest 3 reset copies of
 that app are kept, and nothing is deleted when the copy fails, the app is started again
 instead), empties the folder, writes a new random value for each key a member lists in
-`reset_secrets` (one value per key name, so members that list the same key, like EspoCRM's app
-and its People helper, keep sharing it; the other keys stay, so the databases come back with the same passwords), and
-applies the group: the folders are made again, the databases start empty and the CRM installs
+`reset_secrets` (one value per key name, so members that list the same key keep sharing it; the other keys stay, so the databases come back with the same passwords), and
+applies the group: the folders are made again, the databases start empty and the app installs
 itself. The manifest, the images, the site, the tunnel route and the Access app stay. The new
-values are never shown; EspoCRM's first admin password is read on the server
-([CRMS](CRMS.md#keys)). The plan, and the People tab that comes next:
+values are never shown; they are read on the server from the app's root-only key files. The plan:
 [specs/2026-11-29-crm-reset-and-people.md](../specs/2026-11-29-crm-reset-and-people.md).
 
 ## Not in this list

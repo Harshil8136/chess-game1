@@ -97,7 +97,6 @@ Every page has the same three layers (see the design system, `documentation/refe
 | Restore tests | Maintain | `host.view` | Do backups restore on the server? |
 | Terminal | Operate | `terminal.ops` | A recorded shell |
 | Files | Operate | `files.view` | Browse and change files |
-| CRM people | Operate | `apps.bridge.view` | Who can sign in to each trial CRM? |
 | Alerts | Security | `security.view` | What did the audit pipeline flag? |
 | Timeline | Security | `audit.view` | Who did what? |
 | Recordings | Security | `sessions.replay` | Replay recorded terminal sessions |
@@ -173,11 +172,9 @@ Every page has the same three layers (see the design system, `documentation/refe
   app's root-only key file and restarts the app if it runs. The value is write-only: it is never
   shown again, and the box is cleared the moment the action starts.
 - The inspector's **Reset** section (since 2026-11-29), for `apps.manage` on a group whose
-  manifest says `resettable = true` (the trial CRMs only): Reset `<group>` (`app.reset`, the
+  manifest says `resettable = true` (none since the CRM trial ended on 2026-12-05): Reset `<group>` (`app.reset`, the
   typed name, a fresh sign-in) keeps a root-only copy of its folder, deletes everything in it and
   starts it as on its first day ([ACTIONS](ACTIONS.md#resetting-an-app-appreset-2026-11-29)).
-- The inspector's **People** section, for `apps.bridge.view` on a group with a `people` member
-  that has a bridge: a link to the CRM people page.
 - **Updates** (since 2026-11-07), for `apps.manage`: when this console was built with a newer
   version of an app it can install (only `whatsapp-lab`) than the one its member's image names,
   a panel above the apps says so with an **Install `<version>`** button (`app.release`, a fresh
@@ -394,34 +391,6 @@ redraw it (`memo`), and the terminal fits its size at most once per animation fr
   and delete also a sign-in from the last 10 minutes.
 - About: what the page does, where changes are allowed, what is always refused, the limits and
   the keyboard shortcuts.
-
-**CRM people** (since 2026-11-29, see [CRMS](CRMS.md#people-all-four-since-2026-11-29))
-
-- Status: how many people across how many CRMs, and how many have admin rights somewhere.
-  **Add person** at the top opens a sheet: tick one CRM or several (the open CRM's tab ticks
-  just that one, Everyone ticks all), name, email, EspoCRM's username, an optional password,
-  User or Admin. Adding to several CRMs gives one password in all of them (typed, or made by the
-  first CRM and reused).
-- Main: a sideways row of tabs with counts: **Everyone** (each person once, joined by email,
-  with a label per CRM they are in and the CRMs they are not) and one per trial CRM on the
-  server. A list of more than three people gets a search box. Each person is one row (initials,
-  name, User or Admin, Off, the sign-in line); tapping it opens their sheet:
-  - In a CRM: their details and **New password** (made, or typed: 12 characters or more),
-    **Edit** (name, and email except in Twenty), Make admin or user and Turn off or on (each
-    asking first), **Access role** where the CRM has roles (a list of its roles with what each
-    allows; picking one asks first), **Remove**, and Open the CRM. The console's own account shows as Console
-    account, with no actions.
-  - In Everyone: their role in each CRM with **Manage** (opens that CRM's sheet), New password in
-    every CRM they are in at once (one password), **Add to** the CRMs they are not in, and Remove
-    from all of them.
-- EspoCRM's tab, while it has no roles, has **Add starting roles** (Sales rep, Manager, Read only).
-- A CRM's tab also has **Admin sign-in** (EspoCRM, Odoo, Twenty: the built-in admin account the
-  helper works through, shown to the owner after a fresh sign-in, with a warning not to change its
-  password inside the CRM) and **Open**, a link to the CRM.
-- New sign-ins show in one pop-up, once: per CRM the sign-in name and the password with Copy
-  buttons and Open, and **Copy welcome message** (one CRM's wording, or all of them together).
-  Every change is an admin bridge call (`apps.bridge.admin`, a fresh sign-in). A CRM whose helper
-  is not installed says so. The explanations are in the page's About sheet.
 
 ### Security
 
