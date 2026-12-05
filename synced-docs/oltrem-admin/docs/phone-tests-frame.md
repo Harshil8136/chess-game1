@@ -138,3 +138,4 @@ From [record](../archive/records/2026-12-05-icon-styles.md):
 | P1477 | Pick Solid | Sidebar and head icons solid |
 | P1478 | Make it everyone's look | Others see those icons |
 | P1479 | A form, dark theme | Fields the card's colour, a clear outline |
+| P1480 | Sales, Deals, on a phone | Filter and others as icons; Add a deal on the same line |
