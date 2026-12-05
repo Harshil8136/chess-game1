@@ -298,6 +298,20 @@ Every page has the same three layers (see the design system, `documentation/refe
 - About: what a test proves, the flow, steps A to J, the gates and scores, where the key must
   match, and the limits.
 
+**Code tests** (2026-12-05; the `code_tests` job, see [JOBS](JOBS.md))
+
+- Status: waiting or running (with the step it is at), or the last run's verdict and when.
+  Header: Run now (`jobs.run`).
+- Main: while a run goes, its live steps; the last run, each repository with a badge per suite
+  (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
+  sheet (each suite's detail folded); the repositories of the catalog with what each can run, a
+  Suggested badge, whether a GitHub key reached it on the last run, and a tick for the plan
+  (Save, `tests.plan`); the GitHub keys by name and last 4 characters, with Remove
+  (`tests.untoken`, the name typed) and a write-only form to add one (`tests.token`, a recent
+  sign-in).
+- About: what runs and when, the low priority and the busy gate, where reports go, and that
+  Claude on the server can start a run.
+
 ### Operate
 
 **Terminal**

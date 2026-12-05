@@ -60,8 +60,11 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `job.unblock` | `jobs.manage` | A job name | none | no | Unmask it; its timer starts again unless it is paused |
 | `job.limits` | `jobs.manage` | `<job>:<memory>:<cpus>:<timeout>:<max_wait>:<retry>` or `<job>:reset` | none | no | Limits for its next run, kept as an override beside the repository's manifest |
 | `job.schedule` | `jobs.manage` | `<job>:<pattern>` or `<job>:repo` | none | no | A schedule from the fixed patterns (never more often than every 5 minutes), kept as a timer drop-in |
-| `claude.start` | `terminal.admin` | none | none | yes | Start Claude on the server as `vps-admin` for 24 hours (pressed while it runs, a fresh 24 hours); Owner or Vendor support only, and counted with the admin terminal's hourly limit (private: `features/CLAUDE.md`) |
-| `claude.stop` | `terminal.admin` | none | none | no | Stop Claude on the server now; never held back by the hourly limit |
+| `tests.token` | `jobs.manage` | `<NAME>:<stage id>` | none | yes | Keep a GitHub token for the code tests, encrypted with the host key as the job's credential `GH_<NAME>`; write-only like `app.secret` (the value is in the request body only, and must be a GitHub token); only the name and last 4 characters are kept |
+| `tests.untoken` | `jobs.manage` | `<NAME>` | the name | no | Delete a code tests GitHub token |
+| `tests.plan` | `jobs.manage` | `none` or repository ids joined by `:` | none | no | Which catalog repositories the code tests test, from the next run |
+| `claude.start` | `terminal.admin` | none | none | yes | Start Claude on the server as `vps-admin` and keep it on: enabled, so back after a reboot or a crash, and restarted fresh every 7 days (pressed while it runs, it starts again fresh); Owner or Vendor support only, and counted with the admin terminal's hourly limit (private: `features/CLAUDE.md`) |
+| `claude.stop` | `terminal.admin` | none | none | no | Stop Claude on the server now and keep it off (disabled), reboots included, until Start; never held back by the hourly limit |
 
 Target shapes (checked by `checkActionRequest`): a unit is `[A-Za-z0-9@._:-]` ending in
 `.service`, at most 120 characters; an app is lowercase letters, digits and hyphens; a job is
@@ -159,8 +162,13 @@ job, with the way out. The other job controls share one template,
 (`flock /run/lock/vps-jobctl.lock`), so two people's presses are served one after the other;
 its lines sit with the job runner's in the journal. `vps-act-claude-start` and
 `vps-act-claude-stop` run `vps-act-claude start|stop`, which start and stop the one long-running
-unit the module installs, `vps-claude.service` (never enabled, stopped by systemd after
-24 hours); polkit names the two action units, never that unit. Its `test` step runs
+unit the module installs, `vps-claude.service` (since 2026-12-05 enabled by Start and disabled by
+Stop; `Restart=always`, restarted fresh after 7 days, tried 3 times in 15 minutes before it is
+left failed; its `ExecStartPost`, `vps-claude-settle`, fails a start whose Claude ended at once);
+polkit names the two action units, never that unit, and the Services page treats it as
+protected. `tests.token`, `tests.untoken` and `tests.plan` are `vps-act-jobctl@` verbs
+(`vps job act token|untoken|plan`); a token is staged like a key (below), in
+`/var/lib/vps/jobs-stage/tests_token/<stage>`. Its `test` step runs
 the scripts on scratch trees. A unit-template test (`test/host-units.test.ts`) checks that
 every templated unit passes the unescaped instance (`%I`) to its script, because the Worker
 escapes unit names the way `systemd-escape` does (`escapeUnitInstance`).

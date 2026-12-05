@@ -67,6 +67,7 @@ and the console. A route is reached in two forms:
 | `jobs/progress` | GET | `host.view` | 15 s |
 | `jobs/report` | GET | `host.view` | 15 s |
 | `jobs/fit` | GET | `host.view` | 15 s |
+| `tests` | GET | `host.view` | 15 s |
 | `jobs/history` | GET | `host.view` | 15 s |
 | `timers` | GET | `host.view` | 15 s |
 | `storage` | GET | `host.view` | 15 s |
@@ -93,6 +94,10 @@ and timings only, never the data a job worked on. `jobs/fit` takes `job` and, op
 those resources is within the job's ceilings, what the busy gate would decide now with that
 memory counted, whether it could ever fit, and what is running (`JobFit` in
 `contract/jobs.ts`), or 404 for a job that is not installed. See [JOBS](../features/JOBS.md).
+
+`tests` (2026-12-05) is the Code tests page's data (`contract/tests.ts` `TestsView`): the code
+tests' GitHub keys by name and last 4 characters only, the plan of repositories, the catalog of
+what each repository can run, and where reports are published. It takes no parameters.
 
 ## Restore tests
 

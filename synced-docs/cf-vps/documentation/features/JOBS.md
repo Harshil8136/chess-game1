@@ -101,7 +101,14 @@ at a prompt, never echoed, never on a command line). `vps-job@<name>.service` im
 `job-<name>.*` for the run, and the runner passes each one to the container by name
 (`--env=NAME`), so no value ever appears in a command line, a log or a run record. The one
 exception to `job-secret.mjs` is `restore_test`'s lab key, which `scripts/setup/lab-key.mjs`
-makes on the server so that no person ever sees it ([RESTORE-TESTS](RESTORE-TESTS.md#the-lab-key)).
+makes on the server so that no person ever sees it ([RESTORE-TESTS](RESTORE-TESTS.md#the-lab-key)),
+and the code tests' GitHub keys, which the console's Code tests page adds (`tests.token`, see
+[ACTIONS](ACTIONS.md)).
+
+**A job's console settings** (since 2026-12-05) are the JSON files in
+`/etc/vps/jobs/<name>.config/` (root-owned, readable by the agent): the runner hands them to the
+container as one variable, `JOB_CONFIG` (`{ "<file>": <its JSON> }`, 64 KiB at most), named like a
+secret but never one. Only the code tests have any: their plan and key names.
 
 ## How a run works
 
