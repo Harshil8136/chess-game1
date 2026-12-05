@@ -42,7 +42,7 @@ Reads stay in memory while the snapshot is fresh (`ttlMs`, a minute). A stale on
 refreshed after the response; a cold Worker reads KV once; a miss rebuilds from D1 and fills KV.
 Each snapshot carries a short hash of the settings its Worker defines, their defaults and the
 client file, so after a deploy that changes them the first read rebuilds from D1. A failed read
-keeps the last good copy (or the defaults) and reports one event; nothing throws on the hot path.
+keeps the last good copy and reports one event; with none, `ensure` throws (R-10).
 A save writes the row, its history row and the version bump in one transaction, rebuilds the
 snapshot, writes KV once and updates the saving instance; `ensureVersion` lets a request carrying a
 newer version catch up from D1.

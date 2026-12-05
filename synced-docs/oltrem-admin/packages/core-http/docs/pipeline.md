@@ -26,7 +26,7 @@ flowchart LR
   SE --> C{"authorize(identity, capability, env, session)"}
   C -- "no" --> P403["problem 403"]
   C -- "throws" --> PS
-  C -- "yes" --> S["schema: body for POST/PUT/PATCH, query for GET/DELETE"]
+  C -- "yes" --> S["schema: body (JSON, ≤ 1 MiB) for POST/PUT/PATCH, query for GET/DELETE"]
   S -- "issues" --> P422["problem 422 with the fields"]
   S --> M["the module's handler"]
   M -- "throws" --> PB["problem with the error's code; 5xx reported"]
