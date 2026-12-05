@@ -2,7 +2,7 @@
 title: "@oltrem/cli: the client checks, release, fleet, live and operate"
 status: living
 owner: vendor
-last_verified: 2026-12-04
+last_verified: 2026-12-05
 sources: [packages/cli/src/checks.ts, client-modules.ts, client-secrets.ts, upgrade.ts, release.ts, fleet.ts, fleet-install.ts, choices.ts, live.ts, operations.ts]
 ---
 
@@ -64,7 +64,8 @@ fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FL
    `oltrem deploy`; else the Worker's `PUBLIC_HOST` and Mail's `send_email` binding.
 3. **Order:** `OLTREM_FLEET_FIRST` first; one failing or missing holds the rest.
 4. **Each portal:** skipped when `fleet_fingerprint` (the kit's git trees and the choices) is
-   current or `autoUpdate` is false (set by hand, or by a deploy with `ownModules` when the
+   current, when a client (not a test portal) was released less than 20 hours ago
+   (`fleet_released_at`; `[release now]` in the commit's message skips the wait) or `autoUpdate` is false (set by hand, or by a deploy with `ownModules` when the
    repository has its own modules). Otherwise the template is copied to `.fleet/<worker>`, the
    choices written in, and `oltrem release` run on its account without `WRANGLER_CI_*`.
 5. **Sign-in service** (`linkRelay`): `oltrem-relay` on workers.dev in the one account that has

@@ -2,15 +2,16 @@
 title: "The fleet: every push to the kit updates every client's portal"
 status: living
 owner: vendor
-last_verified: 2026-12-04
-sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11 and 2026-12-04]
+last_verified: 2026-12-05
+sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11, 2026-12-04 and 2026-12-05; Workers Builds limits, read 2026-12-05]
 ---
 
 # The fleet
 
-> **In plain words.** Every push to the kit's `main` updates every client's portal by itself.
-> Cloudflare's builder runs once, in the Vendor's own account: the Vendor's test portal first, then,
-> when it is healthy, each client in turn from the choices it made at its first deploy. Each update
+> **In plain words.** Every push to the kit's `main` updates the Vendor's test portal, and each
+> client's portal at most once a day, by itself. Cloudflare's builder runs once, in the Vendor's own
+> account: the test portal first, then, when it is healthy, each client due for its day's update,
+> from the choices it made at its first deploy. Each update
 > saves a restore point, applies migrations, deploys, checks the portal answers, and steps back when
 > it does not. A portal that did not update gets a GitHub issue, closed by a later good run.
 
@@ -29,9 +30,12 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    Mail's sending binding (its name from the Worker's until a deploy records the real one).
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched.
-4. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
+4. **Once a day for clients** (2026-12-05, the owner's pick): a client released less than 20 hours
+   ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the day's
+   pushes. Test portals get every push; `[release now]` in the commit's message releases every client.
+5. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
    and the choices is kept after a good update; a docs-only push updates nobody.
-5. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
+6. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    Parts page's add-ons), and runs
    `oltrem release` (restore point, migrations, deploy, health check, step back). The database is
    never stepped back: kit migrations only add (`scripts/migrations.test.mjs`). On a portal's own
@@ -39,12 +43,12 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    in 10 s from one address at one location, refused 10 s at the edge); a zone with a rule of the
    client's own is left as it is (the free plan allows one), and a key without Zone WAF Edit is
    named with the fix.
-6. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
+7. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
    reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
    address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
    relay's `RELAY_PORTALS` is rewritten only when the portal list changes (`relay_mark`). No relay
    is only said; a relay in two accounts links nothing and turns the build red.
-7. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
+8. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
    per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error
    lines on a failed deploy. Red when any portal failed or was held, or none was found. With the
    GitHub token, an issue `Fleet: <worker> did not update` per portal (a comment when open), closed
