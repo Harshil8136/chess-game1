@@ -84,7 +84,10 @@ the record, never the note's words.
 |---|---|
 | `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or **Move to**), **Calendar** (`?month=`: 3 a day, then **+N more**; an agenda on a phone) |
 | `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
-| `/crm/:object/:id` | Head facts in colour; **Activity** beside **Related** and **About** on a computer, by `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **Change**, **Remove**; link and attach on their panels |
+| `/crm/:object/:id` | Three columns on a computer (About with a pencil per field, Activity with **Upcoming** above history, Related), `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **Change**, **Remove** |
+| `/crm/today` | Overdue, due today and stalled deals, each with **Done** or **Open** |
+| `/crm/reports` | Open pipeline by stage, won and lost by owner (90 days), activities per person (7 days); **Download CSV** each |
+| `/crm/contacts/import` | **Continue with Google** (Contacts, read once) or a CSV; known emails skipped, 100 a press |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
 | `/crm/fields` | Each object's custom fields; **Add a field**, **Remove** |
 
@@ -107,8 +110,9 @@ The sidebar shows them under Customers, as tabs of one Sales row.
 
 All under `/api/crm`; the manifest lists each with its summary. Each object has its list
 (`q`, `owner`, `view`, `filter`, `sort` and more), `export`, `bulk`, `/:id` and links; then
-`/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`.
-AI apps ask first for bulk, Undo and restore.
+`/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`,
+`/start`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
+AI apps ask first for bulk, Undo, restore and import.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase` and so on). A stage move keeps the stages by id and
@@ -124,13 +128,14 @@ the days in the old one (`stage` on its line). A bulk change writes one timeline
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
 | `0121` | Indexes: linked lines by the other record, bin by age, board lanes, closed deals |
 | `0122` | Drops `crm_deals_board`, a prefix of the lane index |
+| `0126` | Partial indexes for calls and open due activities (Today, reports) |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
 Not built yet: email sync, pages for a stage's required fields and a lost reason on one move
-(phase 4; the API takes them), record access, import and duplicates, Stalled by the pipeline's average, full-text search.
+(phase 4; the API takes them), record access, duplicates, Stalled by the pipeline's average, full-text search.
 
 ## Tests
 

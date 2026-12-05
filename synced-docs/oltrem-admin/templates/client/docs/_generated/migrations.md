@@ -129,6 +129,7 @@ before each deploy and records them in the `oltrem_migrations` table.
 | `0123_bookings_meet.sql` | `@oltrem/bookings` | `sha256-UMOcXMlti27+pQwEdvwlCNn96X1MeIwJN63BBpUY4n8=` |
 | `0124_parts_domains_off.sql` | `@oltrem/core-config` | `sha256-9zPc5XEqJNanlUz+uk3xzIoHs5CHtDOycjHy4q4T+h8=` |
 | `0125_parts_monthly_off.sql` | `@oltrem/core-config` | `sha256-Qjl5DYl7MX8shapjEaSPWxhbJTYXhZNAwSWSVS807q8=` |
+| `0126_crm_start.sql` | `@oltrem/crm` | `sha256-uGKasR3ZRv2szyobhIdO6kvYS6vINIJKmRMeEKUlu2M=` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` | `sha256-CfXP4wNdiMgs31I0e+t723DpNjNZvJe+jUV9fulYpYA=` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` | `sha256-FFNWuD9hyyhaEEw6hDEuZ+k57wauc5IbaqNY6PVTp5g=` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` | `sha256-BCT8vtG7kEmrHTlsYgqyUv/cafoVLTrGWrX/hblgNG8=` |
