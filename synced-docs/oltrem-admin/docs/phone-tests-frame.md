@@ -94,7 +94,7 @@ From [record](../archive/records/2026-12-04-status-in-plain-words.md):
 | # | Open | You should see |
 |---|---|---|
 | P1361 | System, Status | Checks named in words; late jobs by name; budgets counted, no codes |
-| P1362 | System, Backups, something missing | No command; Open the setting opens it on Settings |
+| P1362 | Backups, something missing | Open the setting, no command |
 
 From [record](../archive/records/2026-12-04-api-keys-page.md):
 
@@ -137,5 +137,6 @@ From [record](../archive/records/2026-12-05-icon-styles.md):
 | P1476 | Look and colours | Icons: Duotone, Solid, Outline, Classic |
 | P1477 | Pick Solid | Sidebar and head icons solid |
 | P1478 | Make it everyone's look | Others see those icons |
-| P1479 | A form, dark theme | Fields the card's colour, a clear outline |
-| P1480 | Sales, Deals, on a phone | Filter and others as icons; Add a deal on the same line |
+| P1479 | A form, dark | Fields match the card |
+| P1480 | Deals, phone | Tools on one line, icons |
+| P1481 | Contacts, computer | Buttons under all tabs |
