@@ -34,7 +34,8 @@ Actions on 2026-10-07 and moved again, to cf-admin's own Cloudflare Cron Trigger
 (below). The jobs now are `restore_test`, the first `heavy` job and the first that takes input: a
 backup copy staged from the console, unlocked, rebuilt and checked
 ([RESTORE-TESTS](RESTORE-TESTS.md)). The third is `selftest`, the platform's own daily check
-(below). The controls and the rebuilt page came on 2026-10-08 (change record
+(below). The fourth, since 2026-12-05, is `code_tests`, which tests code for hours every night in
+a slice of its own at the lowest weight on the server (CODE-TESTS.md, private). The controls and the rebuilt page came on 2026-10-08 (change record
 `documentation/records/2026-10-08-job-controls.md`, private).
 
 ## The busy gate: the rule every job follows
@@ -75,15 +76,17 @@ A root-owned manifest, `/etc/vps/jobs/<name>.toml` (`parseJobManifest`):
 | `description` | One line, shown on the Jobs page |
 | `image` | Built on the server (`localhost/…`) or pulled from a named registry, always with a tag or digest |
 | `class` | `light` (default, first in line) or `heavy` (one at a time) |
-| `memory` | 16M to 3G. The container's hard limit, and what the gate counts before starting it |
+| `memory` | 16M to 6G. The container's hard limit, and what the gate counts before starting it. The jobs in `vps-jobs.slice` share its 3G whatever each asks for; only `code_tests` runs in a slice sized for more |
 | `cpus` | Cores, default `0.5`, at most 4 |
 | `timeout` | 10s to 4h. The container is stopped and the run failed after it |
 | `max_wait` | 30s to 4h. Marked missed after waiting this long in line |
 | `retry`, `retry_delay` | 0 to 2 extra attempts, 10s to 1h apart |
 | `network` | Whether the container may reach the internet. `false` by default |
 | `input` | `true`: the job runs only with input staged for it from its own console page, never by Run now or a timer (see [Jobs with input](#jobs-with-input)). `false` by default |
+| `scratch` | A folder on the disk at `/scratch` of this size (1G to 16G), for work that needs more room than memory (a code checkout and its packages). Emptied before each attempt and deleted after the run, the deletion proven (`cleanedUp`); a run starts only when the disk has this much free plus 4 GiB. None by default |
+| `pids` | The container's process and thread limit, 64 to 4096. 256 by default |
 | `workspace` | A memory-only folder at `/work` of this size, counted inside `memory`, which must leave 512M beside it. None by default |
-| `memory_max`, `cpus_max`, `workspace_max`, `timeout_max`, `max_wait_max` | Ceilings a single run may ask for instead of the values above; a resource without one is fixed. Each is at least its base value; `memory_max` at most 3G, the times at most 4h |
+| `memory_max`, `cpus_max`, `workspace_max`, `timeout_max`, `max_wait_max` | Ceilings a single run may ask for instead of the values above; a resource without one is fixed. Each is at least its base value; `memory_max` at most 6G, the times at most 4h |
 | `quiet_after` | Optional, 10m to 7d. A scheduled job with no success for this long alerts once (`job_quiet`) |
 
 The bounds for memory, processor, time and wait limits and retries live in `contract/jobs.ts`
