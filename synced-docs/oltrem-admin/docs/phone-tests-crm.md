@@ -63,3 +63,4 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1473 | Search a very long name | It narrows, no error |
 | P1474 | Contacts, Deals tables | One line a row; owner as a face and name; dates as 19 Jan 2027; "No activity" in amber |
 | P1475 | Deals | Four views and More views; one Filters button |
+| P1476 | Contacts with none yet | Only the empty card, no count or tools; a person with no name shows the email once |
