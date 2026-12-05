@@ -48,8 +48,8 @@ that person; deployed, Access is the door.
 anywhere through a Cloudflare [quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 (a `trycloudflare.com` address; needs
 [`cloudflared`](https://developers.cloudflare.com/tunnel/downloads/), which it offers to download
-from Cloudflare's GitHub releases into `.oltrem/bin/`, kept only when it matches the stated SHA-256;
-Production's sign-in uses it if winget or brew fail).
+from Cloudflare's GitHub releases into `.oltrem/bin/`, kept only if it matches the stated SHA-256;
+Production's sign-in uses it if winget fails).
 The start page offers both. A gate (`scripts/share.mjs`) on the next port asks once for a code made
 at each start (any name, the code as password), refuses an address after ten wrong codes in ten minutes, and passes requests on as from this computer, so whoever has the code can sign in as anyone
 here: share it only with people you trust. On the network the code travels as plain http; on
