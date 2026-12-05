@@ -41,21 +41,24 @@ Standard objects are typed tables (indexed SQL). Limits are `LIMITS` in `src/crm
 
 | Object | What it holds |
 |---|---|
-| Company | Name, domain (cleaned from a link or an address), industry, phone, city, country, owner |
-| Contact | First and last name, email (one contact an address in the company), phone, job title, lifecycle stage (`LIFECYCLES`: subscriber to customer, HubSpot's eight), company, owner. Left without a company, one whose domain matches the address is linked (free mail like gmail.com never is) |
-| Deal | Name, amount in the smallest unit and its currency, close date, pipeline and stage, company, owner; read with its stage's chance, the weighted amount, days in stage and stalled. Won and lost stages set the close time |
+| Company | Name, domain (cleaned), industry, phone, city, country, owner |
+| Contact | Name, email (one a contact), phone, job title, lifecycle stage (`LIFECYCLES`), company, owner; a company whose domain matches the address is linked (never free mail) |
+| Deal | Name, amount (smallest unit) and currency, close date, pipeline and stage, company, owner; read with the stage's chance, likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when it happened, due, done; logged on up to 20 records at once |
 | Pipeline | Name and up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days a deal may stay before it is stalled (default `STALL_DAYS`, 14; the Owner's choice of 2026-12-04) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
 with an optional label; `Primary` is the company a contact or deal belongs to, kept equal to its
 `companyId`. 
-Removing a record moves it to the bin (`crm_bin`): one row with a copy of it, its links, the
-contacts and deals that named it and its timeline lines; live tables keep no removed rows. After
-`BIN_DAYS` (30) it goes for good at the next removal or bin visit (10 at a time, no job). Put
-back, links return where the other end remains, a deal whose stage went lands in the first, a
-taken address is refused (`4305`). Removed for good, its timeline, files and bytes, followers,
-notes logged only on it and lines naming it elsewhere go too. The privacy answer finds the bin.
+Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
+`BIN_DAYS` (30) it goes for good at the next removal or bin visit (10 at a time). Put back, links
+return where the other end remains; a taken address is refused (`4305`). Removed for good, its
+timeline, files, followers and notes logged only on it go too. The privacy answer finds the bin.
+
+The standard details (`DETAILS` in `src/types.ts`, migration 0119) add status (`STATUSES`),
+source, address, LinkedIn and more; size, type and revenue on companies; next step on deals.
+Last contacted and next activity are kept from activities in each write's batch. A won deal makes
+its company and the deal's contacts clients. Views Leads, Clients, Follow-up overdue: `VIEWS_OF`.
 
 Custom fields (100 an object, `CRM_FIELD_KINDS`) keep values as JSON on the record; 8 an object
 are filterable, through an index row a value.
@@ -78,10 +81,10 @@ way. The message names and links the record, never the note's words.
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 cards a lane, closed ones 90 days; **Move to** or drag), **Calendar** (`?month=`, 200 a month). Views by `?view=` |
-| `/crm/contacts` | Lifecycle chips, views (My contacts), search, **Add a contact**, the table: email, company, lifecycle stage |
-| `/crm/companies` | Views (My companies), search, **Add a company**, the table: domain, city |
-| `/crm/:object/:id` | **About**, **Activity** (log with mentions; the timeline) and **Related** (links, files), side by side on a computer, by chips on a phone (`?tab=`); **Change**, **Link a record**, **Attach a file**, **Remove** |
+| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; **Move to** or drag), **Calendar** (`?month=`) |
+| `/crm/contacts`, `/companies` | Views, search, **Add**, the table with status, owner, last contacted, next activity |
+| `/crm/:object/:id` | Head facts in colour; **Activity** beside **Related** and **About** on a computer, by `?tab=` on a phone; **Log an activity**, **Call**, **Email**, **Add a deal**, **Change**, **Remove** |
+| `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
 | `/crm/fields` | Each object's custom fields; **Add a field**, **Remove** |
 
 `/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
@@ -89,12 +92,9 @@ Owner, **Remove for good** (confirmed); every list links to it. **Download CSV**
 `crm.export`) gives the narrowed list, 1,000 rows. Counts stop at 1,001 (`COUNT_CAP`); search
 waits for three letters and counts nothing.
 
-Every list has **Filter** (up to 5 rules, All or Any, as JSON in `?filter=`),
-**Columns** (`?cols=`) and ticks on each row: the bar
-changes the ticked records' stage (a lost one asks why), owner, close date or lifecycle stage, up
-to `BULK` (50), nothing preselected; **Undo** (only when something changed) puts them back for 15
-minutes, saying when only part could be. Bulk, Undo and restore wait with `4307` while the day's
-free writes left (`writesLeft`) would fall under 10,000.
+Every list has **Filter** (5 rules, All or Any, `?filter=`), **Columns** (`?cols=`) and ticks:
+the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
+**Undo** lasts 15 minutes. Bulk, Undo and restore wait (`4307`) under 10,000 free writes left.
 
 A record opened from a list opens in a panel beside it (`data-peek`), with previous and next;
 **Open as a page** leads to the full page (to attach a file).
@@ -137,10 +137,10 @@ until then), import and duplicates, Stalled by the pipeline's average, full-text
 
 | File | Covers |
 |---|---|
-| `test/crm.test.ts` | The manifest; pipelines; records checked, the domain link; deals placed, weighted, timed, stalled, won; links; custom fields; lists; rights, the audit, the privacy answer |
-| `test/views.test.ts` | Each preset view; filters on own, company and custom fields, All and Any, the refusals; the board's lanes, totals and cards; bulk changes, their undo, its window and its maker |
-| `test/safety.test.ts` | Money and owner rights; the CSV; the bin, restore and erase; capped counts, search's minimum; the write reserve, the bulk cap; stage ids and days; what a stage needs, a lost reason |
-| `test/timeline.test.ts` | The timeline's lines and words, paged; follow and unfollow; who is told of what, never the actor; mentions checked and told; files checked by type, size and right, downloaded safely, removed with their record |
-| `test/pages.test.ts` | Every page against the real API: lists, forms and refusals; a record's parts, the panel, follow, mentions, files; custom fields; views, filters, columns, the board, bulk changes and Undo, the calendar, the bin |
+| `test/crm.test.ts` | The manifest; records checked; deals placed, timed, won; links; custom fields; lists; rights; details, won follow-up, contact dates |
+| `test/views.test.ts` | Preset views; filters, All and Any, refusals; the board; bulk changes |
+| `test/safety.test.ts` | Money and owner rights; CSV; the bin; capped counts; write reserve, bulk cap |
+| `test/timeline.test.ts` | Timeline lines, paging, follow, who is told, mentions, files |
+| `test/pages.test.ts` | Every page on the real API: lists, forms, a record's parts, add from a panel, the board, bulk and Undo, the bin |
 
 The template's screens test holds each list, a record and the fields page to 10 queries.

@@ -52,3 +52,8 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1432 | Bin as the Owner, Remove for good | A confirm that says it cannot be undone; then "Removed for good." |
 | P1433 | Deals as the Owner, Download CSV | A CSV file of the list as filtered, with amounts; a person whose role lacks "See deal amounts" sees no amount on the list, board or deal page, and no amount box in Add a deal |
 | P1434 | Deals, tick two, Move to stage Lost | The dialog chooses nothing; without a reason it says the stage needs why it was lost; with Price both move and Undo is offered |
+| P1460 | Sales, Companies | Coloured status pills, logo tiles, Last contacted, Next activity (overdue in red); chips Leads, Clients, Mine |
+| P1461 | Add a company | Status, source, LinkedIn, size: saved, then shown under Details |
+| P1462 | A company's page | Colour facts, Call, Add a deal; on a phone one part at a time by the chips |
+| P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
+| P1464 | Move a deal to Won | Its company and contacts turn Client |
