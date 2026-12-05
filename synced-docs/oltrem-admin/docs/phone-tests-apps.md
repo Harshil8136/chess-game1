@@ -13,42 +13,7 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 > whole. They run the same way, and a passed or failed line moves to
 > [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
 
-Owed from before 2026-11-25: [the archived list](../archive/phone-tests/phone-tests-apps.md).
-
-### A stopped chat alert on Home, 25 November
-
-From [Developer](../modules/developer/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P797 | A Slack or Discord alert; delete its channel; after the next change, Home | Needs you: "<name> is failing", opening the alert; after ten: "<name> stopped sending" |
-| P798 | The same Home, as someone who cannot keep the webhooks | No such line |
-| P895 | Admin, Developer, open a webhook that has deliveries | Above the deliveries: the share delivered, how many wait, the typical and slowest answer |
-| P896 | The same, for a webhook whose last delivery failed (for example a wrong address) | A notice with when it failed, the answer, and what to do, such as checking the address in Settings |
-
-### Website analytics apps, 26 November
-
-From [record](../archive/records/2026-11-26-website-analytics-apps.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P910 | As an Owner, Admin, Integrations, Apps, then the Analytics filter | PostHog, Plausible, Umami and Cloudflare Web Analytics, each with its logo and a line on what it reads |
-| P911 | PostHog's card | The steps in PostHog with links to its pages, then Name, Region, Project ID and Personal API key; a key starting phc_ is refused with what to make instead |
-| P912 | Fill them with a real key, then Connect PostHog | Its page: Connected, the last check Working, and the last 7 days: visitors, visits, page views, the share that left, the average visit, page views each day, top pages, sources and countries |
-| P913 | On that page, Check now; then Open in PostHog | Checked; PostHog's web analytics opens in a new tab |
-| P914 | Change the key with a wrong key, then Save and check | "Saved, but PostHog did not answer" with "PostHog refused the key"; Apps shows it under Connected as Not answering |
-| P915 | Disconnect, then Disconnect again in the window; then as someone without the permission, Apps, Analytics | Disconnected, the card back to Connect; the other person sees the four cards greyed with "Ask an Owner" |
-| P916 | Connect PostHog; Reports, Website; 7, 30, 90 days | Visitors, page views, top lists, Open in PostHog; a refused key: "could not be read" with a link |
-
-From [record](../archive/records/2026-11-26-more-analytics-apps.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P930 | Apps, Analytics, Google Analytics, Use a key instead; follow its four steps, paste the JSON key file and the property ID, then Connect | Its page with the last 7 days, the live count, and your own events without page_view; pasting a G- ID is refused with what to paste instead |
-| P931 | Apps, Analytics, Matomo; your Matomo's address (with its folder, if any), the site ID and a token, then Connect | Its page with the last 7 days; with a wrong token, "Matomo refused the token" and a link back |
-| P932 | Apps, Analytics, Fathom; the site ID and a read-only API key, then Connect | Its page with visitors, page views, countries and the live count |
-
-P930 to P932 were first numbered P917 to P919, which the Data list took at the same time.
+Owed from before 2026-11-26 (chat alert, analytics apps): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
 ### Sign in with PostHog and Google Analytics, 26 November
 
@@ -182,4 +147,9 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
 | P1428 | Block downloads; ask the AI for a CSV export | Refused: this key may not download files |
 | P1429 | Email me what it did; the AI changes something | The next day, one email listing its changes |
-| P1430 | Connect an AI app again, on the Allow page | A Name box filled in with "Gemini 2"; type Gemini (work), Allow: the list shows that name |
+| P1465 | Connect an AI app again, on the Allow page | A Name box filled in with "Gemini 2"; type Gemini (work), Allow: the list shows that name |
+| P1466 | A key's page, Change | One card, Permissions and safeguards, in four groups: AI access, Data visibility, Safeguards, Elevated permissions; two columns on a computer, one on a phone |
+| P1467 | Ask an AI app for invoice totals or deal amounts | Amounts show as hidden; tick See money figures, Save, ask again: the amounts show |
+| P1468 | Tick Hide them in API calls too; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
+| P1469 | Tick Delete with a yes; ask the AI to delete a contact | It waits under Approvals; approving deletes it. Erasing from the bin is always refused |
+| P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |

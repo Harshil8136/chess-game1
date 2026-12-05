@@ -67,7 +67,7 @@ Owed in [their own list](phone-tests-reports.md), P900-P905, P970-P974, P976-P98
 
 ### The Apps page
 
-Owed in [their own list](phone-tests-apps.md), P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947, P998-P999.
+Owed in [their own list](phone-tests-apps.md), P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947, P998-P999, P1423-P1429, P1465-P1470.
 
 ### Email and Mail
 

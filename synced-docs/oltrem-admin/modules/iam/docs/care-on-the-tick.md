@@ -98,8 +98,9 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
 - **Guards** (`0120`, `guard` JSON, 2026-12-05): `askFirst` refuses any change but an approved
   run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
-  `daily`. A key tightens guards, never loosens them. An AI app's change to `MCP_MONEY_CHANGES`
-  needs a yes. `keys.care` in `iam.tidy` pauses sign-ins unused `KEY_SIGN_IN_IDLE_DAYS`
+  `daily`; `aiMoney` (money shown to AI apps), `hideApi` (direct calls hidden too). A key
+  tightens guards, never loosens them. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
+  Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` in `iam.tidy` pauses sign-ins unused `KEY_SIGN_IN_IDLE_DAYS`
   (`iam.key-idle-paused`) and emails `daily` keys' makers the day's changes.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
