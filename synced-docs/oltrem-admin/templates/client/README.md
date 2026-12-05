@@ -42,18 +42,18 @@ portal. In the kit's repository: `npm install`, then `npm run dev` from its root
 gets the newest kit.
 
 Without `ACCESS_AUD` the portal shows its own sign-in page, on `localhost` only: type an address to be
-that person. Deployed, that page does not exist and Access is the only door.
+that person; deployed, Access is the door.
 
 **Sharing.** `npm run dev -- --share network` opens it to the same Wi-Fi, `--share tunnel` to
 anywhere through a Cloudflare [quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 (a `trycloudflare.com` address; needs
 [`cloudflared`](https://developers.cloudflare.com/tunnel/downloads/), which it offers to download
-from Cloudflare's GitHub releases into `.oltrem/bin/`, kept only when it matches the stated SHA-256).
+from Cloudflare's GitHub releases into `.oltrem/bin/`, kept only when it matches the stated SHA-256;
+Production's sign-in uses it if winget or brew fail).
 The start page offers both. A gate (`scripts/share.mjs`) on the next port asks once for a code made
-at each start (any name, the code as password), refuses an address after ten wrong codes in ten
-minutes, and passes requests on as from this computer, so whoever has the code can sign in as anyone
+at each start (any name, the code as password), refuses an address after ten wrong codes in ten minutes, and passes requests on as from this computer, so whoever has the code can sign in as anyone
 here: share it only with people you trust. On the network the code travels as plain http; on
-Windows allow private networks only. Stopping the portal ends the sharing.
+Windows allow private networks only. Stopping the portal ends it.
 
 **The first run**: sign in as `vendor@example.com` and create the company (its name and the first
 Owner's address from `oltrem.config.ts`, else `owner@example.com`); copy the invitation link, sign
