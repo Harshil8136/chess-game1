@@ -22,7 +22,7 @@ From [record](../archive/records/2026-12-05-crm-views-board.md):
 | P1410 | Deals, Board | A lane per stage with count and totals; Move to moves a card |
 | P1411 | Deals, Board on a computer | A card dragged to another lane lands there |
 | P1413 | Deals, Filter, Close date in 30 days | A chip shows it; Clear undoes it |
-| P1415 | Deals, tick two rows, Move to stage | "Changed 2 deals."; Undo puts them back |
+| P1415 | Deals, tick two, Move to stage | "Changed 2 deals."; Undo puts back |
 | P1416 | Deals, Calendar | Deals on their close dates; a phone shows days |
 
 From [record](../archive/records/2026-12-04-crm-record-page.md):
@@ -40,10 +40,10 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1391 | Customers, Sales (Deals) | "Make the sales pipeline first"; pressed, stages Lead to Lost |
-| P1392 | Deals, Add a deal | Name, amount, close date, stage, company; saved, its page says "Added." |
+| P1391 | Sales, Deals | "Make the sales pipeline first" makes stages |
+| P1392 | Deals, Add a deal | Saved, its page says "Added." |
 | P1393 | A deal's page | Move to Proposal; a logged call shows in the timeline |
-| P1394 | Companies, then Contacts | A contact whose email has a company's domain lists that company |
+| P1394 | Contacts | An email on a company's domain lists that company |
 | P1395 | A contact's page | Unlink the company, Link it back; Remove asks first |
 | P1430 | A company's page, Remove | Asks first; its contacts then show no company |
 | P1431 | Deals, Bin | "Goes for good on" 30 days ahead; Put back relinks its contacts |
@@ -61,3 +61,4 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1510 | Contacts, Import | A second import of the same CSV adds nobody |
 | P1511 | Customers, Clients | Tabs Clients, Contacts, Companies, Portal access; Sales has Deals |
 | P1512 | A client contact with a quote | Related lists the quote; the quote's In the CRM links back |
+| P1513 | Quote to a non-customer, Give portal access | Back to the quote once added |
