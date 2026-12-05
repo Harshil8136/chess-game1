@@ -60,4 +60,5 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1511 | Customers, Clients | Four tabs; Sales has Deals |
 | P1512 | A client with a quote | Related lists it; it links back |
 | P1513 | Quote to a non-customer, Give portal access | Back to it |
-| P1514 | Post a website form that has an email | A new contact, its note on the timeline |
+| P1514 | Post a website form with an email | New contact, note, Reply to on Today |
+| P1515 | Give a client a Renewal date, open Clients | Renewing soon has it |

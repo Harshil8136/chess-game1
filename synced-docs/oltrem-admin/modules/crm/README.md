@@ -21,14 +21,13 @@ const crm = createCrm<Env>({
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
-It returns `store` and the manifest, stands on IAM and the audit log, and adds one setting
-(`crm.currency`, empty: the portal's currency) and a second, `crm.form_answers`, and one job, `crm.purge`; no secret or variable. Without
+It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
+`crm.currency` and `crm.form_answers` and one job, `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
-Website form answers: `store.fromAnswer(env, answer)` takes an answer from `@oltrem/forms` (the
-template joins them; the CRM reads no forms table). With an email address it adds the contact and
-its company (source `website`) or finds the one there, notes the answer on its timeline and, when
-`crm.form_answers` is `deal`, starts a deal; `off` does nothing. The audit actor is the system.
+`store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
+email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
+and, in `deal` mode, a deal; each only when none is open. The audit actor is the system.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin,
@@ -65,7 +64,8 @@ timeline, files, followers and notes logged only on it go too. The privacy answe
 The standard details (`DETAILS` in `src/types.ts`, migration 0119) add status (`STATUSES`),
 source, address, LinkedIn and more; size, type and revenue on companies; next step on deals.
 Last contacted and next activity are kept from activities in each write's batch. A won deal makes
-its company and the deal's contacts clients. Views Leads, Clients, Follow-up overdue: `VIEWS_OF`.
+its company and the deal's contacts clients. Renewal date: view Renewing soon (60 days or
+missed). Views: `VIEWS_OF`.
 
 Custom fields (100 an object, `CRM_FIELD_KINDS`) keep values as JSON on the record; 8 an object
 are filterable, through an index row a value.
@@ -138,6 +138,7 @@ the days in the old one (`stage` on its line). A bulk change writes one timeline
 | `0121` | Indexes: linked lines by the other record, bin by age, board lanes, closed deals |
 | `0122` | Drops `crm_deals_board`, a prefix of the lane index |
 | `0126` | Partial indexes for calls and open due activities (Today, reports) |
+| `0128` | `renews_on` on companies and contacts, indexed |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
