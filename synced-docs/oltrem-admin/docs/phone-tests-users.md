@@ -266,3 +266,10 @@ From [record](../archive/records/2026-12-03-framed-desktop.md):
 | P1332 | A role, then the Owner role | Permissions and Modules on coloured tiles; modules in boxes by sidebar group; Find a module |
 | P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
 | P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
+
+From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
+
+| # | Open | You should see |
+|---|---|---|
+| P1450 | A role, then the Owner role, on a phone and a computer | Beside Permissions and Modules a third tile, Held by, with the count ("Nobody yet" when none), on every view |
+| P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
