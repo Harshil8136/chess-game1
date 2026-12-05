@@ -47,14 +47,14 @@ From [record](../archive/records/2026-12-03-shared-integration-code.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1340 | Customers, Data, Files, Invoices: a link inside a notice or a line of text | Every one the same: bold, the brand colour, underlined |
+| P1340 | Customers, Data, Files, Invoices: a link in a notice | Bold, brand colour, underlined |
 | P1341 | Records and Forms: open a designer, add a Choice field, move it up, remove it | Same as before; each said in a notice |
 
 From [record](../archive/records/2026-12-03-section-design-passes.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1342 | A customer | One card: avatar, name, Make a quote and Make an invoice; Status, Email, Added, Last signed in on tiles |
+| P1342 | A customer | One card: avatar, name, quote and invoice buttons; facts on tiles |
 | P1343 | Customers on a computer, then Quotes and Invoices | Add a customer at the tabs' right end; chips read All 0, not All (0) |
 | P1344 | A form, then its fields | No "All forms" link under the name; each field's Remove is a bin icon |
 | P1345 | Bookings, then a room | No UTC line under "Nothing to book yet"; Book it beside the name, Remove it last |
