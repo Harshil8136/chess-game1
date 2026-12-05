@@ -58,11 +58,11 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1343 | Customers on a computer, then Quotes and Invoices | Add a customer at the tabs' right end; chips read All 0, not All (0) |
 | P1344 | A form, then its fields | No "All forms" link under the name; each field's Remove is a bin icon |
 | P1345 | Bookings, then a room | No UTC line under "Nothing to book yet"; Book it beside the name, Remove it last |
-| P1346 | A task | One card: Mark done beside the name; Status, Given to, Due, Location on tiles; Comments and History boxed |
+| P1346 | A task | One card: Mark done beside the name; facts on tiles |
 | P1347 | Tasks on a computer | New task beside the title; under Open, location chips read Main site 0 |
 | P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |
-| P1349 | A time-off request, then an expense | One card each; Approve beside the name; Note, Receipt and History boxed |
-| P1350 | A piece of equipment, then an announcement | Hand it over or Mark as read beside the name; tiles for who holds it or who posted it |
+| P1349 | A time-off request, an expense | One card each; Approve beside the name |
+| P1350 | Equipment, an announcement | Hand it over or Mark as read beside the name |
 | P1351 | Email, Templates, computer | New template at the line's right end |
 | P1352 | Settings, then Features | Chips read Changed 0, On 33, Off 0 |
 
@@ -123,19 +123,11 @@ From [record](../archive/records/2026-12-05-apps-page-makeover.md):
 | P1431 | Integrations, Apps | One card per kind; slim rows, small Connect |
 | P1432 | Apps, a chat alert made | Connected: one row each, worst first |
 
-From [record](../archive/records/2026-12-05-icon-styles.md):
+From [record](../archive/records/2026-12-05-look-choices.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1476 | Look and colours | Icons: Duotone, Solid, Outline, Classic |
-| P1477 | Pick Solid | Icons solid |
-| P1479 | A form, dark | Fields match the card |
 | P1481 | Contacts, computer | Buttons under all tabs |
-
-From [record](../archive/records/2026-12-05-modern-look.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1511 | Any page | White page; grey icons and active row |
-| P1512 | A section's tabs | No dividers; dark underline |
-| P1513 | A card, a list | No grey strip; square ticks |
+| P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
+| P1520 | Look: Grey icons, Compact, Large | Grey icons; closer rows; larger, no sideways scroll |
+| P1523 | Users, a person, Look: Save look | Their next page, any device |

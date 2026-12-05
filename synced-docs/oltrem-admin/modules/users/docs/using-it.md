@@ -38,8 +38,9 @@ Bit plane `1`, both in every Owner role: `users.read` (the directory) and `users
 
 ## The directory and the profile
 
-A profile is a display name (`DISPLAY_NAME_MAX`, 80) and a locale (`es`, `pt-BR`, or empty for the
-portal's); anyone edits their own, `users.manage` another's. The directory lists every person and
+A profile is a display name (`DISPLAY_NAME_MAX`, 80), a locale (`es`, `pt-BR`, or empty for the
+portal's) and a look (`LOOK`, or empty for the portal's); anyone edits
+their own, `users.manage` another's. The directory lists every person and
 service account but the Vendor, searchable by address or name (`%` and `_` as typed), filtered by
 kind and state, paged; grants are IAM's (`GET /api/iam/people/:id`). A row carries
 `lastSignedInAt` (the last sign-in on a new browser) and `blockedUntil`.
@@ -108,6 +109,7 @@ Under `/api/users`.
 | `PATCH /people/:id/profile` | `users.manage` | Another's profile |
 | `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins`, `GET /export`, `GET /sign-ins/export` | `users.manage` at the company | As above |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
+| `GET /me/frame` | `users.self` | The frame's one read: `{ unread, look }` |
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |

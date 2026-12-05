@@ -32,4 +32,4 @@ axe-core (dev tool) runs on real pages; CRM lists and Home: clean at 390/1440, l
 count, the Get started line, `setup` on Add field and stages.
 
 **Checked.** `pnpm verify` (see the commit). Contacts, a deal, Home and Tasks at 1440 px light and
-dark and 390 px on the local portal. Phone tests P1511-P1513. Not checked: a real phone, Mail.
+dark and 390 px on the local portal. Phone test P1511. Not checked: a real phone, Mail.
