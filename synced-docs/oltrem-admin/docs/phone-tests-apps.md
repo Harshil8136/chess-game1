@@ -13,22 +13,7 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 > whole. They run the same way, and a passed or failed line moves to
 > [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
 
-Owed from before 2026-11-26 (chat alert, analytics apps): [the archived list](../archive/phone-tests/phone-tests-apps.md).
-
-### Sign in with PostHog and Google Analytics, 26 November
-
-Before P934 and P935: the relay deployed again, and for Google its app's Analytics APIs and return
-address set (the relay's README, Google).
-
-From [record](../archive/records/2026-11-26-analytics-sign-in.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P934 | Continue with PostHog, Authorize on PostHog's page | Back on the portal: "Signed in to PostHog." and your projects; Connect on one opens its page with the last 7 days, and no key was asked for |
-| P935 | Apps, Analytics, Google Analytics, Continue with Google, pick your account, Allow | Your GA4 properties listed; Connect on one opens its page with the last 7 days |
-| P936 | Continue with PostHog again, then Cancel on PostHog's page | Back on PostHog's Connect page: you cancelled, so nothing was connected |
-| P937 | A signed-in connection's page | "Reconnect" and, closed, "Or use a key"; pasting a key there and saving keeps it working on the key |
-| P938 | Remove the portal's access in PostHog; a day later, Home | Needs you: "PostHog stopped answering", opening Continue with PostHog; signing in clears it |
+Owed from before 2026-11-27 (chat alert, analytics apps and their sign-in): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
 ### The Apps page remade, 28 November
 
@@ -153,3 +138,5 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1468 | Tick Hide them in API calls too; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
 | P1469 | Tick Delete with a yes; ask the AI to delete a contact | It waits under Approvals; approving deletes it. Erasing from the bin is always refused |
 | P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |
+| P1486 | Ask an AI app to give a CRM deal to someone else, or move it to Won | It waits under Approvals; other changes to the deal go through |
+| P1487 | Audit log, a row an AI app made, open it | "Came in" names the app and its tool, such as its change tool |

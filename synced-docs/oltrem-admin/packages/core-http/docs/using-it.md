@@ -75,7 +75,7 @@ Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key 
 and each guide action the key may call, as a tool. A `body: 'bytes'` change is listed with `file`
 (`FILE_HINT`): its `rows` or `text` go as CSV (`asFile`), its other fields as the query.
 `aiHold` holds `ask` routes, `MCP_HELD_CHANGES`, `MCP_MONEY_CHANGES` and an `askFirst` key's changes for a yes (without it they only read); the yes sends it (`attach`, `HeldRun`), once with `approval`; else `ask`
-needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` counts its day; `keyRead` a `rows` key's records (`recordsIn`); `noFiles` refuses a non-JSON answer. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds; `delete` lists Manage sections' DELETEs held for a yes (never `MCP_NEVER_DELETES`); `run` lifts `MCP_RUN_SECTIONS`' asks.
+needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` counts its day; `keyRead` a `rows` key's records (`recordsIn`); `noFiles` refuses a non-JSON answer. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds; `delete` lists Manage sections' DELETEs held for a yes (never `MCP_NEVER_DELETES`); `run` lifts `MCP_RUN_SECTIONS`' asks; `MCP_HELD_FIELDS` body keys ask. Rows of door calls carry `tool`.
 `chatgpt` adds `search`, `fetch`; `aiChanges`, `what_changed`. Calls go via `/hooks/api/` (`via: 'ai'`); `PERSONAL` masked
 without `personal`, `MONEY` without `money`, on direct calls too with `maskApi`; `strike` hears refusals. `signIn`: metadata, CORS. `MCP_MODERN`: 2026-07-28.
 `mcpClientOf`, `modelOf` give `keys` the app and model said; the model goes on each key row.
