@@ -12,7 +12,7 @@ sources: [dependencies.registry.json, pnpm-workspace.yaml]
 
 > **In plain words.** This page lists every outside package the kit depends on, the one version it is pinned to, which part uses it and why it exists. A new dependency needs a reason and the owner's yes; `pnpm verify` refuses one without a row here, one not pinned in the catalog, and a row nothing uses.
 
-**Where things stand:** 22 tools (used only to build, check or test) and 6 runtime packages (shipped inside a Worker).
+**Where things stand:** 23 tools (used only to build, check or test) and 6 runtime packages (shipped inside a Worker).
 
 | Package | Version | Kind | Used by | Why it exists | Plan |
 |---|---|---|---|---|---|
@@ -25,6 +25,7 @@ sources: [dependencies.registry.json, pnpm-workspace.yaml]
 | @tailwindcss/node | 4.3.3 | tool | @oltrem/core-ui, @oltrem/screens | Compiles the kit's theme stylesheet in a test, so a broken token list or a palette that was not reset fails verify, not a client's build. | 12.2 |
 | @types/node | 22.20.5 | tool | @oltrem/analytics, @oltrem/announcements, @oltrem/approvals, @oltrem/assets, @oltrem/automations, @oltrem/bookings, @oltrem/cli, @oltrem/connect, @oltrem/core-ui, @oltrem/crm, @oltrem/customers, @oltrem/data, @oltrem/developer, @oltrem/expenses, @oltrem/files, @oltrem/invoices, @oltrem/jobs, @oltrem/privacy, @oltrem/quotes, @oltrem/screens, @oltrem/shifts, @oltrem/tasks, @oltrem/timeclock, @oltrem/timeoff, oltrem-module-template | The types of Node's own modules (fs, path, child_process) for the command-line tool, which runs on Node rather than in a Worker. | 15.3 |
 | @vitest/coverage-istanbul | 4.1.12 | tool | oltrem-tools | Measures which lines the package and module tests run, inside the Workers runtime too (the Workers pool supports Istanbul only), so the coverage gate can refuse a change that lowers a package's figure (kit review K6; the owner's yes of 2026-11-03). | 15.6 |
+| axe-core | 4.14.1 | tool | oltrem-tools | The accessibility rules engine the review agents load into a real page in the installed Chromium (names, contrast, landmarks, focus), so a page is checked as people meet it, not only in its source. Never shipped in a Worker. | 12.5 |
 | cf | 1.0.0-beta.19 | tool | oltrem-client | Cloudflare's own newer command line, pinned to a version from before it asked for a newer Node 22: npm run deploy signs in with it once per client, in the browser like wrangler, because wrangler's sign-in cannot reach Zero Trust, and sets Cloudflare Access in front of the portal with it (the one-time code login, a policy that lets anyone ask for a code, the paths left open). No key is made or kept. | 14.1 |
 | class-variance-authority | 0.7.1 | runtime | @oltrem/core-ui | Typed variants for the primitives (a button's look and size as named options checked by TypeScript), the owner's ask of 2026-11-12; about 0.5 KB with clsx. A variant replaces passing classes that set the same property twice, so the kit needs no class merger. | 12.3 |
 | clsx | 2.1.1 | runtime | @oltrem/core-ui | Joins conditional class names (strings, arrays, objects) for cn() in @oltrem/core-ui, and is what class-variance-authority itself uses; a few hundred bytes. tailwind-merge was measured and left out (2026-11-12): 8.4 KB and about 18 ms of CPU on a first page, past the free plan's 10 ms. | 12.3 |

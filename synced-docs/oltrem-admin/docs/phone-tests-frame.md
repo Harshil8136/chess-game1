@@ -121,22 +121,21 @@ From [record](../archive/records/2026-12-05-apps-page-makeover.md):
 | # | Open | You should see |
 |---|---|---|
 | P1431 | Integrations, Apps | One card per kind; slim rows, small Connect |
-| P1432 | Apps, a chat alert made | Connected: one row each, worst first; "5 min ago" |
-| P1433 | An app's name, not connected | Its panel says Not connected |
-
-Sales lists' kit fixes (2026-12-05, no record):
-
-| # | Open | You should see |
-|---|---|---|
-| P1455 | Sales, Contacts and Companies | The list under the tabs, never above them |
+| P1432 | Apps, a chat alert made | Connected: one row each, worst first |
 
 From [record](../archive/records/2026-12-05-icon-styles.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P1476 | Look and colours | Icons: Duotone, Solid, Outline, Classic |
-| P1477 | Pick Solid | Sidebar and head icons solid |
-| P1478 | Make it everyone's look | Others see those icons |
+| P1477 | Pick Solid | Icons solid |
 | P1479 | A form, dark | Fields match the card |
-| P1480 | Deals, phone | Tools on one line, icons |
 | P1481 | Contacts, computer | Buttons under all tabs |
+
+From [record](../archive/records/2026-12-05-modern-look.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1511 | Any page | White page; grey icons and active row |
+| P1512 | A section's tabs | No dividers; dark underline |
+| P1513 | A card, a list | No grey strip; square ticks |
