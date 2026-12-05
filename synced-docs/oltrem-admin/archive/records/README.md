@@ -179,3 +179,4 @@ The records since 25 November:
 | [New clients are found by the fleet](2026-12-05-new-clients-found-by-themselves.md) | empty accounts get a portal; R2 checked, Zero Trust made; unique names (`acme-2-portal`) |
 | [API keys get safety guards](2026-12-05-ai-key-guards.md) | `guard` column (0120): ask first, no downloads, records a day, daily email; money asks; idle sign-ins pause; P1425-P1429 |
 | [CRM pages rebuilt](2026-12-05-crm-pages-rebuild.md) | details, colour, add from a record; migration 0119; P1460-P1464 |
+| [Section icons in four styles](2026-12-05-icon-styles.md) | Phosphor duotone default, Solid, Outline, Classic; look's third part; P1476-P1478 |

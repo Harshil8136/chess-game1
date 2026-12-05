@@ -63,14 +63,14 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |
 | P1349 | A time-off request, then an expense | One card each; Approve beside the name; Note, Receipt and History boxed |
 | P1350 | A piece of equipment, then an announcement | Hand it over or Mark as read beside the name; tiles for who holds it or who posted it |
-| P1351 | Email, then More, Templates, on a computer | New template at the right end of the Compose, Sent, Drafts line; the chips under it all visible |
+| P1351 | Email, Templates, computer | New template at the line's right end |
 | P1352 | Settings, then Features | Chips read Changed 0, On 33, Off 0 |
 
 From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1353 | Integrations, API keys, a key, Permissions, on the phone | Pause, Rotate, Change role, Revoke wrap inside the card; the page never slides sideways |
+| P1353 | A key's Permissions, phone | Buttons wrap in the card |
 | P1354 | A task on a computer | History, Change it, Remove it, Mark done on the title's line; no row under the card |
 | P1355 | Scheduled jobs, a job | Run now and Pause beside History; the top card holds only its state and why |
 | P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside the Sign-ins heading; Add the comment as wide as its words |
@@ -79,7 +79,7 @@ From [record](../archive/records/2026-12-04-record-card-on-a-phone.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1357 | Integrations, API keys, a key, History, on the phone | Pause, Rotate, Change role, Revoke in two even columns; Made across the card's width, centred |
+| P1357 | A key's History, phone | Buttons in two even columns |
 | P1358 | The same key's History | 30 small stubs along the base, the busy days as bars |
 | P1359 | A customer on the phone | Status and Last signed in side by side; Email and Added each on a row of their own |
 
@@ -94,7 +94,7 @@ From [record](../archive/records/2026-12-04-status-in-plain-words.md):
 | # | Open | You should see |
 |---|---|---|
 | P1361 | System, Status | Checks named in words; late jobs by name; budgets counted, no codes |
-| P1362 | System, Backups, while something is missing | No command to type; an unnamed account or database has Open the setting, which opens it on Settings |
+| P1362 | System, Backups, something missing | No command; Open the setting opens it on Settings |
 
 From [record](../archive/records/2026-12-04-api-keys-page.md):
 
@@ -120,13 +120,20 @@ From [record](../archive/records/2026-12-05-apps-page-makeover.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1431 | Integrations, Apps | Each kind one card; apps as slim rows, a small Connect at right |
-| P1432 | Apps, a chat alert made | Connected: one row each, worst first, its buttons beside it; "5 min ago" |
+| P1431 | Integrations, Apps | One card per kind; slim rows, small Connect |
+| P1432 | Apps, a chat alert made | Connected: one row each, worst first; "5 min ago" |
 | P1433 | An app's name, not connected | Its panel says Not connected |
 
-From the Sales lists' kit fixes (2026-12-05, no record):
+Sales lists' kit fixes (2026-12-05, no record):
 
 | # | Open | You should see |
 |---|---|---|
 | P1455 | Sales, Contacts and Companies | The list under the tabs, never above them |
 
+From [record](../archive/records/2026-12-05-icon-styles.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1476 | Look and colours | Icons: Duotone, Solid, Outline, Classic |
+| P1477 | Pick Solid | Sidebar and head icons solid |
+| P1478 | Make it everyone's look | Others see those icons |
