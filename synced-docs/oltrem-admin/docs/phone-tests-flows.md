@@ -218,6 +218,8 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1307 | Book something; Calendar card: Sync now | It shows in that Google calendar; cancelled, it goes |
 | P1308 | Add a Google event, then book over its time | Refused as busy; Disconnect removes the calendar |
 | P1470 | Calendar card after Continue with Google | "Linked to" your Google email, as in Audit |
+| P1481 | Calendar card: Google Meet link "When I tick it", Save and sync | Book it shows "Add a Google Meet link"; ticked, the event in Google has a Meet |
+| P1482 | Calendar card: untick Tasks, reminders 1 hour, Save and sync | Tasks leave the Google calendar; events remind an hour before |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

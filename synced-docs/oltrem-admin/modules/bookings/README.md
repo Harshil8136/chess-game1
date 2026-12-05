@@ -31,7 +31,7 @@ Limits are `LIMITS` in `src/bookings.ts`.
 
 A booking is written only when no other of the resource covers its time, in the same statement
 (`KIT-E-3101`), and not when the option `busy` names a reason (the template: the booker's synced Google
-Calendar, `KIT-E-3103`). An ended one cannot be made or cancelled. Bookings are cancelled, never deleted; a
+Calendar, `KIT-E-3103`). `meet` (0123) keeps an "Add a Google Meet link" tick, offered when `meetTick` says so. An ended one cannot be made or cancelled. Bookings are cancelled, never deleted; a
 resource is removed only with nothing booked from now on (`KIT-E-3102`), its past kept.
 
 ## Pages and routes

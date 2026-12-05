@@ -86,7 +86,10 @@ needs `connect.self`. The portal makes `<company> portal` in the person's accoun
 `SYNC.changes` (12) events a day back to 90 ahead, and remakes a deleted calendar.
 `connect.google.busy` gives Bookings `KIT-E-3103`; Google silent 3 s never refuses. Disconnect,
 or a sign-in to another account, removes and revokes; ended by Google, the source becomes
-`calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `DELETE`.
+`calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
+The card's choices, sealed with the tokens (`SyncSettings`, audited `connect.calendar-settings`):
+sources left out, busy check on or off, reminders (Google's, none, 10 or 60 min), and Meet links
+(`off`, `ticked`: bookings with `meet`, `all`: every entry with a `meet` field; never shifts).
 
 ```mermaid
 sequenceDiagram
