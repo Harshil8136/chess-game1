@@ -252,7 +252,10 @@ often than every 5 minutes: every 5, 10, 15, 20 or 30 minutes; hourly at a minut
 
 A job's standing, as the console shows it: **scheduled** (its timer runs), **Run now only** (no
 timer), **paused**, **blocked**, or **schedule off** (it has a timer that is not running and
-nobody paused or blocked it; `66-jobs enable`, or Pause then Resume, switches it on).
+nobody paused or blocked it; `66-jobs enable`, or Pause then Resume, switches it on). Since
+2026-12-05 a job whose schedule is off on purpose until it is set up shows **waiting for setup**
+with what it waits for (`setup` in the job's row), counts as healthy and is never quiet: today
+only the code tests, before their first GitHub key ([CODE-TESTS](CODE-TESTS.md)).
 
 ## Who may see, run and change jobs
 
@@ -348,7 +351,7 @@ A failed attempt that will be retried logs `RETRY`, not `FAILED`: only the end o
 off though nobody paused or blocked it, or (with `quiet_after`) whose last success, or the time
 its schedule was switched on, is older than that, gets one `QUIET` line when it turns quiet,
 and one "no longer quiet" line when it recovers. A paused, blocked or Run-now-only job is never
-quiet.
+quiet, nor is one waiting for setup.
 
 ## Retired: `astro_heartbeat` (2026-10-08 to 2026-11-29)
 
