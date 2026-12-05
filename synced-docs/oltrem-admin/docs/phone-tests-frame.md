@@ -107,3 +107,10 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 | P1379 | Approvals, Time off, Apps, Jobs, Invoices, Quotes | Standard words: Pending, Healthy, Unreachable, Succeeded, Overdue, Idle, Unpaid, Awaiting response, Enabled or Disabled |
 | P1380 | Any page with tabs, dark, on a computer; then Look, Aurora | Scrolling past the tabs row, and scrolling with Aurora on: no flicker or flash |
 | P1381 | Automations, Jobs, Status, Email services, Approvals | One word per state: Enabled or Disabled, Healthy, Warning, Failing, Succeeded, Pending |
+
+From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1420 | Admin, Jobs, a job of a part switched off (Invoices' reminders, for one) | Its next run a day ahead, not overdue; Settings, Parts, switch the part on and Save: within two minutes the job has run |
+| P1421 | Home, then Reports | Home's deploy card and Reports open as before; Reports' "counted to" at most a quarter of an hour old |

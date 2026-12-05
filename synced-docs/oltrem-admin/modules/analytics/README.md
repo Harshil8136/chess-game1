@@ -36,7 +36,7 @@ One capability, bit plane `16`: `analytics.read`, held at the company itself.
 
 ## How it counts
 
-`analytics.rollup` (every five minutes, idle fifteen) adds the audit rows since its cursor
+`analytics.rollup` (every fifteen minutes, idle an hour) adds the audit rows since its cursor
 (`oltrem_meta` `analytics.seq`) to daily counts in SQL, `LIMITS.chunk` (5,000) rows a statement,
 `chunksPerRun` (4) a run, each statement and the cursor in one transaction; the first run starts
 from the log's first row.

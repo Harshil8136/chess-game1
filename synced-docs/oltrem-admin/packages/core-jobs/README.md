@@ -42,10 +42,10 @@ export default createWorker({ app, modules, tick: scheduler.tick });
 
 | Step | What happens |
 |---|---|
-| Read | The rows due, through the index on `next_run_at`: nothing due reads and writes nothing. On the first tick and every `SETTLE_EVERY_SECONDS` (1 h), every row: a row made for each new job (it runs this tick), a changed interval written, the next run brought sooner if due |
+| Read | The rows due, through the index on `next_run_at`: nothing due reads and writes nothing, and asks no settings. On the first tick and every `SETTLE_EVERY_SECONDS` (1 h), every row: a row made for each new job (it runs this tick), a changed interval written, the next run brought sooner if due, and a due row no module declares any more parked `PARK_SECONDS` (a day) ahead |
 | Lease | The due jobs, longest waiting first (manifest order on a tie), in one batch of conditional writes (`DEFAULT_LEASE_SECONDS`, 600); one another tick holds is `held`. A lapsed lease is taken by the next tick |
 | Choose | At most `MAX_JOBS_PER_TICK` (3, `maxJobsPerTick`), so each run stays within 10 ms of CPU; at most one daily job (`SPREAD_FROM_SECONDS`, a day or more), the rest `deferred` |
-| Fit the queries | An invocation may make 50 D1 queries on the free plan (a batch is one). Each job's env counts its queries (`countQueries`, kept as `last_queries`), and a job starts only while the tick's count, its last run's (`FIRST_RUN_QUERIES` 10 before its first) and the last batch stay within `queryBudget` (`DEFAULT_QUERY_BUDGET` 45; or a function of env, such as `PLAN_LIMITS[plan].jobQueries`: 45 free, 900 Paid). A job due every `EVERY_TICK_SECONDS` (300) or less always runs when due; a longer one also leaves room for those. The first job starts whatever it costs. The rest are `deferred` and go first next tick |
+| Fit the queries | The budget is asked only when a job runs. An invocation may make 50 D1 queries on the free plan (a batch is one). Each job's env counts its queries (`countQueries`, kept as `last_queries`), and a job starts only while the tick's count, its last run's (`FIRST_RUN_QUERIES` 10 before its first) and the last batch stay within `queryBudget` (`DEFAULT_QUERY_BUDGET` 45; or a function of env, such as `PLAN_LIMITS[plan].jobQueries`: 45 free, 900 Paid). A job due every `EVERY_TICK_SECONDS` (300) or less always runs when due; a longer one also leaves room for those. The first job starts whatever it costs. The rest are `deferred` and go first next tick |
 | Run and record | One after another; a last batch writes each outcome (`ok`, or `failed` with `ERROR_MAX` 400 characters), time, queries, counts and next run (tick time plus `every`, or `idle` after `'idle'`; a time set while it ran is kept), and gives back unused leases. Three queries of the tick's own. A failure goes to `report(error, jobId)`; the others run, and it runs again at its next time |
 
 The client template's worker test ticks a fresh portal until every job has run (one tick per job
@@ -55,8 +55,8 @@ minutes apart within 45 queries.
 | Hold | What it does |
 |---|---|
 | `pause` (Status's, `@oltrem/core-health`) | Asked once by a tick with a due job; while it gives a reason every due job but the `exempt` (System health's own) is `paused`, kept due. One that cannot be read is reported (`'pause'`) and jobs run |
-| `off` (Features, `@oltrem/core-config`) | A switched-off module's due jobs wait, listed in `switchedOff`; so does a job whose own id is off (an extra such as `audit.seal`) |
-| A pause by hand | `setPaused(env, id, by, until?)` makes it `stopped`, kept due; `until` ends it on the first tick past, listing it in `resumed` |
+| `off` (Features, `@oltrem/core-config`) | A switched-off module's due jobs wait, listed in `switchedOff` and parked `PARK_SECONDS` (a day) ahead, so the ticks between read nothing; so does a job whose own id is off (an extra such as `audit.seal`). Switched back on, the Parts page's `wakeParts(env, ids)` makes their jobs due now; switched on another way, they run within the day |
+| A pause by hand | `setPaused(env, id, by, until?)` makes it `stopped`, kept due and passed by before the parts are asked; `until` ends it on the first tick past, listing it in `resumed` |
 
 | Function | What it does |
 |---|---|
@@ -86,7 +86,7 @@ export class KitJobs extends WorkflowEntrypoint<Env> {
 
 | Start | What runs |
 |---|---|
-| `flows.startDue(env.JOBS, now, off?)` from the tick | A schedule due in the `DUE_WINDOW_MINUTES` (5) up to now, UTC: one instance per schedule and minute, named after both so a second tick starts none, running each flow on that cron in module order (the free plan refuses `schedules` on the binding); none when every flow is off |
+| `flows.startDue(env.JOBS, now, off?)` from the tick | A schedule due in the `DUE_WINDOW_MINUTES` (5) up to now, UTC: one instance per schedule and minute, named after both so a second tick starts none, running each flow on that cron in module order (the free plan refuses `schedules` on the binding); none when every flow is off. Given `off` as a function, it is asked only once a schedule is due |
 | `startFlow(env.JOBS, kind, params, id?)` | That one flow with its params; given `id`, Workflows refuses a second start under it |
 | Nothing matches | Reported with the schedule or kind |
 

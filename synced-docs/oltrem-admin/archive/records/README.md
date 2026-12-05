@@ -172,3 +172,4 @@ The records since 25 November:
 | [CRM phase 2: the record page, its timeline, files, followers and custom fields](2026-12-04-crm-record-page.md) | Migration 0115; About, Activity, Related; side panel; `/crm/fields`; P1396-P1401 |
 | [CRM phase 3: views, filters, the deal board, bulk changes and the calendar](2026-12-05-crm-views-board.md) | Board with Move to and drag, views, filters, columns, bulk with Undo, calendar; `ctx.all`; P1410-P1416 |
 | [The fleet installs a new client's first portal; the backup key made on the portal](2026-12-04-fleet-installs-new-clients.md) | `OLTREM_FLEET_NEW`, the fleet key's three new rights, `POST /api/backup/key`, `optionalSecrets`; P1405-P1406 |
+| [The free plan's daily allowances: fewer rows read and written](2026-12-05-free-plan-resource-cut.md) | live costs measured; migrations 0116-0117; switched-off jobs parked; Reports counts every 15 min; P1420-P1421 |

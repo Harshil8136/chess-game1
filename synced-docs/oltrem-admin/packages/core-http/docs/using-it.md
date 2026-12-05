@@ -118,7 +118,7 @@ identity goes to sign-in, an API call gets 401. Access's record, when present, w
 | Handler | What it does |
 |---|---|
 | `fetch` | The pipeline, with its reads grouped: a SELECT's `first()` or `all()` waits one turn, and the reads held by then go as one D1 `batch` (`groupReads`, `src/reads.ts`), one trip and one query of the 50 an invocation may make. A lone read, writes, `raw()` and `first(column)` go straight; a write (or a batch that is not all SELECTs) first sends the reads already held, so a read never sees a write asked after it; a failed batch runs each read alone, so a bad query fails only its caller |
-| `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run |
+| `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run. The parts are read only when a module has a `scheduled` of its own |
 | `queue` | Each envelope dispatched on `type`, then `onHandled` (the outbox marks it done) and ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), so five tries span about a quarter of an hour before the dead-letter queue |
 
 With `off` (`@oltrem/core-config`), read once per request: a part's `/api/<id>/` and `/hooks/<id>/`
