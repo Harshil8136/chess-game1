@@ -21,8 +21,7 @@ From [record](../archive/records/2026-12-05-crm-views-board.md):
 |---|---|---|
 | P1410 | Deals, Board | A lane per stage with its count and totals; each card's Move to moves it and says "Moved to the new stage." |
 | P1411 | Deals, Board on a computer | Drag a card to another lane: the lane lights up, and the card lands there |
-| P1412 | Deals, Filters, Stalled | Only deals past their stage's days; the Filters button counts one |
-| P1413 | Deals, Filter: Amount is more than 1000, Apply | "Filtered: Amount is more than 1000." over fewer deals; Clear the filter brings them back |
+| P1413 | Deals, Filter, Close date: in the next 30 days | A chip says so over fewer deals; Clear brings them back |
 | P1414 | Deals, Columns: tick Owner | An Owner column; Close date gone if unticked |
 | P1415 | Deals, tick two rows, Move to stage | "Changed 2 deals." with Undo; Undo puts them back and says so |
 | P1416 | Deals, Calendar | This month's deals on their close dates; on a phone, a list of days; Next month moves on |
@@ -42,8 +41,8 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1391 | Customers, Sales (Deals) | "Make the sales pipeline first" with one button; pressing it shows stage chips Lead to Lost and "The sales pipeline is made" |
-| P1392 | Deals, Add a deal | A dialog with name, amount in USD, close date, stage (with its %) and company; saving opens the deal's page with "Added." |
+| P1391 | Customers, Sales (Deals) | "Make the sales pipeline first"; pressed, stages Lead to Lost |
+| P1392 | Deals, Add a deal | Name, amount, close date, stage, company; saved, its page says "Added." |
 | P1393 | A deal's page | Move to Proposal: "Moved to the new stage."; Log an activity (a call): it shows under What happened |
 | P1394 | Companies, then Contacts | A contact whose email has a company's domain lists that company |
 | P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |

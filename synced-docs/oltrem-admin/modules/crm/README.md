@@ -96,7 +96,9 @@ Owner, **Remove for good** (confirmed); every list links to it. **Download CSV**
 `crm.export`) gives the narrowed list, 1,000 rows. Counts stop at 1,001 (`COUNT_CAP`); search
 waits for three letters and counts nothing.
 
-Every list has **Filter** (5 rules, All or Any, `?filter=`), **Columns** (`?cols=`) and ticks:
+Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
+field kind offers its own conditions (is, contains, between, any of, me, overdue, last or next N
+days, this week, empty...), dates by the portal's time zone. **Columns** (`?cols=`) and ticks:
 the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
@@ -111,7 +113,7 @@ The sidebar shows them under Customers, as tabs of one Sales row.
 All under `/api/crm`; the manifest lists each with its summary. Each object has its list
 (`q`, `owner`, `view`, `filter`, `sort` and more), `export`, `bulk`, `/:id` and links; then
 `/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`,
-`/start`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
+`/schema` (fields and conditions, for AI apps), `/start`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
 AI apps ask first for bulk, Undo, restore and import.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
