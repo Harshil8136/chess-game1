@@ -23,6 +23,8 @@ export const BOOKING_ERRORS = defineErrors('booking', {
 throw new KitError(BOOKING_ERRORS.FULL, { detail: '12 to 14 June: no medium place' });
 ```
 
+`invalid`, `forbidden`, `notFound` (detail): the core's 422, 403, 404.
+
 | Field | What it is for |
 |---|---|
 | `code` | `KIT-E-` and four digits, unique across the whole kit; the anchor of the docs page and the word support asks for |
@@ -65,5 +67,4 @@ it.
 
 Content type `application/problem+json`, `Cache-Control: no-store`. An error that is not a
 `KitError` becomes `KIT-E-0500` with the generic sentence: its message never reaches the client,
-since it may hold what a database said. `asKitError` does that conversion for a caller that
-needs the code before responding.
+since it may hold what a database said. `asKitError` converts for a caller needing the code first.
