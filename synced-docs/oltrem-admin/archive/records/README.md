@@ -183,3 +183,4 @@ The records since 25 November:
 | [Section icons in four styles](2026-12-05-icon-styles.md) | Phosphor duotone default, Solid, Outline, Classic; look's third part; P1476-P1478 |
 | [The fleet moves a lost master key](2026-12-05-fleet-moves-master-key.md) | new stored key; data keys rewrapped hourly; old secret then removed |
 | [What you can't give is greyed out, with why](2026-12-05-greyed-out-roles.md) | `mine`, `denied`, `lacking`; checked where a role is given; P1483-P1485 |
+| [Calmer colours](2026-12-05-calmer-tokens.md) | fields match the card, radius 6/8, lighter shadows, `.ui-pill`; P1479 |

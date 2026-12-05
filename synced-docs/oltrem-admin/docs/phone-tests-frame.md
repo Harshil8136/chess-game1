@@ -35,12 +35,12 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1190 | Roles: open a role, then the Roles list | Name and one line of words, then Permissions, Assigned to, Policy JSON as underlined tabs; the list counts as plain "12 of 76" |
+| P1190 | A role, then Roles | Permissions, Assigned to, Policy JSON tabs; counts "12 of 76" |
 | P1191 | Settings: change a field, then Discard | The save bar appears at the form's end with Discard and Save changes; Discard puts the value back and hides it |
 | P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
 | P1193 | Audit log, Tasks, Reports on a phone | The find box and one row of chips, the rest behind Filters; a filter left on keeps Filters open and stays in the link |
 | P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
-| P1195 | Home, Settings, Files, Data, light and dark | Every group the same plain card, its title and tools inside; one meter only where an amount matters |
+| P1195 | Home, Settings, Files, Data | Every group one plain card; a meter only for amounts |
 | P1196 | Apps and Data on a phone | Each row shows its section's icon or the service's logo, no letter squares |
 
 From [record](../archive/records/2026-12-03-shared-integration-code.md):
@@ -137,3 +137,4 @@ From [record](../archive/records/2026-12-05-icon-styles.md):
 | P1476 | Look and colours | Icons: Duotone, Solid, Outline, Classic |
 | P1477 | Pick Solid | Sidebar and head icons solid |
 | P1478 | Make it everyone's look | Others see those icons |
+| P1479 | A form, dark theme | Fields the card's colour, a clear outline |
