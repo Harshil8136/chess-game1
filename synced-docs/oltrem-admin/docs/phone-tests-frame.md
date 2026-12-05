@@ -123,3 +123,10 @@ From [record](../archive/records/2026-12-05-apps-page-makeover.md):
 | P1431 | Integrations, Apps | Each kind one card; apps as slim rows, a small Connect at right |
 | P1432 | Apps, a chat alert made | Connected: one row each, worst first, its buttons beside it; "5 min ago" |
 | P1433 | An app's name, not connected | Its panel says Not connected |
+
+From the Sales lists' kit fixes (2026-12-05, no record):
+
+| # | Open | You should see |
+|---|---|---|
+| P1455 | Sales, Contacts and Companies | The list under the tabs, never above them |
+
