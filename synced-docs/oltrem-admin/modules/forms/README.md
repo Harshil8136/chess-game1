@@ -13,7 +13,9 @@ const modules = [iam.module, forms.module /* , ... */];
 
 It returns `store` and the manifest; it stands on IAM. `send` is the
 email module's, with the plain `forms.message` template; without it no reply goes by email and
-nobody is told of new answers.
+nobody is told of new answers. `onAnswer(env, answer)` is called after each public answer is saved
+(`tenantId`, `formId`, `formName`, `entryId`, `at`, `answers`), out of the sender's wait, errors to
+`report`; the portal joins forms to other parts there (the client template feeds the CRM).
 
 Four capabilities on bit plane 11, read at the form's place (an IAM scope; a role there or above
 decides, as for `@oltrem/records`): `forms.read` (a form and its answers), `forms.handle` (take,

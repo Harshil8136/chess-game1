@@ -22,8 +22,13 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds one setting
-(`crm.currency`, empty: the portal's currency) and one job, `crm.purge`; no secret or variable. Without
+(`crm.currency`, empty: the portal's currency) and a second, `crm.form_answers`, and one job, `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
+
+Website form answers: `store.fromAnswer(env, answer)` takes an answer from `@oltrem/forms` (the
+template joins them; the CRM reads no forms table). With an email address it adds the contact and
+its company (source `website`) or finds the one there, notes the answer on its timeline and, when
+`crm.form_answers` is `deal`, starts a deal; `off` does nothing. The audit actor is the system.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin,
