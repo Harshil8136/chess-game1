@@ -108,7 +108,8 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
    - `OLTREM_FLEET_TOKEN` (secret, the key); `OLTREM_FLEET_FIRST` (the test portal's Worker, commas
      for several); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
-     email, set on every portal; else copied from a portal).
+     email, set on every portal, else copied from one; more addresses after commas are named there as
+     Vendors).
 5. **Try it**: Deployments, Retry; the log lists every portal. `npm run oltrem -- fleet --check` with
    the key set says the same, changing nothing.
 
