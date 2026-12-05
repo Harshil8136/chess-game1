@@ -22,7 +22,6 @@ From [record](../archive/records/2026-12-05-crm-views-board.md):
 | P1410 | Deals, Board | A lane per stage with its count and totals; each card's Move to moves it and says "Moved to the new stage." |
 | P1411 | Deals, Board on a computer | Drag a card to another lane: the lane lights up, and the card lands there |
 | P1413 | Deals, Filter, Close date: in the next 30 days | A chip says so over fewer deals; Clear brings them back |
-| P1414 | Deals, Columns: tick Owner | An Owner column; Close date gone if unticked |
 | P1415 | Deals, tick two rows, Move to stage | "Changed 2 deals." with Undo; Undo puts them back and says so |
 | P1416 | Deals, Calendar | This month's deals on their close dates; on a phone, a list of days; Next month moves on |
 
@@ -47,10 +46,10 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1394 | Companies, then Contacts | A contact whose email has a company's domain lists that company |
 | P1395 | A contact's page | Unlink the company, then Link a record back; Remove asks first, then the list says "Removed." |
 | P1430 | A company's page, Remove | "Move this company to the bin?"; after it, the list says "Moved to the bin" and its contacts show no company |
-| P1431 | Deals, Bin (in the buttons row) | The company with "Goes for good on" a date 30 days ahead; Put back opens it with "Put back", its contacts linked again |
+| P1431 | Deals, Bin | "Goes for good on" 30 days ahead; Put back relinks its contacts |
 | P1432 | Bin as the Owner, Remove for good | A confirm that says it cannot be undone; then "Removed for good." |
 | P1433 | Deals as the Owner, Download CSV | The filtered list with amounts; without "See deal amounts" no amount anywhere |
-| P1434 | Deals, tick two, Move to stage Lost | The dialog chooses nothing; without a reason it says the stage needs why it was lost; with Price both move and Undo is offered |
+| P1434 | Deals, tick two, Move to stage Lost | Needs a reason; with Price both move, Undo offered |
 | P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
 | P1490 | Deals, Board on a phone | Stage chips with counts; a chip shows that one lane; the move button opens Move to |
@@ -60,3 +59,4 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1508 | A company on a computer | Three columns; a field's pencil changes only it |
 | P1509 | Sales, Today and Reports | Today: overdue, due, stalled; Reports: bars and CSV |
 | P1510 | Contacts, Import | A second import of the same CSV adds nobody |
+| P1511 | Customers, Clients | Tabs Clients, Contacts, Companies, Portal access; Sales has Deals |

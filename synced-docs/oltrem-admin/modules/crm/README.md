@@ -106,7 +106,8 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 **Add** asks a few fields; **Show all fields** has the rest.
 
 A record opened from a list opens in a panel beside it (`data-peek`), with previous and next.
-The sidebar shows them under Customers, as tabs of one Sales row.
+The sidebar shows two rows under Customers: **Clients** (an overview, Contacts, Companies, and the customers module's Portal access and
+Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices).
 
 ## The routes
 
