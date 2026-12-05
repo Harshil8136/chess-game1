@@ -162,8 +162,9 @@ job, with the way out. The other job controls share one template,
 (`flock /run/lock/vps-jobctl.lock`), so two people's presses are served one after the other;
 its lines sit with the job runner's in the journal. `vps-act-claude-start` and
 `vps-act-claude-stop` run `vps-act-claude start|stop`, which start and stop the one long-running
-unit the module installs, `vps-claude.service` (since 2026-12-05 enabled by Start and disabled by
-Stop; `Restart=always`, restarted fresh after 7 days, tried 3 times in 15 minutes before it is
+unit the module installs, `vps-claude.service` (installed with 24 hours and no restart; since
+2026-12-05 Start writes its drop-in `always-on.conf`, `Restart=always` and a fresh restart after
+7 days, and enables it, and Stop removes both; tried 3 times in 15 minutes before it is
 left failed; its `ExecStartPost`, `vps-claude-settle`, fails a start whose Claude ended at once);
 polkit names the two action units, never that unit, and the Services page treats it as
 protected. `tests.token`, `tests.untoken` and `tests.plan` are `vps-act-jobctl@` verbs
