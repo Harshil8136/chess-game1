@@ -52,15 +52,13 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1432 | Bin as the Owner, Remove for good | A confirm that says it cannot be undone; then "Removed for good." |
 | P1433 | Deals as the Owner, Download CSV | The filtered list with amounts; without "See deal amounts" no amount anywhere |
 | P1434 | Deals, tick two, Move to stage Lost | The dialog chooses nothing; without a reason it says the stage needs why it was lost; with Price both move and Undo is offered |
-| P1460 | Sales, Companies | Coloured status pills, logo tiles, Last contacted, Next activity (overdue in red); chips Leads, Clients, Mine |
-| P1461 | Add a company | Status, source, LinkedIn, size: saved, then shown under Details |
-| P1462 | A company's page | Colour facts, Call, Add a deal; on a phone one part at a time by the chips |
 | P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
 | P1470 | A company's page on a phone | Head buttons fit two rows; Link a record and + Attach on the panels; "Contacts 1"; times read "2 h ago" |
 | P1471 | Deals, Board, Move to on a card | Only that card shows its stages; a press moves it |
 | P1472 | Sign in as a clerk without amounts | A custom money field is not shown on a company or its list |
-| P1473 | Search a very long name | It narrows, no error |
-| P1474 | Contacts, Deals tables | One line a row; owner as a face and name; dates as 19 Jan 2027; "No activity" in amber |
-| P1475 | Deals | Four views and More views; one Filters button |
-| P1476 | Contacts with none yet | Only the empty card, no count or tools; a person with no name shows the email once |
+| P1490 | Deals, Board | Lanes in stage colours; an empty lane says "Drop a deal here", no money line |
+| P1491 | Deals, Calendar | Month grid, today circled, other months grey, "+1 more"; a phone shows days as a list |
+| P1492 | Add a contact | Name, email, company only; **Show all fields** opens the rest in sections |
+| P1493 | Add a company, status Not interested | "Why not interested" shows only then |
+| P1494 | Deals, Contacts tables | One toolbar row; name column stays while scrolling sideways; status pills in colour |

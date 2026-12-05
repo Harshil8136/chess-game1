@@ -82,8 +82,8 @@ the record, never the note's words.
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag, or **Move to** shows one card's stages), **Calendar** (`?month=`) |
-| `/crm/contacts`, `/companies` | Views, search, **Add**, the table with status, owner, last contacted, next activity |
+| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or **Move to**), **Calendar** (`?month=`: 3 a day, then **+N more**; an agenda on a phone) |
+| `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
 | `/crm/:object/:id` | Head facts in colour; **Activity** beside **Related** and **About** on a computer, by `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **Change**, **Remove**; link and attach on their panels |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
 | `/crm/fields` | Each object's custom fields; **Add a field**, **Remove** |
@@ -97,6 +97,8 @@ Every list has **Filter** (5 rules, All or Any, `?filter=`), **Columns** (`?cols
 the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
+
+**Add** asks a few fields; **Show all fields** has the rest.
 
 A record opened from a list opens in a panel beside it (`data-peek`), with previous and next.
 The sidebar shows them under Customers, as tabs of one Sales row.
@@ -139,5 +141,6 @@ Not built yet: email sync, pages for a stage's required fields and a lost reason
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin and its job, caps, write reserve |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |
 | `test/pages.test.ts` | Every page on the real API |
+| `test/lists`, `layouts`, `forms.test.ts` | Pills, board, month, quick add |
 
 The template's screens test holds each list, a record and the fields page to 10 queries.
