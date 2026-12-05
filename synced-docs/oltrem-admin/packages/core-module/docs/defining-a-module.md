@@ -124,7 +124,7 @@ search: { title: 'Notes', capability: 'notes.read',
   find: async (words, ctx) => (await notesFor(ctx, containing(words))).map((n) => ({ title: n.title, href: `/notes/${n.id}` })) },
 ```
 
-**`related`**: a title, a capability, an optional hue and `add` page (ends in `email=`) and
+**`related`**: a title, a capability, an optional hue and `add` (a `portalPath` ending `email=`) and
 `find({ emails }, ctx)` answering `{ items, more }` (title, day, optional state, tone, note,
 amount; a portal page). It adds `GET /api/<module>/related?email=` (`RELATED_EMAILS` 20,
 `RELATED_ROWS` 5). `ctx.related(emails, only?)` asks the other parts, the ones the person may not

@@ -61,4 +61,4 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1510 | Contacts, Import | A second import of the same CSV adds nobody |
 | P1511 | Customers, Clients | Tabs Clients, Contacts, Companies, Portal access; Sales has Deals |
 | P1512 | A client contact with a quote | Related lists the quote; the quote's In the CRM links back |
-| P1513 | Quote to a non-customer, Give portal access | Back to the quote once added |
+| P1513 | Quote to a non-customer, Give portal access | Back to the quote |
