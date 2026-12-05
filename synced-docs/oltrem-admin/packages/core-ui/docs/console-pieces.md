@@ -23,7 +23,7 @@ marks identity only.
 | `PaneStacks` | Up to twelve panes, each with a `size` (its height guessed from its rows), put in the shortest of three columns from 60 rem so no pane leaves a gap beside a tall one; two columns from 44 rem, and one in their order on a phone. Never CSS columns |
 | `Figures` | A `<dl>` row: label, number, note (no note on a phone); a tone colours the number; `href` links the whole figure; `current` underlines the one a chart below draws |
 | `Rows`, `Row` | A lead, a one-line title, a line, an aside, a tone bar; a row's buttons outside its link; rows on the page sit on a card |
-| `Avatar`, `initialsOf`, `hueFor` | Two letters on the hue the address always picks |
+| `Avatar`, `initialsOf`, `hueFor`, `pillHue` | Two letters on the hue the address always picks; a pill's hue, never blue or grey |
 | `Timeline` | Each step an icon, state, time and detail |
 | `Meter` | The one `<meter>`, only where the amount matters: green under 70%, amber to 90%, red above, words |
 | `CopyField` | The value whole and selectable; a `data-copy` button naming what it copies |

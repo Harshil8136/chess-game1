@@ -54,11 +54,10 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1434 | Deals, tick two, Move to stage Lost | The dialog chooses nothing; without a reason it says the stage needs why it was lost; with Price both move and Undo is offered |
 | P1463 | Contacts + Add on it | Company filled in; saved: back with "Added, and linked to this record." |
 | P1464 | Move a deal to Won | Its company and contacts turn Client |
-| P1490 | Deals, Board | Lanes in stage colours; totals per currency; an empty lane says "No deals in this stage" |
-| P1491 | Deals, Calendar | Month grid, today circled, other months grey, "+1 more"; a phone shows days as a list |
+| P1490 | Deals, Board on a phone | Stage chips with counts; a chip shows that one lane; the move button opens Move to |
+| P1491 | Deals, Calendar | Month grid, today circled, "+1 more", **No close date (N)**; a phone shows a list |
 | P1492 | Add a contact | Name, email, company only; **Show all fields** opens the rest in sections |
-| P1493 | Add a company, status Not interested | "Why not interested" shows only then |
-| P1494 | Deals, Contacts tables | One toolbar row; name column stays while scrolling sideways; status pills in colour |
+| P1494 | Contacts table | Count beside the views; name column stays when scrolled; pills in colour |
 | P1508 | A company on a computer | Three columns; a field's pencil changes only it |
 | P1509 | Sales, Today and Reports | Today: overdue, due, stalled; Reports: bars and CSV |
 | P1510 | Contacts, Import | A second import of the same CSV adds nobody |

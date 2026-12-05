@@ -82,7 +82,7 @@ the record, never the note's words.
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or **Move to**), **Calendar** (`?month=`: 3 a day, then **+N more**; an agenda on a phone) |
+| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or the move button; a phone shows stage chips and one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, then **+N more**, **No close date (N)**; an agenda on a phone) |
 | `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
 | `/crm/:object/:id` | Three columns on a computer (About with a pencil per field, Activity with **Upcoming** above history, Related), `?tab=` on a phone; **Call**, **Email**, **Add a deal**, **Change**, **Remove** |
 | `/crm/today` | Overdue, due today and stalled deals, each with **Done** or **Open** |
