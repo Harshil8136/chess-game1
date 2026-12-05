@@ -2,7 +2,7 @@
 
 Forms for the company's website (contact, quote requests, feedback, sign-ups, any other), designed
 with no code, pasted onto the website, and an inbox where answers are taken, answered and tracked.
-Nothing in it knows one kind of business from another.
+Nothing in it knows one kind of business from another. Shown as Website forms; off at first.
 
 ## Using it
 
@@ -11,7 +11,7 @@ const forms = createForms<Env>({ bindings, send: (env, message) => sendEmail(env
 const modules = [iam.module, forms.module /* , ... */];
 ```
 
-It returns `store` and the manifest and stands on IAM (sessions, authorizer, audit). `send` is the
+It returns `store` and the manifest; it stands on IAM. `send` is the
 email module's, with the plain `forms.message` template; without it no reply goes by email and
 nobody is told of new answers.
 
