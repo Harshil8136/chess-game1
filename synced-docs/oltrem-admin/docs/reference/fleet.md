@@ -34,7 +34,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the day's
    pushes. Test portals get every push; `[release now]` in the commit's message releases every client.
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
-   is released to bind it; the old secret goes once no data key names it (kek-store.ts `fleetKek`).
+   is released to bind it; the old secret goes once no data key names it (`fleetKek`).
 6. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
    and the choices is kept after a good update; a docs-only push updates nobody.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its

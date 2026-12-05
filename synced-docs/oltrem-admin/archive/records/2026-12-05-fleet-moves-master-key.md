@@ -35,6 +35,9 @@ flowchart LR
   D -- no --> E[Old KEK secret removed]
 ```
 
+**Seen, not silent.** A store the Worker cannot read is reported (`master key: Secrets Store`), and
+the rewrap uses an envelope made from the keys it just read.
+
 **Safe by default.** Nothing is made when the ids cannot be read or name two keys already; nothing
 is removed while the store's key is unbound, its id unrecorded or one data key names the old key.
 
