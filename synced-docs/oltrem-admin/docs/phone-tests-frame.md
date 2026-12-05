@@ -87,26 +87,27 @@ From [record](../archive/records/2026-12-04-bigger-portal-mark.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1360 | Any page, on the phone and on a computer | The portal's logo larger, with rounded corners and a soft shadow; the name beside it a little larger |
+| P1360 | Any page, phone and computer | The portal's logo larger, rounded, soft shadow; the name a little larger |
 
 From [record](../archive/records/2026-12-04-status-in-plain-words.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1361 | System, Status | Each check named in words (no `jobs.runs`); late jobs by name; budgets counted, not listed as codes |
+| P1361 | System, Status | Checks named in words; late jobs by name; budgets counted, no codes |
 | P1362 | System, Backups, while something is missing | No command to type; an unnamed account or database has Open the setting, which opens it on Settings |
 
 From [record](../archive/records/2026-12-04-api-keys-page.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1363 | Integrations, API keys, on a computer and the phone | Five coloured counts across the top; the keys the page's width; Connect an AI app under them |
-| P1374 | Integrations, API keys, Connect an AI app, on a computer and the phone | On a computer the steps sit side by side, joined by a line, with no wide empty field; on the phone they stay stacked |
-| P1375 | Allow an AI app (start a sign-in from Claude or Gemini), on a computer and the phone | One centred column: logo and question on top, the warning, Who is asking, What it may do, then Cancel and Allow side by side |
-| P1378 | Integrations, API keys, a key for an AI app, on a computer and the phone | The app's logo large before the key's name; Status (Active), Role, Last used and Made each on a coloured tile |
-| P1379 | Approvals, Time off, Apps, Jobs, Invoices, Quotes | Standard words: Pending, Healthy, Unreachable, Succeeded, Overdue, Idle, Unpaid, Awaiting response, Enabled or Disabled |
-| P1380 | Any page with tabs, dark, on a computer; then Look, Aurora | Scrolling past the tabs row, and scrolling with Aurora on: no flicker or flash |
-| P1381 | Automations, Jobs, Status, Email services, Approvals | One word per state: Enabled or Disabled, Healthy, Warning, Failing, Succeeded, Pending |
+| P1363 | API keys | Five coloured counts on top; keys full width; Connect an AI app under them |
+| P1374 | API keys, Connect an AI app, computer and phone | Computer: steps side by side, joined by a line; phone: stacked |
+| P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel and Allow |
+| P1378 | API keys, an AI app's key | The app's logo large before the name; Status, Role, Last used, Made on tiles |
+| P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
+| P1380 | A page with tabs, dark; then Look, Aurora | Scrolling: no flicker or flash |
+| P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |
+| P1430 | Any page on a computer, a picture as the icon | Logo first in the sidebar, no white box behind it; the fold button right of the name |
 
 From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 
@@ -114,3 +115,11 @@ From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 |---|---|---|
 | P1420 | Admin, Jobs, a job of a part switched off (Invoices' reminders, for one) | Its next run a day ahead, not overdue; Settings, Parts, switch the part on and Save: within two minutes the job has run |
 | P1421 | Home, then Reports | Home's deploy card and Reports open as before; Reports' "counted to" at most a quarter of an hour old |
+
+From [record](../archive/records/2026-12-05-apps-page-makeover.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1431 | Integrations, Apps | Each kind one card; apps as slim rows, a small Connect at right |
+| P1432 | Apps, a chat alert made | Connected: one row each, worst first, its buttons beside it; "5 min ago" |
+| P1433 | An app's name, not connected | Its panel says Not connected |
