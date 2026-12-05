@@ -38,5 +38,5 @@ flowchart LR
 **Safe by default.** Nothing is made when the ids cannot be read or name two keys already; nothing
 is removed while the store's key is unbound, its id unrecorded or one data key names the old key.
 
-**Checked.** `pnpm verify` green before the push; tests cover each step of `fleetKek`, the release
+**Checked.** `pnpm verify` green before the push; tests cover each step of `fleetKek`, the ids in compounds D1 takes (five terms at most), the release
 past the day's wait, and `rewrapDue` with one key and two. Not checked: the live run on the portal.
