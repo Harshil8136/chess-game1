@@ -102,9 +102,7 @@ From [record](../archive/records/2026-11-22-email-settings-compose-role-editor.m
 
 | # | Open | You should see |
 |---|---|---|
-| P417 | Email, Compose | A plain head with New email and Close; at the foot one row: Send with an arrow beside it, Attach, Template, Preview, a green check mark when it is ready, and More |
 | P418 | The arrow beside Send; then More | Schedule send with a day and a time; then More opens Save draft and Save as template. The bold, italic and list buttons sit under the message |
-| P421 | Users, Roles, a role | Three tabs: Permissions, Assigned to, Policy JSON. Permissions is one list of modules with None, View, Edit and Manage; a level a module has not shows a dash. Assigned to shows the users and groups, Move up and Move down, and Remove when the role was never given |
 
 From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-editor.md):
 
@@ -135,7 +133,6 @@ From [record](../archive/records/2026-11-24-one-line-toolbar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P561 | Users, on a phone | Invite, Signed in today and Access requests, then the search with Filters beside it, then the users; Filters opens Active (green dot), Deactivated (grey), Invited (blue) and the roles, each with its own colour; pick one: Filters shows 1 |
 | P562 | System, Audit log, on a phone: press Filters; then on a computer | The search and Filters on one line, the list right under it; Filters opens When, Who, Result (Refused with an amber dot, Failed red) and Section (each in its sidebar colour). On a computer the search, Export, Filters, When and Who share one line |
 
 From [record](../archive/records/2026-11-25-one-title-no-wrap-lighter-dark.md):
@@ -152,7 +149,6 @@ From the 2026-11-25 row in the [verification log](../archive/records/2026-11-25-
 | P656 | Files, + New; then a row's ⋯ menu; then New folder, light and dark | Each menu opens right at its button, a lightly coloured card with coloured icons; the New folder dialog is tinted and the page behind is only dimmed |
 | P657 | Files, + New on a phone and a computer; then a file row's ⋯ menu near the foot of the list | Every item shows in full, nothing cut by the box around it; the menu stays on screen and moves with the page when you scroll |
 | P666 | Settings, pick another colour, Save changes; then any form's main button on a slow connection | The orb shows over the button's words; the button keeps its size and nothing beside it moves |
-| P684 | Users and access | Four tabs: Users, Roles, Groups, Locations; API keys is a tab of Integrations (P676) |
 | P685 | The search box, type token, then history, then the name of a setting or a person | API keys, then Audit log, under Pages; settings, people and other finds listed under them as you type; a tap opens one |
 | P673 | System, Alerts; Users and access, Settings | Each section's card has a coloured top edge and its table head a matching tint; the counts carry the colour |
 | P975 | Tap the search box, then type new, then pick Make an API key | Before typing, Actions lists Write an email, Invite a user, New role and more; new lists them by name; Make an API key opens its form at once |
@@ -281,3 +277,15 @@ From [record](../archive/records/2026-12-05-greyed-out-roles.md):
 | P1483 | New role, Viewer, with a Deny of your own | "Left out what you can’t give"; that box greyed, "Denied to you" |
 | P1484 | Invite, then a user's Permissions | The role carrying it greyed, who to ask; no Allow or Deny on it |
 | P1485 | New key when every role carries it | "No role you can give a key", Make a Viewer role |
+
+From [record](../archive/records/2026-12-06-users-access-rework.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1553 | Users, search Front desk | Who holds it; Deactivated in amber; invites only under Everyone |
+| P1554 | Invite a good and a bad address | One invited; the bad one stays in the box, with why |
+| P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner"; See as them and More |
+| P1556 | A role | "N modules: a View, b Edit."; groups fold on a phone; More: Copy, Move, Remove |
+| P1557 | Access reviews, Start a review | A location already open is not offered; "Opened 2 hours ago", "In 14 days" |
+| P1558 | A review, Keep everything left | Every undecided role kept in one press |
+| P1559 | Vendor access, At any time | Warning colour; Change asks first |

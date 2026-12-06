@@ -189,6 +189,7 @@ The records since 25 November:
 | [Modern look](2026-12-05-modern-look.md) | quiet grey frame, colour on data; P1511 |
 | [Home: next step first](2026-12-06-home-get-started-first.md) | open steps first, done folded; repeated alerts one row; P1530 |
 | [Find box on its own line](2026-12-06-phone-find-box.md) | phone toolbar wraps, tiles 12rem, buttons off crowded tabs; P1552 |
+| [Users and access reworked](2026-12-06-users-access-rework.md) | role search, refused reasons, user More menu, role tally, one open review, keep-rest; P1553-P1559 |
 | [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size, kept per person; P1520, P1523 |
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |

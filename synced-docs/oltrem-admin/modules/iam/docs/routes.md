@@ -48,7 +48,7 @@ booleans, never a hash. Create `201` with ids, change or end `204`, read `200`.
 | `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions |
 | `GET /keys`, `POST /keys`, `DELETE /keys/:id`, `GET`, `PATCH /keys/:id`, `POST /keys/:id/roll`, `/access`, `/pause`, `/resume`, `/remove`, `POST /keys/pause`, `GET /sign-in/ask`, `POST /sign-in/allow` | `iam.keys.manage` | API keys, AI sign-in ([care-on-the-tick](care-on-the-tick.md#api-keys)) |
 | `POST /invitations`, `/invitations/many`, `/invitations/:id/again`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one address (token answered once) or up to 50 (`made`, `refused` with `personId` or `invitationId`); `send` emails each link; send again; withdraw |
-| `POST /requests/:id/decision`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request; open, decide and close a review |
+| `POST /requests/:id/decision`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/keep-rest`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request; open (one open review a location), decide, keep every undecided grant at once and close a review |
 | `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below your standing, with capabilities you hold where it is given |
 | `POST`, `PATCH`, `DELETE /groups…`, `POST /groups/:id/members`, `DELETE /groups/:id/members/:principalId` | `iam.groups.manage` | Groups and members, never yourself |
 | `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent (`KIT-E-2010`) |

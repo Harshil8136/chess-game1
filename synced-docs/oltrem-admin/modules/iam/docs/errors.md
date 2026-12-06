@@ -36,6 +36,7 @@ the core's `KIT-E-0401`; a missing grant, request, approval, review or invitatio
 | `KIT-E-2016` | An invitation taken with another address |
 | `KIT-E-2017` | A sign-in while the account is blocked, with the time it ends |
 | `KIT-E-2018` | A grant, override or group for an API key's account |
+| `KIT-E-2019` | A second open review at one location |
 
 ## Tests
 
