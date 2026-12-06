@@ -29,9 +29,6 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
 | P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
-| P1153 | Email settings (Mail) | Continue with Resend (or Google), approve; back signed in; Connect passes with no key (Google: no address box, the test comes from your Gmail) |
-| P1154 | Apps, Analytics, PostHog | A narrow window: title and close only, two tiles with a moving light, three facts; a press on one opens the three promises; Use a key instead at the foot's left, a solid Continue with PostHog on the right |
-| P1155 | Apps, Analytics, PostHog, then Use a key instead | The key's window opens; Back to one-press sign-in returns to the first |
 | P1156 | Apps, Analytics, Cloudflare Web Analytics | Continue with Cloudflare (card and window), then pick your site |
 | P1157 | Continue with Cloudflare, allow on Cloudflare's page | Back on the portal, "Signed in to Cloudflare Web Analytics" and your sites listed; Connect: the first check passes with no token made |
 | P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
@@ -105,6 +102,8 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
 | P1546 | Band's Resume AI access | Band gone; keys Active |
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
+| P1548 | A key paused after refused calls | Band says why; Refused calls card: rule, counts, where from, last calls |
+| P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

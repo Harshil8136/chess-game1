@@ -11,3 +11,11 @@
 | P1282 | Claude edits a template; Approve | Waits; done once |
 | P1323 | Say another model; Audit row | Changed: model |
 | P1365 | Gemini: Open Gemini, paste | Address set |
+
+### The Apps page remade, 28 November (moved 6 December)
+
+| # | Open | You should see |
+|---|---|---|
+| P1153 | Email settings (Mail) | Continue with Resend (or Google), approve; back signed in; Connect passes with no key (Google: no address box, the test comes from your Gmail) |
+| P1154 | Apps, Analytics, PostHog | A narrow window: title and close only, two tiles with a moving light, three facts; a press on one opens the three promises; Use a key instead at the foot's left, a solid Continue with PostHog on the right |
+| P1155 | Apps, Analytics, PostHog, then Use a key instead | The key's window opens; Back to one-press sign-in returns to the first |

@@ -40,6 +40,12 @@ VPS key storm (107,731 calls): every check held, but each wrong-key call wrote a
 Claude's connector given `/hooks/api` signed in, then every call was refused as a program's
 (403); the API's own address now answers as the AI door too.
 
+**The 80-call test** (06:28Z): the key paused but said nothing of why. A paused key's page now
+leads with why and Refused calls: the rule, counts by error, where from, the last calls. It climbs
+on its own: 30 more refusals blocks it, a new country or 3 networks flags it as likely stolen
+(only This key leaked clears it); each step emails. No table. Outside refusals: 30 rows a
+minute all together. P1548-P1549.
+
 **Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
 country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key
 slowdown. Phone tests P1531-P1534.
