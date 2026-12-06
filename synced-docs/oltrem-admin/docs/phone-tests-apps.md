@@ -40,7 +40,7 @@ From [record](../archive/records/2026-11-26-posthog-projects-by-scope.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1009 | Apps, Analytics, PostHog, Continue with PostHog; pick your project, allow | Back on Connect with your project to pick; picked, it is saved. After a failure, a reload clears the notice |
+| P1009 | Apps, Analytics, PostHog, Continue with PostHog; pick your project, allow | Back on Connect with your project to pick; it saves. After a failure, a reload clears the notice |
 
 From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
 
@@ -77,13 +77,13 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
 | P1546 | Band's Resume AI access | Band gone; keys Active |
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
-| P1548 | A key paused by refused calls | Band says why; Refused calls: verdict, rule, a row per network |
+| P1548 | A key paused by refused calls | Band says why; Refused calls: verdict, rule; networks open to addresses (Audit log links) |
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
 | P1563 | Make a key; then a key's Permissions tab | "Limit this key (optional)" folded; open only on a key already limited |
 | P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
-| P1367 | In Claude: make a campaign template Spring offer (heading Our spring offer, words Ten percent off), then send it to the Test list | Templates shows Spring offer; before starting, the AI shows the first copy, people and skipped, and asks |
+| P1367 | In Claude: make template Spring offer (heading Our spring offer, words Ten percent off), send it to the Test list | Templates shows it; before sending, the AI shows the first copy, people and skipped, and asks |
 
 ### Automations as an integration hub, 3 December
 
@@ -96,7 +96,7 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1299 | Stripe signature check; a Stripe test event | Runs; unsigned refused |
 | P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |
 | P1423 | Connect an AI app, Gemini: sign in with a second Google account, Allow | Allow says you already have a sign-in; the list shows Gemini and Gemini 2, each with its own history |
-| P1424 | API keys list | No big tiles: one row of chips (All, Active, Paused, Expiring soon, Never used, Open to AI, Revoked) with counts, only those above 0; each filters the list |
+| P1424 | API keys list | One row of chips (All, Active, Paused, Expiring soon, Never used, Open to AI, Revoked) with counts above 0; each filters |
 | P1425 | A key's page, Change: tick Ask before every change, Save; ask its AI app to add a task | It says the change waits under Approvals; approving it there adds the task |
 | P1426 | Ask an AI app to change an invoice, quote or expense | It waits under Approvals, even with Read and change |
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
