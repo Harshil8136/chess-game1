@@ -29,7 +29,7 @@ From [record](../archive/records/2026-11-26-reports-every-part.md):
 | # | Open | You should see |
 |---|---|---|
 | P970 | Admin, Reports, on the phone | A sideways row of tabs with icons: Activity, Website (once an analytics app is connected), Money, Customers, Work; Activity opens first and looks as before |
-| P971 | Tap Money, then switch 7, 30 and 90 days | Invoices, Quotes and Expenses, each a pane with its figures and arrows, one line a day with the period before dashed, and its lists; amounts read in their currency (USD 1,250.50) |
+| P971 | Money, then 7, 30 and 90 days | Invoices, Quotes, Expenses panes with figures, arrows, a daily line with the period before dashed, and lists; amounts in their currency (USD 1,250.50) |
 | P972 | Money, Invoices: tap a row under Overdue | The invoice opens; a part with no rows shows no empty list |
 | P973 | Tap Customers, then Work | New customers, customers and who signed in (no sign-in count at 90 days), form answers by form; tasks made, done and overdue, bookings and hours |
 | P974 | Sign in as someone who sees only one place | Only that place is counted; a section they may not see is not there at all |
@@ -46,7 +46,7 @@ From [record](../archive/records/2026-11-26-reports-funnel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P979 | Reports, Money, with a website app connected and some form answers, quotes and paid invoices | From visit to paid at the top: Visitors, Form answers, Quotes sent, Quotes accepted, Invoices paid, each with its arrow and a line such as 5% of visitors |
+| P979 | Reports, Money, with a website app, form answers, quotes and paid invoices | From visit to paid on top: Visitors, Form answers, Quotes sent, Quotes accepted, Invoices paid, each with arrow and a share such as 5% of visitors |
 | P980 | Switch 7, 30 and 90 days | Every step and its share change with the period; a step with nothing to count is not there |
 
 From [record](../archive/records/2026-11-26-reports-email.md):

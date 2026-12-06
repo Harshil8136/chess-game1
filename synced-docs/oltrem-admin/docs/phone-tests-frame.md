@@ -18,7 +18,7 @@ From [record](../archive/records/2026-12-01-start-by-itself.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1171 | On the PC: `git pull`, then double-click `start-windows.cmd`. Then Stop, pick Local, Start; close the window and open the file again | The page opens with Production already running Oltrem client, no portal asked; the second time Local starts by itself |
+| P1171 | On the PC: `git pull`, double-click `start-windows.cmd`; Stop, pick Local, Start; reopen the file | Opens with Production running, no portal asked; the second time Local starts by itself |
 
 From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 
@@ -132,3 +132,6 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1523 | Users, a person, Look: Save look | Their next page, any device |
 | P1530 | Home | Get started first, "N done" last; like alerts in one row |
 | P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
+| P1560 | Tasks (Done), an announcement, a customer | Times read "Dec 6, 2026, 9:15 a.m. EST", never "2026-12-06 14:15 UTC" |
+| P1561 | Approvals, phone: tap Answered | The chip scrolls into view |
+| P1562 | Audit log after adding a contact and pipeline | "added the contact …", "added a pipeline in CRM" |

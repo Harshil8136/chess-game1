@@ -17,7 +17,7 @@ Each connection is a providers instance of kind `analytics` (`@oltrem/providers`
 pinned to the app's own shape. Email's pages neither list nor count one. `src/web.ts` reads each
 app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
 before, each day, top pages, sources, countries, devices, browsers, the app's events and people on
-the site now. Since 2026-11-27 a report may also hold events, goals, errors, stuck taps and
+the site now. A report may also hold events, goals, errors, stuck taps and
 recordings among its figures; entry and exit pages, regions, cities, systems, campaigns and goals
 among its lists; visits by weekday and hour on the company's clock (`hours`, `zone`); kinds of
 source with their bounce and visit length (`channels`); page speed per device at 3 visits in 4

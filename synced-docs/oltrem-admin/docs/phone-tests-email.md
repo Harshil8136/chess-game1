@@ -21,7 +21,7 @@ From [screens README](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P184 | Compose: type a To, a subject and a line, wait three seconds, then tap Drafts in the folders | The bar says Saving, then Saved, where Save draft was; the address ends in `?draft=`; the email is in Drafts at once with what you typed. Open it, add a word, press Back: the word is kept. Send it: one email goes and the draft is gone |
+| P184 | Compose a To, subject and line, wait three seconds, tap Drafts | Saving, then Saved; the address ends in `?draft=`; it is in Drafts. Add a word, Back: kept. Send: one email goes, the draft is gone |
 
 ### Colours for everyone, 22 November
 
@@ -29,7 +29,7 @@ From [screens](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P422 | Pick a colour from the dots in the sidebar's account menu; then Admin, Settings, Colours for everyone: pick another palette, Save changes | Saved, and the portal turns to the colours just saved on your phone too; the card says saving clears your own pick |
+| P422 | Pick a colour dot in the account menu; then Settings, Colours for everyone: another palette, Save changes | Saved; the portal turns to it on your phone too; the card says saving clears your own pick |
 
 From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 

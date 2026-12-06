@@ -193,3 +193,4 @@ The records since 25 November:
 | [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size, kept per person; P1520, P1523 |
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
+| [The visual QA loop](2026-12-06-visual-qa-loop.md) | page pictures, Haiku inspectors, Sonnet lead; readable times, CRM audit words, chosen chip in view; P1560-P1562 |

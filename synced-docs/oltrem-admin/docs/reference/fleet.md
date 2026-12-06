@@ -64,7 +64,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 to return. A repository with its own modules (`ownModules`) is kept out too: the fleet does not
 build them, so it stays on `npm run deploy`.
 
-## A new client (2026-12-04, found by itself since 2026-12-05)
+## A new client
 
 The client adds the Vendor as Super Administrator and a card; the key reaches it when its Account
 Resources are All accounts. The next run (any push, or Retry)

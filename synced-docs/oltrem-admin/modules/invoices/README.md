@@ -85,7 +85,7 @@ lines, total, due or paid day, how to pay while owed; the title opens the printa
 
 ## Card payments
 
-Since 2026-12-03. `/invoices/payments`, for an Owner (`invoices.make` and Owner or Vendor), shows
+`/invoices/payments`, for an Owner (`invoices.make` and Owner or Vendor), shows
 the steps from the kit's Stripe definition (`@oltrem/providers`, kind `payments`) and one field: a
 restricted key (`rk_`; a secret or publishable key is refused) with Checkout Sessions and Webhook
 Endpoints set to Write. On Connect the portal

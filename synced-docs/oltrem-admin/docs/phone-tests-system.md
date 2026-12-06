@@ -27,7 +27,7 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P960 | Admin, Scheduled jobs, on the phone and then a computer | One strip of four tiles at the top (Jobs, Last 24 hours, Next tick, Plan allowance), each with a coloured icon and a green or red line at its foot; Up next and Just ran in their own boxes; each job a row with a dot, a word and an arrow |
+| P960 | Admin, Scheduled jobs, phone then computer | One strip of four tiles (Jobs, Last 24 hours, Next tick, Plan allowance) with icon and green or red foot; Up next and Just ran boxes; each job a row with dot, word, arrow |
 | P961 | Tap a job's row | It opens in a panel from the right (the whole screen on a phone), the list behind it; X, Escape or a tap outside closes it |
 | P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's green note shows there; Open as a page opens the full page |
 
@@ -112,7 +112,7 @@ From [record](../archive/records/2026-11-24-backup-second-copy.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P652 | As an Owner with a bucket joined under Files, Storage: Backups, A second copy outside Cloudflare, pick it, Save, then Back up now | Saved; once the run ends, its row under Runs says a second copy was kept at that bucket and checked by size |
+| P652 | Owner with a bucket joined under Files: Backups, A second copy outside Cloudflare, pick it, Save, Back up now | Saved; after the run, its row says a second copy was kept there and checked by size |
 
 From [record](../archive/records/2026-12-05-needs-you-watcher.md):
 
@@ -147,8 +147,8 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P814 | Alerts: Mute emails, 7 days | The row says Emails muted; opened, Muted until a week from now; Unmute emails turns it back |
 | P816 | Sign in from another browser, then Alerts | The access alert opens and the person gets the email; no new "Check what you entered" alert |
 | P819 | On a computer, look at the sidebar, then press « and » to fold and open it | It is wide enough that the portal's name, its line and your address read in full, never squeezed; it folds to icons and opens again |
-| P820 | On a phone, open the menu, then tap your name at the foot | The drawer keeps its full width; the menu above your name shows the full email, Look and colours in full, every colour dot (wrapping to a second line if needed) and all three theme buttons inside it |
-| P821 | Tap Search (sidebar, folded icon or the phone bar's) with nothing typed | A pop-up over the page, not a new page: the box on top, then Opened last (or Go to), each row a coloured icon tile with the page's name over its section; key hints on a computer |
+| P820 | Phone menu, tap your name at the foot | Full-width drawer; the menu shows the full email, Look and colours, every colour dot (wrapping if needed) and all three theme buttons |
+| P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon tile and the page over its section; key hints on a computer |
 | P822 | Type set in the pop-up | Pages first, then what the portal finds (Settings, Roles), each with its section's icon; no Search everything row; tap one and the pop-up closes on that page |
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
 | P1301 | Computer, Automations: J, J, Enter; ? | Row 2 marked, opens; keys sheet |

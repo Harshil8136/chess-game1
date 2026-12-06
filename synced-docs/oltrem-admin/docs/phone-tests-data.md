@@ -29,7 +29,7 @@ From [the data README](../modules/data/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P423 | Admin, Integrations, Apps, the Data chip | Each database card with its own logo (Airtable, Neon, Supabase, Turso, Upstash) and a line saying how it connects, such as "Paste the connection string of a read-only role"; with the sign-in service set, Supabase's says "Sign in with Supabase" and its button word is Sign in |
+| P423 | Integrations, Apps, Data chip | Each database card has its logo and how it connects; with the sign-in service set, Supabase says "Sign in with Supabase" |
 | P424 | Work, Data, Connect a database | The same logos on the service cards, each with its line; a database under Data shows its service's logo |
 | P425 | Home, At a glance, with one database connected | A Databases line: "1 of 1" and OK; with nothing connected it says "None" and Off, at the bottom of the list |
 | P426 | Admin, Features, Data: switch Database checks on; an hour later open Status | Database checks is off until switched on; Status lists the database check with "Shop cache: answers" (your connection's name), or the service's words when it stopped answering |
@@ -104,16 +104,16 @@ From [README](../modules/data/docs/pages.md#connecting-and-the-tables):
 | P672 | As an Owner, open Hide or mask columns under a table's rows | A compact grid, each column's name and a Shown, Masked, Hidden switch on one line |
 | P761 | Open a database on the phone | Under the tabs one row of buttons (Ask in SQL, Rename, Change key, Remove database), one line of figures, then the tables at once, each with a coloured tile (blue table, violet view); Editing and Recent changes below them |
 | P762 | Open a Supabase database's Health on the phone and swipe sideways | The page does not move sideways; the request chart fits the screen |
-| P817 | Open a Supabase database (with its access token) on a computer, then on the phone | The tables as cards filling the width, grouped by schema, each with its rows, size, columns and a dot for RLS on or off; the figures give Healthy, the database size, row security and the Postgres version; with nine or more tables a Find a table box narrows them as you type |
+| P817 | A Supabase database (with its token), computer then phone | Table cards grouped by schema with rows, size, columns, RLS dot; figures: Healthy, size, row security, Postgres version; 9+ tables get Find a table |
 | P818 | Open a Supabase database without an access token | The cards still show with their column counts, and one line says to add an access token with Change key |
 | P830 | Open a table of a connected database | Its commands first (All tables in the database, and Hide or mask columns if you manage it), a search, then one line with the rows shown, the columns and the order before the rows; Next page carries an arrow |
 | P831 | As a manager, press Hide or mask columns | A pop-up with each column and its Shown, Masked, Hidden choice; Save columns closes it and says it saved |
-| P832 | Open a row of a database with editing on, on the phone, light and dark | Back and Delete row at the top, the counts in one line, then a card per column with a coloured tile; yes-or-no columns are two chips, locked ones show their value with a lock and why; Save changes and Discard changes stay at the bottom while you scroll |
+| P832 | A row with editing on, phone, light and dark | Back and Delete row on top; a card per column; yes-or-no as two chips; locked shows a lock and why; Save and Discard stay at the bottom |
 | P833 | Open a Supabase database (with its access token) and press Storage | One line with the buckets, how many are public, the files and the space they take; a card per bucket, amber when public and green when private, with its files, size and limits in quiet words |
 | P834 | As a manager, press Use in Files on a bucket's card | Files opens its storage form with Supabase Storage picked and the project, region and bucket already filled in; only the keys are left to paste |
 | P835 | Press Functions, then Advisors | Functions: a card per function with Running, its version and Sign-in needed or Open to anyone; a tap opens it on Supabase in a new tab. Advisors: Security cards first, then Speed, each tile coloured by how serious it is, with How to fix |
 | P836 | Press Logs on the phone, light and dark | Under the search, the errors, warnings and information among the lines shown; errors are red only when there are some |
-| P837 | Open a Supabase database (with its access token) and press Settings, last in the row of tabs | Services each Healthy in green (or not, in red); Sign-in with sign-ups, email, phone, the authenticator app, password length and who sends its emails, then the other ways in as tags; Security with SSL and who may connect; the extensions with versions |
+| P837 | A Supabase database, Settings tab | Services Healthy (green) or not (red); Sign-in settings, other ways in as tags; Security (SSL, who may connect); extensions with versions |
 | P838 | The same Settings tab with a sign-in made before Auth Read was given to the Supabase app | The parts it can read still show, and one line names the part it may not read |
 | P891 | Open an Airtable database | Each base's heading ends with your access there (such as Editor); each table's card shows its description, its fields and its views as tags |
 | P892 | Open an Airtable table, then press one of its views in the row of chips | The records that view shows, in its order ("As in the view"); search and Next page keep the view; All records goes back |
@@ -129,7 +129,7 @@ From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-sup
 | P701 | Press Health | Under the figures, a Requests chart (Data API, Auth, Storage, Realtime) with Last hour, Last day, Last 7 days, and Backups; without a token, one note saying how to add one |
 | P702 | Press Logs, then Database, then Last day, and search a word | The newest lines with their level, the chips kept while searching |
 | P703 | Press Functions, then Advisors | Each Edge Function with its state; the advisors' findings counted by Fix now, Look at, Note, each with a link to Supabase's guide |
-| P755 | (Owner, once: redeploy the relay, and give the Supabase OAuth app Database, Edge Functions and Analytics Read where listed.) Remove a Supabase database, then on Data, Connect Supabase, press Sign in with Supabase and Connect | It connects with no access token pasted; its Logs, Functions, Advisors and Health's Requests and Backups open without "Add a Supabase access token" |
+| P755 | Remove a Supabase database, then Data, Connect Supabase, Sign in with Supabase | Connects with no token pasted; Logs, Functions, Advisors, Requests and Backups open without asking for one |
 | P756 | Come back to that database's Logs more than an hour later | The lines load (the token was renewed on the way); a sign-in Supabase ended instead says to paste a token or sign in again |
 
 From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-databases-usage):
@@ -139,7 +139,7 @@ From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-dat
 | P757 | On a Neon database's page, Change key: paste the connection string again and a project-scoped Neon API key, Save, then press Usage | Compute time, storage and data written for this period, the compute's state and size, and each branch with its size |
 | P758 | On a Turso database's page, Change key: paste a Turso API token (turso auth api-tokens mint) and leave the token empty, Save, then press Usage | Rows read and written this month, storage, the group and region |
 | P759 | Press Usage on a Neon or Turso database without an API key | One notice saying to add the key with Change key, nothing else broken |
-| P819 | Open a Supabase database (with a personal access token) and press Usage, last in the row of tabs | The plan, compute and Takes changes in one line; a card each for Database, Disk, File storage, Monthly active users and Edge Functions with a coloured meter, percent used and what is left; the plan's limits in one line below; a link to Supabase's usage page for egress |
+| P819 | A Supabase database (with a token), Usage tab | Plan and compute in one line; a meter card each for Database, Disk, File storage, Monthly active users, Edge Functions; limits below; a link for egress |
 | P820 | The same Usage tab on the phone, light and dark | The cards stack one under another, nothing runs off the screen sideways, the meters fill each card |
 | P839 | Open a Neon database with its API key and press Usage | The branches are cards, the main one green with Main, its size and its state as a dot and a word |
 | P840 | Open a Turso database with its API token and press Usage | Under this month's figures, The account's allowance: a card each for rows read, rows written, storage and databases, with a meter and what is left where the plan gives a limit |
@@ -158,23 +158,23 @@ From [screens README](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P893 | With a Supabase database given its access token (or a Neon one its API key), open Backups | Under Runs, Your databases’ own backups: a card for it saying how many copies Supabase keeps and the newest, and whether point-in-time recovery is on (Neon: how far back it can restore); the card opens the database |
+| P893 | A Supabase database with its token (or Neon with its key), Backups | Under Runs, its own backups: copies kept, newest, point-in-time recovery (Neon: how far back); the card opens it |
 | P894 | The same page as someone who may not see a database's insights, on the phone, light and dark | No such section; the rest of Backups as before |
 
 From [Data](../modules/data/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P897 | Open a Supabase database, then the Overview tab | Five tabs (Overview, Database, Users, Storage, Functions); a verdict at the top; Needs you lists each problem with why and a link that opens where to fix it; figures with notes; Look closer cards for Health, Advice, Usage, Logs and Settings |
+| P897 | A Supabase database, Overview tab | Five tabs; a verdict on top; Needs you with each problem, why and a link to fix it; figures; Look closer cards |
 | P898 | From the Overview open Health, then Settings, on the phone, light and dark | Overview stays marked in the tabs; the page opens as before; no tab row scrolls off the screen |
 | P899 | On a Supabase database's Storage tab with no bucket, press New bucket, make a private one, then Upload files and pick two files | The bucket opens saying Bucket made; after the upload it says Uploaded and lists both files; New folder makes a folder you can open |
-| P906 | Open one of those files, then Open, Download, Share link, Rename or move, and Delete it; then Empty bucket and Delete bucket, on the phone | An image shows on its page; Open and Download open Supabase's signed link; Share link shows a link to copy; each change says it was done; Delete bucket after Empty bucket goes back to the buckets |
+| P906 | One of those files: Open, Download, Share link, Rename or move, Delete; then Empty and Delete bucket, phone | Images preview; Open and Download use a signed link; each change says done; deleting the bucket goes back to the list |
 | P907 | On a Supabase database's Functions tab, open a function, then pick Last hour and 7 days | Its page shows Running, Calls, Failed, Typical time and Slowest, a chart of its calls (or No calls), and its details with the secrets' names only |
 | P908 | On that page press Run, leave the body empty and press Run, on the phone | It comes back with Answered and the status and time at the top, and what the function said under it; a reader sees no Run |
 | P909 | On a Supabase database's Overview open Advisors; on a card with Fix it, open The fix, in SQL, then press Fix it | The SQL shows on the card; the confirm says what the fix changes; after Fix it the page says Fixed, and the finding is gone within a few minutes |
 | P917 | Open the same Advisors page as someone who only reads Data, on the phone | The SQL shows on each card that has a fix, but no Fix it |
 | P918 | On a Supabase database's Users tab press Invite someone and send one to an address of yours | It says Invited; the invite email arrives from Supabase; the new user is in the list |
 | P919 | Open that user, then Send password reset, Block, Let back in and Delete user, on the phone | Each asks first and comes back saying it was done; after Delete user the list opens without them |
-| P922 | Open a Supabase database's page, then Settings, on the phone and at full width, light and dark | Settings: panes with an icon, each saying how many to look at, each setting a row with its value, a state as a dot and a word. The database's page: the tables first, then At a glance, Editing and Look closer as panes |
+| P922 | A Supabase database's Settings, phone and full width, light and dark | Panes with an icon and a count; each setting a row with value, dot and word; the page shows tables first, then At a glance, Editing, Look closer |
 | P1145 | As a manager of Data, open a Supabase database's Storage tab and press Use for Files | Files opens on Join a bucket of your own, with Supabase Storage and this project already picked |
 | P1086 | Data, Connect a database, Supabase, light and dark | One button in Supabase's green with its logo, "Continue with Supabase"; no key box until "Use a key instead" |

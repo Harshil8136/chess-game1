@@ -89,7 +89,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
 | P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
-| P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
+| P1367 | In Claude: make a campaign template Spring offer (heading Our spring offer, words Ten percent off), then send it to the Test list | Templates shows Spring offer; before starting, the AI shows the first copy, people and skipped, and asks |
 
 ### Automations as an integration hub, 3 December
 
@@ -101,7 +101,7 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1298 | Its Webhook URL called from Zapier, then again | Slack gets it once |
 | P1299 | Stripe signature check; a Stripe test event | Runs; unsigned refused |
 | P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |
-| P1423 | API keys, Connect an AI app, Gemini: sign in with a second Google account, Allow | The Allow page says you already have a sign-in; after Allow the list shows Gemini and Gemini 2, both used, each with its own history |
+| P1423 | Connect an AI app, Gemini: sign in with a second Google account, Allow | Allow says you already have a sign-in; the list shows Gemini and Gemini 2, each with its own history |
 | P1424 | API keys list | No big tiles: one row of chips (All, Active, Paused, Expiring soon, Never used, Open to AI, Revoked) with counts, only those above 0; each filters the list |
 | P1425 | A key's page, Change: tick Ask before every change, Save; ask its AI app to add a task | It says the change waits under Approvals; approving it there adds the task |
 | P1426 | Ask an AI app to change an invoice, quote or expense | It waits under Approvals, even with Read and change |

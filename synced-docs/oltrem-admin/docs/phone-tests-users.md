@@ -28,7 +28,7 @@ From [record](../archive/records/2026-11-25-api-keys-management.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P660 | On a computer, run the curl line from How to use with the key | A JSON answer; a minute later Calls shows a column and the call with its status and your address |
+| P660 | On a computer, run the curl line in How to use | A JSON answer; a minute later Calls shows the call with its status and your address |
 | P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up |
 | P663 | Change access to another role | The role in Details changes; History lists every step in plain words |
 | P664 | Revoke, then Delete | After Revoke only Delete is offered; after Delete the key leaves the list and the Audit log keeps both |
@@ -38,16 +38,16 @@ From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P667 | Users and access, API keys, How to use | Chips Quick start, Endpoints, Errors, How access works; coloured cards; cURL, JavaScript and Python each with Copy; an endpoint opens to its cURL line |
-| P679 | Integrations, Developer: the chips, then API reference; then API keys, How to use, the end of How access works | An API keys chip opens the keys; API reference starts with a note linking to How to use and API keys; How to use links to webhooks in Developer |
+| P667 | Users and access, API keys, How to use | Chips Quick start, Endpoints, Errors, How access works; cards; cURL, JavaScript, Python, each with Copy; an endpoint opens to its cURL line |
+| P679 | Integrations, Developer: the chips; then API keys, How to use, end of How access works | The API keys chip opens the keys; API reference opens with a note linking to How to use and API keys; How to use links to webhooks |
 
 From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P794 | API keys, How to use: tap another part's chip, then open a POST route | One part's routes at a time; the route lists its Body fields (kind, required, limits) and a cURL call with a body of its required fields |
-| P795 | How to use, OpenAPI file; then a key's How to use, OpenAPI file | The open section's JSON file downloads (portal-iam-openapi.json, then key-…-iam-openapi.json) |
-| P796 | Home, as an Owner, with a key that ends within 7 days or one not used for 90 days | Needs you says 1 API key ends this week, or 1 API key unused for 90 days, and opens the key |
+| P794 | API keys, How to use: tap another part's chip, open a POST route | One part's routes at a time; the route lists its Body fields (kind, required, limits) and a cURL call with them |
+| P795 | How to use, OpenAPI file; then a key's How to use, OpenAPI file | The JSON file downloads (portal-iam-openapi.json, then key-…-iam-openapi.json) |
+| P796 | Home, as an Owner, with a key ending within 7 days or unused for 90 | Needs you says 1 API key ends this week, or 1 API key unused for 90 days, and opens the key |
 
 From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
 
@@ -55,39 +55,39 @@ From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
 |---|---|---|
 | P646 | Signed in on two browsers: My access, Your sign-ins, Sign out on the other one | It asks first; that browser is signed out, this one stays |
 | P647 | After P644: My access, Your sign-ins; as the Owner, the person's Sessions | The sign-in reads "Also used from …" in the attention colour |
-| P644 | Signed in on the phone: switch a VPN on to another country, then open any page | An email "Your sign-in to … was used from another country", with both places and your local time; as the Owner, Alerts shows a warning with Mark resolved |
-| P645 | Sign in from a new browser, then open the email | The subject names the browser and country; the time reads in your own time zone first, with UTC beside it |
+| P644 | Signed in on the phone; switch a VPN to another country, open any page | An email "Your sign-in to … was used from another country" with both places and your local time; Owner: Alerts shows Mark resolved |
+| P645 | Sign in from a new browser, open the email | The subject names the browser and country; the time reads in your time zone, with UTC beside it |
 
 From [record](../archive/records/2026-11-24-sign-in-alerts-on.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P643 | Settings, Modules, Access (a portal where nobody switched Sign-in alerts off) | Sign-in alerts on; signing in from another browser brings the email |
+| P643 | Settings, Modules, Access (Sign-in alerts never switched off) | Sign-in alerts on; signing in from another browser brings the email |
 
 From [record](../archive/records/2026-11-24-report-a-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P640 | My access, Your sign-ins | Report a sign-in, then Sign out everywhere, in one row; Report a sign-in asks first and says whoever looks after access is told |
-| P641 | Signed in on two browsers: press Report a sign-in on one, then Report and sign out | Signed out on both; the alert recipients get a Critical email naming you and the other browser |
+| P640 | My access, Your sign-ins | Report a sign-in and Sign out everywhere, in one row; Report a sign-in asks first and says access admins are told |
+| P641 | Signed in on two browsers: Report a sign-in on one, then Report and sign out | Signed out on both; alert recipients get a Critical email naming you and the other browser |
 
 From [record](../archive/records/2026-11-22-main-inbox-step.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts and Send me a test in one row (it slides sideways if narrow), four steps, and who portal emails come from |
-| P401 | Press Send me a test | A notice that a test is on its way; within a minute an email "Is this email in your main inbox?", plain text, from the portal's address |
-| P402 | On a computer: Gmail filter, then in Gmail Settings, See all settings, Filters and Blocked Addresses, Import filters, the file, Create filters | One filter, from the portal's domain, Categorize as Primary, Never send it to Spam; press Send me a test again and it lands in Primary |
+| P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts, Send me a test in one row; four steps; who emails come from |
+| P401 | Press Send me a test | A notice that a test is on its way; within a minute, an email "Is this email in your main inbox?" from the portal's address |
+| P402 | On a computer: Gmail filter; Gmail Settings, See all settings, Filters and Blocked Addresses, Import filters, Create filters | One filter from the portal's domain: Categorize as Primary, Never send it to Spam; Send me a test lands in Primary |
 | P403 | On the phone: Add to contacts | The phone offers to save one contact, named after the portal's mail, with its email addresses |
-| P404 | Sign in from a new browser (Sign-in alerts on), then open the email | It starts with Hello, and its last line points to the one-minute step; tapping the address opens Notifications at that section |
-| P405 | Users and access, invite one of your own other addresses, then open the email | It starts with Hello, and ends with Once you are in, and the same line |
+| P404 | Sign in from a new browser (Sign-in alerts on), open the email | Starts with Hello; its last line points to the one-minute step; tapping the address opens Notifications there |
+| P405 | Users and access: invite another of your addresses, open the email | It starts with Hello and ends with Once you are in, and the same line |
 
 From [record](../archive/records/2026-11-20-security-and-access.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P299 | As someone whose role was given at one location only, open Settings or Integrations | Refused, saying it is needed for the whole company; as the Owner, the same page works |
-| P300 | An invitation link, opened in two tabs: press Accept in both | One account and one role; the other tab says the invitation was used or withdrawn |
+| P299 | As someone whose role is for one location only: Settings or Integrations | Refused, saying it is needed for the whole company; as the Owner, the page works |
+| P300 | An invitation link in two tabs: press Accept in both | One account, one role; the other tab says the invitation was used or withdrawn |
 | P301 | Developer, make a webhook whose address has a path; then Activity log | The log names only the host of the address |
 
 From [iam](../modules/iam/README.md):
@@ -102,74 +102,74 @@ From [record](../archive/records/2026-11-22-email-settings-compose-role-editor.m
 
 | # | Open | You should see |
 |---|---|---|
-| P418 | The arrow beside Send; then More | Schedule send with a day and a time; then More opens Save draft and Save as template. The bold, italic and list buttons sit under the message |
+| P418 | The arrow beside Send; then More | Schedule send with a day and time; More opens Save draft and Save as template. Bold, italic and list buttons sit under the message |
 
 From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-editor.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P457 | The same user, Permissions, then JSON at the top right of its card | Their own policy in a box with Format, Copy and Download at the top right; From roles beside it (under it on a phone) with each role's Policy JSON link |
-| P458 | Policy JSON: delete a comma | The line under the box says Not valid JSON at line N, column N; press Format: back in order once fixed. Press Check with a valid edit: what Save would add and end; Save: Their permissions were saved |
-| P459 | Settings, Name and icon | A preview of the sidebar, the phone bar and the browser tab; type a name and a Line under the name (Front desk): all three change as you type; Save: the sidebar shows Front desk under the name |
+| P457 | The same user, Permissions, JSON at the top right of its card | Their policy in a box with Format, Copy and Download; From roles beside it (under it on a phone), each role's Policy JSON link |
+| P458 | Policy JSON: delete a comma | "Not valid JSON at line N, column N" under the box; Format puts it back in order once fixed. Check with a valid edit: what Save would add and end; Save: "Their permissions were saved" |
+| P459 | Settings, Name and icon | Preview of the sidebar, phone bar and browser tab; type a name and a Line (Front desk): all three change as you type; Save: the sidebar shows Front desk under the name |
 
 From [record](../archive/records/2026-11-24-access-pages-review.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P505 | Users, Roles, a role, Assigned to | The role's name as the page title; a card Assigned to (Pick a user when no one holds it), and beside it (under it on a phone) Rank with Move up and Move down, and Remove |
+| P505 | Users, Roles, a role, Assigned to | The role's name as page title; card Assigned to (Pick a user when no one holds it), beside it (under on a phone) Rank with Move up, Move down, Remove |
 | P506 | Users, Groups with no groups | One empty state, No groups yet, saying what a group is for |
-| P507 | As the Vendor: an Owner, Permissions, on a phone | One line, "N of M permissions at ... As an Owner they have all but the Vendor's", then the search, then the areas near the top; no blue box |
-| P508 | The same page, open Users and access, then a module with the Owner's own | Each row shows only what can be saved: the Owner's own as From roles and Deny; nothing that would be refused on Save |
-| P509 | As an Owner (not the Vendor): another Owner, Permissions, Users and access | Its rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
+| P507 | As the Vendor: an Owner, Permissions, on a phone | One line, "N of M permissions at ... As an Owner they have all but the Vendor's"; then the search and the areas; no blue box |
+| P508 | The same page, Users and access, then a module with the Owner's own | Each row shows only what can be saved: From roles and Deny for the Owner's own; nothing refused on Save |
+| P509 | As an Owner (not the Vendor): another Owner, Permissions | Rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
 
 From [screens](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P549 | Users and access, Settings (then System, Settings) | Options in a card, then the settings in a card headed Settings (on System one card per part: Alerts, Status, Backups), Set up under them; nothing loose on the page |
+| P549 | Users and access, Settings (then System, Settings) | Options in a card, then settings in a card headed Settings (System: one card per part, Alerts, Status, Backups), Set up under them |
 | P574 | System, Audit log: pick Refused, on a phone and on a computer | No Name these filters field above the list; Filters shows 1; open it: Save view among the filters, which asks the name in a dialog |
 
 From [record](../archive/records/2026-11-24-one-line-toolbar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P562 | System, Audit log, on a phone: press Filters; then on a computer | The search and Filters on one line, the list right under it; Filters opens When, Who, Result (Refused with an amber dot, Failed red) and Section (each in its sidebar colour). On a computer the search, Export, Filters, When and Who share one line |
+| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters on one line; Filters opens When, Who, Result (Refused amber dot, Failed red), Section (sidebar colours); on a computer Export, When and Who share that line |
 
 From [record](../archive/records/2026-11-25-one-title-no-wrap-lighter-dark.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P654 | Files, then Starred, Recent and Shared with me | "Files" at the same size and place on every one; no Starred title on a line of its own, the chip shows which is open |
-| P655 | Dark theme: Files, then Users and access, then a user | Lighter, blue-tinted greys, not near-black; each section's coloured tile beside its name on a phone; no button or chip with its words on two lines |
+| P654 | Files, then Starred, Recent and Shared with me | "Files" at the same size and place on each; no title on a line of its own; the chip shows which is open |
+| P655 | Dark theme: Files, then Users and access, then a user | Lighter, blue-tinted greys, not near-black; each section's tile beside its name on a phone; no button or chip words on two lines |
 
 From the 2026-11-25 row in the [verification log](../archive/records/2026-11-25-to-26-verification-log.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P656 | Files, + New; then a row's ⋯ menu; then New folder, light and dark | Each menu opens right at its button, a lightly coloured card with coloured icons; the New folder dialog is tinted and the page behind is only dimmed |
-| P657 | Files, + New on a phone and a computer; then a file row's ⋯ menu near the foot of the list | Every item shows in full, nothing cut by the box around it; the menu stays on screen and moves with the page when you scroll |
-| P666 | Settings, pick another colour, Save changes; then any form's main button on a slow connection | The orb shows over the button's words; the button keeps its size and nothing beside it moves |
-| P685 | The search box, type token, then history, then the name of a setting or a person | API keys, then Audit log, under Pages; settings, people and other finds listed under them as you type; a tap opens one |
-| P673 | System, Alerts; Users and access, Settings | Each section's card has a coloured top edge and its table head a matching tint; the counts carry the colour |
-| P975 | Tap the search box, then type new, then pick Make an API key | Before typing, Actions lists Write an email, Invite a user, New role and more; new lists them by name; Make an API key opens its form at once |
-| P690 | As an Owner: Users and access, Users | A Signed in today chip with a count opens Signed in today; Not used lately shows only when an account went 45 days without a sign-in, and lists those |
+| P656 | Files, + New; a row's ⋯ menu; New folder, light and dark | Each menu opens at its button, a lightly coloured card with coloured icons; the New folder dialog is tinted, the page behind only dimmed |
+| P657 | Files, + New on a phone and a computer; a file row's ⋯ menu near the foot of the list | Every item shows in full; the menu stays on screen and moves with the page when you scroll |
+| P666 | Settings, pick another colour, Save changes; any form's main button on a slow connection | The orb shows over the button's words; the button keeps its size and nothing moves |
+| P685 | The search box: type token, history, then a setting's or person's name | API keys, then Audit log, under Pages; settings, people and other finds listed under them; a tap opens one |
+| P673 | System, Alerts; Users and access, Settings | Each card has a coloured top edge, its table head a matching tint; the counts carry the colour |
+| P975 | Tap the search box, type new, pick Make an API key | Before typing, Actions lists Write an email, Invite a user, New role and more; typing new lists them by name; Make an API key opens its form at once |
+| P690 | As an Owner: Users and access, Users | A Signed in today chip with a count opens that list; Not used lately shows only when an account went 45 days without sign-in, and lists those |
 | P691 | Signed in today, then New browser or country, then Unusual | Each chip narrows the list and keeps its count; an empty one says None in the last 24 hours |
 | P692 | Users, search a user's full email address | Their page opens straight away; part of an address still lists the matches |
 | P693 | As a member, ask for a role on My access; then as the Owner open Users | "1 access request waits for you" at the top, Review opens Access requests |
-| P694 | As an Owner: Users, Signed in today, History | Every sign-in kept, newest first; Signed in and Refused narrow it; Older shows the next fifty and Newest comes back |
+| P694 | As an Owner: Users, Signed in today, History | Every sign-in, newest first; Signed in and Refused narrow it; Older shows the next fifty, Newest comes back |
 | P695 | Sign-in history, Download CSV; then Users, Download CSV | Each saves a spreadsheet file (the last 90 days of sign-ins; every user with state and last sign-in); the Audit log names each download |
 | P696 | As a member with no access to manage people: Users | No Download CSV button |
-| P770 | As an Owner, open a user with a role; Roles, Change | Each role card says what it gains in green and loses in red; the one they hold says Their role now |
+| P770 | As an Owner, a user with a role; Roles, Change | Each role card says what it gains in green and loses in red; the one held says Their role now |
 | P771 | On the same user, Add role | Each card says what it would add; none says Loses |
-| P772 | On a user, Roles, Copy access | Every other user with a role you may give that this one lacks, each line saying exactly what Copy adds |
-| P773 | Press Copy on one of them | Back on the user: "The access was copied", their new roles in the Roles list, the old ones still there; Copy access now lists nobody for that user |
+| P772 | On a user, Roles, Copy access | Each other user with a role you may give that this one lacks, saying exactly what Copy adds |
+| P773 | Press Copy on one of them | Back on the user: "The access was copied", new roles in the Roles list, old ones still there; Copy access now lists nobody for that user |
 
 From [record](../archive/records/2026-11-25-dialogs-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P750 | Customers, Add a customer; on a computer, then a phone, light and dark | A head with a rose icon tile, the title, one line and a close button; email and name side by side on a computer, one under the other on a phone; Cancel and Add the customer in a foot that stays |
-| P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the foot with Claim it stay; Category is one track, the picked one raised in amber |
+| P750 | Customers, Add a customer; computer, then phone, light and dark | A head with a rose icon tile, title, one line, close button; email and name side by side on a computer, stacked on a phone; Cancel and Add the customer in a foot that stays |
+| P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay; Category is one track, the pick raised in amber |
 | P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
 | P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |
 
@@ -177,26 +177,26 @@ From the dialogs skill:
 
 | # | Open | You should see |
 |---|---|---|
-| P790 | Any dialog with a form (Customers, then Add a customer): type a name, then tap outside the dialog | It stays open and its foot asks "Discard what you typed?" with Keep editing and Discard; nothing typed is lost |
-| P791 | In that question press Keep editing, then tap outside again and press Discard | Keep editing goes back to the field; Discard closes the dialog, and opening it again shows it empty |
+| P790 | Customers, Add a customer: type a name, tap outside the dialog | It stays open; its foot asks "Discard what you typed?" with Keep editing and Discard |
+| P791 | In that question press Keep editing; tap outside again, press Discard | Keep editing returns to the field; Discard closes the dialog, and reopening it shows it empty |
 | P792 | Open the same dialog, type nothing, tap outside; then type and press Cancel | Both close at once: only a tap outside or Escape after typing asks |
-| P793 | Tasks, New task: type a few words in Notes | Under the box a count such as "12 / 4000" follows each letter (with a keyboard, Ctrl+Enter saves like the main button) |
+| P793 | Tasks, New task: type a few words in Notes | A count like "12 / 4000" follows each letter; with a keyboard, Ctrl+Enter saves like the main button |
 
 From [record](../archive/records/2026-11-20-codebase-review.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P653 | Sign in as someone who may give access but whose role lacks a permission that a lower role carries; Users, Invite | That lower role is not offered; roles whose every permission they hold are |
+| P653 | Sign in as someone who may give access but lacks a permission a lower role carries; Users, Invite | That lower role is not offered; roles whose every permission they hold are |
 
 From [record](../archive/records/2026-11-25-solid-sidebar-and-page-menus.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P674 | Any page, light and dark; then close the sidebar | The sidebar one solid colour (white, or deep navy), each icon bare in its group's colour, the page on screen tinted with a bar at its edge; closed, the icons stay in place |
-| P675 | Email, then Drafts, then More | Nothing under Email in the sidebar; under the title Compose, the folders as chips with counts, More opening a list over the page, Settings |
+| P674 | Any page, light and dark; then close the sidebar | Sidebar one solid colour (white or deep navy), icons bare in their group colour; the page tinted with a bar at its edge; closed, icons stay in place |
+| P675 | Email, then Drafts, then More | Nothing under Email in the sidebar; under the title Compose, folders as chips with counts; More opens a list over the page, Settings |
 | P676 | Integrations | Apps, Email services, API keys and Developer as tabs; API keys opens the keys |
 | P677 | Home, System and a list with coloured sections, light and dark | The group colours bright and even, easy to tell apart on both themes |
-| P760 | On a phone, Email, then Compose, then open an email | The folder row shows on the lists; Compose and an open email fill the screen under their own head, the formatting bar above Send in full |
+| P760 | On a phone, Email, Compose, then open an email | The folder row shows on the lists; Compose and an open email fill the screen under their own head, the formatting bar above Send in full |
 
 From the 2026-11-26 row in the [verification log](../archive/records/2026-11-25-to-26-verification-log.md):
 
@@ -219,10 +219,10 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined full width; one card: avatar, name, four facts centred on coloured tiles, tabs at its foot; What they can do boxed by sidebar group, with Find an area |
-| P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON at its top right; no tiles, bars or pills |
+| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined; one card: avatar, name, four facts on coloured tiles, tabs at its foot; What they can do boxed by sidebar group, Find an area |
+| P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON top right; no tiles, bars or pills |
 | P1174 | The same on a phone | One column, the list first, What they have under it; no name cut short |
-| P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge, the row still; Access ends and Save changes at the card's foot, no Deny tick |
+| P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge; Access ends and Save changes at the card's foot; no Deny tick |
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
 | P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same rows |
 
@@ -267,7 +267,7 @@ From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 
 | # | Open | You should see |
 |---|---|---|
-| P1450 | A role, then the Owner role, on a phone and a computer | Beside Permissions and Modules a third tile, Held by, with the count ("Nobody yet" when none), on every view |
+| P1450 | A role, then the Owner role, on a phone and a computer | Third tile beside Permissions and Modules: Held by, with the count ("Nobody yet" when none), on every view |
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
 
 From [record](../archive/records/2026-12-05-greyed-out-roles.md):

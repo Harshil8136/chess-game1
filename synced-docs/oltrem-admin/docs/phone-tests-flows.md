@@ -24,7 +24,7 @@ From [record](../archive/records/2026-11-20-left-items-finished.md):
 | # | Open | You should see |
 |---|---|---|
 | P295 | As the only Owner: Approvals, Ask for a yes, then For you, and Home | Your own request is in For you, counted, and Home's Needs you says 1 request waits for your answer |
-| P297 | Settings, Company: a time zone (as America/Mexico_City), then Automations, New automation, On a schedule | The time field reads At (America/Mexico_City); a made automation says every day at 08:00 America/Mexico_City, and its next run is 08:00 there |
+| P297 | Settings, Company: time zone America/Mexico_City; then a new automation On a schedule | Time field reads At (America/Mexico_City); the automation says every day at 08:00 America/Mexico_City, next run 08:00 there |
 | P298 | The same time zone, then a campaign's Pace | The sending hours name America/Mexico_City |
 
 ## Passed
@@ -124,7 +124,7 @@ From [record](../archive/records/2026-11-22-starting-setup-and-imports.md):
 |---|---|---|
 | P341 | As the Owner of a new portal, Home | Get started's first step is Set up for your business; it opens the page (on a portal whose modules were saved before, the step is already ticked) |
 | P342 | Set up for your business; tap Shop, then Office | The kinds in one sideways row; each tap shows in words the modules it switches off, the roles and the list it makes |
-| P343 | Pick a kind, press Set up the portal for this | "The portal is set up for your business"; Modules shows the ones switched off; Roles has Admin above Member; Records has the starter list; Next steps offer Add your locations |
+| P343 | Pick a kind, Set up the portal for this | "The portal is set up for your business"; switched-off modules shown; Admin above Member; the starter list in Records; Next steps offer Add your locations |
 | P344 | Customers, Import from a spreadsheet; choose a CSV file with Email and Name columns | How many customers were added and how many skipped as customers already; nobody gets an email |
 | P345 | Users, Invite people; leave the box empty, choose a CSV file of addresses, Send invitations | "N addresses found": the addresses fill the box and nobody is invited yet; pick the role and send again to invite them |
 | P346 | Admin, Settings, Features, Reports, switch on Monday summary | The switch stays on after the page reloads |
@@ -172,12 +172,12 @@ From [record](../archive/records/2026-11-22-permissions.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P369 | Users and access, Roles; then Create role | The ready-made roles read Admin, Member, Viewer; Start from offers Viewer, Member, Admin; each module's levels read None, View, Edit, Manage, and a fresh sign-in is a small tag beside its permission |
+| P369 | Roles, then Create role | Roles Admin, Member, Viewer; Start from offers the same; module levels None, View, Edit, Manage; fresh sign-in a small tag beside its permission |
 | P371 | On that page pick Deny on one permission, Save without the box; then tick "Yes, deny what I picked", Save | First "Confirm the deny" with your pick kept; then saved, and that row reads No, denied for them |
 | P372 | An old link to someone's Overrides page | It opens their Permissions page |
 | P373 | Roles, any role but the Owner | Rank "N of M, the Owner first" with Move up and Move down; Move up says the rank was changed and the role moves up the list |
 | P374 | A role, Policy JSON at the foot; Copy; paste `{"Version":"oltrem-2026-11","Statement":[{"Effect":"Allow","Action":"lists.*","Resource":"loc:*"}]}`, Import | The JSON lists names like `lists.read`; Copy copies it; after Import, "The policy was imported" and only Lists' permissions are ticked |
-| P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, See their access as Policy JSON | Refused: a role only allows, deny on their Permissions page; your text stays in the box. The user's JSON lists each role and their own Allow or Deny with its location |
+| P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, See their access as Policy JSON | Refused: a role only allows, deny on their Permissions page; your text stays. The user's JSON lists each role and their own Allow or Deny with its location |
 
 The Apps page's tests (P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947) are in [Phone tests owed: the Apps page](phone-tests-apps.md).
 
@@ -191,12 +191,12 @@ From [record](../archive/records/2026-11-22-connected-data-pages.md):
 | # | Open | You should see |
 |---|---|---|
 | P386 | Work, Data | "No database connected yet" with Connect a database; Admin, Features lists Data under Work with its words |
-| P387 | Connect a database; paste the two lines Upstash shows under REST API (the URL and the Read Only token), Find my database | The database's page opens with "Connected. The database answered the first check.", its key groups under Tables |
-| P388 | A key group, then All keys; tap a column chip, Next page, then search for part of a key | Back at the top; the sort chips above the rows, one card per key with its value; the search keeps the sort and starts at page one; First page and Clear the search work |
+| P387 | Connect a database; paste Upstash's REST URL and Read Only token, Find my database | The page opens with "Connected. The database answered the first check." and its key groups under Tables |
+| P388 | A key group, All keys; a column chip, Next page, then search part of a key | Sort chips above one card per key; search keeps the sort from page one; First page and Clear the search work |
 | P389 | Connect a database; paste only the Upstash URL | "This is Upstash Redis" with the address filled in, the form first, asking for the Read Only token; no key is ever shown back |
 | P390 | Change key; paste a wrong token, Save and check | "The new key is saved, but the database did not answer", then "The service refused the key" with what to press, the service's own words in small type |
 | P391 | Change key with the right token; then Check now twice quickly | "The new key is saved, and the database answered"; the second press answers at once without a new check |
-| P392 | As a person with View access only: Data, and Admin, Integrations, Apps; then an Owner gives them See of Data (Manage level) at the company, and they open a database and a service card | First Data refuses and Apps shows no database cards. Then the database's page has no Change key or Remove, and a service's page shows its steps with "Ask an Owner", no form |
+| P392 | View-only person: Data, and Apps; then an Owner gives them Data at Manage, and they open a database and a service | First Data refuses and Apps has no database cards; then no Change key or Remove, and a service shows its steps with "Ask an Owner", no form |
 | P393 | Remove database; Keep database, then Remove database again | One confirm saying the database itself is not touched; Keep leaves it; Remove lands on Data with "The database is removed from the portal" |
 
 ### First run and Home, 22 November
