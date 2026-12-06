@@ -15,13 +15,6 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 Owed from before 2026-11-27 (chat alert, analytics apps and their sign-in): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
-### Every Connect a pop-up, in colour, no fake login, 26 November
-
-From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
-
-| # | Open | You should see |
-|---|---|---|
-
 ### API keys made safer, webhook replay, 26 November
 
 From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
@@ -88,6 +81,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
+| P1563 | Make a key; then a key's Permissions tab | "Limit this key (optional)" folded; open only on a key already limited |
 | P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
 | P1367 | In Claude: make a campaign template Spring offer (heading Our spring offer, words Ten percent off), then send it to the Test list | Templates shows Spring offer; before starting, the AI shows the first copy, people and skipped, and asks |
 
