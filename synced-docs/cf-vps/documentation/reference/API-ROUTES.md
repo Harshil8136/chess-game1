@@ -66,6 +66,7 @@ and the console. A route is reached in two forms:
 | `jobs/log` | GET | `logs.view` | 60 s |
 | `jobs/progress` | GET | `host.view` | 15 s |
 | `jobs/report` | GET | `host.view` | 15 s |
+| `jobs/inside` | GET | `logs.view` | 15 s |
 | `jobs/fit` | GET | `host.view` | 15 s |
 | `tests` | GET | `host.view` | 15 s |
 | `jobs/history` | GET | `host.view` | 15 s |
@@ -95,6 +96,15 @@ and timings only, never the data a job worked on. `jobs/fit` takes `job` and, op
 those resources is within the job's ceilings, what the busy gate would decide now with that
 memory counted, whether it could ever fit, and what is running (`JobFit` in
 `contract/jobs.ts`), or 404 for a job that is not installed. See [JOBS](../features/JOBS.md).
+
+`jobs/inside` (2026-12-06) is the Code tests page's "Inside the run" view (`RunInside` in
+`contract/jobs.ts`). It takes `job` and `run`, and optionally `log` (a file name the job wrote in
+`out/logs`, otherwise 400 `bad_log`) and `tabs=1`. It returns the run's log files by name, size
+and last write; the last 64 KiB of the asked log; every program in the run's own unit cgroup
+with its part, processor, memory and start; and the browser tabs the job lists in
+`out/live/tabs.json`, with each tab's JPEG (at most 16, 200 KiB each) only when `tabs=1`. Every
+text passes `maskSecrets` first. It needs `logs.view`, like `jobs/log`, because it shows output;
+a run that does not exist is 404.
 
 `tests` (2026-12-05) is the Code tests page's data (`contract/tests.ts` `TestsView`): the code
 tests' GitHub keys by name and last 4 characters only, the plan of repositories, the catalog of

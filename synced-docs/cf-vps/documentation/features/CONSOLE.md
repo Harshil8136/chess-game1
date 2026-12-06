@@ -308,7 +308,9 @@ Every page has the same three layers (see the design system, `documentation/refe
   with a bar and counts, bordered tiles with icons and bars (running for, time left, memory with
   peak and limit, processor, processes, disk, steps), charts of the whole run in cards with a
   scale (memory, processor, disk, processes), the failed steps so far, and
-  each repository's steps with a bar of one piece per step; the last run, each repository with a badge per suite
+  each repository's steps with a bar of one piece per step; then "Inside the run" (`logs.view`,
+  CODE-TESTS "Inside the run"): live logs of each part, the programs running grouped by part,
+  and pictures of the browser tabs; the last run, each repository with a badge per suite
   (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
   sheet (each suite's detail folded); the repositories of the catalog with what each can run, a
   Suggested badge, whether a GitHub key reached it on the last run, and a tick for the plan
