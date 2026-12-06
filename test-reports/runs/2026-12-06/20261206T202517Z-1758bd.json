@@ -1,0 +1,2478 @@
+{
+  "v": 1,
+  "run": "20261206T202517Z-1758bd",
+  "startedAt": "2026-12-06T20:25:27.416Z",
+  "finishedAt": "2026-12-06T22:15:34.226Z",
+  "seconds": 6607,
+  "verdict": "warn",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "fd7640d7c303e0b8049006362e30193da276919d",
+      "committedAt": "2026-12-06T19:20:55Z",
+      "subject": "Merge remote-tracking branch 'origin/main'",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 464,
+          "plain": "All 12 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 1 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 51 s |\n| lint | passed | 42 s |\n| typecheck | passed | 256 s |\n| build | passed | 7 s |\n| manifest | passed | 0 s |\n| size | passed | 74 s |\n| tests | passed | 31 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 1164,
+          "plain": "Look at: 4 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 4 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "pass",
+          "seconds": 26,
+          "plain": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "detail": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "findings": []
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 1375,
+          "plain": "340,036 calls with 1369 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "340,036 calls with 1369 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages open on a phone and a computer with no accessibility problem, no error and nothing wider than the screen.",
+          "detail": "25 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 3, computer 3 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nDatabase queries per page, the most first (the free plan allows 50 a request): /notifications 3, / 2, /health 2, /bookings 1, /crm/clients 1, /tasks 1, /crm/deals 1, /records 1, /files 1, /approvals 1.",
+          "findings": []
+        },
+        {
+          "id": "visual",
+          "title": "Visual check",
+          "status": "warn",
+          "seconds": 1122,
+          "plain": "160 pages at two sizes, light and dark: 1 page(s) that did not open, 16 medium and 126 low finding(s) (sideways scroll, cut text, accessibility, small tap targets, machine dates), each counted once.",
+          "detail": "160 pages with local test data, each at 390 and 1440 px in light and dark, pop-ups opened: 900 pictures. Pictures of the pages with a finding and findings.json are in visual/.\n\n| Severity | Kind | Where on the page | What | Pages |\n| --- | --- | --- | --- | --- |\n| high | page-failed |  | 404 | /automations (390-light, 390-dark, 1440-light, 1440-dark), /connect (390-dark, 1440-light, 1440-dark) |\n| medium | text-cut-off | span.ui-seg-word \"Table\" |  | 5 places (/crm/deals (390-light, 390-dark), /crm/deals?view=mine (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark), …) |\n| medium | text-cut-off | span.ui-seg-word \"Board\" |  | 5 places (/crm/deals (390-light, 390-dark), /crm/deals?view=mine (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark), …) |\n| medium | text-cut-off | span.ui-seg-word \"Calendar\" |  | 5 places (/crm/deals (390-light, 390-dark), /crm/deals?view=mine (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark), …) |\n| medium | axe:nested-interactive | summary[title=\"Change email\"] | 1x Interactive controls must not be nested | /crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark), /crm/contacts/8179c07c-7d49-4b71-9c47-48d60cd578b2 (1440-light, 1440-dark) |\n| medium | axe:target-size | summary[title=\"Change email\"] | 2x All touch targets must be 24px large, or leave sufficient space | /crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark), /crm/contacts/8179c07c-7d49-4b71-9c47-48d60cd578b2 (1440-light, 1440-dark) |\n| medium | axe:color-contrast | .block | 1x Elements must meet minimum color contrast ratio thresholds | /access/mine (390-light) |\n| medium | axe:definition-list | .ui-al-settings | 1x <dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements | /alerts (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | axe:target-size | li:nth-child(1) > .ui-al-tick.accent-primary[type=\"checkbox\"] | 3x All touch targets must be 24px large, or leave sufficient space | /alerts (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | axe:color-contrast | li:nth-child(1) > .ui-arow[data-outcome=\"failed\"] > summary > .ui-arow-main > .ui-arow-meta > .text-attention.font-semibold | 3x Elements must meet minimum color contrast ratio thresholds | /alerts (1440-light) |\n| medium | axe:color-contrast | div[data-tone=\"attention\"] > dd > span | 1x Elements must meet minimum color contrast ratio thresholds | /backup (390-light, 1440-light) |\n| medium | axe:nested-interactive | summary[title=\"Change company\"] | 1x Interactive controls must not be nested | /crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark) |\n| medium | text-cut-off | p \"Every email the portal sent, and how eac\" |  | /email (1440-light, 1440-dark) |\n| medium | text-cut-off | p \"Your drafts, and the emails you schedule\" |  | /email/drafts (1440-light, 1440-dark) |\n| medium | text-cut-off | p \"The emails you sent, and what became of \" |  | /email/sent (1440-light, 1440-dark) |\n| medium | text-cut-off | p \"Letters and designs for Write and campai\" |  | /email/templates (1440-light, 1440-dark) |\n| medium | text-cut-off | p \"Set up sending: two steps before the fir\" |  | /email/write (1440-light, 1440-dark) |\n| low | tap-target-small | input.checkbox.checkbox-primary \"\" | 99 under 32 px; first 20x20 | 36 places (/access/roles/new (390-light), /announcements (390-light dialog announcement-post), /announcements?view=past (390-light dialog announcement-post), …) |\n| low | tap-target-small | summary.w-fit.cursor-pointer \"Show all fields\" | 1 under 32 px; first 111x20 | 16 places (/crm/companies (390-light dialog crm-add-companies), /crm/companies?view=clients (390-light dialog crm-add-companies), /crm/companies?view=leads (390 |\n| low | tap-target-small | a \"Owed to you\" | 6 under 32 px; first 78x16 | 7 places (/invoices (390-light, 390-dark), /invoices?view=all (390-light, 390-dark), /invoices?view=draft (390-light, 390-dark), …) |\n| low | tap-target-small | a \"Email services\" | 3 under 32 px; first 114x21 | 6 places (/providers/add/brevo (390-light, 390-dark), /providers/add/mailjet (390-light), /providers/add/resend (390-light), …) |\n| low | tap-target-small | input.toggle.toggle-primary \"\" | 16 under 32 px; first 40x24 | /providers (390-light, 390-dark), /settings/section/integrations (390-light, 390-dark), /settings/section/system (390-light, 390-dark), /settings/section/users- |\n| low | tap-target-small | button \"The 30 days before 0\" | 1 under 32 px; first 141x18 | /analytics?tab=customers (390-light, 390-dark), /analytics?tab=money (390-light, 390-dark), /analytics?tab=work (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"1: Garden room design\" | 1 under 32 px; first 150x17 | /quotes (390-light, 390-dark), /quotes?view=all (390-light, 390-dark), /quotes?view=draft (390-light, 390-dark) |\n| low | tap-target-small | summary.cursor-pointer.text-fg-muted \"Add a note\" | 1 under 32 px; first 324x20 | /timeclock (390-light, 390-dark), /timeclock?view=mine (390-light, 390-dark), /timeclock?view=team (390-light, 390-dark) |\n| low | repeated-item | li.px-4.py-3 \"Tick Pilot fleet software licence for th\" | Tick Pilot fleet software licence for the whole association (EUR 8,400, quoted in euros) Pilot fleet software licence fo | /crm/deals (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark) |\n| low | repeated-item | li.px-4.py-3 \"Tick Office extension, phase one Office \" | Tick Office extension, phase one Office extension, phase one Granite & Oak Builders Proposal Amount (CAD) 86,000 Company | /crm/deals (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark) |\n| low | repeated-item | li.px-4.py-3 \"Tick Annual bakery catering contract Ann\" | Tick Annual bakery catering contract Annual bakery catering contract Bluebird Bakery Qualified Amount (CAD) 12,500.50 Co | /crm/deals (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark) |\n| low | repeated-item | li.px-4.py-3 \"Tick Website redesign Website redesign N\" | Tick Website redesign Website redesign Northwind Test Traders Lead Amount (CAD) 4,800 Company N Northwind Test Traders C | /crm/deals (390-light, 390-dark), /crm/deals?view=open (390-light, 390-dark) |\n| low | tap-target-small | a.underline \"Compose one\" | 1 under 32 px; first 105x20 | /email/drafts (390-dark), /email/sent (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"Hannah Whitfield\" | 2 under 32 px; first 298x20 | /invoices/3c573239-e46e-4679-bcf6-0c387d551f8f (390-light, 390-dark), /quotes/91b8f777-8eea-4119-9c16-7e74f773bc83 (390-light, 390-dark) |\n| low | tap-target-small | button.ui-side-group \"Customers\" | 5 under 32 px; first 248x28 | / (390-light dialog portal-menu) |\n| low | repeated-item | li \"Last backup The nightly backup is disabl\" | Last backup The nightly backup is disabled Disabled Disabled | / (1440-light, 1440-dark) |\n| low | repeated-item | section#new.ui-panel \"Create group Users who share roles. A r\" | Create group Users who share roles. A role given to the group reaches every member, and ends when they leave. Name * C | /access/groups/new (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | tap-target-small | a.ui-afacts-all \"Show all owner did\" | 286 under 32 px; first 48x15 | /access/mine (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Create role\" | 169px from the top | /access/roles/new (390-light) |\n| low | tap-target-small | a \"Roles\" | 100 under 32 px; first 55x21 | /access/roles/new (390-dark) |\n| low | tap-target-small | a.font-medium.text-primary \"Edit notification settings\" | 7 under 32 px; first 150x20 | /alerts (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"New customers 4 Customers 4 Signed in 0\" | New customers 4 Customers 4 Signed in 0 | /analytics?tab=customers (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"New customers 4 ↑new new on the 30 days \" | New customers 4 ↑new new on the 30 days before (0) Customers 4 ↑new new on the 30 days before (0) Signed in 0 | /analytics?tab=customers (1440-light, 1440-dark) |\n| low | repeated-item | div.ui-grid \"Email Nov 7 to Dec 6, against the 30 da\" | Email Nov 7 to Dec 6, against the 30 days before. Sent 0 Failed 0 Campaigns Nov 7 to Dec 6, against the 30 days befor | /analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Email Nov 7 to Dec 6, against the 30 da\" | Email Nov 7 to Dec 6, against the 30 days before. Sent 0 Failed 0 | /analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Sent 0 Failed 0\" | Sent 0 Failed 0 | /analytics?tab=email (390-light, 390-dark) |\n| low | repeated-item | section.ui-panel \"Campaigns Nov 7 to Dec 6, against the 3\" | Campaigns Nov 7 to Dec 6, against the 30 days before. People mailed 0 Unsubscribed 0 | /analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"People mailed 0 Unsubscribed 0\" | People mailed 0 Unsubscribed 0 | /analytics?tab=email (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"Sent 0 0% 0% on the 30 days before (0) F\" | Sent 0 0% 0% on the 30 days before (0) Failed 0 0% 0% on the 30 days before (0) | /analytics?tab=email (1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"People mailed 0 0% 0% on the 30 days bef\" | People mailed 0 0% 0% on the 30 days before (0) Unsubscribed 0 0% 0% on the 30 days before (0) | /analytics?tab=email (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Expenses Nov 7 to Dec 6, against the 30\" | Expenses Nov 7 to Dec 6, against the 30 days before. Claims 0 Awaiting response 0 | /analytics?tab=money (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Claims 0 Awaiting response 0\" | Claims 0 Awaiting response 0 | /analytics?tab=money (390-light, 390-dark) |\n| low | repeated-item | section.ui-panel \"Quotes Nov 7 to Dec 6, against the 30 d\" | Quotes Nov 7 to Dec 6, against the 30 days before. Sent 0 Accepted 0 | /analytics?tab=money (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Sent 0 Accepted 0\" | Sent 0 Accepted 0 | /analytics?tab=money (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"Claims 0 0% 0% on the 30 days before (0)\" | Claims 0 0% 0% on the 30 days before (0) Awaiting response 0 0% 0% on the 30 days before (0) | /analytics?tab=money (1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Sent 0 0% 0% on the 30 days before (0) A\" | Sent 0 0% 0% on the 30 days before (0) Accepted 0 0% 0% on the 30 days before (0) | /analytics?tab=money (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Who has access Nov 7 to Dec 6, against \" | Who has access Nov 7 to Dec 6, against the 30 days before. People who can sign in 1 People added 1 People switched off | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Automations Nov 7 to Dec 6, against the\" | Automations Nov 7 to Dec 6, against the 30 days before. Succeeded 0 Failed 0 Skipped 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Succeeded 0 Failed 0 Skipped 0\" | Succeeded 0 Failed 0 Skipped 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Connections Nov 7 to Dec 6, against the\" | Connections Nov 7 to Dec 6, against the 30 days before. Connected 0 Failing 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Connected 0 Failing 0\" | Connected 0 Failing 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Backed up Nov 7 to Dec 6, against the 3\" | Backed up Nov 7 to Dec 6, against the 30 days before. Backups made 0 Backups that failed 0 Restore drills passed 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Backups made 0 Backups that failed 0 Res\" | Backups made 0 Backups that failed 0 Restore drills passed 0 | /analytics?tab=services (390-light, 390-dark) |\n| low | repeated-item | section.ui-panel \"Webhooks and chat apps Nov 7 to Dec 6, \" | Webhooks and chat apps Nov 7 to Dec 6, against the 30 days before. Succeeded 0 Failed 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Succeeded 0 Failed 0\" | Succeeded 0 Failed 0 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Watched for you Nov 7 to Dec 6, against\" | Watched for you Nov 7 to Dec 6, against the 30 days before. Problems found 3 Resolved 0 Still open 3 | /analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Problems found 3 Resolved 0 Still open 3\" | Problems found 3 Resolved 0 Still open 3 | /analytics?tab=services (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"Backups made 0 0% 0% on the 30 days befo\" | Backups made 0 0% 0% on the 30 days before (0) Backups that failed 0 0% 0% on the 30 days before (0) Restore drills pass | /analytics?tab=services (1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Problems found 3 ↑new new on the 30 days\" | Problems found 3 ↑new new on the 30 days before (0) Resolved 0 0% 0% on the 30 days before (0) Still open 3 | /analytics?tab=services (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"Bookings Nov 7 to Dec 6, against the 30\" | Bookings Nov 7 to Dec 6, against the 30 days before. Bookings made 0 Hours booked 0 Cancelled 0 | /analytics?tab=work (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Bookings made 0 Hours booked 0 Cancelled\" | Bookings made 0 Hours booked 0 Cancelled 0 | /analytics?tab=work (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"Made 6 ↑new new on the 30 days before (0\" | Made 6 ↑new new on the 30 days before (0) Done 1 ↑new new on the 30 days before (0) Overdue 2 ↑new new on the 30 days be | /analytics?tab=work (1440-light, 1440-dark) |\n| low | repeated-item | dl.ui-figs \"Bookings made 0 0% 0% on the 30 days bef\" | Bookings made 0 0% 0% on the 30 days before (0) Hours booked 0 0% 0% on the 30 days before (0) Cancelled 0 0% 0% on the  | /analytics?tab=work (1440-light, 1440-dark) |\n| low | tap-target-small | a.font-medium.break-words \"Office closed on Monday\" | 1 under 32 px; first 167x17 | /announcements (390-light, 390-dark) |\n| low | tap-target-small | a \"Sat, 7 Nov 2026: 0 succeeded, 0 refused,\" | 321 under 32 px; first 12x56 | /audit (390-light, 390-dark) |\n| low | tap-target-small | input#part-database.checkbox.checkbox-primary \"Copy the database\" | 4 under 32 px; first 24x24 | /backup (390-light, 390-dark) |\n| low | tap-target-small | button.ui-tcard-title.ui-tcard-go \"Slack\" | 54 under 32 px; first 172x20 | /connect (390-light) |\n| low | tap-target-small | input#connect-slack-forms.answer.checkbox.checkbox-primary \"\" | 9 under 32 px; first 20x20 | /connect (390-light dialog connect-slack) |\n| low | tap-target-small | input#connect-teams-forms.answer.checkbox.checkbox-primary \"\" | 9 under 32 px; first 20x20 | /connect (390-light dialog connect-teams) |\n| low | tap-target-small | input#connect-discord-forms.answer.checkbox.checkbox-primary \"\" | 9 under 32 px; first 20x20 | /connect (390-light dialog connect-discord) |\n| low | tap-target-small | a \"Client companies\" | 6 under 32 px; first 108x16 | /crm/clients (390-light, 390-dark) |\n| low | repeated-item | section.flex.min-w-0 \"About Owner — Last contacted Never Next \" | About Owner — Last contacted Never Next activity No activity Contact Domain northwind.example.com Address City Halifax C | /crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"About Owner — Last contacted Never Next \" | About Owner — Last contacted Never Next activity No activity Contact Domain northwind.example.com Address City Halifax C | /crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark) |\n| low | repeated-item | div.flex.flex-col \"Sales Status Client Type Client\" | Sales Status Client Type Client | /crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark) |\n| low | repeated-item | dl.flex.flex-col \"Status Client Type Client\" | Status Client Type Client | /crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark) |\n| low | repeated-item | section.flex.min-w-0 \"Companies Link None yet. Deals Add No\" | Companies Link None yet. Deals Add None yet. Files None yet. | /crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark) |\n| low | repeated-item | li.px-4.py-3 \"Tick Warehouse fit-out Warehouse fit-out\" | Tick Warehouse fit-out Warehouse fit-out Northwind Test Traders Won Amount (CAD) 152,000 Company N Northwind Test Trader | /crm/deals (390-light, 390-dark) |\n| low | repeated-item | section.flex.min-w-0 \"About Stage Lost, 0% Likely amount CAD 0\" | About Stage Lost, 0% Likely amount CAD 0 In this stage 0 days Owner — Next activity No activity Sales Amount CAD 0 Close | /crm/deals/070680b4-8238-42d6-b28a-a2eabde83831 (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"About Stage Lost, 0% Likely amount CAD 0\" | About Stage Lost, 0% Likely amount CAD 0 In this stage 0 days Owner — Next activity No activity Sales Amount CAD 0 Close | /crm/deals/070680b4-8238-42d6-b28a-a2eabde83831 (1440-light, 1440-dark) |\n| low | repeated-item | section.flex.min-w-0 \"About Stage Won, 100% Likely amount CAD \" | About Stage Won, 100% Likely amount CAD 152,000 In this stage 0 days Owner — Next activity No activity Sales Company Nor | /crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark) |\n| low | repeated-item | section.ui-panel \"About Stage Won, 100% Likely amount CAD \" | About Stage Won, 100% Likely amount CAD 152,000 In this stage 0 days Owner — Next activity No activity Sales Company Nor | /crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Hannah Whitfield\" | 3 under 32 px; first 115x17 | /customers (390-light, 390-dark) |\n| low | repeated-item | dl.ui-figs \"Customers 4 Switched on 4\" | Customers 4 Switched on 4 | /customers (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Quote 1: Garden room design\" | 2 under 32 px; first 194x20 | /customers/5f59bcbf-21e5-495e-a682-be21433f27cd (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Hannah Whitfield\" | 169px from the top | /customers/5f59bcbf-21e5-495e-a682-be21433f27cd (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\" | 1 under 32 px; first 202x20 | /customers/a2110018-3cab-4577-b148-3dff1e2f65a5 (390-light, 390-dark) |\n| low | content-starts-low | h1 \"José Núñez\" | 175px from the top | /customers/a2110018-3cab-4577-b148-3dff1e2f65a5 (390-light, 390-dark) |\n| low | tap-target-small | a.ui-tcard-title.ui-tcard-go \"Airtable\" | 5 under 32 px; first 264x22 | /data/connect (390-light) |\n| low | tap-target-small | a \"Data\" | 6 under 32 px; first 49x21 | /data/connect (390-dark) |\n| low | tap-target-small | a \"Sending now\" | 1 under 32 px; first 81x16 | /email (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Delivery log\" | 480px from the top | /email (390-light, 390-dark) |\n| low | tap-target-small | button.ui-info \"About Sender address\" | 4 under 32 px; first 22x22 | /email/connect (390-light, 390-dark) |\n| low | tap-target-small | a \"Drafts 0\" | 3 under 32 px; first 75x30 | /email/drafts (390-light) |\n| low | content-starts-low | h1 \"Email : Drafts\" | 435px from the top | /email/drafts (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Sent\" | 435px from the top | /email/sent (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Templates\" | 462px from the top | /email/templates (390-light, 390-dark) |\n| low | tap-target-small | a.ui-mail-back \"Back\" | 1 under 32 px; first 16x40 | /email/write (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Compose\" | 429px from the top | /email/write (390-light, 390-dark) |\n| low | tap-target-small | a \"Checks\" | 4 under 32 px; first 47x16 | /health (390-light, 390-dark) |\n| low | repeated-item | section.ui-section.flex \"What one run may do Each run of the por\" | What one run may do Each run of the portal (a page, a call, the timer every five minutes) stays within these, set by th | /health (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | tap-target-small | a.font-medium.break-words \"José Núñez\" | 1 under 32 px; first 298x20 | /invoices/10bcd88b-00e0-4bdf-b0e9-0b03e6574922 (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.text-primary \"Create a restricted key\" | 2 under 32 px; first 152x17 | /invoices/payments (390-light, 390-dark) |\n| low | tap-target-small | input.mt-0.5.size-4 \"\" | 2 under 32 px; first 16x16 | /people/invite (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Mailjet’s SPF and DKIM guide\" | 1 under 32 px; first 193x17 | /providers/add/mailjet (390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Mailtrap API tokens\" | 2 under 32 px; first 128x17 | /providers/add/mailtrap (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Postmark servers\" | 3 under 32 px; first 116x17 | /providers/add/postmark (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Resend API keys\" | 2 under 32 px; first 110x17 | /providers/add/resend (390-dark) |\n| low | tap-target-small | a.text-primary.underline \"SendGrid API keys\" | 1 under 32 px; first 123x17 | /providers/add/sendgrid (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"AWS IAM\" | 1 under 32 px; first 62x17 | /providers/add/ses (390-light) |\n| low | repeated-item | dl.ui-figs \"Lists 0 Records 0\" | Lists 0 Records 0 | /records (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | main.ui-page \"Lists Create list Create list Name it, \" | Lists Create list Create list Name it, choose the location it belongs to, and start blank or from a common shape. You c | /records/new (390-light, 390-dark) |\n| low | repeated-item | section.ui-panel \"Create list Name it, choose the locatio\" | Create list Name it, choose the location it belongs to, and start blank or from a common shape. You can change every fi | /records/new (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | repeated-item | main.ui-page \"Lists Create list Notifications Create l\" | Lists Create list Notifications Create list Name it, choose the location it belongs to, and start blank or from a commo | /records/new (1440-light, 1440-dark) |",
+          "findings": [
+            {
+              "kind": "visual-page-failed",
+              "severity": "high",
+              "id": "page-failed ",
+              "what": "page-failed: 404",
+              "where": [
+                "/automations (390-light, 390-dark, 1440-light, 1440-dark)",
+                "/connect (390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off span.ui-seg-word \"Table\"",
+              "what": "text-cut-off span.ui-seg-word \"Table\"",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=mine (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)",
+                "/crm/deals?view=overdue (390-light, 390-dark)",
+                "/crm/deals?view=stalled (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off span.ui-seg-word \"Board\"",
+              "what": "text-cut-off span.ui-seg-word \"Board\"",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=mine (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)",
+                "/crm/deals?view=overdue (390-light, 390-dark)",
+                "/crm/deals?view=stalled (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off span.ui-seg-word \"Calendar\"",
+              "what": "text-cut-off span.ui-seg-word \"Calendar\"",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=mine (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)",
+                "/crm/deals?view=overdue (390-light, 390-dark)",
+                "/crm/deals?view=stalled (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-nested-interactive",
+              "severity": "medium",
+              "id": "axe:nested-interactive summary[title=\"Change email\"]",
+              "what": "axe:nested-interactive summary[title=\"Change email\"]: 1x Interactive controls must not be nested",
+              "where": [
+                "/crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark)",
+                "/crm/contacts/8179c07c-7d49-4b71-9c47-48d60cd578b2 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-target-size",
+              "severity": "medium",
+              "id": "axe:target-size summary[title=\"Change email\"]",
+              "what": "axe:target-size summary[title=\"Change email\"]: 2x All touch targets must be 24px large, or leave sufficient space",
+              "where": [
+                "/crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark)",
+                "/crm/contacts/8179c07c-7d49-4b71-9c47-48d60cd578b2 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-color-contrast",
+              "severity": "medium",
+              "id": "axe:color-contrast .block",
+              "what": "axe:color-contrast .block: 1x Elements must meet minimum color contrast ratio thresholds",
+              "where": [
+                "/access/mine (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-axe-definition-list",
+              "severity": "medium",
+              "id": "axe:definition-list .ui-al-settings",
+              "what": "axe:definition-list .ui-al-settings: 1x <dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+              "where": [
+                "/alerts (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-target-size",
+              "severity": "medium",
+              "id": "axe:target-size li:nth-child(1) > .ui-al-tick.accent-primary[type=\"checkbox\"]",
+              "what": "axe:target-size li:nth-child(1) > .ui-al-tick.accent-primary[type=\"checkbox\"]: 3x All touch targets must be 24px large, or leave sufficient space",
+              "where": [
+                "/alerts (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-color-contrast",
+              "severity": "medium",
+              "id": "axe:color-contrast li:nth-child(1) > .ui-arow[data-outcome=\"failed\"] > summary > .ui-arow-main > .ui-arow-meta > .text-attention.font-semibold",
+              "what": "axe:color-contrast li:nth-child(1) > .ui-arow[data-outcome=\"failed\"] > summary > .ui-arow-main > .ui-arow-meta > .text-attention.font-semibold: 3x Elements must meet minimum color contrast ratio thresholds",
+              "where": [
+                "/alerts (1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-axe-color-contrast",
+              "severity": "medium",
+              "id": "axe:color-contrast div[data-tone=\"attention\"] > dd > span",
+              "what": "axe:color-contrast div[data-tone=\"attention\"] > dd > span: 1x Elements must meet minimum color contrast ratio thresholds",
+              "where": [
+                "/backup (390-light, 1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-axe-nested-interactive",
+              "severity": "medium",
+              "id": "axe:nested-interactive summary[title=\"Change company\"]",
+              "what": "axe:nested-interactive summary[title=\"Change company\"]: 1x Interactive controls must not be nested",
+              "where": [
+                "/crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off p \"Every email the portal sent, and how eac\"",
+              "what": "text-cut-off p \"Every email the portal sent, and how eac\"",
+              "where": [
+                "/email (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off p \"Your drafts, and the emails you schedule\"",
+              "what": "text-cut-off p \"Your drafts, and the emails you schedule\"",
+              "where": [
+                "/email/drafts (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off p \"The emails you sent, and what became of \"",
+              "what": "text-cut-off p \"The emails you sent, and what became of \"",
+              "where": [
+                "/email/sent (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off p \"Letters and designs for Write and campai\"",
+              "what": "text-cut-off p \"Letters and designs for Write and campai\"",
+              "where": [
+                "/email/templates (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off p \"Set up sending: two steps before the fir\"",
+              "what": "text-cut-off p \"Set up sending: two steps before the fir\"",
+              "where": [
+                "/email/write (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-small input.checkbox.checkbox-primary \"\": 99 under 32 px; first 20x20",
+              "where": [
+                "/access/roles/new (390-light)",
+                "/announcements (390-light dialog announcement-post)",
+                "/announcements?view=past (390-light dialog announcement-post)",
+                "/crm/companies (390-light, 390-dark)",
+                "/crm/companies (390-light dialog crm-columns)",
+                "/crm/companies?view=clients (390-light, 390-dark)",
+                "/crm/companies?view=clients (390-light dialog crm-columns)",
+                "/crm/companies?view=leads (390-light, 390-dark)",
+                "/crm/companies?view=leads (390-light dialog crm-columns)",
+                "/crm/companies?view=mine (390-light dialog crm-columns)",
+                "/crm/companies?view=overdue (390-light dialog crm-columns)",
+                "/crm/companies?view=renewing (390-light dialog crm-columns)",
+                "/crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (390-light, 390-dark)",
+                "/crm/companies/de1e2b2d-ce79-487c-96dd-0f7223b14b87 (390-light, 390-dark)",
+                "/crm/contacts (390-light, 390-dark)",
+                "/crm/contacts (390-light dialog crm-columns)",
+                "/crm/contacts?view=clients (390-light, 390-dark)",
+                "/crm/contacts?view=clients (390-light dialog crm-columns)",
+                "/crm/contacts?view=leads (390-light, 390-dark)",
+                "/crm/contacts?view=leads (390-light dialog crm-columns)",
+                "/crm/contacts?view=mine (390-light dialog crm-columns)",
+                "/crm/contacts?view=overdue (390-light dialog crm-columns)",
+                "/crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (390-light, 390-dark)",
+                "/crm/contacts/8179c07c-7d49-4b71-9c47-48d60cd578b2 (390-light, 390-dark)",
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals (390-light dialog crm-columns)",
+                "/crm/deals?view=mine (390-light dialog crm-columns)",
+                "/crm/deals?view=open (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light dialog crm-columns)",
+                "/crm/deals?view=overdue (390-light dialog crm-columns)",
+                "/crm/deals?view=stalled (390-light dialog crm-columns)",
+                "/crm/deals/070680b4-8238-42d6-b28a-a2eabde83831 (390-light, 390-dark)",
+                "/crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (390-light, 390-dark)",
+                "/customers (390-light dialog customer-add)",
+                "/tasks (390-light, 390-dark)",
+                "/tasks?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small summary.w-fit.cursor-pointer \"Show all fields\"",
+              "what": "tap-target-small summary.w-fit.cursor-pointer \"Show all fields\": 1 under 32 px; first 111x20",
+              "where": [
+                "/crm/companies (390-light dialog crm-add-companies)",
+                "/crm/companies?view=clients (390-light dialog crm-add-companies)",
+                "/crm/companies?view=leads (390-light dialog crm-add-companies)",
+                "/crm/companies?view=mine (390-light dialog crm-add-companies)",
+                "/crm/companies?view=overdue (390-light dialog crm-add-companies)",
+                "/crm/companies?view=renewing (390-light dialog crm-add-companies)",
+                "/crm/contacts (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=clients (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=leads (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=mine (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=overdue (390-light dialog crm-add-contacts)",
+                "/crm/deals (390-light dialog crm-add-deals)",
+                "/crm/deals?view=mine (390-light dialog crm-add-deals)",
+                "/crm/deals?view=open (390-light dialog crm-add-deals)",
+                "/crm/deals?view=overdue (390-light dialog crm-add-deals)",
+                "/crm/deals?view=stalled (390-light dialog crm-add-deals)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Owed to you\"",
+              "what": "tap-target-small a \"Owed to you\": 6 under 32 px; first 78x16",
+              "where": [
+                "/invoices (390-light, 390-dark)",
+                "/invoices?view=all (390-light, 390-dark)",
+                "/invoices?view=draft (390-light, 390-dark)",
+                "/invoices?view=overdue (390-light, 390-dark)",
+                "/invoices?view=paid (390-light, 390-dark)",
+                "/invoices?view=sent (390-light, 390-dark)",
+                "/invoices?view=void (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Email services\"",
+              "what": "tap-target-small a \"Email services\": 3 under 32 px; first 114x21",
+              "where": [
+                "/providers/add/brevo (390-light, 390-dark)",
+                "/providers/add/mailjet (390-light)",
+                "/providers/add/resend (390-light)",
+                "/providers/add/sender-smtp (390-light)",
+                "/providers/add/ses (390-dark)",
+                "/providers/add/smtp-generic (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.toggle.toggle-primary \"\"",
+              "what": "tap-target-small input.toggle.toggle-primary \"\": 16 under 32 px; first 40x24",
+              "where": [
+                "/providers (390-light, 390-dark)",
+                "/settings/section/integrations (390-light, 390-dark)",
+                "/settings/section/system (390-light, 390-dark)",
+                "/settings/section/users-and-access (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button \"The 30 days before\n0\"",
+              "what": "tap-target-small button \"The 30 days before\n0\": 1 under 32 px; first 141x18",
+              "where": [
+                "/analytics?tab=customers (390-light, 390-dark)",
+                "/analytics?tab=money (390-light, 390-dark)",
+                "/analytics?tab=work (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"1: Garden room design\"",
+              "what": "tap-target-small a.font-medium.break-words \"1: Garden room design\": 1 under 32 px; first 150x17",
+              "where": [
+                "/quotes (390-light, 390-dark)",
+                "/quotes?view=all (390-light, 390-dark)",
+                "/quotes?view=draft (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small summary.cursor-pointer.text-fg-muted \"Add a note\"",
+              "what": "tap-target-small summary.cursor-pointer.text-fg-muted \"Add a note\": 1 under 32 px; first 324x20",
+              "where": [
+                "/timeclock (390-light, 390-dark)",
+                "/timeclock?view=mine (390-light, 390-dark)",
+                "/timeclock?view=team (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Tick Pilot fleet software licence for th\"",
+              "what": "repeated-item li.px-4.py-3 \"Tick Pilot fleet software licence for th\": Tick Pilot fleet software licence for the whole association (EUR 8,400, quoted in euros)\nPilot fleet software licence fo",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Tick Office extension, phase one\nOffice \"",
+              "what": "repeated-item li.px-4.py-3 \"Tick Office extension, phase one\nOffice \": Tick Office extension, phase one\nOffice extension, phase one\nGranite & Oak Builders\nProposal\nAmount (CAD)\n86,000\nCompany",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Tick Annual bakery catering contract\nAnn\"",
+              "what": "repeated-item li.px-4.py-3 \"Tick Annual bakery catering contract\nAnn\": Tick Annual bakery catering contract\nAnnual bakery catering contract\nBluebird Bakery\nQualified\nAmount (CAD)\n12,500.50\nCo",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Tick Website redesign\nWebsite redesign\nN\"",
+              "what": "repeated-item li.px-4.py-3 \"Tick Website redesign\nWebsite redesign\nN\": Tick Website redesign\nWebsite redesign\nNorthwind Test Traders\nLead\nAmount (CAD)\n4,800\nCompany\nN\nNorthwind Test Traders\nC",
+              "where": [
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.underline \"Compose one\"",
+              "what": "tap-target-small a.underline \"Compose one\": 1 under 32 px; first 105x20",
+              "where": [
+                "/email/drafts (390-dark)",
+                "/email/sent (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Hannah Whitfield\"",
+              "what": "tap-target-small a.font-medium.break-words \"Hannah Whitfield\": 2 under 32 px; first 298x20",
+              "where": [
+                "/invoices/3c573239-e46e-4679-bcf6-0c387d551f8f (390-light, 390-dark)",
+                "/quotes/91b8f777-8eea-4119-9c16-7e74f773bc83 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-side-group \"Customers\"",
+              "what": "tap-target-small button.ui-side-group \"Customers\": 5 under 32 px; first 248x28",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li \"Last backup\nThe nightly backup is disabl\"",
+              "what": "repeated-item li \"Last backup\nThe nightly backup is disabl\": Last backup\nThe nightly backup is disabled\nDisabled\nDisabled",
+              "where": [
+                "/ (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section#new.ui-panel \"Create group\n\nUsers who share roles. A r\"",
+              "what": "repeated-item section#new.ui-panel \"Create group\n\nUsers who share roles. A r\": Create group\n\nUsers who share roles. A role given to the group reaches every member, and ends when they leave.\n\nName *\nC",
+              "where": [
+                "/access/groups/new (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-afacts-all \"Show all owner did\"",
+              "what": "tap-target-small a.ui-afacts-all \"Show all owner did\": 286 under 32 px; first 48x15",
+              "where": [
+                "/access/mine (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Create role\"",
+              "what": "content-starts-low h1 \"Create role\": 169px from the top",
+              "where": [
+                "/access/roles/new (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Roles\"",
+              "what": "tap-target-small a \"Roles\": 100 under 32 px; first 55x21",
+              "where": [
+                "/access/roles/new (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.text-primary \"Edit notification settings\"",
+              "what": "tap-target-small a.font-medium.text-primary \"Edit notification settings\": 7 under 32 px; first 150x20",
+              "where": [
+                "/alerts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"New customers\n4\nCustomers\n4\nSigned in\n0\"",
+              "what": "repeated-item dl.ui-figs \"New customers\n4\nCustomers\n4\nSigned in\n0\": New customers\n4\nCustomers\n4\nSigned in\n0",
+              "where": [
+                "/analytics?tab=customers (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"New customers\n4\n↑new\nnew on the 30 days \"",
+              "what": "repeated-item dl.ui-figs \"New customers\n4\n↑new\nnew on the 30 days \": New customers\n4\n↑new\nnew on the 30 days before (0)\nCustomers\n4\n↑new\nnew on the 30 days before (0)\nSigned in\n0",
+              "where": [
+                "/analytics?tab=customers (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.ui-grid \"Email\n\nNov 7 to Dec 6, against the 30 da\"",
+              "what": "repeated-item div.ui-grid \"Email\n\nNov 7 to Dec 6, against the 30 da\": Email\n\nNov 7 to Dec 6, against the 30 days before.\n\nSent\n0\nFailed\n0\nCampaigns\n\nNov 7 to Dec 6, against the 30 days befor",
+              "where": [
+                "/analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Email\n\nNov 7 to Dec 6, against the 30 da\"",
+              "what": "repeated-item section.ui-panel \"Email\n\nNov 7 to Dec 6, against the 30 da\": Email\n\nNov 7 to Dec 6, against the 30 days before.\n\nSent\n0\nFailed\n0",
+              "where": [
+                "/analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Sent\n0\nFailed\n0\"",
+              "what": "repeated-item dl.ui-figs \"Sent\n0\nFailed\n0\": Sent\n0\nFailed\n0",
+              "where": [
+                "/analytics?tab=email (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Campaigns\n\nNov 7 to Dec 6, against the 3\"",
+              "what": "repeated-item section.ui-panel \"Campaigns\n\nNov 7 to Dec 6, against the 3\": Campaigns\n\nNov 7 to Dec 6, against the 30 days before.\n\nPeople mailed\n0\nUnsubscribed\n0",
+              "where": [
+                "/analytics?tab=email (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"People mailed\n0\nUnsubscribed\n0\"",
+              "what": "repeated-item dl.ui-figs \"People mailed\n0\nUnsubscribed\n0\": People mailed\n0\nUnsubscribed\n0",
+              "where": [
+                "/analytics?tab=email (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Sent\n0\n0%\n0% on the 30 days before (0)\nF\"",
+              "what": "repeated-item dl.ui-figs \"Sent\n0\n0%\n0% on the 30 days before (0)\nF\": Sent\n0\n0%\n0% on the 30 days before (0)\nFailed\n0\n0%\n0% on the 30 days before (0)",
+              "where": [
+                "/analytics?tab=email (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"People mailed\n0\n0%\n0% on the 30 days bef\"",
+              "what": "repeated-item dl.ui-figs \"People mailed\n0\n0%\n0% on the 30 days bef\": People mailed\n0\n0%\n0% on the 30 days before (0)\nUnsubscribed\n0\n0%\n0% on the 30 days before (0)",
+              "where": [
+                "/analytics?tab=email (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Expenses\n\nNov 7 to Dec 6, against the 30\"",
+              "what": "repeated-item section.ui-panel \"Expenses\n\nNov 7 to Dec 6, against the 30\": Expenses\n\nNov 7 to Dec 6, against the 30 days before.\n\nClaims\n0\nAwaiting response\n0",
+              "where": [
+                "/analytics?tab=money (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Claims\n0\nAwaiting response\n0\"",
+              "what": "repeated-item dl.ui-figs \"Claims\n0\nAwaiting response\n0\": Claims\n0\nAwaiting response\n0",
+              "where": [
+                "/analytics?tab=money (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Quotes\n\nNov 7 to Dec 6, against the 30 d\"",
+              "what": "repeated-item section.ui-panel \"Quotes\n\nNov 7 to Dec 6, against the 30 d\": Quotes\n\nNov 7 to Dec 6, against the 30 days before.\n\nSent\n0\nAccepted\n0",
+              "where": [
+                "/analytics?tab=money (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Sent\n0\nAccepted\n0\"",
+              "what": "repeated-item dl.ui-figs \"Sent\n0\nAccepted\n0\": Sent\n0\nAccepted\n0",
+              "where": [
+                "/analytics?tab=money (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Claims\n0\n0%\n0% on the 30 days before (0)\"",
+              "what": "repeated-item dl.ui-figs \"Claims\n0\n0%\n0% on the 30 days before (0)\": Claims\n0\n0%\n0% on the 30 days before (0)\nAwaiting response\n0\n0%\n0% on the 30 days before (0)",
+              "where": [
+                "/analytics?tab=money (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Sent\n0\n0%\n0% on the 30 days before (0)\nA\"",
+              "what": "repeated-item dl.ui-figs \"Sent\n0\n0%\n0% on the 30 days before (0)\nA\": Sent\n0\n0%\n0% on the 30 days before (0)\nAccepted\n0\n0%\n0% on the 30 days before (0)",
+              "where": [
+                "/analytics?tab=money (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Who has access\n\nNov 7 to Dec 6, against \"",
+              "what": "repeated-item section.ui-panel \"Who has access\n\nNov 7 to Dec 6, against \": Who has access\n\nNov 7 to Dec 6, against the 30 days before.\n\nPeople who can sign in\n1\nPeople added\n1\nPeople switched off",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Automations\n\nNov 7 to Dec 6, against the\"",
+              "what": "repeated-item section.ui-panel \"Automations\n\nNov 7 to Dec 6, against the\": Automations\n\nNov 7 to Dec 6, against the 30 days before.\n\nSucceeded\n0\nFailed\n0\nSkipped\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Succeeded\n0\nFailed\n0\nSkipped\n0\"",
+              "what": "repeated-item dl.ui-figs \"Succeeded\n0\nFailed\n0\nSkipped\n0\": Succeeded\n0\nFailed\n0\nSkipped\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Connections\n\nNov 7 to Dec 6, against the\"",
+              "what": "repeated-item section.ui-panel \"Connections\n\nNov 7 to Dec 6, against the\": Connections\n\nNov 7 to Dec 6, against the 30 days before.\n\nConnected\n0\nFailing\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Connected\n0\nFailing\n0\"",
+              "what": "repeated-item dl.ui-figs \"Connected\n0\nFailing\n0\": Connected\n0\nFailing\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Backed up\n\nNov 7 to Dec 6, against the 3\"",
+              "what": "repeated-item section.ui-panel \"Backed up\n\nNov 7 to Dec 6, against the 3\": Backed up\n\nNov 7 to Dec 6, against the 30 days before.\n\nBackups made\n0\nBackups that failed\n0\nRestore drills passed\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Backups made\n0\nBackups that failed\n0\nRes\"",
+              "what": "repeated-item dl.ui-figs \"Backups made\n0\nBackups that failed\n0\nRes\": Backups made\n0\nBackups that failed\n0\nRestore drills passed\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Webhooks and chat apps\n\nNov 7 to Dec 6, \"",
+              "what": "repeated-item section.ui-panel \"Webhooks and chat apps\n\nNov 7 to Dec 6, \": Webhooks and chat apps\n\nNov 7 to Dec 6, against the 30 days before.\n\nSucceeded\n0\nFailed\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Succeeded\n0\nFailed\n0\"",
+              "what": "repeated-item dl.ui-figs \"Succeeded\n0\nFailed\n0\": Succeeded\n0\nFailed\n0",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Watched for you\n\nNov 7 to Dec 6, against\"",
+              "what": "repeated-item section.ui-panel \"Watched for you\n\nNov 7 to Dec 6, against\": Watched for you\n\nNov 7 to Dec 6, against the 30 days before.\n\nProblems found\n3\nResolved\n0\nStill open\n3",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Problems found\n3\nResolved\n0\nStill open\n3\"",
+              "what": "repeated-item dl.ui-figs \"Problems found\n3\nResolved\n0\nStill open\n3\": Problems found\n3\nResolved\n0\nStill open\n3",
+              "where": [
+                "/analytics?tab=services (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Backups made\n0\n0%\n0% on the 30 days befo\"",
+              "what": "repeated-item dl.ui-figs \"Backups made\n0\n0%\n0% on the 30 days befo\": Backups made\n0\n0%\n0% on the 30 days before (0)\nBackups that failed\n0\n0%\n0% on the 30 days before (0)\nRestore drills pass",
+              "where": [
+                "/analytics?tab=services (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Problems found\n3\n↑new\nnew on the 30 days\"",
+              "what": "repeated-item dl.ui-figs \"Problems found\n3\n↑new\nnew on the 30 days\": Problems found\n3\n↑new\nnew on the 30 days before (0)\nResolved\n0\n0%\n0% on the 30 days before (0)\nStill open\n3",
+              "where": [
+                "/analytics?tab=services (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Bookings\n\nNov 7 to Dec 6, against the 30\"",
+              "what": "repeated-item section.ui-panel \"Bookings\n\nNov 7 to Dec 6, against the 30\": Bookings\n\nNov 7 to Dec 6, against the 30 days before.\n\nBookings made\n0\nHours booked\n0\nCancelled\n0",
+              "where": [
+                "/analytics?tab=work (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Bookings made\n0\nHours booked\n0\nCancelled\"",
+              "what": "repeated-item dl.ui-figs \"Bookings made\n0\nHours booked\n0\nCancelled\": Bookings made\n0\nHours booked\n0\nCancelled\n0",
+              "where": [
+                "/analytics?tab=work (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Made\n6\n↑new\nnew on the 30 days before (0\"",
+              "what": "repeated-item dl.ui-figs \"Made\n6\n↑new\nnew on the 30 days before (0\": Made\n6\n↑new\nnew on the 30 days before (0)\nDone\n1\n↑new\nnew on the 30 days before (0)\nOverdue\n2\n↑new\nnew on the 30 days be",
+              "where": [
+                "/analytics?tab=work (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Bookings made\n0\n0%\n0% on the 30 days bef\"",
+              "what": "repeated-item dl.ui-figs \"Bookings made\n0\n0%\n0% on the 30 days bef\": Bookings made\n0\n0%\n0% on the 30 days before (0)\nHours booked\n0\n0%\n0% on the 30 days before (0)\nCancelled\n0\n0%\n0% on the ",
+              "where": [
+                "/analytics?tab=work (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Office closed on Monday\"",
+              "what": "tap-target-small a.font-medium.break-words \"Office closed on Monday\": 1 under 32 px; first 167x17",
+              "where": [
+                "/announcements (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Sat, 7 Nov 2026: 0 succeeded, 0 refused,\"",
+              "what": "tap-target-small a \"Sat, 7 Nov 2026: 0 succeeded, 0 refused,\": 321 under 32 px; first 12x56",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#part-database.checkbox.checkbox-primary \"Copy the database\"",
+              "what": "tap-target-small input#part-database.checkbox.checkbox-primary \"Copy the database\": 4 under 32 px; first 24x24",
+              "where": [
+                "/backup (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-tcard-title.ui-tcard-go \"Slack\"",
+              "what": "tap-target-small button.ui-tcard-title.ui-tcard-go \"Slack\": 54 under 32 px; first 172x20",
+              "where": [
+                "/connect (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#connect-slack-forms.answer.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-small input#connect-slack-forms.answer.checkbox.checkbox-primary \"\": 9 under 32 px; first 20x20",
+              "where": [
+                "/connect (390-light dialog connect-slack)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#connect-teams-forms.answer.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-small input#connect-teams-forms.answer.checkbox.checkbox-primary \"\": 9 under 32 px; first 20x20",
+              "where": [
+                "/connect (390-light dialog connect-teams)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#connect-discord-forms.answer.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-small input#connect-discord-forms.answer.checkbox.checkbox-primary \"\": 9 under 32 px; first 20x20",
+              "where": [
+                "/connect (390-light dialog connect-discord)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Client companies\"",
+              "what": "tap-target-small a \"Client companies\": 6 under 32 px; first 108x16",
+              "where": [
+                "/crm/clients (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.flex.min-w-0 \"About\nOwner\n—\nLast contacted\nNever\nNext \"",
+              "what": "repeated-item section.flex.min-w-0 \"About\nOwner\n—\nLast contacted\nNever\nNext \": About\nOwner\n—\nLast contacted\nNever\nNext activity\nNo activity\nContact\nDomain\nnorthwind.example.com\nAddress\nCity\nHalifax\nC",
+              "where": [
+                "/crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"About\nOwner\n—\nLast contacted\nNever\nNext \"",
+              "what": "repeated-item section.ui-panel \"About\nOwner\n—\nLast contacted\nNever\nNext \": About\nOwner\n—\nLast contacted\nNever\nNext activity\nNo activity\nContact\nDomain\nnorthwind.example.com\nAddress\nCity\nHalifax\nC",
+              "where": [
+                "/crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.flex.flex-col \"Sales\nStatus\nClient\nType\nClient\"",
+              "what": "repeated-item div.flex.flex-col \"Sales\nStatus\nClient\nType\nClient\": Sales\nStatus\nClient\nType\nClient",
+              "where": [
+                "/crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.flex.flex-col \"Status\nClient\nType\nClient\"",
+              "what": "repeated-item dl.flex.flex-col \"Status\nClient\nType\nClient\": Status\nClient\nType\nClient",
+              "where": [
+                "/crm/companies/b398a7de-2c16-44bd-83ed-830450b7fa87 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.flex.min-w-0 \"Companies\nLink\n\nNone yet.\n\nDeals\nAdd\n\nNo\"",
+              "what": "repeated-item section.flex.min-w-0 \"Companies\nLink\n\nNone yet.\n\nDeals\nAdd\n\nNo\": Companies\nLink\n\nNone yet.\n\nDeals\nAdd\n\nNone yet.\n\nFiles\n\nNone yet.",
+              "where": [
+                "/crm/contacts/4f81caee-0caa-4f32-84f0-e31b8e387965 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Tick Warehouse fit-out\nWarehouse fit-out\"",
+              "what": "repeated-item li.px-4.py-3 \"Tick Warehouse fit-out\nWarehouse fit-out\": Tick Warehouse fit-out\nWarehouse fit-out\nNorthwind Test Traders\nWon\nAmount (CAD)\n152,000\nCompany\nN\nNorthwind Test Trader",
+              "where": [
+                "/crm/deals (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.flex.min-w-0 \"About\nStage\nLost, 0%\nLikely amount\nCAD 0\"",
+              "what": "repeated-item section.flex.min-w-0 \"About\nStage\nLost, 0%\nLikely amount\nCAD 0\": About\nStage\nLost, 0%\nLikely amount\nCAD 0\nIn this stage\n0 days\nOwner\n—\nNext activity\nNo activity\nSales\nAmount\nCAD 0\nClose",
+              "where": [
+                "/crm/deals/070680b4-8238-42d6-b28a-a2eabde83831 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"About\nStage\nLost, 0%\nLikely amount\nCAD 0\"",
+              "what": "repeated-item section.ui-panel \"About\nStage\nLost, 0%\nLikely amount\nCAD 0\": About\nStage\nLost, 0%\nLikely amount\nCAD 0\nIn this stage\n0 days\nOwner\n—\nNext activity\nNo activity\nSales\nAmount\nCAD 0\nClose",
+              "where": [
+                "/crm/deals/070680b4-8238-42d6-b28a-a2eabde83831 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.flex.min-w-0 \"About\nStage\nWon, 100%\nLikely amount\nCAD \"",
+              "what": "repeated-item section.flex.min-w-0 \"About\nStage\nWon, 100%\nLikely amount\nCAD \": About\nStage\nWon, 100%\nLikely amount\nCAD 152,000\nIn this stage\n0 days\nOwner\n—\nNext activity\nNo activity\nSales\nCompany\nNor",
+              "where": [
+                "/crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"About\nStage\nWon, 100%\nLikely amount\nCAD \"",
+              "what": "repeated-item section.ui-panel \"About\nStage\nWon, 100%\nLikely amount\nCAD \": About\nStage\nWon, 100%\nLikely amount\nCAD 152,000\nIn this stage\n0 days\nOwner\n—\nNext activity\nNo activity\nSales\nCompany\nNor",
+              "where": [
+                "/crm/deals/cf8ef438-2408-4925-9526-6d8c79b4c0ed (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Hannah Whitfield\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Hannah Whitfield\": 3 under 32 px; first 115x17",
+              "where": [
+                "/customers (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Customers\n4\nSwitched on\n4\"",
+              "what": "repeated-item dl.ui-figs \"Customers\n4\nSwitched on\n4\": Customers\n4\nSwitched on\n4",
+              "where": [
+                "/customers (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Quote 1: Garden room design\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Quote 1: Garden room design\": 2 under 32 px; first 194x20",
+              "where": [
+                "/customers/5f59bcbf-21e5-495e-a682-be21433f27cd (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Hannah Whitfield\"",
+              "what": "content-starts-low h1 \"Hannah Whitfield\": 169px from the top",
+              "where": [
+                "/customers/5f59bcbf-21e5-495e-a682-be21433f27cd (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\": 1 under 32 px; first 202x20",
+              "where": [
+                "/customers/a2110018-3cab-4577-b148-3dff1e2f65a5 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"José Núñez\"",
+              "what": "content-starts-low h1 \"José Núñez\": 175px from the top",
+              "where": [
+                "/customers/a2110018-3cab-4577-b148-3dff1e2f65a5 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-tcard-title.ui-tcard-go \"Airtable\"",
+              "what": "tap-target-small a.ui-tcard-title.ui-tcard-go \"Airtable\": 5 under 32 px; first 264x22",
+              "where": [
+                "/data/connect (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Data\"",
+              "what": "tap-target-small a \"Data\": 6 under 32 px; first 49x21",
+              "where": [
+                "/data/connect (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Sending now\"",
+              "what": "tap-target-small a \"Sending now\": 1 under 32 px; first 81x16",
+              "where": [
+                "/email (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Delivery log\"",
+              "what": "content-starts-low h1 \"Email\n: Delivery log\": 480px from the top",
+              "where": [
+                "/email (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-info \"About Sender address\"",
+              "what": "tap-target-small button.ui-info \"About Sender address\": 4 under 32 px; first 22x22",
+              "where": [
+                "/email/connect (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Drafts\n0\"",
+              "what": "tap-target-small a \"Drafts\n0\": 3 under 32 px; first 75x30",
+              "where": [
+                "/email/drafts (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Drafts\"",
+              "what": "content-starts-low h1 \"Email\n: Drafts\": 435px from the top",
+              "where": [
+                "/email/drafts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Sent\"",
+              "what": "content-starts-low h1 \"Email\n: Sent\": 435px from the top",
+              "where": [
+                "/email/sent (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Templates\"",
+              "what": "content-starts-low h1 \"Email\n: Templates\": 462px from the top",
+              "where": [
+                "/email/templates (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-mail-back \"Back\"",
+              "what": "tap-target-small a.ui-mail-back \"Back\": 1 under 32 px; first 16x40",
+              "where": [
+                "/email/write (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Compose\"",
+              "what": "content-starts-low h1 \"Email\n: Compose\": 429px from the top",
+              "where": [
+                "/email/write (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Checks\"",
+              "what": "tap-target-small a \"Checks\": 4 under 32 px; first 47x16",
+              "where": [
+                "/health (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-section.flex \"What one run may do\n\nEach run of the por\"",
+              "what": "repeated-item section.ui-section.flex \"What one run may do\n\nEach run of the por\": What one run may do\n\nEach run of the portal (a page, a call, the timer every five minutes) stays within these, set by th",
+              "where": [
+                "/health (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"José Núñez\"",
+              "what": "tap-target-small a.font-medium.break-words \"José Núñez\": 1 under 32 px; first 298x20",
+              "where": [
+                "/invoices/10bcd88b-00e0-4bdf-b0e9-0b03e6574922 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.text-primary \"Create a restricted key\"",
+              "what": "tap-target-small a.font-medium.text-primary \"Create a restricted key\": 2 under 32 px; first 152x17",
+              "where": [
+                "/invoices/payments (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.mt-0.5.size-4 \"\"",
+              "what": "tap-target-small input.mt-0.5.size-4 \"\": 2 under 32 px; first 16x16",
+              "where": [
+                "/people/invite (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Mailjet’s SPF and DKIM guide\"",
+              "what": "tap-target-small a.text-primary.underline \"Mailjet’s SPF and DKIM guide\": 1 under 32 px; first 193x17",
+              "where": [
+                "/providers/add/mailjet (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Mailtrap API tokens\"",
+              "what": "tap-target-small a.text-primary.underline \"Mailtrap API tokens\": 2 under 32 px; first 128x17",
+              "where": [
+                "/providers/add/mailtrap (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Postmark servers\"",
+              "what": "tap-target-small a.text-primary.underline \"Postmark servers\": 3 under 32 px; first 116x17",
+              "where": [
+                "/providers/add/postmark (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Resend API keys\"",
+              "what": "tap-target-small a.text-primary.underline \"Resend API keys\": 2 under 32 px; first 110x17",
+              "where": [
+                "/providers/add/resend (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"SendGrid API keys\"",
+              "what": "tap-target-small a.text-primary.underline \"SendGrid API keys\": 1 under 32 px; first 123x17",
+              "where": [
+                "/providers/add/sendgrid (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"AWS IAM\"",
+              "what": "tap-target-small a.text-primary.underline \"AWS IAM\": 1 under 32 px; first 62x17",
+              "where": [
+                "/providers/add/ses (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Lists\n0\nRecords\n0\"",
+              "what": "repeated-item dl.ui-figs \"Lists\n0\nRecords\n0\": Lists\n0\nRecords\n0",
+              "where": [
+                "/records (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item main.ui-page \"Lists\nCreate list\nCreate list\n\nName it, \"",
+              "what": "repeated-item main.ui-page \"Lists\nCreate list\nCreate list\n\nName it, \": Lists\nCreate list\nCreate list\n\nName it, choose the location it belongs to, and start blank or from a common shape. You c",
+              "where": [
+                "/records/new (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section.ui-panel \"Create list\n\nName it, choose the locatio\"",
+              "what": "repeated-item section.ui-panel \"Create list\n\nName it, choose the locatio\": Create list\n\nName it, choose the location it belongs to, and start blank or from a common shape. You can change every fi",
+              "where": [
+                "/records/new (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item main.ui-page \"Lists\nCreate list\nNotifications\nCreate l\"",
+              "what": "repeated-item main.ui-page \"Lists\nCreate list\nNotifications\nCreate l\": Lists\nCreate list\nNotifications\nCreate list\n\nName it, choose the location it belongs to, and start blank or from a commo",
+              "where": [
+                "/records/new (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Changed\"",
+              "what": "tap-target-small a \"Changed\": 2 under 32 px; first 56x16",
+              "where": [
+                "/settings (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.grid.gap-2 \"Sidebar\nOC\nOltrem client\nAdmin portal\nPh\"",
+              "what": "repeated-item div.grid.gap-2 \"Sidebar\nOC\nOltrem client\nAdmin portal\nPh\": Sidebar\nOC\nOltrem client\nAdmin portal\nPhone\nOC\nOltrem client\nBrowser tab\nOC\nHome · Oltrem client",
+              "where": [
+                "/settings (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#setting-campaigns-warmup.toggle.toggle-primary \"Warm up a new sending domain\"",
+              "what": "tap-target-small input#setting-campaigns-warmup.toggle.toggle-primary \"Warm up a new sending domain\": 1 under 32 px; first 40x24",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.flex.flex-col \"A saved value applies to you at once and\"",
+              "what": "repeated-item div.flex.flex-col \"A saved value applies to you at once and\": A saved value applies to you at once and to everyone within about a minute.\n\nSettings\nCampaign messages a day\n\nHow many ",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.flex.min-w-0 \"A saved value applies to you at once and\"",
+              "what": "repeated-item div.flex.min-w-0 \"A saved value applies to you at once and\": A saved value applies to you at once and to everyone within about a minute.\n\nSettings\nCampaign messages a day\n\nHow many ",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item form#settings-form.flex.flex-col \"Settings\nCampaign messages a day\n\nHow ma\"",
+              "what": "repeated-item form#settings-form.flex.flex-col \"Settings\nCampaign messages a day\n\nHow ma\": Settings\nCampaign messages a day\n\nHow many campaign messages may go out in a day (UTC). Keep it below the email provider",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div#settings-list.ui-settings-cols \"Settings\nCampaign messages a day\n\nHow ma\"",
+              "what": "repeated-item div#settings-list.ui-settings-cols \"Settings\nCampaign messages a day\n\nHow ma\": Settings\nCampaign messages a day\n\nHow many campaign messages may go out in a day (UTC). Keep it below the email provider",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div \"Settings\nCampaign messages a day\n\nHow ma\"",
+              "what": "repeated-item div \"Settings\nCampaign messages a day\n\nHow ma\": Settings\nCampaign messages a day\n\nHow many campaign messages may go out in a day (UTC). Keep it below the email provider",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section#settings-campaigns.ui-panel \"Settings\nCampaign messages a day\n\nHow ma\"",
+              "what": "repeated-item section#settings-campaigns.ui-panel \"Settings\nCampaign messages a day\n\nHow ma\": Settings\nCampaign messages a day\n\nHow many campaign messages may go out in a day (UTC). Keep it below the email provider",
+              "where": [
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item form#settings-form.flex.flex-col \"Settings\nLargest upload\n\nThe largest sin\"",
+              "what": "repeated-item form#settings-form.flex.flex-col \"Settings\nLargest upload\n\nThe largest sin\": Settings\nLargest upload\n\nThe largest single file someone may upload. The free plan allows 100 MB at most.\n\nNumber of MB\n",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div#settings-list.ui-settings-cols \"Settings\nLargest upload\n\nThe largest sin\"",
+              "what": "repeated-item div#settings-list.ui-settings-cols \"Settings\nLargest upload\n\nThe largest sin\": Settings\nLargest upload\n\nThe largest single file someone may upload. The free plan allows 100 MB at most.\n\nNumber of MB\n",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div \"Settings\nLargest upload\n\nThe largest sin\"",
+              "what": "repeated-item div \"Settings\nLargest upload\n\nThe largest sin\": Settings\nLargest upload\n\nThe largest single file someone may upload. The free plan allows 100 MB at most.\n\nNumber of MB\n",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item section#settings-files.ui-panel \"Settings\nLargest upload\n\nThe largest sin\"",
+              "what": "repeated-item section#settings-files.ui-panel \"Settings\nLargest upload\n\nThe largest sin\": Settings\nLargest upload\n\nThe largest single file someone may upload. The free plan allows 100 MB at most.\n\nNumber of MB\n",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.ui-setting.border-t \"Largest upload\n\nThe largest single file \"",
+              "what": "repeated-item div.ui-setting.border-t \"Largest upload\n\nThe largest single file \": Largest upload\n\nThe largest single file someone may upload. The free plan allows 100 MB at most.\n\nNumber of MB\nMB\n\nMB",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.flex.flex-col \"Number of MB\nMB\n\nMB\"",
+              "what": "repeated-item div.flex.flex-col \"Number of MB\nMB\n\nMB\": Number of MB\nMB\n\nMB",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.min-w-0.flex-1 \"Number of MB\nMB\n\nMB\"",
+              "what": "repeated-item div.min-w-0.flex-1 \"Number of MB\nMB\n\nMB\": Number of MB\nMB\n\nMB",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.ui-setting.border-t \"Room per person\n\nHow much each person ma\"",
+              "what": "repeated-item div.ui-setting.border-t \"Room per person\n\nHow much each person ma\": Room per person\n\nHow much each person may store, counting what they uploaded and the trash. 0 means no limit.\n\nNumber of",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.ui-setting.border-t \"Room for all files\n\nThe most Files may k\"",
+              "what": "repeated-item div.ui-setting.border-t \"Room for all files\n\nThe most Files may k\": Room for all files\n\nThe most Files may keep in the portal’s own storage, earlier versions and the trash included. The fr",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item div.ui-setting.border-t \"Most room for one person\n\nThe most room \"",
+              "what": "repeated-item div.ui-setting.border-t \"Most room for one person\n\nThe most room \": Most room for one person\n\nThe most room anyone may be given, by their own limit or a role’s; a larger one counts as this",
+              "where": [
+                "/settings/section/files (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#setting-invoices-reminders.toggle.toggle-primary \"Remind customers to pay\"",
+              "what": "tap-target-small input#setting-invoices-reminders.toggle.toggle-primary \"Remind customers to pay\": 1 under 32 px; first 40x24",
+              "where": [
+                "/settings/section/sales (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Update the price list\"",
+              "what": "tap-target-small a.font-medium.break-words \"Update the price list\": 1 under 32 px; first 134x17",
+              "where": [
+                "/tasks?view=done (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item li.px-4.py-3 \"Update the price list\nDone\nDone\nDec 6, 2\"",
+              "what": "repeated-item li.px-4.py-3 \"Update the price list\nDone\nDone\nDec 6, 2\": Update the price list\nDone\nDone\nDec 6, 2026, 3:27 p.m. EST\nGiven to\nowner@example.com",
+              "where": [
+                "/tasks?view=done (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-repeated-item",
+              "severity": "low",
+              "id": "repeated-item dl.ui-figs \"Hours\n0 min\nPeople\n0\nClocked in now\n0\"",
+              "what": "repeated-item dl.ui-figs \"Hours\n0 min\nPeople\n0\nClocked in now\n0\": Hours\n0 min\nPeople\n0\nClocked in now\n0",
+              "where": [
+                "/timeclock?view=team (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "browser",
+          "title": "Browser security",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "detail": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "warn",
+          "seconds": 0,
+          "plain": "Look at: 12 medium, 94 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 12 medium, 94 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 46,
+          "plain": "Every page under 10 ms, none slower since last night. Costliest: /providers 9.5 ms, /settings 9.0 ms, /audit 8.4 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /providers | 9.5 | 10.1 | near |\n| /settings | 9.0 | 8.8 | near |\n| /audit | 8.4 | 8.8 | near |\n| /email | 7.2 | 7.7 | near |\n| /notifications | 7.1 | 6.2 | near |\n| /health | 6.8 | 6.8 | ✅ |\n| /backup | 6.2 | 5.0 | ✅ |\n| / | 5.7 | 2.0 | ✅ |\n| /github | 5.7 | 5.1 | ✅ |\n| /alerts | 5.4 | 5.6 | ✅ |\n| /connect | 5.1 | 4.7 | ✅ |\n| /campaigns | 5.1 | 4.3 | ✅ |\n| /customers | 5.0 | 0.5 | ✅ |\n| /bookings | 5.0 | 4.5 | ✅ |\n| /data | 4.9 | 4.6 | ✅ |\n| /people | 4.9 | 5.2 | ✅ |\n| /access | 4.8 | 4.5 | ✅ |\n| /timeclock | 4.6 | 4.5 | ✅ |\n| /privacy | 4.5 | 3.7 | ✅ |\n| /quotes | 4.5 | 5.2 | ✅ |\n| /jobs | 4.4 | 4.3 | ✅ |\n| /invoices | 4.4 | 4.5 | ✅ |\n| /automations | 4.3 | 4.3 | ✅ |\n| /developer | 4.2 | 3.0 | ✅ |\n| /tasks | 4.2 | 4.4 | ✅ |\n| /announcements | 4.2 | 4.2 | ✅ |\n| /look | 4.2 | 0.0 | ✅ |\n| /timeoff | 4.1 | 4.8 | ✅ |\n| /records | 4.1 | 3.8 | ✅ |\n| /shifts | 3.5 | 4.8 | ✅ |\n| /approvals | 3.5 | 4.5 | ✅ |\n| /files | 3.4 | 4.7 | ✅ |\n| /assets | 2.6 | 4.5 | ✅ |\n| /expenses | 2.0 | 5.1 | ✅ |\n| /analytics | 0.0 | 4.7 | ✅ |",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/providers",
+              "ms": 9.5
+            },
+            {
+              "path": "/settings",
+              "ms": 9
+            },
+            {
+              "path": "/audit",
+              "ms": 8.4
+            },
+            {
+              "path": "/email",
+              "ms": 7.2
+            },
+            {
+              "path": "/notifications",
+              "ms": 7.1
+            },
+            {
+              "path": "/health",
+              "ms": 6.8
+            },
+            {
+              "path": "/backup",
+              "ms": 6.2
+            },
+            {
+              "path": "/",
+              "ms": 5.7,
+              "slower": true
+            },
+            {
+              "path": "/github",
+              "ms": 5.7
+            },
+            {
+              "path": "/alerts",
+              "ms": 5.4
+            },
+            {
+              "path": "/connect",
+              "ms": 5.1
+            },
+            {
+              "path": "/campaigns",
+              "ms": 5.1
+            },
+            {
+              "path": "/customers",
+              "ms": 5,
+              "slower": true
+            },
+            {
+              "path": "/bookings",
+              "ms": 5
+            },
+            {
+              "path": "/data",
+              "ms": 4.9
+            },
+            {
+              "path": "/people",
+              "ms": 4.9
+            },
+            {
+              "path": "/access",
+              "ms": 4.8
+            },
+            {
+              "path": "/timeclock",
+              "ms": 4.6
+            },
+            {
+              "path": "/privacy",
+              "ms": 4.5
+            },
+            {
+              "path": "/quotes",
+              "ms": 4.5
+            },
+            {
+              "path": "/jobs",
+              "ms": 4.4
+            },
+            {
+              "path": "/invoices",
+              "ms": 4.4
+            },
+            {
+              "path": "/automations",
+              "ms": 4.3
+            },
+            {
+              "path": "/developer",
+              "ms": 4.2,
+              "slower": true
+            },
+            {
+              "path": "/tasks",
+              "ms": 4.2
+            },
+            {
+              "path": "/announcements",
+              "ms": 4.2
+            },
+            {
+              "path": "/look",
+              "ms": 4.2,
+              "slower": true
+            },
+            {
+              "path": "/timeoff",
+              "ms": 4.1
+            },
+            {
+              "path": "/records",
+              "ms": 4.1
+            },
+            {
+              "path": "/shifts",
+              "ms": 3.5
+            },
+            {
+              "path": "/approvals",
+              "ms": 3.5
+            },
+            {
+              "path": "/files",
+              "ms": 3.4
+            },
+            {
+              "path": "/assets",
+              "ms": 2.6
+            },
+            {
+              "path": "/expenses",
+              "ms": 2
+            },
+            {
+              "path": "/analytics",
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "title": "Big data and memory",
+          "status": "warn",
+          "seconds": 657,
+          "plain": "Look at: 12 medium, 5 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 12 medium, 5 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slower-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slower-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slower-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slower-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slower-big",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "cpu": [
+            {
+              "path": "/",
+              "ms": 22.7
+            },
+            {
+              "path": "/connect",
+              "ms": 16.5
+            },
+            {
+              "path": "/assets",
+              "ms": 15.7
+            },
+            {
+              "path": "/audit",
+              "ms": 15
+            },
+            {
+              "path": "/customers",
+              "ms": 13.9
+            },
+            {
+              "path": "/invoices",
+              "ms": 13.5
+            },
+            {
+              "path": "/quotes",
+              "ms": 13.1
+            },
+            {
+              "path": "/people",
+              "ms": 11.7
+            },
+            {
+              "path": "/access",
+              "ms": 11.7
+            },
+            {
+              "path": "/files",
+              "ms": 11.7
+            },
+            {
+              "path": "/jobs",
+              "ms": 10.3
+            },
+            {
+              "path": "/alerts",
+              "ms": 10.1
+            },
+            {
+              "path": "/start",
+              "ms": 9.5
+            },
+            {
+              "path": "/settings",
+              "ms": 9.3
+            },
+            {
+              "path": "/approvals",
+              "ms": 9.1
+            },
+            {
+              "path": "/announcements",
+              "ms": 8.8
+            },
+            {
+              "path": "/analytics",
+              "ms": 8.6
+            },
+            {
+              "path": "/health",
+              "ms": 8.5
+            },
+            {
+              "path": "/providers",
+              "ms": 8.5
+            },
+            {
+              "path": "/tasks",
+              "ms": 8.1
+            },
+            {
+              "path": "/expenses",
+              "ms": 8.1
+            },
+            {
+              "path": "/email",
+              "ms": 7.9
+            },
+            {
+              "path": "/notifications",
+              "ms": 7.2
+            },
+            {
+              "path": "/shifts",
+              "ms": 7.1
+            },
+            {
+              "path": "/privacy",
+              "ms": 6.8
+            },
+            {
+              "path": "/bookings",
+              "ms": 6.8
+            },
+            {
+              "path": "/campaigns",
+              "ms": 6.6
+            },
+            {
+              "path": "/backup",
+              "ms": 6.6
+            },
+            {
+              "path": "/timeoff",
+              "ms": 6.4
+            },
+            {
+              "path": "/github",
+              "ms": 6.4
+            },
+            {
+              "path": "/timeclock",
+              "ms": 6.4
+            },
+            {
+              "path": "/records",
+              "ms": 5.7
+            },
+            {
+              "path": "/look",
+              "ms": 5.5
+            },
+            {
+              "path": "/data",
+              "ms": 5.4
+            },
+            {
+              "path": "/developer",
+              "ms": 5.1
+            },
+            {
+              "path": "/automations",
+              "ms": 5.1
+            }
+          ],
+          "memory": {
+            "startMb": 40,
+            "endMb": 48.9,
+            "peakMb": 48.9,
+            "perThousandMb": 0.19,
+            "findings": [],
+            "requests": 17636
+          }
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 3285,
+          "plain": "All 2777 tests passed 10 times in a row, the files in a new order each time.",
+          "detail": "2777 tests, 10 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker; shuffled rounds ran two at a time, each in its own copy of the code with 2 workers. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (3285 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order, beside the one-worker round | 2778 | 0 | 0 | 517 s |\n| 2 | one worker at a time, beside the usual order | 2778 | 0 | 0 | 833 s |\n| 3 | shuffled files, seed 592883300, beside another round | 2778 | 0 | 0 | 568 s |\n| 4 | shuffled files, seed 592891219, beside another round | 2778 | 0 | 0 | 573 s |\n| 5 | shuffled files, seed 593456096, beside another round | 2778 | 0 | 0 | 632 s |\n| 6 | shuffled files, seed 593464015, beside another round | 2778 | 0 | 0 | 634 s |\n| 7 | shuffled files, seed 594090389, beside another round | 2778 | 0 | 0 | 622 s |\n| 8 | shuffled files, seed 594098308, beside another round | 2778 | 0 | 0 | 559 s |\n| 9 | shuffled files, seed 594712737, beside another round | 2778 | 0 | 0 | 621 s |\n| 10 | shuffled files, seed 594720656, beside another round | 2778 | 0 | 0 | 562 s |\n",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  },
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 17,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 31,
+        "requirements": 345,
+        "inCoveredSections": 152,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
