@@ -110,33 +110,33 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
 **Add** asks a few fields; **Show all fields** has the rest.
 
-A record opened from a list opens in a panel beside it (`data-peek`), with previous and next.
+A record opened from a list opens in a panel (`data-peek`), with previous and next.
 The sidebar shows two rows under Customers: **Clients** (an overview, Contacts, Companies, and the customers module's Portal access and
 Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or company
 shows what the other parts hold for its people (`related`); the CRM answers the same for them.
+Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one needs `formsOn`.
 
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary. Each object has its list
 (`q`, `owner`, `view`, `filter`, `sort` and more), `export`, `bulk`, `/:id` and links; then
 `/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`,
-`/schema` (fields and conditions, for AI apps), `/start`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
+`/schema` (fields and conditions, for AI apps), `/start`, `/onboarding`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
 AI apps ask first for bulk, Undo, restore and import.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase` and so on). A stage move keeps the stages by id and
-the days in the old one (`stage` on its line). A bulk change writes one timeline line per record
-(its batch), which is what Undo reads.
+the days in the old one (`stage` on its line). Undo reads a bulk change's timeline lines (its batch).
 
 ## Tables and errors
 
 | Migration | Adds |
 |---|---|
 | `0114` | `crm_pipelines`, `crm_stages`, `crm_companies`, `crm_contacts`, `crm_deals`, `crm_activities`, `crm_links`, `crm_fields`, `crm_field_values` |
-| `0115` | `crm_timeline` (filled with the activities already linked), `crm_files`, `crm_follows` |
+| `0115` | `crm_timeline`, `crm_files`, `crm_follows` |
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
 | `0121` | Indexes: linked lines by the other record, bin by age, board lanes, closed deals |
-| `0122` | Drops `crm_deals_board`, a prefix of the lane index |
+| `0122` | Drops `crm_deals_board` |
 | `0126` | Partial indexes for calls and open due activities (Today, reports) |
 | `0128` | `renews_on` on companies and contacts, indexed |
 
@@ -145,7 +145,7 @@ still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
 Not built yet: email sync, pages for a stage's required fields and a lost reason on one move
-(phase 4; the API takes them), record access, duplicates, Stalled by the pipeline's average, full-text search.
+(the API takes them), record access, duplicates, full-text search.
 
 ## Tests
 

@@ -62,3 +62,4 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1513 | Quote to a non-customer, Give portal access | Back to it |
 | P1514 | Pick a lead owner, post a website form | New contact, note, Reply to on their Today |
 | P1515 | Give a client a Renewal date, open Clients | Renewing soon has it |
+| P1516 | Home, Get started | Clients steps tick |
