@@ -1,0 +1,975 @@
+{
+  "v": 1,
+  "run": "20261206T164840Z-40887d",
+  "startedAt": "2026-12-06T16:48:51.040Z",
+  "finishedAt": "2026-12-06T18:25:52.629Z",
+  "seconds": 5822,
+  "verdict": "warn",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "3853ab7311537fc4af8078c81fd5b8f38298c448",
+      "committedAt": "2026-12-06T16:25:52Z",
+      "subject": "Users and access: example addresses in tests (R-04), two outdated phone rows dropped for the docs budget",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 324,
+          "plain": "All 12 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 1 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 55 s |\n| lint | passed | 32 s |\n| typecheck | passed | 171 s |\n| build | passed | 4 s |\n| manifest | passed | 0 s |\n| size | passed | 40 s |\n| tests | passed | 19 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 654,
+          "plain": "Look at: 31 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 31 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "pass",
+          "seconds": 77,
+          "plain": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "detail": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "findings": []
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 1427,
+          "plain": "158,994 calls with 712 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "158,994 calls with 712 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages open on a phone and a computer with no accessibility problem, no error and nothing wider than the screen.",
+          "detail": "25 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 3, computer 3 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nDatabase queries per page, the most first (the free plan allows 50 a request): /notifications 3, / 2, /health 2, /bookings 1, /crm/clients 1, /crm/deals 1, /tasks 1, /files 1, /records 1, /approvals 1.",
+          "findings": []
+        },
+        {
+          "id": "browser",
+          "title": "Browser security",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "detail": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "pass",
+          "seconds": 0,
+          "plain": "Passed: 106 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Passed: 106 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 51,
+          "plain": "Every page under 10 ms, none slower since last night. Costliest: /providers 9.4 ms, /settings 9.3 ms, /audit 9.1 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /providers | 9.4 | 11.1 | near |\n| /settings | 9.3 | 9.0 | near |\n| /audit | 9.1 | 10.1 | near |\n| /email | 7.9 | 6.7 | near |\n| /backup | 7.0 | 6.7 | ✅ |\n| /notifications | 6.7 | 6.4 | ✅ |\n| /health | 6.5 | 5.8 | ✅ |\n| / | 5.9 | 5.9 | ✅ |\n| /look | 5.2 | 5.0 | ✅ |\n| /customers | 5.2 | 6.0 | ✅ |\n| /campaigns | 5.2 | 4.9 | ✅ |\n| /github | 5.2 | 5.4 | ✅ |\n| /developer | 5.0 | 4.5 | ✅ |\n| /access | 4.9 | 4.1 | ✅ |\n| /timeoff | 4.9 | 4.7 | ✅ |\n| /shifts | 4.9 | 4.5 | ✅ |\n| /quotes | 4.9 | 2.6 | ✅ |\n| /people | 4.8 | 4.9 | ✅ |\n| /files | 4.8 | 4.7 | ✅ |\n| /alerts | 4.8 | 5.5 | ✅ |\n| /privacy | 4.7 | 4.6 | ✅ |\n| /expenses | 4.6 | 4.4 | ✅ |\n| /invoices | 4.6 | 5.2 | ✅ |\n| /analytics | 4.6 | 4.5 | ✅ |\n| /bookings | 4.6 | 4.6 | ✅ |\n| /approvals | 4.6 | 4.5 | ✅ |\n| /automations | 4.5 | 5.0 | ✅ |\n| /timeclock | 4.4 | 4.7 | ✅ |\n| /connect | 4.3 | 4.3 | ✅ |\n| /assets | 4.2 | 4.9 | ✅ |\n| /tasks | 4.1 | 4.5 | ✅ |\n| /data | 4.0 | 4.1 | ✅ |\n| /records | 3.6 | 4.8 | ✅ |\n| /jobs | 3.1 | 4.5 | ✅ |\n| /announcements | 3.0 | 4.3 | ✅ |",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/providers",
+              "ms": 9.4
+            },
+            {
+              "path": "/settings",
+              "ms": 9.3
+            },
+            {
+              "path": "/audit",
+              "ms": 9.1
+            },
+            {
+              "path": "/email",
+              "ms": 7.9
+            },
+            {
+              "path": "/backup",
+              "ms": 7
+            },
+            {
+              "path": "/notifications",
+              "ms": 6.7
+            },
+            {
+              "path": "/health",
+              "ms": 6.5
+            },
+            {
+              "path": "/",
+              "ms": 5.9
+            },
+            {
+              "path": "/look",
+              "ms": 5.2
+            },
+            {
+              "path": "/customers",
+              "ms": 5.2
+            },
+            {
+              "path": "/campaigns",
+              "ms": 5.2
+            },
+            {
+              "path": "/github",
+              "ms": 5.2
+            },
+            {
+              "path": "/developer",
+              "ms": 5
+            },
+            {
+              "path": "/access",
+              "ms": 4.9
+            },
+            {
+              "path": "/timeoff",
+              "ms": 4.9
+            },
+            {
+              "path": "/shifts",
+              "ms": 4.9
+            },
+            {
+              "path": "/quotes",
+              "ms": 4.9,
+              "slower": true
+            },
+            {
+              "path": "/people",
+              "ms": 4.8
+            },
+            {
+              "path": "/files",
+              "ms": 4.8
+            },
+            {
+              "path": "/alerts",
+              "ms": 4.8
+            },
+            {
+              "path": "/privacy",
+              "ms": 4.7
+            },
+            {
+              "path": "/expenses",
+              "ms": 4.6
+            },
+            {
+              "path": "/invoices",
+              "ms": 4.6
+            },
+            {
+              "path": "/analytics",
+              "ms": 4.6
+            },
+            {
+              "path": "/bookings",
+              "ms": 4.6
+            },
+            {
+              "path": "/approvals",
+              "ms": 4.6
+            },
+            {
+              "path": "/automations",
+              "ms": 4.5
+            },
+            {
+              "path": "/timeclock",
+              "ms": 4.4
+            },
+            {
+              "path": "/connect",
+              "ms": 4.3
+            },
+            {
+              "path": "/assets",
+              "ms": 4.2
+            },
+            {
+              "path": "/tasks",
+              "ms": 4.1
+            },
+            {
+              "path": "/data",
+              "ms": 4
+            },
+            {
+              "path": "/records",
+              "ms": 3.6
+            },
+            {
+              "path": "/jobs",
+              "ms": 3.1
+            },
+            {
+              "path": "/announcements",
+              "ms": 3
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 3658,
+          "plain": "All 2775 tests passed 10 times in a row, the files in a new order each time.",
+          "detail": "2775 tests, 10 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker; shuffled rounds ran two at a time, each in its own copy of the code with 2 workers. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (3658 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order | 2776 | 0 | 0 | 440 s |\n| 2 | one worker at a time | 2776 | 0 | 0 | 734 s |\n| 3 | shuffled files, seed 579069987, beside another round | 2776 | 0 | 0 | 559 s |\n| 4 | shuffled files, seed 579077906, beside another round | 2776 | 0 | 0 | 618 s |\n| 5 | shuffled files, seed 579688486, beside another round | 2776 | 0 | 0 | 557 s |\n| 6 | shuffled files, seed 579696405, beside another round | 2776 | 0 | 0 | 625 s |\n| 7 | shuffled files, seed 580313790, beside another round | 2776 | 0 | 0 | 622 s |\n| 8 | shuffled files, seed 580321709, beside another round | 2776 | 0 | 0 | 563 s |\n| 9 | shuffled files, seed 580935356, beside another round | 2776 | 0 | 0 | 558 s |\n| 10 | shuffled files, seed 580943275, beside another round | 2776 | 0 | 0 | 616 s |\n",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  },
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 17,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 31,
+        "requirements": 345,
+        "inCoveredSections": 152,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [
+      "A newer ASVS release is out (latest); this run maps checks to v5.0.0_release."
+    ],
+    "markdown": ""
+  }
+}
