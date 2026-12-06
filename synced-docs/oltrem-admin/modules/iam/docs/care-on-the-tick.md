@@ -92,7 +92,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   gives a tile an app, each a window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`): its answer leaves for the app.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
-- **Mail limits** (`0113`, `mail` JSON): people a send (`KEY_MAIL_PEOPLE`) and sends a day
+- **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day
   (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
   guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
 - **Guards** (`0120`, `guard` JSON, 2026-12-05): `askFirst` refuses any change but an approved

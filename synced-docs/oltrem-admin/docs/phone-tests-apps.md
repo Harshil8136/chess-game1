@@ -58,8 +58,6 @@ From [record](../archive/records/2026-11-26-vendor-checkup.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
-| P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
 
 From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
 
@@ -97,7 +95,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1365 | Connect an AI app, Gemini: press Open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
 | P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve the list shows 2 people |
 | P1368 | In Claude: "email a@example.com hello"; Approve it under Approvals; ask Claude to send it again | Sent shows it once, right after Approve |
-| P1369 | API keys, Claude's key, Limits | Email: 200 people a send, 5 sends a day, made today |
+| P1369 | API keys, Claude's key, Limits | Recipients per email 200; Emails 5 a day, 0 sent today |
 | P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
 | P1371 | Connect an AI app, Gemini: Open Gemini, paste, Allow | Gemini's devmode page opens; after Allow you land back in Gemini, connected, no red notice |
 | P1524 | Connect an AI app with Claude connected | Claude's tile: 1 connected |
@@ -106,6 +104,9 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1532 | API keys, Make a decoy, Make decoy | Its secret shows once; the list says Decoy |
 | P1533 | A key, Permissions: tick Pause if used from a new country, Save | Overview, Safeguards: Pauses in a new country |
 | P1534 | A key, This key leaked, Secure it | A new secret shows once; Status Paused; the old secret is refused |
+| P1535 | A key, Permissions, Limits | Each label says per what; the choices are numbers |
+| P1536 | API keys with keys | Keys beside the Connect an AI app list (under on a phone) |
+| P1537 | Make a key: pick Your program | The tick sits right, clear of the name; step numbers centred on their titles |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December
