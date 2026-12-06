@@ -133,6 +133,9 @@ before each deploy and records them in the `oltrem_migrations` table.
 | `0127_users_look.sql` | `@oltrem/users` | `sha256-QXS5mPF8Mo3+lvILkxK2ied/Ws79EoBxfP63+52Kx54=` |
 | `0128_crm_renewals.sql` | `@oltrem/crm` | `sha256-wpPFw4DdCps8QXfJ8veeXophR4VBl46NWgKuQNo/UJU=` |
 | `0129_iam_api_key_principal.sql` | `@oltrem/iam` | `sha256-0yaW4BeP4jMnCN3GnPpIqsp2dER/hlmzXwupC9QLPag=` |
+| `0130_iam_reviews_open.sql` | `@oltrem/iam` | `sha256-WaI5A17DTig8J7/aUDo45NhMLvi4gBya1uIKsSKerlM=` |
+| `0131_shifts_drafts.sql` | `@oltrem/shifts` | `sha256-gpHI58/cF4phSqHYX0rbDwd+Q8kKdB5A8ok1AkvN+G8=` |
+| `0132_files_children.sql` | `@oltrem/files` | `sha256-/o0xqGzzxDozYxpZrWCFxiZtV1JiSyiv1TTiWGgjgis=` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` | `sha256-CfXP4wNdiMgs31I0e+t723DpNjNZvJe+jUV9fulYpYA=` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` | `sha256-FFNWuD9hyyhaEEw6hDEuZ+k57wauc5IbaqNY6PVTp5g=` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` | `sha256-BCT8vtG7kEmrHTlsYgqyUv/cafoVLTrGWrX/hblgNG8=` |

@@ -63,15 +63,14 @@ wins; a job's row gets none): `ip`, `country`, `region`, `city` (never finer), `
 `browser`, `agent` (160 characters), `via` and `key` (an API key's public id; `local` on the owner's
 computer) and `session` (the IAM device id).
 
-Rows are written for every change; a read refused outside a page's own render; a read that handed a
-file over; a read marked `audited` (connected data, and the audit log itself, `audit.read`, PCI DSS
-10.2.1.3); and every API key call. Ordinary reads are not rows. Reads are held back so a stolen key
-cannot spend the daily writes: the same read of the same record is quiet for `SAME_READ_QUIET_MS`
-(10 minutes), a caller writes `READ_ROWS_A_MINUTE` (10) read rows a minute per isolate, outside
-refusals share it per address then `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly) together, and what was held back is counted as `notLoggedBefore` (one
-share with the hook rows, `src/share.ts`). Changes,
-downloads and a known caller's refusals are never held back. A module that writes its own row for
-the request keeps it, and the automatic one is skipped (`takeRecorded`, the newest 512 ids).
+Rows are written for every change, a read refused outside a page's render, a read that handed a
+file over, a read marked `audited` (connected data, `audit.read`, PCI DSS 10.2.1.3) and every API
+key call. Reads and a known caller's refusals are held back so a stolen key cannot spend the daily
+writes: the same one is quiet for `SAME_READ_QUIET_MS` (10 minutes), a caller writes
+`READ_ROWS_A_MINUTE` (10) a minute per isolate, outside refusals share it per address then
+`OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly), and what waited is counted
+as `notLoggedBefore` (`src/share.ts`). Changes made, downloads, faults and the key door's own rows
+(`more`) never wait. A module's own row for the request wins (`takeRecorded`, newest 512 ids).
 
 ## The public addresses
 
