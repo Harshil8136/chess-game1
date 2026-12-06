@@ -155,8 +155,13 @@ as it starts (left by a crash in between) removes it, and leaves a fresh one for
 while that very run was starting.
 
 A job may also print `@@step {"name":…,"status":…,"detail":…,"seconds":…}` lines while it
-runs. The runner keeps the latest state of each step (at most 60) in the run's `progress.json`,
-which the `jobs/progress` route serves, so a long job shows its steps live. If the job writes
+runs, with optional whole-number counts `done`, `total` and `failed` for a long step (the code
+tests: files done of all in a test round, pages walked). The runner keeps the latest state of
+each step (at most 150) in the run's `progress.json`, which the `jobs/progress` route serves, so
+a long job shows its steps live. While the container runs, the runner also reads its own unit's
+cgroup every 10 seconds (memory, processor time, processes, disk bytes when the unit has I/O
+accounting) into `usage.json`: at most 240 readings, the older ones thinned to every other one
+when full, so a run of any length fits; `jobs/progress` returns them as `usage`. If the job writes
 `/out/report.json` (valid JSON, at most 256 KiB), the runner keeps a copy beside the record for
 the `jobs/report` route; the job's own `result.json` still decides whether the run passed.
 
@@ -201,6 +206,7 @@ the run into a failed one, which alerts.
                                                         /output.log    everything it printed
                                                         /out/          its only writable folder
                                                         /progress.json its live steps
+                                                        /usage.json    its memory, processor and disk readings
                                                         /report.json   its report for the consoles
                                                         /in/           a job with input: its stage, deleted at the end
 /var/lib/vps/jobs-stage/<job>/<stage>/                  input staged by the console, not yet started

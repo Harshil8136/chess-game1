@@ -297,7 +297,7 @@ SQLSTATE code (`safeError`), because a message can quote a row.
 |---|---|---|
 | The report | cf-backup R2 `ops/restore-tests/<year>/<test id>.json`, written once; and the run's `report.json` on the server (at most 256 KiB) | cf-backup's history; on the server, 30 days |
 | The run record | `record.json`: state, timings, resources, stage id, whether it was cleaned up, how many output lines were withheld | 30 days |
-| Live progress | `progress.json`: the latest state of each `@@step` (at most 60 steps) | 30 days |
+| Live progress | `progress.json`: the latest state of each `@@step` (at most 150 steps); `usage.json`: the run's memory, processor and disk readings | 30 days |
 | Output | `output.log`, at most 5 MiB. For a job with input, a line shaped like an email address or an international phone number is not kept: a marker replaces it and the record counts it | 30 days |
 | Who did what | cf-admin's activity log (`vps_restore_test` for staging, starting and cancelling; `backup_restore_test` for cf-backup's prepare, file download, unlock, live sample and filing; its settings and the lab key pin are logged as a settings change) and the agent's journal ([AUDIT-PIPELINE](../security/AUDIT-PIPELINE.md)) | as for every action |
 

@@ -86,7 +86,8 @@ and a run that does not exist is 404. `jobs/history` takes an optional `job` and
 7 when absent; a value outside is clamped) and returns every finished run of those days, newest
 first, with each job's counts and timings (`JobHistory`); a `job` that is not a job name is 400
 `bad_job`, and the answer is cached for 15 s. `jobs/progress` and `jobs/report` take the same two parameters, with the same
-errors: the first returns the run's record and its live steps (the job's `@@step` lines), the
+errors: the first returns the run's record, its live steps (the job's `@@step` lines) and its
+memory, processor and disk readings so far (`usage`, null before the first), the
 second the record and the report the job left (404 when it left none). Both hold names, counts
 and timings only, never the data a job worked on. `jobs/fit` takes `job` and, optionally,
 `memory` (MiB), `cpus` (hundredths of a core), `workspace` (MiB), `timeout` and `max_wait`
