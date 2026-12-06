@@ -68,7 +68,7 @@ same-origin check. A missing, wrong, ended or revoked key is 401 `KIT-E-0401`; a
 unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys` gets the call
 (`address`, `method`, `area`) and may answer a `weight` (one call counting as several), or throw a
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`. `edgeKeysFor`
-(`src/edge.ts`) keeps one custom rule, `oltrem_keys`, in the portal's zone blocking up to 50 keys'
+(`src/edge.ts`) keeps one custom rule, `oltrem_keys`, in the portal's zone blocking up to 40 keys'
 calls before the Worker runs; the zone is oltrem_meta `edge`, written by the fleet.
 
 **The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in. Tools
