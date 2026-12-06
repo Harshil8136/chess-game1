@@ -1,0 +1,245 @@
+{
+  "v": 1,
+  "run": "20261206T012905Z-5689f2",
+  "startedAt": "2026-12-06T01:29:15.879Z",
+  "finishedAt": "2026-12-06T02:35:51.376Z",
+  "seconds": 3995,
+  "verdict": "fail",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "ab9d2b8f519245092a40d18ed30f3954ff611e64",
+      "committedAt": "2026-12-06T00:37:48Z",
+      "subject": "Release the Clients work to every portal now [release now]",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 247,
+          "plain": "All 12 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 0 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 35 s |\n| lint | passed | 24 s |\n| typecheck | passed | 135 s |\n| build | passed | 3 s |\n| manifest | passed | 0 s |\n| size | passed | 30 s |\n| tests | passed | 18 s |",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "fail",
+          "seconds": 0,
+          "plain": "The page check stopped with an error.",
+          "detail": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir=/tmp/playwright_chromiumdev_profile-pgvxh4 --remote-debugging-pipe --no-startup-window\n<launched> pid=1715\n[pid=1715][err] chrome_crashpad_handler: --database is required\n[pid=1715][err] Try 'chrome_crashpad_handler --help' for more information.\n[pid=1715][err] [1715:1715:1206/013347.397700:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:120] recvmsg: Connection reset by peer (104)\nCall log:\n  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --disable-gpu --user-data-dir=/tmp/playwright_chromiumdev_profile-pgvxh4 --remote-debugging-pipe --no-startup-window\n  - <launched> pid=1715\n  - [pid=1715][err] chrome_crashpad_handler: --database is required\n  - [pid=1715][err] Try 'chrome_crashpad_handler --help' for more information.\n  - [pid=1715][err] [1715:1715:1206/013347.397700:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:120] recvmsg: Connection reset by peer (104)\n  - [pid=1715] <gracefully close start>\n  - [pid=1715] <kill>\n  - [pid=1715] <will force kill>\n  - [pid=1715] exception while trying to kill process: Error: kill EACCES\n  - [pid=1715] <process did exit: exitCode=null, signal=SIGTRAP>\n  - [pid=1715] starting temporary directories cleanup\n  - [pid=1715] finished temporary directories cleanup\n  - [pid=1715] <gracefully close end>\n\n    at pageWalk (/job/code-tests.mjs:639:34)\n    at async main (/job/code-tests.mjs:1259:9)",
+          "findings": []
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 44,
+          "plain": "No page got slower. Costliest: /settings 9.9 ms, /audit 9.5 ms, /providers 9.1 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in): compare runs with each other, not with Cloudflare’s 10 ms.\n\n| Page | ms | last run |\n| --- | --- | --- |\n| /settings | 9.9 | — |\n| /audit | 9.5 | — |\n| /providers | 9.1 | — |\n| /email | 7.5 | — |\n| /health | 6.9 | — |\n| /notifications | 6.4 | — |\n| / | 6.1 | — |\n| /alerts | 6.1 | — |\n| /backup | 5.2 | — |\n| /people | 5.1 | — |\n| /github | 5.1 | — |\n| /assets | 4.9 | — |\n| /invoices | 4.9 | — |\n| /connect | 4.9 | — |\n| /bookings | 4.8 | — |\n| /campaigns | 4.8 | — |\n| /expenses | 4.8 | — |\n| /look | 4.8 | — |\n| /customers | 4.7 | — |\n| /access | 4.7 | — |\n| /shifts | 4.7 | — |\n| /files | 4.7 | — |\n| /automations | 4.5 | — |\n| /tasks | 4.4 | — |\n| /developer | 4.4 | — |\n| /data | 4.3 | — |\n| /analytics | 4.2 | — |\n| /records | 4.1 | — |\n| /announcements | 4.0 | — |\n| /privacy | 4.0 | — |\n| /quotes | 4.0 | — |\n| /timeclock | 4.0 | — |\n| /timeoff | 3.9 | — |\n| /approvals | 3.8 | — |\n| /jobs | 2.2 | — |",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/settings",
+              "ms": 9.9
+            },
+            {
+              "path": "/audit",
+              "ms": 9.5
+            },
+            {
+              "path": "/providers",
+              "ms": 9.1
+            },
+            {
+              "path": "/email",
+              "ms": 7.5
+            },
+            {
+              "path": "/health",
+              "ms": 6.9
+            },
+            {
+              "path": "/notifications",
+              "ms": 6.4
+            },
+            {
+              "path": "/",
+              "ms": 6.1
+            },
+            {
+              "path": "/alerts",
+              "ms": 6.1
+            },
+            {
+              "path": "/backup",
+              "ms": 5.2
+            },
+            {
+              "path": "/people",
+              "ms": 5.1
+            },
+            {
+              "path": "/github",
+              "ms": 5.1
+            },
+            {
+              "path": "/assets",
+              "ms": 4.9
+            },
+            {
+              "path": "/invoices",
+              "ms": 4.9
+            },
+            {
+              "path": "/connect",
+              "ms": 4.9
+            },
+            {
+              "path": "/bookings",
+              "ms": 4.8
+            },
+            {
+              "path": "/campaigns",
+              "ms": 4.8
+            },
+            {
+              "path": "/expenses",
+              "ms": 4.8
+            },
+            {
+              "path": "/look",
+              "ms": 4.8
+            },
+            {
+              "path": "/customers",
+              "ms": 4.7
+            },
+            {
+              "path": "/access",
+              "ms": 4.7
+            },
+            {
+              "path": "/shifts",
+              "ms": 4.7
+            },
+            {
+              "path": "/files",
+              "ms": 4.7
+            },
+            {
+              "path": "/automations",
+              "ms": 4.5
+            },
+            {
+              "path": "/tasks",
+              "ms": 4.4
+            },
+            {
+              "path": "/developer",
+              "ms": 4.4
+            },
+            {
+              "path": "/data",
+              "ms": 4.3
+            },
+            {
+              "path": "/analytics",
+              "ms": 4.2
+            },
+            {
+              "path": "/records",
+              "ms": 4.1
+            },
+            {
+              "path": "/announcements",
+              "ms": 4
+            },
+            {
+              "path": "/privacy",
+              "ms": 4
+            },
+            {
+              "path": "/quotes",
+              "ms": 4
+            },
+            {
+              "path": "/timeclock",
+              "ms": 4
+            },
+            {
+              "path": "/timeoff",
+              "ms": 3.9
+            },
+            {
+              "path": "/approvals",
+              "ms": 3.8
+            },
+            {
+              "path": "/jobs",
+              "ms": 2.2
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "fail",
+          "seconds": 3679,
+          "plain": "4 test(s) fail every time: the code or the test is broken. 4 more fail only sometimes.",
+          "detail": "2689 tests, 10 rounds, the files in a new random order after the first (3679 s).\n**Fail every round**\n\n- `packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped`: failed 10 of 10 (Error: STACK_TRACE_ERROR)\n- `templates/client/test/screens.test.ts › the screens the Owner writes a campaign, uploads its list, sends a test, sends it, and a person unsubscribes`: failed 10 of 10 (AssertionError: expected null to be '/campaigns/6db8d0b5-83af-42a2-bb29-31…' // Object.is equality)\n- `templates/client/test/screens.test.ts › the screens the Owner adds a customer, who signs in at /account with the code emailed to them`: failed 10 of 10 (AssertionError: expected '/invoices/47aab7a7-48b0-40da-b0cc-6ae…' to be '/invoices/47aab7a7-48b0-40da-b0cc-6ae…' // Object.is equality)\n- `templates/client/test/screens.test.ts › the screens Home and every page in the sidebar stay within their share of the 50 queries an invocation`: failed 10 of 10 (Error: a page makes a different number of database queries than its pin: if that is meant, run `pnpm test -u` and say why in the commit: Snapshot `the screens > Home and every page in the sidebar stay within their share of the 50 queries an invocation 1` mismatched)\n**Flaky: fail only sometimes**\n\n- `packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused`: failed 1 of 10 (Error: STACK_TRACE_ERROR)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused`: failed 1 of 10 (Error: STACK_TRACE_ERROR)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused`: failed 1 of 10 (Error: STACK_TRACE_ERROR)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner`: failed 1 of 10 (Error: STACK_TRACE_ERROR)",
+          "findings": [
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped"
+            },
+            {
+              "kind": "broken-test",
+              "id": "templates/client/test/screens.test.ts › the screens the Owner writes a campaign, uploads its list, sends a test, sends it, and a person unsubscribes"
+            },
+            {
+              "kind": "broken-test",
+              "id": "templates/client/test/screens.test.ts › the screens the Owner adds a customer, who signs in at /account with the code emailed to them"
+            },
+            {
+              "kind": "broken-test",
+              "id": "templates/client/test/screens.test.ts › the screens Home and every page in the sidebar stay within their share of the 50 queries an invocation"
+            },
+            {
+              "kind": "flaky-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+              "failed": 1,
+              "runs": 10
+            },
+            {
+              "kind": "flaky-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused",
+              "failed": 1,
+              "runs": 10
+            },
+            {
+              "kind": "flaky-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused",
+              "failed": 1,
+              "runs": 10
+            },
+            {
+              "kind": "flaky-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
+              "failed": 1,
+              "runs": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  }
+}

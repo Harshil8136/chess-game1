@@ -1,0 +1,14 @@
+# Code tests
+
+Every night our own server takes the newest code, tests it for hours (every check, every page on a phone and a computer, the time each page costs the server, and the whole test suite again and again in random order) and writes the result here.
+
+> [!CAUTION]
+> **Latest, 2026-12-06: something is broken.** [Read the report](runs/2026-12-06/20261206T012905Z-5689f2.md)
+
+## Recent runs
+
+| Date | Result | Repositories | Minutes | Report |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 01:29 UTC | ❌ something is broken | oltrem-admin | 67 | [5689f2](runs/2026-12-06/20261206T012905Z-5689f2.md) |
+
+<sub>Written by the server's code_tests job (cf-vps). `data/latest.json` holds the last run's numbers.</sub>
