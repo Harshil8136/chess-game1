@@ -127,8 +127,8 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1481 | Contacts, computer | Buttons under all tabs |
 | P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
 | P1520 | Look: Grey icons, Compact, Large | Grey icons; closer rows; larger, no sideways scroll |
 | P1523 | Users, a person, Look: Save look | Their next page, any device |
 | P1530 | Home | Get started first, "N done" last; like alerts in one row |
+| P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
