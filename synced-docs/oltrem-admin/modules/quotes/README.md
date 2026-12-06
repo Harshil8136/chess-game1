@@ -108,7 +108,7 @@ quote for a week even once invoiced); a reminder before the last day.
 
 | File | Covers |
 |---|---|
-| `test/quotes.test.ts` | The manifest; drafts only where allowed, numbered, totalled; bad input; what each person sees with counts; a draft unseen until sent, then emailed; the account part with two answers for that address only; accepted once, other addresses, actions or second answers refused, the maker told; Needs you; expired and withdrawn; the printable page escaped; search and privacy; every step audited, the answer by the door; resend with a new key, waiting, refused once withdrawn or expired; a non-customer refused; one customer's quotes |
+| `test/quotes.test.ts` | Manifest; drafts, numbers, totals, bad input; who sees what; sent, emailed; one answer per account, Needs you; expired, withdrawn, resent; print page escaped; search, privacy, audit; non-customer refused |
 | `test/pages.test.ts` | Email it again, Make the invoice or Open invoice N, the non-customer notice, the queued and waiting words |
 
 The client template's screens journey makes a quote as the Owner, sends it, and the customer accepts
