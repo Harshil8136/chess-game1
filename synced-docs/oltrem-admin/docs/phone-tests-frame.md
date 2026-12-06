@@ -55,12 +55,12 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | # | Open | You should see |
 |---|---|---|
 | P1342 | A customer | One card: avatar, name, quote and invoice buttons; facts on tiles |
-| P1343 | Customers on a computer, then Quotes and Invoices | Add a customer at the tabs' right end; chips read All 0, not All (0) |
+| P1343 | Customers, Quotes, Invoices (computer) | Add at the tabs' right end; chips read All 0 |
 | P1344 | A form, then its fields | No "All forms" link under the name; each field's Remove is a bin icon |
-| P1345 | Bookings, then a room | No UTC line under "Nothing to book yet"; Book it beside the name, Remove it last |
+| P1345 | Bookings, a room | Book it beside the name, Remove it last |
 | P1346 | A task | One card: Mark done beside the name; facts on tiles |
 | P1347 | Tasks on a computer | New task beside the title; under Open, location chips read Main site 0 |
-| P1348 | Approvals, then a list in Lists | For you 0 and Asked by you 0; no "All lists" link under the list's name |
+| P1348 | Approvals, a list | For you 0 and Asked by you 0 |
 | P1349 | A time-off request, an expense | One card each; Approve beside the name |
 | P1350 | Equipment, an announcement | Hand it over or Mark as read beside the name |
 | P1351 | Email, Templates, computer | New template at the line's right end |
@@ -131,3 +131,4 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
 | P1520 | Look: Grey icons, Compact, Large | Grey icons; closer rows; larger, no sideways scroll |
 | P1523 | Users, a person, Look: Save look | Their next page, any device |
+| P1530 | Home | Get started first, "N done" last; like alerts in one row |
