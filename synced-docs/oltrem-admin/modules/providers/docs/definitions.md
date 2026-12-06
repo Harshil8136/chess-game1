@@ -74,11 +74,10 @@ Mailjet, Mailtrap and SMTP2GO have no `batch` or `domains` block yet.
 
 ## The contract
 
-`defineProvider` checks a definition where it is written and `definitionProblems` lists what is
-wrong with its path; a client's definition through the route is checked the same way. The kit's own
-are frozen by `kitProvider` without the check, which `test/definitions.test.ts` runs instead. It
-refuses: a misshapen id or field name, a non-`https` base URL, a port other than 465 or 587, SMTP
+`defineProvider` checks a definition where it is written, `definitionProblems` lists what is
+wrong with its path, and a client's definition through the route is checked alike. The kit's own
+are frozen by `kitProvider` unchecked; `test/definitions.test.ts` checks them. It refuses: a misshapen id or field name, a non-`https` base URL, a port other than 465 or 587, SMTP
 with an HTTP auth scheme, `api-key-header` without its header, `sigv4` without its service, a
-repeated field, a `data` block on another kind (or none on `data`), a bad `pattern`, a data,
+repeated field, a `data` block on another kind (or none on `data`), a bad or slow (nested repeat) `pattern`, a data,
 analytics or storage address field without one, an unknown event kind, a signature without its key field,
 `hmac-body` without its header, and report steps without a webhook block.
