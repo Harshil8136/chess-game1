@@ -102,6 +102,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
 | P1548 | A key paused after refused calls | Band says why; Refused calls card: rule, counts, where from, last calls |
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
+| P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

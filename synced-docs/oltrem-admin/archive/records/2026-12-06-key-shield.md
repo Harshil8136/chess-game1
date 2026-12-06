@@ -44,7 +44,9 @@ Claude's connector given `/hooks/api` signed in, then every call was refused as 
 leads with why and Refused calls: the rule, counts by error, where from, the last calls. It climbs
 on its own: 30 more refusals blocks it, a new country or 3 networks flags it as likely stolen
 (only This key leaked clears it); each step emails. No table. Outside refusals: 5 rows a
-minute all together, 200 a day, then one an hour (about 7 rows written each). A paused key's secret is refused from memory for a minute, no lookup. P1548-P1549.
+minute all together, 200 a day, then one an hour (about 7 rows written each). A paused key's secret is refused from memory for a minute, no lookup; past 5,000 calls a day a
+key pauses itself (a portal makes about 2,000), so a lost key cannot spend the day's requests.
+P1550. P1548-P1549.
 
 **Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
 country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key
