@@ -39,7 +39,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Skeleton`, `EmptyState` | `<div aria-hidden>`; `<section>` | No shimmer under reduced motion; one icon, two lines, one action; no border inside a box |
 
 **Page blocks.** `Panel`, `Section` (heading mark and `count`), `Notice` (a quiet `.ui-note`
-callout for a state), `Toasts`, `Stats` (drawn with `Figures`), `ActionRow`, `ProblemNotice`,
+callout for a state), `Halted` (a stopped part), `Toasts`, `Stats` (drawn with `Figures`), `ActionRow`, `ProblemNotice`,
 `Loaded`, `Done` and `when`: a page shows an API answer with `Loaded`, a problem with
 `ProblemNotice`, an outcome with `Done`.
 
