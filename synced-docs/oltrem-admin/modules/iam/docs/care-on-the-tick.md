@@ -89,7 +89,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app (2026-12-04) only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. The keys page's Connect an AI app
-  gives a tile an app, each opening its window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`): its answer leaves for the app.
+  gives a tile an app, each a window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`): its answer leaves for the app.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Mail limits** (`0113`, `mail` JSON): people a send (`KEY_MAIL_PEOPLE`) and sends a day
