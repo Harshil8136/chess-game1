@@ -1,0 +1,1490 @@
+{
+  "v": 1,
+  "run": "20261206T132959Z-5a583c",
+  "startedAt": "2026-12-06T13:30:10.230Z",
+  "finishedAt": "2026-12-06T15:05:49.189Z",
+  "seconds": 5739,
+  "verdict": "warn",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "1bf41da8eff6cea35128e0ed97271feb0af6461b",
+      "committedAt": "2026-12-06T13:29:56Z",
+      "subject": "Edge block: take the first portal's key named plain \"Oltrem portal\" [release now]",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 322,
+          "plain": "All 12 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 1 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 52 s |\n| lint | passed | 33 s |\n| typecheck | passed | 172 s |\n| build | passed | 4 s |\n| manifest | passed | 0 s |\n| size | passed | 39 s |\n| tests | passed | 19 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 737,
+          "plain": "Look at: 19 medium, 124 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 19 medium, 124 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "pass",
+          "seconds": 77,
+          "plain": "All 670 routes and 14 hooks refuse what they should and survive hostile input.",
+          "detail": "All 670 routes and 14 hooks refuse what they should and survive hostile input.",
+          "findings": []
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 1387,
+          "plain": "144,540 calls with 665 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "144,540 calls with 665 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "pass",
+          "seconds": 48,
+          "plain": "All 25 pages open on a phone and a computer with no accessibility problem, no error and nothing wider than the screen.",
+          "detail": "25 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 3, computer 3 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nDatabase queries per page, the most first (the free plan allows 50 a request): /notifications 3, /bookings 2, /health 2, /crm/clients 1, / 1, /crm/deals 1, /tasks 1, /records 1, /files 1, /approvals 1.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "warn",
+          "seconds": 0,
+          "plain": "Look at: 4 medium, 102 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 4 medium, 102 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 50,
+          "plain": "Every page under 10 ms, none slower since last night. Costliest: /providers 9.8 ms, /audit 9.5 ms, /settings 9.2 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /providers | 9.8 | 10.0 | near |\n| /audit | 9.5 | 9.6 | near |\n| /settings | 9.2 | 9.4 | near |\n| /email | 7.7 | 7.7 | near |\n| /health | 7.4 | 7.5 | near |\n| /backup | 6.8 | 6.3 | ✅ |\n| /notifications | 6.7 | 5.9 | ✅ |\n| /github | 6.0 | 5.8 | ✅ |\n| / | 5.5 | 6.6 | ✅ |\n| /customers | 5.5 | 3.8 | ✅ |\n| /quotes | 5.1 | 5.3 | ✅ |\n| /connect | 5.0 | 3.9 | ✅ |\n| /tasks | 5.0 | 4.5 | ✅ |\n| /access | 5.0 | 3.8 | ✅ |\n| /alerts | 4.9 | 5.4 | ✅ |\n| /bookings | 4.8 | 5.3 | ✅ |\n| /records | 4.7 | 4.1 | ✅ |\n| /automations | 4.7 | 4.7 | ✅ |\n| /data | 4.6 | 4.7 | ✅ |\n| /analytics | 4.5 | 4.0 | ✅ |\n| /announcements | 4.5 | 4.2 | ✅ |\n| /shifts | 4.5 | 4.8 | ✅ |\n| /files | 4.4 | 4.6 | ✅ |\n| /jobs | 4.4 | 4.6 | ✅ |\n| /timeoff | 4.4 | 4.8 | ✅ |\n| /assets | 4.3 | 4.5 | ✅ |\n| /invoices | 4.3 | 4.8 | ✅ |\n| /timeclock | 4.2 | 4.5 | ✅ |\n| /look | 4.0 | 4.7 | ✅ |\n| /expenses | 3.8 | 4.8 | ✅ |\n| /people | 3.6 | 4.2 | ✅ |\n| /privacy | 2.9 | 3.7 | ✅ |\n| /campaigns | 2.7 | 4.9 | ✅ |\n| /approvals | 2.7 | 3.7 | ✅ |\n| /developer | 2.4 | 4.2 | ✅ |",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/providers",
+              "ms": 9.8
+            },
+            {
+              "path": "/audit",
+              "ms": 9.5
+            },
+            {
+              "path": "/settings",
+              "ms": 9.2
+            },
+            {
+              "path": "/email",
+              "ms": 7.7
+            },
+            {
+              "path": "/health",
+              "ms": 7.4
+            },
+            {
+              "path": "/backup",
+              "ms": 6.8
+            },
+            {
+              "path": "/notifications",
+              "ms": 6.7
+            },
+            {
+              "path": "/github",
+              "ms": 6
+            },
+            {
+              "path": "/",
+              "ms": 5.5
+            },
+            {
+              "path": "/customers",
+              "ms": 5.5,
+              "slower": true
+            },
+            {
+              "path": "/quotes",
+              "ms": 5.1
+            },
+            {
+              "path": "/connect",
+              "ms": 5
+            },
+            {
+              "path": "/tasks",
+              "ms": 5
+            },
+            {
+              "path": "/access",
+              "ms": 5,
+              "slower": true
+            },
+            {
+              "path": "/alerts",
+              "ms": 4.9
+            },
+            {
+              "path": "/bookings",
+              "ms": 4.8
+            },
+            {
+              "path": "/records",
+              "ms": 4.7
+            },
+            {
+              "path": "/automations",
+              "ms": 4.7
+            },
+            {
+              "path": "/data",
+              "ms": 4.6
+            },
+            {
+              "path": "/analytics",
+              "ms": 4.5
+            },
+            {
+              "path": "/announcements",
+              "ms": 4.5
+            },
+            {
+              "path": "/shifts",
+              "ms": 4.5
+            },
+            {
+              "path": "/files",
+              "ms": 4.4
+            },
+            {
+              "path": "/jobs",
+              "ms": 4.4
+            },
+            {
+              "path": "/timeoff",
+              "ms": 4.4
+            },
+            {
+              "path": "/assets",
+              "ms": 4.3
+            },
+            {
+              "path": "/invoices",
+              "ms": 4.3
+            },
+            {
+              "path": "/timeclock",
+              "ms": 4.2
+            },
+            {
+              "path": "/look",
+              "ms": 4
+            },
+            {
+              "path": "/expenses",
+              "ms": 3.8
+            },
+            {
+              "path": "/people",
+              "ms": 3.6
+            },
+            {
+              "path": "/privacy",
+              "ms": 2.9
+            },
+            {
+              "path": "/campaigns",
+              "ms": 2.7
+            },
+            {
+              "path": "/approvals",
+              "ms": 2.7
+            },
+            {
+              "path": "/developer",
+              "ms": 2.4
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 3534,
+          "plain": "All 2714 tests passed 10 times in a row, the files in a new order each time.",
+          "detail": "2714 tests, 10 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker; shuffled rounds ran two at a time, each in its own copy of the code with 2 workers. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (3534 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order | 2715 | 0 | 0 | 436 s |\n| 2 | one worker at a time | 2715 | 0 | 0 | 725 s |\n| 3 | shuffled files, seed 567177392, beside another round | 2715 | 0 | 0 | 554 s |\n| 4 | shuffled files, seed 567185311, beside another round | 2715 | 0 | 0 | 557 s |\n| 5 | shuffled files, seed 567734381, beside another round | 2715 | 0 | 0 | 609 s |\n| 6 | shuffled files, seed 567742300, beside another round | 2715 | 0 | 0 | 554 s |\n| 7 | shuffled files, seed 568343871, beside another round | 2715 | 0 | 0 | 561 s |\n| 8 | shuffled files, seed 568351790, beside another round | 2715 | 0 | 0 | 571 s |\n| 9 | shuffled files, seed 568915237, beside another round | 2715 | 0 | 0 | 633 s |\n| 10 | shuffled files, seed 568923157, beside another round | 2715 | 0 | 0 | 631 s |\n",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  }
+}
