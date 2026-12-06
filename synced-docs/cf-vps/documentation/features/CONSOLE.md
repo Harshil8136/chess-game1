@@ -302,10 +302,12 @@ Every page has the same three layers (see the design system, `documentation/refe
 
 - Status: waiting or running (with the step it is at), or the last run's verdict and when.
   Header: Run now and, while a run waits or runs, Stop (both `jobs.run`, the Jobs page's own
-  actions; Stop asks first and records the run as cancelled, never alerted or retried).
-- Main: while a run goes, the live view (CODE-TESTS "The live view"): the step it is at with a
-  bar and counts, tiles (running for, time left, memory with peak and limit, processor, processes,
-  disk, steps), charts of the whole run (memory, processor, disk, processes), the failed steps so far, and
+  actions; Stop asks first and records the run as cancelled, never alerted or retried); Run now
+  is plain grey while a run goes, its press joining that run.
+- Main: while a run goes, the live view (CODE-TESTS "The live view"): every part running now
+  with a bar and counts, bordered tiles with icons and bars (running for, time left, memory with
+  peak and limit, processor, processes, disk, steps), charts of the whole run in cards with a
+  scale (memory, processor, disk, processes), the failed steps so far, and
   each repository's steps with a bar of one piece per step; the last run, each repository with a badge per suite
   (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
   sheet (each suite's detail folded); the repositories of the catalog with what each can run, a
