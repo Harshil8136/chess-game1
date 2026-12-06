@@ -29,20 +29,20 @@ person needs is in [ai.md](./ai.md).
 `npm run dev` (`scripts/dev.mjs`) runs the Worker with local stand-ins and no Cloudflare account:
 it applies the migrations in one database session, gives the Vendor `vendor@example.com`, and serves
 <http://localhost:8787> (or the next free port, said out loud). It shows a line per step in
-[the kit's look](../../packages/cli/docs/look-in-a-terminal.md#the-look-in-a-terminal), keeps
+[the kit's look](../../packages/cli/docs/look-in-a-terminal.md), keeps
 wrangler's output in `.oltrem/dev.log` until the portal answers, then only its errors. wrangler gets
 no keyboard, so a question stops it; the start names a cause it knows (port taken, a sign-in asked
 for, the Visual C++ runtime on Windows, missing packages, old Node, full disk, a held file), tries
-once more on the next port when that can help, and gives up after two minutes with wrangler's last
+the next port once when that can help, and gives up after two minutes with wrangler's last
 lines. A key pasted there is sealed by `.dev.vars`, made on the first run (git ignores it). The
 tick runs every minute through wrangler's test route (`LOCAL_TICK_MS`), so sends and jobs go on
 here too. `npm run dev -- --mail` or `--no-mail` puts Mail in or out first; what Mail would send
-through Cloudflare is logged, never sent, and **Send a test** (or `oltrem mail try`) mails this
+through Cloudflare is only logged, and **Send a test** (or `oltrem mail try`) mails this
 portal. In the kit's repository: `npm install`, then `npm run dev` from its root; `npm run update`
 gets the newest kit.
 
 Without `ACCESS_AUD` the portal shows its own sign-in page, on `localhost` only: type an address to be
-that person; deployed, Access is the door.
+that person; deployed, Access is the door. Each answer then says its D1 queries (`x-oltrem-queries`).
 
 **Sharing.** `npm run dev -- --share network` opens it to the same Wi-Fi, `--share tunnel` to
 anywhere through a Cloudflare [quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)

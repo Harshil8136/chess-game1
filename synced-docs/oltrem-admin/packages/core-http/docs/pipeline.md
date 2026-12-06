@@ -2,7 +2,7 @@
 title: "@oltrem/core-http: the pipeline"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-06
 sources: [packages/core-http/src/app.ts, idempotency.ts]
 ---
 
@@ -34,8 +34,9 @@ flowchart LR
 
 Routes mount at `/api/<module id><path>`. A mutation needs same-origin proof (`Origin` or
 `Sec-Fetch-Site`), else `KIT-E-0440`. Every answer carries `x-request-id`,
-`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin` and `frame-ancestors 'self'`, added
-to a policy the handler set (a download keeps its sandbox).
+`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin`, `Permissions-Policy` and
+`frame-ancestors 'self'`, added to a handler's policy (a download keeps its sandbox), else
+`PORTAL_POLICY` (own scripts only). JSON nests ≤ 32 deep (`JSON_DEPTH_MAX`).
 
 ## What is told
 
@@ -44,7 +45,7 @@ to a policy the handler set (a download keeps its sandbox).
 | `onChange` | Each POST, PUT, PATCH or DELETE that reached a route, and each GET marked `audited: true` (outside data read in), as a `RouteChange`: module, action (the route's `action`, else made from method and fixed segments, `create-lists-items`), route as declared, last parameter as target, status and outcome (`ok` under 400, `failed` from 500, `refused` between), code, `reason`, `fields`, `download` and `bytesOut`, time, identity, session, address, country, browser (`deviceName`). Session, capability and schema refusals are told; door and same-origin refusals never reach a route. A key refused before a route is `iam.key-refused` (target the key's public id, `outside` when none). The template passes `createChangeAudit` |
 | `noteRequest` | Before the route runs: address, country, region, city, network (`request.cf`), browser, user agent, and the key or sign-in, so a module's own rows say them too |
 
-A hook that throws goes to `report` and leaves the answer as it was.
+A hook that throws goes to `report`; the answer stays as it was.
 
 ## Idempotency-Key and a key's pace
 
@@ -52,22 +53,22 @@ With `idempotency`, a key's POST, PATCH or DELETE with `Idempotency-Key` (1 to 2
 characters) runs once (`src/idempotency.ts`): claimed with method, path and body hash, the answer
 kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` a repeat gets it with
 `Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too
-big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store never fails the
+big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store never fails a
 call. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
 also `RateLimit`; a key past its limit is one `iam.key-refused` row a minute. A 200 JSON GET up to
-1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, it is a bodiless 304.
+1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`: a bodiless 304.
 
 ## The inner call
 
-The screens render a page by calling the API inside the page's request (Home makes about 25). The
-app exposes `INNER_CALL` (`Symbol.for('oltrem.core-http.inner-call')`), an `InnerCall(outer,
-request)` the screens' `api` uses. It reuses the outer identity and parts switched off, makes a
-fresh request id, and skips headers and the same-origin check (the answer never leaves the Worker);
+The screens render a page by calling the API inside its request (Home: about 25). The app
+exposes `INNER_CALL` (`Symbol.for('oltrem.core-http.inner-call')`), an `InnerCall(outer,
+request)` the screens' `api` uses. It reuses the outer identity and parts off, makes a
+fresh request id, and skips headers and the same-origin check (its answer stays in the Worker);
 part off, session hook, capability, schema, handler and `onChange` run as on their own request.
-It falls back to the whole pipeline with no identity, before startup finished, to another origin,
-or outside `/api/`.
+It falls back to the whole pipeline with no identity, before startup ends, to another origin, or
+outside `/api/`.
 
 ## The router
 
-Hono's trie router takes routes as they are added at load; the default would build two routers on
-an isolate's first request, about 10 ms of its CPU.
+Hono's trie router takes routes as added at load; the default builds two routers on an isolate's
+first request (about 10 ms of CPU).

@@ -57,7 +57,7 @@ successful GET asking `immutable`; a thrown `KitError` is a problem.
 | `onHook` | Each call, and an unknown `/hooks/*` address, as a `HookCall` (its fields say what each holds; secrets cut, body values never kept); the template passes `createHookAudit` |
 | `shed` | While it returns a reason (the template's `health.shed`), 503 `KIT-E-0503` with `Retry-After` to midnight UTC (60 s at least), before the body is read |
 | `limiter` | The `LIMITS` binding, `KEY_CALLS_A_MINUTE` (60) per module per address: past it 429 `KIT-E-0429`, `Retry-After: 60`; no address or a failing binding lets the call in |
-| `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time and status; the path's first part as index; a key's call adds the key's subject and the address. Failed writes ignored |
+| `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time and status; index the path's first part; a key's call adds its subject and the address. Failed writes ignored |
 
 ## API keys
 
@@ -117,9 +117,9 @@ identity goes to sign-in, an API call gets 401. Access's record, when present, w
 
 | Handler | What it does |
 |---|---|
-| `fetch` | The pipeline, with its reads grouped: a SELECT's `first()` or `all()` waits one turn, and the reads held by then go as one D1 `batch` (`groupReads`, `src/reads.ts`), one trip and one query of the 50 an invocation may make. A lone read, writes, `raw()` and `first(column)` go straight; a write (or a batch that is not all SELECTs) first sends the reads already held, so a read never sees a write asked after it; a failed batch runs each read alone, so a bad query fails only its caller |
+| `fetch` | The pipeline, with its reads grouped: a SELECT's `first()` or `all()` waits one turn, and the reads held by then go as one D1 `batch` (`groupReads`, `src/reads.ts`), one trip, one of an invocation's 50 queries. A lone read, writes, `raw()` and `first(column)` go straight; a write (or a batch that is not all SELECTs) first sends the reads already held, so a read never sees a write asked after it; a failed batch runs each read alone, so a bad query fails only its caller |
 | `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run. The parts are read only when a module has a `scheduled` of its own |
-| `queue` | Each envelope dispatched on `type`, then `onHandled` (the outbox marks it done) and ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), so five tries span about a quarter of an hour before the dead-letter queue |
+| `queue` | Each envelope dispatched on `type`, then `onHandled` (the outbox marks it done) and ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), five tries span about 15 minutes before the dead-letter queue |
 
 With `off` (`@oltrem/core-config`), read once per request: a part's `/api/<id>/` and `/hooks/<id>/`
 answer 404 `KIT-E-0404`, `/healthz` leaves it out, `partsOff` rides on the request for the screens,
