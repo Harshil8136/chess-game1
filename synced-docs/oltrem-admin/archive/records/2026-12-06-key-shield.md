@@ -25,6 +25,10 @@ Emails come from the daily `iam.tidy`, which each alert wakes (a 15-minute job w
 latest alert of each kind a key, a decoy at most once an hour. No table, job, variable, binding
 or dependency was added.
 
+**Review pass 1** (codebase and free-plan threads): Rotate and This key leaked share one
+`newSecret`; one `alarm` records and wakes `iam.tidy` (`TIDY_JOB`), so `autoPause` stays generic;
+one wrong-keys 429; past 12 countries a key learns and writes nothing more per call.
+
 **Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
 country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key
 slowdown. Phone tests P1531-P1534.
