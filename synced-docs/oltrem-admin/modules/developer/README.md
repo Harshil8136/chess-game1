@@ -26,10 +26,10 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 
 | Part | What it does |
 |---|---|
-| The address | https, a public name (no IP address, `localhost`, `.local`, `.internal`), no user or password, 500 characters; `max` (10) a company. The same address and events again within a minute is `KIT-E-2604` |
-| Events | Space separated: `*`, `forms.*` or `forms.answer`; `events` (20) at most. An event is an audited action that went through |
+| The address | https, a public name (no IP address, `localhost`, `.local`, `.internal`, `nip.io`), no user or password, 500 characters; `max` (10) a company. Same address and events within a minute: `KIT-E-2604` |
+| Events | Space separated: `*`, `forms.*` or `forms.answer`; `events` (20) at most. An event is an audited action that succeeded |
 | Where they come from | The audit log, so any module's changes can be sent with no code of its own. `developer.webhooks` reads `readPerTick` (200) rows a run from `oltrem_meta` `developer.webhooks_seq`; a webhook gets only what was audited after it was made. With none on, the job moves its place to the log's end in one write and sleeps (`idle` 6 h); making or switching on the only webhook moves the place and wakes the job in one batch |
-| The body | `{"id": "evt_<seq>", "v": 1, "type", "timestamp", "data": {"seq", "actor", "actorKind", "target", "details"}}`; `id` is the same when resent, so a receiver drops repeats. `v` (`EVENT_VERSION`) rises only for a change a receiver notices; fields are only added. A test's id is `evt_test_<delivery>` |
+| The body | `{"id": "evt_<seq>", "v": 1, "type", "timestamp", "data": {"seq", "actor", "actorKind", "target", "details"}}`; `id` is the same when resent, so receivers drop repeats. `v` (`EVENT_VERSION`) rises only for a change a receiver notices; fields are only added. A test's id: `evt_test_<delivery>` |
 | Signing | [Standard Webhooks](https://www.standardwebhooks.com/): `webhook-id` (`msg_<delivery>`, the same each attempt), `webhook-timestamp`, `webhook-signature: v1,<base64 HMAC-SHA256 of id.timestamp.body>` keyed by the base64 after `whsec_`. While an old secret signs, both (`v1,<new> v1,<old>`) |
 | The secret | 24 random bytes as `whsec_…`, answered once, sealed under its own data key wrapped by the KEK (`@oltrem/core-crypto`). **Rotate secret** keeps the old one signing for `overlapHours` (0 default, 1, 24, 168) and says until when. No KEK, no webhook (`KIT-E-2603`) |
 | Sending | Every 5 minutes, `sendPerTick` (10) a run, `together` (5) at once, 10 s each, no redirect. A 2xx delivers; of another answer only 200 characters are read |

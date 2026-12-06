@@ -36,7 +36,7 @@ Routes mount at `/api/<module id><path>`. A mutation needs same-origin proof (`O
 `Sec-Fetch-Site`), else `KIT-E-0440`. Every answer carries `x-request-id`,
 `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin`, `Permissions-Policy` and
 `frame-ancestors 'self'`, added to a handler's policy (a download keeps its sandbox), else
-`PORTAL_POLICY` (own scripts only). JSON nests ≤ 32 deep (`JSON_DEPTH_MAX`).
+`PORTAL_POLICY` (own scripts only); a page `private, no-store`. JSON nests ≤ 32 deep.
 
 ## What is told
 
