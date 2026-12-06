@@ -118,7 +118,7 @@ From [record](../archive/records/2026-11-24-files-item-page.md):
 | # | Open | You should see |
 |---|---|---|
 | P531 | The three dots on a file's page | Rename, Move, Make a copy, Upload a new version and Move to the trash (red); Rename and Move open a small dialog |
-| P532 | Who has access, Add people; pick a person, Edit, an end date, Give access | A dialog rising from the bottom on a phone; then their row: initial, "Person · Edit, ends" date, an X to remove |
+| P532 | Who has access, Add people; pick a person, Edit, an end date, Give access | A dialog in the middle of the screen; then their row: initial, "Person · Edit, ends" date, an X to remove |
 | P533 | On a folder's page, Restrict, then Open to the location | First row "Only the people added here"; then "Everyone whose role reaches" the location again |
 | P534 | Links, New link, Make a link; End on its row | The link shows once to copy; its row shows downloads and end date; End ends it |
 

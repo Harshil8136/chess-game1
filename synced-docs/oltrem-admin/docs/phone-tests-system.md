@@ -17,6 +17,14 @@ The CRM's (Sales: deals, contacts, companies) are in [their own list](phone-test
 
 ## Owed
 
+From [record](../archive/records/2026-12-06-dialogs-centred.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P854 | Any Delete or Remove button | A card mid-screen, not at the bottom; grows in; red Delete last |
+| P855 | A New pop-up, then Cancel | Grows in, shrinks out smoothly |
+| P856 | Filters, or the bell | Still slides in from the side |
+
 From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |
@@ -155,17 +163,17 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P1302 | Users, a session's "5 min ago": hover or tap | The exact time |
 | P824 | Open an old link to /search | It lands on Home |
 | P825 | Files: search a folder for a word that is elsewhere, tap Search all of Files | The pop-up opens with the word already typed |
-| P841 | Alerts: look at a row | Severity · kind on top, the title, Open or Resolved and who it is assigned to; the time in your zone (EST) |
-| P842 | Open an alert | Observed activity, Recommended response, one band of facts in your zone; Technical details folded, with the fingerprint's copy button and UTC times |
-| P843 | Open a sign-in from a new place alert | What to do if it was them and if not, with Open Users and Sign-in history links |
-| P844 | Resolve incident, pick Other, Resolve with no words; then with words | First refused; then resolved, showing "Other: your words" |
-| P845 | Add a note, Save note; then Remove note | The note shows with your name and time; removed, it is gone; an empty box cannot be saved |
-| P846 | Tick two alerts | A bar at the foot: Selected: 2, Assign selected to me, Resolve selected, Clear selection (unticks both, bar goes) |
-| P847 | Mute emails for 1 day; then Unmute | Emails muted until (date, zone) with Unmute; then the 1, 7, 30 days track. Above the list: the notification settings row |
-| P848 | Open a page inside a section, such as a table in Data, and a page with figures, such as Home | Above the title one link with a back arrow (‹ Data), no lone chevron; every figure reads label then number (Open 3) |
-| P849 | On a computer, rest the pointer on the bell at the top right | A tooltip says Notifications, with how many are unread when some are; the count stays on the bell's corner |
+| P841 | Alerts: a row | Severity · kind, title, state and owner; time in your zone |
+| P842 | Open an alert | Observed activity, Recommended response, one band of facts; Technical details folded |
+| P843 | A new-place sign-in alert | Steps if it was them and if not, with Users and Sign-in history links |
+| P844 | Resolve as Other, no words; then with words | Refused; then "Other: your words" |
+| P845 | Add a note, then Remove note | Shown with your name and time; then gone |
+| P846 | Tick two alerts | A foot bar: Selected: 2, assign, resolve, Clear selection |
+| P847 | Mute emails 1 day; then Unmute | Muted until (date) with Unmute; then the 1, 7, 30 days track |
+| P848 | A table in Data; Home | One back link (‹ Data) above the title; figures read label then number |
+| P849 | Computer: point at the bell | Tooltip Notifications, with the unread count |
 | P850 | Alerts: look at the tick boxes | Each box is clear of the row's coloured edge |
-| P851 | Open a sign-in alert on a computer | It fits one screen: two panels, one band of facts, details folded, one note box, the action bar |
+| P851 | A sign-in alert on a computer | Fits one screen |
 
 From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
 

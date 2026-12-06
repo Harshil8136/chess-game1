@@ -194,3 +194,4 @@ The records since 25 November:
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
 | [The visual QA loop](2026-12-06-visual-qa-loop.md) | page pictures, Haiku inspectors, Sonnet lead; readable times, CRM audit words, chosen chip in view; P1560-P1562 |
+| [Every pop-up a card in the middle of the screen](2026-12-06-dialogs-centred.md) | dialogs and confirms centred on a phone too, growing in and out, side panels still slide; P854-P856 |

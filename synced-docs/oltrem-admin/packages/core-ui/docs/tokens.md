@@ -34,5 +34,5 @@ values. Dialogs, popovers and toasts use the top layer; only the frame carries a
 **Motion.** Page to page is one 150 ms fade (the frame's view transition, or `@view-transition`
 without the script); nothing on a page slides or grows in by itself, and there is no
 `backdrop-filter`. The marked tab glides on a `ui-mark`; sidebar groups fold through a `0fr` grid
-track; drawers slide; a dialog's shade fades both ways (`@starting-style`, `allow-discrete`); folds
+track; drawers slide; a dialog grows in from 96% and rises 10 px, and leaves the same way; its shade fades both ways (`@starting-style`, `allow-discrete`); folds
 drop in (`ui-unfold`); buttons press to 96%. None of it runs under reduced motion.
