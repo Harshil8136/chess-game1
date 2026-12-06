@@ -3,12 +3,13 @@
 Every night our own server takes the newest code, tests it for hours (every check, every page on a phone and a computer, the time each page costs the server, and the whole test suite again and again in random order) and writes the result here.
 
 > [!WARNING]
-> **Latest, 2026-12-06: passed, with things to look at.** [Read the report](runs/2026-12-06/20261206T132959Z-5a583c.md)
+> **Latest, 2026-12-06: passed, with things to look at.** [Read the report](runs/2026-12-06/20261206T150651Z-52777d.md)
 
 ## Recent runs
 
 | Date | Result | Repositories | Minutes | Report |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 15:07 UTC | ⚠️ passed, with things to look at | oltrem-admin | 95 | [52777d](runs/2026-12-06/20261206T150651Z-52777d.md) |
 | 2026-12-06 13:30 UTC | ⚠️ passed, with things to look at | oltrem-admin | 96 | [5a583c](runs/2026-12-06/20261206T132959Z-5a583c.md) |
 | 2026-12-06 11:46 UTC | ⚠️ passed, with things to look at | oltrem-admin | 97 | [e9195d](runs/2026-12-06/20261206T114639Z-e9195d.md) |
 | 2026-12-06 10:08 UTC | ⚠️ passed, with things to look at | oltrem-admin | 94 | [3c0844](runs/2026-12-06/20261206T100825Z-3c0844.md) |
