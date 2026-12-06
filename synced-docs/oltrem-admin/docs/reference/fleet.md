@@ -44,7 +44,10 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    address it then makes sure the zone has the rate-limit rule `oltrem_hooks` (30 calls to `/hooks/`
    in 10 s from one address at one location, refused 10 s at the edge); a zone with a rule of the
    client's own is left as it is (the free plan allows one), and a key without Zone WAF Edit is
-   named with the fix.
+   named with the fix. Then the edge block (2026-12-06): the portal's own key ("Oltrem portal
+   <worker>") gets Zone WAF Edit on that zone, and oltrem_meta `edge` says which zone, so the
+   portal keeps one custom rule `oltrem_keys` refusing its Blocked and Flagged keys before the
+   Worker runs; a key made by hand is named with the fix.
 8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
    reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
    address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
@@ -95,7 +98,7 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
    - Account: Workers Scripts Edit, D1 Edit, Workers KV Storage Edit, Workers R2 Storage Edit,
      Queues Edit, Account Secrets Store Edit, Account Settings Read. Secrets Store Edit binds and
      moves a portal's master key; without it such a portal's release is refused by wrangler. An existing key gets it by Edit on the token: its value stays.
-   - Account, for new clients (2026-12-04): Account API Tokens Edit (the portal's own key),
+   - Account, for new clients (2026-12-04): Account API Tokens Edit (the portal's own key, its edge right),
      Access: Apps and Policies Edit and Access: Organizations, Identity Providers, and Groups Edit
      (the door).
    - Zone: Workers Routes Edit, Zone WAF Edit.

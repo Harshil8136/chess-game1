@@ -15,20 +15,6 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 Owed from before 2026-11-27 (chat alert, analytics apps and their sign-in): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
-### The Apps page remade, 28 November
-
-From [record](../archive/records/2026-11-28-apps-page-remade.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1120 | Apps, on a phone and a computer | Find an app; tiles two across on a phone, each on its app's colour with a big logo and a pill; your connections as live cards on top |
-| P1121 | Type "post", then "zzz" | Only PostHog; then "No app by that name here" with Connect any other app |
-| P1122 | A failing and a working connection | Connected lists the failing first; the app's card has a red dot on its logo |
-| P1130 | Tap Slack's name | A side panel: what it does, your connections, then Connect or Add another; each chip has a count |
-| P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
-| P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
-| P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
-
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
 From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
@@ -102,6 +88,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
+| P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

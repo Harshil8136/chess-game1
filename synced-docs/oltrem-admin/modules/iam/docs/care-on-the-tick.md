@@ -83,7 +83,8 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   guarded `UPDATE` (`KEY_DAY_CAPS`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
   `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, `KEY_PROGRAM_STRIKES`; Needs you), then climbs: `KEY_BLOCK_AFTER`
   more refusals since the pause is `iam.key-blocked`, a new country or `KEY_FLAG_NETWORKS` networks
-  `iam.key-flagged` (`seen.shield`; flagged resumes only after leaked). `GET /keys/:id?proof=1`: the
+  `iam.key-flagged` (`seen.shield`; flagged resumes only after leaked). With `edgeKeys`, each step,
+  Resume and leaked put the zone's edge rule in step with the shielded keys (core-http `edge.ts`). `GET /keys/:id?proof=1`: the
   last `KEY_PROOF_HOURS` of refusals by code, place and call. Past `KEY_CALLS_A_DAY` calls a UTC
   day (counted per isolate, saved to `guard.calls` every 50) a key pauses, `iam.key-day-paused`.
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`) and model.

@@ -136,13 +136,13 @@ planned; none: generated locally, the client's Worker. Source: plan section 8.4.
 
 ## KIT_OPS_TOKEN
 
-planned; Cloudflare, the client's own Cloudflare account; account-owned, not tied to a person. Source: plan section 9.3.
+planned; Cloudflare, the client's own account; account-owned, not a person's. Source: plan section 9.3.
 
-- **May do:** Account, D1: Edit (for the database export API); Account, Account Analytics: Read (for Status's budgets)
-- **Used by:** the nightly database export (jobs workflow); the backup module's Time Travel bookmark route; Status's measure job: the free plan's use from the GraphQL Analytics API
+- **May do:** Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet)
+- **Used by:** the nightly database export (jobs workflow); the backup module's Time Travel bookmark route; Status's measure job (GraphQL Analytics API); the edge rule for Blocked and Flagged keys
 - **Stored in:** a Worker secret (wrangler secret put)
-- **Rotation:** make a new token with the same two scopes (the form npm run deploy shows), set it with wrangler secret put, delete the old one; yearly
-- **Why:** The database export API needs an account token; Account Analytics Read was added for Status's budgets. The only token inside a Worker.
+- **Rotation:** a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
+- **Why:** The database export, Status's budgets and the edge rule need an account token. The only token inside a Worker.
 
 ## OLTREM_FLEET_GITHUB_TOKEN
 
@@ -168,8 +168,8 @@ active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fle
 
 planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- **Used by:** oltrem fleet, the fleet build's deploy command: releases every portal and installs new ones (docs/reference/fleet.md)
+- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' edge right: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
+- **Used by:** oltrem fleet (the fleet build): releases and installs portals (docs/reference/fleet.md)
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
 - **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
 - **Why:** Every push updates every portal (the owner's choice); the builder connects from one account, so one key reaches the clients' accounts. It replaces CLOUDFLARE_API_TOKEN for fleet portals.
