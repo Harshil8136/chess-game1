@@ -54,7 +54,7 @@ should start off everywhere also needs a migration adding it to saved lists.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /api/settings/parts` | `settings.parts` | Every mounted part: on or off, always on, needs and needed by, its extras with what each stops (`skips`); the presets; `business` and the `kinds` |
+| `GET /api/settings/parts` | `settings.parts` | Each mounted part: on or off, always on, needs, needed by, extras, what each stops (`skips`); presets; `business`, `kinds`; `probe=1` reads nothing |
 | `PUT /api/settings/parts` | `settings.parts` at the company | `{ off, business?, reason? }`: an unknown part or extra, a core part or one another part needs is `KIT-E-0422`, named; else saved (every Worker within the snapshot's minute), audited `settings.parts`, then `parts.changed(env, switchedOn)`, where the template wakes Status and the jobs of the parts switched back on (parked while off) |
 
 The set goes to `createApp`, `createWorker`, the scheduler, the flows, health and IAM as their
