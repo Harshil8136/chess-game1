@@ -103,7 +103,7 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 | P1363 | API keys | Five coloured counts on top; keys full width; Connect an AI app under them |
 | P1374 | API keys, Connect an AI app, computer and phone | Computer: steps side by side, joined by a line; phone: stacked |
 | P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel and Allow |
-| P1378 | API keys, an AI app's key | The app's logo large before the name; Status, Role, Last used, Made on tiles |
+| P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role without tiles; four buttons 2 by 2 |
 | P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
 | P1380 | A page with tabs, dark; then Look, Aurora | Scrolling: no flicker or flash |
 | P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |

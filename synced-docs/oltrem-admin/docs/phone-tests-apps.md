@@ -84,7 +84,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
 | P1546 | Band's Resume AI access | Band gone; keys Active |
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
-| P1548 | A key paused after refused calls | Band says why; Refused calls card: rule, counts, where from, last calls |
+| P1548 | A key paused by refused calls | Band says why; Refused calls: verdict, rule, a row per network |
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
