@@ -45,8 +45,8 @@ leads with why and Refused calls: the rule, counts by error, where from, the las
 on its own: 30 more refusals blocks it, a new country or 3 networks flags it as likely stolen
 (only This key leaked clears it); each step emails. No table. Outside refusals: 5 rows a
 minute all together, 200 a day, then one an hour (about 7 rows written each). A paused key's secret is refused from memory for a minute, no lookup; past 5,000 calls a day a
-key pauses itself (a portal makes about 2,000), so a lost key cannot spend the day's requests.
-P1550. P1548-P1549.
+key pauses itself (a portal makes about 2,000), so a lost key cannot spend the day's requests;
+one number for every key for now (a key's limits could hold its own later). P1550-P1551. P1548-P1549.
 
 **Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
 country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key

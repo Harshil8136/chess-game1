@@ -28,8 +28,6 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
-| P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
-| P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
 
@@ -103,6 +101,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1548 | A key paused after refused calls | Band says why; Refused calls card: rule, counts, where from, last calls |
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
+| P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December
