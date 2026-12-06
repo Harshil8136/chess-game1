@@ -88,7 +88,6 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 | P1363 | API keys, Connect an AI app: tap Gemini, then Grok | A window each; the page never moves |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
-| P1365 | Connect an AI app, Gemini: press Open Gemini | Gemini opens in a new tab; paste in Connect to an MCP server puts the address |
 | P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve the list shows 2 people |
 | P1368 | In Claude: "email a@example.com hello"; Approve it under Approvals; ask Claude to send it again | Sent shows it once, right after Approve |
 | P1369 | API keys, Claude's key, Limits | Recipients per email 200; Emails 5 a day, 0 sent today |
@@ -103,9 +102,9 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1535 | A key, Permissions, Limits | Each label says per what; the choices are numbers |
 | P1536 | API keys with keys | Keys beside the Connect an AI app list (under on a phone) |
 | P1537 | Make a key: pick Your program | The tick sits right, clear of the name; step numbers centred on their titles |
-| P1545 | API keys, Pause AI access | Red band on top; AI keys say AI paused |
-| P1546 | The band's Resume AI access | Band gone; keys Active |
-| P1547 | Paused, as a non-Owner | Ask your Owner; no Resume |
+| P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
+| P1546 | Band's Resume AI access | Band gone; keys Active |
+| P1547 | Paused, non-Owner | Ask your Owner; no Resume |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

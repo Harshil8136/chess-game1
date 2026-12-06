@@ -55,8 +55,8 @@ kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` a repeat gets i
 `Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too
 big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store never fails a
 call. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
-also `RateLimit`; a key past its limit is one `iam.key-refused` row a minute. A 200 JSON GET up to
-1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`: a bodiless 304.
+also `RateLimit`; refusals are one `iam.key-refused` row a minute per address, key and code (rest in `notLoggedBefore`). A 200 JSON GET up to
+1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, a bodiless 304.
 
 ## The inner call
 

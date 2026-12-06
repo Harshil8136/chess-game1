@@ -69,7 +69,7 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 (`address`, `method`, `area`) and may answer a `weight` (one call counting as several), or throw a
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`.
 
-**The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`), by key or AI sign-in. Tools
+**The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in. Tools
 `guide` (module `ai`, also as resources and prompts), `list_endpoints`, `read`, `change` (Edit or
 Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message),
 and each guide action the key may call, as a tool. A `body: 'bytes'` change is listed with `file`

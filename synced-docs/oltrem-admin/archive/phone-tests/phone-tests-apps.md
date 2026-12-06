@@ -10,3 +10,4 @@
 | P1277 | Ask Claude to invite a customer | Asks first |
 | P1282 | Claude edits a template; Approve | Waits; done once |
 | P1323 | Say another model; Audit row | Changed: model |
+| P1365 | Gemini: Open Gemini, paste | Address set |

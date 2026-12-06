@@ -81,7 +81,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`), note, pause
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
   guarded `UPDATE` (`KEY_DAY_CAPS`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
-  `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, Needs you).
+  `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, `KEY_PROGRAM_STRIKES`; Needs you).
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`) and model.
   Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first (2026-12-05); the
