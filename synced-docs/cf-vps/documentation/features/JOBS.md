@@ -76,7 +76,8 @@ A root-owned manifest, `/etc/vps/jobs/<name>.toml` (`parseJobManifest`):
 | `description` | One line, shown on the Jobs page |
 | `image` | Built on the server (`localhost/…`) or pulled from a named registry, always with a tag or digest |
 | `class` | `light` (default, first in line) or `heavy` (one at a time) |
-| `memory` | 16M to 6G. The container's hard limit, and what the gate counts before starting it. The jobs in `vps-jobs.slice` share its 3G whatever each asks for; only `code_tests` runs in a slice sized for more |
+| `memory` | 16M to 20G (6G before 2026-12-05). The container's hard limit, and what the gate counts before starting it unless `gate_memory` says less. The jobs in `vps-jobs.slice` share its 3G whatever each asks for; only `code_tests` runs in a slice sized for more |
+| `gate_memory` | Optional, at most `memory`: what the busy gate counts for the job instead of its cap, for a job whose cap is far above what it usually uses (`code_tests`: a 20G cap, 8G counted), so the 75% headroom rule does not hold it off for ever. The cap still holds |
 | `cpus` | Cores, default `0.5`, at most 4 |
 | `timeout` | 10s to 4h. The container is stopped and the run failed after it |
 | `max_wait` | 30s to 4h. Marked missed after waiting this long in line |
