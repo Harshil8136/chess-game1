@@ -68,7 +68,7 @@ file over; a read marked `audited` (connected data, and the audit log itself, `a
 10.2.1.3); and every API key call. Ordinary reads are not rows. Reads are held back so a stolen key
 cannot spend the daily writes: the same read of the same record is quiet for `SAME_READ_QUIET_MS`
 (10 minutes), a caller writes `READ_ROWS_A_MINUTE` (10) read rows a minute per isolate, outside
-refusals share it per address and `OUTSIDE_ROWS_A_MINUTE` (30) all together, and what was held back is counted as `notLoggedBefore` (one
+refusals share it per address then `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly) together, and what was held back is counted as `notLoggedBefore` (one
 share with the hook rows, `src/share.ts`). Changes,
 downloads and a known caller's refusals are never held back. A module that writes its own row for
 the request keeps it, and the automatic one is skipped (`takeRecorded`, the newest 512 ids).

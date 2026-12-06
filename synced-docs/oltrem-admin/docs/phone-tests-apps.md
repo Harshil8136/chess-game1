@@ -29,8 +29,6 @@ From [record](../archive/records/2026-11-28-apps-page-remade.md):
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
 | P1151 | Apps, Analytics, Cloudflare Web Analytics, Make the token | Cloudflare's token form with three read permissions ticked |
-| P1156 | Apps, Analytics, Cloudflare Web Analytics | Continue with Cloudflare (card and window), then pick your site |
-| P1157 | Continue with Cloudflare, allow on Cloudflare's page | Back on the portal, "Signed in to Cloudflare Web Analytics" and your sites listed; Connect: the first check passes with no token made |
 | P1158 | Reports, Website, the Cloudflare connection made in P1157 | Visits and views show, the same as with a token |
 
 ### Every Connect a pop-up, in colour, no fake login, 26 November
