@@ -47,7 +47,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    named with the fix. Then the edge block (2026-12-06): the portal's own key ("Oltrem portal
    <worker>") gets Zone WAF Edit on that zone, and oltrem_meta `edge` says which zone, so the
    portal keeps one custom rule `oltrem_keys` refusing its Blocked and Flagged keys before the
-   Worker runs; a key made by hand is named with the fix.
+   Worker runs; a key named plain "Oltrem portal" is taken too, any other is named with the fix.
 8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
    reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
    address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
