@@ -166,6 +166,7 @@ The records since 25 November:
 | [The API keys page: counts across the top](2026-12-04-api-keys-page.md) | count tiles, keys full width, AI card under them; P1363 |
 | [Connect an AI app and Allow an AI app: no wide empty bands](2026-12-04-ai-steps-side-by-side.md) | `Steps` `row`, a column a step from 56rem; the Allow page one centred column; CSS 219 KiB; P1374-P1375 |
 | [Connect an AI app: a tile an app, each opening its own window](2026-12-05-ai-connect-tiles.md) | `AiConnect` tiles and windows, `signInOf`, `?app=` on Make a key, N connected; P1524-P1525 |
+| [Key Shield: catch, slow and stop a stolen API key](2026-12-06-key-shield.md) | checksum, wrong-key slowdown, new country, decoys, This key leaked, 90-day end; P1531-P1534 |
 | [A key's head led by its app's logo; standard status words](2026-12-04-key-head-and-standard-words.md) | `AiAppLogo large`, key facts on tiles, Active/Pending/Healthy and the rest; P1378-P1379 |
 | [No flicker on a stuck tabs row or a fixed background; one word per state](2026-12-04-flicker-and-one-word-per-state.md) | solid sticky tabs, Aurora and Sunrise on a fixed layer, Enabled/Healthy/Succeeded everywhere; P1380-P1381 |
 | [CRM phase 0: room measured, a storage meter](2026-12-04-crm-phase-0-room.md) | startup 132 ms of 500, 454 idle job runs, size warning at 400 MB; P1390 |

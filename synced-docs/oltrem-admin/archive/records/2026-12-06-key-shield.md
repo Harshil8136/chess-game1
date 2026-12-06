@@ -1,0 +1,30 @@
+---
+title: "Key Shield: catch, slow and stop a stolen API key"
+status: record
+owner: vendor
+last_verified: 2026-12-06
+sources: [modules/iam/src/keys.ts, modules/iam/src/todo.ts, packages/core-http/src/app.ts, packages/screens/src/access.tsx]
+---
+
+# Key Shield: catch, slow and stop a stolen API key
+
+**Changed.** The owner (2026-12-06) asked how a stolen key is checked, blocked and verified, and
+chose batch 1 of the plan, "extremely lightweight": a good key's call does no extra database work.
+
+| | Before | Now |
+|---|---|---|
+| A typo or a made-up key | a database lookup and a row each | new keys end `_<crc32>`: refused before the lookup |
+| Wrong keys from one address | unthrottled, a row each | the limiter (`badkey|<ip>`, 60 a minute); past it 429 for 60 s, no lookup, one row |
+| Used from another country | not noticed | learned (`seen.places`); a new one is a row and an email, or pauses the key (`placeLock`) |
+| A thief testing keys found | not noticed | a decoy key never works; any call is a row, an email and Needs you |
+| A leak | Rotate, then Pause, by hand | This key leaked: no-overlap secret, sign-ins ended, paused, in one press |
+| Keys forgotten in systems | no end by default | Make a key picks 90 days; the maker is emailed 14 days before |
+
+Emails come from the daily `iam.tidy`, which each alert wakes (a 15-minute job would have added
+96 runs a day, past the 380 the day-of-ticks test allows): one indexed read of the audit log, the
+latest alert of each kind a key, a decoy at most once an hour. No table, job, variable, binding
+or dependency was added.
+
+**Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
+country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key
+slowdown. Phone tests P1531-P1534.

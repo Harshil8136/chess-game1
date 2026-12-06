@@ -25,3 +25,12 @@ From [record](../records/2026-12-02-ai-apps-sign-in.md):
 | P1295 | Key Permissions: tick Manage people; Change | Unlocked; small tiles |
 | P1310 | Claude: test a template | test_template |
 | P1311 | Add a task; ask Claude what changed | The task, once |
+| P942 | Apps, Chat, Connect on Slack (or Discord) | A pop-up with numbered steps; with the sign-in service set, Continue with Slack |
+| P943 | Apps, Analytics, Connect on Plausible | A pop-up over the Apps page, never a page of its own; Cancel or Escape leaves you on Apps |
+| P944 | In that pop-up, a wrong key, then Connect | The pop-up opens again with what went wrong and what you typed, still on Apps |
+| P945 | Apps, Analytics, Connect on PostHog | A pop-up: PostHog’s Continue button; Use a key instead opens its own window |
+| P946 | Apps, Data, Connect on Supabase; then Any other database | Each a pop-up over Apps with its fields; the second takes pasted details and finds the database |
+| P947 | Every Connect pop-up, and Customers and Files settings | No box shows the browser's password dots as a password field, and no button says "Sign in with" |
+| P1005 | Check every connection now | "Checked every connection"; over six, "Press again for the rest" |
+| P1006 | Checks in the audit log | A row a check; daily by providers.checkup |
+| P1007 | Checkup on a phone | No sideways scroll; names wrap |

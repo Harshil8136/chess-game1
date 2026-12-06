@@ -42,12 +42,6 @@ From [record](../archive/records/2026-11-26-apps-pop-ups-and-no-fake-login.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P942 | Apps, Chat, Connect on Slack (or Discord) | A pop-up with numbered steps; with the sign-in service set, Continue with Slack |
-| P943 | Apps, Analytics, Connect on Plausible | A pop-up over the Apps page, never a page of its own; Cancel or Escape leaves you on Apps |
-| P944 | In that pop-up, a wrong key, then Connect | The pop-up opens again with what went wrong and what you typed, still on Apps |
-| P945 | Apps, Analytics, Connect on PostHog | A pop-up: PostHog’s Continue button; Use a key instead opens its own window |
-| P946 | Apps, Data, Connect on Supabase; then Any other database | Each a pop-up over Apps with its fields; the second takes pasted details and finds the database |
-| P947 | Every Connect pop-up, and Customers and Files settings | No box shows the browser's password dots as a password field, and no button says "Sign in with" |
 
 ### API keys made safer, webhook replay, 26 November
 
@@ -66,9 +60,6 @@ From [record](../archive/records/2026-11-26-vendor-checkup.md):
 |---|---|---|
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
 | P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
-| P1005 | Check every connection now | "Checked every connection"; over six, "Press again for the rest" |
-| P1006 | Checks in the audit log | A row a check; daily by providers.checkup |
-| P1007 | Checkup on a phone | No sideways scroll; names wrap |
 
 From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
 
@@ -111,6 +102,10 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1371 | Connect an AI app, Gemini: Open Gemini, paste, Allow | Gemini's devmode page opens; after Allow you land back in Gemini, connected, no red notice |
 | P1524 | Connect an AI app with Claude connected | Claude's tile: 1 connected |
 | P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
+| P1531 | Make a key | Access ends shows 90 days; the key shown ends in `_` and 8 letters |
+| P1532 | API keys, Make a decoy, Make decoy | Its secret shows once; the list says Decoy |
+| P1533 | A key, Permissions: tick Pause if used from a new country, Save | Overview, Safeguards: Pauses in a new country |
+| P1534 | A key, This key leaked, Secure it | A new secret shows once; Status Paused; the old secret is refused |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December
