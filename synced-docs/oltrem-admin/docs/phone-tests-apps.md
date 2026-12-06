@@ -82,13 +82,9 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1271 | Claude: add the AI address; Allow | It answers |
-| P1277 | Ask Claude to invite a customer | Asks first |
-| P1281 | Claude reads an email; Stop all AI | a•••@…; refused |
-| P1282 | Claude edits a template; Approve | Waits; done once |
+| P1281 | Claude reads an email; Pause AI access | a•••@…; refused |
 | P1320 | New key from Claude; its Audit row | App, model, Connection |
 | P1321 | Same key from ChatGPT | Paused; Needs you |
-| P1323 | Say another model; Audit row | Changed: model |
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 | P1363 | API keys, Connect an AI app: tap Gemini, then Grok | A window each; the page never moves |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
@@ -107,6 +103,9 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1535 | A key, Permissions, Limits | Each label says per what; the choices are numbers |
 | P1536 | API keys with keys | Keys beside the Connect an AI app list (under on a phone) |
 | P1537 | Make a key: pick Your program | The tick sits right, clear of the name; step numbers centred on their titles |
+| P1545 | API keys, Pause AI access | Red band on top; AI keys say AI paused |
+| P1546 | The band's Resume AI access | Band gone; keys Active |
+| P1547 | Paused, as a non-Owner | Ask your Owner; no Resume |
 | P1367 | In Claude: "make a campaign template Spring offer: heading Our spring offer, words Ten percent off", then "send it to the Test list" | Templates shows Spring offer with no button; before starting, the AI shows the first copy, people and skipped and asks you |
 
 ### Automations as an integration hub, 3 December

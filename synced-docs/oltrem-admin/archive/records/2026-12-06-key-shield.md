@@ -32,6 +32,9 @@ one wrong-keys 429; past 12 countries a key learns and writes nothing more per c
 **Owner's asks, same night.** Limits say per what (Recipients per email, Emails a day, Records
 read a day; choices are numbers). With keys, the same Connect an AI app list sits beside them
 (shared side column, no new markup); Make a key's tick and step numbers sit clear. P1535-P1537.
+Then (05:45Z): while Stop all AI was on, keys still said Active. It is now Pause AI access /
+Resume AI access; AI keys read AI paused, a red band leads the keys pages with Resume as its main
+button for an Owner or the Vendor, and others are told to ask their Owner. P1545-P1547.
 
 **Verified.** `pnpm verify` green. Tests: checksum typo refused and old keys working, a new
 country marked then pausing, a decoy refused and alerting, leaked, the 14-day email, the wrong-key
