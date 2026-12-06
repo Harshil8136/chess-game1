@@ -17,9 +17,9 @@ on the Features page. Sign-in alerts start on; the other three start off.
 
 | Kind | Id | What it does |
 |---|---|---|
-| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Group grants are not noticed. 200 a run; a refused message fails the run after the rest, and the next run sends what is missing. Its check counts and sends nothing. |
+| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Group grants are not noticed. 200 a run; a refused message fails the run after the rest, and the next run sends what is missing. Its check sends nothing. |
 | Health check, `access` | `iam.reviews` | Warns when an open access review is overdue, or none was opened for 90 days (`REVIEW_EVERY_DAYS`). |
-| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to My access's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. The row is written even when nothing is sent. |
+| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to My access's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. The row is written even if none is sent. |
 | Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). One query on the audit log's action index. |
 
 Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
@@ -82,14 +82,14 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
   guarded `UPDATE` (`KEY_DAY_CAPS`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
   `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, Needs you).
-  `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`) and model said.
-  Unknown, revoked or ended: 401; a working key that may not make the call: 403 saying why.
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds a key named `<App> 2` (`keyNameOf`, the Allow page's Name box, which the person may change) and never revokes or deletes the first (2026-12-05); the
+  `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`) and model.
+  Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why.
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first (2026-12-05); the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app (2026-12-04) only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. The keys page's Connect an AI app
-  gives a tile an app, each a window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`): its answer leaves for the app.
+  gives a tile an app, each a window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`) whose answer goes to the app.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day
@@ -106,7 +106,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   refused before the lookup; old keys work). `seen.places` (`KEY_PLACES`): a new country is
   `iam.key-new-place`, or with `placeLock` `iam.key-place-paused`. A `decoy` never works; a call is
   `iam.key-decoy-used`. `/keys/:id/leaked`: no-overlap roll, sign-ins ended, paused. Each alert
-  wakes `iam.tidy`, whose `keys.alerts` emails the maker once; `keys.care` warns 14 days ahead.
+  wakes `iam.tidy`, whose `keys.alerts` emails the maker once; `keys.care` warns 14 days out.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
