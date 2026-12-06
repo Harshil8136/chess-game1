@@ -301,7 +301,8 @@ Every page has the same three layers (see the design system, `documentation/refe
 **Code tests** (2026-12-05; the `code_tests` job, see [JOBS](JOBS.md))
 
 - Status: waiting or running (with the step it is at), or the last run's verdict and when.
-  Header: Run now (`jobs.run`).
+  Header: Run now and, while a run waits or runs, Stop (both `jobs.run`, the Jobs page's own
+  actions; Stop asks first and records the run as cancelled, never alerted or retried).
 - Main: while a run goes, the live view (CODE-TESTS "The live view"): the step it is at with a
   bar and counts, tiles (running for, time left, memory with peak and limit, processor, processes,
   disk, steps), charts of the whole run (memory, processor, disk, processes), the failed steps so far, and
