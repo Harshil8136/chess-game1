@@ -139,6 +139,7 @@ before each deploy and records them in the `oltrem_migrations` table.
 | `0133_iam_principals_kind.sql` | `@oltrem/iam` | `sha256-0gAWiGSsbMNwHJUMfHQDdMpu35XF/xxgCCty4usHi64=` |
 | `0134_customers_status.sql` | `@oltrem/customers` | `sha256-PkH3zTAAbzw7GKQjasrtqVhc31hAgB6CVu3VLp1CK8E=` |
 | `0135_quotes_answered.sql` | `@oltrem/quotes` | `sha256-GUCAw0N7I51sxUhkkAqzN4aA20C/Z38WoaV4MazXgJM=` |
+| `0136_iam_grants_by_role_place.sql` | `@oltrem/iam` | `sha256-byVcuBsSGVXRbaJyhyXtaR4A9odp+6eHgqY/ktqDh50=` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` | `sha256-CfXP4wNdiMgs31I0e+t723DpNjNZvJe+jUV9fulYpYA=` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` | `sha256-FFNWuD9hyyhaEEw6hDEuZ+k57wauc5IbaqNY6PVTp5g=` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` | `sha256-BCT8vtG7kEmrHTlsYgqyUv/cafoVLTrGWrX/hblgNG8=` |
