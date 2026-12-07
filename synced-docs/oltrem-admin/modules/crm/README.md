@@ -60,7 +60,8 @@ return where the other end remains; a taken address is refused (`4305`). Removed
 timeline, files, followers and notes logged only on it go too. The privacy answer finds the bin.
 
 The standard details (`DETAILS` in `src/types.ts`, migration 0119) add status (`STATUSES`),
-source, address, LinkedIn and more; size, type and revenue on companies; next step on deals.
+source, address, LinkedIn, language and more; size, type, revenue, tax ID and payment terms on
+companies; birthday on contacts; priority, billing and competitor on deals.
 Last contacted and next activity are kept from activities in each write's batch. A won deal makes
 its company and the deal's contacts clients. Renewal date: view Renewing soon (60 days or
 missed). Views: `VIEWS_OF`.
@@ -138,6 +139,7 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0126` | Partial indexes for calls and open due activities (Today, reports) |
 | `0128` | `renews_on` on companies and contacts, indexed |
 | `0137` | Fields: `help`, `in_add`, `removed_at` |
+| `0138` | Ten ready-made details |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
@@ -150,9 +152,9 @@ Not built yet: email sync, pages for a stage's required fields and a lost reason
 
 | File | Covers |
 |---|---|
-| `test/crm.test.ts` | Manifest, records, deals, links, custom fields, lists, rights, details, dates |
+| `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
 | `test/views.test.ts` | Views, filters, the board, bulk changes |
-| `test/safety.test.ts` | Money and owner rights, CSV, the bin and its job, caps, write reserve |
+| `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |
 | `test/pages.test.ts` | Every page on the real API |
 | `test/lists`, `layouts`, `forms.test.ts` | Pills, board, month, quick add |

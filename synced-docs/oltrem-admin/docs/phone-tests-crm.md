@@ -13,7 +13,7 @@ sources: [the CRM records of 4 and 5 December; modules/crm/README.md]
 
 ## Owed
 
-From [record](../archive/records/2026-12-05-crm-views-board.md):
+From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record page](../archive/records/2026-12-04-crm-record-page.md), [data](../archive/records/2026-12-04-crm-data-core.md)) and later pushes:
 
 | # | Open | You should see |
 |---|---|---|
@@ -22,22 +22,10 @@ From [record](../archive/records/2026-12-05-crm-views-board.md):
 | P1413 | Deals, Filter, Close in 30 days | A chip; Clear undoes it |
 | P1415 | Deals, tick two, Move to stage | "Changed 2 deals."; Undo |
 | P1416 | Deals, Calendar | Deals on close dates |
-
-From [record](../archive/records/2026-12-04-crm-record-page.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1396 | A deal, phone | Chips About, Activity, Related |
 | P1398 | Log a call with a mention | Tops the timeline; they hear |
 | P1399 | Attach a file | Under Files; opens on tap |
 | P1400 | Deals, tap a deal's name | Side panel; arrows go on |
-
-From [record](../archive/records/2026-12-04-crm-data-core.md):
-
-| # | Open | You should see |
-|---|---|---|
 | P1391 | Sales, Deals | "Make the sales pipeline first" makes it |
-| P1392 | Deals, Add a deal | Its page says "Added." |
 | P1393 | A deal | Move to Proposal; a logged call shows |
 | P1394 | Contacts | An email on a company's domain shows it |
 | P1395 | A contact | Unlink, Link back; Remove asks first |
@@ -53,11 +41,11 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1508 | A company, computer | Three columns |
 | P1509 | Sales, Today and Reports | Today lists; Reports bars |
 | P1510 | Contacts, Import | The same CSV again adds nobody |
-| P1511 | Customers, Clients | Four tabs; Sales has Deals |
 | P1512 | A client with a quote | Related lists it; it links back |
 | P1513 | Quote to a non-customer, Give portal access | Back to it |
-| P1514 | Pick a lead owner, post a website form | New contact, note, Reply to on their Today |
+| P1514 | Pick a lead owner, post a website form | Contact, note, Reply to task |
 | P1515 | Give a client a Renewal date, open Clients | Renewing soon has it |
 | P1516 | Home, Get started | Clients steps tick |
 | P1564 | Fields, Change a field, add help, Ask in the add form | Add asks it, with help |
 | P1565 | Remove a field, Put back | Its values return |
+| P1566 | A deal, Show all fields | Priority, Billing, Competitor |
