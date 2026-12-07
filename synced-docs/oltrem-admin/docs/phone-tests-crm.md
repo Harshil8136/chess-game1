@@ -28,11 +28,9 @@ From [record](../archive/records/2026-12-04-crm-record-page.md):
 | # | Open | You should see |
 |---|---|---|
 | P1396 | A deal, phone | Chips About, Activity, Related |
-| P1397 | A deal, computer | Three parts side by side |
 | P1398 | Log a call with a mention | Tops the timeline; they hear |
 | P1399 | Attach a file | Under Files; opens on tap |
 | P1400 | Deals, tap a deal's name | Side panel; arrows go on |
-| P1401 | Deals, Custom fields, Add a Choice field | Change asks for it |
 
 From [record](../archive/records/2026-12-04-crm-data-core.md):
 
@@ -50,8 +48,6 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1434 | Deals, tick two, Move to Lost | Needs a reason; Undo offered |
 | P1463 | Company's Contacts, + Add | Company filled in |
 | P1464 | Move a deal to Won | Company and contacts turn Client |
-| P1490 | Deals, Board, phone | Stage chips with counts show their lane |
-| P1491 | Deals, Calendar | Month grid, "+1 more" |
 | P1492 | Add a contact | A few fields, **Show all fields** |
 | P1494 | Contacts table | Name column stays put |
 | P1508 | A company, computer | Three columns |
@@ -63,3 +59,5 @@ From [record](../archive/records/2026-12-04-crm-data-core.md):
 | P1514 | Pick a lead owner, post a website form | New contact, note, Reply to on their Today |
 | P1515 | Give a client a Renewal date, open Clients | Renewing soon has it |
 | P1516 | Home, Get started | Clients steps tick |
+| P1564 | Fields, Change a field, add help, Ask in the add form | Add asks it, with help |
+| P1565 | Remove a field, Put back | Its values return |

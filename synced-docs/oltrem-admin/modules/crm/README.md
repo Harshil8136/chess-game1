@@ -3,8 +3,7 @@
 The CRM: companies, contacts and deals, and the activities logged on them (notes, calls, meetings,
 emails, tasks), linked to each other. Deals move through the stages of a pipeline, each stage with
 its chance of winning, so a deal's amount is also shown weighted; a deal that sits in an open stage
-longer than its stage allows is stalled. Any object takes custom fields. Built in the CRM
-plan's phases 1 to 3 and the safety pass (2026-12-05).
+longer than its stage allows is stalled. Any object takes custom fields.
 
 ## Using it
 
@@ -36,8 +35,8 @@ put back), `crm.manage` (pipelines, stages and custom fields), and since the saf
 `crm.owner.edit` (give a record to someone else; the maker may own what they add),
 `crm.bin.delete` (remove from the bin for good; Owner floor) and `crm.export` (download a list,
 fresh sign-in, once the Owner sets its window). The first three `joins` `crm.read` or `crm.edit`, so roles holding those got them.
-Without `crm.money.read` every amount the CRM answers is null (the timeline's and the CSV's too)
-(custom money fields too) and no list sorts or filters by one; the pages leave out what `GET /rights` says one may not use.
+Without `crm.money.read` every amount the CRM answers is null (the timeline's, the CSV's, custom
+money fields') and no list sorts or filters by one; the pages leave out what `GET /rights` says one may not use.
 
 ## The objects
 
@@ -56,8 +55,7 @@ with an optional label; `Primary` is the company a contact or deal belongs to, k
 `companyId`. 
 Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
 `BIN_DAYS` (30) the daily `crm.purge` job erases it (50 a run; none while writes are low; an
-empty bin sleeps a week); its
-files are not served meanwhile. A company with over 500 records on it is refused (`4308`). Put back, links
+empty bin sleeps a week); its files are not served meanwhile. A company with over 500 records on it is refused (`4308`). Put back, links
 return where the other end remains; a taken address is refused (`4305`). Removed for good, its
 timeline, files, followers and notes logged only on it go too. The privacy answer finds the bin.
 
@@ -68,7 +66,8 @@ its company and the deal's contacts clients. Renewal date: view Renewing soon (6
 missed). Views: `VIEWS_OF`.
 
 Custom fields (100 an object, `CRM_FIELD_KINDS`) keep values as JSON on the record; 8 an object
-are filterable, through an index row a value.
+are filterable, through an index row a value. A field has help text and may be asked in the add
+form; removed, it waits 30 days (**Put back**), then `crm.purge` drops its values.
 
 ## Timeline, files, followers and mentions
 
@@ -94,7 +93,7 @@ the record, never the note's words.
 | `/crm/reports` | Pipeline by stage, won/lost by owner (90 days), activities per person (7 days); CSV each |
 | `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
-| `/crm/fields` | Each object's custom fields; **Add a field** (also on a record, an add form, a table's +), **Remove** |
+| `/crm/fields` | Custom fields (**Change**, **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
 
 `/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
 Owner, **Remove for good** (confirmed); every list links to it. **Download CSV** (with
@@ -102,15 +101,14 @@ Owner, **Remove for good** (confirmed); every list links to it. **Download CSV**
 waits for three letters and counts nothing.
 
 Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
-field kind offers its own conditions (is, contains, between, any of, me, overdue, last or next N
-days, this week, empty...), dates by the portal's time zone. **Columns** (`?cols=`) and ticks:
+field kind has its conditions (`OPS_FOR`), dates in the portal's zone. **Columns** (`?cols=`) and ticks:
 the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
 **Add** asks a few fields; **Show all fields** has the rest.
 
-A record opened from a list opens in a panel (`data-peek`), with previous and next.
+A record opened from a list opens in a panel (`data-peek`), previous and next.
 The sidebar shows two rows under Customers: **Clients** (an overview, Contacts, Companies, and the customers module's Portal access and
 Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or company
 shows what the other parts hold for its people (`related`); the CRM answers the same for them.
@@ -119,7 +117,7 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary. Each object has its list
-(`q`, `owner`, `view`, `filter`, `sort` and more), `export`, `bulk`, `/:id` and links; then
+(`q`, `view`, `filter`, `sort`...), `export`, `bulk`, `/:id` and links; then
 `/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`,
 `/schema` (fields and conditions, for AI apps), `/start`, `/onboarding`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
 AI apps ask first for bulk, Undo, restore and import.
@@ -139,6 +137,7 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0122` | Drops `crm_deals_board` |
 | `0126` | Partial indexes for calls and open due activities (Today, reports) |
 | `0128` | `renews_on` on companies and contacts, indexed |
+| `0137` | Fields: `help`, `in_add`, `removed_at` |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
