@@ -39,7 +39,9 @@ grant started or ended), or the tenant's policy version moved (checked at most e
 `recheckSeconds`, 300, per person). No active account is `KIT-E-2005`. Nothing writes per request
 (KV allows 1,000 writes a day), and one record read serves all of a page's API calls in that
 isolate; calls arriving together share one read and one compile, and a due version check runs
-beside the read. A write in the isolate makes the next call read again.
+beside the read. A write in the isolate makes the next call read again. KV takes one write a
+second per key: a request whose write gets 429 goes on; `invalidate` retries once, then moves the
+policy version.
 
 **Devices.** A device is one Access sign-in, keyed by its `iat`. Its first request adds it (one
 write; the 10 latest kept, `DEVICE_LIMIT`). `revokeDevice` ends one (`KIT-E-2006` until a new

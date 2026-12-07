@@ -21,24 +21,24 @@ From [record](../archive/records/2026-12-01-someone-leaves.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1143 | A person's Sessions page (not yours, not an Owner) | When they leave: file links, API keys, outside services, each "ends with the press" or "close by hand" |
+| P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
 | P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
 
 From [record](../archive/records/2026-11-25-api-keys-management.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P660 | On a computer, run the curl line in How to use | A JSON answer; a minute later Calls shows the call with its status and your address |
+| P660 | Run the How to use curl line | JSON back; Calls lists it a minute later |
 | P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up |
-| P663 | Change access to another role | The role in Details changes; History lists every step in plain words |
-| P664 | Revoke, then Delete | After Revoke only Delete is offered; after Delete the key leaves the list and the Audit log keeps both |
-| P665 | Open the old key account link you had in Users | It says it belongs to an API key and links to the key's page |
+| P663 | Change access to another role | Details shows it; History lists each step |
+| P664 | Revoke, then Delete | Then only Delete; the key leaves the list, the Audit log keeps both |
+| P665 | Open an old key account link from Users | Says it is an API key, links its page |
 
 From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P667 | Users and access, API keys, How to use | Chips Quick start, Endpoints, Errors, How access works; cards; cURL, JavaScript, Python, each with Copy; an endpoint opens to its cURL line |
+| P667 | API keys, How to use | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL |
 | P679 | Integrations, Developer: the chips; then API keys, How to use, end of How access works | The API keys chip opens the keys; API reference opens with a note linking to How to use and API keys; How to use links to webhooks |
 
 From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
@@ -259,7 +259,7 @@ From [record](../archive/records/2026-12-03-framed-desktop.md):
 | # | Open | You should see |
 |---|---|---|
 | P1331 | Users, Roles, Locations on a computer | Invite, Create role, Add a location at the tabs' right end, no row of their own |
-| P1332 | A role, then the Owner role | Permissions and Modules on coloured tiles; modules in boxes by sidebar group; Find a module |
+| P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module |
 | P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
 | P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
 
@@ -267,7 +267,7 @@ From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 
 | # | Open | You should see |
 |---|---|---|
-| P1450 | A role, then the Owner role, on a phone and a computer | Third tile beside Permissions and Modules: Held by, with the count ("Nobody yet" when none), on every view |
+| P1450 | A role, then the Owner role | A Held by tile with the count ("Nobody yet" when none) |
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
 
 From [record](../archive/records/2026-12-05-greyed-out-roles.md):
@@ -275,17 +275,26 @@ From [record](../archive/records/2026-12-05-greyed-out-roles.md):
 | # | Open | You should see |
 |---|---|---|
 | P1483 | New role, Viewer, with a Deny of your own | "Left out what you can’t give"; that box greyed, "Denied to you" |
-| P1484 | Invite, then a user's Permissions | The role carrying it greyed, who to ask; no Allow or Deny on it |
-| P1485 | New key when every role carries it | "No role you can give a key", Make a Viewer role |
+| P1484 | Invite, a user's Permissions | Its role greyed, who to ask |
+| P1485 | New key, every role carries it | "No role you can give a key" |
 
 From [record](../archive/records/2026-12-06-users-access-rework.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1553 | Users, search Front desk | Who holds it; Deactivated in amber; invites only under Everyone |
-| P1554 | Invite a good and a bad address | One invited; the bad one stays in the box, with why |
-| P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner"; See as them and More |
-| P1556 | A role | "N modules: a View, b Edit."; groups fold on a phone; More: Copy, Move, Remove |
-| P1557 | Access reviews, Start a review | A location already open is not offered; "Opened 2 hours ago", "In 14 days" |
-| P1558 | A review, Keep everything left | Every undecided role kept in one press |
-| P1559 | Vendor access, At any time | Warning colour; Change asks first |
+| P1553 | Users, search Front desk | Who holds it; Deactivated in amber |
+| P1554 | Invite a good and a bad address | The bad one stays, with why |
+| P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner" |
+| P1556 | A role | "N modules: a View, b Edit." |
+| P1557 | Access reviews, Start a review | An open location is not offered |
+| P1558 | A review, Keep everything left | All undecided kept |
+| P1559 | Vendor access, At any time | Warning colour; asks first |
+
+From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1598 | Sign in, use it an hour | No "another browser" alert |
+| P1599 | Alert with a KIT-E code, its link | What it means, what to do |
+| P1600 | Audit log, open a Refused entry | Tinted note, code link, fact tiles |
+| P1601 | A person, Permissions, pick 3, Save | Saved, no error |

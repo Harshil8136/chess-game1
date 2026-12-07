@@ -98,7 +98,8 @@ the start page, **Production** beside **Local**).
    every change is real.
 
 Nothing is copied to the computer. There is no queue consumer, cron tick or KEK here, so nothing
-is sealed with a key the live portal cannot open. KV writes count against the daily allowance.
+is sealed with a key the live portal cannot open; its errors stay here (`ENVIRONMENT` `live-copy`).
+KV writes count against the daily allowance.
 Where Access guards every Worker address, wrangler signs in through `cloudflared` (the dev script
 sets `TTY_PRELOAD`; a missing `cloudflared` is installed with `winget` or `brew`, or its download
 named), waiting up to six minutes. Exit `1` with the fix when it cannot sign in, find or connect;
