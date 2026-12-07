@@ -17,29 +17,21 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
-| P1410 | Deals, Board | Lanes; Move to moves a card |
-| P1411 | Deals, Board, computer | A dragged card changes lane |
+| P1410 | Deals, Board; drag on a computer; tap a name | Move to, drag move cards; side panel |
 | P1413 | Deals, Filter, Close in 30 days | A chip; Clear undoes it |
-| P1415 | Deals, tick two, Move to stage | "Changed 2 deals."; Undo |
 | P1416 | Deals, Calendar | Deals on close dates |
-| P1398 | Log a call with a mention | Tops the timeline; they hear |
-| P1399 | Attach a file | Under Files; opens on tap |
-| P1400 | Deals, tap a deal's name | Side panel; arrows go on |
+| P1398 | Log a call with a mention; attach a file | They hear; file opens on tap |
 | P1391 | Sales, Deals | "Make the sales pipeline first" makes it |
 | P1393 | A deal | Move to Proposal; a logged call shows |
 | P1394 | Contacts | An email on a company's domain shows it |
-| P1395 | A contact | Unlink, Link back; Remove asks first |
-| P1430 | A company's page, Remove | Asks first; contacts lose it |
-| P1431 | Deals, Bin | Goes in 30 days; Put back relinks |
-| P1432 | Bin, Remove for good | Warns, then removes |
+| P1395 | A contact, a company | Unlink, Link back; Remove asks first, contacts lose it |
+| P1431 | Deals, Bin: Put back; Remove for good | Relinks; warns, then removes |
 | P1433 | Deals, Download CSV | Amounts need "See deal amounts" |
-| P1434 | Deals, tick two, Move to Lost | Needs a reason; Undo offered |
-| P1463 | Company's Contacts, + Add | Company filled in |
+| P1434 | Deals, tick two, Move to Lost | Asks why; "Changed 2 deals."; Undo |
 | P1464 | Move a deal to Won | Company and contacts turn Client |
 | P1492 | Add a contact | A few fields, **Show all fields** |
 | P1494 | Contacts table | Name column stays put |
-| P1508 | A company, computer | Three columns |
-| P1509 | Sales, Today and Reports | Today lists; Reports bars |
+| P1509 | Sales, Today, Reports; a company on a computer | Lists, bars; three columns |
 | P1510 | Contacts, Import | The same CSV again adds nobody |
 | P1512 | A client with a quote | Related lists it; it links back |
 | P1513 | Quote to a non-customer, Give portal access | Back to it |
@@ -49,4 +41,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1564 | Fields, Change a field, add help, Ask in the add form | Add asks it, with help |
 | P1565 | Remove a field, Put back | Its values return |
 | P1566 | A deal, Show all fields | Priority, Billing, Competitor |
-| P1567 | Add a contact, type a company's name | Matches; Add a new company |
+| P1567 | Add a contact, type a company's name; a company's + Add | Matches; Add a new company; filled in |
+| P1568 | Contacts, Board, Move to Talking | Now there |
+| P1569 | Today, Board, a task to Tomorrow | Due then, same hour |

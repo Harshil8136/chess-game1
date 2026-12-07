@@ -88,9 +88,9 @@ the record, never the note's words.
 | Path | Shows |
 |---|---|
 | `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
-| `/crm/contacts`, `/companies` | Views, search, **Add**, the table with the name column fixed |
+| `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
-| `/crm/today` | Overdue, due and stalled deals; **Done** or **Open** |
+| `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
 | `/crm/reports` | Pipeline by stage, won/lost by owner (90 days), activities per person (7 days); CSV each |
 | `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
