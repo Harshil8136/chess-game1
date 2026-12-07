@@ -61,3 +61,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1585 | Sales, Team, a row marked No CRM access, Move their work | Their contacts open, ready to select and reassign |
 | P1586 | Sign in at /account as a client who has a case | "Your requests" lists it: subject, date, and Received, In progress, Waiting on you or Solved |
 | P1587 | Sales, Team | An Open cases column; its count opens that person's open cases |
+| P1588 | Sales, Team on a phone | Each name on its own line, its pills and Move their work underneath |
+| P1589 | Projects, Add a project for a client with a due day past | Late in the list, on the card and under its title; the client's page lists it |
+| P1590 | A project, log two tasks, tick one; then Mark done | Tasks says 1 of 2 done; Done, Reopen shows; it moves to the Done view |
+| P1591 | A deal, Projects, Add | The deal is filled in; the new project shows on the deal with no Unlink |
