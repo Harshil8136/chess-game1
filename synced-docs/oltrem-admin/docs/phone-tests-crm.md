@@ -65,3 +65,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1589 | Projects, Add a project for a client with a due day past | Late in the list, on the card and under its title; the client's page lists it |
 | P1590 | A project, log two tasks, tick one; then Mark done | Tasks says 1 of 2 done; Done, Reopen shows; it moves to the Done view |
 | P1591 | A deal, Projects, Add | The deal is filled in; the new project shows on the deal with no Unlink |
+| P1592 | A project, Tasks: add "Print run" with a due day, then tick it | It shows in the list with its day; once ticked it is struck through and the title counts it done |
+| P1593 | Contacts, Mine; then Overdue | Both open at once at 100,000 contacts; Overdue lists the oldest follow-up first |
+| P1594 | Contacts, search two letters | Matches from the newest 2,000 contacts, and the empty state says to type three or more to search them all |
