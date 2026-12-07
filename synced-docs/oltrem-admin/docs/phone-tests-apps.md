@@ -82,6 +82,8 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
 | P1563 | Make a key; then a key's Permissions tab | "Limit this key (optional)" folded; open only on a key already limited |
+| P1574 | A key used from Claude or ChatGPT; its page, Limits card | Model (as the AI said) and Tools used, such as read, find_contacts |
+| P1575 | Ask Claude to add a CRM field or pipeline | It waits under Approvals; find_contacts and log_crm_activity work at once |
 | P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
 | P1367 | In Claude: make template Spring offer (heading Our spring offer, words Ten percent off), send it to the Test list | Templates shows it; before sending, the AI shows the first copy, people and skipped, and asks |
 

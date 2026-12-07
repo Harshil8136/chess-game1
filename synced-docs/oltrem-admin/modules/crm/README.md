@@ -121,7 +121,8 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk`, `/:id` and links.
-AI apps ask first for bulk, Undo, restore and import.
+AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
+the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase` and so on). A stage move keeps the stages by id and
