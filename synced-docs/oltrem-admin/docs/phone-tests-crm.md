@@ -52,3 +52,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1576 | Service, Cases, Add a case (Urgent) | Due in 1 working hour; Late once past it |
 | P1577 | A contact, Related, Cases Add | Case names that person; back on the contact |
 | P1578 | Cases, Board, Move to Solved | Leaves Open and Late, shows in Solved |
+| P1579 | A case on a phone | Status, priority and time left under its title |
+| P1580 | A case, Solve, then Status, On hold | Solved, Reopen shows; then On hold |
