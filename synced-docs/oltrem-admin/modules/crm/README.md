@@ -26,7 +26,7 @@ It returns `store` and the manifest, stands on IAM and the audit log, and adds s
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
-and, in `deal` mode, a deal; each only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever reads it with the fewest open leads, skipping anyone off today (`away`, given by the template from time off). The audit actor is the system.
+and, in `deal` mode, a deal; in `case` mode a case (channel form, medium, its targets) in place of the task; each only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever reads it with the fewest open leads, skipping anyone off today (`away`, given by the template from time off). The audit actor is the system.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin,
