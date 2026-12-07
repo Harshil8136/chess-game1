@@ -81,7 +81,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
-| P1563 | Make a key; then its Permissions tab | "Narrow what this key can do · All its role allows" folded; open when narrowed, levels coloured |
+| P1563 | Make a key; then its Permissions tab | "Narrow what this key can do · All its role allows" folded; open when narrowed, levels coloured; two even columns on a computer |
 | P1574 | A key used from Claude or ChatGPT; its page, Limits card | Model (as the AI said) and Tools used, such as read, find_contacts |
 | P1575 | Ask Claude to add a CRM field or pipeline | It waits under Approvals; find_contacts and log_crm_activity work at once |
 | P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |

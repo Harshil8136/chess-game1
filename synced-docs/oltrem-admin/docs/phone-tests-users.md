@@ -298,3 +298,4 @@ From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
 | P1601 | A person, Permissions, pick 3, Save | Saved, no error |
 | P1602 | A group, Sections, CRM off; a member | No CRM in sidebar or search |
 | P1603 | That member opens /crm | "CRM is switched off for you" |
+| P1604 | A role you made; tap a module's name, then More | It opens; More sits on the title's line |
