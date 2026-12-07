@@ -21,7 +21,7 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`) and job `crm.purge`; no secret or variable. Without
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`), `crm.case_hours` (`CASE_HOURS`) and `crm.case_targets` (`CASE_PACE`: standard, half, double) and job `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
@@ -48,7 +48,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Contact | Name, email (one a contact), phone, job title, lifecycle stage (`LIFECYCLES`), company, owner; a company whose domain matches the address is linked (never free mail) |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
-| Case | A client's request or problem (phase 4, the Service entry): subject, status (`CASE_STATUSES`), priority, how it came in, company, contact, deal, owner; first answer and solve targets (`CASE_TARGETS`) in business hours (`BUSINESS_HOURS`, the portal zone), `dueAt` the next one; a call, meeting or email logged on it is its first answer; views Open, Late (most overdue first), Solved |
+| Case | A client's request or problem (phase 4, the Service entry): subject, status (`CASE_STATUSES`), priority, how it came in, company, contact, deal, owner; first answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS` by setting, the portal zone; set on create and on a priority change), `dueAt` the next one; a call, meeting or email logged on it is its first answer; views Open, Late (most overdue first), Solved |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,

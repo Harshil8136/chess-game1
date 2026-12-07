@@ -56,3 +56,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1580 | A case, Solve, then Status, On hold | Solved, Reopen shows; then On hold |
 | P1581 | Sales, Team, with work owned by someone without CRM access | Their name and a No CRM access pill; numbers open their records |
 | P1582 | CRM, Fields, Contacts; then a contact with a case | Built-in fields as rows tagged Built in; the case in its panel has no Unlink |
+| P1583 | Settings, Company: Business hours for cases Every day, Case targets Faster; add an urgent case | Answer by 30 minutes after it came in, solve by 2 hours |
