@@ -35,7 +35,7 @@ Limits are `LIMITS` in `src/timeclock.ts`.
 
 One open stretch a person, refused by the clock-in statement and a unique index (`KIT-E-3501`);
 clocking out when not in is `KIT-E-3502`. A manager types a day and two times (an end before the
-start is the next day, so under 24 hours); it must have ended and not overlap the person's others
+start is the next day, so under 24 hours; the same time twice is refused); it must have ended and not overlap the person's others
 (`KIT-E-3504`). Nobody adds or fixes their own while someone else manages the place (`KIT-E-3503`);
 an Owner or the Vendor may when nobody else who is on manages it (`self: true` in the audit; at most
 ten possible managers checked, from compiled access).

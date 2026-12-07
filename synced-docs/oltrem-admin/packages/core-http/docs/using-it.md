@@ -71,7 +71,7 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 (`src/edge.ts`) keeps one custom rule, `oltrem_keys`, in the portal's zone blocking up to 40 keys'
 calls before the Worker runs; the zone is oltrem_meta `edge`, written by the fleet.
 
-**The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in. Tools
+**The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in; a body past `JSON_BODY_MAX` or `JSON_DEPTH_MAX` is 413 before the key is read. Tools
 `guide` (module `ai`, also as resources and prompts), `list_endpoints`, `read`, `change` (Edit or
 Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message),
 and each guide action the key may call, as a tool. A `body: 'bytes'` change is listed with `file`
