@@ -44,7 +44,8 @@ Each snapshot carries a short hash of the settings its Worker defines, their def
 client file, so after a deploy that changes them the first read rebuilds from D1. A failed read
 keeps the last good copy and reports one event; with none, `ensure` throws (R-10).
 A save writes the row, its history row and the version bump in one transaction, rebuilds the
-snapshot, writes KV once and updates the saving instance; `ensureVersion` lets a request carrying a
+snapshot, writes KV once and updates the saving instance (a read from D1 that started before it
+and ends after is dropped, never installed over it); `ensureVersion` lets a request carrying a
 newer version catch up from D1.
 
 ## Using it
