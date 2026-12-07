@@ -146,6 +146,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0138_crm_common_fields.sql` | `@oltrem/crm` |
 | `0139_crm_owners.sql` | `@oltrem/crm` |
 | `0140_crm_scale.sql` | `@oltrem/crm` |
+| `0141_assets_by_name.sql` | `@oltrem/assets` |
+| `0142_announcements_recent.sql` | `@oltrem/announcements` |
+| `0143_connect_links_recent.sql` | `@oltrem/connect` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` |
