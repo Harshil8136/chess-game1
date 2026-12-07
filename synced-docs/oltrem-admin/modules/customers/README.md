@@ -8,7 +8,7 @@ Every step is audited.
 
 The account page shows a section for each module that declares a customer part, read for the
 address the customer proved: forms (their messages and replies), files shared with them, quotes
-(accepted there) and invoices.
+(accepted there), invoices, and the CRM's cases ("Your requests": subject, date, where it stands).
 
 ## Contents
 

@@ -59,3 +59,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1583 | Settings, Company: Business hours for cases Every day, Case targets Faster; add an urgent case | Answer by 30 minutes after it came in, solve by 2 hours |
 | P1584 | Settings, Company, Website form answers: open a case; send the website form | A new case from the form, with the person and their company, due by today or the next working day |
 | P1585 | Sales, Team, a row marked No CRM access, Move their work | Their contacts open, ready to select and reassign |
+| P1586 | Sign in at /account as a client who has a case | "Your requests" lists it: subject, date, and Received, In progress, Waiting on you or Solved |
+| P1587 | Sales, Team | An Open cases column; its count opens that person's open cases |
