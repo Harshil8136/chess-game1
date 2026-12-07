@@ -42,7 +42,7 @@ portal. In the kit's repository: `npm install`, then `npm run dev` from its root
 gets the newest kit.
 
 Without `ACCESS_AUD` the portal shows its own sign-in page, on `localhost` only: type an address to be
-that person; deployed, Access is the door. Each answer then says its D1 queries (`x-oltrem-queries`).
+that person; deployed, Access is the door. Answers say D1 queries, rows (`x-oltrem-queries`, `-rows`).
 
 **Sharing.** `npm run dev -- --share network` opens it to the same Wi-Fi, `--share tunnel` to
 anywhere through a Cloudflare [quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
