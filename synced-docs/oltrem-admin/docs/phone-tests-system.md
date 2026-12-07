@@ -155,7 +155,8 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P814 | Alerts: Mute emails, 7 days | The row says Emails muted; opened, Muted until a week from now; Unmute emails turns it back |
 | P816 | Sign in from another browser, then Alerts | The access alert opens and the person gets the email; no new "Check what you entered" alert |
 | P819 | On a computer, look at the sidebar, then press « and » to fold and open it | It is wide enough that the portal's name, its line and your address read in full, never squeezed; it folds to icons and opens again |
-| P820 | Phone menu, tap your name at the foot | Full-width drawer; the menu shows the full email, Look and colours, every colour dot (wrapping if needed) and all three theme buttons |
+| P820 | Phone menu, tap your name at the foot | Full-width drawer: full email, Look and colours, every colour dot (wrapping) and the three theme buttons |
+| P1598 | Look and colours, dark: Graphite, then Midnight | Grey page, blue button; then navy again |
 | P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon tile and the page over its section; key hints on a computer |
 | P822 | Type set in the pop-up | Pages first, then what the portal finds (Settings, Roles), each with its section's icon; no Search everything row; tap one and the pop-up closes on that page |
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |

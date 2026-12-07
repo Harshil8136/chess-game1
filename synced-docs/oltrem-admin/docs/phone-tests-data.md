@@ -19,7 +19,7 @@ From [record](../archive/records/2026-11-22-supabase-one-click.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P394 | As the Vendor: Settings, System, "Sign-in service for Slack, Discord, Google and Supabase" (now "…, Supabase and Airtable") set to the relay; then as an Owner: Work, Data, Connect a database, the Supabase card | "Sign in with Supabase" above the steps and the key form |
+| P394 | Vendor: Settings, System, the sign-in service (Slack, Discord, Google, Supabase, Airtable) set to the relay; then Owner: Data, Connect a database, Supabase | "Sign in with Supabase" above the steps and the key form |
 | P395 | Sign in with Supabase; on Supabase's page, Cancel | Back on Connect Supabase with "Nothing was connected" and "You cancelled on Supabase's page" |
 | P396 | Sign in with Supabase with an account that has two or more projects; Authorize | "Pick a Supabase project", one row a project with its address; Connect on one goes to Supabase again and comes back to the next step |
 | P397 | Sign in with Supabase and Authorize (one project, or after picking); then Cancel; then sign in again and press Connect | "Connect <project>?" with its address and no key shown; Cancel saves nothing (Data lists nothing new); Connect opens the database's page with "Connected" and its tables |

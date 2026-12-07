@@ -55,15 +55,15 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1579 | A case on a phone | Status, priority and time left under its title |
 | P1580 | A case, Solve, then Status, On hold | Solved, Reopen shows; then On hold |
 | P1581 | Sales, Team, with work owned by someone without CRM access | Their name and a No CRM access pill; numbers open their records |
-| P1582 | CRM, Fields, Contacts; then a contact with a case | Built-in fields as rows tagged Built in; the case in its panel has no Unlink |
-| P1583 | Settings, Company: Business hours for cases Every day, Case targets Faster; add an urgent case | Answer by 30 minutes after it came in, solve by 2 hours |
-| P1584 | Settings, Website form answers: open a case; send the form | A case with the person and company, due by the next working day |
+| P1582 | CRM, Fields, Contacts; a contact with a case | Built-in rows tagged Built in; its case has no Unlink |
+| P1583 | Settings, Company: cases hours Every day, targets Faster; add an urgent case | Answer in 30 min, solve in 2 h |
+| P1584 | Settings, Website form answers: open a case; send the form | A case with person and company, due next working day |
 | P1585 | Sales, Team, a row marked No CRM access, Move their work | Their contacts open, ready to select and reassign |
-| P1586 | Sign in at /account as a client who has a case | "Your requests" lists it: subject, date, and Received, In progress, Waiting on you or Solved |
+| P1586 | /account as a client with a case | "Your requests" lists it: subject, date, status |
 | P1587 | Sales, Team | An Open cases column; its count opens that person's open cases |
 | P1588 | Sales, Team on a phone | Each name on its own line, its pills and Move their work underneath |
-| P1589 | Projects, Add a project for a client with a due day past | Late in the list, on the card and under its title; the client's page lists it |
-| P1590 | A project, log two tasks, tick one; then Mark done | Tasks says 1 of 2 done; Done, Reopen shows; it moves to the Done view |
+| P1589 | Projects, add one for a client, due day past | Late in list, card, title; on the client's page |
+| P1590 | A project, two tasks, tick one; Mark done | Tasks 1 of 2 done; Reopen shows; in the Done view |
 | P1591 | A deal, Projects, Add | The deal is filled in; the new project shows on the deal with no Unlink |
 | P1592 | A project, Tasks: add one with a due day, tick it | Listed with its day; ticked, it is struck through and counted |
 | P1593 | Contacts, Mine; then Overdue | Both open at once; Overdue oldest first |
@@ -71,3 +71,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1595 | With Mail, email the inbox from a contact's address; open the contact | Email lists it ("They wrote"); it opens in Mail |
 | P1596 | Answer it from the inbox, open the contact again | "We wrote", 2 messages; Last contacted is today |
 | P1597 | Sales, Team | An Open projects column; its count opens that person's open projects |
+| P1599 | Contacts, computer | Views, search, tool icons, layouts in one row; Add by the title |
+| P1600 | A new CRM, Contacts | One Set up line: 0 of 4, Next: Add your contacts (5 in all), Add, Import |
