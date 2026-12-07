@@ -31,8 +31,8 @@ Light and dark share names; dark follows `prefers-color-scheme` unless `<html da
 otherwise. Every text-on-colour pair reads at 4.5:1 in both, computed by a test from the OKLCH
 values. Dialogs, popovers and toasts use the top layer; only the frame carries a z-index.
 
-**Motion.** Page to page is one 150 ms fade (the frame's view transition, or `@view-transition`
-without the script); nothing on a page slides or grows in by itself, and there is no
+**Motion.** Page to page swaps at once, with no fade (only the marked tab or section glides);
+nothing on a page slides or grows in by itself, and there is no
 `backdrop-filter`. The marked tab glides on a `ui-mark`; sidebar groups fold through a `0fr` grid
 track; drawers slide; a dialog grows in from 96% and rises 10 px, and leaves the same way; its shade fades both ways (`@starting-style`, `allow-discrete`); folds
 drop in (`ui-unfold`); buttons press to 96%. None of it runs under reduced motion.
