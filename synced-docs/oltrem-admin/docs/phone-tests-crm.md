@@ -54,3 +54,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1578 | Cases, Board, Move to Solved | Leaves Open and Late, shows in Solved |
 | P1579 | A case on a phone | Status, priority and time left under its title |
 | P1580 | A case, Solve, then Status, On hold | Solved, Reopen shows; then On hold |
+| P1581 | Sales, Team, with work owned by someone without CRM access | Their name and a No CRM access pill; numbers open their records |
+| P1582 | CRM, Fields, Contacts; then a contact with a case | Built-in fields as rows tagged Built in; the case in its panel has no Unlink |
