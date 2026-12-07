@@ -76,7 +76,7 @@ or once approved until its first day. Days count in UTC; one asked for today has
 
 Module parts: Needs you (waiting requests and the soonest day), the privacy answer (every request a
 person made), and `store.calendar(env, session, from, to)` (own approved days, `calendar` 200,
-all-day items titled `Time off: <kind>`, for `@oltrem/connect`). Audited, refusals too:
+all-day items titled `Time off: <kind>`, for `@oltrem/connect`) and `store.away(env, tenantId, day)` (who is off that day, for the CRM's shared leads). Audited, refusals too:
 `timeoff.ask`, `.approve`, `.decline`, `.withdraw`; an automation can follow them.
 
 ## Table and errors

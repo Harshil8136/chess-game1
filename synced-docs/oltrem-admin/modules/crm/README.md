@@ -21,12 +21,12 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`) and job `crm.purge`; no secret or variable. Without
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`) and job `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
-and, in `deal` mode, a deal; each only when none is open, owned by the lead owner if they read the CRM. The audit actor is the system.
+and, in `deal` mode, a deal; each only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever reads it with the fewest open leads, skipping anyone off today (`away`, given by the template from time off). The audit actor is the system.
 
 Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin,
@@ -91,6 +91,7 @@ the record, never the note's words.
 | `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
+| `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today; a number opens their list |
 | `/crm/reports` | Pipeline by stage, won/lost by owner (90 days), activities per person (7 days); CSV each |
 | `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
@@ -139,6 +140,7 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0128` | `renews_on` on companies and contacts, indexed |
 | `0137` | Fields: `help`, `in_add`, `removed_at` |
 | `0138` | Ten ready-made details |
+| `0139` | Owner indexes (Team, Unassigned, shared leads) |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
@@ -152,7 +154,8 @@ Not built yet: email sync, pages for a stage's required fields and a lost reason
 | File | Covers |
 |---|---|
 | `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
-| `test/views.test.ts` | Views, filters, the board, bulk changes |
+| `test/views.test.ts` | Views, filters, the board, bulk changes, the new owner told |
+| `test/team.test.ts` | Team counts, shared leads, owner indexes |
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |
 | `test/pages.test.ts` | Every page on the real API |

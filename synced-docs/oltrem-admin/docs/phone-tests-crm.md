@@ -44,3 +44,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1567 | Add a contact, type a company's name; a company's + Add | Matches; Add a new company; filled in |
 | P1568 | Contacts, Board, Move to Talking | Now there |
 | P1569 | Today, Board, a task to Tomorrow | Due then, same hour |
+| P1570 | Sales, Team; tap a person's Leads | Their open leads |
+| P1571 | Deals, More views, Unassigned | Only deals with no owner |
+| P1572 | Leads, Share among the team; send a form | Owner = fewest open leads, not someone off today |
