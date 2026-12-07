@@ -93,7 +93,7 @@ through it.
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number` with `min`, `max`, `unit`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it; read from D1 |
-| `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note` |
+| `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals (`ai: 'ask'`, as do the parts routes) |
 
 `editableBy` is read against the caller's `standing` from the session: the Vendor changes every
 live setting, an Owner `owner` and `admin` ones, others with `settings.manage` the `admin` ones.
