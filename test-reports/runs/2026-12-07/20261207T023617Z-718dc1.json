@@ -1,0 +1,1587 @@
+{
+  "v": 1,
+  "run": "20261207T023617Z-718dc1",
+  "startedAt": "2026-12-07T02:36:27.880Z",
+  "finishedAt": "2026-12-07T04:27:22.655Z",
+  "seconds": 6655,
+  "verdict": "warn",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "a0388e835c0aa93e359d088bd0cd54e2ac873693",
+      "committedAt": "2026-12-07T01:39:52Z",
+      "subject": "Quotes, Invoices and Assets lists read only what they show (round 9 B4)",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 451,
+          "plain": "All 12 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 1 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 54 s |\n| lint | passed | 43 s |\n| typecheck | passed | 242 s |\n| build | passed | 7 s |\n| manifest | passed | 0 s |\n| size | passed | 71 s |\n| tests | passed | 32 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "pass",
+          "seconds": 1158,
+          "plain": "No secret in any commit, no package with a known hole, no risky code pattern.",
+          "detail": "No secret in any commit, no package with a known hole, no risky code pattern.",
+          "findings": []
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "pass",
+          "seconds": 27,
+          "plain": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "detail": "All 671 routes and 14 hooks refuse what they should and survive hostile input.",
+          "findings": []
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 1419,
+          "plain": "345,817 calls with 1383 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "345,817 calls with 1383 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages open on a phone and a computer with no accessibility problem, no error and nothing wider than the screen.",
+          "detail": "25 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 3, computer 4 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nDatabase queries per page, the most first (the free plan allows 50 a request): /notifications 3, / 2, /health 2, /crm/clients 1, /bookings 1, /tasks 1, /records 1, /crm/deals 1, /files 1, /analytics 1.",
+          "findings": []
+        },
+        {
+          "id": "visual",
+          "title": "Visual check",
+          "status": "warn",
+          "seconds": 1136,
+          "plain": "160 pages at two sizes, light and dark: 1 page(s) that did not open, 3 medium and 46 low finding(s) (sideways scroll, cut text, accessibility, small tap targets, machine dates), each counted once.",
+          "detail": "160 pages with local test data, each at 390 and 1440 px in light and dark, pop-ups opened: 883 pictures. Pictures of the pages with a finding and findings.json are in visual/.\n\nTwo parts the capture saw closed in round 9, asked before and after it:\n\n```text\n[code tests] before the capture, as vendor@example.com: GET /automations 200\n[code tests] before the capture, as vendor@example.com: GET /connect 200\n[code tests] before the capture, as vendor@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":false,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":false,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"description\":\"Emails a person when their account signs in from\n[code tests] before the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1796611106\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":null,\"policyVersion\":0,\"vendorAccess\":\"always\",\"owner\":false,\"root\":null,\"parent\":{},\"scopes\":{},\"rank\":{},\"refreshAt\":null,\"compiledAt\":\"2026-12-07T02:36:53.890Z\",\"hash\":\"sha256-7ELYvMXNh7XXhSt+/cBtdKLFn6USJ2d+LPjUo4cFDH4=\"},\"signedInAt\":\"2026-12-07T02:38:26.000Z\",\"fresh\":true,\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"keys\":true}}\n[code tests] before the capture, as owner@example.com: GET /automations 200\n[code tests] before the capture, as owner@example.com: GET /connect 200\n[code tests] before the capture, as owner@example.com: GET /api/settings/parts 403 {\"type\":\"/docs/errors#kit-e-2005\",\"title\":\"No account here\",\"status\":403,\"detail\":\"no active account for owner@example.com\",\"code\":\"KIT-E-2005\",\"action\":\"Ask an Owner of this portal to add you, or to switch your account back on.\",\"requestId\":\"9ef24f19-4899-4377-9373-53963fc06490\",\"instance\":\"/api/settings/parts\"}\n[code tests] before the capture, as owner@example.com: GET /api/iam/me 403 {\"type\":\"/docs/errors#kit-e-2005\",\"title\":\"No account here\",\"status\":403,\"detail\":\"no active account for owner@example.com\",\"code\":\"KIT-E-2005\",\"action\":\"Ask an Owner of this portal to add you, or to switch your account back on.\",\"requestId\":\"77324a6a-f9bb-4f7e-8b5d-909b68008fdf\",\"instance\":\"/api/iam/me\"}\n[code tests] after the capture, as vendor@example.com: GET /automations 200\n[code tests] after the capture, as vendor@example.com: GET /connect 200\n[code tests] after the capture, as vendor@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":false,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":false,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"description\":\"Emails a person when their account signs in from\n[code tests] after the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1796612219\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":\"7123a5dc-9be5-4a7c-beac-491ff11f958f\",\"policyVersion\":1,\"vendorAccess\":\"always\",\"owner\":false,\"root\":\"63e10220-f925-4555-be2e-b33ba62a8d8e\",\"parent\":{\"63e10220-f925-4555-be2e-b33ba62a8d8e\":null},\"scopes\":{},\"rank\":{},\"refreshAt\":null,\"compiledAt\":\"2026-12-07T02:38:27.031Z\",\"hash\":\"sha256-JdfQXjfL17FLCc1TCq+aNoJeDyEizXHctU5LAaEto4M=\"},\"signedInAt\":\"2026-12-07T02:56:59.000Z\",\"fresh\":true,\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"keys\":true}}\n[code tests] after the capture, as owner@example.com: GET /automations 200\n[code tests] after the capture, as owner@example.com: GET /connect 200\n[code tests] after the capture, as owner@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":false,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":false,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"description\":\"Emails a person when their account signs in from\n[code tests] after the capture, as owner@example.com: GET /api/iam/me 200 {\"principalId\":\"c21b9f13-a4f2-4bc0-b758-28b3a683976f\",\"email\":\"owner@example.com\",\"deviceId\":\"1796612219\",\"access\":{\"v\":1,\"principalId\":\"c21b9f13-a4f2-4bc0-b758-28b3a683976f\",\"kind\":\"person\",\"tenantId\":\"7123a5dc-9be5-4a7c-beac-491ff11f958f\",\"policyVersion\":1,\"vendorAccess\":\"always\",\"owner\":true,\"root\":\"63e10220-f925-4555-be2e-b33ba62a8d8e\",\"parent\":{\"63e10220-f925-4555-be2e-b33ba62a8d8e\":null},\"scopes\":{\"63e10220-f925-4555-be2e-b33ba62a8d8e\":{\"allow\":{\"alerts\":\"0x7\",\"analytics\":\"0x1\",\"announcements\":\"0x3\",\"approvals\":\"0x3\",\"assets\":\"0x3\",\"audit\":\"0x3\",\"automations\":\"0x3\",\"backup\":\"0x3\",\"bookings\":\"0x3\",\"campaigns\":\"0x1f\",\"connect\":\"0x7\",\"crm\":\"0x1ff\",\"customers\":\"0x7\",\"data\":\"0x7f\",\"developer\":\"0x3\",\"email\":\"0xfff\",\"expenses\":\"0x3\",\"files\":\"0x3f\",\"forms\":\"0xf\",\"github\":\"0x1\",\"health\":\"0x1\",\"iam\":\"0x17f\",\"invoices\":\"0x3\",\"jobs\":\"0x7\",\"privacy\":\"0x3\",\"providers\":\"0x3\",\"quotes\":\"0x3\",\"records\":\"0xf\",\"settings\":\"0x7\",\"shifts\":\"0x3\",\"tasks\":\"0x3\",\"timeclock\":\"0x3\",\"timeoff\":\"0x3\",\"users\":\"0x3\"},\"deny\":{}}},\"rank\":{\"63e10220-f925-4555-be2e-b33ba62a8d8e\":0},\"refreshAt\":null,\"compiledAt\":\"2026-12-07T02:38:27.164Z\",\"hash\":\"sha256-KuvJzWQcAi6o2ZEF4zsdBRxqbXFWzjcY/9Ru62J+Hxg=\"},\"signedInAt\":\"2026-12-07T02:56:59.000Z\",\"fresh\":true,\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"keys\":true}}\n[code tests] parts switched on or off so far in this run (audit settings.parts): 0\n[code tests] audit rows the capture made, by action, person and outcome: 55\n  12 × crm.contact-create by owner@example.com (ok)\n  6 × crm.deal-create by owner@example.com (ok)\n  6 × tasks.create by owner@example.com (ok)\n  4 × crm.company-create by owner@example.com (ok)\n  4 × customers.add by owner@example.com (ok)\n  3 × invoices.create by owner@example.com (ok)\n  2 × audit.read by owner@example.com (ok)\n  2 × crm.activity-create by owner@example.com (ok)\n  2 × iam.sign-in by owner@example.com (ok)\n  2 × iam.sign-in-moved by owner@example.com (ok)\n  2 × invoices.send by owner@example.com (ok)\n  2 × quotes.create by owner@example.com (ok)\n  1 × announcements.post by owner@example.com (ok)\n  1 × crm.pipeline-create by owner@example.com (ok)\n  1 × iam.invite-accept by owner@example.com (ok)\n  1 × iam.sign-in by vendor@example.com (ok)\n  1 × iam.sign-in-moved by vendor@example.com (ok)\n  1 × iam.tenant-create by vendor@example.com (ok)\n  1 × invoices.pay by owner@example.com (ok)\n  1 × tasks.done by owner@example.com (ok)\n```\n\n| Severity | Kind | Where on the page | What | Pages |\n| --- | --- | --- | --- | --- |\n| high | page-failed |  | 404 | /automations (390-light, 390-dark, 1440-light, 1440-dark), /campaigns (390-light, 390-dark, 1440-light, 1440-dark), /connect (390-light, 390-dark, 1440-light, 1 |\n| medium | axe:nested-interactive | summary[title=\"Change email\"] | 1x Interactive controls must not be nested | /crm/contacts/9d1c3b91-2ec4-4db8-967f-ef100ab03f1c (1440-light, 1440-dark), /crm/contacts/f4eece5a-0427-4bec-a525-677764e131da (1440-light, 1440-dark) |\n| medium | axe:target-size | summary[title=\"Change email\"] | 2x All touch targets must be 24px large, or leave sufficient space | /crm/contacts/9d1c3b91-2ec4-4db8-967f-ef100ab03f1c (1440-light, 1440-dark), /crm/contacts/f4eece5a-0427-4bec-a525-677764e131da (1440-light, 1440-dark) |\n| medium | axe:nested-interactive | summary[title=\"Change company\"] | 1x Interactive controls must not be nested | /crm/deals/998c737d-f858-4780-b8cd-0c19e90fb549 (1440-light, 1440-dark) |\n| low | tap-target-small | input.checkbox.checkbox-primary \"\" | 99 under 32 px; first 20x20 | 36 places (/access/roles/new (390-light, 390-dark), /announcements (390-light dialog announcement-post), /announcements?view=past (390-light dialog announcement |\n| low | tap-target-small | summary.w-fit.cursor-pointer \"Show all fields\" | 1 under 32 px; first 111x20 | 16 places (/crm/companies (390-light dialog crm-add-companies), /crm/companies?view=clients (390-light dialog crm-add-companies), /crm/companies?view=leads (390 |\n| low | tap-target-small | a \"Owed to you\" | 6 under 32 px; first 78x16 | 7 places (/invoices (390-light, 390-dark), /invoices?view=all (390-light, 390-dark), /invoices?view=draft (390-light, 390-dark), …) |\n| low | tap-target-small | a \"Email services\" | 3 under 32 px; first 114x21 | 5 places (/providers/add/mailtrap (390-light), /providers/add/postmark (390-light), /providers/add/resend (390-dark), …) |\n| low | tap-target-small | input.toggle.toggle-primary \"\" | 16 under 32 px; first 40x24 | /providers (390-light, 390-dark), /settings/section/integrations (390-light, 390-dark), /settings/section/system (390-light, 390-dark), /settings/section/users- |\n| low | tap-target-small | button \"The 30 days before 0\" | 1 under 32 px; first 141x18 | /analytics?tab=customers (390-light, 390-dark), /analytics?tab=money (390-light, 390-dark), /analytics?tab=work (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"1: Garden room design\" | 1 under 32 px; first 150x17 | /quotes (390-light, 390-dark), /quotes?view=all (390-light, 390-dark), /quotes?view=draft (390-light, 390-dark) |\n| low | tap-target-small | summary.cursor-pointer.text-fg-muted \"Add a note\" | 1 under 32 px; first 324x20 | /timeclock (390-light, 390-dark), /timeclock?view=mine (390-light, 390-dark), /timeclock?view=team (390-light, 390-dark) |\n| low | tap-target-small | a.underline \"Compose one\" | 1 under 32 px; first 105x20 | /email/drafts (390-light, 390-dark), /email/sent (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"Hannah Whitfield\" | 2 under 32 px; first 298x20 | /invoices/e975d12f-834e-471e-93f1-076ff7dc25eb (390-light, 390-dark), /quotes/125206f9-a92b-4074-93a6-be897cd0c996 (390-light, 390-dark) |\n| low | tap-target-small | button.ui-side-group \"Customers\" | 5 under 32 px; first 248x28 | / (390-light dialog portal-menu) |\n| low | tap-target-small | a.ui-afacts-all \"Show all owner did\" | 286 under 32 px; first 48x15 | /access/mine (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.text-primary \"Edit notification settings\" | 7 under 32 px; first 358x24 | /alerts (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"Office closed on Monday\" | 1 under 32 px; first 167x17 | /announcements (390-light, 390-dark) |\n| low | tap-target-small | a \"Sun, 8 Nov 2026: 0 succeeded, 0 refused,\" | 321 under 32 px; first 12x56 | /audit (390-light, 390-dark) |\n| low | tap-target-small | input#part-database.checkbox.checkbox-primary \"Copy the database\" | 4 under 32 px; first 24x24 | /backup (390-light, 390-dark) |\n| low | tap-target-small | a \"Client companies\" | 6 under 32 px; first 108x16 | /crm/clients (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Hannah Whitfield\" | 3 under 32 px; first 115x17 | /customers (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Quote 1: Garden room design\" | 2 under 32 px; first 194x20 | /customers/2eae09af-843f-4f44-b281-927769a5a5da (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\" | 1 under 32 px; first 202x20 | /customers/e12fdc96-affc-482f-9806-0a09ecbc7488 (390-light, 390-dark) |\n| low | tap-target-small | a.ui-tcard-title.ui-tcard-go \"Airtable\" | 5 under 32 px; first 264x22 | /data/connect (390-light) |\n| low | tap-target-small | a \"Data\" | 6 under 32 px; first 49x21 | /data/connect (390-dark) |\n| low | tap-target-small | a \"Sending now\" | 1 under 32 px; first 81x16 | /email (390-light) |\n| low | content-starts-low | h1 \"Email : Delivery log\" | 480px from the top | /email (390-light, 390-dark) |\n| low | tap-target-small | a \"Everything 0\" | 5 under 32 px; first 107x30 | /email (390-dark) |\n| low | tap-target-small | button.ui-info \"About Sender address\" | 4 under 32 px; first 22x22 | /email/connect (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Drafts\" | 435px from the top | /email/drafts (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Sent\" | 435px from the top | /email/sent (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Templates\" | 462px from the top | /email/templates (390-light, 390-dark) |\n| low | tap-target-small | a.ui-mail-back \"Back\" | 1 under 32 px; first 16x40 | /email/write (390-light, 390-dark) |\n| low | content-starts-low | h1 \"Email : Compose\" | 429px from the top | /email/write (390-light, 390-dark) |\n| low | tap-target-small | a \"Checks\" | 4 under 32 px; first 47x16 | /health (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"José Núñez\" | 1 under 32 px; first 298x20 | /invoices/138efaee-6e1c-427d-bfc1-f890492dfc3f (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.text-primary \"Create a restricted key\" | 2 under 32 px; first 152x17 | /invoices/payments (390-light, 390-dark) |\n| low | tap-target-small | input.mt-0.5.size-4 \"\" | 2 under 32 px; first 16x16 | /people/invite (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Brevo API keys\" | 2 under 32 px; first 99x17 | /providers/add/brevo (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Mailjet’s SPF and DKIM guide\" | 1 under 32 px; first 193x17 | /providers/add/mailjet (390-light, 390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Mailtrap API tokens\" | 2 under 32 px; first 128x17 | /providers/add/mailtrap (390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Postmark servers\" | 3 under 32 px; first 116x17 | /providers/add/postmark (390-dark) |\n| low | tap-target-small | a.text-primary.underline \"Resend API keys\" | 2 under 32 px; first 110x17 | /providers/add/resend (390-light) |\n| low | tap-target-small | a.text-primary.underline \"SendGrid API keys\" | 1 under 32 px; first 123x17 | /providers/add/sendgrid (390-light) |\n| low | tap-target-small | a.text-primary.underline \"AWS IAM\" | 1 under 32 px; first 62x17 | /providers/add/ses (390-light, 390-dark) |\n| low | tap-target-small | a \"Changed\" | 2 under 32 px; first 56x16 | /settings (390-light, 390-dark) |\n| low | tap-target-small | input#setting-invoices-reminders.toggle.toggle-primary \"Remind customers to pay\" | 1 under 32 px; first 40x24 | /settings/section/sales (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.break-words \"Update the price list\" | 1 under 32 px; first 134x17 | /tasks?view=done (390-light, 390-dark) |\n| low | tap-target-small | a \"Tasks\" | 1 under 32 px; first 57x21 | /tasks/16bd83d7-d806-4fc3-b08a-cdd65adf2dc2 (390-dark) |",
+          "findings": [
+            {
+              "kind": "visual-page-failed",
+              "severity": "high",
+              "id": "page-failed ",
+              "what": "page-failed: 404",
+              "where": [
+                "/automations (390-light, 390-dark, 1440-light, 1440-dark)",
+                "/campaigns (390-light, 390-dark, 1440-light, 1440-dark)",
+                "/connect (390-light, 390-dark, 1440-light, 1440-dark)",
+                "/settings/section/campaigns (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-nested-interactive",
+              "severity": "medium",
+              "id": "axe:nested-interactive summary[title=\"Change email\"]",
+              "what": "axe:nested-interactive summary[title=\"Change email\"]: 1x Interactive controls must not be nested",
+              "where": [
+                "/crm/contacts/9d1c3b91-2ec4-4db8-967f-ef100ab03f1c (1440-light, 1440-dark)",
+                "/crm/contacts/f4eece5a-0427-4bec-a525-677764e131da (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-target-size",
+              "severity": "medium",
+              "id": "axe:target-size summary[title=\"Change email\"]",
+              "what": "axe:target-size summary[title=\"Change email\"]: 2x All touch targets must be 24px large, or leave sufficient space",
+              "where": [
+                "/crm/contacts/9d1c3b91-2ec4-4db8-967f-ef100ab03f1c (1440-light, 1440-dark)",
+                "/crm/contacts/f4eece5a-0427-4bec-a525-677764e131da (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-nested-interactive",
+              "severity": "medium",
+              "id": "axe:nested-interactive summary[title=\"Change company\"]",
+              "what": "axe:nested-interactive summary[title=\"Change company\"]: 1x Interactive controls must not be nested",
+              "where": [
+                "/crm/deals/998c737d-f858-4780-b8cd-0c19e90fb549 (1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-small input.checkbox.checkbox-primary \"\": 99 under 32 px; first 20x20",
+              "where": [
+                "/access/roles/new (390-light, 390-dark)",
+                "/announcements (390-light dialog announcement-post)",
+                "/announcements?view=past (390-light dialog announcement-post)",
+                "/crm/companies (390-light, 390-dark)",
+                "/crm/companies (390-light dialog crm-columns)",
+                "/crm/companies?view=clients (390-light, 390-dark)",
+                "/crm/companies?view=clients (390-light dialog crm-columns)",
+                "/crm/companies?view=leads (390-light, 390-dark)",
+                "/crm/companies?view=leads (390-light dialog crm-columns)",
+                "/crm/companies?view=mine (390-light dialog crm-columns)",
+                "/crm/companies?view=overdue (390-light dialog crm-columns)",
+                "/crm/companies?view=renewing (390-light dialog crm-columns)",
+                "/crm/companies/aa52c953-98a1-4ab4-98d4-545f523c040c (390-light, 390-dark)",
+                "/crm/companies/f65b82a3-ca92-4c3d-bfc2-4b10062ce6ae (390-light, 390-dark)",
+                "/crm/contacts (390-light, 390-dark)",
+                "/crm/contacts (390-light dialog crm-columns)",
+                "/crm/contacts?view=clients (390-light, 390-dark)",
+                "/crm/contacts?view=clients (390-light dialog crm-columns)",
+                "/crm/contacts?view=leads (390-light, 390-dark)",
+                "/crm/contacts?view=leads (390-light dialog crm-columns)",
+                "/crm/contacts?view=mine (390-light dialog crm-columns)",
+                "/crm/contacts?view=overdue (390-light dialog crm-columns)",
+                "/crm/contacts/9d1c3b91-2ec4-4db8-967f-ef100ab03f1c (390-light, 390-dark)",
+                "/crm/contacts/f4eece5a-0427-4bec-a525-677764e131da (390-light, 390-dark)",
+                "/crm/deals (390-light, 390-dark)",
+                "/crm/deals (390-light dialog crm-columns)",
+                "/crm/deals?view=mine (390-light dialog crm-columns)",
+                "/crm/deals?view=open (390-light, 390-dark)",
+                "/crm/deals?view=open (390-light dialog crm-columns)",
+                "/crm/deals?view=overdue (390-light dialog crm-columns)",
+                "/crm/deals?view=stalled (390-light dialog crm-columns)",
+                "/crm/deals/998c737d-f858-4780-b8cd-0c19e90fb549 (390-light, 390-dark)",
+                "/crm/deals/b0fd5091-0e2f-434f-ab4f-03f5a8f3251a (390-light, 390-dark)",
+                "/customers (390-light dialog customer-add)",
+                "/tasks (390-light, 390-dark)",
+                "/tasks?view=open (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small summary.w-fit.cursor-pointer \"Show all fields\"",
+              "what": "tap-target-small summary.w-fit.cursor-pointer \"Show all fields\": 1 under 32 px; first 111x20",
+              "where": [
+                "/crm/companies (390-light dialog crm-add-companies)",
+                "/crm/companies?view=clients (390-light dialog crm-add-companies)",
+                "/crm/companies?view=leads (390-light dialog crm-add-companies)",
+                "/crm/companies?view=mine (390-light dialog crm-add-companies)",
+                "/crm/companies?view=overdue (390-light dialog crm-add-companies)",
+                "/crm/companies?view=renewing (390-light dialog crm-add-companies)",
+                "/crm/contacts (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=clients (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=leads (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=mine (390-light dialog crm-add-contacts)",
+                "/crm/contacts?view=overdue (390-light dialog crm-add-contacts)",
+                "/crm/deals (390-light dialog crm-add-deals)",
+                "/crm/deals?view=mine (390-light dialog crm-add-deals)",
+                "/crm/deals?view=open (390-light dialog crm-add-deals)",
+                "/crm/deals?view=overdue (390-light dialog crm-add-deals)",
+                "/crm/deals?view=stalled (390-light dialog crm-add-deals)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Owed to you\"",
+              "what": "tap-target-small a \"Owed to you\": 6 under 32 px; first 78x16",
+              "where": [
+                "/invoices (390-light, 390-dark)",
+                "/invoices?view=all (390-light, 390-dark)",
+                "/invoices?view=draft (390-light, 390-dark)",
+                "/invoices?view=overdue (390-light, 390-dark)",
+                "/invoices?view=paid (390-light, 390-dark)",
+                "/invoices?view=sent (390-light, 390-dark)",
+                "/invoices?view=void (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Email services\"",
+              "what": "tap-target-small a \"Email services\": 3 under 32 px; first 114x21",
+              "where": [
+                "/providers/add/mailtrap (390-light)",
+                "/providers/add/postmark (390-light)",
+                "/providers/add/resend (390-dark)",
+                "/providers/add/sendgrid (390-dark)",
+                "/providers/add/smtp-generic (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.toggle.toggle-primary \"\"",
+              "what": "tap-target-small input.toggle.toggle-primary \"\": 16 under 32 px; first 40x24",
+              "where": [
+                "/providers (390-light, 390-dark)",
+                "/settings/section/integrations (390-light, 390-dark)",
+                "/settings/section/system (390-light, 390-dark)",
+                "/settings/section/users-and-access (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button \"The 30 days before\n0\"",
+              "what": "tap-target-small button \"The 30 days before\n0\": 1 under 32 px; first 141x18",
+              "where": [
+                "/analytics?tab=customers (390-light, 390-dark)",
+                "/analytics?tab=money (390-light, 390-dark)",
+                "/analytics?tab=work (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"1: Garden room design\"",
+              "what": "tap-target-small a.font-medium.break-words \"1: Garden room design\": 1 under 32 px; first 150x17",
+              "where": [
+                "/quotes (390-light, 390-dark)",
+                "/quotes?view=all (390-light, 390-dark)",
+                "/quotes?view=draft (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small summary.cursor-pointer.text-fg-muted \"Add a note\"",
+              "what": "tap-target-small summary.cursor-pointer.text-fg-muted \"Add a note\": 1 under 32 px; first 324x20",
+              "where": [
+                "/timeclock (390-light, 390-dark)",
+                "/timeclock?view=mine (390-light, 390-dark)",
+                "/timeclock?view=team (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.underline \"Compose one\"",
+              "what": "tap-target-small a.underline \"Compose one\": 1 under 32 px; first 105x20",
+              "where": [
+                "/email/drafts (390-light, 390-dark)",
+                "/email/sent (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Hannah Whitfield\"",
+              "what": "tap-target-small a.font-medium.break-words \"Hannah Whitfield\": 2 under 32 px; first 298x20",
+              "where": [
+                "/invoices/e975d12f-834e-471e-93f1-076ff7dc25eb (390-light, 390-dark)",
+                "/quotes/125206f9-a92b-4074-93a6-be897cd0c996 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-side-group \"Customers\"",
+              "what": "tap-target-small button.ui-side-group \"Customers\": 5 under 32 px; first 248x28",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-afacts-all \"Show all owner did\"",
+              "what": "tap-target-small a.ui-afacts-all \"Show all owner did\": 286 under 32 px; first 48x15",
+              "where": [
+                "/access/mine (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.text-primary \"Edit notification settings\"",
+              "what": "tap-target-small a.font-medium.text-primary \"Edit notification settings\": 7 under 32 px; first 358x24",
+              "where": [
+                "/alerts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Office closed on Monday\"",
+              "what": "tap-target-small a.font-medium.break-words \"Office closed on Monday\": 1 under 32 px; first 167x17",
+              "where": [
+                "/announcements (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Sun, 8 Nov 2026: 0 succeeded, 0 refused,\"",
+              "what": "tap-target-small a \"Sun, 8 Nov 2026: 0 succeeded, 0 refused,\": 321 under 32 px; first 12x56",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#part-database.checkbox.checkbox-primary \"Copy the database\"",
+              "what": "tap-target-small input#part-database.checkbox.checkbox-primary \"Copy the database\": 4 under 32 px; first 24x24",
+              "where": [
+                "/backup (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Client companies\"",
+              "what": "tap-target-small a \"Client companies\": 6 under 32 px; first 108x16",
+              "where": [
+                "/crm/clients (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Hannah Whitfield\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Hannah Whitfield\": 3 under 32 px; first 115x17",
+              "where": [
+                "/customers (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Quote 1: Garden room design\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Quote 1: Garden room design\": 2 under 32 px; first 194x20",
+              "where": [
+                "/customers/2eae09af-843f-4f44-b281-927769a5a5da (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\"",
+              "what": "tap-target-small a.font-medium.wrap-anywhere \"Invoice 3: Logo and stationery\": 1 under 32 px; first 202x20",
+              "where": [
+                "/customers/e12fdc96-affc-482f-9806-0a09ecbc7488 (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-tcard-title.ui-tcard-go \"Airtable\"",
+              "what": "tap-target-small a.ui-tcard-title.ui-tcard-go \"Airtable\": 5 under 32 px; first 264x22",
+              "where": [
+                "/data/connect (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Data\"",
+              "what": "tap-target-small a \"Data\": 6 under 32 px; first 49x21",
+              "where": [
+                "/data/connect (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Sending now\"",
+              "what": "tap-target-small a \"Sending now\": 1 under 32 px; first 81x16",
+              "where": [
+                "/email (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Delivery log\"",
+              "what": "content-starts-low h1 \"Email\n: Delivery log\": 480px from the top",
+              "where": [
+                "/email (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Everything\n0\"",
+              "what": "tap-target-small a \"Everything\n0\": 5 under 32 px; first 107x30",
+              "where": [
+                "/email (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-info \"About Sender address\"",
+              "what": "tap-target-small button.ui-info \"About Sender address\": 4 under 32 px; first 22x22",
+              "where": [
+                "/email/connect (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Drafts\"",
+              "what": "content-starts-low h1 \"Email\n: Drafts\": 435px from the top",
+              "where": [
+                "/email/drafts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Sent\"",
+              "what": "content-starts-low h1 \"Email\n: Sent\": 435px from the top",
+              "where": [
+                "/email/sent (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Templates\"",
+              "what": "content-starts-low h1 \"Email\n: Templates\": 462px from the top",
+              "where": [
+                "/email/templates (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-mail-back \"Back\"",
+              "what": "tap-target-small a.ui-mail-back \"Back\": 1 under 32 px; first 16x40",
+              "where": [
+                "/email/write (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-content-starts-low",
+              "severity": "low",
+              "id": "content-starts-low h1 \"Email\n: Compose\"",
+              "what": "content-starts-low h1 \"Email\n: Compose\": 429px from the top",
+              "where": [
+                "/email/write (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Checks\"",
+              "what": "tap-target-small a \"Checks\": 4 under 32 px; first 47x16",
+              "where": [
+                "/health (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"José Núñez\"",
+              "what": "tap-target-small a.font-medium.break-words \"José Núñez\": 1 under 32 px; first 298x20",
+              "where": [
+                "/invoices/138efaee-6e1c-427d-bfc1-f890492dfc3f (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.text-primary \"Create a restricted key\"",
+              "what": "tap-target-small a.font-medium.text-primary \"Create a restricted key\": 2 under 32 px; first 152x17",
+              "where": [
+                "/invoices/payments (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input.mt-0.5.size-4 \"\"",
+              "what": "tap-target-small input.mt-0.5.size-4 \"\": 2 under 32 px; first 16x16",
+              "where": [
+                "/people/invite (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Brevo API keys\"",
+              "what": "tap-target-small a.text-primary.underline \"Brevo API keys\": 2 under 32 px; first 99x17",
+              "where": [
+                "/providers/add/brevo (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Mailjet’s SPF and DKIM guide\"",
+              "what": "tap-target-small a.text-primary.underline \"Mailjet’s SPF and DKIM guide\": 1 under 32 px; first 193x17",
+              "where": [
+                "/providers/add/mailjet (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Mailtrap API tokens\"",
+              "what": "tap-target-small a.text-primary.underline \"Mailtrap API tokens\": 2 under 32 px; first 128x17",
+              "where": [
+                "/providers/add/mailtrap (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Postmark servers\"",
+              "what": "tap-target-small a.text-primary.underline \"Postmark servers\": 3 under 32 px; first 116x17",
+              "where": [
+                "/providers/add/postmark (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"Resend API keys\"",
+              "what": "tap-target-small a.text-primary.underline \"Resend API keys\": 2 under 32 px; first 110x17",
+              "where": [
+                "/providers/add/resend (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"SendGrid API keys\"",
+              "what": "tap-target-small a.text-primary.underline \"SendGrid API keys\": 1 under 32 px; first 123x17",
+              "where": [
+                "/providers/add/sendgrid (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.text-primary.underline \"AWS IAM\"",
+              "what": "tap-target-small a.text-primary.underline \"AWS IAM\": 1 under 32 px; first 62x17",
+              "where": [
+                "/providers/add/ses (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Changed\"",
+              "what": "tap-target-small a \"Changed\": 2 under 32 px; first 56x16",
+              "where": [
+                "/settings (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small input#setting-invoices-reminders.toggle.toggle-primary \"Remind customers to pay\"",
+              "what": "tap-target-small input#setting-invoices-reminders.toggle.toggle-primary \"Remind customers to pay\": 1 under 32 px; first 40x24",
+              "where": [
+                "/settings/section/sales (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.break-words \"Update the price list\"",
+              "what": "tap-target-small a.font-medium.break-words \"Update the price list\": 1 under 32 px; first 134x17",
+              "where": [
+                "/tasks?view=done (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Tasks\"",
+              "what": "tap-target-small a \"Tasks\": 1 under 32 px; first 57x21",
+              "where": [
+                "/tasks/16bd83d7-d806-4fc3-b08a-cdd65adf2dc2 (390-dark)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "browser",
+          "title": "Browser security",
+          "status": "pass",
+          "seconds": 49,
+          "plain": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "detail": "All 25 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "warn",
+          "seconds": 0,
+          "plain": "Look at: 1 medium, 91 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 1 medium, 91 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 46,
+          "plain": "Every page under 10 ms, none slower since last night. Costliest: /settings 9.3 ms, /providers 8.7 ms, /audit 8.5 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /settings | 9.3 | 8.4 | near |\n| /providers | 8.7 | 8.7 | near |\n| /audit | 8.5 | 8.4 | near |\n| /notifications | 7.8 | 7.2 | near |\n| /email | 7.1 | 6.5 | near |\n| /health | 7.0 | 6.1 | ✅ |\n| /backup | 5.8 | 5.6 | ✅ |\n| /access | 5.0 | 5.5 | ✅ |\n| / | 5.0 | 6.2 | ✅ |\n| /github | 5.0 | 5.5 | ✅ |\n| /alerts | 4.9 | 5.8 | ✅ |\n| /customers | 4.9 | 5.0 | ✅ |\n| /people | 4.9 | 4.9 | ✅ |\n| /campaigns | 4.8 | 4.9 | ✅ |\n| /connect | 4.7 | 4.6 | ✅ |\n| /developer | 4.6 | 4.3 | ✅ |\n| /quotes | 4.5 | 5.5 | ✅ |\n| /announcements | 4.4 | 4.3 | ✅ |\n| /bookings | 4.3 | 4.7 | ✅ |\n| /look | 4.2 | 4.8 | ✅ |\n| /automations | 4.2 | 4.2 | ✅ |\n| /expenses | 4.2 | 4.2 | ✅ |\n| /data | 4.2 | 3.6 | ✅ |\n| /analytics | 4.2 | 4.5 | ✅ |\n| /timeoff | 4.2 | 4.4 | ✅ |\n| /assets | 3.9 | 4.4 | ✅ |\n| /invoices | 3.9 | 4.6 | ✅ |\n| /approvals | 3.8 | 4.5 | ✅ |\n| /privacy | 3.8 | 3.7 | ✅ |\n| /timeclock | 3.7 | 4.4 | ✅ |\n| /shifts | 3.6 | 4.3 | ✅ |\n| /tasks | 3.1 | 2.8 | ✅ |\n| /jobs | 2.9 | 4.6 | ✅ |\n| /records | 2.8 | 4.0 | ✅ |\n| /files | 1.5 | 4.4 | ✅ |",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/settings",
+              "ms": 9.3,
+              "median": 10
+            },
+            {
+              "path": "/providers",
+              "ms": 8.7,
+              "median": 12
+            },
+            {
+              "path": "/audit",
+              "ms": 8.5,
+              "median": 9.4
+            },
+            {
+              "path": "/notifications",
+              "ms": 7.8,
+              "median": 8.3
+            },
+            {
+              "path": "/email",
+              "ms": 7.1,
+              "median": 8.8
+            },
+            {
+              "path": "/health",
+              "ms": 7,
+              "median": 7.5
+            },
+            {
+              "path": "/backup",
+              "ms": 5.8,
+              "median": 6.3
+            },
+            {
+              "path": "/access",
+              "ms": 5,
+              "median": 5.4
+            },
+            {
+              "path": "/",
+              "ms": 5,
+              "median": 7.4
+            },
+            {
+              "path": "/github",
+              "ms": 5,
+              "median": 5.5
+            },
+            {
+              "path": "/alerts",
+              "ms": 4.9,
+              "median": 6.1
+            },
+            {
+              "path": "/customers",
+              "ms": 4.9,
+              "median": 6
+            },
+            {
+              "path": "/people",
+              "ms": 4.9,
+              "median": 5.1
+            },
+            {
+              "path": "/campaigns",
+              "ms": 4.8,
+              "median": 5.2
+            },
+            {
+              "path": "/connect",
+              "ms": 4.7,
+              "median": 5.1
+            },
+            {
+              "path": "/developer",
+              "ms": 4.6,
+              "median": 5.4
+            },
+            {
+              "path": "/quotes",
+              "ms": 4.5,
+              "median": 5.5
+            },
+            {
+              "path": "/announcements",
+              "ms": 4.4,
+              "median": 4.8
+            },
+            {
+              "path": "/bookings",
+              "ms": 4.3,
+              "median": 6
+            },
+            {
+              "path": "/look",
+              "ms": 4.2,
+              "median": 5.1
+            },
+            {
+              "path": "/automations",
+              "ms": 4.2,
+              "median": 4.9
+            },
+            {
+              "path": "/expenses",
+              "ms": 4.2,
+              "median": 5.2
+            },
+            {
+              "path": "/data",
+              "ms": 4.2,
+              "median": 5
+            },
+            {
+              "path": "/analytics",
+              "ms": 4.2,
+              "median": 4.9
+            },
+            {
+              "path": "/timeoff",
+              "ms": 4.2,
+              "median": 4.7
+            },
+            {
+              "path": "/assets",
+              "ms": 3.9,
+              "median": 4.8
+            },
+            {
+              "path": "/invoices",
+              "ms": 3.9,
+              "median": 5.2
+            },
+            {
+              "path": "/approvals",
+              "ms": 3.8,
+              "median": 5
+            },
+            {
+              "path": "/privacy",
+              "ms": 3.8,
+              "median": 5
+            },
+            {
+              "path": "/timeclock",
+              "ms": 3.7,
+              "median": 4.9
+            },
+            {
+              "path": "/shifts",
+              "ms": 3.6,
+              "median": 5
+            },
+            {
+              "path": "/tasks",
+              "ms": 3.1,
+              "median": 5.1
+            },
+            {
+              "path": "/jobs",
+              "ms": 2.9,
+              "median": 5.5
+            },
+            {
+              "path": "/records",
+              "ms": 2.8,
+              "median": 4.4
+            },
+            {
+              "path": "/files",
+              "ms": 1.5,
+              "median": 5
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "title": "Big data and memory",
+          "status": "warn",
+          "seconds": 657,
+          "plain": "Look at: 14 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 14 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "cpu": [
+            {
+              "path": "/",
+              "ms": 20.7,
+              "median": 21.9
+            },
+            {
+              "path": "/connect",
+              "ms": 16.2,
+              "median": 16.4
+            },
+            {
+              "path": "/audit",
+              "ms": 15.7,
+              "median": 16.3
+            },
+            {
+              "path": "/assets",
+              "ms": 13.2,
+              "median": 13.3
+            },
+            {
+              "path": "/quotes",
+              "ms": 12.1,
+              "median": 12.4
+            },
+            {
+              "path": "/invoices",
+              "ms": 11.8,
+              "median": 12.4
+            },
+            {
+              "path": "/customers",
+              "ms": 11.8,
+              "median": 16.4
+            },
+            {
+              "path": "/people",
+              "ms": 11.6,
+              "median": 12.7
+            },
+            {
+              "path": "/access",
+              "ms": 11.3,
+              "median": 11.8
+            },
+            {
+              "path": "/announcements",
+              "ms": 10.1,
+              "median": 10.4
+            },
+            {
+              "path": "/files",
+              "ms": 9.9,
+              "median": 10.1
+            },
+            {
+              "path": "/jobs",
+              "ms": 9.7,
+              "median": 10
+            },
+            {
+              "path": "/providers",
+              "ms": 9.7,
+              "median": 10.4
+            },
+            {
+              "path": "/start",
+              "ms": 9.3,
+              "median": 11.5
+            },
+            {
+              "path": "/settings",
+              "ms": 9.1,
+              "median": 9.7
+            },
+            {
+              "path": "/analytics",
+              "ms": 8.4,
+              "median": 9
+            },
+            {
+              "path": "/tasks",
+              "ms": 8.3,
+              "median": 8.7
+            },
+            {
+              "path": "/health",
+              "ms": 8.3,
+              "median": 8.9
+            },
+            {
+              "path": "/timeoff",
+              "ms": 8.1,
+              "median": 8.3
+            },
+            {
+              "path": "/expenses",
+              "ms": 7.8,
+              "median": 7.9
+            },
+            {
+              "path": "/approvals",
+              "ms": 7.7,
+              "median": 7.9
+            },
+            {
+              "path": "/email",
+              "ms": 7.6,
+              "median": 8.1
+            },
+            {
+              "path": "/notifications",
+              "ms": 7.5,
+              "median": 7.7
+            },
+            {
+              "path": "/alerts",
+              "ms": 7.2,
+              "median": 11.1
+            },
+            {
+              "path": "/shifts",
+              "ms": 7.1,
+              "median": 7.1
+            },
+            {
+              "path": "/timeclock",
+              "ms": 6.7,
+              "median": 7.2
+            },
+            {
+              "path": "/bookings",
+              "ms": 6.5,
+              "median": 7.6
+            },
+            {
+              "path": "/backup",
+              "ms": 6.3,
+              "median": 7.4
+            },
+            {
+              "path": "/records",
+              "ms": 6.2,
+              "median": 6.3
+            },
+            {
+              "path": "/github",
+              "ms": 6.2,
+              "median": 6.4
+            },
+            {
+              "path": "/campaigns",
+              "ms": 6,
+              "median": 6.2
+            },
+            {
+              "path": "/privacy",
+              "ms": 6,
+              "median": 6.9
+            },
+            {
+              "path": "/data",
+              "ms": 5.6,
+              "median": 6.5
+            },
+            {
+              "path": "/look",
+              "ms": 5.2,
+              "median": 6
+            },
+            {
+              "path": "/automations",
+              "ms": 5.1,
+              "median": 5.4
+            },
+            {
+              "path": "/developer",
+              "ms": 4.7,
+              "median": 5.5
+            }
+          ],
+          "memory": {
+            "startMb": 28.1,
+            "endMb": 35.2,
+            "peakMb": 59.1,
+            "perThousandMb": -0.13,
+            "findings": [],
+            "requests": 17572
+          }
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 3274,
+          "plain": "All 2783 tests passed 10 times in a row, the files in a new order each time.",
+          "detail": "2783 tests, 10 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker; shuffled rounds ran two at a time, each in its own copy of the code with 2 workers. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (3274 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order, beside the one-worker round | 2784 | 0 | 0 | 518 s |\n| 2 | one worker at a time, beside the usual order | 2784 | 0 | 0 | 835 s |\n| 3 | shuffled files, seed 615205359, beside another round | 2784 | 0 | 0 | 567 s |\n| 4 | shuffled files, seed 615213278, beside another round | 2784 | 0 | 0 | 572 s |\n| 5 | shuffled files, seed 615777816, beside another round | 2784 | 0 | 0 | 622 s |\n| 6 | shuffled files, seed 615785735, beside another round | 2784 | 0 | 0 | 561 s |\n| 7 | shuffled files, seed 616400156, beside another round | 2784 | 0 | 0 | 618 s |\n| 8 | shuffled files, seed 616408075, beside another round | 2784 | 0 | 0 | 566 s |\n| 9 | shuffled files, seed 617018391, beside another round | 2784 | 0 | 0 | 623 s |\n| 10 | shuffled files, seed 617026310, beside another round | 2784 | 0 | 0 | 565 s |\n",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  },
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 17,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 31,
+        "requirements": 345,
+        "inCoveredSections": 152,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
