@@ -94,14 +94,16 @@ kilobytes.
    `incident_only` and no window is open (below, the handover). The Vendor holds by its kind,
    not by bits, so it holds every capability the index knows, a module registered after the
    company was made included, the moment the registry has it, with no grant and no recompile.
-4. An Owner (the Owner role at the root, in force) with no deny of their own, for a capability
+4. A module switched off for the person, a group of theirs or a role they hold (`off`):
+   `section_off`, before an Owner's shortcut.
+5. An Owner (the Owner role at the root, in force) with no deny of their own, for a capability
    not on the vendor floor: `owner` (allow) at once, with no walk. The compile marks an Owner
    that has one (`narrowed`).
-5. Walk from the scope up to the root once: a deny bit on any node is `deny`, for an Owner too.
-6. A capability on the vendor floor is held only through an allow bit the Vendor gave: `allow`,
+6. Walk from the scope up to the root once: a deny bit on any node is `deny`, for an Owner too.
+7. A capability on the vendor floor is held only through an allow bit the Vendor gave: `allow`,
    else `vendor_floor`.
-7. An Owner: `owner` (allow).
-8. Anyone else: an allow bit found on the walk is `allow`; nothing found is `not_granted`.
+8. An Owner: `owner` (allow).
+9. Anyone else: an allow bit found on the walk is `allow`; nothing found is `not_granted`.
 
 Floors are applied at compile time: a capability with `floor: owner` enters the allow bits only
 from the Owner role (position `0`), never from another role or an override; a vendor-floor

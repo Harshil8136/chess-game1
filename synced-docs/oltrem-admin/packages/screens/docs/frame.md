@@ -17,6 +17,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 |---|---|---|
 | Toolbar | The search, one row of loose chips, then a Filters button for every row marked `fold` (ChipRow) and the saved views, counting those `on`; open from the start while one is. A state chip shows its `tone` as a dot, a thing chip its `hue`. | `foldFilters` in `client/frame.js` |
 | A module switched off | Gone for that request: no sidebar entry, tab, Home card, Needs you or search hit; its pages answer 404. In the browser the page says which part is off; the Vendor and Owners get Switch on (`POST /do/switch`, back to the same address). | `partsOff` from `@oltrem/core-http`, `PartOff` |
+| A section closed to a person | Held in nothing or switched off (`/me` `hidden`): no sidebar entry, search hit or pin; its pages say so (403). | `closedTo` |
 | Reads go together | A page learns who is signed in (no trip of its own), then starts the bell's count, the tabs the person may open, the saved views and its own reads at once, so it waits for its slowest read only. | `probe`, `beside` in `src/screens.tsx` |
 
 - **Saved views** (a list whose page sets `views`: a records list, a form's inbox, the audit log):

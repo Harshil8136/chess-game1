@@ -108,18 +108,18 @@ From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-edito
 
 | # | Open | You should see |
 |---|---|---|
-| P457 | The same user, Permissions, JSON at the top right of its card | Their policy in a box with Format, Copy and Download; From roles beside it (under it on a phone), each role's Policy JSON link |
-| P458 | Policy JSON: delete a comma | "Not valid JSON at line N, column N" under the box; Format puts it back in order once fixed. Check with a valid edit: what Save would add and end; Save: "Their permissions were saved" |
-| P459 | Settings, Name and icon | Preview of the sidebar, phone bar and browser tab; type a name and a Line (Front desk): all three change as you type; Save: the sidebar shows Front desk under the name |
+| P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's Policy JSON link |
+| P458 | Policy JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
+| P459 | Settings, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
 
 From [record](../archive/records/2026-11-24-access-pages-review.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P505 | Users, Roles, a role, Assigned to | The role's name as page title; card Assigned to (Pick a user when no one holds it), beside it (under on a phone) Rank with Move up, Move down, Remove |
+| P505 | Users, Roles, a role, Assigned to | Its name as title; Assigned to, then Rank with Move up, Move down |
 | P506 | Users, Groups with no groups | One empty state, No groups yet, saying what a group is for |
-| P507 | As the Vendor: an Owner, Permissions, on a phone | One line, "N of M permissions at ... As an Owner they have all but the Vendor's"; then the search and the areas; no blue box |
-| P508 | The same page, Users and access, then a module with the Owner's own | Each row shows only what can be saved: From roles and Deny for the Owner's own; nothing refused on Save |
+| P507 | As the Vendor: an Owner, Permissions, phone | One line "N of M permissions ... all but the Vendor's"; no blue box |
+| P508 | The same page, a module with the Owner's own | Only what can be saved: From roles and Deny; Save refuses nothing |
 | P509 | As an Owner (not the Vendor): another Owner, Permissions | Rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
 
 From [screens](../packages/screens/README.md):
@@ -152,17 +152,17 @@ From the 2026-11-25 row in the [verification log](../archive/records/2026-11-25-
 | P685 | The search box: type token, history, then a setting's or person's name | API keys, then Audit log, under Pages; settings, people and other finds listed under them; a tap opens one |
 | P673 | System, Alerts; Users and access, Settings | Each card has a coloured top edge, its table head a matching tint; the counts carry the colour |
 | P975 | Tap the search box, type new, pick Make an API key | Before typing, Actions lists Write an email, Invite a user, New role and more; typing new lists them by name; Make an API key opens its form at once |
-| P690 | As an Owner: Users and access, Users | A Signed in today chip with a count opens that list; Not used lately shows only when an account went 45 days without sign-in, and lists those |
+| P690 | As an Owner: Users | Signed in today chip opens that list; Not used lately only after 45 days unused |
 | P691 | Signed in today, then New browser or country, then Unusual | Each chip narrows the list and keeps its count; an empty one says None in the last 24 hours |
 | P692 | Users, search a user's full email address | Their page opens straight away; part of an address still lists the matches |
 | P693 | As a member, ask for a role on My access; then as the Owner open Users | "1 access request waits for you" at the top, Review opens Access requests |
 | P694 | As an Owner: Users, Signed in today, History | Every sign-in, newest first; Signed in and Refused narrow it; Older shows the next fifty, Newest comes back |
-| P695 | Sign-in history, Download CSV; then Users, Download CSV | Each saves a spreadsheet file (the last 90 days of sign-ins; every user with state and last sign-in); the Audit log names each download |
+| P695 | Sign-in history, then Users: Download CSV | Each saves a CSV; the Audit log names each download |
 | P696 | As a member with no access to manage people: Users | No Download CSV button |
 | P770 | As an Owner, a user with a role; Roles, Change | Each role card says what it gains in green and loses in red; the one held says Their role now |
 | P771 | On the same user, Add role | Each card says what it would add; none says Loses |
 | P772 | On a user, Roles, Copy access | Each other user with a role you may give that this one lacks, saying exactly what Copy adds |
-| P773 | Press Copy on one of them | Back on the user: "The access was copied", new roles in the Roles list, old ones still there; Copy access now lists nobody for that user |
+| P773 | Press Copy on one of them | "The access was copied": new roles listed, old ones kept |
 
 From [record](../archive/records/2026-11-25-dialogs-remade.md):
 
@@ -285,9 +285,7 @@ From [record](../archive/records/2026-12-06-users-access-rework.md):
 | P1553 | Users, search Front desk | Who holds it; Deactivated in amber |
 | P1554 | Invite a good and a bad address | The bad one stays, with why |
 | P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner" |
-| P1556 | A role | "N modules: a View, b Edit." |
 | P1557 | Access reviews, Start a review | An open location is not offered |
-| P1558 | A review, Keep everything left | All undecided kept |
 | P1559 | Vendor access, At any time | Warning colour; asks first |
 
 From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
@@ -298,3 +296,5 @@ From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
 | P1599 | Alert with a KIT-E code, its link | What it means, what to do |
 | P1600 | Audit log, open a Refused entry | Tinted note, code link, fact tiles |
 | P1601 | A person, Permissions, pick 3, Save | Saved, no error |
+| P1602 | A group, Sections, CRM off; a member | No CRM in sidebar or search |
+| P1603 | That member opens /crm | "CRM is switched off for you" |

@@ -191,6 +191,7 @@ The records since 25 November:
 | [Find box on its own line](2026-12-06-phone-find-box.md) | phone toolbar wraps, tiles 12rem, buttons off crowded tabs; P1552 |
 | [Users and access reworked](2026-12-06-users-access-rework.md) | role search, refused reasons, user More menu, role tally, one open review, keep-rest; P1553-P1559 |
 | [Alerts, error codes, audit entry](2026-12-07-alerts-and-error-codes.md) | false sign-in, live-copy and forwarding alerts stopped; /docs/errors; compact open entry; P1598-P1600 |
+| [Sections switched off](2026-12-07-sections-off.md) | CRM and others off for a role, group or person, Off wins; migration 0149; P1602-P1603 |
 | [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size, kept per person; P1520, P1523 |
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
