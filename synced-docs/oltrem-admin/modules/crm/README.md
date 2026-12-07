@@ -46,6 +46,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 |---|---|
 | Company | Name, domain (cleaned), industry, phone, city, country, owner |
 | Contact | Name, email (one a contact), phone, job title, lifecycle stage (`LIFECYCLES`), company, owner; a company whose domain matches the address is linked (never free mail) |
+| Email (H1) | With Mail, each kept message (never spam) and inbox reply links to its contacts and their companies (`store.mailKept`, Mail's `kept` hook in the client glue; our own domain never matches; a message told twice counts once) and writes their last contacted day. Their Email panel lists the newest 20: subject and a Mail link for `mail.read` holders, else In or Out and when. Erase forgets them |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
 | Case | A client's request or problem (phase 4, the Service entry): subject, status (`CASE_STATUSES`), priority, how it came in, company, contact, deal, owner; first answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS` by setting, the portal zone; set on create and on a priority change), `dueAt` the next one; a call, meeting or email logged on it is its first answer; views Open, Late (most overdue first), Solved; a client sees theirs on their account page (`customer` part, "Your requests": subject, date and state in their words, `CASE_CUSTOMER_WORDS`, never the notes); Team counts each person's open cases |
@@ -148,7 +149,8 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0144` | Activities (subject and notes) join `crm_search`; Clients overview indexes. A match whose row lacks the words (rowids renumbered) is dropped and the index refilled |
 | `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts. Open/Solved indexes lead with a nulled column, so their counts take them. The bin clears and restores a removed record on its cases |
 | `0146` | `crm_projects`; triggers keep `crm_search` (kind 6) and the counts; open, late (partial), client and deal indexes |
-| `0147` | Mine and Unassigned read one `(tenant_id, owner_id, updated_at, id)` range per object; Overdue one partial `next_activity_at` range, oldest first (VPS round 16: whole tables before). One or two letters search the newest 2,000 (`SHORT_SCAN`) rows once, not every row per list and board lane |
+| `0147` | Mine, Unassigned: one (owner, updated) range per object; Overdue: one partial next-activity range, oldest first (VPS round 16). One or two letters search the newest 2,000 (`SHORT_SCAN`) once |
+| `0148` | `crm_emails`, the Email panel's rows (H1): no message copy, one index for the newest 20 |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
@@ -164,6 +166,7 @@ Not built yet: email sync, pages for a stage's required fields and a lost reason
 | `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
 | `test/views.test.ts` | Views, filters, the board, bulk changes, the new owner told |
 | `test/team.test.ts` | Team counts, shared leads, owner indexes |
+| `test/emails.test.ts` | Mail's messages linked to contacts and companies, last contacted, subjects for inbox readers only, erase |
 | `test/scale.test.ts` | 100,000 contacts: rows read per route, rows written per save, refill after a restore or renumbering |
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |

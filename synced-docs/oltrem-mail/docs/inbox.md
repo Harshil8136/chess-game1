@@ -28,6 +28,11 @@ servers. **Send a test** on Mailboxes hands a message in the same way on the bui
    before is kept once. One `db.batch()` writes the message, its thread and its search words.
 4. Kept whole or not at all: a failed batch takes the stored copy back and rethrows, so the
    sender's server tries again (or the mailbox's forwarding address takes it).
+5. `kept` (MailAddonDeps), when the portal hands one, is told the plain facts of each message kept
+   and each reply sent from the inbox: ids, direction, the other side's addresses (20 at most, the
+   mailbox never among them), subject and time. Never a body, never spam; it runs under the
+   handler's `waitUntil` and a failure is only reported. The CRM links the conversation to its
+   contacts with it. Campaigns and the portal's own messages never pass through the inbox.
 
 The parse took 0.7 ms for 128 KB of HTML on a warm engine (Node 22, 2026-11-02), so arrival stays
 inside 10 ms of CPU at any size up to Cloudflare's 25 MiB. Production's figure is still to be read

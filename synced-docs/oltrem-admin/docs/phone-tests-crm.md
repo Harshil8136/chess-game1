@@ -57,7 +57,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1581 | Sales, Team, with work owned by someone without CRM access | Their name and a No CRM access pill; numbers open their records |
 | P1582 | CRM, Fields, Contacts; then a contact with a case | Built-in fields as rows tagged Built in; the case in its panel has no Unlink |
 | P1583 | Settings, Company: Business hours for cases Every day, Case targets Faster; add an urgent case | Answer by 30 minutes after it came in, solve by 2 hours |
-| P1584 | Settings, Company, Website form answers: open a case; send the website form | A new case from the form, with the person and their company, due by today or the next working day |
+| P1584 | Settings, Website form answers: open a case; send the form | A case with the person and company, due by the next working day |
 | P1585 | Sales, Team, a row marked No CRM access, Move their work | Their contacts open, ready to select and reassign |
 | P1586 | Sign in at /account as a client who has a case | "Your requests" lists it: subject, date, and Received, In progress, Waiting on you or Solved |
 | P1587 | Sales, Team | An Open cases column; its count opens that person's open cases |
@@ -65,6 +65,9 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1589 | Projects, Add a project for a client with a due day past | Late in the list, on the card and under its title; the client's page lists it |
 | P1590 | A project, log two tasks, tick one; then Mark done | Tasks says 1 of 2 done; Done, Reopen shows; it moves to the Done view |
 | P1591 | A deal, Projects, Add | The deal is filled in; the new project shows on the deal with no Unlink |
-| P1592 | A project, Tasks: add "Print run" with a due day, then tick it | It shows in the list with its day; once ticked it is struck through and the title counts it done |
-| P1593 | Contacts, Mine; then Overdue | Both open at once at 100,000 contacts; Overdue lists the oldest follow-up first |
-| P1594 | Contacts, search two letters | Matches from the newest 2,000 contacts, and the empty state says to type three or more to search them all |
+| P1592 | A project, Tasks: add one with a due day, tick it | Listed with its day; ticked, it is struck through and counted |
+| P1593 | Contacts, Mine; then Overdue | Both open at once; Overdue oldest first |
+| P1594 | Contacts, search two letters | Newest 2,000 only; empty, it says to type three or more |
+| P1595 | With Mail, email the inbox from a contact's address; open the contact | Email lists it ("They wrote"); it opens in Mail |
+| P1596 | Answer it from the inbox, open the contact again | "We wrote", 2 messages; Last contacted is today |
+| P1597 | Sales, Team | An Open projects column; its count opens that person's open projects |
