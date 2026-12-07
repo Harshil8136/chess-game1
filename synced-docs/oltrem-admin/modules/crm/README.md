@@ -48,6 +48,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Contact | Name, email (one a contact), phone, job title, lifecycle stage (`LIFECYCLES`), company, owner; a company whose domain matches the address is linked (never free mail) |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
+| Case | A client's request or problem (phase 4, the Service entry): subject, status (`CASE_STATUSES`), priority, how it came in, company, contact, deal, owner; first answer and solve targets (`CASE_TARGETS`) in business hours (`BUSINESS_HOURS`, the portal zone), `dueAt` the next one; a call, meeting or email logged on it is its first answer; views Open, Late (most overdue first), Solved |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
@@ -144,6 +145,7 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0139` | Owner indexes (Team, Unassigned, shared leads) |
 | `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, both kept by triggers: search, Team, board totals and the pipeline report read a few rows at 100,000 contacts; a restore's empty index is refilled by `crm.purge`. Search from 3 letters matches word starts ("mar" finds Maria, not Omar), each word needed; shorter, or a portal with two companies, reads the rows. Kept totals because the owner expects "100k+ contact or profiles, and 20k+ companies for starters" (7 Dec), past the 10,000-row line of his "later, when a client gets big" |
 | `0144` | Activities (subject and notes) join `crm_search`; Clients overview indexes. A match whose row lacks the words (rowids renumbered) is dropped and the index refilled |
+| `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts. Open/Solved indexes lead with a nulled column, so their counts take them. The bin clears and restores a removed record on its cases |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs

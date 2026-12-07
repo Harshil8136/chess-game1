@@ -49,3 +49,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1572 | Leads, Share among the team; send a form | Owner = fewest open leads, not someone off today |
 | P1573 | Contacts, search a first name many share | Newest matches, "More than 200" |
 | P1574 | Activities, search a word from a note | That activity listed at once |
+| P1576 | Service, Cases, Add a case (Urgent) | Due in 1 working hour; Late once past it |
+| P1577 | A contact, Related, Cases Add | Case names that person; back on the contact |
+| P1578 | Cases, Board, Move to Solved | Leaves Open and Late, shows in Solved |
