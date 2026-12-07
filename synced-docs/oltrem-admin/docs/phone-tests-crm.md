@@ -48,3 +48,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1571 | Deals, More views, Unassigned | Only deals with no owner |
 | P1572 | Leads, Share among the team; send a form | Owner = fewest open leads, not someone off today |
 | P1573 | Contacts, search a first name many share | Newest matches, "More than 200" |
+| P1574 | Activities, search a word from a note | That activity listed at once |

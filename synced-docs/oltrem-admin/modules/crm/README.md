@@ -141,7 +141,8 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0137` | Fields: `help`, `in_add`, `removed_at` |
 | `0138` | Ten ready-made details |
 | `0139` | Owner indexes (Team, Unassigned, shared leads) |
-| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, both kept by triggers: search, Team, board totals and the pipeline report read a few rows at 100,000 contacts; a restore's empty index is refilled by `crm.purge`. Search from 3 letters matches word starts ("mar" finds Maria, not Omar), each word needed; shorter, or a portal with two companies, reads the rows |
+| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, both kept by triggers: search, Team, board totals and the pipeline report read a few rows at 100,000 contacts; a restore's empty index is refilled by `crm.purge`. Search from 3 letters matches word starts ("mar" finds Maria, not Omar), each word needed; shorter, or a portal with two companies, reads the rows. Kept totals because the owner expects "100k+ contact or profiles, and 20k+ companies for starters" (7 Dec), past the 10,000-row line of his "later, when a client gets big" |
+| `0144` | Activities (subject and notes) join `crm_search`; Clients overview indexes. A match whose row lacks the words (rowids renumbered) is dropped and the index refilled |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
@@ -157,7 +158,7 @@ Not built yet: email sync, pages for a stage's required fields and a lost reason
 | `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
 | `test/views.test.ts` | Views, filters, the board, bulk changes, the new owner told |
 | `test/team.test.ts` | Team counts, shared leads, owner indexes |
-| `test/scale.test.ts` | 100,000 contacts: rows read per route, writes, refill after a restore |
+| `test/scale.test.ts` | 100,000 contacts: rows read per route, rows written per save, refill after a restore or renumbering |
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |
 | `test/pages.test.ts` | Every page on the real API |
