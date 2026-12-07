@@ -107,7 +107,8 @@ the bar sets stage (lost asks why), owner, close date, status or lifecycle, up t
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
-**Add** asks a few fields; **Show all fields** has the rest.
+**Add** asks a few fields; **Show all fields** has the rest. Records to link are typed to find
+(`RecordPicker`).
 
 A record opened from a list opens in a panel (`data-peek`), previous and next.
 The sidebar shows two rows under Customers: **Clients** (an overview, Contacts, Companies, and the customers module's Portal access and
@@ -117,10 +118,8 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 
 ## The routes
 
-All under `/api/crm`; the manifest lists each with its summary. Each object has its list
-(`q`, `view`, `filter`, `sort`...), `export`, `bulk`, `/:id` and links; then
-`/pipelines`, `/fields`, `/files/:id`, `/people`, `/board`, `/undo/:batch`, `/rights`, `/bin`,
-`/schema` (fields and conditions, for AI apps), `/start`, `/onboarding`, `/today`, `/reports` (`/reports/:kind/export`), `/contacts/known`, `/contacts/import`.
+All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
+fields and conditions). Each object has its list, `export`, `bulk`, `/:id` and links.
 AI apps ask first for bulk, Undo, restore and import.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with

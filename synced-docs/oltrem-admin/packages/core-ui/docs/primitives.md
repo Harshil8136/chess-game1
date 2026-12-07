@@ -25,6 +25,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Radio` | The native controls (daisyUI's `toggle`, `checkbox`, `radio`, `input`) | One column; 44 px with 16 px text under a finger (no phone zoom), 40/14 under a mouse |
 | `Dropdown` | `details.ui-drop` with `data-pick`, radios in `ui-menu-pop` | The pick of one for a list too long for chips; posts without a script; `field`, `wide`, `fit`, `submitWith`, `cmd`; under its line on a phone too; an open one lifts the clipping of the boxes round it |
 | `SearchField` | A search `<input>`, magnifier first, submit inside | Its label as the placeholder; `data-filter` for the frame script |
+| `RecordPicker` | A `<select data-picker>`, typed to find by the frame script | `search` from 3 letters; `adds` sends `<name>New` |
 | `SecretInput` | A text `<input>`, typing hidden (`ui-secret`), `autocomplete="off"` | A key box that is no password box |
 | `FormField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; a `role="alert"` summary; a grid | `aria-describedby`, `aria-invalid`; the summary links each field; a `Textarea` with `maxLength` gets a counter (`ui-count`, red from nine tenths); short fields side by side where room allows |
 | `InfoTip`, `FormField` `info` | A round button (`ui-info`) and a popover note (`ui-info-tip`) | Named "About {label}"; tap, or `interestfor` hover; `role="note"` |

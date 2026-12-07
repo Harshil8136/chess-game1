@@ -49,3 +49,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1564 | Fields, Change a field, add help, Ask in the add form | Add asks it, with help |
 | P1565 | Remove a field, Put back | Its values return |
 | P1566 | A deal, Show all fields | Priority, Billing, Competitor |
+| P1567 | Add a contact, type a company's name | Matches; Add a new company |
