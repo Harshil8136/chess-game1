@@ -67,9 +67,10 @@ were ever saved.
 
 | Migration | Does |
 |---|---|
-| `0001_settings.sql` | `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`; the ledger is `oltrem_migrations` |
-| `0067_parts_quiet_extras.sql`, `0074_parts_summary_off.sql`, `0077_parts_data_watch_off.sql`, `0103_parts_unusual_off.sql`, `0108_parts_audit_watch_off.sql`, `0124_parts_domains_off.sql`, `0125_parts_monthly_off.sql` | Add later starts-off extras to a saved list, move the version and write history once; a portal with no saved list gets no row |
-| `0085_parts_sign_in_alerts_on.sql` | Takes Sign-in alerts out of a saved list, unless history shows an admin switched them off after they were on |
+| `0000_baseline.sql` | The kit's whole schema up to 0152, in one file (2026-12-08): `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its own comment says how it was made and checked |
+
+The files it replaced that moved saved lists of modules (0067 to 0125: later starts-off extras
+added, Sign-in alerts taken out) ran on every portal of their day; a new portal has no saved list.
 
 ## Tests
 
@@ -77,6 +78,6 @@ Inside the Workers runtime with the migrations applied: precedence and locks, re
 hot path, stale-then-refresh, KV and D1 failures, read-your-writes (`test/config.test.ts`,
 `layers.test.ts`, `client.test.ts`, `define.test.ts`); the two routes as the pipeline calls them
 (`test/module.test.ts`); the clock across daylight saving, a year end and a leap day
-(`test/clock.test.ts`); the extra migrations, run twice (`test/quiet-extras.test.ts`); the kinds
+(`test/clock.test.ts`); the kinds
 against the catalogue, saving a kind with its audit row and Get started step, and the free edit
 refused (`test/parts.test.ts`).
