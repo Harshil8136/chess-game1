@@ -89,6 +89,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1618 | An invoice: Preview PDF, send, Download PDF; as its customer | DRAFT on the draft only |
 | P1619 | Email a quote to yourself, tap the PDF line | The file, after sign-in |
 | P1620 | Quotes, Invoices, one of each | Make … by the title; Status, Total, day as tiles; Print under More |
+| P1660 | Contacts, Import; Bookings with one room | Preview import button; the room named once, not on every booking |
 | P1630 | Deals, Board | Lanes even, no empty band; phone: stage named once |
 | P1631 | Contacts, Import | One dashed box |
 | P1632 | Bookings, a room, phone | Days and date box on one row |
