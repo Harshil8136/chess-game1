@@ -35,7 +35,7 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1190 | A role, then Roles | Permissions, Assigned to, Policy JSON tabs; counts "12 of 76" |
+| P1190 | A role, then Roles | Permissions, Assigned to, JSON tabs; counts "12 of 76" |
 | P1191 | Settings: change a field, then Discard | The save bar appears at the form's end with Discard and Save changes; Discard puts the value back and hides it |
 | P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
 | P1193 | Audit log, Tasks, Reports on a phone | The find box and one row of chips, the rest behind Filters; a filter left on keeps Filters open and stays in the link |

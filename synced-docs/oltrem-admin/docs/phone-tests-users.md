@@ -106,8 +106,8 @@ From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-edito
 
 | # | Open | You should see |
 |---|---|---|
-| P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's Policy JSON link |
-| P458 | Policy JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
+| P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's JSON link |
+| P458 | JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
 | P459 | Settings, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
 
 From [record](../archive/records/2026-11-24-access-pages-review.md):
@@ -280,7 +280,7 @@ From [record](../archive/records/2026-12-06-users-access-rework.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1553 | Users, search Front desk | Who holds it; Deactivated in amber |
+| P1553 | Users, search Front desk | Assigned to; Deactivated in amber |
 | P1554 | Invite a good and a bad address | The bad one stays, with why |
 | P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner" |
 | P1557 | Access reviews, Start a review | An open location is not offered |
@@ -296,4 +296,11 @@ From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
 | P1601 | A person, Permissions, pick 3, Save | Saved, no error |
 | P1602 | A person, Permissions, CRM: page off | Amber band; row says Off |
 | P1603 | That member opens /crm | "CRM is switched off for you" |
+
+From [record](../archive/records/2026-12-08-json-view.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1634 | A role, JSON: type `lists.raed`, Check | "Did you mean "lists.read"?"; delete a comma: line and column |
+| P1635 | Fix it, Check, then Save | Check lists Adds and Removes, saves nothing; Save applies |
 | P1604 | A role you made; tap a module's name, then More | It opens; More sits on the title's line |
