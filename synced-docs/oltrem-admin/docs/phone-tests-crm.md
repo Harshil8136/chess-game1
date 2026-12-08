@@ -98,3 +98,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1639 | A deal, a quote linked to it, Related | The quote is listed without an email on the deal |
 | P1640 | Send a quote linked to a deal; the customer accepts | A done email line on the deal when sent, a note line when accepted |
 | P1641 | Quote settings, switch on "An accepted quote marks its deal Won"; accept | The deal moves to Won with the quote's total |
+| P1642 | Open a sent quote and a sent invoice, then their PDFs | Tiles say Valid until or Due date; More has Withdraw quote or Void invoice; the PDF says Date, Valid until, Your contact |
