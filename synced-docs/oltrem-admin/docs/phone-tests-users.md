@@ -246,7 +246,7 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 | P1231 | Make a key for Cursor | Add to Cursor; its logo |
 | P1233 | Its History | From AI apps, Refused, Changes |
 | P1234 | Claude: add a note (Edit) | Added; History says Claude |
-| P1235 | A key's Overview | A row a level; Used with |
+| P1235 | A key's Overview | A row a level; Connected app |
 | P1236 | Set all shown to Manage; find tas, None | All Manage, Tasks None |
 | P1237 | Make a key for Claude, no name | Named Claude |
 

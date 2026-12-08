@@ -86,10 +86,11 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `iam.key-flagged` (`seen.shield`; flagged resumes only after leaked). With `edgeKeys`, each step,
   Resume and leaked put the zone's edge rule in step with the shielded keys (core-http `edge.ts`). `GET /keys/:id?proof=1`: the
   last `KEY_PROOF_HOURS` of refusals by code, place and call. Past `KEY_CALLS_A_DAY` calls a UTC
-  day (counted per isolate, saved to `guard.calls` every 50) a key pauses, `iam.key-day-paused`.
+  day (per isolate, a door call once (`relayed`), saved to `guard.calls` every 50) a key pauses, `iam.key-day-paused`.
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`), model and the
   AI door's tools it calls (`KEY_TOOLS`, written only when one is new); its page shows them.
-  Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why.
+  Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why, naming the
+  permission its role lacks (a fresh-sign-in one: never with the window on). Its page warns where levels or Send pass its role (screens `roleCeiling`).
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first (2026-12-05); the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web

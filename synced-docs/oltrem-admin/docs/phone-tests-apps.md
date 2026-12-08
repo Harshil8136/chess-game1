@@ -19,8 +19,8 @@ From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P998 | Integrations, Developer, a webhook, Rotate secret, 1 day | The new secret once; the webhook reads The old secret also signs until tomorrow's time |
-| P999 | A webhook switched off after failures, with events since | Resend missed events; after pressing, it is on and the notice says they go ten every five minutes |
+| P998 | Developer, a webhook, Rotate secret, 1 day | New secret once; old one signs until tomorrow |
+| P999 | A webhook off after failures | Resend missed events: it is on, ten go every five minutes |
 
 ### Vendor checkup of every connection, 26 November
 
@@ -38,7 +38,7 @@ From [record](../archive/records/2026-11-26-posthog-projects-by-scope.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1009 | Apps, Analytics, PostHog, Continue with PostHog; pick your project, allow | Back on Connect with your project to pick; it saves. After a failure, a reload clears the notice |
+| P1009 | Apps, PostHog, Continue with PostHog; pick a project, allow | Back on Connect, project picked, saved; a reload clears a failure |
 
 From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
 
@@ -58,11 +58,11 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
 | P1363 | API keys, Connect an AI app: tap Gemini, then Grok | A window each; the page never moves |
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
-| P1366 | In Claude (portal connected): "make a list called Test with a@example.com and b@example.com, they asked for email" | Approvals asks; after Approve the list shows 2 people |
-| P1368 | In Claude: "email a@example.com hello"; Approve it under Approvals; ask Claude to send it again | Sent shows it once, right after Approve |
+| P1366 | In Claude: "make a list Test with a@example.com and b@example.com, they asked for email" | Approvals asks; then the list has 2 |
+| P1368 | In Claude: "email a@example.com hello"; Approve it; ask Claude to resend | Sent shows it once |
 | P1369 | API keys, Claude's key, Limits | Recipients per email 200; Emails 5 a day, 0 sent today |
 | P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
-| P1371 | Connect an AI app, Gemini: Open Gemini, paste, Allow | Gemini's devmode page opens; after Allow you land back in Gemini, connected, no red notice |
+| P1371 | Connect Gemini: Open Gemini, paste, Allow | Back in Gemini, connected, no red notice |
 | P1524 | Connect an AI app with Claude connected | Claude's tile: 1 connected |
 | P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
 | P1531 | Make a key | Access ends shows 90 days; the key shown ends in `_` and 8 letters |
@@ -75,15 +75,21 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
 | P1546 | Band's Resume AI access | Band gone; keys Active |
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
-| P1548 | A key paused by refused calls | Band says why; Refused calls: verdict, rule; networks open to addresses (Audit log links) |
+| P1548 | A key paused by refused calls | Band says why; Denied requests: verdict, rule; networks open to addresses (Audit log links) |
 | P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
 | P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
 | P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
-| P1563 | Make a key; then its Permissions tab | "Narrow what this key can do · All its role allows" folded; open when narrowed, levels coloured; two even columns on a computer |
+| P1563 | Make a key; its Permissions tab | "Narrow what this key can do" folded, open when narrowed; two columns on a computer |
 | P1574 | A key used from Claude or ChatGPT; its page, Limits card | Model (as the AI said) and Tools used, such as read, find_contacts |
 | P1575 | Ask Claude to add a CRM field or pipeline | It waits under Approvals; find_contacts and log_crm_activity work at once |
-| P1552 | A blocked key, called again (after the next daily release) | Refused by Cloudflare (403 page), not the portal; This key leaked lets the new secret through |
-| P1367 | In Claude: make template Spring offer (heading Our spring offer, words Ten percent off), send it to the Test list | Templates shows it; before sending, the AI shows the first copy, people and skipped, and asks |
+| P1624 | Key under a Viewer role, Email ticked Edit; its page | Limited by role band, Email (read-only), Change role |
+| P1625 | That key from Gemini: send an email | Not offered; a refusal names what the role lacks |
+| P1626 | Allow an AI app, phone | Says what each role does; Read and change under Viewer stops |
+| P1627 | In Claude: "what time off is waiting", "clock me in" | find_time_off, clock_in answer; no tool past the key's role |
+| P1628 | Connect an AI app | Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
+| P1629 | Gemini key under Viewer: ask it to send an email | It says why and what to do next |
+| P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
+| P1367 | In Claude: make template Spring offer, send it to the Test list | Templates shows it; the AI shows the first copy and people, and asks |
 
 ### Automations as an integration hub, 3 December
 
@@ -95,18 +101,18 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1298 | Its Webhook URL called from Zapier, then again | Slack gets it once |
 | P1299 | Stripe signature check; a Stripe test event | Runs; unsigned refused |
 | P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |
-| P1423 | Connect an AI app, Gemini: sign in with a second Google account, Allow | Allow says you already have a sign-in; the list shows Gemini and Gemini 2, each with its own history |
-| P1424 | API keys list | One row of chips (All, Active, Paused, Expiring soon, Never used, Open to AI, Revoked) with counts above 0; each filters |
-| P1425 | A key's page, Change: tick Ask before every change, Save; ask its AI app to add a task | It says the change waits under Approvals; approving it there adds the task |
+| P1423 | Connect Gemini with a second Google account, Allow | Allow says you have a sign-in; list shows Gemini and Gemini 2 |
+| P1424 | API keys list | One row of chips (Active, Paused, Never used, Open to AI and more) with counts; each filters |
+| P1425 | Key: tick Require approval for every change; its AI app adds a task | Waits under Approvals; Approve adds it |
 | P1426 | Ask an AI app to change an invoice, quote or expense | It waits under Approvals, even with Read and change |
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
 | P1428 | Block downloads; ask the AI for a CSV export | Refused: this key may not download files |
-| P1429 | Email me what it did; the AI changes something | The next day, one email listing its changes |
+| P1429 | Email me its activity; the AI changes something | The next day, one email listing its changes |
 | P1465 | Connect an AI app again, on the Allow page | A Name box filled in with "Gemini 2"; type Gemini (work), Allow: the list shows that name |
-| P1466 | A key's page, Change | One card, Permissions and safeguards, in four groups: AI access, Data visibility, Safeguards, Elevated permissions; two columns on a computer, one on a phone |
+| P1466 | A key's page, Change | One card, Permissions and safeguards, four groups; two columns on a computer |
 | P1467 | Ask an AI app for invoice totals or deal amounts | Amounts show as hidden; tick See money figures, Save, ask again: the amounts show |
 | P1468 | Tick Hide them in API calls too; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
-| P1469 | Tick Delete with a yes; ask the AI to delete a contact | It waits under Approvals; approving deletes it. Erasing from the bin is always refused |
+| P1469 | Tick Delete with approval; ask the AI to delete a contact | Waits under Approvals; Approve deletes it; the bin never erases |
 | P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |
 | P1486 | Ask an AI app to give a CRM deal to someone else, or move it to Won | It waits under Approvals; other changes to the deal go through |
 | P1487 | Audit log, a row an AI app made, open it | "Came in" names the app and its tool, such as its change tool |
