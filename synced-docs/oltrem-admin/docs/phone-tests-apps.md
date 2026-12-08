@@ -88,6 +88,8 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1627 | In Claude: "what time off is waiting", "clock me in" | find_time_off, clock_in answer; no tool past the key's role |
 | P1628 | Connect an AI app | Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
 | P1629 | Gemini key under Viewer: ask it to send an email | It says why and what to do next |
+| P1650 | Open /access/keys/sign-in with nothing after it | No sign-in request, Connect an AI app |
+| P1651 | Key with 2 changes a day: a refused change, then two good ones | The refused one is not counted |
 | P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
 | P1367 | In Claude: make template Spring offer, send it to the Test list | Templates shows it; the AI shows the first copy and people, and asks |
 
@@ -111,7 +113,7 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1465 | Connect an AI app again, on the Allow page | A Name box filled in with "Gemini 2"; type Gemini (work), Allow: the list shows that name |
 | P1466 | A key's page, Change | One card, Permissions and safeguards, four groups; two columns on a computer |
 | P1467 | Ask an AI app for invoice totals or deal amounts | Amounts show as hidden; tick See money figures, Save, ask again: the amounts show |
-| P1468 | Tick Hide them in API calls too; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
+| P1468 | Tick Also hide in API responses; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
 | P1469 | Tick Delete with approval; ask the AI to delete a contact | Waits under Approvals; Approve deletes it; the bin never erases |
 | P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |
 | P1486 | Ask an AI app to give a CRM deal to someone else, or move it to Won | It waits under Approvals; other changes to the deal go through |

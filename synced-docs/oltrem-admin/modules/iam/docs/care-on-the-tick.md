@@ -79,8 +79,8 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
 - **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (`KEY_PACES`; slower
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`; a new key starts at its role, levels under "Narrow what this key can do"), note, pause
-  (one key, or `POST /keys/pause` for all the actor could give), a daily change cap counted in one
-  guarded `UPDATE` (`KEY_DAY_CAPS`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
+  (one key, or `POST /keys/pause` for all the actor could give), a daily change cap (`KEY_DAY_CAPS`),
+  counted by `changed` after a change succeeds (core-http `keyChanged`), hours, `ai` (2: `aiPersonal`), `app` (`KEY_APPS`).
   `iam.ai_off` stops all AI; `strike` pauses a key (`KEY_STRIKES`, `KEY_PROGRAM_STRIKES`; Needs you), then climbs: `KEY_BLOCK_AFTER`
   more refusals since the pause is `iam.key-blocked`, a new country or `KEY_FLAG_NETWORKS` networks
   `iam.key-flagged` (`seen.shield`; flagged resumes only after leaked). With `edgeKeys`, each step,

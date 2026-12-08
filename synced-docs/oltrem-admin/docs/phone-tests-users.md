@@ -149,7 +149,7 @@ From the 2026-11-25 row in the [verification log](../archive/records/2026-11-25-
 | P666 | Settings, pick another colour, Save changes; any form's main button on a slow connection | The orb shows over the button's words; the button keeps its size and nothing moves |
 | P685 | The search box: type token, history, then a setting's or person's name | API keys, then Audit log, under Pages; settings, people and other finds listed under them; a tap opens one |
 | P673 | System, Alerts; Users and access, Settings | Each card has a coloured top edge, its table head a matching tint; the counts carry the colour |
-| P975 | Tap the search box, type new, pick Make an API key | Before typing, Actions lists Write an email, Invite a user, New role and more; typing new lists them by name; Make an API key opens its form at once |
+| P975 | Tap the search box, type new, pick Create API key | Before typing, Actions lists Write an email, Invite a user, New role and more; typing new lists them by name; Create API key opens its form at once |
 | P690 | As an Owner: Users | Signed in today chip opens that list; Not used lately only after 45 days unused |
 | P691 | Signed in today, then New browser or country, then Unusual | Each chip narrows the list and keeps its count; an empty one says None in the last 24 hours |
 | P692 | Users, search a user's full email address | Their page opens straight away; part of an address still lists the matches |
