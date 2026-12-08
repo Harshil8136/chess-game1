@@ -33,6 +33,7 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 |---|---|
 | `send` | Nobody is emailed; a sent quote still waits on the account page. A `waiting` status (no email service yet) is said with a link to Email settings |
 | `isCustomer` | Any address is taken; with it a send or resend goes only to a customer who is on (`KIT-E-3802`), and a draft's page says so first |
+| `links` | Without it a link id is refused; the template passes the CRM's `exists` |
 | `issuer` | The lines under the company name on the printable page; the client template passes `invoices.issuer`, so both read the same |
 
 Two capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history)
@@ -47,7 +48,8 @@ Limits are `LIMITS` in `src/quotes.ts`.
 |---|---|
 | Number | 1, 2, 3 within the company, given at the draft |
 | Customer, title | The address they sign in with; `title` (200) |
-| Lines | 1 to `lines` (30): what (`line`, 200), how many (whole, from 1), the price of one (1200 or 1200.50); the total is their sum, kept in the smallest unit |
+| Lines | 1 to `lines` (100): what (`line`, 200), how many (above 0), price of one (1200 or 1200.50); the total is their sum in the smallest unit |
+| Document | Per line: description, unit, discount, taxable, optional and picked, 20 details, product id; up to 10 discounts and charges, 4 taxes on one base, a 6-part schedule to 100% (`document.ts`); `dealId`, `companyId`, `contactId` (must exist), `reference`, `comments`, `terms`, `purchaseTerms`, `preparedBy`, `version` |
 | Currency | `quotes.currency` (empty: the portal's currency) at the draft; kept |
 | Last day | Today to `validDays` (365) ahead; after it no answer, shown as Expired |
 | Note | Terms, what is included, how to pay; `note` (2,000) |
@@ -63,12 +65,12 @@ sent, theirs and in date, so a second answer or one after a withdrawal changes n
 |---|---|
 | `/quotes` | Chips `VIEWS` with counts; **Make a quote**; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
 | `/quotes/new` | Place as chips, customer (from `?email=`), title, six line rows, last day (30 days ahead), note |
-| `/quotes/:id` | State; Send, Change, Withdraw (confirmed), Email it again while open, Print or save as PDF; on an accepted quote with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) or **Open invoice N** once one not void bills the same customer and title; lines, total, note, dates. A non-customer draft links Customers; after a send, queued, waiting or none |
+| `/quotes/:id` | State; Send, Change, Withdraw, Email it again while open, Print or save as PDF; on an accepted quote with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) or **Open invoice N** once one not void bills the same customer and title; lines, total, note, dates. A non-customer draft links Customers |
 | `/quotes/:id/change` | The new form, for a draft |
 
 The account page lists "Your quotes": number, title, total, lines, note, and while open **Accept the
-quote** and **Decline** (posting to `/account/act/quotes/<id>/<accept|decline>`); the title opens
-the printable page through `/account/open/quotes/<id>` once sent and while not withdrawn.
+quote** and **Decline** (`/account/act/quotes/<id>/<accept|decline>`); the title opens the printable
+page (`/account/open/quotes/<id>`) once sent and while not withdrawn.
 
 ## The routes
 
@@ -77,8 +79,8 @@ the printable page through `/account/open/quotes/<id>` once sent and while not w
 | `GET /quotes` (`view`, `email`) | `quotes.view` | `listed` (100) from `scanned` (500) rows, with places, counts and currency |
 | `POST /quotes` | `quotes.make` at the place | Makes a draft |
 | `GET /quotes/:id` | `quotes.view` at its place | One, with whether the reader makes quotes there |
-| `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page (`paperHtml`, `@oltrem/core-module`): company and issuer, lines, total, terms, a stamp once answered, withdrawn, expired or while a draft |
-| `POST /quotes/:id` | `quotes.make` at its place | Changes a draft |
+| `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page (`paperHtml`, `@oltrem/core-module`): company and issuer, lines, discounts, charges, taxes, total, schedule, terms, a stamp once answered, withdrawn, expired or while a draft |
+| `POST /quotes/:id` | `quotes.make` at its place | Changes a draft; a field left out is kept, one sent empty clears |
 | `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft, or emails an open one again under a new message key; each answers `told` and `waiting` |
 | `POST /quotes/:id/withdraw` | `quotes.make` at its place | Withdraws a draft or sent quote |
 
@@ -96,20 +98,16 @@ customer's `quotes.accept` or `.decline`, recorded by the customers' door.
 |---|---|
 | `0041` | `quotes_quotes`: one row a quote, lines as JSON, total, made, sent, answered; the number unique in the company |
 | `0063` | An index newest first, so a page stops at its last row |
+| `0150` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version`; a quote's subtotal is its total |
 
 Block `38xx`: `KIT-E-3801` the quote can no longer change that way, `KIT-E-3802` the address is not
 a customer who is on. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`, not there `KIT-E-0404`.
 
-Not built: a signature with the acceptance; a PDF made by the portal; taxes, discounts, options to
-pick; a stored link to the invoice (matched by customer and title, and Needs you counts an accepted
-quote for a week even once invoiced); a reminder before the last day.
+Not built: a signature with the acceptance; a PDF made by the portal; the editor for the new
+fields; a stored link to the invoice (matched by customer and title, and Needs you counts an
+accepted quote for a week even once invoiced); a reminder before the last day.
 
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/quotes.test.ts` | Manifest; drafts, numbers, totals, bad input; who sees what; sent, emailed; one answer per account, Needs you; expired, withdrawn, resent; print page escaped; search, privacy, audit; non-customer refused |
-| `test/pages.test.ts` | Email it again, Make the invoice or Open invoice N, the non-customer notice, the queued and waiting words |
-
-The client template's screens journey makes a quote as the Owner, sends it, and the customer accepts
-it on their account page.
+Under `test/`, each file's opening comment says what it proves. The client template's screens
+journey makes a quote, sends it, and the customer accepts it on their account page.

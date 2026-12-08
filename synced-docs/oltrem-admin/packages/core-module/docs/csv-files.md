@@ -55,6 +55,8 @@ so a store imports them from `@oltrem/core-module` and its pages from `@oltrem/c
 Expenses, invoices and quotes use them; `pricedLines` checks a quote's or an invoice's lines and
 totals them.
 
+Quotes and invoices share `document.ts`: `checkedDocument`, `totals` (integers, rates in ppm), `TAX_PRESETS`.
+
 ## Fields a person defines
 
 `@oltrem/core-module/fields`: `fieldInput` checks a new field (a name, a known kind, two choices
