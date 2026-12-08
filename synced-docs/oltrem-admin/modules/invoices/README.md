@@ -74,9 +74,9 @@ pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC), each a view; chips `VIEWS` with counts; **Make an invoice**, for an Owner **Card payments**; the list newest first. `?email=` shows one customer's |
+| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC), each a view; chips `VIEWS` with counts; **Make an invoice** by the title, for an Owner a **Card payments** icon; the list newest first. `?email=` shows one customer's |
 | `/invoices/new` | **From an accepted quote** chips (Blank and the newest twelve unbilled); `?quote=` of a billed one links its invoice; place, customer (from `?email=`), title, six line rows, due day (30 days ahead), how to pay |
-| `/invoices/:id` | State; Send, Change, Mark it paid (a dialog asks how), Email it again while owed, Void it (confirmed), Print or save as PDF, Preview (draft) or Download PDF (new tab); lines, total, due day, how to pay, dates. A non-customer draft links Customers; after a send or payment, queued, waiting or none, with a link to Email settings |
+| `/invoices/:id` | Tiles Status, Total, Due by (red when late) or Paid, Customer, Location; main button by the title: Send or Mark it paid (a dialog asks how); Change, Email it again while owed, Preview (draft) or Download PDF (new tab); More: Print, Void it (confirmed); lines, how to pay, dates. A non-customer draft links Customers; after a send or payment, queued, waiting or none, with a link to Email settings |
 | `/invoices/:id/change` | The form, for a draft |
 
 The account page lists "Your invoices": number, title, state (To pay, Overdue, Paid, Cancelled),

@@ -105,7 +105,7 @@ From [README](../modules/data/docs/pages.md#connecting-and-the-tables):
 | P762 | Open a Supabase database's Health on the phone and swipe sideways | The page does not move sideways; the request chart fits the screen |
 | P817 | A Supabase database (with its token), computer then phone | Table cards grouped by schema with rows, size, columns, RLS dot; figures: Healthy, size, row security, Postgres version; 9+ tables get Find a table |
 | P818 | Open a Supabase database without an access token | The cards still show with their column counts, and one line says to add an access token with Change key |
-| P830 | Open a table of a connected database | Its commands first (All tables in the database, and Hide or mask columns if you manage it), a search, then one line with the rows shown, the columns and the order before the rows; Next page carries an arrow |
+| P830 | Open a table of a connected database | Commands first (All tables, Hide or mask columns if you manage it), search, one line of rows, columns and order; Next page has an arrow |
 | P831 | As a manager, press Hide or mask columns | A pop-up with each column and its Shown, Masked, Hidden choice; Save columns closes it and says it saved |
 | P832 | A row with editing on, phone, light and dark | Back and Delete row on top; a card per column; yes-or-no as two chips; locked shows a lock and why; Save and Discard stay at the bottom |
 | P833 | A Supabase database (access token), Storage | One line: buckets, how many public, files, space; a card per bucket, amber public, green private, with files, size and limits |
@@ -141,9 +141,9 @@ From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-dat
 | P819 | A Supabase database (with a token), Usage tab | Plan and compute in one line; a meter card each for Database, Disk, File storage, Monthly active users, Edge Functions; limits below; a link for egress |
 | P820 | The same Usage tab on the phone, light and dark | The cards stack one under another, nothing runs off the screen sideways, the meters fill each card |
 | P839 | Open a Neon database with its API key and press Usage | The branches are cards, the main one green with Main, its size and its state as a dot and a word |
-| P840 | Open a Turso database with its API token and press Usage | Under this month's figures, The account's allowance: a card each for rows read, rows written, storage and databases, with a meter and what is left where the plan gives a limit |
+| P840 | Open a Turso database with its API token and press Usage | Under this month, The account's allowance: rows read, rows written, storage, databases, each with a meter and what is left where limited |
 | P886 | On an Upstash Redis database's page, Change key: fill in your Upstash account email and a read-only API key (Upstash Console, Account, Management API), leave the token empty, Save | Saved; the page shows a Usage tab beside Tables |
-| P887 | Press Usage on that Upstash database | Today's commands, reads, writes, keys, connections and hit rate; requests this month and storage as cards with a meter against the plan; the plan's limits; the plan, region and a link to the Upstash Console |
+| P887 | Press Usage on that Upstash database | Today's commands, reads, writes, keys, connections, hit rate; month requests and storage with meters; plan, region, Console link |
 | P888 | Press Usage on an Upstash database without the email or the key, on the phone, light and dark | One notice saying to add the account email and a read-only API key with Change key |
 
 From [README](../modules/data/README.md):
@@ -168,7 +168,7 @@ From [Data](../modules/data/README.md):
 | P898 | From the Overview open Health, then Settings, on the phone, light and dark | Overview stays marked in the tabs; the page opens as before; no tab row scrolls off the screen |
 | P899 | Supabase Storage, no bucket: New bucket (private), Upload files, pick two | Bucket made; Uploaded, both files listed; New folder makes a folder that opens |
 | P906 | One of those files: Open, Download, Share link, Rename or move, Delete; then Empty and Delete bucket, phone | Images preview; Open and Download use a signed link; each change says done; deleting the bucket goes back to the list |
-| P907 | On a Supabase database's Functions tab, open a function, then pick Last hour and 7 days | Its page shows Running, Calls, Failed, Typical time and Slowest, a chart of its calls (or No calls), and its details with the secrets' names only |
+| P907 | On a Supabase database's Functions tab, open a function, then pick Last hour and 7 days | Running, Calls, Failed, Typical time, Slowest, a chart of calls (or No calls), details with secrets' names only |
 | P908 | On that page press Run, leave the body empty and press Run, on the phone | It comes back with Answered and the status and time at the top, and what the function said under it; a reader sees no Run |
 | P909 | Supabase Overview, Advisors: a card with Fix it, open The fix, in SQL, Fix it | The SQL shows; the confirm says what changes; Fixed, and the finding goes within minutes |
 | P917 | Open the same Advisors page as someone who only reads Data, on the phone | The SQL shows on each card that has a fix, but no Fix it |

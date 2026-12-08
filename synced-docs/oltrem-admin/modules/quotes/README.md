@@ -64,9 +64,9 @@ still sent, theirs and in date.
 
 | Path | Shows |
 |---|---|
-| `/quotes` | Chips `VIEWS` with counts; **Make a quote**; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
+| `/quotes` | **Make a quote** and a settings icon by the title; chips `VIEWS` with counts; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
 | `/quotes/new` | The editor: place, customer (from `?email=`), title, lines, last day, note |
-| `/quotes/:id` | State; Send, Change, Withdraw, Email it again, Print or save as PDF, Preview or Download PDF (new tab); on an accepted quote with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) or **Open invoice N**; lines, total, note, dates |
+| `/quotes/:id` | Tiles Status, Total, Accept by, Customer, Location; main button by the title: Send, Email it again, or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; Change, Preview or Download PDF (new tab); More: Print, Duplicate, Withdraw; lines, note, dates |
 | `/quotes/:id/change` | The editor, for a draft |
 | `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days |
 
