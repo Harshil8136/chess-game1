@@ -74,7 +74,10 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1599 | Contacts, computer | Views, search, tool icons, layouts in one row; Add by the title |
 | P1600 | A new CRM, Contacts | One Set up line: 0 of 4, Next: Add your contacts (5 in all), Add, Import |
 | P1605 | Quotes, Make a quote, pick a place, add 2 lines, a 21% discount, HST 13% | Totals move as you type; the Preview tab shows the same total |
-| P1606 | Same quote on a phone: Edit, then Preview; on a computer | A switch on the phone; paper beside the form on a computer |
+| P1606 | Same quote on a phone: Edit, then Preview | A switch; on a computer the paper sits beside the form |
 | P1607 | A line, Add from products, search, pick one | Name, unit and price fill in; no CRM, no button |
 | P1608 | Quotes, Quote settings: change the tax and the days, Save; Make a quote | The new quote starts with them |
 | P1609 | A sent quote, Duplicate | A new draft with the same lines, a fresh last day |
+| P1610 | A draft quote, Preview PDF | A PDF in a new tab, DRAFT across it |
+| P1611 | A sent quote, Download PDF | The PDF as sent, no DRAFT |
+| P1612 | As its customer, My account, Download PDF | The same PDF; no link on a draft |
