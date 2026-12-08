@@ -294,6 +294,6 @@ From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
 | P1599 | Alert with a KIT-E code, its link | What it means, what to do |
 | P1600 | Audit log, open a Refused entry | Tinted note, code link, fact tiles |
 | P1601 | A person, Permissions, pick 3, Save | Saved, no error |
-| P1602 | A group, Sections, CRM off; a member | No CRM in sidebar or search |
+| P1602 | A person, Permissions, CRM: page off | Amber band; row says Off |
 | P1603 | That member opens /crm | "CRM is switched off for you" |
 | P1604 | A role you made; tap a module's name, then More | It opens; More sits on the title's line |

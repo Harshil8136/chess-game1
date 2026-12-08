@@ -42,5 +42,15 @@ bumps the company's policy version, so every session recompiles; a person's reco
 `packages/screens/test/sections.test.ts`, `module-pages.test.ts` (closed page), locally at 390 and
 1440 px. Phone tests P1602-P1603.
 
+**Moved (8 Dec).** The owner: "an amazingly made toggle on top of permissions of individual page
+feature ... instead of separate section". On a person's and a role's page each module opens to
+its page switch first (amber when off, saving at once through one hidden form), and its row says
+Off; a group's page keeps one folded card naming what is off. P1602.
+
+**Review fixes (8 Dec).** A group is switched only when every member is below the one switching
+(an Owner in it: another Owner or the Vendor). A permissions Save checks every change, then writes
+them and their audit rows in one batch: 200 changes take 9 queries (one call per change spent
+the 50 a request by about the twelfth), saved whole or not at all.
+
 **Left.** A roles x sections grid on the Roles list; sections switched off for the whole portal
 still appear in the list.
