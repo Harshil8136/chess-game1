@@ -93,9 +93,11 @@ applies presets and shows live totals and a preview, 600 ms after typing stops.
 | `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |
 | `POST /quotes/:id/withdraw` | `quotes.make` at its place | Withdraws a draft or sent quote |
 
-Module parts: search, related (a client's quotes, by email), Needs you (accepted in the last week),
+Module parts: search, related (a client's quotes, by email or by `deal=`, `company=`, `contact=`), Needs you (accepted in the last week),
 Reports under Money (sent, accepted, value, win rate; sent and accepted are funnel steps) and the
 privacy answer (linking `/quotes?email=`).
+
+CRM sync (2026-12-08): `/quotes/new?email=&deal=&company=&contact=` fills the pickers (the links hook checks them on save). The store's `event` hook tells the CRM of sent, resent, accepted, declined and withdrawn (a sent quote only), for its timeline. The setting `quotes.accept_wins` (Quote settings, off) also calls `won` when a customer accepts a quote for a deal, so the CRM moves the deal to won.
 
 The copy is written once before the email goes (a failed write fails the send); a resend never rewrites it. A customer gets only that copy.
 

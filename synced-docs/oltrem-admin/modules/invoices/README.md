@@ -121,11 +121,13 @@ audited and reported with the payment's id.
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | Marks an invoice paid by card, above |
 
-Module parts: search (title or address), related (a client's invoices by email, with sums), Needs you
+Module parts: search (title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you
 (overdue, at places the person makes invoices), Reports under Money (sent, invoiced, paid, overdue, days to paid, paid per day, each currency once
 a second is used), and the privacy answer (each invoice to a person,
 linking `/invoices?email=`). `store.csv(env, session)` gives the viewable invoices, newest 500, for
 the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).
+
+CRM sync (2026-12-08): `/invoices/new?email=&deal=&company=&contact=` keeps the records in hidden fields (checked on save). The store's `event` hook tells the CRM of sent, resent, paid (by hand or card) and void (a sent invoice only), for its timeline.
 
 Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.pay`, `.void`.
 

@@ -125,11 +125,12 @@ search: { title: 'Notes', capability: 'notes.read',
 ```
 
 **`related`**: a title, a capability, an optional hue and `add` (a `portalPath` ending `email=`) and
-`find({ emails }, ctx)` answering `{ items, more, totals? }` (title, day, optional state, tone,
+`find({ emails, links? }, ctx)` answering `{ items, more, totals? }` (title, day, optional state, tone,
 note, amount; a portal page; `RELATED_TOTALS` 3 sums such as Owed). It adds
-`GET /api/<module>/related?email=` (`RELATED_EMAILS` 20, `RELATED_ROWS` 5). `ctx.related(emails, only?)` asks the other parts, the ones the person may not
+`GET /api/<module>/related?email=` (`RELATED_EMAILS` 20, `RELATED_ROWS` 5), also `deal=`, `company=`, `contact=` (one id each, `links`;
+`relatedRows` builds the indexed union for a document table). `ctx.related(emails, only?, links?)` asks the other parts, the ones the person may not
 read left out; core-ui `HeldPanes` draws them. A CRM client and their quotes, invoices and portal
-access link both ways.
+access link both ways. A quote's or invoice's steps reach the CRM's timeline through `DocEvent` (the stores' `event` hook).
 
 ## When someone leaves
 

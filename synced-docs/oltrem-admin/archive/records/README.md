@@ -205,3 +205,4 @@ The records since 25 November:
 | [The quote builder with a live preview](2026-12-08-quote-builder.md) | one editor, live totals and paper, products, settings, duplicate; P1605-P1609 |
 | [The CRM made over](2026-12-08-crm-makeover.md) | facts once, About first, one-row heads, no red pop-ups, bookings time line; P1613-P1617 |
 | [One baseline migration](2026-12-08-one-baseline-migration.md) | 129 kit files in one |
+| [CRM sync](2026-12-08-crm-sync.md) | related by link, new quote or invoice from a record, timeline lines, accepted quote wins its deal; P1620-P1623 |

@@ -115,7 +115,8 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 (`RecordPicker`). A record opened from a list opens in a panel (`data-peek`).
 The sidebar has two rows under Customers: **Clients** (an overview, Contacts, Companies, Portal
 access, Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or
-company shows what the other parts hold for its people (`related`),.
+company shows what the other parts hold for its people (`related`), and a deal by its own id too (`?deal=`), with no email at all; each Add opens a new quote or invoice with the deal, company and contact it is for.
+`store.docEvent` writes a quote's or invoice's step (sent, resent, accepted, declined, withdrawn, paid, void) as one done activity on the deal, else the contact, else the company, else the contact by address: **email** for sent and resent, **note** for the rest, created by the portal, the page in its body. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (the quotes setting is off by default), with the quote's total as its amount when the currencies match and the usual stage line; it leaves a deal alone whose won stage asks for what it lacks. Both skip below the write floor and never throw.
 Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one needs `formsOn`.
 
 ## The routes
