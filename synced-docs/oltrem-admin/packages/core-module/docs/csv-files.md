@@ -37,13 +37,12 @@ reads them into the person's calendar link (bookings, shifts, time off and tasks
 
 ## Pages to print
 
-`paperHtml(paper)` writes a document a module hands someone as one plain page to print, or to save
+`paperHtml(paper)` writes a document a module hands someone as one plain page to print or save
 as a PDF from a phone's Share or Print: the company's name and the issuer's lines at the top, what
 it is and its number, label and value pairs, a table whose first column reads left, a total, a
-stamp (Paid, Void) and headed texts. It has no script and no image, and escapes everything it is
+stamp (Paid, Void) and headed texts. It has no script or image, and escapes everything it is
 given. `paperResponse(html)` answers it as `text/html` with its own `default-src 'none'` policy and
-`no-store`. The invoices and the quotes use them, on a staff route and as their customer part's
-`open`.
+`no-store`. Invoices and quotes use them, on a staff route and as their customer part's `open`.
 
 ## Amounts
 
@@ -52,10 +51,9 @@ typed (`12.50` or `12,50`, no thousands separator) or answers null; `money(units
 it for people with the code (`USD 1,234.50`), `plain(units, currency)` for a spreadsheet;
 `decimals(currency)` and `isCurrency(code)` answer what they say. They name no Workers or DOM type,
 so a store imports them from `@oltrem/core-module` and its pages from `@oltrem/core-module/pages`.
-Expenses, invoices and quotes use them; `pricedLines` checks a quote's or an invoice's lines and
-totals them.
+Expenses, invoices and quotes use them; `pricedLines` checks and totals their lines.
 
-Quotes and invoices share `document.ts`: `checkedDocument`, `totals` (integers, rates in ppm), `TAX_PRESETS`.
+Quotes and invoices share `document.ts` (`checkedDocument`, `totals`) and `document-schema` (`docFields`).
 
 ## Fields a person defines
 
