@@ -86,3 +86,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1615 | Deals on a phone; Contacts at 1100 px | Search, Filter and ⋯ on one row (⋯: Columns, Export, Board); views never cut |
 | P1616 | Filter; Add field, Type Text then Choice | Fields as a list; Options only for Choice |
 | P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
+| P1618 | An invoice: Preview PDF, send, Download PDF; as its customer | DRAFT on the draft only |
+| P1619 | Email a quote to yourself, tap the PDF line | The file, after sign-in |

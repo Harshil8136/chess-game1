@@ -51,9 +51,9 @@ Limits are `LIMITS` in `src/quotes.ts`.
 | Customer, title | The address they sign in with; `title` (200) |
 | Lines | 1 to `lines` (100): what (`line`, 200), how many (above 0), price of one (1200 or 1200.50); the total is their sum in the smallest unit |
 | Document | Per line: description, unit, discount, taxable, optional and picked, 20 details, product id; up to 10 discounts and charges, 4 taxes on one base, a 6-part schedule to 100% (`document.ts`); `dealId`, `companyId`, `contactId` (must exist), `reference`, `comments`, `terms`, `purchaseTerms`, `preparedBy`, `version` (sends) |
-| Currency | `quotes.currency` (empty: the portal's currency) at the draft; kept |
-| Last day | Today to `validDays` (365) ahead; after it no answer, shown as Expired |
-| Note | Terms, what is included, how to pay; `note` (2,000) |
+| Currency | `quotes.currency` (empty: the portal's) at the draft; kept |
+| Last day | Today to `validDays` (365) ahead; after it, Expired |
+| Note | Terms, what is included, how to pay (2,000) |
 | State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |
 
 Only a draft changes or is sent (one past its last day is changed first); a draft or sent quote is
@@ -72,7 +72,7 @@ still sent, theirs and in date.
 
 The account page lists "Your quotes" with **Accept the quote** and **Decline** while open
 (`/account/act/quotes/<id>/<accept|decline>`); once sent and not withdrawn the title opens the
-printable page (`/account/open/...`) beside **Download PDF** (`/account/download/...`).
+printable page (`/account/open/...`) beside **Download PDF** (`/account/download/...`, in the email too).
 
 The editor (`src/editor.tsx`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
 applies presets and shows live totals and a preview, 600 ms after typing stops.
