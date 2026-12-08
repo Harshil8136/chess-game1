@@ -38,8 +38,8 @@ resource is removed only with nothing booked from now on (`KIT-E-3102`), its pas
 
 | Path | Shows |
 |---|---|
-| `/bookings` | **Add something to book** in a dialog (place as chips when several); own bookings to come; resources by place; the clock |
-| `/bookings/:id` | Chips Today, Tomorrow, then the week's days, and **Another day** (a date up to 365 days ahead, shown as its own chip); **Book it** (from, length as chips, what for), **Remove it** (confirmed); the day's bookings with **Cancel it** (confirmed). A refusal redraws the same day |
+| `/bookings` | **Add a room or item** beside the title, a dialog (place as chips when several); own bookings to come; resources by place; the clock as "Toronto time" |
+| `/bookings/:id` | Chips Today, Tomorrow, the week's days and **Another day** (up to 365 days ahead) on one row; the day as a time line, a free hour opens **Book it** at that hour; **Remove it** under More (confirmed); each booking's x cancels it (confirmed). A refusal redraws the same day |
 
 | Route | Needs | What it does |
 |---|---|---|

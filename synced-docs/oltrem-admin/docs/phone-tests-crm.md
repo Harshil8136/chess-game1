@@ -81,3 +81,8 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1610 | A draft quote, Preview PDF | A PDF in a new tab, DRAFT across it |
 | P1611 | A sent quote, Download PDF | The PDF as sent, no DRAFT |
 | P1612 | As its customer, My account, Download PDF | The same PDF; no link on a draft |
+| P1613 | A deal on a phone | Opens on About; Stage, Amount, Close date, Owner as tiles; company once |
+| P1614 | A contact, a case, a project on a phone | Head buttons on one row; Status a tile; empty kinds in one "Nothing linked yet" card |
+| P1615 | Deals on a phone; Contacts at 1100 px | Search, Filter and ⋯ on one row (⋯: Columns, Export, Board); views never cut |
+| P1616 | Filter; a contact's Add field, Type Text then Choice | Fields as a list; Options only for Choice |
+| P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
