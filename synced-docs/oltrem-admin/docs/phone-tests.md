@@ -8,21 +8,17 @@ sources: [the records under archive/records/ from 2026-10-21 to 2026-11-03, thei
 
 # Phone tests owed
 
-> **In plain words.** Every change was tested by machine, and almost none of it
-> has been looked at on a real phone yet. This is the one list of what is still owed, grouped by
-> page, each a few taps with what you should see. When a line passes, say so (or tick it here)
-> and it moves to "Passed" with the date; when it fails, say what you saw and it becomes a fix.
-> Each line links the record that owes it. A new change adds its line here in the same commit
-> (an Email or Mail page's line in [their own list](phone-tests-email.md), a Users or access
-> page's in [theirs](phone-tests-users.md), a backup or System status line in
-> [theirs](phone-tests-system.md)).
+> **In plain words.** The one list of what is still owed on a real phone, grouped by page, each a
+> few taps with what you should see. A line that passes moves to "Passed" with its date; one that
+> fails becomes a fix. A new change adds its line in the same commit (Email or Mail pages in
+> [their own list](phone-tests-email.md), Users and access in [theirs](phone-tests-users.md),
+> backup or System status in [theirs](phone-tests-system.md)).
 
 Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests.md).
 
-**How to run them.** Use one portal you can sign in to (your local start page, or the sandbox
-once it exists). Open each page on the phone, in both light and dark if you have time. A test
-passes when what the line says is what you see, and nothing is cut off, overlaps, or needs a
-sideways scroll of the whole page (a row of chips scrolling sideways is meant to).
+**How to run them.** Use one portal you can sign in to, open each page on the phone (light and dark
+if you have time). A line passes when what it says is what you see and nothing is cut off,
+overlaps, or needs a sideways scroll of the whole page (a row of chips may scroll sideways).
 
 ## Owed
 

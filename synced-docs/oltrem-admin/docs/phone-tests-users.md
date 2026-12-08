@@ -8,10 +8,8 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; arch
 
 # Phone tests owed: Users and access
 
-> **In plain words.** The phone tests still owed on the Users pages and the access pages, split
-> from [Phone tests owed](phone-tests.md) on 2026-11-14 so each list stays small enough to read
-> whole. They run the same way, and a passed or failed line moves to that list's "Passed" or
-> "Failed, to fix" with the date.
+> **In plain words.** Phone tests still owed on the Users and access pages. A passed or failed line
+> moves to [Phone tests owed](phone-tests.md) with the date.
 
 Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-users.md).
 

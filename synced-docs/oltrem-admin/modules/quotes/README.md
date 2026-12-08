@@ -1,9 +1,8 @@
 # @oltrem/quotes
 
-The prices the company sends its customers, line by line. Staff make a draft at a place and send it
-to a customer, who is emailed and accepts or declines it on `/account` until its last day; the
-maker is told. An answer is final. Every step is audited, so an automation can follow
-`quotes.accept` with a task, an email or the client's own action.
+Prices the company sends its customers. Staff make a draft at a place and send it; the customer is
+emailed and accepts or declines on `/account` until the last day, and the maker is told. An answer
+is final. Every step is audited, so an automation can follow `quotes.accept`.
 
 ## Using it
 
@@ -34,6 +33,7 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 | `send` | Nobody is emailed; a sent quote still waits on the account page. A `waiting` status (no email service yet) is said with a link to Email settings |
 | `isCustomer` | Any address is taken; with it a send or resend goes only to a customer who is on (`KIT-E-3802`), and a draft's page says so first |
 | `links` | Without it a link id is refused; the template passes the CRM's `exists` |
+| `products` | A line's product id is not checked; the template passes the CRM's `productsExist`, and the editor offers Add from products |
 | `issuer` | The lines under the company name on the printable page; the client template passes `invoices.issuer`, so both read the same |
 
 Two capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history)
@@ -57,7 +57,7 @@ Limits are `LIMITS` in `src/quotes.ts`.
 
 Only a draft changes or is sent (one past its last day is changed first); a draft or sent quote is
 withdrawn; an answered one stays (`KIT-E-3801`). The answer is one write that checks it is still
-sent, theirs and in date, so a second answer or one after a withdrawal changes nothing.
+sent, theirs and in date, so a second answer changes nothing.
 
 ## The pages
 
@@ -65,12 +65,16 @@ sent, theirs and in date, so a second answer or one after a withdrawal changes n
 |---|---|
 | `/quotes` | Chips `VIEWS` with counts; **Make a quote**; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
 | `/quotes/new` | Place as chips, customer (from `?email=`), title, six line rows, last day (30 days ahead), note |
-| `/quotes/:id` | State; Send, Change, Withdraw, Email it again while open, Print or save as PDF; on an accepted quote with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) or **Open invoice N** once one not void bills the same customer and title; lines, total, note, dates. A non-customer draft links Customers |
+| `/quotes/:id` | State; Send, Change, Withdraw, Email it again, Print or save as PDF; on an accepted quote with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) or **Open invoice N**; lines, total, note, dates |
 | `/quotes/:id/change` | The new form, for a draft |
+| `/quotes/settings` | Line details, default tax, terms, purchase terms and valid days (`quotes.line_details`, `.tax`, `.terms`, `.purchase_terms`, `.valid_days`) |
 
-The account page lists "Your quotes": number, title, total, lines, note, and while open **Accept the
-quote** and **Decline** (`/account/act/quotes/<id>/<accept|decline>`); the title opens the printable
-page (`/account/open/quotes/<id>`) once sent and while not withdrawn.
+The account page lists "Your quotes" with **Accept the quote** and **Decline** while open
+(`/account/act/quotes/<id>/<accept|decline>`); the title opens the printable page
+(`/account/open/quotes/<id>`) once sent and while not withdrawn.
+
+The editor (`src/editor.tsx`, `/ui/doc-editor.js`) posts without a script; with one it adds and
+moves rows, applies presets and shows live totals and a preview, 600 ms after typing stops.
 
 ## The routes
 
@@ -79,9 +83,12 @@ page (`/account/open/quotes/<id>`) once sent and while not withdrawn.
 | `GET /quotes` (`view`, `email`) | `quotes.view` | `listed` (100) from `scanned` (500) rows, with places, counts and currency |
 | `POST /quotes` | `quotes.make` at the place | Makes a draft |
 | `GET /quotes/:id` | `quotes.view` at its place | One, with whether the reader makes quotes there |
-| `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page (`paperHtml`, `@oltrem/core-module`): company and issuer, lines, discounts, charges, taxes, total, schedule, terms, a stamp once answered, withdrawn, expired or while a draft |
+| `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page (`paperHtml`, `@oltrem/core-module`), stamped once answered, withdrawn or expired, or while a draft |
 | `POST /quotes/:id` | `quotes.make` at its place | Changes a draft; a field left out is kept, one sent empty clears |
 | `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft, or emails an open one again under a new message key; each answers `told` and `waiting` |
+| `POST /quotes/preview` | `quotes.view` | Paper and totals for a body, not saved (the editor's live preview) |
+| `POST /quotes/:id/duplicate` | `quotes.make` at its place | A new draft with the same lines |
+| `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |
 | `POST /quotes/:id/withdraw` | `quotes.make` at its place | Withdraws a draft or sent quote |
 
 Module parts: search (title or address), related (a client's quotes, by email), Needs you (accepted in the last week where the person makes
@@ -103,11 +110,9 @@ customer's `quotes.accept` or `.decline`, recorded by the customers' door.
 Block `38xx`: `KIT-E-3801` the quote can no longer change that way, `KIT-E-3802` the address is not
 a customer who is on. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`, not there `KIT-E-0404`.
 
-Not built: a signature with the acceptance; a PDF made by the portal; the editor for the new
-fields; a stored link to the invoice (matched by customer and title, and Needs you counts an
-accepted quote for a week even once invoiced); a reminder before the last day.
+Not built: a signature; a PDF made by the portal; a stored link to the invoice; a reminder before
+the last day.
 
 ## Tests
 
-Under `test/`, each file's opening comment says what it proves. The client template's screens
-journey makes a quote, sends it, and the customer accepts it on their account page.
+Under `test/`, each file's opening comment says what it proves.

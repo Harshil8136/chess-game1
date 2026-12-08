@@ -8,10 +8,8 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 # Phone tests owed: the Apps page
 
-> **In plain words.** The phone tests still owed on Admin, Integrations, Apps, moved here from
-> [the flows list](phone-tests-flows.md) on 23 November so each list stays small enough to read
-> whole. They run the same way, and a passed or failed line moves to
-> [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
+> **In plain words.** Phone tests still owed on Admin, Integrations, Apps. A passed or failed
+> line moves to [Phone tests owed](phone-tests.md) with the date.
 
 Owed from before 2026-11-27 (chat alert, analytics apps and their sign-in): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 

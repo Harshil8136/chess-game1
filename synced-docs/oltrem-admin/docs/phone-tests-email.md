@@ -8,10 +8,8 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-11; the reco
 
 # Phone tests owed: Email and Mail
 
-> **In plain words.** The phone tests still owed on the Email pages and the Mail setup, split
-> from [Phone tests owed](phone-tests.md) on 2026-11-11 so each list stays small enough to read
-> whole. They run the same way, and a passed or failed line moves to that list's "Passed" or
-> "Failed, to fix" with the date.
+> **In plain words.** Phone tests still owed on the Email pages and the Mail setup. A passed or
+> failed line moves to [Phone tests owed](phone-tests.md) with the date.
 
 Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-email.md).
 

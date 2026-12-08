@@ -126,7 +126,7 @@ AI apps ask first for bulk, Undo, restore, import and any change to fields, pipe
 the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 Products (0152), what quote and invoice lines are taken from: `GET /products` (`crm.read`; `after`,
-`limit`, `archived=1`); `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
+`limit`, `archived=1`, `q` on name or code); `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
 `/restore` need `crm.manage`. Name, code (SKU, unique when not empty), description, unit, price, 20
 details. The price is `null` without `crm.money.read`, set only with `crm.money.edit`. Archived,
 never removed. `store.exists` says which deal, company and contact ids are in the company.
@@ -158,7 +158,7 @@ Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
-Not built yet: product pages and an editor picker, products in search; email sync, pages for a stage's required fields and a lost reason on one move
+Not built yet: product pages, products in search; email sync, pages for a stage's required fields and a lost reason on one move
 (the API takes them), record access, duplicates, full-text search.
 
 ## Tests

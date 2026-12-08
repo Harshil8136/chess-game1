@@ -198,3 +198,4 @@ The records since 25 November:
 | [The visual QA loop](2026-12-06-visual-qa-loop.md) | page pictures, Haiku inspectors, Sonnet lead; readable times, CRM audit words, chosen chip in view; P1560-P1562 |
 | [Every pop-up a card in the middle of the screen](2026-12-06-dialogs-centred.md) | dialogs and confirms centred on a phone too, growing in and out, side panels still slide; P854-P856 |
 | [Quotes and invoices as full documents](2026-12-08-document-groundwork.md) | taxes, discounts, schedule, links, one sums file; CRM products; migrations 0150-0152 |
+| [The quote builder with a live preview](2026-12-08-quote-builder.md) | one editor, live totals and paper, products, settings, duplicate; P1605-P1609 |

@@ -8,10 +8,9 @@ sources: [archive/records/2026-11-23-connected-data-edits.md; archive/records/20
 
 # Phone tests owed: Connected data
 
-> **In plain words.** The phone tests still owed on the Data pages from 22 November on, split
-> from [the flows' phone tests](phone-tests-flows.md), which was full, so each list stays small
-> enough to read whole (P386 to P393 stay there). They run the same way, and a passed or failed
-> line moves to [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
+> **In plain words.** Phone tests still owed on the Data pages (P386 to P393 stay in
+> [the flows list](phone-tests-flows.md)). A passed or failed line moves to
+> [Phone tests owed](phone-tests.md) with the date.
 
 ## Owed
 

@@ -8,10 +8,8 @@ sources: [archive/records/2026-11-23-files-explorer.md; modules/files/README.md;
 
 # Phone tests owed: Files
 
-> **In plain words.** The phone tests still owed on the Files page from its rebuild on 23 November
-> on, kept in their own list so each list stays small enough to read whole. They run the same way,
-> and a passed or failed line moves to [Phone tests owed](phone-tests.md)'s "Passed" or "Failed,
-> to fix" with the date.
+> **In plain words.** Phone tests still owed on the Files page since its rebuild on 23 November. A
+> passed or failed line moves to [Phone tests owed](phone-tests.md) with the date.
 
 ## Owed
 
