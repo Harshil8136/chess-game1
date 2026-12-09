@@ -51,23 +51,23 @@ From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P646 | Signed in on two browsers: My access, Your sign-ins, Sign out on the other one | It asks first; that browser is signed out, this one stays |
-| P647 | After P644: My access, Your sign-ins; as the Owner, the person's Sessions | The sign-in reads "Also used from …" in the attention colour |
-| P644 | Signed in on the phone; switch a VPN to another country, open any page | An email "Your sign-in to … was used from another country" with both places and your local time; Owner: Alerts shows Mark resolved |
-| P645 | Sign in from a new browser, open the email | The subject names the browser and country; the time reads in your time zone, with UTC beside it |
+| P646 | Two browsers: Your sign-ins, Sign out the other | Asks first; that one is signed out |
+| P647 | After P644: Your sign-ins; Owner: their Sessions | "Also used from …" in attention colour |
+| P644 | Phone signed in; VPN to another country, open a page | Email "used from another country", both places, your time; Owner: in Alerts |
+| P645 | Sign in from a new browser, open the email | Subject names browser and country; your local time, UTC beside |
 
 From [record](../archive/records/2026-11-24-sign-in-alerts-on.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P643 | Settings, Modules, Access (Sign-in alerts never switched off) | Sign-in alerts on; signing in from another browser brings the email |
+| P643 | Settings, Modules, Access | Sign-in alerts on; a new browser brings the email |
 
 From [record](../archive/records/2026-11-24-report-a-sign-in.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P640 | My access, Your sign-ins | Report a sign-in and Sign out everywhere, in one row; Report a sign-in asks first and says access admins are told |
-| P641 | Signed in on two browsers: Report a sign-in on one, then Report and sign out | Signed out on both; alert recipients get a Critical email naming you and the other browser |
+| P640 | My access, Your sign-ins | Report a sign-in and Sign out everywhere in one row; Report asks first |
+| P641 | Two browsers: Report and sign out on one | Both signed out; a Critical email names you and the other browser |
 
 From [record](../archive/records/2026-11-22-main-inbox-step.md):
 
@@ -301,6 +301,14 @@ From [record](../archive/records/2026-12-08-json-view.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1634 | A role, JSON: type `lists.raed`, Check | "Did you mean "lists.read"?"; delete a comma: line and column |
-| P1635 | Fix it, Check, then Save | Check lists Adds and Removes, saves nothing; Save applies |
+| P1634 | Role JSON: `lists.raed`, Check | "Did you mean"; a lost comma: line, column |
+| P1635 | Fix, Check, Save | Check lists changes only; Save applies |
 | P1604 | A role you made; tap a module's name, then More | It opens; More sits on the title's line |
+
+From [record](../archive/records/2026-12-09-deactivate-not-delete.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1695 | The stuck role, Assigned to | No unnamed key; Deactivate |
+| P1696 | Deactivate, confirm | Deactivated--Name, amber band |
+| P1697 | Roles, Deactivated | Listed there |

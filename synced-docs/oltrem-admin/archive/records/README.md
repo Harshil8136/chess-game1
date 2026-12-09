@@ -193,6 +193,7 @@ The records since 25 November:
 | [Alerts, error codes, audit entry](2026-12-07-alerts-and-error-codes.md) | false sign-in, live-copy and forwarding alerts stopped; /docs/errors; compact open entry; P1598-P1600 |
 | [Sections switched off](2026-12-07-sections-off.md) | CRM and others off for a role, group or person, Off wins; migration 0149; P1602-P1603 |
 | [JSON view](2026-12-08-json-view.md) | one box with Check, exact errors, standard words; P1634-P1635 |
+| [Deactivate, never delete](2026-12-09-deactivate-not-delete.md) | keys, roles, groups renamed Deactivated--; migration 0159; P1695-P1697 |
 | [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size, kept per person; P1520, P1523 |
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
