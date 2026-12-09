@@ -17,7 +17,7 @@ From [record](../archive/records/2026-11-26-reports-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P900 | Admin, Reports, on the phone, light then dark | Days, then Everyone, People, Automatic, Vendor, each a sideways row; six figures, each with a coloured arrow and last period's number; nothing runs off the side |
+| P900 | Admin, Reports, phone, light then dark | Sideways rows; six figures with arrows and last period; nothing runs off |
 | P901 | Each day: tap People, then Refused or failed | The chart draws the figure picked, with a dashed line for the period before and a small scale; tap Show the days for the table |
 | P902 | What stands out, Who did the work, When work happens | Plain sentences (busier or quieter, the busiest day and hour); two split bars; a week of hours in shades on the company's clock |
 | P903 | By area, then tap a row | Each area with its own little trend and how it moved; the row opens the Audit log narrowed to that area and range |

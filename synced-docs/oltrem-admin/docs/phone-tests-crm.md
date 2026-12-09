@@ -29,3 +29,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1729 | New quote, before typing; Bill to | Paper at once; name under Prepared for |
 | P1730 | New invoice: paste 2 sheet rows into a line; reload | 2 lines; Restore it brings them back |
 | P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |
+| P1735 | A company with phone, website, LinkedIn, country: About | Coloured groups, icons, flag; call, open and copy work |

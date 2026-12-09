@@ -96,7 +96,7 @@ note may mention up to 10 readers (`GET /people`).
 |---|---|
 | `/crm/deals` | Deal tiles above every layout (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days, 90 days; amounts need the money right, kept 5 minutes). One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; pencil: Quick edit; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
+| `/crm/:object/:id` | Three columns (About: groups as coloured blocks, each field with its icon, a country its flag, LinkedIn its mark, a website its initial; phone, email and links with call or open and copy; a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today; a number opens their list |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost by owner and win rate by owner and pipeline (90 days), won by month (12 months), activities per person (7 days); CSV each but the months |

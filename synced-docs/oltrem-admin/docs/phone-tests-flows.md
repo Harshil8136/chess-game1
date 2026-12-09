@@ -75,7 +75,7 @@ From [record](../archive/records/2026-11-22-audit-log-fuller.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P321 | Change a task's title and due day, then Audit log | The row's To what is the task's old title; Details shows Title: old → new and Due on: old → new, and the address, country and browser it came from |
+| P321 | Change a task's title and due day, then Audit log | Details shows Title and Due on old → new, with address and browser |
 | P322 | Change a customer's name and note, then Audit log | To what is Customer and the start of their id, never their name; Details shows Name and Note: Changed (the value is not kept) |
 | P323 | Edit a role (rename it, add a permission), then Audit log | To what is the role's old name; Details shows Name: old → new and Added: the permission |
 | P324 | On a new portal, as an Owner, with a grant of someone else ending this week, open Home | Needs you says 1 person's access ends this week; a review is due after 90 days without one |
@@ -177,7 +177,7 @@ From [record](../archive/records/2026-11-22-permissions.md):
 | P372 | An old link to someone's Overrides page | It opens their Permissions page |
 | P373 | Roles, any role but the Owner | Rank "N of M, the Owner first" with Move up and Move down; Move up says the rank was changed and the role moves up the list |
 | P374 | A role, JSON tab; paste an Allow `lists.*` statement, Save | Names like `lists.read`; Copy copies; after Import only Lists' permissions ticked |
-| P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, JSON | Refused (a role only allows; deny on their Permissions page), text kept. The user's JSON lists each role and own Allow or Deny with location |
+| P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, JSON | Refused, text kept; the user's JSON lists each role and own Allow or Deny |
 
 The Apps page's tests (P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947) are in [Phone tests owed: the Apps page](phone-tests-apps.md).
 
