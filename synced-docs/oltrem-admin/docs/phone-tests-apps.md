@@ -82,14 +82,15 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1563 | Make a key; its Permissions tab | "Narrow what this key can do" folded, open when narrowed; two columns on a computer |
 | P1574 | A key used from Claude or ChatGPT; its page, Limits card | Model (as the AI said) and Tools used, such as read, find_contacts |
 | P1575 | Ask Claude to add a CRM field or pipeline | It waits under Approvals; find_contacts and log_crm_activity work at once |
-| P1624 | Key under a Viewer role, Email ticked Edit; its page | Limited by role band, Email (read-only), Change role |
+| P1624 | Viewer-role key, Email at Edit; its page | Limited by role band, Email read-only, Change role |
 | P1625 | That key from Gemini: send an email | Not offered; a refusal names what the role lacks |
 | P1626 | Allow an AI app, phone | Says what each role does; Read and change under Viewer stops |
 | P1627 | In Claude: "what time off is waiting", "clock me in" | find_time_off, clock_in answer; no tool past the key's role |
 | P1628 | Connect an AI app | Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
-| P1629 | Gemini key under Viewer: ask it to send an email | It says why and what to do next |
-| P1650 | Open /access/keys/sign-in with nothing after it | No sign-in request, Connect an AI app |
-| P1651 | Key with 2 changes a day: a refused change, then two good ones | The refused one is not counted |
+| P1629 | Viewer Gemini key: ask it to send an email | It says why and what to do |
+| P1650 | Open /access/keys/sign-in bare | No sign-in request, Connect an AI app |
+| P1651 | Key, 2 changes a day: 1 refused, 2 good | Refused one not counted |
+| P1720 | Ask an AI app for CRM reports | Pipeline by stage, win rate |
 | P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
 | P1367 | In Claude: make template Spring offer, send it to the Test list | Templates shows it; the AI shows the first copy and people, and asks |
 
