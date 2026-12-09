@@ -119,3 +119,6 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |
 | P1486 | Ask an AI app to give a CRM deal to someone else, or move it to Won | It waits under Approvals; other changes to the deal go through |
 | P1487 | Audit log, a row an AI app made, open it | "Came in" names the app and its tool, such as its change tool |
+| P1732 | A file's page, Save to Google Drive; pick the Google account | Back on the file: "Saved to Google Drive."; a folder named for the company holds it |
+| P1733 | An invoice or a quote, Save to Google Drive, twice in an hour | The PDF is in the same folder; the second goes with no Google sign-in |
+| P1734 | A file over 20 MB, Save to Google Drive | "Over 20 MB", nothing sent; a folder or view-only file has no button |

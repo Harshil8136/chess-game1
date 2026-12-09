@@ -28,6 +28,7 @@ go back, each with the start it must have.
 | Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/google-calendar` |
 | Gmail | `openid email …/auth/gmail.send` (no assessment), as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/gmail` |
 | Google Contacts | `openid email …/auth/contacts.readonly`, online | Token, lifetime, `who` |
+| Google Drive | `openid email …/auth/drive.file`, online | Token, lifetime, `who` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
 
@@ -89,11 +90,10 @@ A trip on its way at that moment fails, and the person presses again.
 1. **Deploy it** to the Vendor's Cloudflare account: `pnpm --filter @oltrem/relay run deploy`
    (`scripts/deploy.mjs`). wrangler refuses `secret put` before the Worker exists, so the first
    deploy asks in the terminal for every secret not set yet: the portals' addresses, then each
-   app's client ID and secret (a secret typed unseen; Enter skips a service not set up yet, kept
-   blank so it answers "not set up"). It makes the seal key itself, hands them all to wrangler in a
-   file deleted straight after, and deploys. Later deploys ask only for a secret added since; a
-   skipped service is set any time with `pnpm --filter @oltrem/relay exec wrangler secret put
-   <NAME>` (or in the dashboard, under the Worker's Settings, Variables and Secrets).
+   app's client ID and secret (typed unseen; Enter skips a service, which then answers "not set
+   up"). It makes the seal key itself, hands them all to wrangler in a file deleted straight after,
+   and deploys. Later deploys ask only for a secret added since; a skipped one is set any time with
+   `pnpm --filter @oltrem/relay exec wrangler secret put <NAME>` or in the dashboard.
 2. **Slack.** At api.slack.com/apps press Create New App, From scratch, name it and pick any
    workspace of yours. Under OAuth & Permissions add the redirect URL `https://<relay>/back/slack`
    and the bot scope `incoming-webhook`. Under Manage Distribution, activate public distribution
@@ -110,13 +110,14 @@ A trip on its way at that moment fails, and the person presses again.
    verified, people press Advanced, then Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
    client. Google Calendar: enable its API, add its two scopes and
    `https://<relay>/back/google-calendar`. Gmail and Google Contacts: enable the Gmail and People APIs, add
-   `.../auth/gmail.send`, `.../auth/contacts.readonly`, `https://<relay>/back/gmail` and `/back/google-contacts`.
+   `.../auth/gmail.send`, `.../auth/contacts.readonly`, `https://<relay>/back/gmail` and `/back/google-contacts`. Google Drive: enable the Drive API, add `/back/google-drive` (the `drive.file` scope is already there).
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
    application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
    permissions set Projects to Read and Secrets to Read, and, for the project's other sections in
-   the data part, Database, Edge Functions, Analytics, Auth and Organizations to Read where Supabase lists them (Organizations gives the Usage tab the plan and its limits, Auth the Settings tab's sign-in settings); nothing
-   else, and never Write. Copy its Client ID and secret. Connections made before these permissions
-   were added sign in again to read those sections.
+   the data part, Database, Edge Functions, Analytics, Auth and Organizations to Read where Supabase
+   lists them (Organizations gives the Usage tab the plan, Auth the Settings tab's sign-in
+   settings); nothing else, never Write. Copy its Client ID and secret. Older connections sign in
+   again to read those sections.
 6. **Airtable.** At airtable.com/create/oauth press Register new OAuth integration. Give it a name
    and the redirect URL `https://<relay>/back/airtable`, then under Scopes tick only
    `data.records:read` and `schema.bases:read`. Do not generate a client secret: the portals renew
@@ -127,26 +128,18 @@ A trip on its way at that moment fails, and the person presses again.
    portal with its own address the relay's address and keeps `RELAY_PORTALS` to their list
    (docs/reference/fleet.md, step 6). A portal outside the fleet: add its address to
    `RELAY_PORTALS`, and as the Vendor set Settings, System, "Sign-in service for Slack, Discord,
-   Google, Supabase, Airtable and PostHog" to `https://<relay>`. The Apps page then offers "Continue to Slack", "Continue to Discord" and "Create the sheet in
-   Google", the data part's Connect Supabase and Connect Airtable pages "Continue with Supabase"
-   and "Continue with Airtable", and the analytics pages "Continue with PostHog" and "Continue with
-   Google Analytics".
+   Google, Supabase, Airtable and PostHog" to `https://<relay>`. The Apps, data and analytics pages then offer the one-step buttons.
 
 ## Tests
 
 `test/relay.test.ts`, inside the Workers runtime with the token endpoints answered by the test: the
-seven entries and scopes; portals and states accepted; an unknown portal refused without a redirect
-at start and return; Slack and Discord exchanged with the secret and only the webhook sealed back;
-Google's sheet made by the relay, its verifier, and no sheet without the portal's own sealed link,
-for another portal, a formula with more than the link, or a Google failure; refused, expired (or
-dated ahead), not set up and failed trips said so; GET only; `/key`; a refusal page naming no
-setting; fields kept only as named and prefixed. Supabase: PKCE, HTTP Basic, the only project's key
-read once, several as a list, a sealed project only when the account's, none without a key, its
-tokens and `/renew/supabase` (a refused token 400). Airtable: scopes, PKCE, the id alone, tokens and
-id sealed back, an answer without a refresh token failed. An unknown service: not set up. PostHog:
-the client document, the id and PKCE, tokens, projects, organizations and region sealed back; its
-own refusal a logged failure, a cancel a refusal. Google Analytics: offline and
-consent, a renewal without a refresh token handing back the one given.
+entries and scopes; portals and states accepted; an unknown portal refused without a redirect;
+Slack and Discord exchanged with the secret and only the webhook sealed back; Google's sheet made
+by the relay and none without the portal's own sealed link; refused, expired, not set up and failed
+trips said so; GET only; `/key`; fields kept only as named and prefixed. Supabase: PKCE, HTTP Basic,
+the project's key read once, a list for several, tokens and `/renew/supabase`. Airtable: PKCE, the
+id alone, tokens sealed back. PostHog: the client document, tokens, projects, organizations and
+region. Google Analytics: offline and consent, a renewal handing back the refresh token given.
 
 `scripts/relay-deploy.test.mjs` (Node): required secrets read from `wrangler.jsonc`, a Worker not yet
 deployed read as having none, other wrangler failures reported, portals asked until named, a service

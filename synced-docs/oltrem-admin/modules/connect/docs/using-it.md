@@ -26,12 +26,12 @@ const connect = createConnect<Env>({
 const modules = [iam.module, /* ... */ withPages(connect.module, connectPages)];
 ```
 
-The template wires four calendar sources (bookings, shifts, time off, tasks, each store's
-`calendar()`) and three sheets (records' lists and forms through `exportCsv`, invoices through
-`store.csv()`). A switched-off module's source offers and opens nothing. No binding, secret or
-variable is added: one-click uses the KEK and the Vendor's setting `connect.relay` (the relay's
-address); empty, the cards offer the pasted link only. Routes sit under `/api/connect`; apps read
-the public `/hooks/connect/calendar/<secret>.ics` and `/hooks/connect/sheet/<secret>.csv`.
+The template wires four calendar sources (bookings, shifts, time off, tasks), three sheets (lists
+and forms through `exportCsv`, invoices through `store.csv()`) and three drives (files, invoices,
+quotes). A switched-off module's source offers and opens nothing. No binding, secret or variable is
+added: one-click uses the KEK and the setting `connect.relay`; empty, the cards offer the pasted
+link only. Routes sit under `/api/connect`; apps read `/hooks/connect/calendar/<secret>.ics` and
+`/hooks/connect/sheet/<secret>.csv`.
 
 ## Who may do what
 
@@ -53,9 +53,9 @@ calendar app (`calendar:google-calendar`, `calendar:apple-calendar`, `calendar:o
 `calendar`); a new one replaces only that app's.
 
 A link closes for good when its person deletes it, when an Owner signs out, blocks or switches off
-the person (`iam_principals.signed_out_at` at or after it was made; switched on again, old links
-stay closed), or after `idleDays` unread; it is deleted at the next try. During a block, or for a
-list the person may no longer see, it opens nothing.
+the person (`iam_principals.signed_out_at` at or after it was made; old links stay closed), or
+after `idleDays` unread; it is deleted at the next try. During a block, or for a list the person
+may no longer see, it opens nothing.
 
 | `LIMITS` | Value |
 |---|---|
@@ -71,14 +71,20 @@ the page says anyone with the link reads them.
 
 ## One-click sign-in
 
-Slack (`incoming-webhook`), Discord (`webhook.incoming`) and Google (`drive.file`, online access, no
-refresh token) in one press, the portal holding no app's secret. The Vendor runs one connect relay
-for every portal (`packages/relay`); `ONE_CLICK` lists its services (also Supabase, Airtable,
-PostHog, Google Analytics, Resend, Gmail, Google Contacts). Resend and Gmail start from Email
+Slack (`incoming-webhook`), Discord (`webhook.incoming`) and Google (`drive.file`, online, no refresh
+token) in one press, the portal holding no app's secret. The Vendor runs one connect relay for every
+portal (`packages/relay`); `ONE_CLICK` lists its services (also Supabase, Airtable, PostHog, Google
+Analytics, Resend, Gmail, Google Contacts, Google Drive). Resend and Gmail start from Email
 settings and come back there (`?signedin=<service>` or `?trip=<why>`), saved as the company's email
 service (only its id answered). Google Contacts (`contacts.readonly`, an hour, no refresh) starts
 with `then` (a `/crm` page), comes back `?contacts=<held>`, and `POST /google-contacts/people`
 reads 100 a page (`page` = `next`) or `{expired: true}`; nothing is stored.
+
+**Save to Google Drive** (relay `google-drive`: `drive.file`, an hour) saves a file, invoice or
+quote; `drives` of `createConnect` names the sources (`DriveSource.open` reads as the session, 20 MB
+at most). A page button posts `what` (`files:<id>`) and `back` to `/connect/google-drive/save`; a
+sealed `__Host-gdrive` cookie saves at once, else the trip runs first. The file lands in a `<company>
+portal` folder, back `?drive=saved`, `failed`, `signin` or `toolarge`; audited `connect.drive-save`.
 
 ### Two-way Google Calendar
 
@@ -87,7 +93,8 @@ needs `connect.self`. The portal makes `<company> portal` in the person's accoun
 `connect.google-calendar` (5 min, a person due each 15) puts, changes or removes up to
 `SYNC.changes` (12) events a day back to 90 ahead, and remakes a deleted calendar.
 `connect.google.busy` gives Bookings `KIT-E-3103` (Google silent 3 s never refuses). Disconnect or
-another account removes and revokes; ended by Google: `calendar:google-sync:ended`. `/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
+another account removes and revokes; ended by Google: `calendar:google-sync:ended`.
+`/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
 The card's choices, sealed with the tokens (`SyncSettings`, audited `connect.calendar-settings`):
 sources left out, busy check on or off, reminders (Google's, none, 10 or 60 min), and Meet links
 (`off`, `ticked`: bookings with `meet`, `all`: every entry with a `meet` field; never shifts).
@@ -113,21 +120,21 @@ sequenceDiagram
 
 | Safeguard | How |
 |---|---|
-| No secret in a portal | App ids and secrets are relay Worker secrets; the relay stores nothing and answers only GET |
-| Only known portals | The relay returns only to an origin in `RELAY_PORTALS`, refusing others without a redirect |
+| No secret in a portal | App ids and secrets are relay Worker secrets; it stores nothing and answers only GET |
+| Only known portals | The relay returns only to an origin in `RELAY_PORTALS`, else no redirect |
 | Only that trip | The answer is sealed (ECDH P-256, HKDF-SHA-256, AES-256-GCM) to a key made for the trip, service and nonce as additional data; the private half stays in the browser under the KEK |
-| Only from the relay | The portal reads the relay's public key from `/key` and refuses any other seal; unreadable, nothing opens and the page says a step is not available |
+| Only from the relay | The portal reads the relay's public key from `/key` and refuses any other seal; unreadable, nothing opens |
 | Only this person, now | The trip names person and company; refused after `TRIP_MINUTES` (10), or for another person, nonce or service; the cookie is cleared on every way back |
-| Checked three times | The relay keeps only named fields with their prefix (`https://hooks.slack.com/services/`, `https://discord.com/api/webhooks/`); the portal checks again, then the Developer module |
-| Same permissions | A chat needs `developer.manage`, a sheet `connect.share`; the alert is made as the person |
+| Checked three times | The relay keeps only named fields with their prefix (`https://hooks.slack.com/services/`, `https://discord.com/api/webhooks/`); the portal checks again, then Developer |
+| Same permissions | A chat needs `developer.manage`, a sheet `connect.share`; made as the person |
 | No Google token in a portal | The portal picks the link's secret first and sends its address sealed to the relay, which creates the sheet and returns only its address; the link is written only then |
-| Never a dead end | One step only for an app the relay names at `/ready`; the rest get the other way, and a "not set up" trip names the app |
-| Setup checklist | At the foot of Apps the Vendor sees each one-step app Ready, or its steps |
+| Never a dead end | One step only for an app the relay names at `/ready`; the rest get the other way |
+| Setup checklist | At the foot of Apps the Vendor sees each app Ready, or its steps |
 | Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone and the person returns there with it |
 | Every trip said | `connect.oneclick-finish` in the audit log: `ok` with `account` (Google's verified email, Slack's workspace, PostHog's organizations), or `failed`/`refused` with the step that stopped it (`why`) |
 
-Teams and Google Chat would need Microsoft's and Google's verification and a kept refresh token;
-Zapier and Make only for store-listed apps. They stay on the pasted link.
+Teams, Google Chat, Zapier and Make stay on the pasted link (verification, a kept refresh token or
+store listing would be needed).
 
 ### Supabase and Airtable, for the data part
 
@@ -139,14 +146,12 @@ Only **Connect** (a form post, `POST /api/connect/oneclick/held` with `use`) ope
 person still holds `data.manage`, and saves it through the data part's `POST /api/data/connections`
 (fresh sign-in as always), so a way back someone else hands over cannot connect their database.
 Afterwards the cookie keeps only `made.<id>`, so Back or a second press opens that connection
-("already connected", also on `KIT-E-4104`). **Cancel** clears it. Buttons leaving for the relay
-carry `data-reload`.
+("already connected", also on `KIT-E-4104`). **Cancel** clears it.
 
 | Service | What the relay returns | Saved as |
 |---|---|---|
 | Supabase (Projects Read, Secrets Read) | Address, name and secret key (checked again: `<ref>.supabase.co`, `sb_secret_…`); several give a page of buttons, each signing in again with its ref sealed; none with a key says where to make one | The key, plus `access`, `refresh`, `expires` when all three read right (printable, at most 4,096 characters, at most a day) |
 | Airtable (`data.records:read`, `schema.bases:read`, PKCE without a client secret) | The access token (an hour), the refresh token (60 days, replaced on use) and the integration's id; the page asks "Connect Airtable?" | `token`, `refresh`, `expires`, `client`; each portal renews itself |
 
-The way back, confirm page and Cancel carry the service (`?p=airtable`), so a stale trip lands on
-the right page. How the data part renews is in its
-[timed checks page](../../data/docs/timed-check-and-home.md#sign-in-with-airtable).
+The way back, confirm page and Cancel carry the service (`?p=airtable`). How the data part renews
+is in its [timed checks page](../../data/docs/timed-check-and-home.md#sign-in-with-airtable).
