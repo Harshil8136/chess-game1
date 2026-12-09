@@ -1,435 +1,51 @@
 {
   "v": 1,
-  "run": "20261208T063215Z-c9ee63",
-  "startedAt": "2026-12-08T06:32:26.125Z",
+  "run": "20261209T041730Z-408f49",
+  "startedAt": "2026-12-09T04:17:40.833Z",
   "verdict": "fail",
-  "seconds": 7233,
+  "seconds": 2740,
   "repos": [
     {
-      "name": "oltrem-admin",
-      "commit": "2c22eee",
+      "name": "cf-admin",
+      "commit": "cc60b2d",
+      "tested": true,
+      "suites": [
+        {
+          "id": "verify",
+          "status": "fail",
+          "seconds": 15
+        },
+        {
+          "id": "security",
+          "status": "warn",
+          "seconds": 180
+        },
+        {
+          "id": "tests",
+          "status": "fail",
+          "seconds": 2393
+        }
+      ]
+    },
+    {
+      "name": "cf-astro",
+      "commit": "4365435",
       "tested": true,
       "suites": [
         {
           "id": "verify",
           "status": "pass",
-          "seconds": 503
+          "seconds": 61
         },
         {
           "id": "security",
-          "status": "pass",
-          "seconds": 1263
-        },
-        {
-          "id": "api",
-          "status": "pass",
-          "seconds": 42
-        },
-        {
-          "id": "keys",
-          "status": "pass",
-          "seconds": 1383
-        },
-        {
-          "id": "pages",
-          "status": "pass",
-          "seconds": 50
-        },
-        {
-          "id": "visual",
-          "status": "warn",
-          "seconds": 977
-        },
-        {
-          "id": "browser",
-          "status": "pass",
-          "seconds": 50
-        },
-        {
-          "id": "queries",
-          "status": "pass",
-          "seconds": 0
-        },
-        {
-          "id": "cpu",
-          "status": "pass",
-          "seconds": 47,
-          "cpu": [
-            {
-              "path": "/settings",
-              "ms": 9.4,
-              "median": 9.6
-            },
-            {
-              "path": "/providers",
-              "ms": 8.7,
-              "median": 10.2
-            },
-            {
-              "path": "/audit",
-              "ms": 8.2,
-              "median": 11.8
-            },
-            {
-              "path": "/email",
-              "ms": 7.8,
-              "median": 8.6
-            },
-            {
-              "path": "/health",
-              "ms": 7.2,
-              "median": 9
-            },
-            {
-              "path": "/backup",
-              "ms": 6.8,
-              "median": 7.7
-            },
-            {
-              "path": "/",
-              "ms": 6.6,
-              "median": 8.1
-            },
-            {
-              "path": "/alerts",
-              "ms": 6.1,
-              "median": 6.9
-            },
-            {
-              "path": "/github",
-              "ms": 6,
-              "median": 6.4
-            },
-            {
-              "path": "/notifications",
-              "ms": 6,
-              "median": 7.2
-            },
-            {
-              "path": "/customers",
-              "ms": 5.4,
-              "median": 6.6
-            },
-            {
-              "path": "/files",
-              "ms": 5.3,
-              "median": 5.5
-            },
-            {
-              "path": "/campaigns",
-              "ms": 5.3,
-              "median": 5.7
-            },
-            {
-              "path": "/quotes",
-              "ms": 5.2,
-              "median": 5.5
-            },
-            {
-              "path": "/access",
-              "ms": 5.2,
-              "median": 6
-            },
-            {
-              "path": "/invoices",
-              "ms": 5.1,
-              "median": 5.6
-            },
-            {
-              "path": "/connect",
-              "ms": 5,
-              "median": 5.7,
-              "slower": true
-            },
-            {
-              "path": "/jobs",
-              "ms": 5,
-              "median": 5.9
-            },
-            {
-              "path": "/shifts",
-              "ms": 5,
-              "median": 5.5
-            },
-            {
-              "path": "/people",
-              "ms": 5,
-              "median": 6.2
-            },
-            {
-              "path": "/privacy",
-              "ms": 4.9,
-              "median": 5.2
-            },
-            {
-              "path": "/records",
-              "ms": 4.8,
-              "median": 5.7,
-              "slower": true
-            },
-            {
-              "path": "/timeclock",
-              "ms": 4.8,
-              "median": 5.7
-            },
-            {
-              "path": "/look",
-              "ms": 4.7,
-              "median": 5.6
-            },
-            {
-              "path": "/expenses",
-              "ms": 4.7,
-              "median": 5.4
-            },
-            {
-              "path": "/announcements",
-              "ms": 4.7,
-              "median": 5.4
-            },
-            {
-              "path": "/automations",
-              "ms": 4.6,
-              "median": 5.6
-            },
-            {
-              "path": "/developer",
-              "ms": 4.5,
-              "median": 4.9
-            },
-            {
-              "path": "/assets",
-              "ms": 4.5,
-              "median": 5.3
-            },
-            {
-              "path": "/analytics",
-              "ms": 4.4,
-              "median": 5.3
-            },
-            {
-              "path": "/tasks",
-              "ms": 4.3,
-              "median": 5.1
-            },
-            {
-              "path": "/approvals",
-              "ms": 4.2,
-              "median": 4.9
-            },
-            {
-              "path": "/bookings",
-              "ms": 3.7,
-              "median": 6.4
-            },
-            {
-              "path": "/timeoff",
-              "ms": 3.5,
-              "median": 5.2
-            },
-            {
-              "path": "/data",
-              "ms": 3.4,
-              "median": 4.9
-            }
-          ]
-        },
-        {
-          "id": "scale",
           "status": "fail",
-          "seconds": 850,
-          "cpu": [
-            {
-              "path": "/audit",
-              "ms": 25.4,
-              "median": 26.9
-            },
-            {
-              "path": "/",
-              "ms": 20.4,
-              "median": 22.7
-            },
-            {
-              "path": "/connect",
-              "ms": 19.5,
-              "median": 21.5
-            },
-            {
-              "path": "/invoices",
-              "ms": 14.8,
-              "median": 15.2
-            },
-            {
-              "path": "/customers",
-              "ms": 14.5,
-              "median": 20.2
-            },
-            {
-              "path": "/files",
-              "ms": 12.5,
-              "median": 12.6
-            },
-            {
-              "path": "/people",
-              "ms": 12.2,
-              "median": 13.2
-            },
-            {
-              "path": "/assets",
-              "ms": 12.1,
-              "median": 14
-            },
-            {
-              "path": "/quotes",
-              "ms": 11.4,
-              "median": 13.8
-            },
-            {
-              "path": "/start",
-              "ms": 11.3,
-              "median": 11.4
-            },
-            {
-              "path": "/alerts",
-              "ms": 11.2,
-              "median": 12.3
-            },
-            {
-              "path": "/access",
-              "ms": 11.1,
-              "median": 11.9
-            },
-            {
-              "path": "/providers",
-              "ms": 10.7,
-              "median": 11.1
-            },
-            {
-              "path": "/announcements",
-              "ms": 10.5,
-              "median": 10.6
-            },
-            {
-              "path": "/settings",
-              "ms": 10.1,
-              "median": 10.6
-            },
-            {
-              "path": "/jobs",
-              "ms": 9.8,
-              "median": 9.9
-            },
-            {
-              "path": "/analytics",
-              "ms": 9.2,
-              "median": 9.3
-            },
-            {
-              "path": "/health",
-              "ms": 8.6,
-              "median": 9
-            },
-            {
-              "path": "/tasks",
-              "ms": 8.3,
-              "median": 9.2
-            },
-            {
-              "path": "/timeoff",
-              "ms": 8.1,
-              "median": 8.3
-            },
-            {
-              "path": "/expenses",
-              "ms": 8.1,
-              "median": 8.9
-            },
-            {
-              "path": "/approvals",
-              "ms": 8,
-              "median": 8.1
-            },
-            {
-              "path": "/notifications",
-              "ms": 7.8,
-              "median": 7.8
-            },
-            {
-              "path": "/privacy",
-              "ms": 7.7,
-              "median": 8.5
-            },
-            {
-              "path": "/timeclock",
-              "ms": 7.5,
-              "median": 8.1
-            },
-            {
-              "path": "/backup",
-              "ms": 7.2,
-              "median": 7.2
-            },
-            {
-              "path": "/email",
-              "ms": 7.1,
-              "median": 7.9
-            },
-            {
-              "path": "/github",
-              "ms": 6.7,
-              "median": 7
-            },
-            {
-              "path": "/shifts",
-              "ms": 6.6,
-              "median": 8.4
-            },
-            {
-              "path": "/records",
-              "ms": 6.3,
-              "median": 7.3
-            },
-            {
-              "path": "/campaigns",
-              "ms": 6.3,
-              "median": 6.4
-            },
-            {
-              "path": "/bookings",
-              "ms": 6,
-              "median": 9.3
-            },
-            {
-              "path": "/look",
-              "ms": 5.9,
-              "median": 6.2
-            },
-            {
-              "path": "/developer",
-              "ms": 5.9,
-              "median": 6.1
-            },
-            {
-              "path": "/automations",
-              "ms": 5.6,
-              "median": 5.9
-            },
-            {
-              "path": "/data",
-              "ms": 5.2,
-              "median": 5.6
-            }
-          ]
-        },
-        {
-          "id": "fit",
-          "status": "pass",
-          "seconds": 136
+          "seconds": 68
         },
         {
           "id": "tests",
           "status": "pass",
-          "seconds": 3521
+          "seconds": 55
         }
       ]
     }

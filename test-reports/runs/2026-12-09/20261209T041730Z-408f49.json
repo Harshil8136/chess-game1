@@ -1,0 +1,847 @@
+{
+  "v": 1,
+  "run": "20261209T041730Z-408f49",
+  "startedAt": "2026-12-09T04:17:40.833Z",
+  "finishedAt": "2026-12-09T05:03:20.740Z",
+  "seconds": 2740,
+  "verdict": "fail",
+  "repos": [
+    {
+      "name": "cf-admin",
+      "commit": "cc60b2dd976d7193ccb202ba55d2b7037a722728",
+      "committedAt": "2026-12-05T22:47:34Z",
+      "subject": "VPS audit: three verbs for the Code tests page (tests.token, tests.untoken, tests.plan)",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "fail",
+          "seconds": 15,
+          "plain": "1 of the usual checks fail on the newest code (verify). Something pushed is broken.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| verify | FAILED | 15 s |\n\n**verify** (last lines):\n\n```text\n> cf-admin@0.1.0 verify\n> node scripts/verify.mjs\nQuick gates: test:gates, rules_check, docs_check, lint:md, a11y_check, audit_gate, secret_scan\n  FAIL  audit_gate      0.0 s  exit 127\n  FAIL  a11y_check      0.0 s  exit 127\n  FAIL  docs_check      0.0 s  exit 127\n  FAIL  rules_check     0.0 s  exit 127\n  FAIL  secret_scan     0.0 s  exit 127\n  FAIL  test:gates      0.2 s  exit 127\n  PASS  lint:md        15.0 s  Summary: 0 issues in 0 files\n----- audit_gate (python scripts/audit_gate.py) failed; its output -----\n/bin/sh: 1: python: not found\n----- a11y_check (python scripts/a11y_check.py) failed; its output -----\n/bin/sh: 1: python: not found\n----- docs_check (python scripts/docs_check.py) failed; its output -----\n/bin/sh: 1: python: not found\n----- rules_check (python scripts/rules_check.py) failed; its output -----\n/bin/sh: 1: python: not found\n----- secret_scan (python scripts/secret_scan.py) failed; its output -----\n/bin/sh: 1: python: not found\n----- test:gates (npm run test:gates) failed; its output -----\n> cf-admin@0.1.0 test:gates\n> python -m unittest discover -s scripts/tests -t .\nsh: 1: python: not found\nverify FAILED in 15 s: audit_gate, a11y_check, docs_check, rules_check, secret_scan, test:gates\n```",
+          "findings": [
+            {
+              "kind": "gate",
+              "id": "verify"
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 180,
+          "plain": "Look at: 24 medium, 44 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 24 medium, 44 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "fail",
+          "seconds": 2393,
+          "plain": "1 test(s) fail every time: the code or the test is broken.",
+          "detail": "4204 tests, 5 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (2393 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order | 4243 | 1 | 0 | 377 s |\n| 2 | shuffled files, seed 790440362 | 4243 | 1 | 0 | 389 s |\n| 3 | one worker at a time | 4243 | 1 | 0 | 759 s |\n| 4 | shuffled files, seed 791588690 | 4243 | 1 | 0 | 423 s |\n| 5 | shuffled files, seed 792011670 | 4243 | 1 | 0 | 445 s |\n\n**Fail every round**\n\n- `test/jobs-budget.test.ts › scheduled job D1 budgets pagespeed-sync stays inside its declared budget on an idle tick`: failed 5 of 5 (AssertionError: pagespeed-sync wrote 63 rows against a budget of 13.: expected 63 to be less than or equal to 13)",
+          "findings": [
+            {
+              "kind": "broken-test",
+              "id": "test/jobs-budget.test.ts › scheduled job D1 budgets pagespeed-sync stays inside its declared budget on an idle tick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cf-astro",
+      "commit": "4365435914014c40285601608d9f52d4f8476c04",
+      "committedAt": "2026-11-29T06:47:12Z",
+      "subject": "Heartbeat: cf-admin's Cloudflare Cron is the one runner; GitHub workflow removed",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 61,
+          "plain": "All 1 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| verify | passed | 61 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "fail",
+          "seconds": 68,
+          "plain": "FAILED: 1 critical, 24 high, 22 medium, 27 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "FAILED: 1 critical, 24 high, 22 medium, 27 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "vulnerable-package",
+              "severity": "critical",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "vulnerable-package",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "workflow",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 55,
+          "plain": "All 534 tests passed 5 times in a row, the files in a new order each time.",
+          "detail": "534 tests, 5 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (55 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order | 534 | 0 | 0 | 9 s |\n| 2 | shuffled files, seed 792554046 | 534 | 0 | 0 | 8 s |\n| 3 | one worker at a time | 534 | 0 | 0 | 21 s |\n| 4 | shuffled files, seed 792583317 | 534 | 0 | 0 | 8 s |\n| 5 | shuffled files, seed 792591749 | 534 | 0 | 0 | 8 s |\n",
+          "findings": []
+        }
+      ]
+    }
+  ],
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "mascotasmadagascar-cmd/cf-admin-madagascar": "MADAGASCAR",
+      "mascotasmadagascar-cmd/cf-astro": "MADAGASCAR"
+    }
+  },
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 17,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 31,
+        "requirements": 345,
+        "inCoveredSections": 152,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
