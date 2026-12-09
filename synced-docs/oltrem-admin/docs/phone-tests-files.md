@@ -192,7 +192,7 @@ From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P587 | Open Files on a computer, then on the phone | No Files rows in the sidebar; one row under the head: locations, Starred, Recent, Shared with me, Shared links, Trash, More (manager: reviews, Limits, Storage, usage); current marked |
+| P587 | Open Files on a computer, then on the phone | No Files rows in the sidebar; one row: locations, Starred, Recent, Shared with me, Shared links, Trash, More (manager); current marked |
 | P588 | Trash: tick two rows, Delete for good, then Empty the trash | Each asks first; after yes the rows are gone and a notice says how many |
 | P589 | In a folder tick two files, press Move, choose a folder by its path | Both land in that folder and the page says It was moved |
 | P590 | Shared links (or a file's Links): press End it | A question names the link and says it cannot be undone; Keep it leaves it open |

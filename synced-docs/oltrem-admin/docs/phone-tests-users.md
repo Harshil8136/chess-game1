@@ -75,7 +75,7 @@ From [record](../archive/records/2026-11-22-main-inbox-step.md):
 |---|---|---|
 | P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts, Send me a test in one row; four steps; who emails come from |
 | P401 | Press Send me a test | A notice that a test is on its way; within a minute, an email "Is this email in your main inbox?" from the portal's address |
-| P402 | On a computer: Gmail filter; Gmail Settings, See all settings, Filters and Blocked Addresses, Import filters, Create filters | One filter from the portal's domain: Categorize as Primary, Never send it to Spam; Send me a test lands in Primary |
+| P402 | Computer: Gmail filter; Gmail Settings, See all settings, Filters and Blocked Addresses, Import filters, Create | One filter from the portal's domain: Primary, never Spam; Send me a test lands in Primary |
 | P403 | On the phone: Add to contacts | The phone offers to save one contact, named after the portal's mail, with its email addresses |
 | P404 | Sign in from a new browser (Sign-in alerts on), open the email | Starts with Hello; its last line points to the one-minute step; tapping the address opens Notifications there |
 | P405 | Users and access: invite another of your addresses, open the email | It starts with Hello and ends with Once you are in, and the same line |

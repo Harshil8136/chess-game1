@@ -33,7 +33,7 @@ From [the data README](../modules/data/README.md):
 | P425 | Home, At a glance, with one database connected | A Databases line: "1 of 1" and OK; with nothing connected it says "None" and Off, at the bottom of the list |
 | P426 | Features, Data: Database checks on; an hour later Status | Off until switched on; Status lists "Shop cache: answers" (your connection's name), or the service's words when it stopped |
 | P427 | Work, Data, a database, Rename: type a new name, Save name | "Renamed.", the new name at the top and on the Data list; its tables open as before |
-| P428 | Sign in with Supabase and Connect a project already on the Data page (or press Connect twice) | That database's page opens with "This database was already connected, so nothing new was added."; the Data list still shows it once |
+| P428 | Sign in with Supabase and Connect a project already on the Data page (or press Connect twice) | Its page opens: "This database was already connected, so nothing new was added."; Data lists it once |
 | P429 | A database with more than 500 tables (or an Airtable account with more than 10 bases): its page | Under "Only part of the list is shown", Open a table by its name; a name not in the list opens its rows |
 
 From [record](../archive/records/2026-11-22-airtable-sign-in.md):
@@ -98,7 +98,7 @@ From [README](../modules/data/docs/pages.md#connecting-and-the-tables):
 | # | Open | You should see |
 |---|---|---|
 | P573 | Home and a signed-in Airtable database whose sign-in ended | Home says signed out, sign in again; the database says Signed out, with Sign in with Airtable again |
-| P670 | On a computer, open a Supabase table with IDs, emails and times | Every row on one line; IDs as 8 characters with a copy button, times as 29 Apr 2026 16:49, Yes and No as dots; the first column stays put when scrolling sideways |
+| P670 | On a computer, open a Supabase table with IDs, emails and times | Rows on one line; IDs as 8 characters with copy, times as 29 Apr 2026 16:49, Yes/No as dots; first column stays put sideways |
 | P671 | Press an ID's copy button and paste it somewhere | The whole ID |
 | P672 | As an Owner, open Hide or mask columns under a table's rows | A compact grid, each column's name and a Shown, Masked, Hidden switch on one line |
 | P761 | A database on the phone | One row of buttons (Ask in SQL, Rename, Change key, Remove database), one line of figures, the tables with tiles (blue table, violet view), then Editing and Recent changes |
@@ -142,7 +142,7 @@ From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-dat
 | P820 | The same Usage tab on the phone, light and dark | The cards stack one under another, nothing runs off the screen sideways, the meters fill each card |
 | P839 | Open a Neon database with its API key and press Usage | The branches are cards, the main one green with Main, its size and its state as a dot and a word |
 | P840 | Open a Turso database with its API token and press Usage | Under this month, The account's allowance: rows read, rows written, storage, databases, each with a meter and what is left where limited |
-| P886 | On an Upstash Redis database's page, Change key: fill in your Upstash account email and a read-only API key (Upstash Console, Account, Management API), leave the token empty, Save | Saved; the page shows a Usage tab beside Tables |
+| P886 | Upstash Redis database, Change key: account email and a read-only API key (Console, Account, Management API), token empty, Save | Saved; a Usage tab beside Tables |
 | P887 | Press Usage on that Upstash database | Today's commands, reads, writes, keys, connections, hit rate; month requests and storage with meters; plan, region, Console link |
 | P888 | Press Usage on an Upstash database without the email or the key, on the phone, light and dark | One notice saying to add the account email and a read-only API key with Change key |
 

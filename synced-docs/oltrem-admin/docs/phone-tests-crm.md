@@ -93,6 +93,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1661 | Sales, Team, phone | Clients past 3 figures: one line under the name |
 | P1673 | Projects, Board | Lanes fill width and height, each scrolls alone; sideways bar only if they don't fit |
 | P1674 | Add a project: Company, then Start | Company list floats (dialog never grows); Start: calendar, Tomorrow, typed "dec 25" |
+| P1679 | Deals, tap a name | Panel bar: Deals · 1 of 6, arrows (up off), expand, close; name large below |
 | P1630 | Deals, Board | Lanes even, no empty band; phone: stage once |
 | P1631 | Contacts, Import | One dashed box |
 | P1632 | Bookings, a room, phone | Days and date on one row |
