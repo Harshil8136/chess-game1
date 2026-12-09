@@ -166,7 +166,7 @@ From [record](../archive/records/2026-11-25-dialogs-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P750 | Customers, Add a customer; computer, then phone, light and dark | Head with icon tile, title, one line, close; fields side by side on a computer, stacked on a phone; fixed foot |
+| P750 | Customers, Add a customer; computer, phone | Rose icon tile head; email and name side by side, stacked on a phone; fixed foot |
 | P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay |
 | P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
 | P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |

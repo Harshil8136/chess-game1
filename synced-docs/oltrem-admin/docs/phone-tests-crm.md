@@ -53,3 +53,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1708 | As the client, Accept with no name; then name and PO | Refused without a name; then Accepted by name, day and PO on head and PDF |
 | P1709 | Send a quote to an address never added as a customer; open the email, tap the PDF line signed out | Sent, no refusal, no "add as customer" notice; the PDF opens |
 | P1710 | Send an invoice to such an address, then Resend; tap the first email's link, then the new one | The old link says not found; the new one opens the PDF |
+| P1699 | A deal, Link a record; then a contact card's role | Records: initials badge + Company/Contact chip; roles: coloured dots, no white list |

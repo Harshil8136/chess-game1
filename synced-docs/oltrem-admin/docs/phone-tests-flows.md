@@ -176,7 +176,7 @@ From [record](../archive/records/2026-11-22-permissions.md):
 | P371 | On that page pick Deny on one permission, Save without the box; then tick "Yes, deny what I picked", Save | First "Confirm the deny" with your pick kept; then saved, and that row reads No, denied for them |
 | P372 | An old link to someone's Overrides page | It opens their Permissions page |
 | P373 | Roles, any role but the Owner | Rank "N of M, the Owner first" with Move up and Move down; Move up says the rank was changed and the role moves up the list |
-| P374 | A role, JSON tab; paste `{"Version":"oltrem-2026-11","Statement":[{"Effect":"Allow","Action":"lists.*","Resource":"loc:*"}]}`, Save | The JSON lists names like `lists.read`; Copy copies it; after Import, "The policy was imported" and only Lists' permissions are ticked |
+| P374 | A role, JSON tab; paste an Allow `lists.*` statement, Save | Names like `lists.read`; Copy copies; after Import only Lists' permissions ticked |
 | P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, JSON | Refused (a role only allows; deny on their Permissions page), text kept. The user's JSON lists each role and own Allow or Deny with location |
 
 The Apps page's tests (P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947) are in [Phone tests owed: the Apps page](phone-tests-apps.md).

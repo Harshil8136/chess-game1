@@ -53,7 +53,7 @@ From [record](../archive/records/2026-11-23-connected-data-edits.md):
 | P435 | Work, Data, a Supabase, Neon or Turso database, as its manager: Editing (above the tables), Turn on editing | "Editing is on." at the top; the Editing section says On. Before that, Change key with a key that may write |
 | P436 | Open a table with a primary key and tap a row's first value | The row's page, a box per value; key, binary and JSON columns show their value and why they can't change; No value ticked when empty |
 | P437 | Change one value and press Save changes; open the table again | "Saved. You can undo it under Recent changes…"; the table shows the new value |
-| P438 | Open the same row in two tabs; save a change in one, then another change in the other | The second says "The row changed after you opened it" and saves nothing; its box shows the value now, with what you typed under it |
+| P438 | One row in two tabs; save a change in each | Second: "The row changed after you opened it", nothing saved; value now, your text under it |
 | P439 | The database's page, Recent changes: open the change, press Undo change | Before and after for each column, whole; then "Undone." and the row holds its old value; the change cannot be undone twice |
 | P440 | As the Owner, a row: Delete row, confirm; then open it under Recent changes and press Undo delete | "The row was deleted…"; after Undo the row is back with every value it had |
 | P441 | Change key back to a key that may only read, then Save changes on a row; then Turn off editing | "The key may only read this database", nothing changed; editing off: "Editing is off", no boxes |
@@ -150,7 +150,7 @@ From [README](../modules/data/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P889 | With Database checks on and an Upstash, Turso or Supabase database given its API key or access token, open Status an hour later | Under Data, a line for the services check: the database's name and "nothing needs a look" |
+| P889 | Database checks on, a database with its key; Status an hour later | Under Data: the database's name and "nothing needs a look" |
 | P890 | The same, for a database past 80% of its plan (or a Supabase disk 90% full) | Status shows the check to look at, naming the database and figure ("requests this month at 85% of the plan"); Home's Status counts it |
 
 From [screens README](../packages/screens/README.md):
@@ -167,7 +167,7 @@ From [Data](../modules/data/README.md):
 | P897 | A Supabase database, Overview tab | Five tabs; a verdict on top; Needs you with each problem, why and a link to fix it; figures; Look closer cards |
 | P898 | From the Overview open Health, then Settings, on the phone, light and dark | Overview stays marked in the tabs; the page opens as before; no tab row scrolls off the screen |
 | P899 | Supabase Storage, no bucket: New bucket (private), Upload files, pick two | Bucket made; Uploaded, both files listed; New folder makes a folder that opens |
-| P906 | One of those files: Open, Download, Share link, Rename or move, Delete; then Empty and Delete bucket, phone | Images preview; Open, Download use a signed link; each change says done; deleting the bucket returns to the list |
+| P906 | A file: Open, Download, Share link, Rename, Delete; then Delete bucket | Images preview; signed links; each change says done; back to the list |
 | P907 | On a Supabase database's Functions tab, open a function, then pick Last hour and 7 days | Running, Calls, Failed, Typical time, Slowest, a chart of calls (or No calls), details with secrets' names only |
 | P908 | On that page press Run, leave the body empty and press Run, on the phone | It comes back with Answered and the status and time at the top, and what the function said under it; a reader sees no Run |
 | P909 | Supabase Overview, Advisors: a card with Fix it, open The fix, in SQL, Fix it | The SQL shows; the confirm says what changes; Fixed, and the finding goes within minutes |

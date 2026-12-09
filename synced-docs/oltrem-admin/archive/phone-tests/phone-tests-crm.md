@@ -90,4 +90,4 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
 | P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
 | P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |
-| P1696 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
+| P1698 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
