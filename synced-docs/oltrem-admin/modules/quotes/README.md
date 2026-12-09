@@ -107,6 +107,8 @@ call to `/hooks` (the zone's rule, the Worker's limiter, the hook log); answers 
 
 The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
 applies presets and shows live totals and a preview at once, 600 ms after typing stops.
+Sheet rows pasted into a line become lines; Enter goes to the next line, Ctrl+S saves the draft;
+unsaved typing is kept in the browser a week and offered back.
 
 ## The routes
 

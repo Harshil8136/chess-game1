@@ -131,7 +131,7 @@ From [record](../archive/records/2026-11-24-one-line-toolbar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters on one line; Filters: When, Who, Result (Refused amber, Failed red), Section (sidebar colours); computer: Export, When, Who on that line |
+| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters one line; Filters: When, Who, Result (Refused amber, Failed red), Section; computer adds Export |
 
 From [record](../archive/records/2026-11-25-one-title-no-wrap-lighter-dark.md):
 

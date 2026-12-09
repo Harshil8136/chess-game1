@@ -198,7 +198,7 @@ From [record](../archive/records/2026-11-25-files-storage-management.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P595 | Open Files, Limits as an Owner | A Room for files card: a bar of what the portal keeps out of the room (10 GB at first), and fields for the room for all files, per person, the most for one person and the warning share |
+| P595 | Open Files, Limits as an Owner | Room for files card: a bar (10 GB at first), fields for all files, per person, one person's most, warning share |
 | P596 | Set Most room for one person to 100, a person's own limit to 500, press Save | The page says it was saved; that row reads 100 MB, and Own limits says it counts as 100 |
 | P597 | On People press Change beside a person | The Own limits form opens with that person chosen |
 | P598 | Open Files, Storage | A Cloudflare use card: R2 storage, Class A and Class B bars, The other services; numbers show within 15 minutes of a token being set; before, not measured yet |

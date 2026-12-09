@@ -20,7 +20,7 @@ From [record](../archive/records/2026-11-22-supabase-one-click.md):
 |---|---|---|
 | P394 | Vendor: Settings, System, the sign-in service (Slack, Discord, Google, Supabase, Airtable) set to the relay; then Owner: Data, Connect a database, Supabase | "Sign in with Supabase" above the steps and the key form |
 | P395 | Sign in with Supabase; on Supabase's page, Cancel | Back on Connect Supabase with "Nothing was connected" and "You cancelled on Supabase's page" |
-| P396 | Sign in with Supabase with an account that has two or more projects; Authorize | "Pick a Supabase project", one row a project with its address; Connect on one goes to Supabase again and comes back to the next step |
+| P396 | Sign in with Supabase with an account that has two or more projects; Authorize | "Pick a Supabase project", a row each; Connect goes to Supabase and back to the next step |
 | P397 | Sign in with Supabase, Authorize; Cancel; sign in again, Connect | "Connect <project>?", no key shown; Cancel saves nothing; Connect opens the database with "Connected" and its tables |
 | P398 | As a person with View access only: open Connect Supabase | No "Sign in with Supabase", only the steps and "Ask an Owner" |
 
@@ -50,7 +50,7 @@ From [record](../archive/records/2026-11-23-connected-data-edits.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P435 | Work, Data, a Supabase, Neon or Turso database, as its manager: Editing (above the tables), Turn on editing | "Editing is on." at the top; the Editing section says On. Before that, Change key with a key that may write |
+| P435 | Work, Data, a Supabase, Neon or Turso database, as its manager: Editing (above the tables), Turn on editing | "Editing is on." at the top; Editing says On; before, Change key with a writing key |
 | P436 | Open a table with a primary key and tap a row's first value | The row's page, a box per value; key, binary and JSON columns show their value and why they can't change; No value ticked when empty |
 | P437 | Change one value and press Save changes; open the table again | "Saved. You can undo it under Recent changes…"; the table shows the new value |
 | P438 | One row in two tabs; save a change in each | Second: "The row changed after you opened it", nothing saved; value now, your text under it |
@@ -174,6 +174,6 @@ From [Data](../modules/data/README.md):
 | P917 | Open the same Advisors page as someone who only reads Data, on the phone | The SQL shows on each card that has a fix, but no Fix it |
 | P918 | On a Supabase database's Users tab press Invite someone and send one to an address of yours | It says Invited; the invite email arrives from Supabase; the new user is in the list |
 | P919 | Open that user, then Send password reset, Block, Let back in and Delete user, on the phone | Each asks first and comes back saying it was done; after Delete user the list opens without them |
-| P922 | A Supabase database's Settings, phone and full width, light and dark | Panes with an icon and a count; each setting a row with value, dot and word; the page shows tables first, then At a glance, Editing, Look closer |
+| P922 | A Supabase database's Settings, phone and full width, light and dark | Panes with icon and count; a row a setting; tables first, then At a glance, Editing, Look closer |
 | P1145 | As a manager of Data, open a Supabase database's Storage tab and press Use for Files | Files opens on Join a bucket of your own, with Supabase Storage and this project already picked |
 | P1086 | Data, Connect a database, Supabase, light and dark | One button in Supabase's green with its logo, "Continue with Supabase"; no key box until "Use a key instead" |
