@@ -84,7 +84,7 @@ A trip on its way at that moment fails, and the person presses again.
 
 ## Setting it up (once, by the Vendor)
 
-`<relay>` below is the relay's address once deployed, as `oltrem-relay.<your subdomain>.workers.dev`.
+`<relay>` is the relay's custom domain (`oltrem fleet` moves portals to it), else its workers.dev address.
 
 1. **Deploy it** to the Vendor's Cloudflare account: `pnpm --filter @oltrem/relay run deploy`
    (`scripts/deploy.mjs`). wrangler refuses `secret put` before the Worker exists, so the first
