@@ -28,3 +28,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1728 | Contacts, Filter, Last contacted, Last 30 days | Common fields first; one tap filters |
 | P1729 | New quote, before typing; Bill to | Paper at once; name under Prepared for |
 | P1730 | New invoice: paste 2 sheet rows into a line; reload | 2 lines; Restore it brings them back |
+| P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |

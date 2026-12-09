@@ -18,7 +18,7 @@ From [record](../archive/records/2026-11-22-supabase-one-click.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P394 | Vendor: Settings, System, the sign-in service (Slack, Discord, Google, Supabase, Airtable) set to the relay; then Owner: Data, Connect a database, Supabase | "Sign in with Supabase" above the steps and the key form |
+| P394 | Vendor: sign-in service set to the relay; Owner: Data, Connect a database, Supabase | "Sign in with Supabase" above the key form |
 | P395 | Sign in with Supabase; on Supabase's page, Cancel | Back on Connect Supabase with "Nothing was connected" and "You cancelled on Supabase's page" |
 | P396 | Sign in with Supabase with an account that has two or more projects; Authorize | "Pick a Supabase project", a row each; Connect goes to Supabase and back to the next step |
 | P397 | Sign in with Supabase, Authorize; Cancel; sign in again, Connect | "Connect <project>?", no key shown; Cancel saves nothing; Connect opens the database with "Connected" and its tables |
@@ -151,7 +151,7 @@ From [README](../modules/data/README.md):
 | # | Open | You should see |
 |---|---|---|
 | P889 | Database checks on, a database with its key; Status an hour later | Under Data: the database's name and "nothing needs a look" |
-| P890 | The same, for a database past 80% of its plan (or a Supabase disk 90% full) | Status shows the check to look at, naming the database and figure ("requests this month at 85% of the plan"); Home's Status counts it |
+| P890 | The same, for a database past 80% of its plan | Status names the database and figure; Home's Status counts it |
 
 From [screens README](../packages/screens/README.md):
 

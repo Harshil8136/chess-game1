@@ -73,8 +73,9 @@ setting `quotes.business_details` (no table). `GET`/`PUT /business`; saving need
 top, reading needs `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo
 (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers
 (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer
-and number prefixes. Quote settings no longer shows the logo and tax numbers. One standard paper
-(HTML and PDF) serves all three documents.
+and number prefixes, and the layout: `paperStyle` (Classic, Modern with a colour band, Compact at
+88%), `paperAccent` (six colours) and `paperLogo` (`hide` leaves a kept logo off). Quote settings no
+longer shows the logo and tax numbers. One standard paper (HTML and PDF) serves all three documents.
 
 Extras: Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
 index arms, pinned by `test/scale.test.ts`.

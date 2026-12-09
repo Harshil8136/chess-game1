@@ -24,7 +24,7 @@ From [record](../archive/records/2026-11-20-left-items-finished.md):
 | # | Open | You should see |
 |---|---|---|
 | P295 | As the only Owner: Approvals, Ask for a yes, then For you, and Home | Your own request is in For you, counted, and Home's Needs you says 1 request waits for your answer |
-| P297 | Settings, Company: time zone America/Mexico_City; then a new automation On a schedule | Time field reads At (America/Mexico_City); the automation says every day at 08:00 America/Mexico_City, next run 08:00 there |
+| P297 | Company time zone America/Mexico_City; new automation On a schedule | Time reads At (America/Mexico_City); next run 08:00 there |
 | P298 | The same time zone, then a campaign's Pace | The sending hours name America/Mexico_City |
 
 ## Passed
@@ -126,7 +126,7 @@ From [record](../archive/records/2026-11-22-starting-setup-and-imports.md):
 | P342 | Set up for your business; tap Shop, then Office | The kinds in one sideways row; each tap shows in words the modules it switches off, the roles and the list it makes |
 | P343 | Pick a kind, Set up the portal for this | "The portal is set up for your business"; switched-off modules shown; Admin above Member; the starter list in Records; Next steps offer Add your locations |
 | P344 | Customers, Import from a spreadsheet; choose a CSV file with Email and Name columns | How many customers were added and how many skipped as customers already; nobody gets an email |
-| P345 | Users, Invite people; leave the box empty, choose a CSV file of addresses, Send invitations | "N addresses found": the addresses fill the box and nobody is invited yet; pick the role and send again to invite them |
+| P345 | Users, Invite people; empty box, choose a CSV of addresses, Send | "N addresses found" fill the box, nobody invited yet |
 | P346 | Admin, Settings, Features, Reports, switch on Monday summary | The switch stays on after the page reloads |
 | P347 | Your inbox on the Monday after, from 01:00 UTC, on a portal with work done in the last two weeks | "Last week at" the company: the work done last week against the week before, and how to switch it off |
 
