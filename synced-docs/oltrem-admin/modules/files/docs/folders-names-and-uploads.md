@@ -24,7 +24,7 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
 - **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's
-  fix and Retry; parts retried; closing the tab asks.
+  fix and Retry; a sum for 2+ files; parts retried; closing the tab asks.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
   and a sandboxing policy: a file never runs as a portal page.
 
