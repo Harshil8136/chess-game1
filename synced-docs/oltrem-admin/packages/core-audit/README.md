@@ -70,7 +70,7 @@ writes: the same one is quiet for `SAME_READ_QUIET_MS` (10 minutes), a caller wr
 `READ_ROWS_A_MINUTE` (10) a minute per isolate, outside refusals share it per address then
 `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly), and what waited is counted
 as `notLoggedBefore` (`src/share.ts`). Changes made, downloads, faults and the key door's own rows
-(`more`) never wait. A module's own row for the request wins (`takeRecorded`, newest 512 ids).
+(`more`) never wait; a route marked `repeats` (upload parts) waits like a read. A module's own row for the request wins (`takeRecorded`, newest 512 ids).
 
 ## The public addresses
 

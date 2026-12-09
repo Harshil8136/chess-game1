@@ -34,7 +34,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /limits`, `PUT /limits` | `files.access`; `files.limits.manage` | The limits page's data; set `totalMb`, `everyoneMb`, `personMaxMb`, `warnPercent`, `rules` (audited `files.room-set`, 204) |
 | `GET /items/:id/access`, `POST /items/:id/access`, `DELETE /access/:id`, `POST /items/:id/restrict` | `files.read` / `files.access`, Manage on the item | Entries here and above; give one (`whoKind`, `whoId`, `level`, `viewOnly`, `endsAt`; a second replaces the first); end one; restrict a folder |
 | `POST /items/:id/copy`, `POST /bulk/trash` (100) | `files.write` | Copy (numbered, counted to room); trash many |
-| `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts; empty a trash now |
+| `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`); empty a trash now |
 | `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
 | `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload, rename or move, trash, restore |
 | `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`, answered `sent`); with `email`, a customer share (`days` ≤ 365, `tell`, answered `told`); with `request: true` on a folder, a file request; end one |
