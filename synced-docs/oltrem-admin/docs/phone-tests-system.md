@@ -207,7 +207,7 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1262 | Open a webhook or form call's row | Request: the address, secrets cut; Sent: field names, never values |
 | P1263 | Open two made-up /hooks/ addresses | One red row, each listed; Probes 2 |
 | P1264 | Open a refused row | "403 Not allowed (KIT-E-0403)", meaning, what to do |
-| P1265 | Tap Tamper check under the count, then Export | Pop-ups: seals; From, To, CSV |
+| P1265 | Tap Integrity check under the count, then Export | Pop-ups: daily hashes; From, To, CSV |
 | P1266 | As staff, then a manager (Filters) | Own rows; the section's |
 | P1267 | Switch on Watch the Audit log; open 20 made-up /hooks/ | An alert names you |
 | P1291 | Tap Sensitive; change a role | Only those; an alert |
