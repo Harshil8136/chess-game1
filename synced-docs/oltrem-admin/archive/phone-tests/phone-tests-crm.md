@@ -14,6 +14,34 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 
 | # | Open | You should see |
 |---|---|---|
+| P1391 | Sales, Deals | "Make the sales pipeline first" makes it |
+| P1393 | A deal | Move to Proposal; a logged call shows |
+| P1394 | Contacts | An email on a company's domain shows it |
+| P1395 | A contact, a company | Unlink, Link back; Remove asks first, contacts lose it |
+| P1398 | Log a call with a mention; attach a file | They hear; file opens on tap |
+| P1410 | Deals, Board; drag on a computer; tap a name | Move to, drag move cards; side panel |
+| P1413 | Deals, Filter, Close in 30 days | A chip; Clear undoes it |
+| P1416 | Deals, Calendar | Deals on close dates |
+| P1431 | Deals, Bin: Put back; Remove for good | Relinks; warns, then removes |
+| P1433 | Deals, Download CSV | Amounts need "See deal amounts" |
+| P1434 | Deals, tick two, Move to Lost | Asks why; "Changed 2 deals."; Undo |
+| P1464 | Move a deal to Won | Company and contacts turn Client |
+| P1492 | Add a contact | A few fields, **Show all fields** |
+| P1494 | Contacts table | Name column stays put |
+| P1509 | Sales, Today, Reports; a company on a computer | Lists, bars; three columns |
+| P1510 | Contacts, Import | The same CSV again adds nobody |
+| P1512 | A client with a quote | Related lists it; it links back |
+| P1513 | Quote to a non-customer, Give portal access | Back to it |
+| P1514 | Pick a lead owner, post a website form | Contact, note, Reply to task |
+| P1515 | Give a client a Renewal date, open Clients | Renewing soon has it |
+| P1516 | Home, Get started | Clients steps tick |
+| P1564 | Fields, Change a field, add help, Ask in the add form | Add asks it, with help |
+| P1565 | Remove a field, Put back | Its values return |
+| P1566 | A deal, Show all fields | Priority, Billing, Competitor |
+| P1567 | Add a contact, type a company; a company's + Add | Matches; Add a new company; filled in |
+| P1568 | Contacts, Board, Move to Talking | Now there |
+| P1569 | Today, Board, a task to Tomorrow | Due then, same hour |
+| P1570 | Sales, Team; tap a person's Leads | Their open leads |
 | P1571 | Deals, More views, Unassigned | Only deals with no owner |
 | P1572 | Leads, Share among the team; send a form | Owner: fewest open leads, not off today |
 | P1573 | Contacts, search a shared first name | Newest matches, "More than 200" |
@@ -56,6 +84,7 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1616 | Filter; a contact's Add field, Type Text then Choice | Fields as a list; Options only for Choice |
 | P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
 | P1618 | An invoice's PDF, draft then sent | DRAFT on the draft only |
+| P1619 | Email a quote to yourself, tap the PDF line | The PDF opens, no sign-in |
 | P1620 | Quotes, Invoices, one each | Make … by title; Status, Total, day as tiles; Print under More |
 | P1630 | Deals, Board | Lanes even, no empty band; phone: stage once |
 | P1631 | Contacts, Import | One dashed box |
@@ -90,4 +119,15 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
 | P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
 | P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |
+| P1706 | A quote, Tax presets: pick Ontario HST, then Quebec | Rates fill in; Tax exempt gives one 0% line |
+| P1707 | Send a quote; open it as the client twice, then the PDF | Head: Viewed 3 times, last today; staff opening never counts |
+| P1708 | As the client, Accept with no name; then name and PO | Refused without a name; then Accepted by name, day and PO on head and PDF |
+| P1709 | Send a quote to an address never added as a customer; open the email, tap the PDF line signed out | Sent, no refusal, no "add as customer" notice; the PDF opens |
+| P1710 | Send an invoice to such an address, then Resend; tap the first email's link, then the new one | The old link says not found; the new one opens the PDF |
+| P1711 | Quotes, the building icon (an invoice's or a shipment's More, Settings, Quotes row too) | Business details opens |
+| P1712 | Business details, Logo: choose a JPEG; then Remove | Logo shown; a big or non-JPEG file refused in words; Remove clears it |
+| P1713 | Fill in name, address, phone, tax numbers, payment terms, prefixes; change one field | Save bar shows only once something changed; "Saved." |
+| P1714 | Open a quote, an invoice and a packing slip, Print | Your name, address, tax numbers at the left; the large word, number and dates at the right; Bill to |
+| P1715 | An invoice: Amount due box; mark it paid | Paid, Balance due; then PAID across the page, Balance due 0.00 |
+| P1716 | Payment terms Net 15, Make an invoice | The due date is 15 days on |
 | P1698 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |

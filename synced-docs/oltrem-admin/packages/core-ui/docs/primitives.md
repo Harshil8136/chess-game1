@@ -36,7 +36,6 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Tabs`, `Pagination` | `<nav>` of links | Tabs on an underline (`ui-tabs`), the marked one in its `hue`, never bold, with `icon` and `count`; arrow keys; `rel="prev"`/`"next"`, ends disabled |
 | `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar` |
 | `BulkBar` | A `<form>` to the screens' `/do/bulk` | Counts the ticks and waits for one; a destructive action asks and is red; posts without the script |
-| `PriceLines`, `priceLinesOf` | `<ol>` of three `Input`s a row | A quote's or an invoice's Lines: six rows, or two more than it has, at most 30; `priceLinesOf` reads them back |
 | `Badge`, `StatusPill` | `<span>` | Four health states, always a dot and a word |
 | `Checklist` | `<ul>` | Each check an icon, its state in words, what was found, and what to do |
 | `Skeleton`, `EmptyState` | `<div aria-hidden>`; `<section>` | No shimmer under reduced motion; one icon, two lines, one action; no border inside a box |

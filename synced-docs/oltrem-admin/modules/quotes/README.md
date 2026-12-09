@@ -36,7 +36,8 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 | `links` | Without it a link id is refused; the template passes the CRM's `exists` |
 | `products` | A line's product id is not checked; the template passes the CRM's `productsExist`, and the editor offers Add from products |
 | `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent quote's is kept at `quotes/pdf/<tenant>/<quote>/v<version>.pdf` |
-| `issuer` | The lines under the company name on the printable page; the client template passes `invoices.issuer`, so both read the same |
+| `issuer` | Extra lines under the company name; only a fallback now, the Business details page replaces it |
+| `business`, `billTo` | The resolved business details (setting `quotes.business_details`) and the Bill to lookup (one CRM read); the client template wires both |
 
 Three capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history),
 `quotes.make` (make, change, send, email again, withdraw) and `quotes.others.read` (quotes made by
@@ -65,19 +66,25 @@ withdrawn; an answered one stays (`KIT-E-3801`). An answer is one write that che
 still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a
 purchase order number (60); both are kept (`accepted_name`, `accepted_po`) and printed, and the
 reference is filled with the number only when empty. Each customer open of the page or PDF adds one
-to `viewed_count` (staff never do). Migration `0162` adds these four columns.
+to `viewed_count` (staff never do, and a view in the first two minutes after the quote is sent never does, because mail scanners open links at once). Migration `0162` adds these four columns.
 
-Extras: a JPEG logo (200 KB at most, read at `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`,
-`quotes.make` at the top) on the paper and PDFs of quotes, invoices and shipping slips; the settings
-GST/HST number and QST number; Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
+Business details: one page, `/quotes/business`, for quotes, invoices and packing slips, stored as the
+setting `quotes.business_details` (no table). `GET`/`PUT /business`; saving needs `quotes.make` at the
+top, reading needs `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo
+(200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers
+(`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer
+and number prefixes. Quote settings no longer shows the logo and tax numbers. One standard paper
+(HTML and PDF) serves all three documents.
+
+Extras: Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
 index arms, pinned by `test/scale.test.ts`.
 
 ## The pages
 
 | Path | Shows |
 |---|---|
-| `/quotes` | **Make a quote** and a settings icon by the title; chips `VIEWS` with counts; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
-| `/quotes/new` | The editor: place, customer (from `?email=`), title, lines, last day, note |
+| `/quotes` | **New quote** and a settings icon by the title; chips All, Draft, Sent, Accepted, Declined, Expired, Withdrawn with counts; search and Filter as Invoices; the list newest first. `?email=` shows one customer's |
+| `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft** or **Send** |
 | `/quotes/:id` | Tiles Status, Total, Valid until, Customer, Location; main button by the title: Send, Resend, or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; with a payment schedule of two or more parts, **Invoice <part> (<percent>%)** for the first part not billed (`&part=<n>`), the others under More; Change, Preview or Download PDF (new tab); More: Print, Duplicate, Withdraw; lines, note, dates |
 | `/quotes/:id/change` | The editor, for a draft |
 | `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days, Follow-up emails (Off, 3, 3 and 7, or 7 and 14 days after sending) |
@@ -98,7 +105,7 @@ link (only the hash is kept, so the link cannot be repeated). The pipeline rate-
 call to `/hooks` (the zone's rule, the Worker's limiter, the hook log); answers are `no-store`,
 `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, as an attachment.
 
-The editor (`src/editor.tsx`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
+The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
 applies presets and shows live totals and a preview, 600 ms after typing stops.
 
 ## The routes

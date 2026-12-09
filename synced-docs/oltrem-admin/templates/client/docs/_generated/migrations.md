@@ -40,6 +40,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0160_quotes_link.sql` | `@oltrem/quotes` |
 | `0161_invoices_link.sql` | `@oltrem/invoices` |
 | `0162_quotes_viewed.sql` | `@oltrem/quotes` |
+| `0163_shipping_link.sql` | `@oltrem/shipping` |
+| `0164_invoices_customer_name.sql` | `@oltrem/invoices` |
+| `0165_quotes_customer_name.sql` | `@oltrem/quotes` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` |

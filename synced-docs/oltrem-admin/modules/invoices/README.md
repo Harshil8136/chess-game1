@@ -47,7 +47,7 @@ invoices they made or prepared, with their own totals, export and picker; anothe
 
 ## An invoice
 
-Limits are `LIMITS` in `src/invoices.ts`. The paper and PDF carry the quotes logo and the GST/HST and QST numbers; own-only search is a union of index arms (`test/scale.test.ts`).
+Limits are `LIMITS` in `src/invoices.ts`. The paper and PDF are the standard paper of Business details (`/quotes/business`: logo, address, tax numbers, payment instructions, Bill to from the CRM company, Amount due, Balance due); the `business` and `billTo` options feed it, and the default terms set a new invoice's due date; own-only search is a union of index arms (`test/scale.test.ts`).
 
 | Part | What it is |
 |---|---|
@@ -67,7 +67,7 @@ a paid one is never voided. A voided draft never reaches the customer; a sent on
 |---|---|---|
 | `invoices.currency` | empty | New invoices'; empty, the portal's |
 | `invoices.reminders` | off | The reminder emails below |
-| `invoices.issuer` | empty | Legal name, address and tax number under the company name on each page, 500 characters |
+| `invoices.issuer` | empty | Extra lines under the business name, a fallback; the Business details page no longer asks for it, 500 characters |
 
 **Reminders.** The daily job `invoices.reminders`, while on, emails each sent
 invoice due in `remindBefore` (3) days and each due yesterday and unpaid, with the total and how to
@@ -77,10 +77,10 @@ pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC), each a view; chips `VIEWS` with counts; **Make an invoice** by the title, for an Owner a **Card payments** icon; the list newest first. `?email=` shows one customer's |
-| `/invoices/new` | Chips of unbilled accepted quotes; `?quote=` fills from one (`quoteId`, discounts, taxes) or links its invoice; `&part=<n>` bills one payment part (one line, its share before tax); `?email=` the customer; due in 30 days |
-| `/invoices/:id` | Tiles Status, Total, Due date (red when late) or Paid, Customer, Location; main button Send or Mark as paid; Change, Resend, PDF; More: Print, Void invoice; lines, how to pay, dates; after a send, whether the email went, with a link to Email settings |
-| `/invoices/:id/change` | The form, for a draft |
+| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC); chips All, Draft, Sent, Overdue (sent and past due), Paid, Void with counts; a search and a Filter (dates, customer, amount), kept by a saved view; **New invoice** by the title, for an Owner a **Card payments** icon; rows: number, customer, date, due, total, status. `?email=` shows one customer's |
+| `/invoices/new` | The editor, top down like the paper: customer (a CRM search fills Bill to, address and links), details (**Payment terms** set the due date), lines, Add discount, Add shipping charge, Tax, notes from Business details, **More options**; the foot: Total, Preview, **Save draft**, **Send**. `?quote=` fills from an accepted quote, `&part=<n>` bills one payment part; `?email=` the customer |
+| `/invoices/:id` | Tiles Status, Total, Due date (red when late) or Paid, Customer, Location; main button Send, or Record payment; Edit (draft), Resend, Download PDF, Duplicate; More: Print, Void invoice; the paper below; after a send, whether the email went, with a link to Email settings |
+| `/invoices/:id/change` | The same editor, for a draft |
 
 The account page lists "Your invoices": number, title, state (To pay, Overdue, Paid, Cancelled),
 lines, total, due or paid day, how to pay while owed; the title opens the printable page
@@ -123,7 +123,7 @@ audited and reported with the payment's id.
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /invoices` (`view`, `email`) | `invoices.view` | `listed` (100) from `scanned` (500) rows, with places, counts, currency and the sums owed, overdue and paid this month |
+| `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`) | `invoices.view` | `listed` (100) from `scanned` (500) rows, with places, counts, currency and the sums owed, overdue and paid this month |
 | `POST /invoices` | `invoices.make` at the place | Makes a draft |
 | `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote |
 | `GET /invoices/:id` | `invoices.view` at its place | One, and whether the reader makes invoices there |
@@ -132,6 +132,8 @@ audited and reported with the payment's id.
 | `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears |
 | `POST /invoices/:id/send`, `/resend`, `/pay` | `invoices.make` at its place | Sends a draft, emails a sent one again, marks it paid with how; each answers `told` and `waiting` |
 | `POST /invoices/:id/void` | `invoices.make` at its place | Voids a draft or a sent one |
+| `POST /preview` | `invoices.make` at the place | The paper from what is typed, saving nothing, same checks as saving |
+| `POST /invoices/:id/duplicate` | `invoices.make` at its place | A new draft with the same customer, lines and words, the same days to pay from today |
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | Marks an invoice paid by card, above |
 
