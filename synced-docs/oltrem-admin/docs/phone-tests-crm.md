@@ -24,3 +24,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1725 | Shipping and Receiving: search and Filter | Rows narrow; Clear returns |
 | P1726 | Mark a shipment shipped; tap the slip link signed out; change one letter | The PDF opens; the changed link says not found |
 | P1699 | A deal, Link a record; then a contact card's role | Records: initials badge + Company/Contact chip; roles: coloured dots, no white list |
+| P1727 | Quotes, Business details; a new invoice; a quote, phone and computer | Cards two across; line: description alone, Qty, Unit price, Amount; More details chevron; bar CAD 0.00 in one row; paper full height, no empty band |
