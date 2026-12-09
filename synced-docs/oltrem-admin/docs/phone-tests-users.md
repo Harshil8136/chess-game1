@@ -317,5 +317,5 @@ From [record](../archive/records/2026-12-09-export-import-permissions.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1702 | A role holding Edit, not Import: Contacts | No Import link; no tick boxes or bulk bar |
-| P1703 | People, then a role without Users download | No Download CSV; the Owner sees it |
+| P1702 | Role with Edit, no Import: Contacts | No Import, ticks or bulk bar |
+| P1703 | People, role without download | No Download CSV |

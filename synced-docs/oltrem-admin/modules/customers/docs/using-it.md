@@ -147,13 +147,14 @@ Bit plane `26`, across the company. A customer holds none: the door is all they 
 |---|---|
 | `customers.view` | See and search customers and their sign-ins; see the services, never secrets |
 | `customers.manage` | Add, change name and note, switch off and on, end sign-ins, email the link |
+| `customers.import.edit` | Import from a spreadsheet |
 | `customers.services` (admin, fresh sign-in) | Connect, switch and remove sign-in services |
 
 ## The pages
 
 | Path | Shows |
 |---|---|
-| `/customers` | Where customers sign in, counts, a search, the list by name with state, address and last sign-in; for managers **Add a customer** (address, name, a staff-only note, "Email them the link", ticked; an existing address links to that customer) and **Import from a spreadsheet** (a CSV with Email and Name, Note optional; added and skipped counted, nobody emailed) |
+| `/customers` | Where customers sign in, counts, a search, the list by name with state, address and last sign-in; for managers **Add a customer** (address, name, a staff-only note, "Email them the link", ticked; an existing address links to that customer) and **Import from a spreadsheet** (`customers.import.edit`) (a CSV with Email and Name, Note optional; added and skipped counted, nobody emailed) |
 | `/customers/sign-in` | The emailed code always; services with state, issuer, last use; **Connect a service** (button name, issuer, id, secret), **Stop offering** or **Offer again**, **Remove** (confirmed); the return address |
 | `/customers/:id` | State, address, who added them, last sign-in; **Make a quote for them** and **Make an invoice** (for whoever makes them, while on, address filled); for managers Email the link, Change, End their sign-ins (n), Switch on or off (confirmed); the note; the newest five quotes and invoices (through those modules' APIs); sign-ins newest first. After an add or link, a notice that the email is queued, or a link to Email settings when no service took it |
 | `/account/sign-in` | Address and **Email me a code**, and **Continue with** each service that is on |
