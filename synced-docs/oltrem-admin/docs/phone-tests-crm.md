@@ -100,9 +100,12 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1640 | Send a deal's quote; it is accepted | Email line when sent, note when accepted |
 | P1641 | Turn on "marks its deal Won"; accept | The deal is Won at the quote's total |
 | P1642 | A sent quote and invoice, their PDFs | Valid until or Due date; Withdraw quote or Void invoice |
-| P1664 | Quote settings: "3 days after sending"; send a quote | The editor has Follow-up emails |
-| P1665 | An accepted quote, three-part schedule | Main button Invoice <part>; More lists the others |
-| P1666 | Make that part's invoice, reopen the quote | The next part is next; a billed one is not offered |
-| P1667 | Accepted quote, More, Make a shipment | Lines show Ordered, Shipped already, In this shipment |
-| P1668 | Mark it shipped, then delivered | The customer is emailed the tracking |
+| P1664 | Quote settings: follow up after 3 days; send a quote | The editor shows Follow-up emails |
+| P1665 | Accepted quote, 3-part schedule | Main button Invoice <part> |
+| P1666 | Make it; reopen the quote | The next part is next |
+| P1667 | Accepted quote, Make a shipment | Lines show what is left |
+| P1668 | Ship it, then deliver it | Customer emailed |
 | P1669 | Packing slip PDF | No prices |
+| P1670 | Receiving, Add an item, a supplier | Under Ordered; no clients offered |
+| P1671 | Mark received: 4 of 10, batch, On hold, PDF | Tiles show them; PDF downloads |
+| P1672 | Search the batch; its deal in the CRM | Found; the deal lists it |
