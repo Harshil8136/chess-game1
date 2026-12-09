@@ -1,9 +1,9 @@
 {
   "v": 1,
-  "run": "20261209T041730Z-408f49",
-  "startedAt": "2026-12-09T04:17:40.833Z",
+  "run": "20261209T073428Z-f2826f",
+  "startedAt": "2026-12-09T07:34:38.899Z",
   "verdict": "fail",
-  "seconds": 2740,
+  "seconds": 2611,
   "repos": [
     {
       "name": "cf-admin",
@@ -18,12 +18,12 @@
         {
           "id": "security",
           "status": "warn",
-          "seconds": 180
+          "seconds": 177
         },
         {
           "id": "tests",
           "status": "fail",
-          "seconds": 2393
+          "seconds": 2273
         }
       ]
     },
@@ -35,17 +35,17 @@
         {
           "id": "verify",
           "status": "pass",
-          "seconds": 61
+          "seconds": 59
         },
         {
           "id": "security",
           "status": "fail",
-          "seconds": 68
+          "seconds": 66
         },
         {
           "id": "tests",
           "status": "pass",
-          "seconds": 55
+          "seconds": 54
         }
       ]
     }
