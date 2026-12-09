@@ -56,7 +56,7 @@ From [record](../archive/records/2026-11-23-connected-data-edits.md):
 | P438 | Open the same row in two tabs; save a change in one, then another change in the other | The second says "The row changed after you opened it" and saves nothing; its box shows the value now, with what you typed under it |
 | P439 | The database's page, Recent changes: open the change, press Undo change | Before and after for each column, whole; then "Undone." and the row holds its old value; the change cannot be undone twice |
 | P440 | As the Owner, a row: Delete row, confirm; then open it under Recent changes and press Undo delete | "The row was deleted…"; after Undo the row is back with every value it had |
-| P441 | Change key back to a key that may only read, then Save changes on a row; then Turn off editing | "The key may only read this database", nothing changed; with editing off the row's page says Editing is off and shows no boxes |
+| P441 | Change key back to a key that may only read, then Save changes on a row; then Turn off editing | "The key may only read this database", nothing changed; editing off: "Editing is off", no boxes |
 | P442 | An Airtable or Upstash database's page | No Editing switch; it says its rows can only be read here |
 
 From [record](../archive/records/2026-11-23-connected-data-questions.md):

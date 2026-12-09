@@ -46,7 +46,7 @@ From [record](../archive/records/2026-11-26-reports-funnel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P979 | Reports, Money, with a website app, form answers, quotes and paid invoices | From visit to paid on top: Visitors, Form answers, Quotes sent, Quotes accepted, Invoices paid, each with arrow and a share such as 5% of visitors |
+| P979 | Reports, Money, with a website app, form answers, quotes and paid invoices | Visit to paid on top: Visitors, Form answers, Quotes sent, accepted, Invoices paid, each with a share (5% of visitors) |
 | P980 | Switch 7, 30 and 90 days | Every step and its share change with the period; a step with nothing to count is not there |
 
 From [record](../archive/records/2026-11-26-reports-email.md):

@@ -70,6 +70,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1673 | Projects, Board | Lanes fill width and height, each scrolls alone; sideways bar only if they don't fit |
 | P1674 | Add a project: Company, then Start | Company list floats (dialog never grows); Start: calendar, Tomorrow, typed "dec 25" |
 | P1679 | Deals, tap a name | Panel bar: Deals · 1 of 6, arrows (up off), expand, close; name large below |
+| P1696 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
 | P1630 | Deals, Board | Lanes even, no empty band; phone: stage once |
 | P1631 | Contacts, Import | One dashed box |
 | P1632 | Bookings, a room, phone | Days and date on one row |
