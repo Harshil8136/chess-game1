@@ -23,5 +23,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1724 | Invoices, Quotes: Overdue chip, search, Filter, Clear | Rows narrow; red only Overdue |
 | P1725 | Shipping and Receiving: search and Filter | Rows narrow; Clear returns |
 | P1726 | Ship it; open the slip link signed out; alter it | PDF opens; altered: not found |
-| P1699 | A deal, Link a record; then a contact card's role | Records: initials badge + Company/Contact chip; roles: coloured dots, no white list |
-| P1727 | Quotes, Business details; a new invoice; a quote, phone and computer | Cards two across; line: description alone, Qty, Unit price, Amount; More details chevron; bar CAD 0.00 in one row; paper full height, no empty band |
+| P1699 | A deal, Link a record; a contact's role | Initials badge + kind chip; coloured role dots |
+| P1727 | Business details; new invoice; a quote | Cards two across; More details chevron; total bar one row; paper full height |
+| P1728 | Contacts, Filter, Last contacted, Last 30 days | Common fields first; one tap filters |

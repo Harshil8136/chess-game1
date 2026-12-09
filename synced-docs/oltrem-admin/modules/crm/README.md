@@ -109,7 +109,7 @@ Owner, **Remove for good**. **Download CSV** (`crm.export`): the narrowed list, 
 Counts stop at 1,001 (`COUNT_CAP`).
 
 Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
-field kind has its conditions (`OPS_FOR`), dates in the portal's zone. **Columns** (`?cols=`) and ticks:
+field kind has its conditions (`OPS_FOR`), dates in the portal's zone. Common fields first; a quick pick is one press. **Columns** (`?cols=`) and ticks:
 the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
