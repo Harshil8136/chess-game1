@@ -75,7 +75,7 @@ sandboxing policy, its type never sniffed.
 | `GET /claims/:id/receipt` (`inline=1`) | `expenses.self`, claimant or decider | A download or a photo in place (`KIT-E-3304` with none) |
 | `POST /claims/:id/answer`, `/paid` | `expenses.decide` at its place (one's own as above) | Approve or decline (a no with its reason), or mark an approved one paid; the claimant emailed unless their own |
 | `POST /claims/:id/withdraw` | `expenses.self`, claimant | Withdraws while waiting |
-| `GET /export?month=2026-10` | `expenses.decide` | The month's approved and paid claims where the person decides, by day, as CSV (plain digits, formulas defused), `exported` (5,000), named `-first-5000` past it |
+| `GET /export?month=2026-10` | `expenses.export` | The month's approved and paid claims where the person decides, by day, as CSV (plain digits, formulas defused), `exported` (5,000), named `-first-5000` past it |
 
 Module parts: Needs you (waiting answers, approved ones to pay with their sum), Reports under Money
 (made, claimed, paid back, waiting, per day and by category), and the privacy answer (every claim a

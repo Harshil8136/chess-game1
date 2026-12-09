@@ -30,7 +30,7 @@ Limits are `LIMITS` in `src/records.ts`.
 | Values | One JSON object keyed by field id, checked on every save (`KIT-E-2201`); a change replaces it whole. Who added it and when, who changed it last |
 | Listing | Search across text, narrowed by one choice or yes-or-no field, sorted by changed, added or any field, 50 a page (200 at most) |
 | Download | `GET /lists/:id/export`: CSV of up to `export` (5,000), oldest first, every cell quoted, `=`, `+`, `-`, `@`, tab or carriage return defused with `'`; a cut file is named `-first-5000` |
-| Upload | `POST /lists/:id/import` (`records.write`, a `bytes` route, `importBytes` 128 KB, `import` 1,000 rows), all or none: headings match labels in any order or case, unknown columns named back in `ignored`; comma or semicolon; non-UTF-8 read as Windows-1252 (`parseCsv`, `decodeText`); a bad row refuses the file with its row number (the first five named); defused formulas come back as typed, so a download goes back in whole. One audit row with the count |
+| Upload | `POST /lists/:id/import` (`records.import.edit`, a `bytes` route, `importBytes` 128 KB, `import` 1,000 rows), all or none: headings match labels in any order or case, unknown columns named back in `ignored`; comma or semicolon; non-UTF-8 read as Windows-1252 (`parseCsv`, `decodeText`); a bad row refuses the file with its row number (the first five named); defused formulas come back as typed, so a download goes back in whole. One audit row with the count |
 | Removing | A removed record waits in `records_trash` for `TRASH_HOURS` (24) for its Undo; `records.trash-prune` (daily, one query) deletes it after. A list is removed only once empty (`KIT-E-2202`) |
 
 ## The routes
@@ -40,8 +40,9 @@ Limits are `LIMITS` in `src/records.ts`.
 | `GET /lists` | `records.read` | Visible lists, and the places where one may be made |
 | `POST /lists`, `PATCH /lists/:id`, `DELETE /lists/:id` | `records.design` | Make with starting fields; rename or move; remove once empty |
 | `POST /lists/:id/fields`, `DELETE …/fields/:field`, `POST …/fields/:field/move` | `records.design` | Add at the end; remove with its values; move up or down |
-| `GET /lists/:id`, `/items` (`q`, `field` and `value`, `sort` and `dir`, `limit`, `offset`), `/items/:item`, `/export` | `records.read` | The list and what the person may do; its records; one; the CSV |
-| `POST /lists/:id/items`, `PATCH …/items/:item`, `POST …/import` | `records.write` | Add, change, upload |
+| `GET /lists/:id`, `/items` (`q`, `field` and `value`, `sort` and `dir`, `limit`, `offset`), `/items/:item` | `records.read` | The list and what the person may do; its records; one; the CSV |
+| `POST /lists/:id/items`, `PATCH …/items/:item` | `records.write` | Add, change |
+| `GET /lists/:id/export` | `records.export` | Download |
 | `DELETE /lists/:id/items/:item`, `POST …/items/:item/restore` | `records.remove` | Remove to the trash; Undo within the day, with the fields the list has now |
 
 Module parts: search (lists by name or description, then records by text, titled by the first

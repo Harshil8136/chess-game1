@@ -37,15 +37,15 @@ From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 | # | Open | You should see |
 |---|---|---|
 | P667 | API keys, How to use | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL |
-| P679 | Integrations, Developer: the chips; then API keys, How to use, end of How access works | The API keys chip opens the keys; API reference opens with a note linking to How to use and API keys; How to use links to webhooks |
+| P679 | Integrations, Developer: the chips; then API keys, How to use | The API keys chip opens the keys; API reference links to How to use and API keys |
 
 From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P794 | API keys, How to use: tap another part's chip, open a POST route | One part's routes at a time; the route lists its Body fields (kind, required, limits) and a cURL call with them |
-| P795 | How to use, OpenAPI file; then a key's How to use, OpenAPI file | The JSON file downloads (portal-iam-openapi.json, then key-…-iam-openapi.json) |
-| P796 | Home, as an Owner, with a key ending within 7 days or unused for 90 | Needs you says 1 API key ends this week, or 1 API key unused for 90 days, and opens the key |
+| P794 | API keys, How to use: tap another part's chip, open a POST route | One part's routes at a time, with its Body fields and a cURL call |
+| P795 | How to use, OpenAPI file; then a key's | The JSON file downloads |
+| P796 | Home, as an Owner, a key ending within 7 days or unused 90 | Needs you names the key and opens it |
 
 From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
 
@@ -73,9 +73,9 @@ From [record](../archive/records/2026-11-22-main-inbox-step.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts, Send me a test in one row; four steps; who emails come from |
-| P401 | Press Send me a test | A notice that a test is on its way; within a minute, an email "Is this email in your main inbox?" from the portal's address |
-| P402 | Computer: Gmail filter; Gmail Settings, See all settings, Filters and Blocked Addresses, Import filters, Create | One filter from the portal's domain: Primary, never Spam; Send me a test lands in Primary |
+| P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts, Send me a test; four steps |
+| P401 | Press Send me a test | A notice; within a minute, the email "Is this email in your main inbox?" |
+| P402 | Computer: Gmail Settings, Filters and Blocked Addresses, Import filters, Create | One filter from the portal's domain: Primary, never Spam |
 | P403 | On the phone: Add to contacts | The phone offers to save one contact, named after the portal's mail, with its email addresses |
 | P404 | Sign in from a new browser (Sign-in alerts on), open the email | Starts with Hello; its last line points to the one-minute step; tapping the address opens Notifications there |
 | P405 | Users and access: invite another of your addresses, open the email | It starts with Hello and ends with Once you are in, and the same line |
@@ -166,8 +166,8 @@ From [record](../archive/records/2026-11-25-dialogs-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P750 | Customers, Add a customer; computer, then phone, light and dark | Head: rose icon tile, title, one line, close; email and name side by side on a computer, stacked on a phone; Cancel and Add the customer in a fixed foot |
-| P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay; Category is one track, the pick raised in amber |
+| P750 | Customers, Add a customer; computer, then phone, light and dark | Head with icon tile, title, one line, close; fields side by side on a computer, stacked on a phone; fixed foot |
+| P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay |
 | P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
 | P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |
 
@@ -190,8 +190,8 @@ From [record](../archive/records/2026-11-25-solid-sidebar-and-page-menus.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P674 | Any page, light and dark; then close the sidebar | Sidebar one solid colour (white or deep navy), icons bare in their group colour; the page tinted with a bar at its edge; closed, icons stay in place |
-| P675 | Email, then Drafts, then More | Nothing under Email in the sidebar; under the title Compose, folders as chips with counts; More opens a list over the page, Settings |
+| P674 | Any page, light and dark; then close the sidebar | Sidebar one solid colour, icons bare in their group colour; the page tinted with a bar at its edge |
+| P675 | Email, then Drafts, then More | Nothing under Email in the sidebar; under the title Compose, folders as chips with counts; More opens Settings |
 | P676 | Integrations | Apps, Email services, API keys and Developer as tabs; API keys opens the keys |
 | P677 | Home, System and a list with coloured sections, light and dark | The group colours bright and even, easy to tell apart on both themes |
 | P760 | On a phone, Email, Compose, then open an email | The folder row shows on the lists; Compose and an open email fill the screen under their own head, the formatting bar above Send in full |
@@ -200,7 +200,7 @@ From the 2026-11-26 row in the [verification log](../archive/records/2026-11-25-
 
 | # | Open | You should see |
 |---|---|---|
-| P990 | Users and access, Users, on a computer then a phone | Each user one row: name, roles, last sign-in with a clock and any state but Active in lined-up columns; on a phone the roles and sign-in under the name |
+| P990 | Users and access, Users, on a computer then a phone | Each user one row: name, roles, last sign-in, any state but Active; on a phone the roles under the name |
 
 ### API keys made safer, webhook replay, 26 November
 
@@ -217,7 +217,7 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined; one card: avatar, name, four facts on coloured tiles, tabs at its foot; What they can do boxed by sidebar group, Find an area |
+| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined; one card: avatar, name, four facts, tabs at its foot; What they can do by sidebar group |
 | P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON top right; no tiles, bars or pills |
 | P1174 | The same on a phone | One column, the list first, What they have under it; no name cut short |
 | P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge; Access ends and Save changes at the card's foot; no Deny tick |
@@ -309,6 +309,13 @@ From [record](../archive/records/2026-12-09-deactivate-not-delete.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1695 | The stuck role, Assigned to | No unnamed key; Deactivate |
-| P1696 | Deactivate, confirm | Deactivated--Name, amber band |
-| P1697 | Roles, Deactivated | Listed there |
+| P1712 | The stuck role, Assigned to | No unnamed key; Deactivate |
+| P1713 | Deactivate, confirm | Deactivated--Name, amber band |
+| P1714 | Roles, Deactivated | Listed there |
+
+From [record](../archive/records/2026-12-09-export-import-permissions.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1702 | A role holding Edit, not Import: Contacts | No Import link; no tick boxes or bulk bar |
+| P1703 | People, then a role without Users download | No Download CSV; the Owner sees it |

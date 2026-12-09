@@ -55,7 +55,7 @@ ten possible managers checked, from compiled access).
 | `GET /people` | `timeclock.manage` somewhere | People who are on, the reader first, `people` (200) |
 | `GET /entries/:id` | `timeclock.self`, worker or manager | One, with whether the reader may fix it |
 | `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one |
-| `GET /export?from=&to=` | `timeclock.manage` | Stretches started in the range where the person manages, by person, as CSV (decimal hours, formulas defused), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
+| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours, formulas defused), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
 
 Module parts: Needs you (still in after `longHours` 12 hours where the person manages) and the
 privacy answer (every stretch a person worked). Audited, refusals too: `timeclock.in`, `.out`,

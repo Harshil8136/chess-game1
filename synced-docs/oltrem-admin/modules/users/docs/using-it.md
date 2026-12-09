@@ -107,7 +107,8 @@ Under `/api/users`.
 | `POST /people/:id/deactivate`, `/reactivate`, `/block`, `/unblock`, `/sign-out` | `users.manage` | As above; `sign-out` answers `{ ended }` |
 | `GET /people/:id/sessions`, `DELETE` and `PATCH /people/:id/sessions/:device` | `users.manage` | Sessions, end one, set its end time |
 | `PATCH /people/:id/profile` | `users.manage` | Another's profile |
-| `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins`, `GET /export`, `GET /sign-ins/export` | `users.manage` at the company | As above |
+| `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins` | `users.manage` at the company | As above |
+| `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage, fresh sign-in |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
 | `GET /me/frame` | `users.self` | The frame's one read: `{ unread, look }` |
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |

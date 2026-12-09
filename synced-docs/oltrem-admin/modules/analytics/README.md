@@ -32,7 +32,7 @@ or variable.
 | `send` | An email sender (template `analytics.message`); without it, no Monday summary or monthly report |
 | `report` | Where a failure of `web`, `events` or a summary part goes |
 
-One capability, bit plane `16`: `analytics.read`, held at the company itself.
+Two capabilities, bit plane `16`, held at the company itself: `analytics.read` and `analytics.export` (the Reports CSV; joins read).
 
 ## How it counts
 

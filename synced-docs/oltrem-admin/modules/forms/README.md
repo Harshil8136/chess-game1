@@ -57,7 +57,7 @@ sender saw.
 | Taking | Taking, noting or replying to a new answer opens it |
 | Replies | By email to the sender's first address, from the company's sending address, replies coming back to the person; kept beside the notes (`KIT-E-2304` with no address or no email) |
 | Read and unread | Unread for the whole team until first opened: bold, its view and `unread` count from the same grouped read. The page marks it once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
-| Download | `GET /forms/:id/export`: CSV of up to `export` (5,000), oldest first, formulas defused; a cut file is named `-first-5000` |
+| Download | `GET /forms/:id/export` (`forms.export`): CSV of up to `export` (5,000), oldest first, formulas defused; a cut file is named `-first-5000` |
 
 ## The routes
 
@@ -66,7 +66,7 @@ sender saw.
 | `GET /forms` | `forms.read` | The visible forms with new and total answers, and the places where one may be made |
 | `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, page after sending, who is told; remove with answers; new address |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
-| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry`, `/export` | `forms.read` | The form, its answers with counts, one with its notes, the CSV |
+| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form, its answers with counts, one with its notes, the CSV |
 | `POST /forms/:id/entries/:entry/read` | `forms.read` | `{ read: true }` (or no body) or `false`; 204 |
 | `PATCH /forms/:id/entries/:entry`, `POST …/notes` | `forms.handle` | Mark, take or let go; a note, or an email reply |
 | `DELETE /forms/:id/entries/:entry` | `forms.remove` | Removes it with its notes |

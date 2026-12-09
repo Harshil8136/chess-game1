@@ -189,13 +189,14 @@ The records since 25 November:
 | [Modern look](2026-12-05-modern-look.md) | quiet grey frame, colour on data; P1511 |
 | [Home: next step first](2026-12-06-home-get-started-first.md) | open steps first, done folded; repeated alerts one row; P1530 |
 | [Find box on its own line](2026-12-06-phone-find-box.md) | phone toolbar wraps, tiles 12rem, buttons off crowded tabs; P1552 |
-| [Users and access reworked](2026-12-06-users-access-rework.md) | role search, refused reasons, user More menu, role tally, one open review, keep-rest; P1553-P1559 |
-| [Alerts, error codes, audit entry](2026-12-07-alerts-and-error-codes.md) | false sign-in, live-copy and forwarding alerts stopped; /docs/errors; compact open entry; P1598-P1600 |
+| [Users and access reworked](2026-12-06-users-access-rework.md) | role search, refused reasons, More menu, role tally, one open review; P1553-P1559 |
+| [Alerts, error codes, audit entry](2026-12-07-alerts-and-error-codes.md) | false alerts stopped; /docs/errors; compact open entry; P1598-P1600 |
 | [Sections switched off](2026-12-07-sections-off.md) | CRM and others off for a role, group or person, Off wins; migration 0149; P1602-P1603 |
 | [JSON view](2026-12-08-json-view.md) | one box with Check, exact errors, standard words; P1634-P1635 |
-| [Deactivate, never delete](2026-12-09-deactivate-not-delete.md) | keys, roles, groups renamed Deactivated--; migration 0159; P1695-P1697 |
-| [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size, kept per person; P1520, P1523 |
-| [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain-word health alerts, taken alerts stay, optional SPF/DMARC check; migration 0124; P1500-P1503 |
+| [Deactivate, not delete](2026-12-09-deactivate-not-delete.md) | keys, roles, groups deactivated; P1712-P1714 |
+| [Export and import rights](2026-12-09-export-import-permissions.md) | own permission per export, import, bulk; P1702-P1703 |
+| [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size per person; P1520, P1523 |
+| [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain health alerts, SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
 | [The visual QA loop](2026-12-06-visual-qa-loop.md) | page pictures, Haiku inspectors, Sonnet lead; readable times, CRM audit words, chosen chip in view; P1560-P1562 |
 | [Every pop-up a card in the middle of the screen](2026-12-06-dialogs-centred.md) | dialogs and confirms centred on a phone too, growing in and out, side panels still slide; P854-P856 |
