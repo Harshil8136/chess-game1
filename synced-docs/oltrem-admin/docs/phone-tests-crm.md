@@ -86,7 +86,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1615 | Deals, phone; Contacts, 1100 px | Search, Filter, ⋯ on one row; views never cut |
 | P1616 | Filter; a contact's Add field, Type Text then Choice | Fields as a list; Options only for Choice |
 | P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
-| P1618 | An invoice: Preview PDF, send, Download PDF; as its customer | DRAFT on the draft only |
+| P1618 | An invoice's PDF, draft then sent | DRAFT on the draft only |
 | P1619 | Email a quote to yourself, tap the PDF line | The file, after sign-in |
 | P1620 | Quotes, Invoices, one of each | Make … by the title; Status, Total, day as tiles; Print under More |
 | P1660 | Contacts, Import; Bookings with one room | Preview import button; the room named once, not on every booking |
@@ -95,11 +95,14 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1631 | Contacts, Import | One dashed box |
 | P1632 | Bookings, a room, phone | Days and date box on one row |
 | P1633 | Audit log, phone | 24 hours, 7, 30, 90 days slide |
-| P1638 | A deal with no contact, Related | Quotes and Invoices panels with None yet and Add; Add opens a quote for that deal |
-| P1639 | A deal, a quote linked to it, Related | The quote is listed without an email on the deal |
-| P1640 | Send a quote linked to a deal; the customer accepts | A done email line on the deal when sent, a note line when accepted |
-| P1641 | Quote settings, switch on "An accepted quote marks its deal Won"; accept | The deal moves to Won with the quote's total |
-| P1642 | Open a sent quote and a sent invoice, then their PDFs | Tiles say Valid until or Due date; More has Withdraw quote or Void invoice; the PDF says Date, Valid until, Your contact |
-| P1664 | Quote settings, pick "3 days after sending"; send a quote; open the editor | The row is saved; the editor has Follow-up emails with Default first and a tick for the company |
-| P1665 | An accepted quote with a three-part schedule | The main button says Invoice <part> (<percent>%); More lists the other parts; the draft has one line and the parts add up to the quote |
-| P1666 | Make that part's invoice, then open the quote again | The next part is the main button; the billed part is not offered twice |
+| P1638 | A deal, Related | Quotes and Invoices panels; Add opens a quote for it |
+| P1639 | A deal with a linked quote | The quote is listed |
+| P1640 | Send a deal's quote; it is accepted | Email line when sent, note when accepted |
+| P1641 | Turn on "marks its deal Won"; accept | The deal is Won at the quote's total |
+| P1642 | A sent quote and invoice, their PDFs | Valid until or Due date; Withdraw quote or Void invoice |
+| P1664 | Quote settings: "3 days after sending"; send a quote | The editor has Follow-up emails |
+| P1665 | An accepted quote, three-part schedule | Main button Invoice <part>; More lists the others |
+| P1666 | Make that part's invoice, reopen the quote | The next part is next; a billed one is not offered |
+| P1667 | Accepted quote, More, Make a shipment | Lines show Ordered, Shipped already, In this shipment |
+| P1668 | Mark it shipped, then delivered | The customer is emailed the tracking |
+| P1669 | Packing slip PDF | No prices |

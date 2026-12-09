@@ -79,7 +79,7 @@ sign-in).
 [expenses](../modules/expenses/README.md), [assets](../modules/assets/README.md),
 [timeclock](../modules/timeclock/README.md), [shifts](../modules/shifts/README.md),
 [quotes](../modules/quotes/README.md), [invoices](../modules/invoices/README.md),
-[manufacturing](../modules/manufacturing/README.md), [crm](../modules/crm/README.md),
+[manufacturing](../modules/manufacturing/README.md), [shipping](../modules/shipping/README.md), [crm](../modules/crm/README.md),
 [customers](../modules/customers/README.md), [automations](../modules/automations/README.md),
 [analytics](../modules/analytics/README.md), [connect](../modules/connect/README.md); Admin
 [data](../modules/data/README.md); Messages [providers](../modules/providers/README.md) and Oltrem
