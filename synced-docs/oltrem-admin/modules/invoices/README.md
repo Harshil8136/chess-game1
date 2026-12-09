@@ -123,7 +123,7 @@ audited and reported with the payment's id.
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`) | `invoices.view` | `listed` (100) from `scanned` (500) rows, with places, counts, currency and the sums owed, overdue and paid this month |
+| `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`) | `invoices.view` | `listed` (100) from `scanned` (500) rows (`from`/`to` move that window, a whole `customer` address skips it; `window.full` when words narrowed a full one), with places, counts, currency, sums |
 | `POST /invoices` | `invoices.make` at the place | Makes a draft |
 | `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote |
 | `GET /invoices/:id` | `invoices.view` at its place | One, and whether the reader makes invoices there |

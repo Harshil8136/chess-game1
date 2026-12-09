@@ -112,7 +112,7 @@ applies presets and shows live totals and a preview, 600 ms after typing stops.
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /quotes` (`view`, `email`) | `quotes.view` | `listed` (100) from `scanned` (500) rows, with places, counts and currency |
+| `GET /quotes` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`) | `quotes.view` | `listed` (100) from `scanned` (500) rows (`from`/`to` move that window, a whole `customer` address skips it; `window.full` when words narrowed a full one), with places, counts, currency |
 | `POST /quotes` | `quotes.make` at the place | Makes a draft |
 | `GET /quotes/:id` | `quotes.view` at its place | One, with whether the reader makes quotes there |
 | `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page (`paperHtml`), stamped once answered, withdrawn or expired, or while a draft |

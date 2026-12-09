@@ -119,6 +119,7 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
 | P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
 | P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |
+| P1698 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
 | P1706 | A quote, Tax presets: pick Ontario HST, then Quebec | Rates fill in; Tax exempt gives one 0% line |
 | P1707 | Send a quote; open it as the client twice, then the PDF | Head: Viewed 3 times, last today; staff opening never counts |
 | P1708 | As the client, Accept with no name; then name and PO | Refused without a name; then Accepted by name, day and PO on head and PDF |
@@ -130,4 +131,3 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1714 | Open a quote, an invoice and a packing slip, Print | Your name, address, tax numbers at the left; the large word, number and dates at the right; Bill to |
 | P1715 | An invoice: Amount due box; mark it paid | Paid, Balance due; then PAID across the page, Balance due 0.00 |
 | P1716 | Payment terms Net 15, Make an invoice | The due date is 15 days on |
-| P1698 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
