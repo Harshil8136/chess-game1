@@ -161,7 +161,7 @@ From [record](../archive/records/2026-11-25-files-one-title.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P563 | Files: Starred, Recent, Shared with me, Shared links; under More: Held for review, Access review, Limits, Storage | "Files" keeps its size, no second heading; the marked chip shows where you are; each list a card with tile, name and count |
+| P563 | Files: Starred, Recent, Shared with me, Shared links; More: Held for review, Access review, Limits, Storage | One "Files" heading; marked chip = where you are; each list a card with tile, name, count |
 | P564 | Press a file's name, then Rename, move or share | Title still "Files"; a card with the file's coloured tile, name, type, size, date, star, menu and Download, and where it is; Details shows local time |
 
 From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
@@ -169,7 +169,7 @@ From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
 | # | Open | You should see |
 |---|---|---|
 | P567 | Open Files, press + New, on a phone and a computer | The menu opens under the button (on a phone, rising from the foot): Upload files, Upload a folder (computer only), New folder, on coloured tiles |
-| P568 | Open a .md or .txt file's page, then a spreadsheet's | The .md shows its text where the blank box was; the spreadsheet has no box; the head is tinted in the file's colour with type, size, date and place on one line; cards have coloured icons |
+| P568 | Open a .md or .txt file's page, then a spreadsheet's | The .md shows its text; the spreadsheet has no box; head tinted in the file's colour, type, size, date, place on one line; coloured card icons |
 | P569 | Press a file's name in the folder | The panel head is tinted in the file's colour with type, size and a Close button; no Links line; Who has access and Activity are coloured-icon cards |
 
 From [record](../archive/records/2026-11-25-files-review.md):
@@ -192,7 +192,7 @@ From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P587 | Open Files on a computer, then on the phone | No Files rows in the sidebar; under the head one row: your locations, Starred, Recent, Shared with me, Shared links, Trash, More (manager: reviews, Limits, Storage, usage); current one marked |
+| P587 | Open Files on a computer, then on the phone | No Files rows in the sidebar; one row under the head: locations, Starred, Recent, Shared with me, Shared links, Trash, More (manager: reviews, Limits, Storage, usage); current marked |
 | P588 | Trash: tick two rows, Delete for good, then Empty the trash | Each asks first; after yes the rows are gone and a notice says how many |
 | P589 | In a folder tick two files, press Move, choose a folder by its path | Both land in that folder and the page says It was moved |
 | P590 | Shared links (or a file's Links): press End it | A question names the link and says it cannot be undone; Keep it leaves it open |

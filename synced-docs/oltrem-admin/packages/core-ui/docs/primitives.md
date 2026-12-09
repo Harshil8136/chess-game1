@@ -22,11 +22,11 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `TextLink`, `TEXT_LINK` | `<a>` inside text or a notice | One look for a link in text (`font-medium text-primary underline`); a row's link and a button are other jobs |
 | `ChipRow`, `CommandRow` | `<nav>` in the `.ui-chip-row` scroller | Every option visible, the current marked, `count` as a number, `title` naming a logo-only chip; filters a tray from 640 px; commands are quiet bordered buttons, never chips, destructive last and red. The scroller reaches into the gutter, so it needs a parent with the gutter's padding |
 | `ChoiceChips`, `CheckChips` | `<fieldset>` of radios or checkboxes in chips | Every option visible, posts without a script; a ticked check posts `name-value` as `1` |
-| `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Radio` | The native controls (daisyUI's `toggle`, `checkbox`, `radio`, `input`) | One column; 44 px with 16 px text under a finger (no phone zoom), 40/14 under a mouse |
+| `Input`, `Textarea`, `Select`, `Switch`, `Checkbox`, `Radio` | The native controls (daisyUI's `toggle`, `checkbox`, `radio`, `input`) | One column; 44 px with 16 px text under a finger (no phone zoom), 40/14 under a mouse; a date `Input` becomes the frame's date box (calendar, typed days) |
 | `Dropdown` | `details.ui-drop` with `data-pick`, radios in `ui-menu-pop` | The pick of one for a list too long for chips; posts without a script; `field`, `wide`, `fit`, `submitWith`, `cmd`; under its line on a phone too; an open one lifts the clipping of the boxes round it |
 | `SearchField` | A search `<input>`, magnifier first, submit inside | Its label as the placeholder; `data-filter` for the frame script |
-| `RecordPicker` | A `<select data-picker>`, typed to find by the frame script | `search` from 3 letters; `adds` sends `<name>New` |
-| `Board`, `BoardCard` | `.ui-lanes` of `.ui-lane`, cards `.ui-deal` | Drag (`data-drag`/`data-drop`) or Move to; phone: chip row, one column; `closed` takes no drops |
+| `RecordPicker` | A `<select data-picker>`, typed to find by the frame script | `search` from 3 letters; `adds` sends `<name>New`; floats in a dialog |
+| `Board`, `BoardCard` | `.ui-lanes` of `.ui-lane`, cards `.ui-deal` | Lanes fill width and height (frame `--lanes-top`); drag or Move to; phone: chip row, one column; `closed` takes no drops |
 | `SecretInput` | A text `<input>`, typing hidden (`ui-secret`), `autocomplete="off"` | A key box that is no password box |
 | `FormField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; a `role="alert"` summary; a grid | `aria-describedby`, `aria-invalid`; the summary links each field; a `Textarea` with `maxLength` gets a counter (`ui-count`, red from nine tenths); short fields side by side where room allows |
 | `InfoTip`, `FormField` `info` | A round button (`ui-info`) and a popover note (`ui-info-tip`) | Named "About {label}"; tap, or `interestfor` hover; `role="note"` |

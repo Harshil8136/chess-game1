@@ -131,7 +131,7 @@ From [record](../archive/records/2026-11-24-one-line-toolbar-and-colour.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters on one line; Filters opens When, Who, Result (Refused amber dot, Failed red), Section (sidebar colours); on a computer Export, When and Who share that line |
+| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters on one line; Filters: When, Who, Result (Refused amber, Failed red), Section (sidebar colours); computer: Export, When, Who on that line |
 
 From [record](../archive/records/2026-11-25-one-title-no-wrap-lighter-dark.md):
 
@@ -166,7 +166,7 @@ From [record](../archive/records/2026-11-25-dialogs-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P750 | Customers, Add a customer; computer, then phone, light and dark | A head with a rose icon tile, title, one line, close button; email and name side by side on a computer, stacked on a phone; Cancel and Add the customer in a foot that stays |
+| P750 | Customers, Add a customer; computer, then phone, light and dark | Head: rose icon tile, title, one line, close; email and name side by side on a computer, stacked on a phone; Cancel and Add the customer in a fixed foot |
 | P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay; Category is one track, the pick raised in amber |
 | P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
 | P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |

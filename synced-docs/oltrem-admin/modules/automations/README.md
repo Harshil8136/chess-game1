@@ -47,7 +47,7 @@ Limits are `LIMITS` in `src/automations.ts`.
 |---|---|---|
 | `email` | To (up to 20), Subject, Message | One email per address under the run's key (`<key>.<n>` from the second), so never sent twice |
 | `alert` | Title, How serious, Detail | Under `automations.<automation>`, so a second run while open counts on it |
-| `task` | What, Given to, Due in days (0–365), Notes | At the company, to someone who may see tasks there, told by email; once per run |
+| `task` | What, Assigned to, Due in days (0–365), Notes | At the company, to someone who may see tasks there, told by email; once per run |
 | `announce` | Title, What it says, Each person confirms, Shown for days (1–365) | At the company, on Home; the run's key its id. On a schedule, a reminder that comes back |
 | `chat`, `webhook` | Channel or Send to, Message | Through one of the company's developer connections that is on (chat, or Zapier, Make, n8n, any URL), once per run key; the connection is never filled from what came in |
 

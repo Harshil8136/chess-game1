@@ -41,7 +41,7 @@ Limits are `LIMITS` in `src/tasks.ts`.
 |---|---|
 | Title, notes | `title` (200), `notes` (4,000) |
 | Place | Fixed once made |
-| Given to | One person who may see it there, or nobody yet |
+| Assigned to | One person who may see it there, or nobody yet |
 | Due on | A day or none; Past due and Due today read in UTC |
 | Done | By whom and when; it can be reopened |
 | Comments | By anyone who may see it, `comment` (2,000) each, oldest first, `comments` (200) shown |
@@ -54,7 +54,7 @@ still see it, never to its writer.
 
 | Path | Shows |
 |---|---|
-| `/tasks` | Tabs Mine (own open tasks everywhere, with count), Open, Done; for Open and Done, the places as chips with open counts. **New task** in a dialog where the person manages (place as chips when several; "Given to" offers Me first, **Give it to me**). Open tasks by due day; with two or more ticked, a bar: **Mark done**, **Remove** (confirmed) |
+| `/tasks` | Tabs Mine (own open tasks everywhere, with count), Open, Done; for Open and Done, the places as chips with open counts. **New task** in a dialog where the person manages (place as chips when several; "Assigned to" offers Me first, **Assign to me**). Open tasks by due day; with two or more ticked, a bar: **Mark done**, **Remove** (confirmed) |
 | `/tasks/:id` | State and place; **Mark done** or **Open it again**, **Change it**, **Remove it** (confirmed), each only to whoever may; notes, comments with a box, history |
 
 | Route | Needs | What it does |

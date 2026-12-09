@@ -91,6 +91,8 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1620 | Quotes, Invoices, one of each | Make … by the title; Status, Total, day as tiles; Print under More |
 | P1660 | Contacts, Import; Bookings with one room | Preview import button; the room named once, not on every booking |
 | P1661 | Sales, Team on a phone | Cases, projects, clients past 3 figures as one line under the name |
+| P1673 | Projects, Board | Lanes fill width and height, each scrolls alone; sideways bar only if they don't fit |
+| P1674 | Add a project: Company, then Start | Company list floats (dialog never grows); Start: calendar, Tomorrow, typed "dec 25" |
 | P1630 | Deals, Board | Lanes even, no empty band; phone: stage named once |
 | P1631 | Contacts, Import | One dashed box |
 | P1632 | Bookings, a room, phone | Days and date box on one row |
