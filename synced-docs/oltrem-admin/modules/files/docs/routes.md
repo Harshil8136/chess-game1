@@ -2,7 +2,7 @@
 title: "@oltrem/files: routes, tables, settings, errors"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-09
 sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 ---
 
@@ -34,6 +34,8 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /limits`, `PUT /limits` | `files.access`; `files.limits.manage` | The limits page's data; set `totalMb`, `everyoneMb`, `personMaxMb`, `warnPercent`, `rules` (audited `files.room-set`, 204) |
 | `GET /items/:id/access`, `POST /items/:id/access`, `DELETE /access/:id`, `POST /items/:id/restrict` | `files.read` / `files.access`, Manage on the item | Entries here and above; give one (`whoKind`, `whoId`, `level`, `viewOnly`, `endsAt`; a second replaces the first); end one; restrict a folder |
 | `POST /items/:id/copy`, `POST /bulk/trash` (100) | `files.write` | Copy (numbered, counted to room); trash many |
+| `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts; empty a trash now |
+| `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
 | `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload, rename or move, trash, restore |
 | `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`, answered `sent`); with `email`, a customer share (`days` ≤ 365, `tell`, answered `told`); with `request: true` on a folder, a file request; end one |
 | `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many in one read and one batch |
@@ -70,7 +72,7 @@ All an Owner's to change; the limits and storage ones on Files, Limits or Storag
 
 | Key | Default |
 |---|---|
-| `files.max_upload_mb` | 25 (1 to 100) |
+| `files.max_upload_mb` | 25 (1 to 5120; over 100 only in parts, own bucket) |
 | `files.trash_days` | 30 (1 to 365) |
 | `files.allowed_types` | `any` (or `documents and pictures`, `documents`) |
 | `files.person_room_mb`, `files.person_room_max_mb` | 0, none (0 to 10240) |
@@ -93,3 +95,4 @@ change not allowed at the place `KIT-E-0403`.
 | `KIT-E-2405` | Only a file gets a link | `KIT-E-2412` | Held for review |
 | `KIT-E-2406` | A program dressed as another kind | `KIT-E-2413` | Kept by a hold or keep days (409) |
 | `KIT-E-2407` | A kind the setting does not allow | `KIT-E-2414` | Room for all files used (413) |
+| | | `KIT-E-2415` | Parts only into the portal's own storage (409) |

@@ -2,7 +2,7 @@
 title: "@oltrem/files: uploads, safety, limits, links, file requests, customer shares"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-09
 sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
 ---
 
@@ -18,8 +18,13 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   upload name is numbered (`report (2).pdf`); a taken folder name is refused.
 - **Upload.** `POST /uploads` takes the file as the body, its type from the content type and its
   name, place and folder from the query. A known length streams to the bucket; otherwise it is
-  read up to the limit `files.max_upload_mb` (25, at most 100). Content is stored at `files/<id>`
+  read up to the limit `files.max_upload_mb` (25, at most 5120). Content is stored at `files/<id>`
   before the row; if the row then fails, the content is deleted, so neither is ever left alone.
+- **In parts** (2026-12-09). Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
+  past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
+  writes the row. Storage connections refuse parts (`KIT-E-2415`).
+- **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's
+  fix and Retry; parts retried; closing the tab asks.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
   and a sandboxing policy: a file never runs as a portal page.
 

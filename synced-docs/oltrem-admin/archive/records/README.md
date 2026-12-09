@@ -210,3 +210,4 @@ The records since 25 November:
 | [Manufacturing as an add-on](2026-12-09-manufacturing-addon.md) | the Manufacturing line details leave the quotes for their own add-on; a module may offer line detail sets |
 | [Shipping as an add-on](2026-12-09-shipping-addon.md) | packing slips and partial shipments of accepted quotes in their own add-on; P1667-P1669 |
 | [Receiving as an add-on](2026-12-09-receiving-addon.md) | supplier orders and goods received with batch, inspection and certificate in their own add-on; P1670-P1672 |
+| [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |

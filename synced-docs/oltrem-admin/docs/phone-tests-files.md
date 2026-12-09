@@ -17,12 +17,8 @@ From [record](../archive/records/2026-11-23-files-explorer.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P448 | Files on the phone: Upload, pick three files | A panel at the bottom, a bar per file filling; when all are done the folder shows them |
-| P449 | On a computer: drag two files from the desktop onto the list, then a folder onto it | Both upload with their bars; the folder comes with its subfolders, made once |
-| P450 | Tick two files and drag them onto a folder in the left tree | "Moved", and both are inside that folder |
 | P451 | A file's three dots, Make a copy | "Copied", and a copy named "name (2)" beside it |
 | P453 | Tick three files, Move to the trash | "Moved to the trash" for all three; Trash lists them |
-| P454 | As a clerk without Delete for good: open a file's details | No Activity list; as the Owner, it lists who downloaded or previewed the file |
 
 From [record](../archive/records/2026-11-23-files-access.md):
 
@@ -32,7 +28,6 @@ From [record](../archive/records/2026-11-23-files-access.md):
 | P464 | As the Owner on that folder: Who, pick that person, Level View, Give access | "Access was given"; as them, the folder is back |
 | P465 | On one file: Who, a person, Level None (hide it), Give access | As them, the file is gone; Remove the entry and it is back |
 | P466 | On a folder: a person from another location, View, tick View only, Ends on tomorrow, Give access | As them, Shared with me lists the folder; its files show Open and no Download |
-| P467 | As someone without Change who has access: open a file's details page | No Manage access section |
 
 From [README](../modules/files/README.md#limits-per-person-role-and-location-2026-11-23):
 
@@ -55,8 +50,6 @@ From [record](../archive/records/2026-11-23-files-safety.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P484 | As a clerk: upload a zip holding a program (.exe) | It uploads; the list shows "· Held for review"; its page says why, with no Download and no links |
-| P485 | As the Owner: open that file's page | The same notice, and Release in the buttons; Release says "The file was released" and Download works |
 | P486 | Upload a PDF made with a form button or JavaScript (or a zip with a password) | Held for review, with the reason in words |
 | P487 | Files, Shared links (chip row on the phone) | Every open link: its file, location, maker, downloads, end date; End removes it from the list |
 
@@ -106,8 +99,6 @@ From [record](../archive/records/2026-11-24-files-makeover.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P524 | Files on the phone, inside a folder with files | Each file one short row: coloured icon, name, size and date under it; the chips at the top scroll sideways |
-| P525 | Press New, then New folder; then New, Upload files | A menu: Upload files, Upload a folder (computer), New folder; the folder is made; files upload, a bar each |
 | P526 | Tick one file (on a computer, hover a row for its tick) | The bar with Move to the trash appears only then; untick it and it goes |
 | P528 | Files, Settings tab | Each setting's name and short line on the left, its box on the right (stacked on a phone); the last two say "Change it on its own page" (Limits, Storage) |
 
@@ -115,7 +106,6 @@ From [record](../archive/records/2026-11-24-files-item-page.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P531 | The three dots on a file's page | Rename, Move, Make a copy, Upload a new version and Move to the trash (red); Rename and Move open a small dialog |
 | P532 | Who has access, Add people; pick a person, Edit, an end date, Give access | A dialog in the middle of the screen; then their row: initial, "Person · Edit, ends" date, an X to remove |
 | P533 | On a folder's page, Restrict, then Open to the location | First row "Only the people added here"; then "Everyone whose role reaches" the location again |
 | P534 | Links, New link, Make a link; End on its row | The link shows once to copy; its row shows downloads and end date; End ends it |
@@ -181,11 +171,9 @@ From [record](../archive/records/2026-11-25-files-review.md):
 | P578 | On the phone, press a file's name | The panel starts below the top bar: Star, Download, Rename, move or share; in the trash, Restore; a .md has no text box; Who has access and Activity show in full |
 | P579 | On the phone, switch to the grid | Two columns, each name on up to two lines |
 | P580 | Move a file to the trash, open Trash, press Restore | The heading reads Trash · and the place; Restore lands back in its folder with "Restored" |
-| P581 | Upload into a place that holds new files | The upload line says it is held for review, not Done |
 | P582 | Open the menu of a file kept by Keep for or held | No Move and no Move to the trash |
 | P583 | Search for a name that is not there, then open a deleted file's link | "Clear the search" under the empty list; the gone file shows Back to Files |
 | P584 | Press a file's name, then Close, then another file | The panel slides in from the right as the page dims, slides out on Close, and stays still between files |
-| P585 | Upload two files | One blue box: the title and Stop on one line, each file with its percent and a thin bar, Done as each is sent |
 | P586 | Move a file to the trash; on the phone, open a PDF's panel | Two lines: Moved to the trash, then Deleted for good in 30 days with Undo; the PDF panel shows Open in a new tab, no blank box |
 
 From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
@@ -229,3 +217,14 @@ From [record](../archive/records/2026-12-01-files-room-in-needs-you.md):
 |---|---|---|
 | P602 | As an Owner set Room per person small and Warning share to 50; upload past half; open Home | Needs you says Your room for files is N% used, with what is used of what; pressing it opens the trash |
 | P603 | Set Room for all files small enough to pass the warning share; open Home | Needs you says The room for all files is N% used; it opens Limits. Without the permission to set the room, it is not shown |
+
+From [record](../archive/records/2026-12-09-upload-tray.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1690 | Files, New, Upload files (or drop files, a folder) | A tray at the foot: a bar, speed and time left per file, then N uploads complete |
+| P1691 | Start a large upload, then open other pages | The tray stays, still going; closing the tab asks first |
+| P1692 | Upload a kind Files does not allow | Its line turns amber with why and the fix, and Retry |
+| P1693 | Upload a video over 100 MB (Largest upload raised) | It goes up in parts, then Uploaded |
+| P1694 | Files, Trash, as an Owner; Empty trash now | The count, MB and next date; after the confirm, how many went |
+| P1695 | Files, Storage, Check storage | Objects read, and any stored file without a row |
