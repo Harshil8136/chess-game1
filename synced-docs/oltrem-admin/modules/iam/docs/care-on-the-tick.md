@@ -107,13 +107,14 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
   `daily`; `aiMoney` (money shown to AI apps), `hideApi` (direct calls hidden too). A key
   tightens guards, never loosens them. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
-  Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` in `iam.tidy` pauses sign-ins unused `KEY_SIGN_IN_IDLE_DAYS`
-  (`iam.key-idle-paused`) and emails `daily` keys' makers the day's changes.
-- **Key Shield** (2026-12-06, no migration): new keys end `_<crc32>` (`keyCheck`; a wrong one is
-  refused before the lookup; old keys work). `seen.places` (`KEY_PLACES`): a new country is
-  `iam.key-new-place`, or with `placeLock` `iam.key-place-paused`. A `decoy` never works; a call is
-  `iam.key-decoy-used`. `/keys/:id/leaked`: no-overlap roll, sign-ins ended, paused. Each alert
-  wakes `iam.tidy`, whose `keys.alerts` emails the maker once; `keys.care` warns 14 days out.
+  Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` (`iam.tidy`)
+  pauses sign-ins idle `KEY_SIGN_IN_IDLE_DAYS` (`iam.key-idle-paused`), warns 14 days before an
+  end, and emails `daily` keys' makers.
+- **Key Shield** (2026-12-06): keys end `_<crc32>` (`keyCheck`, refused before lookup). A new
+  country (`KEY_PLACES`) is `iam.key-new-place`, or `iam.key-place-paused` with `placeLock`; a
+  `decoy` call is `iam.key-decoy-used`; `/leaked` rolls, ends sign-ins, pauses. Alerts wake
+  `iam.tidy` (`keys.alerts` emails once). `HOSTED_NETWORKS` (2026-12-09): a hosted AI app's calls
+  and token rows note `host`, or are Flagged `changed: 'network'` from another network.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off

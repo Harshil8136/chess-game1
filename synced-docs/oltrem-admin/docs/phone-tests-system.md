@@ -202,18 +202,19 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P789 | Change a setting, then open its row | What changed: old value muted, new in green |
 | P790 | With an API key, call the portal once with a wrong secret | A red row naming the key and the reason; Show all beside API key narrows to it |
 | P791 | Open a row; Show all beside Address, then Network | The log narrows to each, "(show all)" returns |
-| P1260 | Let an AI app read a few pages, then open the Audit log | One row "<key name> made N reads in <sections>"; open it: each read with its time |
-| P1261 | Open a row for an AI assistant call | Came in: Through the AI assistant door |
-| P1262 | Open a webhook or form call's row | Request: the address, secrets cut; Sent: field names, never values |
-| P1263 | Open two made-up /hooks/ addresses | One red row, each listed; Probes 2 |
-| P1264 | Open a refused row | "403 Not allowed (KIT-E-0403)", meaning, what to do |
-| P1265 | Tap Integrity check under the count, then Export | Pop-ups: daily hashes; From, To, CSV |
+| P1260 | AI app reads a few pages; open the Audit log | One row "<key> made N reads in <sections>"; open: each read, its time |
+| P1261 | Open an AI assistant call's row | Came in: Through the AI assistant door |
+| P1262 | Open a webhook or form row | Request: address, secrets cut; Sent: field names only |
+| P1263 | Open two made-up /hooks/ addresses | One red row listing both; Probes 2 |
+| P1264 | Open a refused row | "403 Not allowed (KIT-E-0403)", meaning, fix |
+| P1265 | Tap Integrity check, then Export | Pop-ups: daily hashes; From, To, CSV |
 | P1266 | As staff, then a manager (Filters) | Own rows; the section's |
-| P1267 | Switch on Watch the Audit log; open 20 made-up /hooks/ | An alert names you |
+| P1267 | Watch the Audit log on; open 20 made-up /hooks/ | An alert names you |
 | P1291 | Tap Sensitive; change a role | Only those; an alert |
 | P1292 | Audit log on a phone; scroll | The day stays on top; initials |
 | P1293 | Audit log on a computer | A row a line: time, code |
 | P1330 | Audit log, bad link | `/audit?module=Nope`: log, no error |
+| P1690 | Open an AI app token row | "<key> refreshed its access token" |
 | P1290 | Open a booking; History | Its name, each change |
 | P1490 | Settings, Company | CAD, CA, America/Toronto, en-CA |
 | P1491 | USD; Add a deal | In USD; old deals keep theirs |
