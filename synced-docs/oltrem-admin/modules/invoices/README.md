@@ -132,7 +132,7 @@ audited and reported with the payment's id.
 | `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears |
 | `POST /invoices/:id/send`, `/resend`, `/pay` | `invoices.make` at its place | Sends a draft, emails a sent one again, marks it paid with how; each answers `told` and `waiting` |
 | `POST /invoices/:id/void` | `invoices.make` at its place | Voids a draft or a sent one |
-| `POST /preview` | `invoices.make` at the place | The paper from what is typed, saving nothing, same checks as saving |
+| `POST /preview` | `invoices.make` at the place | The paper from what is typed so far, saving nothing |
 | `POST /invoices/:id/duplicate` | `invoices.make` at its place | A new draft with the same customer, lines and words, the same days to pay from today |
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | Marks an invoice paid by card, above |

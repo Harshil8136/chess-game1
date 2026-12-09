@@ -106,7 +106,7 @@ call to `/hooks` (the zone's rule, the Worker's limiter, the hook log); answers 
 `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, as an attachment.
 
 The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
-applies presets and shows live totals and a preview, 600 ms after typing stops.
+applies presets and shows live totals and a preview at once, 600 ms after typing stops.
 
 ## The routes
 

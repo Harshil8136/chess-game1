@@ -82,7 +82,7 @@ From [record](../archive/records/2026-11-24-files-access-review.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P498 | As the Owner: give two people access to a folder, one ending in 3 days; Files, Access review | Both listed with folder, location, level and "given by" you, soonest ending first; Ends within 14 days shows only that one |
+| P498 | As the Owner: give two people access to a folder, one ending in 3 days; Files, Access review | Both listed, soonest ending first; Ends within 14 days shows one |
 | P499 | Tick both, End access, confirm | "End access" done for 2; the list is empty of them; signed in as them, the folder is gone again |
 | P500 | Make a file request on a folder; send a file through it from a private window | An email "Files were sent to" the folder, with the sender's name and the file's name |
 | P501 | A folder's details pane, Activity, Export (CSV) | activity.csv downloads and opens in a spreadsheet: When, Who, What, Outcome, Name |

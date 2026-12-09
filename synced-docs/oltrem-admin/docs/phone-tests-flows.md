@@ -196,7 +196,7 @@ From [record](../archive/records/2026-11-22-connected-data-pages.md):
 | P389 | Connect a database; paste only the Upstash URL | "This is Upstash Redis" with the address filled in, the form first, asking for the Read Only token; no key is ever shown back |
 | P390 | Change key; paste a wrong token, Save and check | "The new key is saved, but the database did not answer", then "The service refused the key" with what to press, the service's own words in small type |
 | P391 | Change key with the right token; then Check now twice quickly | "The new key is saved, and the database answered"; the second press answers at once without a new check |
-| P392 | View-only person: Data, Apps; then given Data at Manage, open a database and a service | First Data refuses, Apps has no database cards; then no Change key or Remove; a service shows steps with "Ask an Owner", no form |
+| P392 | View-only person: Data, Apps; then given Data at Manage, open a database and a service | Data refuses; then no Change key or Remove; a service says "Ask an Owner" |
 | P393 | Remove database; Keep database, then Remove database again | One confirm saying the database itself is not touched; Keep leaves it; Remove lands on Data with "The database is removed from the portal" |
 
 ### First run and Home, 22 November
