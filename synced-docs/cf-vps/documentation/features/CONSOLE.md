@@ -303,7 +303,8 @@ Every page has the same three layers (see the design system, `documentation/refe
 - Status: waiting or running (with the step it is at), or the last run's verdict and when.
   Header: Run now and, while a run waits or runs, Stop (both `jobs.run`, the Jobs page's own
   actions; Stop asks first and records the run as cancelled, never alerted or retried); Run now
-  is plain grey while a run goes, its press joining that run.
+  is plain grey while a run goes, its press joining that run, and off while the repository ticks
+  are not saved (2026-12-09).
 - Main: while a run goes, the live view (CODE-TESTS "The live view"): every part running now
   with a bar and counts, bordered tiles with icons and bars (running for, time left, memory with
   peak and limit, processor, processes, disk, steps), charts of the whole run in cards with a
