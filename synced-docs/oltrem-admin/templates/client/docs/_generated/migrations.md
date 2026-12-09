@@ -31,6 +31,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `0053_email_signatures.sql` | `@oltrem/email` |
 | `0054_email_template_uses.sql` | `@oltrem/email` |
 | `0153_quotes_follow_up.sql` | `@oltrem/quotes` |
+| `0154_quotes_sent.sql` | `@oltrem/quotes` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` |

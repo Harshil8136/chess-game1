@@ -29,7 +29,7 @@ flowchart LR
   A[accepted quote] --> P[first unbilled part] -->|button| I[draft: part share before tax]
 ```
 
-**Free plan.** One indexed read a day, 200 rows at most, 100 emails; no new table, binding or
+**Free plan.** One read a day through the partial index quotes_quotes_sent (0154, review fix), 200 rows at most, 100 emails; no new table, binding or
 variable. Parts come from running shares, so they add up to the quote before tax to the cent.
 
 **Left.** No "follow-up sent" line on the quote's history (it would need a read of the outbox). A

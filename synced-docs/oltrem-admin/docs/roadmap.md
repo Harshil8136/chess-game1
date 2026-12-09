@@ -33,7 +33,7 @@ An edition is a list of modules mounted in the client's Worker; nothing else cha
 | Edition | Modules |
 |---|---|
 | **Core**, in every portal | `iam`, `users`, `privacy`, settings, `alerts`, audit, health, `jobs`, `backup`, `github` |
-| **Work** | `records`, `forms`, `files`, `tasks`, `approvals`, `announcements`, `bookings`, `timeoff`, `expenses`, `assets`, `timeclock`, `shifts`, `quotes`, `invoices`, `crm`, `customers`, `automations`, `analytics`, `connect` |
+| **Work** | `records`, `forms`, `files`, `tasks`, `approvals`, `announcements`, `bookings`, `timeoff`, `expenses`, `assets`, `timeclock`, `shifts`, `quotes`, `invoices`, `manufacturing`, `crm`, `customers`, `automations`, `analytics`, `connect` |
 | **Admin** | `data` (connected databases), API keys (`iam`) |
 | **Messages** | `providers`, and from Oltrem Mail (packed in `vendor/mail/`) `email`, `campaigns`, `mail` |
 | **Developer** | `developer` (webhooks, the API reference) |
