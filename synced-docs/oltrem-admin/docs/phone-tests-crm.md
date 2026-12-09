@@ -47,22 +47,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1570 | Sales, Team; tap a person's Leads | Their open leads |
 | P1571 | Deals, More views, Unassigned | Only deals with no owner |
 | P1572 | Leads, Share among the team; send a form | Owner: fewest open leads, not off today |
-| P1573 | Contacts, search a shared first name | Newest matches, "More than 200" |
-| P1574 | Activities, search a word from a note | That activity listed at once |
-| P1576 | Service, Cases, Add a case (Urgent) | Due in 1 working hour; Late once past it |
-| P1577 | A contact, Related, Cases Add | Case names them; back on the contact |
-| P1578 | Cases, Board, Move to Solved | Leaves Open and Late, shows in Solved |
-| P1579 | A case on a phone | Status, priority and time left under its title |
-| P1580 | A case, Solve, then Status, On hold | Solved, Reopen shows; then On hold |
-| P1581 | Team, work of someone without CRM access | Name, No CRM access pill; numbers open records |
-| P1582 | Fields, Contacts; a contact with a case | Built-in rows tagged; its case has no Unlink |
-| P1583 | Cases hours Every day, targets Faster; an urgent case | Answer 30 min, solve 2 h |
-| P1584 | Settings, form answers: open a case; send form | A case, person, company, due next working day |
-| P1585 | Team, No CRM access row, Move their work | Their contacts, ready to reassign |
-| P1586 | /account as a client with a case | "Your requests" lists it: subject, date, status |
-| P1587 | Team | An Open cases column; its count opens them |
-| P1588 | Team, phone | Each name on its own line, pills and Move their work under |
-| P1589 | Projects, add one for a client, due past | Late in list, card, title, client's page |
 | P1590 | A project, two tasks, tick one; Mark done | 1 of 2 done; Reopen shows; in Done |
 | P1591 | A deal, Projects, Add | Deal filled in; the project shows on the deal, no Unlink |
 | P1592 | A project, Tasks: add one due a day, tick it | Listed with its day; ticked: struck |
@@ -102,3 +86,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1680 | Deals, list then board | Tiles on top: open pipeline, won this quarter, win rate, averages |
 | P1681 | Reports | Tiles, win rate by owner, won by month with numbers; CSV |
 | P1682 | Connect an AI app, Power BI and Excel | Deals feed address; Power Query box copies |
+| P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
+| P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
+| P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |

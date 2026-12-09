@@ -37,9 +37,12 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 | `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent quote's is kept at `quotes/pdf/<tenant>/<quote>/v<version>.pdf` |
 | `issuer` | The lines under the company name on the printable page; the client template passes `invoices.issuer`, so both read the same |
 
-Two capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history)
-and `quotes.make` (make, change, send, email again, withdraw). The customer holds none and answers
-only open quotes sent to their own address.
+Three capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history),
+`quotes.make` (make, change, send, email again, withdraw) and `quotes.others.read` (quotes made by
+others; `joins` view, so every role that saw quotes still does). Without it a person sees, changes
+and sends only quotes they made or are named as preparing, in lists, search, reports and Needs you;
+another's is not found (indexes `0157`). The customer holds none and answers open quotes sent to
+their own address.
 
 ## A quote
 

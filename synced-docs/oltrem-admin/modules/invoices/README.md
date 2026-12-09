@@ -38,9 +38,11 @@ settings, one daily job and one public hook, no secret or variable, and one opti
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
 | The quotes module | The new form starts blank; with it the form offers accepted quotes, and one already billed by an invoice not void (same customer and title) is left out or named |
 
-Two capabilities on bit plane 29, read at the invoice's place: `invoices.view` (the invoices, lines
-and history) and `invoices.make` (make, change, send, email again, mark paid, void). The customer
-holds none and sees only invoices sent to their own address.
+Three capabilities on bit plane 29, read at the invoice's place: `invoices.view` (the invoices, lines
+and history), `invoices.make` (make, change, send, email again, mark paid, void) and
+`invoices.others.read` (invoices made by others; `joins` view). Without it a person sees only
+invoices they made or prepared, with their own totals, export and picker; another's is not found
+(indexes `0158`). The customer holds none and sees only invoices sent to their own address.
 
 ## An invoice
 

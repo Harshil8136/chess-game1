@@ -30,13 +30,16 @@ and, in `deal` mode, a deal, in `case` mode a case (channel form, medium) instea
 only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever reads it
 with the fewest open leads, skipping anyone off today (`away`, from time off). The audit actor is the system.
 
-Nine capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
+Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
 back), `crm.manage` (pipelines, stages, custom fields, products), and since the safety pass
 `crm.money.read` (see deal amounts and totals), `crm.money.edit` (change them), `crm.owner.edit`
 (reassign), `crm.bin.delete` (remove from the
 bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner sets its
-window). The first three `joins` `crm.read` or `crm.edit`, so roles holding those got them. Without
+window). The first three `joins` `crm.read` or `crm.edit`, so roles holding those got them.
+`crm.others.read` (`joins` read) is deals owned by others: without it lists, board, search, a
+record's links, Today, Team, the bin and files show only deals they own, another's is not found, and
+the deal tiles, reports and feed are refused. Contacts, companies, cases and projects are not narrowed, and deal names linked on cases, projects and activities stay visible. Without
 `crm.money.read` every amount the CRM answers is null (the timeline's, the CSV's, custom money
 fields') and no list sorts or filters by one.
 
@@ -171,7 +174,7 @@ Not built yet: product pages, products in search; email sync, pages for a stage'
 | `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
 | `test/views.test.ts`, `team.test.ts` | Views, filters, the board, bulk changes; Team counts, shared leads |
 | `test/emails.test.ts` | Mail's messages linked to contacts and companies, last contacted, erase |
-| `test/scale.test.ts` | 100,000 contacts: rows read per route (feed pages too) and written per save, refill after a restore |
+| `test/scale.test.ts` | 100,000 contacts: rows read per route (feed pages too) and written per save, refill after a restore; 30,000 deals: /reports reads ~55k cold (no stored totals until a real list passes ~10k rows) |
 | `test/reporting.test.ts` | Deal tiles, win rate, months, the feed's pages and rights |
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/products.test.ts` | Products: rights, codes, prices, archive, link ids |
