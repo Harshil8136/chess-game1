@@ -206,3 +206,4 @@ The records since 25 November:
 | [The CRM made over](2026-12-08-crm-makeover.md) | facts once, About first, one-row heads, no red pop-ups, bookings time line; P1613-P1617 |
 | [One baseline migration](2026-12-08-one-baseline-migration.md) | 129 kit files in one |
 | [CRM sync](2026-12-08-crm-sync.md) | related by link, new quote or invoice from a record, timeline lines, accepted quote wins its deal; P1620-P1623 |
+| [Quote follow-ups and part invoices](2026-12-09-quote-follow-ups.md) | follow-up emails by rule (quote, company, portal), an invoice for each payment part; P1664-P1666 |

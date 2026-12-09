@@ -100,3 +100,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1640 | Send a quote linked to a deal; the customer accepts | A done email line on the deal when sent, a note line when accepted |
 | P1641 | Quote settings, switch on "An accepted quote marks its deal Won"; accept | The deal moves to Won with the quote's total |
 | P1642 | Open a sent quote and a sent invoice, then their PDFs | Tiles say Valid until or Due date; More has Withdraw quote or Void invoice; the PDF says Date, Valid until, Your contact |
+| P1664 | Quote settings, pick "3 days after sending"; send a quote; open the editor | The row is saved; the editor has Follow-up emails with Default first and a tick for the company |
+| P1665 | An accepted quote with a three-part schedule | The main button says Invoice <part> (<percent>%); More lists the other parts; the draft has one line and the parts add up to the quote |
+| P1666 | Make that part's invoice, then open the quote again | The next part is the main button; the billed part is not offered twice |

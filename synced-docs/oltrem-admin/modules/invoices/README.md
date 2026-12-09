@@ -75,7 +75,7 @@ pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 | Path | Shows |
 |---|---|
 | `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC), each a view; chips `VIEWS` with counts; **Make an invoice** by the title, for an Owner a **Card payments** icon; the list newest first. `?email=` shows one customer's |
-| `/invoices/new` | **From an accepted quote** chips (Blank and the newest twelve unbilled); `?quote=` of a billed one links its invoice; place, customer (from `?email=`), title, six line rows, due day (30 days ahead), how to pay |
+| `/invoices/new` | **From an accepted quote** chips (Blank and the newest twelve unbilled); `?quote=` of a billed one links its invoice, and a new one keeps `quoteId`; `?quote=&part=<n>` of a quote with a payment schedule of two or more parts fills one part (title `<quote>: <part>`, the quote's links and taxes, one line for its share before tax, the last part taking the rest; billed by its title, once); place, customer (from `?email=`), title, six line rows, due day (30 days ahead), how to pay |
 | `/invoices/:id` | Tiles Status, Total, Due date (red when late) or Paid, Customer, Location; main button by the title: Send or Mark as paid (a dialog asks how); Change, Resend while owed, Preview (draft) or Download PDF (new tab); More: Print, Void it (confirmed); lines, how to pay, dates. A non-customer draft links Customers; after a send or payment, queued, waiting or none, with a link to Email settings |
 | `/invoices/:id/change` | The form, for a draft |
 

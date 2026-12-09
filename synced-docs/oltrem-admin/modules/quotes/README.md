@@ -66,9 +66,9 @@ still sent, theirs and in date.
 |---|---|
 | `/quotes` | **Make a quote** and a settings icon by the title; chips `VIEWS` with counts; the list newest first. `?email=` shows one customer's, with **Make a quote for them** |
 | `/quotes/new` | The editor: place, customer (from `?email=`), title, lines, last day, note |
-| `/quotes/:id` | Tiles Status, Total, Valid until, Customer, Location; main button by the title: Send, Resend, or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; Change, Preview or Download PDF (new tab); More: Print, Duplicate, Withdraw; lines, note, dates |
+| `/quotes/:id` | Tiles Status, Total, Valid until, Customer, Location; main button by the title: Send, Resend, or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; with a payment schedule of two or more parts, **Invoice <part> (<percent>%)** for the first part not billed (`&part=<n>`), the others under More; Change, Preview or Download PDF (new tab); More: Print, Duplicate, Withdraw; lines, note, dates |
 | `/quotes/:id/change` | The editor, for a draft |
-| `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days |
+| `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days, Follow-up emails (Off, 3, 3 and 7, or 7 and 14 days after sending) |
 
 The account page lists "Your quotes" with **Accept the quote** and **Decline** while open
 (`/account/act/quotes/<id>/<accept|decline>`); once sent and not withdrawn the title opens the
@@ -96,6 +96,8 @@ applies presets and shows live totals and a preview, 600 ms after typing stops.
 Module parts: search, related (a client's quotes, by email or by `deal=`, `company=`, `contact=`), Needs you (accepted in the last week),
 Reports under Money (sent, accepted, value, win rate; sent and accepted are funnel steps) and the
 privacy answer (linking `/quotes?email=`).
+
+Follow-ups (2026-12-09, off by default): `quotes.follow_up` (`off`, `3`, `3,7`, `7,14`: days after sending), `quotes.follow_up_companies` (company id to rule, 500 at most) and each quote's own `follow_up` (migration `0153`; empty uses the company's, then the portal's). The editor's **Follow-up emails** row (Default first) and **Use for every quote to this company** tick, which writes the company rule, need `quotes.make`. The daily job `quotes.follow-ups` emails the customer of a sent quote, still open, on each day its rule names, once each (`quotes.follow-up:<id>:<N>`); it reads the sent quotes of the last 15 days, `followUps` (100) a run, and the link is `PUBLIC_HOST`'s when set.
 
 CRM sync (2026-12-08): `/quotes/new?email=&deal=&company=&contact=` fills the pickers (the links hook checks them on save). The store's `event` hook tells the CRM of sent, resent, accepted, declined and withdrawn (a sent quote only), for its timeline. The setting `quotes.accept_wins` (Quote settings, off) also calls `won` when a customer accepts a quote for a deal, so the CRM moves the deal to won.
 
