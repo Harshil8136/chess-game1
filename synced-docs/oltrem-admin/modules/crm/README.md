@@ -91,12 +91,12 @@ note may mention up to 10 readers (`GET /people`).
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; pencil: Quick edit; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
+| `/crm/deals` | Deal tiles above every layout (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days, 90 days; amounts need the money right, kept 5 minutes). One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; pencil: Quick edit; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today; a number opens their list |
-| `/crm/reports` | Pipeline by stage, won/lost by owner (90 days), activities per person (7 days); CSV each |
+| `/crm/reports` | Deal tiles, pipeline by stage, won/lost by owner and win rate by owner and pipeline (90 days), won by month (12 months), activities per person (7 days); CSV each but the months |
 | `/crm/contacts/import` | **Continue with Google** (read once) or a CSV (template to download); known emails skipped |
 | `/crm/:object/new` | The page a related panel's **+ Add** opens: company filled in, linked back (`?link=`) |
 | `/crm/fields` | Custom fields (**Change**, **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
@@ -123,6 +123,8 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk`, `/:id` and links.
+`GET /feed/:object` (`crm.export`) is the Power BI and Excel feed: deals, companies, contacts or activities as flat rows, 1,000 a page in id order, CSV or `?format=json`, `?after=` to continue; the next page's address is in the `Link` header and the JSON `next`, none on the last page. A key reads it through `/hooks/api/crm/feed/deals` while the portal's fresh sign-in window is off (the default); with it on, a key is refused.
+`GET /pipelines` also gives the buying `roles`, so a deal's or contact's page needs no call of its own.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
 the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
@@ -169,7 +171,8 @@ Not built yet: product pages, products in search; email sync, pages for a stage'
 | `test/crm.test.ts` | Manifest, records, links, fields, lists, rights, details |
 | `test/views.test.ts`, `team.test.ts` | Views, filters, the board, bulk changes; Team counts, shared leads |
 | `test/emails.test.ts` | Mail's messages linked to contacts and companies, last contacted, erase |
-| `test/scale.test.ts` | 100,000 contacts: rows read per route and written per save, refill after a restore |
+| `test/scale.test.ts` | 100,000 contacts: rows read per route (feed pages too) and written per save, refill after a restore |
+| `test/reporting.test.ts` | Deal tiles, win rate, months, the feed's pages and rights |
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/products.test.ts` | Products: rights, codes, prices, archive, link ids |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |

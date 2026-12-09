@@ -73,14 +73,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1597 | Sales, Team | An Open projects column; its count opens that person's open projects |
 | P1599 | Contacts, computer | Views, search, tool icons, layouts in one row; Add by the title |
 | P1600 | A new CRM, Contacts | One Set up line: 0 of 4, Next: Add your contacts (5 in all), Add, Import |
-| P1605 | Make a quote: 2 lines, 21% off, HST 13% | Totals move as you type; Preview agrees |
-| P1606 | Same quote, phone: Edit, Preview | A switch; on a computer, paper beside the form |
-| P1607 | A line, Add from products, pick one | Name, unit, price fill in |
-| P1608 | Quote settings: new tax and days; Make a quote | The quote starts with them |
-| P1609 | A sent quote, Duplicate | A draft, same lines, new last day |
-| P1610 | A draft quote, Preview PDF | A new tab, DRAFT across it |
-| P1611 | A sent quote, Download PDF | The PDF as sent, no DRAFT |
-| P1612 | As its customer, My account, Download PDF | The same PDF; no link on a draft |
 | P1613 | A deal on a phone | Opens on About; Stage, Amount, Close date, Owner as tiles; company once |
 | P1614 | A contact, case, project, phone | Head buttons one row; Status tile; one "Nothing linked yet" card |
 | P1615 | Deals, phone; Contacts, 1100 px | Search, Filter, ⋯ on one row; views never cut |
@@ -103,16 +95,10 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1640 | Send a deal's quote; accept it | Email line, then a note |
 | P1641 | Turn on "marks its deal Won"; accept | Deal Won at the quote's total |
 | P1642 | A sent quote, invoice, PDFs | Valid until or Due date; Withdraw or Void |
-| P1664 | Quote settings: follow up; send a quote | Editor shows Follow-up emails |
-| P1665 | Accepted quote, 3 parts | Main button Invoice <part> |
-| P1666 | Make it; reopen the quote | Next part is next |
-| P1667 | Quote, Make a shipment | Lines show what is left |
-| P1668 | Ship it, deliver it | Customer emailed |
-| P1669 | Packing slip PDF | No prices |
-| P1670 | Receiving, Add, supplier | Ordered; no clients offered |
-| P1671 | Mark received 4 of 10, batch, PDF | Tiles show them; PDF opens |
-| P1672 | Search the batch; its CRM deal | Found; the deal lists it |
 | P1675 | Deal, Related, Link a contact, role | Role on both pages |
 | P1676 | Contact, Add and its page | No address; a company has one |
 | P1677 | Board, a card's pencil, Save | The four values change |
 | P1678 | Filter a list, Save view | A chip on the list |
+| P1680 | Deals, list then board | Tiles on top: open pipeline, won this quarter, win rate, averages |
+| P1681 | Reports | Tiles, win rate by owner, won by month with numbers; CSV |
+| P1682 | Connect an AI app, Power BI and Excel | Deals feed address; Power Query box copies |
