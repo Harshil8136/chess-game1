@@ -1,8 +1,9 @@
 # @oltrem/invoices
 
 What the company bills its customers, line by line. Staff make a draft at a place (blank or from an
-accepted quote), send it to a customer, who is emailed and sees it on `/account` with its total, due
-day and how to pay, and mark it paid. Past its day it shows as overdue, also in Needs you. When an Owner connects Stripe, the customer also pays by card and the invoice marks itself paid;
+accepted quote), send it to any valid address; the customer is emailed it with a private link to the
+PDF, no sign-in, and a customer who has portal access also sees it on `/account` with its total, due
+day and how to pay. Staff mark it paid. Past its day it shows as overdue, also in Needs you. When an Owner connects Stripe, the customer also pays by card and the invoice marks itself paid;
 otherwise the note says how to pay. Each invoice opens as a page to print and as a PDF.
 
 ## Using it
@@ -32,7 +33,7 @@ settings, one daily job and one public hook, no secret or variable, and one opti
 | Option | Without it |
 |---|---|
 | `send` | Nobody is emailed; a sent invoice still waits on the account page. A `waiting` status (no email service yet) is said on the page with a link to Email settings |
-| `isCustomer` | Any address is taken; with it a send or resend goes only to a customer who is on (`KIT-E-3902`), and a draft's page says so first |
+| `isCustomer` | Only the email's account line, the thanks' and the reminders' depend on it; an invoice goes to any valid address (2026-12-09) |
 | `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent one is kept at `invoices/pdf/<tenant>/<invoice>/v<version>.pdf`, written once on send before the email (a failed write fails it), else on first download or resend; reminders never write |
 | `payments` | No card payments; with the providers registry, an Owner connects Stripe (below) |
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
@@ -46,7 +47,7 @@ invoices they made or prepared, with their own totals, export and picker; anothe
 
 ## An invoice
 
-Limits are `LIMITS` in `src/invoices.ts`.
+Limits are `LIMITS` in `src/invoices.ts`. The paper and PDF carry the quotes logo and the GST/HST and QST numbers; own-only search is a union of index arms (`test/scale.test.ts`).
 
 | Part | What it is |
 |---|---|
@@ -84,6 +85,17 @@ pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 The account page lists "Your invoices": number, title, state (To pay, Overdue, Paid, Cancelled),
 lines, total, due or paid day, how to pay while owed; the title opens the printable page
 (`/account/open/invoices/<id>`), **Download PDF** the file (`/account/download/...`).
+
+## The private PDF link
+
+The email carries `Download the PDF: <origin>/hooks/invoices/pdf/<id>.<secret>` (2026-12-09), no
+sign-in. The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`,
+`link_until`, migration `0161`) are kept, and the secret is never logged or audited. The public GET
+streams the PDF as it was sent, compared in constant time, and answers a bare 404 for a wrong token,
+an ended link or a void invoice. It ends 180 days after sending; a resend makes a new link and the
+old one stops. Reminders carry no link (only the hash is kept). The pipeline rate-limits and logs every
+call to `/hooks`; answers are `no-store`, `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`,
+as an attachment.
 
 ## Card payments
 
@@ -141,8 +153,8 @@ Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.pay`,
 | `0062` | An index newest first, so a page stops at its last row |
 | `0151` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version` |
 
-Block `39xx`: `KIT-E-3901` the invoice can no longer change that way, `KIT-E-3902` the address is
-not a customer who is on. Bad input is `KIT-E-0422`, no capability `0403`, not there `0404`.
+Block `39xx`: `KIT-E-3901` the invoice can no longer change that way, `KIT-E-3902` retired (an
+address that is not a customer; nothing raises it, and the code is never reused). Bad input is `KIT-E-0422`, no capability `0403`, not there `0404`.
 
 Not built: refunds, methods beyond Stripe Checkout; part payments by the schedule, credit notes, an
 e-invoice (CFDI); a check for a second invoice for one quote; more than two reminders.

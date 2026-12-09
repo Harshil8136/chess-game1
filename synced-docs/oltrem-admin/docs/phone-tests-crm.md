@@ -2,7 +2,7 @@
 title: "Phone tests owed: the CRM"
 status: living
 owner: vendor
-last_verified: 2026-12-05
+last_verified: 2026-12-09
 sources: [the CRM records of 4 and 5 December; modules/crm/README.md]
 ---
 
@@ -45,48 +45,11 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1568 | Contacts, Board, Move to Talking | Now there |
 | P1569 | Today, Board, a task to Tomorrow | Due then, same hour |
 | P1570 | Sales, Team; tap a person's Leads | Their open leads |
-| P1571 | Deals, More views, Unassigned | Only deals with no owner |
-| P1572 | Leads, Share among the team; send a form | Owner: fewest open leads, not off today |
-| P1590 | A project, two tasks, tick one; Mark done | 1 of 2 done; Reopen shows; in Done |
-| P1591 | A deal, Projects, Add | Deal filled in; the project shows on the deal, no Unlink |
-| P1592 | A project, Tasks: add one due a day, tick it | Listed with its day; ticked: struck |
-| P1593 | Contacts, Mine; then Overdue | Both at once; Overdue oldest first |
-| P1594 | Contacts, search two letters | Newest 2,000 only; empty: type three or more |
-| P1595 | With Mail, email the inbox from a contact | Email lists it ("They wrote"); opens in Mail |
-| P1596 | Answer it from the inbox; open the contact | "We wrote", 2 messages; Last contacted today |
-| P1597 | Sales, Team | An Open projects column; its count opens that person's open projects |
-| P1599 | Contacts, computer | Views, search, tool icons, layouts in one row; Add by the title |
-| P1600 | A new CRM, Contacts | One Set up line: 0 of 4, Next: Add your contacts (5 in all), Add, Import |
-| P1613 | A deal on a phone | Opens on About; Stage, Amount, Close date, Owner as tiles; company once |
-| P1614 | A contact, case, project, phone | Head buttons one row; Status tile; one "Nothing linked yet" card |
-| P1615 | Deals, phone; Contacts, 1100 px | Search, Filter, ⋯ on one row; views never cut |
-| P1616 | Filter; a contact's Add field, Type Text then Choice | Fields as a list; Options only for Choice |
-| P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
-| P1618 | An invoice's PDF, draft then sent | DRAFT on the draft only |
-| P1619 | Email a quote to yourself, tap the PDF line | The file, after sign-in |
-| P1620 | Quotes, Invoices, one each | Make … by title; Status, Total, day as tiles; Print under More |
-| P1660 | Contacts, Import; Bookings, one room | Preview import button; room named once |
-| P1661 | Sales, Team, phone | Clients past 3 figures: one line under the name |
-| P1673 | Projects, Board | Lanes fill width and height, each scrolls alone; sideways bar only if they don't fit |
-| P1674 | Add a project: Company, then Start | Company list floats (dialog never grows); Start: calendar, Tomorrow, typed "dec 25" |
-| P1679 | Deals, tap a name | Panel bar: Deals · 1 of 6, arrows (up off), expand, close; name large below |
-| P1696 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |
-| P1630 | Deals, Board | Lanes even, no empty band; phone: stage once |
-| P1631 | Contacts, Import | One dashed box |
-| P1632 | Bookings, a room, phone | Days and date on one row |
-| P1633 | Audit log, phone | 24 hours, 7, 30, 90 days slide |
-| P1638 | A deal, Related | Quotes, Invoices panels; Add opens a quote |
-| P1639 | A deal with a quote | The quote is listed |
-| P1640 | Send a deal's quote; accept it | Email line, then a note |
-| P1641 | Turn on "marks its deal Won"; accept | Deal Won at the quote's total |
-| P1642 | A sent quote, invoice, PDFs | Valid until or Due date; Withdraw or Void |
-| P1675 | Deal, Related, Link a contact, role | Role on both pages |
-| P1676 | Contact, Add and its page | No address; a company has one |
-| P1677 | Board, a card's pencil, Save | The four values change |
-| P1678 | Filter a list, Save view | A chip on the list |
-| P1680 | Deals, list then board | Tiles on top: open pipeline, won this quarter, win rate, averages |
-| P1681 | Reports | Tiles, win rate by owner, won by month with numbers; CSV |
-| P1682 | Connect an AI app, Power BI and Excel | Deals feed address; Power Query box copies |
-| P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
-| P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
-| P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |
+| P1619 | Email a quote to yourself, tap the PDF line | The PDF opens, no sign-in |
+| P1704 | Quote settings, Logo: choose a JPEG, Save; then Remove | Logo shown; a big or non-JPEG file refused in words; Remove clears it |
+| P1705 | Quote settings, Tax numbers; open a quote PDF and an invoice PDF | GST/HST and QST numbers under the company, with the logo |
+| P1706 | A quote, Tax presets: pick Ontario HST, then Quebec | Rates fill in; Tax exempt gives one 0% line |
+| P1707 | Send a quote; open it as the client twice, then the PDF | Head: Viewed 3 times, last today; staff opening never counts |
+| P1708 | As the client, Accept with no name; then name and PO | Refused without a name; then Accepted by name, day and PO on head and PDF |
+| P1709 | Send a quote to an address never added as a customer; open the email, tap the PDF line signed out | Sent, no refusal, no "add as customer" notice; the PDF opens |
+| P1710 | Send an invoice to such an address, then Resend; tap the first email's link, then the new one | The old link says not found; the new one opens the PDF |

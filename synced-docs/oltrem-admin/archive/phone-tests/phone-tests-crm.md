@@ -14,6 +14,8 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 
 | # | Open | You should see |
 |---|---|---|
+| P1571 | Deals, More views, Unassigned | Only deals with no owner |
+| P1572 | Leads, Share among the team; send a form | Owner: fewest open leads, not off today |
 | P1573 | Contacts, search a shared first name | Newest matches, "More than 200" |
 | P1574 | Activities, search a word from a note | That activity listed at once |
 | P1576 | Service, Cases, Add a case (Urgent) | Due in 1 working hour; Late once past it |
@@ -30,6 +32,16 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1587 | Team | An Open cases column; its count opens them |
 | P1588 | Team, phone | Each name on its own line, pills and Move their work under |
 | P1589 | Projects, add one for a client, due past | Late in list, card, title, client's page |
+| P1590 | A project, two tasks, tick one; Mark done | 1 of 2 done; Reopen shows; in Done |
+| P1591 | A deal, Projects, Add | Deal filled in; the project shows on the deal, no Unlink |
+| P1592 | A project, Tasks: add one due a day, tick it | Listed with its day; ticked: struck |
+| P1593 | Contacts, Mine; then Overdue | Both at once; Overdue oldest first |
+| P1594 | Contacts, search two letters | Newest 2,000 only; empty: type three or more |
+| P1595 | With Mail, email the inbox from a contact | Email lists it ("They wrote"); opens in Mail |
+| P1596 | Answer it from the inbox; open the contact | "We wrote", 2 messages; Last contacted today |
+| P1597 | Sales, Team | An Open projects column; its count opens that person's open projects |
+| P1599 | Contacts, computer | Views, search, tool icons, layouts in one row; Add by the title |
+| P1600 | A new CRM, Contacts | One Set up line: 0 of 4, Next: Add your contacts (5 in all), Add, Import |
 | P1605 | Make a quote: 2 lines, 21% off, HST 13% | Totals move as you type; Preview agrees |
 | P1606 | Same quote, phone: Edit, Preview | A switch; on a computer, paper beside the form |
 | P1607 | A line, Add from products, pick one | Name, unit, price fill in |
@@ -38,6 +50,24 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1610 | A draft quote, Preview PDF | A new tab, DRAFT across it |
 | P1611 | A sent quote, Download PDF | The PDF as sent, no DRAFT |
 | P1612 | As its customer, My account, Download PDF | The same PDF; no link on a draft |
+| P1613 | A deal on a phone | Opens on About; Stage, Amount, Close date, Owner as tiles; company once |
+| P1614 | A contact, case, project, phone | Head buttons one row; Status tile; one "Nothing linked yet" card |
+| P1615 | Deals, phone; Contacts, 1100 px | Search, Filter, ⋯ on one row; views never cut |
+| P1616 | Filter; a contact's Add field, Type Text then Choice | Fields as a list; Options only for Choice |
+| P1617 | Bookings, a room | Remove it under More; "Toronto time" once; Add a room or item beside the title |
+| P1618 | An invoice's PDF, draft then sent | DRAFT on the draft only |
+| P1620 | Quotes, Invoices, one each | Make … by title; Status, Total, day as tiles; Print under More |
+| P1630 | Deals, Board | Lanes even, no empty band; phone: stage once |
+| P1631 | Contacts, Import | One dashed box |
+| P1632 | Bookings, a room, phone | Days and date on one row |
+| P1633 | Audit log, phone | 24 hours, 7, 30, 90 days slide |
+| P1638 | A deal, Related | Quotes, Invoices panels; Add opens a quote |
+| P1639 | A deal with a quote | The quote is listed |
+| P1640 | Send a deal's quote; accept it | Email line, then a note |
+| P1641 | Turn on "marks its deal Won"; accept | Deal Won at the quote's total |
+| P1642 | A sent quote, invoice, PDFs | Valid until or Due date; Withdraw or Void |
+| P1660 | Contacts, Import; Bookings, one room | Preview import button; room named once |
+| P1661 | Sales, Team, phone | Clients past 3 figures: one line under the name |
 | P1664 | Quote settings: follow up; send a quote | Editor shows Follow-up emails |
 | P1665 | Accepted quote, 3 parts | Main button Invoice <part> |
 | P1666 | Make it; reopen the quote | Next part is next |
@@ -47,3 +77,17 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1670 | Receiving, Add, supplier | Ordered; no clients offered |
 | P1671 | Mark received 4 of 10, batch, PDF | Tiles show them; PDF opens |
 | P1672 | Search the batch; its CRM deal | Found; the deal lists it |
+| P1673 | Projects, Board | Lanes fill width and height, each scrolls alone; sideways bar only if they don't fit |
+| P1674 | Add a project: Company, then Start | Company list floats (dialog never grows); Start: calendar, Tomorrow, typed "dec 25" |
+| P1675 | Deal, Related, Link a contact, role | Role on both pages |
+| P1676 | Contact, Add and its page | No address; a company has one |
+| P1677 | Board, a card's pencil, Save | The four values change |
+| P1678 | Filter a list, Save view | A chip on the list |
+| P1679 | Deals, tap a name | Panel bar: Deals · 1 of 6, arrows (up off), expand, close; name large below |
+| P1680 | Deals, list then board | Tiles on top: open pipeline, won this quarter, win rate, averages |
+| P1681 | Reports | Tiles, win rate by owner, won by month with numbers; CSV |
+| P1682 | Connect an AI app, Power BI and Excel | Deals feed address; Power Query box copies |
+| P1683 | A role without "View quotes made by others", Quotes | Only quotes they made or prepared; another's link: not found |
+| P1684 | The same role, Invoices | Only theirs, in the list, totals and Needs you |
+| P1685 | A role without "View deals owned by others", Deals | Own deals only; no tiles; Reports refused; other roles see all |
+| P1696 | A contact, then a deal | Facts: small tinted cards, one row (deal 3+3); About's line under its A |

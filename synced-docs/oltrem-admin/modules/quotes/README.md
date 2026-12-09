@@ -1,7 +1,8 @@
 # @oltrem/quotes
 
-Prices the company sends its customers. Staff make a draft at a place and send it; the customer is
-emailed and accepts or declines on `/account` until the last day, and the maker is told. An answer
+Prices the company sends its customers. Staff make a draft at a place and send it to any valid
+address; the customer is emailed the quote with a private link to its PDF, no sign-in. A customer who
+has portal access also accepts or declines on `/account` until the last day, and the maker is told. An answer
 is final. Every step is audited (`quotes.accept` for an automation).
 
 ## Using it
@@ -31,7 +32,7 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 | Option | Without it |
 |---|---|
 | `send` | Nobody is emailed; a sent quote still waits on the account page. `waiting` (no email service yet) links to Email settings |
-| `isCustomer` | Any address is taken; with it a send goes only to a customer who is on (`KIT-E-3802`), and a draft's page says so first |
+| `isCustomer` | Only the email's sign-in line and the follow-ups' account line depend on it; a quote goes to any valid address (2026-12-09) |
 | `links` | Without it a link id is refused; the template passes the CRM's `exists` |
 | `products` | A line's product id is not checked; the template passes the CRM's `productsExist`, and the editor offers Add from products |
 | `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent quote's is kept at `quotes/pdf/<tenant>/<quote>/v<version>.pdf` |
@@ -61,7 +62,15 @@ Limits are `LIMITS` in `src/quotes.ts`.
 
 Only a draft changes or is sent (one past its last day is changed first); a draft or sent quote is
 withdrawn; an answered one stays (`KIT-E-3801`). An answer is one write that checks the quote is
-still sent, theirs and in date.
+still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a
+purchase order number (60); both are kept (`accepted_name`, `accepted_po`) and printed, and the
+reference is filled with the number only when empty. Each customer open of the page or PDF adds one
+to `viewed_count` (staff never do). Migration `0162` adds these four columns.
+
+Extras: a JPEG logo (200 KB at most, read at `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`,
+`quotes.make` at the top) on the paper and PDFs of quotes, invoices and shipping slips; the settings
+GST/HST number and QST number; Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
+index arms, pinned by `test/scale.test.ts`.
 
 ## The pages
 
@@ -75,7 +84,19 @@ still sent, theirs and in date.
 
 The account page lists "Your quotes" with **Accept the quote** and **Decline** while open
 (`/account/act/quotes/<id>/<accept|decline>`); once sent and not withdrawn the title opens the
-printable page (`/account/open/...`) beside **Download PDF** (`/account/download/...`, in the email too).
+printable page (`/account/open/...`) beside **Download PDF** (`/account/download/...`).
+
+## The private PDF link
+
+Customers are almost never signed in, so the email carries `Download the PDF: <origin>/hooks/quotes/pdf/<id>.<secret>`
+(2026-12-09). The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`,
+`link_until`, migration `0160`) are kept, and the secret is never logged or audited. The public GET
+streams the PDF as it was sent (the copy kept at `quotes/pdf/...`), compared in constant time, and
+answers a bare 404 for a wrong token, an ended link or a withdrawn quote. It ends 30 days after the
+quote's last day; a resend makes a new link and the old one stops. Reminders and follow-ups carry no
+link (only the hash is kept, so the link cannot be repeated). The pipeline rate-limits and logs every
+call to `/hooks` (the zone's rule, the Worker's limiter, the hook log); answers are `no-store`,
+`X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, as an attachment.
 
 The editor (`src/editor.tsx`, `/ui/doc-editor.js`) posts without a script; with one it adds rows,
 applies presets and shows live totals and a preview, 600 ms after typing stops.
@@ -117,8 +138,8 @@ customer's `quotes.accept` or `.decline` (by the customers' door).
 | `0063` | An index newest first |
 | `0150` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version` |
 
-Block `38xx`: `KIT-E-3801` the quote can no longer change that way, `KIT-E-3802` the address is not
-a customer who is on. Bad input `KIT-E-0422`, no capability `0403`, not there `0404`.
+Block `38xx`: `KIT-E-3801` the quote can no longer change that way, `KIT-E-3802` retired (an
+address that is not a customer; nothing raises it, and the code is never reused). Bad input `KIT-E-0422`, no capability `0403`, not there `0404`.
 
 Not built: a signature; a stored link to the invoice; a reminder before
 the last day.
