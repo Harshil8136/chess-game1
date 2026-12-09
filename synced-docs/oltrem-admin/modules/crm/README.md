@@ -21,7 +21,7 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`), `crm.case_hours` (`CASE_HOURS`) and `crm.case_targets` (`CASE_PACE`: standard, half, double) and job `crm.purge`; no secret or variable. Without
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`), `crm.case_hours` (`CASE_HOURS`) and `crm.case_targets` (`CASE_PACE`: standard, half, double), `crm.buying_roles` (a list) and job `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
@@ -57,7 +57,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
 with an optional label; `Primary` is the company a contact or deal belongs to, kept equal to its
-`companyId`. 
+`companyId`. A contact on a deal has a buying role (`crm.buying_roles`) as the label.
 Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
 `BIN_DAYS` (30) the daily `crm.purge` job erases it (50 a run; none while writes are low; an
 empty bin sleeps a week); its files are not served meanwhile. A company with over 500 records on it is refused (`4308`). Put back, links
@@ -66,7 +66,7 @@ timeline, files, followers and notes logged only on it go too. The privacy answe
 
 The standard details (`DETAILS` in `src/types.ts`, migration 0119) add status (`STATUSES`),
 source, address, LinkedIn, language and more; size, type, revenue, tax ID and payment terms on
-companies; birthday on contacts; priority, billing and competitor on deals.
+companies; birthday on contacts; a contact's address is hidden; priority, billing and competitor on deals.
 Last contacted and next activity are kept from activities in each write's batch. A won deal makes
 its company and the deal's contacts clients. Renewal date: view Renewing soon (60 days or
 missed). Views: `VIEWS_OF`.
@@ -91,7 +91,7 @@ note may mention up to 10 readers (`GET /people`).
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
+| `/crm/deals` | One press makes the first pipeline. **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; pencil: Quick edit; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | Three columns (About: a pencil a field, empties folded; a note box, **Upcoming** over history; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
 | `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
@@ -173,6 +173,6 @@ Not built yet: product pages, products in search; email sync, pages for a stage'
 | `test/safety.test.ts` | Money and owner rights, CSV, the bin, caps |
 | `test/products.test.ts` | Products: rights, codes, prices, archive, link ids |
 | `test/timeline.test.ts` | Timeline, follow, who is told, mentions, files |
-| `test/pages.test.ts`, `lists`, `layouts`, `forms.test.ts` | Every page on the real API; pills, board, month, quick add |
+| `test/pages.test.ts`, `lists`, `layouts`, `forms`, `phase8.test.ts` | Every page on the real API; pills, board, month, quick add |
 
 The template's screens test holds each list, a record and the fields page to 10 queries.

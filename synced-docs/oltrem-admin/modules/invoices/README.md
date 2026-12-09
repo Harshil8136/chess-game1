@@ -149,3 +149,5 @@ e-invoice (CFDI); a check for a second invoice for one quote; more than two remi
 
 Under `test/`, each file's opening comment says what it proves. The template's screens journey
 bills an accepted quote, sends it, finds it on the account page and pays it.
+
+Saved views on the list.
