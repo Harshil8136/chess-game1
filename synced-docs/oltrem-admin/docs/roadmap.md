@@ -51,6 +51,7 @@ not do yet. Started or later:
 | `site`, `cms`, `seo`, visitor analytics | Later (plan 4.4) |
 | SMS, WhatsApp | Later |
 | `vps`, `postgres` | Later, optional |
+| Code risks | The `risks` gate is built. Next: a test that tries every `:id` route with another company's session; the 96 older swallowed errors held by `config/risk-baseline.json`, worked down a file at a time |
 
 ## How a round is chosen
 

@@ -204,3 +204,4 @@ The later records of 25 November, and those since:
 | [Approvals makeover](2026-12-10-approvals-makeover.md) | types, amounts, Needs info, rules |
 | [Tidy root](2026-12-10-tidy-root.md) | config/, start/, change logs, new README |
 | [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |
+| [The risks gate](2026-12-10-risks-gate.md) | 25 patterns of AI-written code refused before a push; three new safety tests |
