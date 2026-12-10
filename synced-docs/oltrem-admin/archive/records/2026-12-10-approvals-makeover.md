@@ -45,3 +45,9 @@ address, checked again). The decider's email opens Approve asked: one press, not
 Owner or the Vendor answers in place of a rule's decider (review: never stuck), said in the row
 and the timeline. AI tools to read, reply, comment, withdraw; the AI door refuses an answer, the
 rules, a stand-in and Approve several as well as `answer` itself. Phone tests P1753-P1755.
+
+**Look, his 04:43Z "neon, not professional".** The request page drops the tinted fact cards and
+coloured blocks: a mark and one line under the title, a quiet Summary card (label over value)
+beside plain Details and Activity cards. The list sits in one card whose tick bar shows once a
+row is ticked; Ask for approval is on the title's line and Rules is a tab. A key that asked shows
+by its name. The floating decision bar lost its accent tint (the quote editor's too). P1767-P1769.

@@ -77,9 +77,9 @@ Limits are `LIMITS` in `src/approvals.ts`.
 
 | Path | Shows |
 |---|---|
-| `/approvals` | Chips For you (own ones too where they may answer alone), Asked by you, Answered; search and Filter (asked by, days asked), kept across chips; **Ask for a yes**; a row per request with its mark (violet for an AI change), asker, how long ago, needed by (late in red); on For you, tick and **Approve** several (asked first; AI changes left for their own page) |
+| `/approvals` | Chips For you (own ones too where they may answer alone), Asked by you, Answered; search and Filter (asked by, days asked), kept across chips; **Ask for approval** and **Rules** on the title's line; one card of rows (mark, title on one line, type and amount, asker or the key's name, how long ago, needed by, late in red); on For you, tick and **Approve** several in a bar shown once a row is ticked (asked first; AI changes left for their own page) |
 | `/approvals/rules` | The rules as rows (two spare to add), read-only to others; **While you are away** to name a stand-in |
-| `/approvals/:id` | Facts (status, type, amount, place, asker, needed by); a Needs info notice with the reply box; vendor and link; notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline (its audit rows) with a comment box; **More info**, **Decline** (a quick reason, a note for Other) and **Approve** (confirmed) in a bar along the foot; **Withdraw it** (confirmed) in the head |
+| `/approvals/:id` | Title with its mark and one line (type, amount, place); a Summary card beside the work (amount, then status, type, location, asker, asked, needed by, decider, vendor, link, answer); a Needs info notice with the reply box; notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline (its audit rows) with a comment box; **More info**, **Decline** (a quick reason, a note for Other) and **Approve** (confirmed) in a bar along the foot; **Withdraw it** (confirmed) in the head |
 
 | Route | Needs | What it does |
 |---|---|---|

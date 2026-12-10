@@ -171,3 +171,15 @@ From [record](../records/2026-11-22-connect-apps.md):
 | P329 | Spreadsheets, pick Invoices, Create a spreadsheet link; in a new Google Sheet paste the cell into A1 | The invoices fill the sheet; Your spreadsheet links shows it, Last used once the sheet read it |
 | P330 | The same link, Delete link, then refresh the sheet | The dialog asks first; the sheet shows the link no longer works |
 | P331 | As a person whose role lacks Share live spreadsheets, Spreadsheets | Ask an Owner, and no Create button; the Calendar tab still works for them |
+
+### A frame that never moves, 22 November
+
+From [record](../records/2026-11-22-smooth-phone-frame.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P332 | Email settings: tap each tab in turn, then back | The title and the row of tabs never move; a tab's buttons sit under the tabs; the row does not scroll by itself while the tab you tapped is in view |
+| P333 | Any two pages from the sidebar | The content fades in quickly; nothing slides, blurs or rises in one part after another |
+| P334 | Modules: scroll to the foot and back, tick a few boxes, Save | Scrolling is smooth; the top bar is solid, nothing shows through it; after Save the page fades back once |
+| P335 | Audit log: open a row's Details that shows an address | Everything stays inside the screen, the Done tag too; the page never slides sideways and its scroll does not jump |
+| P336 | Any page on the phone | The title is small (the size of the top bar's name), the tabs and content start higher |

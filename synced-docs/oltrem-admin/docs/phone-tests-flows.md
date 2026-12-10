@@ -17,18 +17,6 @@ Owed from before 2026-11-22: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
-### A frame that never moves, 22 November
-
-From [record](../archive/records/2026-11-22-smooth-phone-frame.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P332 | Email settings: tap each tab in turn, then back | The title and the row of tabs never move; a tab's buttons sit under the tabs; the row does not scroll by itself while the tab you tapped is in view |
-| P333 | Any two pages from the sidebar | The content fades in quickly; nothing slides, blurs or rises in one part after another |
-| P334 | Modules: scroll to the foot and back, tick a few boxes, Save | Scrolling is smooth; the top bar is solid, nothing shows through it; after Save the page fades back once |
-| P335 | Audit log: open a row's Details that shows an address | Everything stays inside the screen, the Done tag too; the page never slides sideways and its scroll does not jump |
-| P336 | Any page on the phone | The title is small (the size of the top bar's name), the tabs and content start higher |
-
 ### Calm and modern, 22 November
 
 From [record](../archive/records/2026-11-22-calm-and-modern.md):
@@ -156,6 +144,9 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1753 | A quote, More, Ask for approval | Ask dialog opens with the quote's title, amount and link |
 | P1754 | Waiting email's link, signed in | Approve asked at once; one press approves |
 | P1755 | Owner opens a request a rule gives to someone else | "You may answer in their place"; the step says it |
+| P1767 | Approvals, a request | Title with one line under it; a plain Summary card beside Details and Activity; no glowing cards |
+| P1768 | Approvals list, a request an AI app asked | Asked by shows the key's name, not a key address |
+| P1769 | Approvals tabs | Approvals, Rules, Settings; Ask for approval on the title line; tick a row and the Approve bar shows |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).
