@@ -195,6 +195,7 @@ The records since 25 November:
 | [JSON view](2026-12-08-json-view.md) | one box with Check, exact errors, standard words; P1634-P1635 |
 | [Deactivate, not delete](2026-12-09-deactivate-not-delete.md) | keys, roles, groups deactivated; P1712-P1714 |
 | [Export and import rights](2026-12-09-export-import-permissions.md) | own permission per export, import, bulk; P1702-P1703 |
+| [Access follow-ups](2026-12-10-access-follow-ups.md) | undo, Get started, places; calm remove dialogs; P1772-P1773 |
 | [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size per person; P1520, P1523 |
 | [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain health alerts, SPF/DMARC check; migration 0124; P1500-P1503 |
 | [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |

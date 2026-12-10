@@ -125,7 +125,7 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
-fields and conditions). Each object has its list, `export`, `bulk` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import` needs `crm.import.edit` (both join `crm.edit`).
+fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import` needs `crm.import.edit`.
 `GET /feed/:object` (`crm.export`) is the Power BI and Excel feed: deals, companies, contacts or activities as flat rows, 1,000 a page in id order, CSV or `?format=json`, `?after=` to continue; the next page's address is in the `Link` header and the JSON `next`, none on the last page. A key reads it through `/hooks/api/crm/feed/deals` while the portal's fresh sign-in window is off (the default); with it on, a key is refused.
 `GET /pipelines` also gives the buying `roles`, so a deal's or contact's page needs no call of its own.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;

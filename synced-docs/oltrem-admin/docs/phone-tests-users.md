@@ -319,3 +319,10 @@ From [record](../archive/records/2026-12-09-export-import-permissions.md):
 |---|---|---|
 | P1702 | Role with Edit, no Import: Contacts | No Import, ticks or bulk bar |
 | P1703 | People, role without download | No Download CSV |
+
+From [record](../archive/records/2026-12-10-access-follow-ups.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1772 | A group, remove a member | Head in the section colour; only Remove red |
+| P1773 | Groups, one with no role | Amber row, No role yet, a chevron |
