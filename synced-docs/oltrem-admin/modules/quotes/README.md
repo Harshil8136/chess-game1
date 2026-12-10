@@ -39,11 +39,11 @@ shows the quotes and carries the answer), and adds one setting, no binding, secr
 | `issuer` | Extra lines under the company name; only a fallback now, the Business details page replaces it |
 | `business`, `billTo` | The resolved business details (setting `quotes.business_details`) and the Bill to lookup (one CRM read); the client template wires both |
 
-Three capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history),
+Four capabilities on bit plane 28, read at the quote's place: `quotes.view` (quotes, lines, history),
 `quotes.make` (make, change, send, email again, withdraw) and `quotes.others.read` (quotes made by
 others; `joins` view, so every role that saw quotes still does). Without it a person sees, changes
 and sends only quotes they made or are named as preparing, in lists, search, reports and Needs you;
-another's is not found (indexes `0157`). The customer holds none and answers open quotes sent to
+another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined to nothing, so only Owners hold it until a role is given it), sees and sets what each line costs; see Costs below. The customer holds none and answers open quotes sent to
 their own address.
 
 ## A quote
@@ -86,7 +86,7 @@ index arms, pinned by `test/scale.test.ts`.
 |---|---|
 | `/quotes` | **New quote** and a settings icon by the title; chips All, Draft, Sent, Accepted, Declined, Expired, Withdrawn with counts; search and Filter as Invoices; the list newest first. `?email=` shows one customer's |
 | `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft** or **Send** |
-| `/quotes/:id` | Tiles Status, Total, Valid until, Customer, Location; main button by the title: Send, Resend, or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; with a payment schedule of two or more parts, **Invoice <part> (<percent>%)** for the first part not billed (`&part=<n>`), the others under More; Change, Preview or Download PDF (new tab); More: Print, Duplicate, Withdraw; lines, note, dates |
+| `/quotes/:id` | Tiles Status, Total, Valid until, Customer, Location; main button by the title: Send; **Mark as accepted** for a sent quote (a dialog: the name of the person who accepted, purchase order number, an Included tick for each optional line); or with invoices mounted **Make the invoice** (`/invoices/new?quote=<id>`) / **Open invoice N**; with a payment schedule of two or more parts, **Invoice <part> (<percent>%)** for the first part not billed (`&part=<n>`), the others under More; Change, Preview or Download PDF (new tab); More: Print, **Mark as declined**, Withdraw; Resend and Duplicate sit with Change; with `quotes.costs.edit` a Margin tile; lines, note, dates |
 | `/quotes/:id/change` | The editor, for a draft |
 | `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days, Follow-up emails (Off, 3, 3 and 7, or 7 and 14 days after sending) |
 
@@ -126,6 +126,7 @@ unsaved typing is kept in the browser a week and offered back.
 | `POST /quotes/:id/duplicate` | `quotes.make` at its place | A new draft with the same lines |
 | `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |
 | `POST /quotes/:id/withdraw` | `quotes.make` at its place | Withdraws a draft or sent quote |
+| `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (needed to accept, 100), `po` (60), `picked` (indexes of the optional lines taken; the rest are left out and the total follows) |
 
 Module parts: search, related (a client's quotes, by email or by `deal=`, `company=`, `contact=`), Needs you (accepted in the last week),
 Reports under Money (sent, accepted, value, win rate; sent and accepted are funnel steps) and the
@@ -133,12 +134,16 @@ privacy answer (linking `/quotes?email=`).
 
 Follow-ups (2026-12-09, off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (migration `0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`. The editor's **Follow-up emails** row and **Use for every quote to this company** tick need `quotes.make`. Job `quotes.follow-ups` emails a sent, still valid quote's customer once per rule day (`quotes.follow-up:<id>:<N>`), through index `quotes_quotes_sent` (0154), 100 a run.
 
+Staff answers (2026-12-10): `store.mark` and `answer` share one guarded `UPDATE` (`settle`) and one follow-up (`settled`). A person's record has no last-day check and may change optional lines' `picked` and the totals in the same statement. Email to a non-customer asks for a reply with name and PO.
+
+Costs (2026-12-10): a line may carry `cost` (smallest units, in the lines JSON). Quotes only: invoices drop it (`checkedDocument` `withCost`). Without `quotes.costs.edit` at the quote's place, every answer (`GET`, the list) drops it, a body that sets one is refused `403`, and a save keeps each stored line's cost by matching the same text and `productId` (first unused match, `carryCosts`); a renamed line loses its cost. The paper, the PDF, the emails, the customer's door and the privacy export never print it, for anyone. With it, the editor shows a Cost box on each line and a Margin under the totals: the counted lines' amounts less quantity times cost, and its share of them (`margin`; a line with no cost counts as costing nothing, none costed shows no figure); the quote page shows a Margin tile. `QuotePlace` and `QuoteView` carry `canCost`.
+
 CRM sync (2026-12-08): `/quotes/new?email=&deal=&company=&contact=` fills the pickers (the links hook checks them on save). The store's `event` hook tells the CRM of sent, resent, accepted, declined and withdrawn (a sent quote only), for its timeline. The setting `quotes.accept_wins` (Quote settings, off) also calls `won` when a customer accepts a quote for a deal, so the CRM moves the deal to won.
 
 The copy is written once before the email goes (a failed write fails the send); a resend never rewrites it. A customer gets only that copy.
 
 Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.withdraw`, and the
-customer's `quotes.accept` or `.decline` (by the customers' door).
+customer's `quotes.accept` or `.decline` (by the customers' door; by the person with `by: staff` when they record it).
 
 ## Tables and errors
 

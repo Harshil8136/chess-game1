@@ -2,14 +2,14 @@
 title: "Phone tests owed: the CRM"
 status: living
 owner: vendor
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 sources: [the CRM records of 4 and 5 December; modules/crm/README.md; modules/quotes/README.md; modules/invoices/README.md]
 ---
 
 # Phone tests owed: the CRM
 
-> **In plain words.** Phone tests still owed on the CRM (deals, contacts, companies). A passed or
-> failed line moves to [Phone tests owed](phone-tests.md) with the date.
+> **In plain words.** CRM phone tests still owed. A passed or failed line moves to
+> [Phone tests owed](phone-tests.md) with the date.
 
 ## Owed
 
@@ -30,3 +30,10 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1730 | New invoice: paste 2 sheet rows into a line; reload | 2 lines; Restore it brings them back |
 | P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |
 | P1735 | A company with phone, website, LinkedIn, country: About | Coloured groups, icons, flag; call, open and copy work |
+| P1745 | Sales, Products: add one with a code, search it, Archive, Restore | Found; moves and back |
+| P1746 | Product: add 2 price breaks, remove 1, Save | The kept row shows |
+| P1747 | Quote, Add from products (with breaks): quantity 5, 20, then type a price | Price drops; typed price stays |
+| P1748 | Products without amounts access | No prices or breaks |
+| P1749 | Sent quote: Mark as accepted, untick an optional line; another: Mark as declined | Total drops; Declined |
+| P1750 | Send to a non-customer | Email says reply with name and PO |
+| P1751 | Owner sets line costs; someone else saves | Margin shown; costs kept |
