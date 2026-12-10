@@ -13,15 +13,15 @@ const crm = createCrm<Env>({
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // crm.currency
   bucket: (env) => env.FILES, // a record's files, under crm/
-  send: tell('crm', CRM_MESSAGE.id), // followers and mentions, by notification and email
-  writesLeft: async (env) => rowsLeftToday(env), // System health's reading; null = no limit
+  send: tell('crm', CRM_MESSAGE.id), // followers and mentions
+  writesLeft: async (env) => rowsLeftToday(env), // null = no limit
   report: (error) => report(error, 'crm'),
 });
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`), `crm.case_hours` (`CASE_HOURS`) and `crm.case_targets` (`CASE_PACE`: standard, half, double), `crm.buying_roles` (a list) and job `crm.purge`; no secret or variable. Without
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`), `crm.case_hours` (`CASE_HOURS`) and `crm.case_targets` (`CASE_PACE`: standard, half, double), `crm.buying_roles` and job `crm.purge`; no secret or variable. Without
 `bucket` files are refused, without `send` nobody is told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
@@ -32,7 +32,7 @@ with the fewest open leads, skipping anyone off today (`away`, from time off). T
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
-back), `crm.manage` (pipelines, stages, custom fields, products), and since the safety pass
+back), `crm.manage` (pipelines, stages, custom fields, products), and
 `crm.money.read` (see deal amounts and totals), `crm.money.edit` (change them), `crm.owner.edit`
 (reassign), `crm.bin.delete` (remove from the
 bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner sets its
@@ -133,11 +133,12 @@ the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_ac
 
 Products (0152), what quote and invoice lines are taken from: the Products page (`/crm/products`,
 Sales tabs; add, open, archive, restore) and `GET /products` (`crm.read`; `after`,
-`limit`, `archived=1`, `q` on name or code), `GET /products/:id`; `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
+`limit`, `archived=1`, `q` starts a name or code), `GET /products/:id`; `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
 `/restore` need `crm.manage`. Name, code (SKU, unique when not empty), description, unit, price, 20
 details. The price and the quantity `breaks` (0168: up to 10 of `{from >= 2, price}`, `from` rising;
 the editor applies them on a line's quantity) are `null` without `crm.money.read`, set only with `crm.money.edit`. Archived,
-never removed. `store.exists` says which deal, company and contact ids are in the company.
+never removed. Client prices (0169), instead of price and breaks on that company's quotes and invoices, same money
+rights: `GET /products/:id/prices`, `PUT`/`DELETE /products/:id/prices/:companyId`, `GET /products/prices?company=` for the editor. `store.exists` says which deal, company and contact ids are in the company.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase` and so on). A stage move keeps the stages by id and
@@ -150,18 +151,18 @@ the days in the old one (`stage` on its line). Undo reads a bulk change's timeli
 | `0114` | `crm_pipelines`, `crm_stages`, `crm_companies`, `crm_contacts`, `crm_deals`, `crm_activities`, `crm_links`, `crm_fields`, `crm_field_values` |
 | `0115` | `crm_timeline`, `crm_files`, `crm_follows` |
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
-| `0121`, `0122`, `0126`, `0128` | Indexes (linked lines, bin by age, board lanes, closed deals, calls and due activities); drops `crm_deals_board`; `renews_on`, indexed |
+| `0121`, `0122`, `0126`, `0128` | Indexes (linked lines, bin, board lanes, closed deals, calls, due activities); drops `crm_deals_board`; `renews_on`, indexed |
 | `0137` | Fields: `help`, `in_add`, `removed_at` |
 | `0138` | Ten ready-made details |
 | `0139` | Owner indexes (Team, Unassigned, shared leads) |
-| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers, so search, Team, board totals and the pipeline report read a few rows at 100,000 contacts. Search from 3 letters matches word starts, each word needed; shorter, or with two companies, it reads the rows |
+| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers, so search, Team, board totals and the pipeline report read a few rows at 100,000 contacts. From 3 letters search matches word starts, each word needed; else it reads the rows |
 | `0144` | Activities join `crm_search`; Clients overview indexes. |
 | `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts; Open/Solved indexes lead with a nulled column. |
 | `0146` | `crm_projects`; triggers keep `crm_search` (kind 6) and the counts; open, late (partial), client and deal indexes |
 | `0147` | Mine, Unassigned: one (owner, updated) range per object; Overdue: one partial next-activity range. One or two letters search the newest 2,000 (`SHORT_SCAN`) |
 | `0148` | `crm_emails`, the Email panel's rows (H1): no message copy, one index for the newest 20 |
 | `0152` | `crm_products`: unique code when not empty |
-| `0168` | `crm_products.breaks`: quantity price breaks, JSON |
+| `0168`, `0169` | `crm_products.breaks`; name and code search indexes; `crm_product_prices` |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
