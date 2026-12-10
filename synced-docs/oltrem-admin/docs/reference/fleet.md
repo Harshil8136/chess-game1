@@ -72,11 +72,9 @@ gives every account with no portal and no other Worker a portal named after the 
 account is Acme, `acme-portal`; a name another portal has gets a number, `acme-2-portal`), signed in
 to first by the Vendor of the portals already there. An account that runs other Workers is only
 said. `OLTREM_FLEET_NEW` overrides, one line each: `account id | client name | Vendor email`, or
-`account id | skip`. First the account is checked: R2 must be on, and a Zero Trust organization is
-made when missing. Then it installs as `npm run deploy` would: workers.dev address, master key in
+`account id | skip`. R2 must be on, and a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would: workers.dev address, master key in
 Secrets Store, the portal's own key (D1 Write, Account Analytics Read), database, deploy and health
-check, the Vendor's email, alerts, the backup's settings and the Access door. Each step looks first,
-so a stopped run carries on. Each release keeps the door (email code, Cloudflare login).
+check, the Vendor's email, alerts, the backup's settings and the Access door. A stopped run carries on. Each release keeps the door (email code, Cloudflare, Google through the sign-in service); the relay is told each team (`oidc:`).
 
 - **The client's account needs a card on file**: R2 stays off without one, even on the free plan;
   the run says so and installs nothing until it is on.

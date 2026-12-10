@@ -12,7 +12,7 @@ sources: [tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 2 active, 21 planned (nothing created yet), 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 3 active, 21 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -29,7 +29,7 @@ planned; Cloudflare, the client's Cloudflare Access application. Source: plan se
 planned; Airtable, the Vendor's Airtable OAuth integration (airtable.com/create/oauth), registered without a client secret. Source: archive/records/2026-11-22-airtable-sign-in.md.
 
 - **May do:** none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
-- **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in; each portal's Airtable connections made by signing in, which renew their tokens with it (modules/data)
+- **Used by:** the connect relay (packages/relay); each portal's Airtable connections made by signing in, which renew their tokens with it (modules/data)
 - **Stored in:** a Worker secret of the relay; the relay hands it to the portal, sealed with the connection's tokens
 - **Rotation:** changes only when the integration is made again; set the new id, and the connections signed in with the old one sign in again
 - **Why:** Airtable gives no lasting key: a public integration (PKCE, no secret) lets each portal renew its hour-long tokens with this id, so nothing holds a secret for it.
@@ -69,7 +69,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client, 
 planned; Discord, the Vendor's Discord application. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
 - **May do:** none: the app's public id; it asks for webhook.incoming only
-- **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in
+- **Used by:** the connect relay (packages/relay)
 - **Stored in:** a Worker secret of the relay (its README says how to set it)
 - **Rotation:** changes only when the app is made again; set the new id
 - **Why:** Discord exchanges the sign-in code for the channel's webhook only with the application's id and secret.
@@ -109,7 +109,7 @@ provided; GitHub, the repository's own GitHub Actions run; expires at the end of
 planned; Google, the Vendor's Google Cloud OAuth client (a Web application). Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
 - **May do:** none: the app's public id; it asks for https://www.googleapis.com/auth/drive.file only
-- **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in
+- **Used by:** the connect relay (packages/relay)
 - **Stored in:** a Worker secret of the relay (its README says how to set it)
 - **Rotation:** changes only when the app is made again; set the new id
 - **Why:** Google exchanges the sign-in code for a one-time token (the portal makes the sheet with it) only with the client's id and secret.
@@ -186,23 +186,33 @@ active; GitHub, the vendor's own GitHub account; the token that already publishe
 
 ## RELAY_PORTALS
 
-planned; none: a list the Vendor writes, the relay Worker in the Vendor's own Cloudflare account. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
+planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Cloudflare account. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the portal addresses the relay may send a person back to, separated by spaces or commas; kept as a secret so no portal's address appears in a file
-- **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in
-- **Stored in:** a Worker secret of the relay (its README says how to set it)
-- **Rotation:** add or remove a portal's address and set it again; no other step
-- **Why:** The relay sends a sealed answer back only to a portal on this list, so nobody can start a sign-in that lands on a site of their own.
+- **May do:** none: the portal addresses the relay may return to, and each Access team signing in with Google as oidc:<team>:<sha256 of its secret>
+- **Used by:** the connect relay (packages/relay)
+- **Stored in:** a relay Worker secret, set by the fleet
+- **Rotation:** the fleet sets it again; no other step
+- **Why:** The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
 
 ## RELAY_SEAL_KEY
 
 planned; as RELAY_PORTALS. Source: as RELAY_PORTALS.
 
-- **May do:** none: the relay's P-256 key pair; every answer is sealed with it and a portal opens only what it sealed, reading the public half from the relay's /key
+- **May do:** none: the relay's P-256 key pair; answers are sealed with it, its public half at /key
 - **Used by:** as RELAY_PORTALS
-- **Stored in:** a Worker secret of the relay, piped from the script into wrangler secret put so it never shows
-- **Rotation:** run the script again into wrangler secret put; sign-ins under way at that moment fail and the person presses again
+- **Stored in:** a relay Worker secret, piped from the script so it never shows
+- **Rotation:** run the script again; sign-ins under way fail and the person presses again
 - **Why:** A trip's state travels in visible addresses; without the relay's key anyone who read it could seal an answer to it (security review 2026-11-22).
+
+## RELAY_SIGNIN_KEY
+
+active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. Source: archive/records/2026-12-10-google-sign-in-bridge.md.
+
+- **May do:** none: signs Sign in with Google id_tokens
+- **Used by:** the relay's src/oidc.ts
+- **Stored in:** a relay Worker secret, never shown
+- **Rotation:** as RELAY_SEAL_KEY
+- **Why:** Each portal's Access must be able to check that a Google sign-in came from the relay.
 
 ## SESSION_KEY
 
@@ -219,7 +229,7 @@ planned; none: generated locally, the client's Worker. Source: plan section 9.1.
 planned; Slack, the Vendor's Slack app, distributed to any workspace. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
 - **May do:** none: the app's public id; it asks for incoming-webhook only
-- **Used by:** the connect relay (packages/relay), the Vendor's Worker for one-click sign-in
+- **Used by:** the connect relay (packages/relay)
 - **Stored in:** a Worker secret of the relay (its README says how to set it)
 - **Rotation:** changes only when the app is made again; set the new id
 - **Why:** Slack exchanges the sign-in code for the channel's webhook address only with the app's id and secret, which no portal should hold.

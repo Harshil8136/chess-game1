@@ -75,14 +75,14 @@ opens the token form with them chosen.
 
 | Export | What it does |
 |---|---|
-| `cfRunner(dir, log?)` | Runs the repository's cf as `node <script>` (`toolArgv`): JSON on success, its error on failure |
+| `cfRunner(dir, log?)` | Runs the repository's cf (`toolArgv`): JSON, or its error |
 | `cfSignedIn`, `cfSignIn(cf, { again? })` | `cf auth whoami`; `cf auth login`'s device flow (`--force` with `again`), stopped after `CF_SIGN_IN_MS` |
-| `setDoor(cf, workerId, host?)` | Writes only what differs: Zero Trust, the One-time PIN login (`DOOR_LOGIN_NAME`), the policy `DOOR_POLICY_NAME` for everyone, and this Worker's application with `DOOR_OPEN_PATHS` public. A dashboard-made application is edited, never replaced. Never throws: `ok`, `signed-out`, `no-zero-trust`, `refused`, `cloudflare` (`DOOR_ANSWERS`) |
-| `zeroTrustReady(cf)` | Whether the account has a Zero Trust team |
-| `doorFromOutside(fetch, url)` | `{ on, open }`: the address goes to Access and `/healthz` answers 200 |
-| `workerIdOf(…)` | The Worker's id, with wrangler's sign-in token |
-| `writeSetupPeople(dir, run, people)` | Writes `iam.setup_people` (`address owner\|staff\|team`), which the Users page invites in one press |
-| `zeroTrustSteps`, `doorManualSteps` | The one step per account (team name, Free plan), and the door by hand: One-time PIN, Everyone, the open paths with a Bypass policy |
+| `setDoor(cf, workerId, host?, google?)` | Writes only what differs: Zero Trust, the One-time PIN login, the policy `DOOR_POLICY_NAME`, and this Worker's application with `DOOR_OPEN_PATHS` public. `google` (relay, held `<team>:<hash>`) adds the OIDC login `Google`; no hash for this team means a new secret, and the new one returns as `google` for `door.google` in oltrem_meta. A refusal keeps the other logins. Never throws: `ok`, `signed-out`, `no-zero-trust`, `refused`, `cloudflare` (`DOOR_ANSWERS`) |
+| `zeroTrustReady(cf)` | Whether Zero Trust is set up |
+| `doorFromOutside(fetch, url)` | `{ on, open }`: Access answers and `/healthz` gives 200 |
+| `workerIdOf(…)` | The Worker's id, read with wrangler's token |
+| `writeSetupPeople(dir, run, people)` | Writes `iam.setup_people` (`address owner\|staff\|team`) for the Users page |
+| `zeroTrustSteps`, `doorManualSteps` | The one step per account (team name, Free plan) and the door by hand |
 
 `writeSettings(dir, run, writes, { reason })` (`writeSetting` for one) writes as the Worker's save
 does: `config_version` in `oltrem_meta` moves up, the row takes it, a history row records `vendor`

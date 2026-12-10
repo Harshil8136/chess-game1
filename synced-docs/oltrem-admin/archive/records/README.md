@@ -86,7 +86,7 @@ The records since 25 November:
 | [The Apps page in colour, every Connect a pop-up, no fake login](2026-11-26-apps-pop-ups-and-no-fake-login.md) | logos on their own colour, every Connect a pop-up, a refused key reopens it |
 | [A Checkup page that checks every connection daily](2026-11-26-vendor-checkup.md) | Status, Checkup: every outside connection with its last check, Check every connection now; an hourly job checks each daily |
 | [The sign-in service linked to every portal by the fleet](2026-11-26-relay-linked-by-fleet.md) | each fleet run finds the relay, fills every portal's empty Sign-in service setting and keeps the relay's list of portals; nobody pastes either; P1008 |
-| [Sign-ins fixed: outside calls Cloudflare Workers refused](2026-11-26-workers-redirect-mode.md) | `redirect: 'error'` throws in Workers, so every one-step sign-in failed at its first outside call; now `'manual'` with the `res.ok` check, and lint refuses the old mode |
+| [Sign-ins fixed: outside calls Cloudflare Workers refused](2026-11-26-workers-redirect-mode.md) | `redirect: 'error'` throws in Workers; now `'manual'` with `res.ok`, and lint refuses the old mode |
 | [Continue with PostHog fixed: projects read the way PostHog allows](2026-11-26-posthog-projects-by-scope.md) | a sign-in for chosen projects could not list them, so each failed; now each project by its own address in PostHog's region; refusals logged; P1009 |
 | [Continue with PostHog fixed again: its 7-day sign-in accepted, failures in the audit log](2026-11-26-posthog-week-long-sign-in.md) | its 7-day token was refused silently; now kept a day and renewed, failed sign-ins audited with their step; P1010 |
 | [Website tab remade as a full board, PostHog read in full](2026-11-27-website-board.md) | each analytics app's report as a board of about 15 parts, each opening the app's own page; PostHog asked four questions |
@@ -106,7 +106,7 @@ The records since 25 November:
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
 | [The Website tab: funnel steps for those who may change them, each board headed by its logo](2026-12-01-website-steps-and-logo.md) | Pick the steps only with `connect.analytics.manage`; a save returns to the same app; the app's logo heads its board; P1135-P1137 |
 | [The master key moves into Cloudflare Secrets Store](2026-11-27-master-key-in-secrets-store.md) | the KEK in the account's Secrets Store, put there by npm run deploy and bound by every release; connector keys stay sealed in the database |
-| [Reports: charts you can explore](2026-11-27-reports-explore.md) | a finger, the mouse or the keys read a chart day by day against the period before; a tap opens the day in the Audit log or zooms to its week; figures pick the chart; Earlier and Later; P1040-P1046 |
+| [Reports: charts you can explore](2026-11-27-reports-explore.md) | read a chart day by day against the period before; a tap opens the day or zooms to its week; P1040-P1046 |
 | [Reports: one pop-up, no blank room, a report for each kind of work](2026-11-27-reports-focus.md) | the browser titles off the chart; panes stacked in three columns; an area or action opens its own report under Showing; Latest in the log for audit.read; P1070-P1075 |
 | [The Apps page remade on the twenty UX laws](2026-11-28-apps-page-remade.md) | a find box, one-row cards with one pill, the app's colour on hover, connected cards marked, failing first; the laws in the design skill; P1120-P1122 |
 | [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
@@ -213,3 +213,4 @@ The records since 25 November:
 | [Shipping as an add-on](2026-12-09-shipping-addon.md) | packing slips and partial shipments of accepted quotes in their own add-on; P1667-P1669 |
 | [Receiving as an add-on](2026-12-09-receiving-addon.md) | supplier orders and goods received with batch, inspection and certificate in their own add-on; P1670-P1672 |
 | [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |
+| [Google sign-in](2026-12-10-google-sign-in-bridge.md) | relay as OIDC provider for each portal's Access door |

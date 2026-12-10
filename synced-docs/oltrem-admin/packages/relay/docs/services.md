@@ -54,12 +54,13 @@ holding it. Portals keep theirs sealed; a signature from each portal would close
 
 ## Its secrets
 
-Eleven Worker secrets, required in `wrangler.jsonc`, by name only (rows in the token registry):
+Twelve Worker secrets, required in `wrangler.jsonc`, by name only (rows in the token registry):
 
 | Secret | Holds |
 |---|---|
 | `RELAY_PORTALS` | The portal addresses it may return to, separated by spaces or commas |
 | `RELAY_SEAL_KEY` | Its own key pair, from `scripts/seal-key.mjs` |
+| `RELAY_SIGNIN_KEY` | The P-256 key that signs Sign in with Google's id_tokens (made in Cloudflare's API) |
 | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET` | Each app's |
 | `AIRTABLE_CLIENT_ID` | The integration's public id (it has no secret) |
 
@@ -68,6 +69,11 @@ answers "not set up" to a listed portal, which offers the other way; otherwise "
 and no redirect.
 
 `/ready` names the apps it can sign in to (id and secret or PKCE set); a portal offers those alone.
+
+## Sign in with Google for portal staff
+
+`src/oidc.ts`: an OpenID Connect provider for each portal's Access door, its team listed by the fleet
+in `RELAY_PORTALS`; Google redirects to `/oidc/back` (archive/records/2026-12-10-google-sign-in-bridge.md).
 
 ## The seal key
 
@@ -94,10 +100,9 @@ A trip on its way at that moment fails, and the person presses again.
    and deploys. Later deploys ask only for a secret added since; a skipped one is set any time with
    `pnpm --filter @oltrem/relay exec wrangler secret put <NAME>` or in the dashboard.
 2. **Slack.** At api.slack.com/apps press Create New App, From scratch, name it and pick any
-   workspace of yours. Under OAuth & Permissions add the redirect URL `https://<relay>/back/slack`
+   workspace. In OAuth & Permissions add the redirect URL `https://<relay>/back/slack`
    and the bot scope `incoming-webhook`. Under Manage Distribution, activate public distribution
-   (no App Directory listing is needed). Copy the Client ID and Client Secret from Basic
-   Information.
+  . Copy the Client ID and Secret from Basic Information.
 3. **Discord.** At discord.com/developers/applications press New Application. Under OAuth2 add the
    redirect `https://<relay>/back/discord` and copy the Client ID and Client Secret.
 4. **Google.** In console.cloud.google.com make a project and enable the Google Sheets API. Under
@@ -110,14 +115,11 @@ A trip on its way at that moment fails, and the person presses again.
    verified, people press Advanced, then Continue). Search Console: its API,
    `.../auth/webmasters.readonly`. Calendar: its API and two scopes. Gmail and Contacts: the Gmail
    and People APIs, `.../auth/gmail.send`, `.../auth/contacts.readonly`, `/back/gmail` and
-   `/back/google-contacts`. Drive: its API, `/back/google-drive` (`drive.file` is already there).
+   `/back/google-contacts`. Drive: its API, `/back/google-drive`. Staff sign-in: `/oidc/back`.
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
    application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
-   permissions set Projects to Read and Secrets to Read, and, for the project's other sections in
-   the data part, Database, Edge Functions, Analytics, Auth and Organizations to Read where Supabase
-   lists them (Organizations gives the Usage tab the plan, Auth the Settings tab's sign-in
-   settings); nothing else, never Write. Copy its Client ID and secret. Older connections sign in
-   again to read those sections.
+   permissions set Projects and Secrets to Read, and Database, Edge Functions, Analytics, Auth and
+   Organizations to Read where listed; never Write. Copy its Client ID and secret.
 6. **Airtable.** At airtable.com/create/oauth press Register new OAuth integration. Give it a name
    and the redirect URL `https://<relay>/back/airtable`, then under Scopes tick only
    `data.records:read` and `schema.bases:read`. Do not generate a client secret: the portals renew
@@ -134,12 +136,12 @@ A trip on its way at that moment fails, and the person presses again.
 
 `test/relay.test.ts`, inside the Workers runtime with the token endpoints answered by the test: the
 entries and scopes; portals and states accepted; an unknown portal refused without a redirect;
-Slack and Discord exchanged with the secret and only the webhook sealed back; Google's sheet made
-by the relay and none without the portal's own sealed link; refused, expired, not set up and failed
-trips said so; GET only; `/key`; fields kept only as named and prefixed. Supabase: PKCE, HTTP Basic,
-the project's key read once, a list for several, tokens and `/renew/supabase`. Airtable: PKCE, the
+Slack and Discord exchanged with the secret, only the webhook sealed back; Google's sheet made by
+the relay, none without the portal's sealed link; refused, expired, not set up and failed trips said
+so; `/key`; fields kept only as named. `test/oidc.test.ts`: staff sign-in. Supabase: PKCE, HTTP Basic,
+the key read once, a list for several, `/renew/supabase`. Airtable: PKCE, the
 id alone, tokens sealed back. PostHog: the client document, tokens, projects, organizations and
-region. Google Analytics: offline and consent, a renewal handing back the refresh token given.
+region. Google Analytics: offline, consent, the refresh token handed back.
 
 `scripts/relay-deploy.test.mjs` (Node): required secrets read from `wrangler.jsonc`, a Worker not yet
 deployed read as having none, other wrangler failures reported, portals asked until named, a service
