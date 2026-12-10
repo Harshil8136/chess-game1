@@ -3,12 +3,13 @@
 Every night our own server takes the newest code, tests it for hours (every check, every page on a phone and a computer, the time each page costs the server, and the whole test suite again and again in random order) and writes the result here.
 
 > [!CAUTION]
-> **Latest, 2026-12-09: something is broken.** [Read the report](runs/2026-12-09/20261209T073428Z-f2826f.md)
+> **Latest, 2026-12-10: something is broken.** [Read the report](runs/2026-12-10/20261210T065630Z-605bf1.md)
 
 ## Recent runs
 
 | Date | Result | Repositories | Minutes | Report |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 06:56 UTC | ❌ something is broken | oltrem-admin, cf-admin, cf-astro, cf-vps | 129 | [605bf1](runs/2026-12-10/20261210T065630Z-605bf1.md) |
 | 2026-12-09 07:34 UTC | ❌ something is broken | cf-admin, cf-astro | 44 | [f2826f](runs/2026-12-09/20261209T073428Z-f2826f.md) |
 | 2026-12-09 04:17 UTC | ❌ something is broken | cf-admin, cf-astro | 46 | [408f49](runs/2026-12-09/20261209T041730Z-408f49.md) |
 | 2026-12-08 06:32 UTC | ❌ something is broken | oltrem-admin | 121 | [c9ee63](runs/2026-12-08/20261208T063215Z-c9ee63.md) |
