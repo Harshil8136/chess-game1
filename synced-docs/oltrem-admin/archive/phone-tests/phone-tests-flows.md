@@ -1,15 +1,15 @@
 ---
-title: "Phone tests owed: the flows fixed on 15 November: owed before 2026-11-19"
+title: "Phone tests owed: the flows fixed on 15 November: owed before 2026-11-22"
 status: record
 owner: vendor
 last_verified: 2026-12-03
 sources: [docs/phone-tests-flows.md, which held these lines until 2026-12-03]
 ---
 
-# Phone tests owed: the flows fixed on 15 November: owed before 2026-11-19
+# Phone tests owed: the flows fixed on 15 November: owed before 2026-11-22
 
-> **In plain words.** The phone tests of changes made before 2026-11-19, moved here from
-> [the living list](../../docs/phone-tests-flows.md) on 2026-12-03 to give the documents room. They still run
+> **In plain words.** The phone tests of changes made before 2026-11-22, moved here from
+> [the living list](../../docs/phone-tests-flows.md) on 2026-12-03 and 2026-12-10 to give the documents room. They still run
 > the same way; a line that passes or fails is noted in the living list.
 
 ### Every form
@@ -95,3 +95,66 @@ From [record](../records/2026-11-15-flows-fixed.md):
 | P292 | Write, or Send me a test, with no working service | One sentence: it waits (or fails if the key failed); the test is queued, with Delivery log and Email settings |
 | P293 | Lists, Contacts: Remove | A dialog asks first |
 | P294 | A broken unsubscribe link | A small page saying the link is no longer known and what to do |
+
+### Finished on 20 November
+
+From [record](../records/2026-11-20-left-items-finished.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P295 | As the only Owner: Approvals, Ask for a yes, then For you, and Home | Your own request is in For you, counted, and Home's Needs you says 1 request waits for your answer |
+| P297 | Company time zone America/Mexico_City; new automation On a schedule | Time reads At (America/Mexico_City); next run 08:00 there |
+| P298 | The same time zone, then a campaign's Pace | The sending hours name America/Mexico_City |
+
+## Passed
+
+None yet.
+
+## Failed, to fix
+
+None yet.
+
+### The codebase review, 20 November
+
+From [record](../records/2026-11-20-codebase-review.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P302 | Mail setup: press Send test | An answer within about 15 seconds: ready, or the next step to take |
+| P303 | Expenses, Invoices and Quotes: open one with an amount in a currency other than yours | Amounts and currencies as before |
+| P306 | System status | Files storage, Campaign reputation and the email allowance checks are listed and green |
+| P307 | Email's inbox: archive or delete every message of one conversation, then come back after an hour | The conversation is gone from every box |
+
+### Your two picks, 21 November
+
+From [log](../records/2026-11-25-to-26-verification-log.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P308 | Settings, Modules, Access | Ending access emails and Access review reminder stay as you left them on your portal; a portal set up from now on shows both off |
+| P309 | Email, Sent, after an email Brevo or Cloudflare gave no clear answer for | It reads May have been sent, not Failed, and was sent once only |
+
+### Safer and calmer, 21 November
+
+From [record](../records/2026-11-21-safer-and-calmer.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P310 | Settings, Modules | Sign-in alerts, Unusual sign-ins, What changed card and Service status are off; everything else as you left it |
+| P311 | Switch Sign-in alerts on, then sign in from another browser | An email naming that browser, your country and the time, with Sign out everywhere |
+| P312 | My access, Your sign-ins | Each browser signed in as you, this one marked; Sign out everywhere asks first, then signs you out |
+| P314 | Switch Unusual sign-ins on; System status | Unusual sign-ins is listed and OK |
+| P315 | Settings, Files, Allowed types: documents; then upload a photo in Files | Refused: This kind of file is not allowed here; set back to any, the photo uploads |
+| P316 | Files, share a file with a passcode and your email address; open the link from the email | The email names the file and says a passcode is asked; a wrong passcode asks again; the right one downloads |
+| P318 | Switch What changed card on; Home | What others changed since you last looked; Mark as seen leaves Nobody else changed anything |
+| P319 | Forms, Try the form and send an answer; then the inbox | The answer is bold and Unread (1); open it and go back, it is plain; Mark unread makes it bold again |
+| P320 | Switch Service status on; System status, Check again now | Service status is listed, naming Cloudflare and your email service |
+
+From [record](../records/2026-11-22-audit-log-fuller.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P321 | Change a task's title and due day, then Audit log | Details shows Title and Due on old → new, with address and browser |
+| P322 | Change a customer's name and note, then Audit log | To what is Customer and the start of their id, never their name; Details shows Name and Note: Changed (the value is not kept) |
+| P323 | Edit a role (rename it, add a permission), then Audit log | To what is the role's old name; Details shows Name: old → new and Added: the permission |
+| P324 | On a new portal, as an Owner, with a grant of someone else ending this week, open Home | Needs you says 1 person's access ends this week; a review is due after 90 days without one |

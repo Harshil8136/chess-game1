@@ -55,16 +55,17 @@ Limits are `LIMITS` in `src/approvals.ts`.
 
 | Path | Shows |
 |---|---|
-| `/approvals` | Chips For you (waiting on the person's answer, own ones included where they may answer alone), Asked by you, Answered; **Ask for a yes** in a dialog (place as chips when several); the requests |
-| `/approvals/:id` | State, place, asker; a notice when answering one's own or when nobody can answer yet (with Invite); **Approve** (confirmed), **Decline** (with reason), **Withdraw it** (confirmed); details and history |
+| `/approvals` | Chips For you (own ones too where they may answer alone), Asked by you, Answered; search and Filter (asked by, days asked), kept across chips; **Ask for a yes**; a row per request with its mark (violet for an AI change), asker, how long ago, needed by (late in red); on For you, tick and **Approve** several (asked first; AI changes left for their own page) |
+| `/approvals/:id` | Facts (status, place, asker, needed by); notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline; **Approve** (confirmed) and **Decline** (a quick reason, a note for Other) in a bar along the foot; **Withdraw it** (confirmed) in the head |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /requests` (`view` `VIEWS`: waiting, mine, answered) | `approvals.self` | `listed` (100) from `scanned` (500), with places and counts; by default waiting for a decider, else their own |
+| `GET /requests` (`view` `VIEWS`: waiting, mine, answered; `q`, `who`, `from`, `to`) | `approvals.self` | `listed` (100) from `scanned` (500), narrowed, with places and counts (not narrowed); by default waiting for a decider, else their own |
 | `POST /requests` | `approvals.ask` at the place | Asks |
-| `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do |
+| `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do and `change` (an AI change read back) |
 | `POST /requests/:id/answer` | `approvals.decide` at its place (one's own as above) | Approve or decline, a no with its note; the asker emailed unless their own |
 | `POST /requests/:id/withdraw` | `approvals.self`, asker | While it waits |
+| `POST /bulk/approve` (`ids`) | `approvals.decide` | `approveMany`: each as one answer, `approvedAtOnce` (5) a press; an AI change refused |
 
 Module parts: Needs you (waiting, and needed by today or earlier) and search (titles of one's own
 and where one decides). Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`.
