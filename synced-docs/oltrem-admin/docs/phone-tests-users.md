@@ -326,3 +326,11 @@ From [record](../archive/records/2026-12-10-access-follow-ups.md):
 |---|---|---|
 | P1772 | A group, remove a member | Head in the section colour; only Remove red |
 | P1773 | Groups, one with no role | Amber row, No role yet, a chevron |
+
+From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1774 | A user with their own Allow or Deny | No Direct Allow and Deny card; "3 Allowed", "1 Denied" under the areas |
+| P1775 | A user's page, phone and laptop | Status, Role, Last sign-in, Member since in one plain strip, no coloured boxes |
+| P1776 | Users, Pending invitations | Cancel invitation is a quiet button; it asks first |
