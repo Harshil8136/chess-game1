@@ -161,6 +161,11 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1738 | For you: tick two, Approve, confirm | Both approved, each asker emailed; an AI change is left |
 | P1739 | A request: Decline in the foot bar, pick Over budget | Declined, reason shown in Activity; Other needs a note |
 | P1740 | An AI app's request | What will change lists its fields; Technical details folded |
+| P1741 | Ask for a yes: Purchase, amount 1,240.50, a vendor and a link | The request shows Purchase, $1,240.50, the vendor and the link |
+| P1742 | As a decider: More info, ask a question; then as the asker, reply | Needs info, then back to Pending; both steps in Activity, each emailed |
+| P1743 | A request's page: add a comment | It shows in Activity with your name |
+| P1744 | Approvals, Rules: Purchase at or over 1000 answered by one person | Your 1500 purchase waits only for them; others cannot answer it |
+| P1745 | Rules, While you are away: a stand-in until next week | The stand-in can answer what the rule gives you |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

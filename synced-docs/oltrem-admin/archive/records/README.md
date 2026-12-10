@@ -66,9 +66,9 @@ The records since 25 November:
 | [Local or Production: no copy of live data on a computer](2026-11-26-local-or-production.md) | `npm run live` uses the live resources after a typed yes, never a copy; sign-in through Cloudflare Access |
 | [The start page remade: run, retry, reconnect, log](2026-11-26-start-page-remade.md) | Run the portal first with Local or Production as two big choices; a crashed portal starts again by itself; a lost page reconnects |
 | [The audit log, rich enough to trace a breach or a stolen key](2026-11-25-audit-log-for-investigations.md) | key calls and refusals, downloads, network on each row, settings before and after; pivots; P786-P791 |
-| [The Audit log: a strip of days, unusual sign-ins, every action in words](2026-11-25-audit-log-days-and-words.md) | the range as a chart of days, a tap lists one day; sign-ins from an unusual country or new browser flagged; every action written has a sentence |
+| [The Audit log: a strip of days, unusual sign-ins, every action in words](2026-11-25-audit-log-days-and-words.md) | the range as a chart of days, a tap lists one day; sign-ins from an unusual country or new browser flagged |
 | [Every dialog remade](2026-11-25-dialogs-remade.md) | head, body, foot |
-| [Reports remade](2026-11-26-reports-remade.md) | one trend with the period before, six figures with their move, what stands out in words, who and when, every list with its trend and an audit log link, the website from connected apps; migration 0097; P900-P905 |
+| [Reports remade](2026-11-26-reports-remade.md) | one trend with the period before, six figures with their move, what stands out in words, who and when, every |
 | [Reports: a tab for money, customers and work](2026-11-26-reports-every-part.md) | Activity, Website, Money, Customers and Work tabs; each module brings a section: figures against the period before, a line a day, lists; P970-P974 |
 | [Reports, Money: days to get paid, win rate, each currency](2026-11-26-reports-money.md) | Invoices' days from sent to paid, the quotes' win rate, every currency listed apart once there are two; P976-P978 |
 | [Reports, Money: from visit to paid](2026-11-26-reports-funnel.md) | one funnel across apps on the Money tab: visitors, form answers, quotes sent and accepted, invoices paid, each with its move and the share that carried on; P979-P980 |
@@ -87,7 +87,7 @@ The records since 25 November:
 | [A Checkup page that checks every connection daily](2026-11-26-vendor-checkup.md) | Status, Checkup: every outside connection with its last check, Check every connection now; an hourly job checks each daily |
 | [The sign-in service linked to every portal by the fleet](2026-11-26-relay-linked-by-fleet.md) | each fleet run finds the relay, fills every portal's empty Sign-in service setting and keeps the relay's list of portals; nobody pastes either; P1008 |
 | [Sign-ins fixed: outside calls Cloudflare Workers refused](2026-11-26-workers-redirect-mode.md) | `redirect: 'error'` throws in Workers; now `'manual'` with `res.ok`, and lint refuses the old mode |
-| [Continue with PostHog fixed: projects read the way PostHog allows](2026-11-26-posthog-projects-by-scope.md) | a sign-in for chosen projects could not list them, so each failed; now each project by its own address in PostHog's region; refusals logged; P1009 |
+| [Continue with PostHog fixed: projects read the way PostHog allows](2026-11-26-posthog-projects-by-scope.md) | a sign-in for chosen projects could not list them, so each failed; now each project by its own address in |
 | [Continue with PostHog fixed again: its 7-day sign-in accepted, failures in the audit log](2026-11-26-posthog-week-long-sign-in.md) | its 7-day token was refused silently; now kept a day and renewed, failed sign-ins audited with their step; P1010 |
 | [Website tab remade as a full board, PostHog read in full](2026-11-27-website-board.md) | each analytics app's report as a board of about 15 parts, each opening the app's own page; PostHog asked four questions |
 | [The other six website apps fill the board too](2026-11-27-website-other-apps.md) | Plausible, Umami, Google Analytics, Matomo, Fathom and Cloudflare fill the board's parts where their APIs allow, sharing one request's calls; P1017-P1020 |
@@ -104,10 +104,10 @@ The records since 25 November:
 | [Watched for you](2026-12-01-watched-for-you.md) | Reports' Services tab and the Monday email say what the portal found, fixed and still has open; P1133-P1134 |
 | [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host; each Worker's requests, errors and CPU against the days before; P1076-P1079 |
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
-| [The Website tab: funnel steps for those who may change them, each board headed by its logo](2026-12-01-website-steps-and-logo.md) | Pick the steps only with `connect.analytics.manage`; a save returns to the same app; the app's logo heads its board; P1135-P1137 |
+| [The Website tab: funnel steps for those who may change them, each board headed by its logo](2026-12-01-website-steps-and-logo.md) | Pick the steps only with `connect.analytics.manage`; a save returns to the same app; the app's logo heads its |
 | [The master key moves into Cloudflare Secrets Store](2026-11-27-master-key-in-secrets-store.md) | the KEK in the account's Secrets Store, put there by npm run deploy and bound by every release; connector keys stay sealed in the database |
 | [Reports: charts you can explore](2026-11-27-reports-explore.md) | read a chart day by day against the period before; a tap opens the day or zooms to its week; P1040-P1046 |
-| [Reports: one pop-up, no blank room, a report for each kind of work](2026-11-27-reports-focus.md) | the browser titles off the chart; panes stacked in three columns; an area or action opens its own report under Showing; Latest in the log for audit.read; P1070-P1075 |
+| [Reports: one pop-up, no blank room, a report for each kind of work](2026-11-27-reports-focus.md) | the browser titles off the chart; panes stacked in three columns; an area or action opens its own report |
 | [The Apps page remade on the twenty UX laws](2026-11-28-apps-page-remade.md) | a find box, one-row cards with one pill, the app's colour on hover, connected cards marked, failing first; the laws in the design skill; P1120-P1122 |
 | [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
 | [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
@@ -214,3 +214,4 @@ The records since 25 November:
 | [Receiving as an add-on](2026-12-09-receiving-addon.md) | supplier orders and goods received with batch, inspection and certificate in their own add-on; P1670-P1672 |
 | [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |
 | [Google sign-in](2026-12-10-google-sign-in-bridge.md) | relay as OIDC provider for each portal's Access door |
+| [Approvals makeover](2026-12-10-approvals-makeover.md) | types, amounts, Needs info, rules |

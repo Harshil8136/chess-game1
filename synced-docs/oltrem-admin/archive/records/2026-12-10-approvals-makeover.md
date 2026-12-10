@@ -1,0 +1,41 @@
+---
+title: "Approvals made over: types and amounts, Needs info, comments, rules and stand-ins"
+status: record
+owner: vendor
+last_verified: 2026-12-10
+sources: [this commit, 8adbba9]
+---
+
+# Approvals made over: types and amounts, Needs info, comments, rules and stand-ins
+
+**Changed.** Phase 1 (8adbba9) gave the list search, a filter and Approve several, and the request
+page fact cards, a timeline and a foot bar. This batch adds what a request is (type, amount and
+currency, vendor, link), a decider's question that waits on the asker's reply (Needs info),
+comments, and simple rules: a type at or over an amount names one person, who may name a stand-in
+until a day. An AI app never approves or declines.
+**Why.** The owner's ask of 10 Dec ("transform Approvals completely") and his three picks the same
+day: AI only asks and follows up; simple rules by type and amount; approve from the email (next).
+
+| | Before | After |
+|---|---|---|
+| A request | a title, details, a day | also a type, an amount, a vendor, a link |
+| A question back | none: decline and ask again | More info; it waits on the reply, both emailed |
+| Who answers | anyone deciding at the place | the same, or the one person a rule names (or their stand-in) |
+| Steps shown | asked and answered | every audit row: asked, comments, questions, replies, the answer |
+| An AI app's key | could answer with the capability | refused; a person answers |
+
+```mermaid
+flowchart LR
+  A[ask: type, amount] --> R{a rule met?}
+  R -->|no| D[anyone deciding at the place]
+  R -->|yes| N[the person named, or their stand-in]
+  D & N --> Q[More info?] -->|reply| D & N
+  D & N --> Y[Approve or Decline]
+```
+
+**No events table.** The review asked: comments, questions and replies are `approvals.comment`,
+`.info` and `.reply` audit rows (target = the request, indexed), read back for the page. The
+state CHECK has no fifth state, so Needs info is the `info_asked` column. Migration 0167.
+
+**Checked.** See the commit message for `pnpm verify`; the pages in Chromium at 390 and 1440 px;
+phone tests P1741-P1745. Not checked: a real email to a stand-in.

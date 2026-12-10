@@ -38,7 +38,14 @@ request nobody can answer is told so, with a link to invite the right person.
 
 **AI changes** (`aiHolds`): `askForAi` files one as the key at its place;
 Approve sends it at once as the key (`attach`; a refusal or failure is reported, the yes stands); resent with `approval` within `AI_YES_HOURS`,
-unchanged, it shares that Idempotency-Key, so it runs once.
+unchanged, it shares that Idempotency-Key, so it runs once. An AI app never approves or
+declines (the owner's pick, 2026-12-10): `answer` refuses a key's account.
+
+**Rules** (`approvals.rules`, set on `/approvals/rules` by someone who decides at the company's top
+place): a type (or any) at or over an amount names one person; the highest amount met wins; the
+row keeps `decider`. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
+a day), answer it, and must still decide at the place (`KIT-E-3003`). `approvals.tell_deciders`
+(section Settings, off) emails them on a new request.
 
 ## A request
 
@@ -46,7 +53,10 @@ Limits are `LIMITS` in `src/approvals.ts`.
 
 | Part | What it is |
 |---|---|
-| Title, details | `title` (200); `details` (4,000): cost, days, a link |
+| Title, details | `title` (200); `details` (4,000) |
+| Type, amount | `KINDS`: purchase, discount, access, other (days off and expenses have their own modules); an amount in cents with a three-letter currency (the portal's by default) |
+| Vendor, link | `vendor` (200); `link`, an http(s) address (500) |
+| Needs info | `info_asked`: a decider's question; the asker's reply clears it (state stays waiting) |
 | Needed by | A day or none; the soonest first |
 | State | `STATES`: waiting, then approved, declined or withdrawn, once; only a waiting one changes, so two answers give one (`KIT-E-3002`) |
 | The answer | Who, when, a note (always for a no, `note` 1,000) |
@@ -56,7 +66,8 @@ Limits are `LIMITS` in `src/approvals.ts`.
 | Path | Shows |
 |---|---|
 | `/approvals` | Chips For you (own ones too where they may answer alone), Asked by you, Answered; search and Filter (asked by, days asked), kept across chips; **Ask for a yes**; a row per request with its mark (violet for an AI change), asker, how long ago, needed by (late in red); on For you, tick and **Approve** several (asked first; AI changes left for their own page) |
-| `/approvals/:id` | Facts (status, place, asker, needed by); notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline; **Approve** (confirmed) and **Decline** (a quick reason, a note for Other) in a bar along the foot; **Withdraw it** (confirmed) in the head |
+| `/approvals/rules` | The rules as rows (two spare to add), read-only to others; **While you are away** to name a stand-in |
+| `/approvals/:id` | Facts (status, type, amount, place, asker, needed by); a Needs info notice with the reply box; vendor and link; notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline (its audit rows) with a comment box; **More info**, **Decline** (a quick reason, a note for Other) and **Approve** (confirmed) in a bar along the foot; **Withdraw it** (confirmed) in the head |
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -64,20 +75,25 @@ Limits are `LIMITS` in `src/approvals.ts`.
 | `POST /requests` | `approvals.ask` at the place | Asks |
 | `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do and `change` (an AI change read back) |
 | `POST /requests/:id/answer` | `approvals.decide` at its place (one's own as above) | Approve or decline, a no with its note; the asker emailed unless their own |
+| `POST /requests/:id/info`, `/reply`, `/comment` (`text`) | decider; asker; either | Ask for more (asker emailed); reply (the questioner emailed); comment |
+| `GET /settings`, `PUT /settings` (`rules`), `PUT /stand-in` | self; decider at the top; decider | The rules and stand-ins; change the rules; name one's own stand-in or none |
 | `POST /requests/:id/withdraw` | `approvals.self`, asker | While it waits |
 | `POST /bulk/approve` (`ids`) | `approvals.decide` | `approveMany`: each as one answer, `approvedAtOnce` (5) a press; an AI change refused |
 
 Module parts: Needs you (waiting, and needed by today or earlier) and search (titles of one's own
-and where one decides). Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`.
+and where one decides). Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`,
+`.info`, `.reply`, `.comment`. The page's steps are those audit rows (no table of its own); with the
+audit archive on, older ones move to the archive.
 
 ## Table and errors
 
-Migration `0027`: `approvals_requests` (place, title, details, needed by, state, asker, the answer).
-Block `30xx`: `KIT-E-3001` not one's own, `3002` no longer waiting. Bad input or a no without a
+Baseline `approvals_requests` (place, title, details, needed by, state, asker, the answer); `0167`
+adds kind, amount, currency, vendor, link, info_asked, decider. Block `30xx`: `KIT-E-3001` not
+one's own, `3002` no longer waiting, `3003` a rule gives it to someone else. Bad input or a no without a
 reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: two answers or answers in a row; amounts with limits by role; files (a link does it);
-an email to deciders on a new request (an automation on `approvals.ask` does it).
+Not built: two answers or answers in a row; reminders; files (a link does it); an email to every
+decider at a place (only the person a rule names is told).
 
 ## Tests
 
