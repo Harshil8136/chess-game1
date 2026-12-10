@@ -69,10 +69,21 @@ emails the person (`signInMovedAlert`), and the client template raises an alert
 (`report.sign-in-moved.<person>.<device>.<country>`, `signInMovedReport`): critical for another
 browser, a warning for another country alone; resolved by hand.
 
-**Refused sign-ins.** An address with no account writes an `iam.sign-in` row, outcome `refused`,
-`{reason: 'no account', country}`, at most hourly per address per isolate. Comparisons and refused
+**Refused sign-ins.** A sign-in turned away writes an `iam.sign-in` row, outcome `refused`, target
+empty, `{reason, country, ip, asn, network, idp}`: `reason` is `no account`, `deactivated`,
+`blocked` or `sign-in ended` (a revoked or ended sign-in used again; never for a key), at most
+hourly per address; `no account` rows at most `REFUSED_PER_HOUR` (20) an hour in all, so made-up
+addresses never hide an account that is here. Every sign-in row keeps `ip`, `asn`, `network`
+(`networkOf`) and `idp` (`onetimepin`, `oidc` = the relay's Google or GitHub, `cloudflare`) from `ctx.access`. Comparisons and refused
 rows are kept whatever the extras say (Users' Signed in today reads them); the extras switch only
 the email and the warning.
+
+**Sign-ins at the relay** (`src/relay-note.ts`): `POST /hooks/iam/relay-note` keeps the connect
+relay's note of each Google or GitHub sign-in (`idp`), refused too, as an `iam.relay-sign-in` row
+(`reason` from `RELAY_REASONS`, `relay` back or token, `ip`, `country`, `network`), only when its
+HMAC-SHA256 under oltrem_meta `door.google`'s hash checks and it is at most 2 minutes old. Refusals
+fold an hour per address, reason and network address (`RELAY_REFUSED_PER_HOUR`, 60, in all), or per
+reason at the code step; a replayed sign-in is kept once.
 
 **The authorizer** fails closed without a session, then asks `holdsAnywhere` (the root or any scope
 with a grant; the handler narrows); a `company: true` route asks the root alone. For a

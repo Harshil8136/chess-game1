@@ -61,7 +61,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client, 
 - **May do:** Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit
 - **Used by:** as CLOUDFLARE_ACCOUNT_ID
 - **Stored in:** as CLOUDFLARE_ACCOUNT_ID
-- **Rotation:** make a new token from the same template in the client's dashboard, replace the repository secret, delete the old token; yearly, or at once if exposed
+- **Rotation:** a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
 - **Why:** GitHub Actions runs the gate and the deploy in that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
 
 ## DISCORD_CLIENT_ID
@@ -158,11 +158,11 @@ planned; none: generated locally, the client's Worker. Source: plan section 8.4.
 
 planned; Cloudflare, the client's own account; account-owned, not a person's. Source: plan section 9.3.
 
-- **May do:** Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet)
-- **Used by:** the nightly database export (jobs workflow); the backup module's Time Travel bookmark route; Status's measure job (GraphQL Analytics API); the edge rule for Blocked and Flagged keys
+- **May do:** Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account)
+- **Used by:** the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
 - **Stored in:** a Worker secret (wrangler secret put)
 - **Rotation:** a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
-- **Why:** The database export, Status's budgets and the edge rule need an account token. The only token inside a Worker.
+- **Why:** The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.
 
 ## OLTREM_FLEET_GITHUB_TOKEN
 
@@ -188,17 +188,17 @@ active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fle
 
 planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' edge right: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
+- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' rights: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
 - **Used by:** oltrem fleet (the fleet build): releases and installs portals (docs/reference/fleet.md)
 - **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
 - **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
-- **Why:** Every push updates every portal; the builder runs in one account, so one key reaches all clients' accounts. Replaces CLOUDFLARE_API_TOKEN for fleet portals.
+- **Why:** Every push updates every portal (the owner's choice); one builder key reaches every client account. Replaces CLOUDFLARE_API_TOKEN for fleet portals.
 
 ## PERSONAL_PAT
 
 active; GitHub, the vendor's GitHub account; the token that publishes the docs mirror; created 2026-10-19. Source: plan section 15.5.
 
-- **May do:** write to the contents of the public docs mirror repository, all the job needs; its exact scopes were set by the vendor, who confirms they are no wider
+- **May do:** write to the public docs mirror's contents, all the job needs; the vendor confirms no wider
 - **Used by:** the mirror-docs job of .github/workflows/verify.yml, after the identifiers gate on a push to main
 - **Stored in:** an Actions secret of this repository (Settings, Secrets and variables, Actions)
 - **Rotation:** a new token with the same access, set where the mirror job uses it, old one deleted
@@ -208,7 +208,7 @@ active; GitHub, the vendor's GitHub account; the token that publishes the docs m
 
 planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Cloudflare account. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the portal addresses the relay may return to, and each Access team signing in with Google as oidc:<team>:<sha256 of its secret>
+- **May do:** none: the portals the relay may return to; per Access team, oidc:<team>:<sha256 of its secret> and note:<team>:<host> for its notes
 - **Used by:** the connect relay (packages/relay)
 - **Stored in:** a relay Worker secret, set by the fleet
 - **Rotation:** the fleet sets it again; no other step

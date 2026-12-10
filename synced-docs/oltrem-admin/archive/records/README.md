@@ -33,28 +33,14 @@ sources: [<commits>]
 Detail (routes, tables, numbers) goes in the document that owns it, not here. Add one row below.
 
 Earlier months: [October 2026](2026-10.md), the 118 records from the first commit to 31 October;
-[November 2026](2026-11.md), its records from the 1st to the 24th so far.
+[November 2026](2026-11.md), its records from the 1st to the 24th and the first of the 25th.
 
-The records since 25 November:
+The later records of 25 November, and those since:
 
 | Record | What it tells |
 |---|---|
-| [One title, no wrapping, a lighter dark theme](2026-11-25-one-title-no-wrap-lighter-dark.md) | a view of a tab keeps the tab's head; words never wrap in a control; dark greys lifted, the section tile on a phone |
-| [A solid sidebar, brighter colours, page menus inside the page](2026-11-25-solid-sidebar-and-page-menus.md) | the sidebar one solid colour with bare bright icons; Email's folders a row under its title; the group colours brighter |
-| [Files: one title on every page, and colour in the lists](2026-11-25-files-one-title.md) | every Files page keeps the title Files at one size, its list or part named in a card with a coloured tile and count |
-| [Files: the file page, the details panel and New made over](2026-11-25-files-file-page-makeover.md) | New opens under itself; no blank preview box (text files show their text, served as plain text) |
-| [API keys: limits, rotation, a page per key](2026-11-25-api-keys-management.md) | read only, parts, addresses, pace, start and end; rotate with an overlap, change access, delete; every call and change logged; How to use |
-| [Files: the whole page reviewed and fixed](2026-11-25-files-review.md) | nothing clipped; panel slides in below the phone bar; compact upload and trash boxes; P576-P586 |
-| [Files: Type chips, Previous and Next](2026-11-25-files-type-and-steps.md) | Type chips with counts, panel steps by arrows or swipe, drop into a folder row; P592-P594 |
-| [Files: room for files and Cloudflare use](2026-11-25-files-storage-management.md) | Room for all files, most per person, warning share, `files.limits.manage`; R2 Class A, B and storage on Files, Storage; P595-P599 |
-| [Files: a Supabase project's storage](2026-11-25-files-supabase-storage.md) | Supabase Storage joined from a project under Data, ref filled in; P600-P601 |
-| [The Alerts page remade](2026-11-25-alerts-page-remade.md) | sign-in alert emails no longer refused; chips, search, rows that open, mute, resolve, delete resolved, 90 days kept; incident words |
-| [Files: menu in the page, trash, moving several](2026-11-25-files-menu-trash-move.md) | Menu row, Empty the trash, Move ticked, confirm ends, search all; P587-P591 |
-| [API key pages made over](2026-11-25-api-key-pages-made-over.md) | How to use as coloured cards: Quick start in cURL, JS, Python, endpoints open to a ready call, errors with their fix, the checks in order; the list |
-| [API reference with fields, an OpenAPI file, keys in Needs you](2026-11-25-api-reference-and-openapi.md) | each route's fields and an example body, one part at a time; an OpenAPI 3.1 file for the portal or a key |
 | [API keys made safer, retries without doubles, webhook replay](2026-11-26-api-keys-safer-retries-replay.md) | a key's account takes a role only on its page; Idempotency-Key and RateLimit headers; webhook secret overlap and Resend missed events; P995-P999 |
 | [API: retries and caching explained, ETag on reads](2026-12-01-api-retries-and-caching.md) | How to use explains Idempotency-Key, rate limit headers and ETag; 409 in Errors; the OpenAPI file declares the headers; a 304 for an unchanged GET; P1142 |
-| [Scheduled jobs](2026-11-25-scheduled-jobs-page.md) | a page per job; P720-P725 |
 | [Scheduled jobs remade](2026-11-25-scheduled-jobs-remade.md) | Run now, pause; P880-P885 |
 | [Scheduled jobs in panes](2026-11-26-scheduled-jobs-panes.md) | rows that open, pills; P960-P964 |
 | [Scheduled jobs in a side panel](2026-11-26-scheduled-jobs-side-panel.md) | a job opens beside the list; P960, P961, P965 |
@@ -216,3 +202,4 @@ The records since 25 November:
 | [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |
 | [Google sign-in](2026-12-10-google-sign-in-bridge.md) | relay as OIDC provider for each portal's Access door |
 | [Approvals makeover](2026-12-10-approvals-makeover.md) | types, amounts, Needs info, rules |
+| [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |

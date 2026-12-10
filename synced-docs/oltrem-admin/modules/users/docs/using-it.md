@@ -71,7 +71,7 @@ For `users.manage` at the company:
 
 | Route | What it answers |
 |---|---|
-| `GET /signed-in` | Sign-ins of the last 24 hours by person, from the audit log's `iam.sign-in` rows (one batch, `SIGNED_IN_ROWS` 500 and `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then refused addresses with no account. No session record is read, so a browser still open from yesterday is not listed; `probe=1` answers `{ may: true }` for the screens' tab |
+| `GET /signed-in` | Sign-ins of the last 24 hours by person, from the audit log's `iam.sign-in` rows (one batch, `SIGNED_IN_ROWS` 500 and `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then the refused sign-ins with their reason (no account, deactivated, blocked, sign-in ended). No session record is read, so a browser still open from yesterday is not listed; `probe=1` answers `{ may: true }` for the screens' tab |
 | `POST /sign-out-everyone` | An Owner or the Vendor (else `KIT-E-2104`): `signed_out_at` on every other active person and one policy version move, so all are refused within five minutes; the Vendor and service accounts untouched; audited `users.sign-out-everyone` |
 | `GET /sign-ins` | Every sign-in the audit log holds (90 days), `SIGN_INS_PAGE` (50) a page by `before`, narrowed by `outcome` and `q` |
 | `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and of 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, cells through `csvCell`; audited `users.export`, `users.export-sign-ins` |

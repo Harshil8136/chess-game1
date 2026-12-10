@@ -48,10 +48,15 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    <worker>") gets Zone WAF Edit on that zone, and oltrem_meta `edge` says which zone, so the
    portal keeps one custom rule `oltrem_keys` refusing its Blocked and Flagged keys before the
    Worker runs; a key named plain "Oltrem portal" is taken too, any other is named with the fix.
+   Then the sign-in copy (2026-12-10): the same key gets Access: Audit Logs Read on its account,
+   and oltrem_meta `access_log` names the account and the portal's address (its workers.dev one
+   without its own), so the portal's hourly `iam.access-sign-in` rows hold Access's logins.
 8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
    reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
    address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
-   relay's `RELAY_PORTALS` is rewritten only when the portal list changes (`relay_mark`). No relay
+   relay's `RELAY_PORTALS` is rewritten only when the portal list changes (`relay_mark`); each relay
+   login's team adds `note:<team>:<host>` (its workers.dev address if it has no other), where the
+   relay sends its notes (none for a team two portals share). No relay
    is only said; a relay in two accounts links nothing and turns the build red.
 9. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
    per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error

@@ -197,6 +197,8 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | # | Open | You should see |
 |---|---|---|
 | P786 | Audit log | Signals with counts; tap one: only those rows |
+| P1770 | Audit log, Sign-ins; open a row | Every sign-in; refused say why; opened: Signed in with, Network, Address |
+| P1771 | Sign in with Google, press Cancel at Google; Audit log, Sign-ins | Refused row: the person cancelled the sign-in; Step: Returning from Google |
 | P787 | Open any row you made today | What changed first; then When, Who, Device beside Place, Network, Request; the rest under Technical details |
 | P788 | Download a list as CSV; open the Audit log | "downloaded <file>"; File and Size |
 | P789 | Change a setting, then open its row | What changed: old value muted, new in green |

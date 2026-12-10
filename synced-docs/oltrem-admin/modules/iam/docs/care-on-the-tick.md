@@ -20,7 +20,14 @@ on the Features page. Sign-in alerts start on; the other three start off.
 | Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Group grants are not noticed. 200 a run; a refused message fails the run after the rest, and the next run sends what is missing. Its check sends nothing. |
 | Health check, `access` | `iam.reviews` | Warns when an open access review is overdue, or none was opened for 90 days (`REVIEW_EVERY_DAYS`). |
 | Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to My access's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. The row is written even if none is sent. |
-| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). One query on the audit log's action index. |
+| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts (not Access's server at the code step); warns on a wrong secret for the Google sign-in, which anyone can send. One query on the audit log's action index. |
+
+**The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): with
+`accessLogins` (core-http `accessLoginsFor`), logins Cloudflare Access kept for the portal's
+address (24 hours on the free plan) with no `iam.sign-in` row from 1 minute before to 10 after
+become `iam.access-sign-in` rows (`account` here, `idp`, `ip`, `country`, `ray`; refused unless
+active), folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins
+under 10 minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
 
 Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
 whoever looks after access instead. Cloudflare's bot score is not used: it needs Bot Management.

@@ -85,10 +85,6 @@ against clocked hours.
 
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/shifts.test.ts` | On the Mexico City clock: the manifest; drafts only where allowed, overnight, double booking, unknown address, other place, no capability and an impossible day refused; drafts for planners only; Needs you; publishing by week with emails; mine, open and schedule, nothing without a role; another week; taking refused when busy, once, not after the start; changes and removals emailed, a draft removed quietly; copying, a busy person left out, twice nothing, New York's daylight saving; draft places; the people offered; privacy; the audit; calendar items, gone with the role |
-| `test/pages.test.ts` | A planned shift on its week; publishing nothing or some; the publish dialog's places; a non-company address with Invite; one shift changed, a refusal kept |
-
-The client template's screens journey plans a shift, is refused a second at the same time,
-publishes, finds the shift and email, and copies the week.
+`test/shifts.test.ts` (drafts, publishing, taking, changes, copying, privacy, the audit, calendar
+items, on the Mexico City clock) and `test/pages.test.ts` (the week, publishing, one change); each
+case is named in its test. The client template's screens journey plans, publishes and copies a week.

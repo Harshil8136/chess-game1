@@ -75,6 +75,11 @@ and no redirect.
 `src/oidc.ts`: an OpenID Connect provider for each portal's Access door, its team listed by the fleet
 in `RELAY_PORTALS`; Google redirects to `/oidc/back`, GitHub (an OAuth app) to `/oidc/github/back`
 (archive/records/2026-12-10-google-sign-in-bridge.md).
+Each answer for a listed team, Google or GitHub (signed in; refused at the provider, by its claims,
+or at the token door) is POSTed after the answer to `https://<host>/hooks/iam/relay-note` for
+`note:<team>:<host>`, signed `x-oltrem-note` = HMAC-SHA256 of `NOTE_PREFIX` + body under the team's
+SHA-256 (sign-in logging); at the code step at most one a minute a team; a failed note never stops
+the sign-in.
 
 ## The seal key
 
@@ -135,15 +140,6 @@ A trip under way then fails; the person presses again.
 
 ## Tests
 
-`test/relay.test.ts`, inside the Workers runtime with the token endpoints answered by the test: the
-entries and scopes; portals and states accepted; an unknown portal refused without a redirect;
-Slack and Discord exchanged with the secret, only the webhook sealed back; Google's sheet made by
-the relay, none without the portal's sealed link; refused, expired, not set up and failed trips said
-so; `/key`; fields kept only as named. `test/oidc.test.ts`: staff sign-in. Supabase: PKCE, HTTP Basic,
-the key read once, a list for several, `/renew/supabase`. Airtable: PKCE, the
-id alone, tokens sealed back. PostHog: the client document, tokens, projects, organizations and
-region. Google Analytics: offline, consent, the refresh token handed back.
-
-`scripts/relay-deploy.test.mjs` (Node): required secrets read from `wrangler.jsonc`, a Worker not yet
-deployed read as having none, other wrangler failures reported, portals asked until named, a service
-skippable, a secret typed unseen.
+`test/relay.test.ts` (each service, inside the Workers runtime with the token endpoints answered by
+the test), `test/oidc.test.ts` (staff sign-in and its notes) and `scripts/relay-deploy.test.mjs`
+(the deploy's secrets and portals); each case is named in its test.

@@ -34,8 +34,7 @@ The door's groups are not synced from Access (`iam_groups.source` has no reader)
 
 ## Tests
 
-| File | What it proves |
-|---|---|
-| `test/users.test.ts` | On two scopes, three roles, six people and a group: the manifest; the directory and its filters, the Vendor left out; profiles, a bad locale and an empty change refused; the switch by standing, refused for oneself, an Owner or a group grant at the root; blocks for an hour and for good, the door's refusal, unblocking; session end times; audit rows with actors, reasons and refusals; saved views; notifications kept and emailed as chosen, a key once, links never another site's, owner only, the privacy rows, pages by cursor, the 90-day job |
-| `test/signed-in.test.ts` | Signed in today with its flags and refusals, older than a day left out; Sign everyone else out by an Owner only, their own sign-in kept; the What changed mark; the sign-in history paged and narrowed; the two downloads, their columns, days limit and audit rows |
-| `test/get-started.test.ts` | The Invite a second person step around the handover |
+`test/users.test.ts` (the directory, profiles, the switch, blocks, sessions, audit rows, views,
+notifications, privacy rows, the 90-day job), `test/signed-in.test.ts` (Signed in today, Sign
+everyone else out, sign-in history and its downloads) and `test/get-started.test.ts`; each case is
+named in its test.

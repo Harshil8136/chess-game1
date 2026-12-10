@@ -70,6 +70,10 @@ unknown route 404; `shed` and `limiter` apply (per key, `api|<subject>`). `keys`
 `KitError` (a 403 with its detail). A module may not take the id `api` or `mcp`. `edgeKeysFor`
 (`src/edge.ts`) keeps one custom rule, `oltrem_keys`, in the portal's zone blocking up to 40 keys'
 calls before the Worker runs; the zone is oltrem_meta `edge`, written by the fleet.
+`accessLoginsFor` (`src/access-log.ts`) reads the account's Access log (`readAccessLogins`: logins
+to oltrem_meta `access_log`'s address only, one page of 500 with its `newest` entry, `full` when
+more may follow; 10 s timeout) with the portal's key, for the IAM module's `iam.access-log`; null
+until the fleet set it up. `cleanIp` keeps a network address only when it reads as one.
 
 **The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in; a body past `JSON_BODY_MAX` or `JSON_DEPTH_MAX` is 413 before the key is read. Tools
 `guide` (module `ai`, also as resources and prompts), `list_endpoints`, `read`, `change` (Edit or
