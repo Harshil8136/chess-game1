@@ -54,26 +54,27 @@ holding it. Portals keep theirs sealed; a signature from each portal would close
 
 ## Its secrets
 
-Twelve Worker secrets, required in `wrangler.jsonc`, by name only (rows in the token registry):
+Fourteen Worker secrets (two past the cap, approved), required in `wrangler.jsonc`, by name only (rows in the token registry):
 
 | Secret | Holds |
 |---|---|
 | `RELAY_PORTALS` | The portal addresses it may return to, separated by spaces or commas |
 | `RELAY_SEAL_KEY` | Its own key pair, from `scripts/seal-key.mjs` |
 | `RELAY_SIGNIN_KEY` | The P-256 key that signs Sign in with Google's id_tokens (made in Cloudflare's API) |
-| `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET` | Each app's |
+| `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Each app's |
 | `AIRTABLE_CLIENT_ID` | The integration's public id (it has no secret) |
 
 A service with empty secrets, no seal key, or one this relay does not know (a newer portal)
 answers "not set up" to a listed portal, which offers the other way; otherwise "No such service."
 and no redirect.
 
-`/ready` names the apps it can sign in to (id and secret or PKCE set); a portal offers those alone.
+`/ready` names the apps it can sign in to; a portal offers those alone.
 
-## Sign in with Google for portal staff
+## Sign in with Google or GitHub for portal staff
 
 `src/oidc.ts`: an OpenID Connect provider for each portal's Access door, its team listed by the fleet
-in `RELAY_PORTALS`; Google redirects to `/oidc/back` (archive/records/2026-12-10-google-sign-in-bridge.md).
+in `RELAY_PORTALS`; Google redirects to `/oidc/back`, GitHub (an OAuth app) to `/oidc/github/back`
+(archive/records/2026-12-10-google-sign-in-bridge.md).
 
 ## The seal key
 
@@ -86,7 +87,7 @@ replace it, straight into the secret:
 node packages/relay/scripts/seal-key.mjs | pnpm --filter @oltrem/relay exec wrangler secret put RELAY_SEAL_KEY
 ```
 
-A trip on its way at that moment fails, and the person presses again.
+A trip under way then fails; the person presses again.
 
 ## Setting it up (once, by the Vendor)
 

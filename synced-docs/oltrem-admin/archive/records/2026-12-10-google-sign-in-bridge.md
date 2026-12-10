@@ -55,3 +55,8 @@ secret, verifier or team, an expired code, a trip state used as a code, Google r
 unverified email, another app's token). The fleet and door tests cover the exact Access config,
 reuse, rotation and the `RELAY_PORTALS` entries. Not checked: a real sign-in against Cloudflare
 Access and Google. That waits for the owner's Google step (the `/oidc/back` redirect).
+
+**Later the same day.** Access's state runs past 512 characters (now 4096). A portal with no address
+of its own was not listed; every portal counts now. GitHub joined (Apple dropped as paid): an OAuth
+app at `/oidc/github/...`, its primary verified email (never `noreply`), a code redeemed only at its
+own provider's door; the fleet adds it once the relay has `GITHUB_CLIENT_ID` and `_SECRET`.
