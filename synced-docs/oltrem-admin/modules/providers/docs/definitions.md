@@ -17,7 +17,7 @@ sources: [modules/providers/src/definition.ts, definitions/, registry.ts]
 | `email` | `src/definitions/email.ts` | 12: Resend, Brevo, Postmark, SendGrid, Mailgun, Amazon SES, Sender (API and SMTP relay), Mailjet, Mailtrap, SMTP2GO, any SMTP server |
 | `forwarding` | `src/definitions/forwarding.ts` | ImprovMX (basic auth, user `api`): its aliases and logs; nothing is sent through it, so no send, reports or fingerprint |
 | `data` | `src/definitions/data.ts` | 5, read by [`@oltrem/data`](../../data/README.md) in their `data` block's dialect: Turso (`libsql`), Neon (`neon`), Supabase (`postgrest`), Airtable (`airtable`), Upstash Redis (`upstash-redis`) |
-| `analytics` | `src/definitions/analytics.ts` | 7, read by [`@oltrem/connect`](../../connect/README.md) for `web-report`: PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Matomo, Fathom |
+| `analytics` | `src/definitions/analytics.ts` | 8, read by [`@oltrem/connect`](../../connect/README.md) for `web-report`: PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Google Search Console (sign-in only, no key), Matomo, Fathom |
 | `storage` | `src/definitions/storage.ts` | 7, S3 with `sigv4` for [`@oltrem/files`](../../files/README.md): Amazon S3, Cloudflare R2 elsewhere, Backblaze B2, Wasabi, DigitalOcean Spaces, Supabase Storage, any S3 service |
 | `payments` | `src/definitions/payments.ts` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) card payments: one restricted key; the webhook's secret and id are filled by the portal, never typed |
 
@@ -26,18 +26,18 @@ fingerprint (SPF includes, DKIM selectors, CNAME suffix, verification TXT prefix
 where research confirmed it.
 
 The routes below, held by whoever runs email, never make, list or touch a `data`, `analytics`,
-`storage` or `payments` connection (setting one up is an unknown definition; any instance route answers 404), so
+`storage` or `payments` connection (setting one up is an unknown definition; an instance route is 404), so
 `providers.manage` cannot replace a client's database, bucket or analytics app. Data guides ask
 for the smallest key (read-only where offered; Supabase's secret key passes row level security,
-which its recipe says). Supabase also takes an access token, Neon and Turso an `api` key, for
-usage. PostHog's, Google Analytics' and Cloudflare Web Analytics' key is optional (Cloudflare's
-named `key` since 2026-12-01; an older connection keeps it as `token`): `SIGN_IN_FIELDS` names the secret fields a
-sign-in fills, never typed in a form and refused when posted. Resend signs in too:
-its fields marked `signIn` (token, refresh, expires, client) are left off every form, a sign-in's
-`token` stands in for its key in the auth and in the required-field check, and `open` renews the
-token with the public client id when it ends within a minute (`SIGN_IN_TOKEN` in the registry;
-a refresh Resend refuses says sign in again, unless another request just renewed it). Google's and Matomo's auth is `none`
-(the reader asks Google for a token; Matomo's goes in a POST body).
+said in its recipe). Supabase also takes an access token, Neon and Turso an `api` key, for usage. PostHog's, Google Analytics' and Cloudflare Web Analytics' key is optional (Cloudflare's
+named `key` since 2026-12-01; an older connection keeps it as `token`), and Google Search Console
+has none: `SIGN_IN_FIELDS` names the secret fields a sign-in fills, never typed in a form and
+refused when posted. Resend signs in too: its fields marked `signIn` (token, refresh, expires,
+client) are left off every form, a sign-in's `token` stands in for its key in the auth and in the
+required-field check, and `open` renews the token with the public client id when it ends within a
+minute (`SIGN_IN_TOKEN` in the registry; a refresh Resend refuses says sign in again, unless
+another request just renewed it). Google's and Matomo's auth is `none` (the reader sends Google's
+token itself; Matomo's goes in a POST body).
 
 ## What a definition holds
 

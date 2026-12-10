@@ -80,11 +80,12 @@ service (only its id answered). Google Contacts (`contacts.readonly`, an hour, n
 with `then` (a `/crm` page), comes back `?contacts=<held>`, and `POST /google-contacts/people`
 reads 100 a page (`page` = `next`) or `{expired: true}`; nothing is stored.
 
-**Save to Google Drive** (relay `google-drive`: `drive.file`, an hour) saves a file, invoice or
-quote; `drives` of `createConnect` names the sources (`DriveSource.open` reads as the session, 20 MB
-at most). A page button posts `what` (`files:<id>`) and `back` to `/connect/google-drive/save`; a
-sealed `__Host-gdrive` cookie saves at once, else the trip runs first. The file lands in a `<company>
-portal` folder, back `?drive=saved`, `failed`, `signin` or `toolarge`; audited `connect.drive-save`.
+**Save to Google Drive** (relay `google-drive`: `drive.file`, 1 h) saves a file, invoice or
+quote; `drives` of `createConnect` names the sources (read as the session, 20 MB max). A button
+posts `what` (`files:<id>`) and `back` to `/connect/google-drive/save`; a sealed `__Host-gdrive`
+cookie saves at once, else the trip first. It lands in a `<company> portal` folder, back
+`?drive=saved`, `failed`, `signin`, `toolarge` or `busy` (20 an hour a person, counted in audited
+`connect.drive-start` rows).
 
 ### Two-way Google Calendar
 

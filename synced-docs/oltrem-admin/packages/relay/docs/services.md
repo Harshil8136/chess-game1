@@ -12,21 +12,22 @@ sources: [packages/relay/src/index.ts, providers.ts, wrangler.jsonc, scripts]
 
 ## The services
 
-Each is one data entry in `src/providers.ts`: sign-in page, token endpoint, smallest scopes, the
-names of its secrets, PKCE where the service has it, what the answer must hold, and the fields that
-go back, each with the start it must have.
+Each is one data entry in `src/providers.ts`: sign-in page, token endpoint, smallest scopes, its
+secrets' names, PKCE where offered, what the answer must hold, and the fields that go back, each
+with the start it must have.
 
 | Service | Scope and client | What goes back to the portal |
 |---|---|---|
 | Slack | `incoming-webhook` | The picked channel's webhook address, its name, the workspace's name (the token dropped) |
 | Discord | `webhook.incoming` | The picked channel's webhook address (no bot joins) |
 | Google | `openid email …/auth/drive.file`, online, PKCE | Only the new sheet's address (the relay creates it with the token, used once) and `who` |
-| Supabase | None sent (the app has Projects and Secrets read), PKCE, id and secret as HTTP Basic | The project's address, name and `sb_secret_…` key, plus the Management API token (an hour), refresh token and lifetime; with several projects and none picked, the list (ref, name) and no token |
-| Airtable | `data.records:read schema.bases:read`, PKCE, id alone (no secret) | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
-| PostHog | `project:read query:read session_recording:read` (recordings since 2026-11-27, for the portal's player, optional in the client document so a declined or newly added scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
+| Supabase | None sent (the app has Projects and Secrets read), PKCE, id and secret as HTTP Basic | The project's address, name and `sb_secret_…` key, the Management API token (an hour), refresh token and lifetime; with several projects and none picked, the list (ref, name), no token |
+| Airtable | `data.records:read schema.bases:read`, PKCE, id alone | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
+| PostHog | `project:read query:read session_recording:read` (recordings, for the player, are optional in the client document: a declined scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens, lifetime, `who`; renewed through `/renew/google-analytics` |
-| Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/google-calendar` |
-| Gmail | `openid email …/auth/gmail.send` (no assessment), as Google Analytics | Tokens, lifetime, `who`; renewed through `/renew/gmail` |
+| Google Search Console | `…/auth/webmasters.readonly`, as Google Analytics | As above, through `/renew/google-search-console` |
+| Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | As above, through `/renew/google-calendar` |
+| Gmail | `openid email …/auth/gmail.send` (no assessment), as Google Analytics | As above, through `/renew/gmail` |
 | Google Contacts | `openid email …/auth/contacts.readonly`, online | Token, lifetime, `who` |
 | Google Drive | `openid email …/auth/drive.file`, online | Token, lifetime, `who` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
@@ -42,15 +43,14 @@ relay logs the error and up to 200 characters of `error_description`, never the 
 | Flag or case | What it does |
 |---|---|
 | `cimd` (PostHog, Resend, Cloudflare) | A Client ID Metadata Document at `https://<relay>/client/<id>`: the id, the name "Oltrem", the one way back `https://<relay>/back/<id>`, `token_endpoint_auth_method: none`, the scopes under `com.posthog`, kept an hour; nothing set up at PostHog |
-| `relayRenews` (Supabase, Google Analytics) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. A service refusal (400, 401) is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service refused |
+| `relayRenews` (Supabase, the Google apps) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. A refusal (400, 401) is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service is refused |
 | `keepsRefresh` (Google Analytics) | Google answers a renewal without a refresh token, so the one given is handed back; for Supabase, which spends it, that is a failure |
 | No `clientSecret` (Airtable) | The code exchanged with the id and PKCE verifier, no Basic header; the verifier made from the seal key, so it is kept nowhere |
-| The sheet (Google) | The portal seals the link's address and title to the relay's key in the state; the relay writes only `=IMPORTDATA("<portal>/hooks/connect/sheet/<32 letters>.csv")` into the new sheet and seals back only its `https://docs.google.com/` address. A state without it is refused before sign-in, so a Google token never reaches a portal |
+| The sheet (Google) | The portal seals the link's address and title to the relay's key in the state; the relay writes only `=IMPORTDATA("<portal>/hooks/connect/sheet/<32 letters>.csv")` into the new sheet and seals back only its `https://docs.google.com/` address. A state without it is refused before sign-in: no Google token reaches a portal |
 | The project (Supabase) | Lists the account's projects (`GET /v1/projects`); reads a sealed `{project}` only when it is one of them, else the only one, else sends the list; the key is the first `secret` from `GET /v1/projects/<ref>/api-keys?reveal=true`; none sends address and name alone. Three calls |
 
-Who renews is not checked: a refresh token issued to the Vendor's app renews here for anyone holding
-it. Portals keep theirs sealed under their own key; a signature from each portal would close the
-rest (not built yet).
+Who renews is not checked: a refresh token issued to the Vendor's app renews here for anyone
+holding it. Portals keep theirs sealed; a signature from each portal would close the rest (not built).
 
 ## Its secrets
 
@@ -63,12 +63,11 @@ Eleven Worker secrets, required in `wrangler.jsonc`, by name only (rows in the t
 | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET` | Each app's |
 | `AIRTABLE_CLIENT_ID` | The integration's public id (it has no secret) |
 
-A service with empty secrets, no seal key, or a service this relay does not know (a newer portal)
+A service with empty secrets, no seal key, or one this relay does not know (a newer portal)
 answers "not set up" to a listed portal, which offers the other way; otherwise "No such service."
 and no redirect.
 
-`/ready` names the apps it can sign in to (id and secret or PKCE set); a portal offers one step
-for those alone.
+`/ready` names the apps it can sign in to (id and secret or PKCE set); a portal offers those alone.
 
 ## The seal key
 
@@ -102,15 +101,16 @@ A trip on its way at that moment fails, and the person presses again.
 3. **Discord.** At discord.com/developers/applications press New Application. Under OAuth2 add the
    redirect `https://<relay>/back/discord` and copy the Client ID and Client Secret.
 4. **Google.** In console.cloud.google.com make a project and enable the Google Sheets API. Under
-   Google Auth Platform: Branding (the app's name and a support address), Audience External and
-   Publish app, Data access with `openid`, `email` and `.../auth/drive.file` (non-sensitive), then Clients, Create client, Web application, with the authorized redirect URI
-   `https://<relay>/back/google`. Copy its Client ID and secret. For Sign in with Google Analytics,
-   in the same project enable the Google Analytics Data API and the Google Analytics Admin API, add
-   the scope `.../auth/analytics.readonly` under Data access (sensitive: until the app is
-   verified, people press Advanced, then Continue), and add the second redirect URI `https://<relay>/back/google-analytics` to the same
-   client. Google Calendar: enable its API, add its two scopes and
-   `https://<relay>/back/google-calendar`. Gmail and Google Contacts: enable the Gmail and People APIs, add
-   `.../auth/gmail.send`, `.../auth/contacts.readonly`, `https://<relay>/back/gmail` and `/back/google-contacts`. Google Drive: enable the Drive API, add `/back/google-drive` (the `drive.file` scope is already there).
+   Google Auth Platform: Branding (a name, a support address), Audience External and Publish app,
+   Data access with `openid`, `email` and `.../auth/drive.file` (non-sensitive), then Clients,
+   Create client, Web application, redirect URI `https://<relay>/back/google`. Copy its Client ID
+   and secret. For each other Google service, in the same project enable its API, add its scope
+   under Data access and its redirect URI `https://<relay>/back/<service>` to the same client.
+   Analytics: the Data and Admin APIs, `.../auth/analytics.readonly` (sensitive: until the app is
+   verified, people press Advanced, then Continue). Search Console: its API,
+   `.../auth/webmasters.readonly`. Calendar: its API and two scopes. Gmail and Contacts: the Gmail
+   and People APIs, `.../auth/gmail.send`, `.../auth/contacts.readonly`, `/back/gmail` and
+   `/back/google-contacts`. Drive: its API, `/back/google-drive` (`drive.file` is already there).
 5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
    application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
    permissions set Projects to Read and Secrets to Read, and, for the project's other sections in

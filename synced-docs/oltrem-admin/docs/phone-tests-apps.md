@@ -122,3 +122,5 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1732 | A file's page, Save to Google Drive; pick the Google account | Back on the file: "Saved to Google Drive."; a folder named for the company holds it |
 | P1733 | An invoice or a quote, Save to Google Drive, twice in an hour | The PDF is in the same folder; the second goes with no Google sign-in |
 | P1734 | A file over 20 MB, Save to Google Drive | "Over 20 MB", nothing sent; a folder or view-only file has no button |
+| P1735 | Apps, Analytics, Search Console, Continue with Google | Allow, then pick your website; no key box anywhere |
+| P1736 | Reports, Website, Search Console | "Clicks from Google", "Shown in Google", searches; never "Visitors" |
