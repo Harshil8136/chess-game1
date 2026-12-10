@@ -2,7 +2,7 @@
 title: "Documentation index, and where things stand"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-10
 sources: [this repository]
 ---
 
@@ -13,8 +13,7 @@ sources: [this repository]
 
 ## Where things stand
 
-The kit is in **phase 6, release pipeline and upgrade**, with the first features for any business
-built beside it. What waits is on [the status page](status.md); what comes next, in
+The kit's six phases are built, with 32 modules on them ([the roadmap](roadmap.md)). What waits is on [the status page](status.md); what comes next, in
 [the roadmap](roadmap.md). Someone new reads [the architecture guide](architecture.md) after ai.md.
 Decided or built proposals are frozen in [archive/proposals](../archive/proposals/README.md); the
 records (dated, frozen) are kept out of this folder so no agent loads them for a task:
