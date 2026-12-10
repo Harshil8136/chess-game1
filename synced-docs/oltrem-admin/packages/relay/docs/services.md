@@ -33,7 +33,7 @@ with the start it must have.
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
 
-A new service is one entry with its secrets (and their rows in `tokens.registry.json`), or none for
+A new service is one entry with its secrets (and their rows in `config/tokens.registry.json`), or none for
 one that reads a client document.
 
 On the way back, only `error=access_denied` is the person saying no (`e=refused`, "You

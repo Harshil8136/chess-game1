@@ -18,7 +18,7 @@ From [record](../archive/records/2026-12-01-start-by-itself.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1171 | On the PC: `git pull`, double-click `start-windows.cmd`; Stop, pick Local, Start; reopen the file | Opens with Production running, no portal asked; the second time Local starts by itself |
+| P1171 | On the PC: `git pull`, double-click `start/windows.cmd`; Stop, pick Local, Start; reopen the file | Opens with Production running, no portal asked; the second time Local starts by itself |
 
 From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 

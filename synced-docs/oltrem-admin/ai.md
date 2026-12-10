@@ -86,9 +86,9 @@ The tool's other commands, which serve a client repository, are in `packages/cli
 | You changed | Update |
 |---|---|
 | A rule | rules.md, and its line in section 2 of this file |
-| A credential, by name | `tokens.registry.json`, then `pnpm docs:build` |
+| A credential, by name | `config/tokens.registry.json`, then `pnpm docs:build` |
 | A gate | `scripts/lib/gates.mjs`, a test, then `pnpm docs:build` |
-| A dependency | the catalog in `pnpm-workspace.yaml` and `dependencies.registry.json`, then `pnpm docs:build` |
+| A dependency | the catalog in `pnpm-workspace.yaml` and `config/dependencies.registry.json`, then `pnpm docs:build` |
 | A binding, var or secret of a Worker | its `oltrem.manifest.json`; one more than the cap needs an exception row with the reason and the owner's yes |
 | Where things stand | docs/README.md |
 | A big change | a record (4 KB at most) in `archive/records/`, from its template |

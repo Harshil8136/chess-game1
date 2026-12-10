@@ -44,9 +44,9 @@ redacted: all of it is written as if public (R-04).
 | [The fleet](reference/fleet.md) | How every kit push updates every client's portal |
 | [How documents are written and sized](reference/doc-policy.md) | The caps, the budget and its allowances, the shape of a document and a record |
 | [Adding a module to the kit](reference/kit-module.md) | Steps, files, numbers, mounting, tests and documents of a new module |
-| [Token registry](reference/tokens.md) | Every credential by name (generated from `tokens.registry.json`) |
+| [Token registry](reference/tokens.md) | Every credential by name (generated from `config/tokens.registry.json`) |
 | [What verify runs](reference/verify.md) | The gates and what each refuses (generated from `scripts/lib/gates.mjs`) |
-| [Dependencies](reference/dependencies.md) | Every third-party package and why (generated from `dependencies.registry.json`) |
+| [Dependencies](reference/dependencies.md) | Every third-party package and why (generated from `config/dependencies.registry.json`) |
 
 **Phone tests owed**, by page, with what to see: [the main list](phone-tests.md),
 [Email and Mail](phone-tests-email.md), [Users and access](phone-tests-users.md),

@@ -202,4 +202,5 @@ The later records of 25 November, and those since:
 | [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |
 | [Google sign-in](2026-12-10-google-sign-in-bridge.md) | relay as OIDC provider for each portal's Access door |
 | [Approvals makeover](2026-12-10-approvals-makeover.md) | types, amounts, Needs info, rules |
+| [Tidy root](2026-12-10-tidy-root.md) | config/, start/, change logs, new README |
 | [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |

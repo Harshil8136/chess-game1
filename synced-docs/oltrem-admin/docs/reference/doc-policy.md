@@ -3,7 +3,7 @@ title: "How documents are written and sized"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [scripts/lib/doc-budget.mjs; scripts/lib/docs.mjs; docs-budget.json; rules.md R-07]
+sources: [scripts/lib/doc-budget.mjs; scripts/lib/docs.mjs; config/docs-budget.json; rules.md R-07]
 ---
 
 # How documents are written and sized
@@ -17,11 +17,11 @@ sources: [scripts/lib/doc-budget.mjs; scripts/lib/docs.mjs; docs-budget.json; ru
 | What | Cap | Where the number lives |
 |---|---|---|
 | `ai.md`, read every session | 8 KB | `scripts/lib/agents.mjs` |
-| A living document: anything in `docs/`, a README, a skill, an agent | 16 KB | `docs-budget.json` `perDoc` |
-| All living documents together | the sum + 32 KB of room | `docs-budget.json` `total` |
+| A living document: anything in `docs/`, a README, a skill, an agent | 16 KB | `config/docs-budget.json` `perDoc` |
+| All living documents together | the sum + 32 KB of room | `config/docs-budget.json` `total` |
 | A dated record (`archive/records/`, after 2026-11-26) | 4 KB | `scripts/lib/docs.mjs` |
 
-A document still over 16 KB holds an allowance in `docs-budget.json`: its size, rounded up, plus
+A document still over 16 KB holds an allowance in `config/docs-budget.json`: its size, rounded up, plus
 1 KB. An allowance only comes down. After trimming, run `pnpm docs:lower`, which lowers every
 allowance and the total, and never raises one. Raising a number needs the owner's yes.
 

@@ -86,7 +86,7 @@ gates in phase 1.
 ## R-05 Credentials by name, in the registry
 
 **Rule.** A token, key or secret exists in this repository by name only, and every name has a
-row in `tokens.registry.json`: the provider and account, what it may do, what uses it, where it
+row in `config/tokens.registry.json`: the provider and account, what it may do, what uses it, where it
 is stored, who owns it, when it was created and expires, how it is rotated, and why it exists.
 Before creating a credential, read the registry: if a row covers the need, use it; if a row is
 close and its stored scopes are a subset of the new need, widen it and say so in the row; only
@@ -168,7 +168,7 @@ rows in the database, read through the configuration layers, never environment v
 few true secrets are declared by name so a deploy fails when one is missing. Adding a resource
 or a variable needs a written reason in the resource manifest and the owner's yes. The same
 holds for third-party packages: each is pinned once, in the catalog of `pnpm-workspace.yaml`,
-with a row that says why in `dependencies.registry.json`; a package.json never carries a version
+with a row that says why in `config/dependencies.registry.json`; a package.json never carries a version
 of its own, and a row nothing uses is removed.
 
 **Why.** The owner's instruction: free-plan budgets are per account and small, and every extra
