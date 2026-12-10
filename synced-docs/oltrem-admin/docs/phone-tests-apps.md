@@ -91,6 +91,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1650 | Open /access/keys/sign-in bare | No sign-in request, Connect an AI app |
 | P1651 | Key, 2 changes a day: 1 refused, 2 good | Refused one not counted |
 | P1720 | Ask an AI app for CRM reports | Pipeline by stage, win rate |
+| P1790 | Ask an AI app for a client's product prices | Their prices, by product |
 | P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
 | P1367 | In Claude: make template Spring offer, send it to the Test list | Templates shows it; the AI shows the first copy and people, and asks |
 
