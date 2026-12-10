@@ -17,19 +17,6 @@ Owed from before 2026-11-22: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
-### Connect apps, 22 November
-
-From [record](../archive/records/2026-11-22-connect-apps.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P326 | Chat alerts, Slack; paste a link from Slack (Incoming Webhooks), Connect Slack | Slack is connected; a test line arrives in the channel; Your chat alerts lists it as Working |
-| P327 | Chat alerts, Discord; paste any web address that is not Discord's | Refused: that is not a Discord address, with the start of the right one |
-| P328 | Calendar, Create my calendar link, then Add to Google Calendar (or Apple Calendar on an iPhone) | The calendar app asks to add it; your bookings, shifts, days off and due tasks show there within a day |
-| P329 | Spreadsheets, pick Invoices, Create a spreadsheet link; in a new Google Sheet paste the cell into A1 | The invoices fill the sheet; Your spreadsheet links shows it, Last used once the sheet read it |
-| P330 | The same link, Delete link, then refresh the sheet | The dialog asks first; the sheet shows the link no longer works |
-| P331 | As a person whose role lacks Share live spreadsheets, Spreadsheets | Ask an Owner, and no Create button; the Calendar tab still works for them |
-
 ### A frame that never moves, 22 November
 
 From [record](../archive/records/2026-11-22-smooth-phone-frame.md):
@@ -165,7 +152,10 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1742 | As a decider: More info, ask a question; then as the asker, reply | Needs info, then back to Pending; both steps in Activity, each emailed |
 | P1743 | A request's page: add a comment | It shows in Activity with your name |
 | P1744 | Approvals, Rules: Purchase at or over 1000 answered by one person | Your 1500 purchase waits only for them; others cannot answer it |
-| P1745 | Rules, While you are away: a stand-in until next week | The stand-in can answer what the rule gives you |
+| P1752 | Rules, While you are away: a stand-in until next week | The stand-in can answer what the rule gives you |
+| P1753 | A quote, More, Ask for approval | Ask dialog opens with the quote's title, amount and link |
+| P1754 | Waiting email's link, signed in | Approve asked at once; one press approves |
+| P1755 | Owner opens a request a rule gives to someone else | "You may answer in their place"; the step says it |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

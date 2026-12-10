@@ -44,8 +44,20 @@ declines (the owner's pick, 2026-12-10): `answer` refuses a key's account.
 **Rules** (`approvals.rules`, set on `/approvals/rules` by someone who decides at the company's top
 place): a type (or any) at or over an amount names one person; the highest amount met wins; the
 row keeps `decider`. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
-a day), answer it, and must still decide at the place (`KIT-E-3003`). `approvals.tell_deciders`
-(section Settings, off) emails them on a new request.
+a day), answer it, and must still decide at the place (`KIT-E-3003`); an Owner or the Vendor may
+answer in their place (the row says `inPlaceOf`), so a decider away or gone never leaves one stuck.
+`approvals.tell_deciders` (section Settings, off) emails them on a new request; its link opens the
+request with Approve asked (`?open=approval-approve`), so one press answers, and opening it changes
+nothing (mail scanners open links).
+
+**Asking from a record.** A quote, an invoice and a deal have **Ask for approval** under More:
+`askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask dialog filled in (type
+other, title, amount, currency, link back); each field is checked again, and someone who may not
+ask is told to contact their administrator.
+
+**AI apps** use `find_approvals`, `read_approval`, `ask_approval`, `reply_approval`,
+`comment_approval` and `withdraw_approval`. The AI door also refuses an answer, the rules, a
+stand-in and Approve several (`refusalOf`, `@oltrem/core-http`).
 
 ## A request
 

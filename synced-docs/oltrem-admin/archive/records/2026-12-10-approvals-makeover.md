@@ -38,4 +38,10 @@ flowchart LR
 state CHECK has no fifth state, so Needs info is the `info_asked` column. Migration 0167.
 
 **Checked.** See the commit message for `pnpm verify`; the pages in Chromium at 390 and 1440 px;
-phone tests P1741-P1745. Not checked: a real email to a stand-in.
+phone tests P1741-P1744 and P1752. Not checked: a real email to a stand-in.
+
+**Phase 4.** Quotes, invoices and deals have Ask for approval (the Ask dialog filled in from the
+address, checked again). The decider's email opens Approve asked: one press, nothing on open. An
+Owner or the Vendor answers in place of a rule's decider (review: never stuck), said in the row
+and the timeline. AI tools to read, reply, comment, withdraw; the AI door refuses an answer, the
+rules, a stand-in and Approve several as well as `answer` itself. Phone tests P1753-P1755.
