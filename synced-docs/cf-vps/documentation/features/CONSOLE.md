@@ -313,7 +313,8 @@ Every page has the same three layers (see the design system, `documentation/refe
   CODE-TESTS "Inside the run"): live logs of each part, the programs running grouped by part,
   and pictures of the browser tabs; the last run, each repository with a badge per suite
   (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
-  sheet (each suite's detail folded); the repositories of the catalog with what each can run, a
+  wide sheet (CODE-TESTS "The whole report": verdict, a grid of repositories against suites,
+  every finding worst first with filters, each suite's detail drawn as tables and output); the repositories of the catalog with what each can run, a
   Suggested badge, whether a GitHub key reached it on the last run, and a tick for the plan
   (Save, `tests.plan`); the GitHub keys by name and last 4 characters, with Remove
   (`tests.untoken`, the name typed) and a write-only form to add one (`tests.token`, a recent
