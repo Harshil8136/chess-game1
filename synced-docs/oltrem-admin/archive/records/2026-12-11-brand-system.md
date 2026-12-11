@@ -30,3 +30,8 @@ through the page, not localStorage (no flash, no script).
 bucket, the KV namespace, the Worker at brand.oltrem.com and its key were made through the
 Cloudflare API, and both settings were saved in the one portal. Not checked: an answer from the
 live address (this machine cannot reach it), and any logo, since the kit was not uploaded yet.
+
+**Later the same day (his ask).** Logo management lives only in the Vendor's own portal: the
+Branding page, its Settings row and its routes exist only where `settings.brand_key` is set, and
+there the Vendor names any portal by its address. Client portals keep `settings.brand_cdn`, so they
+still show their logo and colours. The key was rotated into the Vendor's portal alone.

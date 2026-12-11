@@ -97,11 +97,11 @@ From [record](../archive/records/2026-12-11-brand-system.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1880 | Settings, Branding (Vendor) | Current logo and who chose it, previews light and dark, logos by family |
-| P1881 | Pick This portal, Apply on a logo | "Applied"; within 5 minutes the tab icon and sidebar tile change |
+| P1880 | Your portal: Settings, Branding | Current logo and who chose it, light and dark, logos by family |
+| P1881 | One portal, its address, Apply | "Applied"; in 5 minutes its tab icon and sidebar tile change |
 | P1882 | History, Restore | That logo again, a new History row |
 | P1883 | Reset every portal | A dialog first; Cancel changes nothing |
-| P1884 | Branding as an Owner | No Apply; "Contact your administrator" |
+| P1884 | A client's portal: Settings | No Branding row; /settings/branding: Not found |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).
