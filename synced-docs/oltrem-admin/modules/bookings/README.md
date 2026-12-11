@@ -49,11 +49,12 @@ A page not ready is a 404 (`3104`): off, unknown key, removed, no hours or title
 
 Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_minutes` (15 to 120),
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
-(30, 90 at most), `host_id` (`booked_by`, told). A guest's booking keeps `guest_*`, `cancel_hash`.
+(30, 90 at most), `host_id` (`booked_by`, told). Guest bookings keep `guest_*`, `cancel_hash`.
 
-After a booking (out of the wait, failures reported): `send` mails the guest (cancel link) and the
-host; `onBooked` calls the CRM's `fromBooking` (contact source `booking`, a note, a task "Prepare
-for <name>: <title>" due at the start; nothing when CRM or `crm.form_answers` is off).
+After a booking (out of the wait, failures reported): `send` mails guest (cancel link) and host;
+`onBooked` calls CRM `fromBooking` (contact source `booking`, a note, a task "Prepare for <name>:
+<title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
+Google busy times; a staff cancel mails the guest.
 
 ## Pages and routes
 
@@ -80,8 +81,7 @@ Migrations `0029` and `0176` (above): `bookings_resources` (place, name, notes, 
 (resource, what for, from and to in UTC, booker, canceller). Block `31xx`: `KIT-E-3101` already
 booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above; `3108` not ready to switch on). Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: weekly repeats; a yes before a booking; a week view across resources; reminders; the
-public page reading the host's Google Calendar; a staff cancel mailing the guest.
+Not built: weekly repeats; a yes before a booking; a week view across resources; reminders.
 
 ## Tests
 

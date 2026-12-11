@@ -23,7 +23,7 @@ const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
 `crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
-`crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 3, 7, 14) and `crm.follow_up_text`, and jobs
+`crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
 `crm.purge` and `crm.follow_ups`; no secret or variable. Without `bucket` files are refused, without
 `send` nobody is told; `mailOn` makes Email actions Write links.
 

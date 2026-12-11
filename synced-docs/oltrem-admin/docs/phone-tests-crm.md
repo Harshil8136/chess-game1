@@ -64,8 +64,8 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1870 | An invoice: Repeat, Every month, next in 2 days | "Repeats every month · next on ...", Change, Stop repeating; listed under Repeating |
 | P1871 | Two days later | A new draft, same lines, "Made from invoice No. N"; next date a month on |
 | P1872 | Change: Send it by itself, Ends before the next one | The copy is emailed; then the repeat line is gone |
-| P1890 | Settings, CRM: Draft follow-ups, 3 days; next day, with an unanswered email of yours | A "Follow up: ..." task; nothing sent |
+| P1890 | Settings, CRM: Draft follow-ups, 2 days; next day, with an unanswered email of yours | A "Follow up: ..." task; nothing sent |
 | P1891 | That contact, Upcoming, Send follow-up | Write opens with address, "Re: ..." and the draft; sent only on Send |
 | P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
-| P1893 | A contact's Email action and email field | Write with To filled (Mail off: your mail app) |
+| P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
 | P1894 | A deal with a contact who has email | An Email panel lists their threads |
