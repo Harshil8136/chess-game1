@@ -47,6 +47,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0167_approvals_more.sql` | `@oltrem/approvals` |
 | `0168_crm_product_breaks.sql` | `@oltrem/crm` |
 | `0169_crm_product_prices.sql` | `@oltrem/crm` |
+| `0170_quotes_template.sql` | `@oltrem/quotes` |
+| `0171_receiving_ncr.sql` | `@oltrem/receiving` |
+| `0172_invoices_viewed.sql` | `@oltrem/invoices` |
 | `1000_email_pinned_route.sql` | `@oltrem/email` |
 | `1001_mail_cloudflare.sql` | `@oltrem/mail` |
 | `1002_mail_inbox.sql` | `@oltrem/mail` |

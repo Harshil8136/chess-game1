@@ -43,4 +43,21 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
 | P1765 | Shipment, Certificate of conformance | PDF opens with PO, drawing, lot |
 | P1766 | Set the statement and signer; reopen it | Your words show |
+| P1806 | Website form answers: Start a draft quote; send an answer | Contact; Quotes Drafts has one, nothing sent |
+| P1807 | Quotes off in Features, send an answer | Contact only |
+| P1808 | Lead owner set, send an answer | The draft is theirs |
+| P1809 | Open an invoice's emailed link 3 times, after 2 minutes | Viewed 3 times |
+| P1810 | Open it within 2 minutes of sending | Not counted |
+| P1801 | Failed item: Raise a report; Non-conformance chip | Listed |
+| P1802 | Close it; Download the report | Chip empty; PDF opens |
+| P1803 | Owner: Set the costs | Landed unit cost shows |
+| P1804 | Phone: Scan in search | Box filled |
+| P1805 | Add an item: Scan by Part | Box filled |
+| P1796 | Quote, More, Save as template; New quote | Listed by title; it fills the lines |
+| P1797 | Quotes, Templates: Rename, Remove | New title; gone, quotes stay |
+| P1798 | Quote: record Customer asked, then Our answer | Who and when; Open questions clears |
+| P1799 | Accepted quote (Manufacturing): Job traveler | PDF page per line, empty boxes |
+| P1800 | After a template: lists, search, reports | No template shows |
+| P1811 | Quote settings: Add a rule (10%, subtotal at least 1000); a quote over 1000 | Volume discount line added at 10% |
+| P1812 | Change or remove that discount; add a line | The rule does not come back |
 | P1791 | Contacts, More, Export, with more than 1,000 contacts | One file with every contact, head once |

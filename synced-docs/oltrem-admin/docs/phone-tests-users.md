@@ -47,52 +47,7 @@ From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
 | P795 | How to use, OpenAPI file; then a key's | The JSON file downloads |
 | P796 | Home, as an Owner, a key ending within 7 days or unused 90 | Needs you names the key and opens it |
 
-From [record](../archive/records/2026-11-25-sign-in-used-elsewhere.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P646 | Two browsers: Your sign-ins, Sign out the other | Asks first; that one is signed out |
-| P647 | After P644: Your sign-ins; Owner: their Sessions | "Also used from …" in attention colour |
-| P644 | Phone signed in; VPN to another country, open a page | Email "used from another country", both places, your time; Owner: in Alerts |
-| P645 | Sign in from a new browser, open the email | Subject names browser and country; your local time, UTC beside |
-
-From [record](../archive/records/2026-11-24-sign-in-alerts-on.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P643 | Settings, Modules, Access | Sign-in alerts on; a new browser brings the email |
-
-From [record](../archive/records/2026-11-24-report-a-sign-in.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P640 | My access, Your sign-ins | Report a sign-in and Sign out everywhere in one row; Report asks first |
-| P641 | Two browsers: Report and sign out on one | Both signed out; a Critical email names you and the other browser |
-
-From [record](../archive/records/2026-11-22-main-inbox-step.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P400 | Notifications, scroll past How you are told | Keep portal emails in your main inbox: Gmail filter, Add to contacts, Send me a test; four steps |
-| P401 | Press Send me a test | A notice; within a minute, the email "Is this email in your main inbox?" |
-| P402 | Computer: Gmail Settings, Filters and Blocked Addresses, Import filters, Create | One filter from the portal's domain: Primary, never Spam |
-| P403 | On the phone: Add to contacts | The phone offers to save one contact, named after the portal's mail, with its email addresses |
-| P404 | Sign in from a new browser (Sign-in alerts on), open the email | Starts with Hello; its last line points to the one-minute step; tapping the address opens Notifications there |
-| P405 | Users and access: invite another of your addresses, open the email | It starts with Hello and ends with Once you are in, and the same line |
-
-From [record](../archive/records/2026-11-20-security-and-access.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P299 | As someone whose role is for one location only: Settings or Integrations | Refused, saying it is needed for the whole company; as the Owner, the page works |
-| P300 | An invitation link in two tabs: press Accept in both | One account, one role; the other tab says the invitation was used or withdrawn |
-| P301 | Developer, make a webhook whose address has a path; then Activity log | The log names only the host of the address |
-
-From [iam](../modules/iam/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P126 | As the Vendor, invite an Owner | Invited; no second person asked |
+Older rows (20 to 25 November): [archive](../archive/phone-tests/phone-tests-users.md).
 
 ### Email settings, Compose and the role editor, 22 November
 
