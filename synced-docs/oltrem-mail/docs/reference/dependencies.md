@@ -12,7 +12,7 @@ sources: [dependencies.registry.json, pnpm-workspace.yaml]
 
 > **In plain words.** This page lists every outside package Oltrem Mail depends on, the one version it is pinned to (the kit's version of it), which part uses it and why it exists. The kit's own packages are not listed: they come packed from kit/. A new dependency needs a reason and the owner's yes; `pnpm verify` refuses one without a row here, one not pinned in the catalog, and a row nothing uses.
 
-**Where things stand:** 10 tools (used only to build, check or test) and 5 runtime packages (shipped inside a Worker).
+**Where things stand:** 11 tools (used only to build, check or test) and 5 runtime packages (shipped inside a Worker).
 
 | Package | Version | Kind | Used by | Why it exists | Plan |
 |---|---|---|---|---|---|
@@ -27,7 +27,8 @@ sources: [dependencies.registry.json, pnpm-workspace.yaml]
 | postal-mime | 4.2.0 | runtime | @oltrem/mail | Reads a received message: on arrival in the Worker, its first 128 KB (headers, snippet, search text, attachment names); on the phone, the stored copy the person opens, with its attachments. No dependencies of its own, made for Workers. | Oltrem Mail docs/inbox.md sections 1 and 3, approved by the owner 2026-11-02 |
 | preact | 11.2.0 | runtime | @oltrem/campaigns, @oltrem/email, @oltrem/mail | The island renderer of every screen (the owner's choice, card 9); the primitives are Preact components. The 11.x line, which every library the kit uses declares support for. | the kit plan 12.1 |
 | prettier | 3.10.2 | tool | oltrem-mail | One formatting for every code file, so agents never argue about style and diffs show only meaning. | the kit plan 15.6 |
-| typescript | 5.9.3 | tool | @oltrem/campaigns, @oltrem/email, @oltrem/mail, oltrem-mail | The type check. Pinned to the 5.x line until the linter's TypeScript support covers the next major version. | the kit plan 15.6 |
+| typescript | 5.9.3 | tool | @oltrem/campaigns, @oltrem/email, @oltrem/mail, oltrem-mail | The TypeScript library, which typescript-eslint and the packing script (scripts/package.mjs) import: version 7 ships no programmatic API, so the 5.x line stays until the linter supports the next major version. The type check itself runs on typescript7. | the kit plan 15.6 |
 | typescript-eslint | 8.74.0 | tool | oltrem-mail | ESLint's TypeScript parser and recommended rules. | the kit plan 15.6 |
+| typescript7 | npm:typescript@7.0.2 | tool | oltrem-mail | TypeScript 7 (the native compiler) under a second name, so it sits beside the 5.x library. Each module's typecheck script runs it by path (node ../../node_modules/typescript7/bin/tsc), never the tsc on the path: the same files and options, 0 errors, about 4.7 times faster. | the owner's yes of 2026-12-11 |
 | vitest | 4.1.12 | tool | @oltrem/campaigns, @oltrem/email, @oltrem/mail, oltrem-mail | The test runner for packages and modules; the Workers pool plugs into it. | the kit plan 15.6 |
 | zod | 4.6.7 | runtime | @oltrem/campaigns, @oltrem/email, @oltrem/mail | Validates the body or query of every email and campaigns route, as the kit's other modules do (the Mini build, a few kilobytes). | the kit plan 5.3 |
