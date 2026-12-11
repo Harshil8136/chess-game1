@@ -149,3 +149,4 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1866 | The room's day; CRM, Contacts | The guest on the booking; a contact with a task due then |
 | P1867 | The link again; then the cancel link, Cancel | The time is gone, then free again |
 | P1868 | Make a new link; untick Take bookings | Old link closed; new one closed when off |
+| P1869 | Email tabs; Connect, an app | Compose, Drafts, Sent, Delivery log, Settings; a centred pop-up |
