@@ -127,3 +127,6 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1734 | A file over 20 MB, Save to Google Drive | "Over 20 MB", nothing sent; a folder or view-only file has no button |
 | P1735 | Apps, Analytics, Search Console, Continue with Google | Allow, then pick your website; no key box anywhere |
 | P1736 | Reports, Website, Search Console | "Clicks from Google", "Shown in Google", searches; never "Visitors" |
+| P1910 | Tasks, Board; Move to on a card; Done | The card moves between columns |
+| P1911 | Tasks, Calendar; Next month | Tasks on their due days; a list by day on a phone |
+| P1912 | A task: add and tick a step; a weekly task, mark done | Steps count; next one a week on |
