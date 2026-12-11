@@ -207,3 +207,4 @@ The later records of 25 November, and those since:
 | [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |
 | [The risks gate](2026-12-10-risks-gate.md) | 25 patterns of AI-written code refused before a push; three new safety tests |
 | [Room guard](2026-12-11-room-guard-and-collator.md) | old rows to the bucket from 70% of the size limit; AI door's first call 5 ms lighter |
+| [Mail refresh: inbox placement and Inbox health](2026-12-11-inbox-placement-and-health.md) | campaigns untracked by default, Feedback-ID, more signs, 0.1% pause, Inbox health page, email AI actions |

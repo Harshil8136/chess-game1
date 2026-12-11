@@ -40,6 +40,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
+| `1026_campaigns_tracking.sql` | `@oltrem/campaigns` |
 
 | This client's migration |
 |---|

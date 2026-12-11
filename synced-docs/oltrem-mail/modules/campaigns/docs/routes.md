@@ -24,7 +24,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `GET :id/sample?blank=`, `GET /template` | `campaigns.read` | The sample CSV; `campaign-list-template.csv` |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
-| `POST :id/pace` (`perRun`, `dailyCap`, `hours`) | `campaigns.write` (`.send` once running) | Pace and hours |
+| `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, and opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |
@@ -47,7 +47,7 @@ All in the `email` lane.
 
 | Check | What it says |
 | --- | --- |
-| `campaigns.reputation` (every 6 h) | Warns over `PAUSE_SPAM` 0.3% or `PAUSE_BOUNCES` 5% across seven days, once 100 were sent |
+| `campaigns.reputation` (every 6 h) | Warns over `PAUSE_SPAM` 0.1% or `PAUSE_BOUNCES` 5% across seven days, once 100 were sent |
 | `campaigns.timer` | Fails when a campaign has been due over `STALLED_MS` (20 minutes) with no run at all; a campaign waiting for a named reason is not counted |
 | `campaigns.reports` | Warns when 20 or more were sent between two hours and `SILENT_MS` (30 minutes) ago with no report on any |
 
@@ -71,6 +71,7 @@ it is on. `campaigns.warmup` turns it off.
 | `1014` | `archived_at` |
 | `1015` | `field_map` |
 | `1020` | Drops `campaigns_suppressed` (widening the do-not-mail list once more); `campaigns_recipients_waiting` replaces the index by state |
+| `1026` | `tracking` (0 by default: opens and clicks are not tracked unless the campaign says so) |
 
 Figures read `email_messages` by message key. Pages read the counters kept on the campaign;
 providers' reports are read for the people sent to and kept in `tally` a minute while running, ten

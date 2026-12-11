@@ -26,7 +26,7 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | Files | Kept by the email module: everyone's, or each person's (an address in the file name, or the list's `file`, `files`, `attachment`, `attachments` or `archivo` column, split by `;`). Over 10 MB, up to 95 MB, goes as a 30-day link. With per-person files, someone without one is skipped and counted first. Sent one email a call through Brevo or Resend; another provider waits and says so. Only a draft takes or loses files |
 | A test | To the signed-in person, as the first person gets it, subject `[Test]` |
 | Approval | Over `campaigns.approval_over` (1,000; 0 for none) it is asked for, with an alert; another approver says yes (it starts) or no with a note. A change withdraws the ask. When nobody else may approve (up to `PEOPLE_CHECKED` 50 others checked; the Vendor not counted), an Owner or the Vendor with `campaigns.approve` approves alone: **Send it**, `approvedAlone: true`, audited |
-| Pace | Messages a run (1 to 1,000), a daily cap, and sending hours and days in the client's `timeZone` (overnight when the end is before the start); empty uses the settings; changeable while running |
+| Pace | Messages a run (1 to 1,000), a daily cap, and sending hours and days in the client's `timeZone` (overnight when the end is before the start); empty uses the settings; **Track opens and clicks**, off by default (2026-12-11: untracked mail reads as a letter; a provider that always tracks still does); changeable while running |
 | Start | Now, or in 1, 3 or 24 hours (90 days by API). It needs a subject, message, people, filled fields, the footer setting and a passing sender; what is missing is named. Unsubscribe links point at the portal's address then. **Back to draft to change it** undoes a later start before anyone is sent to |
 
 ## Sending it
@@ -42,7 +42,7 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | **Run now** | `campaigns.run`: the next run at once, within every limit (`POST /campaigns/:id/run`, audited `campaigns.run-now`); a later start starts now. A run holds the campaign four minutes (`held_until`), so pressed mid-run it sends nothing and says so |
 | Run log | The newest 20 runs, waits and failures (`run_log`) with who pressed Run now; the page shows eight, refreshed every 10 s. Each run keeps the provider's answers for the unsent (`answers`: words, count, fix), the top five shown |
 | A run that fails | Caught for that campaign alone: its page and the audit log (`campaigns.run-failed`) say why, with a warning; the next run settles from the claim. Three in a row pause it, critical |
-| The sender's name | Every half hour after 200 sent, the latest 1,000 reports are read: over 0.3% spam or 5% hard bounces pauses it with a critical alert (`campaigns.protect`), not read again for a day |
+| The sender's name | Every half hour after 200 sent, the latest 1,000 reports are read: over 0.1% spam or 5% hard bounces pauses it with a critical alert (`campaigns.protect`), not read again for a day |
 | Sent | Once nobody waits: marked sent, figures audited, and the starter (the asker, when approved) emailed once with `campaigns.summary` |
 | Tidying | **Delete blank drafts** (`POST /campaigns/remove-blank`); finished ones archived singly or with **Archive finished**, under the **Archived** chip, back with **Take out of the archive**; nothing archived is deleted |
 

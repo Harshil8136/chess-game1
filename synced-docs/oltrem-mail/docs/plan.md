@@ -131,7 +131,7 @@ year at 50 a day); R2 holds about 130,000 messages of 75 KB in 10 GB; retention 
 2. Separate addresses for separate jobs: `news.` for campaigns, so complaints never touch password
    links.
 3. A slow start: a new domain's campaigns warm up in small daily steps (`campaigns.warmup`).
-4. Self-pause at 0.3% complaints or 5% bounces, fed by
+4. Self-pause at 0.1% complaints (Gmail's target; it blocks at 0.3%) or 5% bounces, fed by
    [delivery reports](setup.md#3-delivery-reports-registered-by-themselves).
 5. One-tap unsubscribe and a postal address in every bulk mail.
 6. A placement test to the person's own Gmail and Outlook; Gmail's tabs in

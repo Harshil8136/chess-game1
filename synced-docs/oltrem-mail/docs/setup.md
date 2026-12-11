@@ -84,7 +84,7 @@ Sending uses the structured `env.EMAIL.send({ to, from, subject, html, text, hea
 
 ## 3. Delivery reports, registered by themselves
 
-The Sent timeline, the do-not-mail list and the bulk self-pause (0.3% complaints, 5% bounces) need
+The Sent timeline, the do-not-mail list and the bulk self-pause (0.1% complaints, 5% bounces) need
 the provider's reports, so once a domain checks out the portal registers its address for
 delivered, bounced, complained and opened:
 
@@ -194,14 +194,22 @@ how that reader treated the sender before. The portal keeps marketing signs off 
 | A campaign that reads as an advert | Sent as a plain letter; its preview names each sign (an offer in the subject, capitals, rows of !, many links, a design, a newsletter From name) and points a few recipients to Compose |
 | An everyday email that reads as an offer | Write asks once, naming each sign and any link that goes nowhere (`#`, yourwebsite.com) |
 | One address for campaigns and everyday mail | The campaign page warns: Gmail learns the address as Promotions |
+| Campaign tracking | Off by default since 2026-12-11: a campaign asks the provider not to track unless its own **Track opens and clicks** switch (Pace) is on; Resend still follows the domain's switch |
+| Short links, mostly-picture emails, a fake `Re:` or `Fwd:` subject, a subject over 90 characters | Named as signs on Write (short links, pictures) and on the campaign preview (all four) |
+| A link whose words show one site and go to another | Write says it on its own: filters read it as phishing |
+| Complaints | A campaign pauses itself above 0.1% spam reports, Gmail's target (it blocks above 0.3%) |
+| Postmaster data | Every bulk message carries `Feedback-ID: <campaign>:bulk:oltrem`, so Gmail Postmaster Tools shows the spam rate per campaign |
+| A footer without a postal address | A campaign does not start until the footer has a number (street or postal code), which CAN-SPAM and CASL ask for |
 
 The client's own part: everyday mail through a provider that does not track (Resend, Postmark,
 Mailgun); campaigns from their own subdomain (`news.example.com`); everyday mail written as a
-letter from a person's name with a read reply address; DMARC to `p=quarantine` once reports pass;
+letter from a person's name with a read reply address; DMARC to `p=quarantine` once reports pass; Gmail Postmaster Tools and Yahoo's Sender Hub (both free) to watch the domain;
 a few customers replying or moving one email to Primary. The owner's tests of 2026-11-12 and
 2026-11-15 landed in Promotions for their content, not their sending
 ([cause](../archive/records/2026-11-12-promotions-tab-cause.md),
 [campaigns as letters](../archive/records/2026-11-15-campaigns-as-letters.md)).
+
+The **Inbox health** page (`/email/health`, Email's Tools) answers "will our email land in the inbox?" in one place: each domain's stored checks with their fixes, the last 7 days' bounce and complaint rates against Gmail's lines, whether every service tracks, a link to the Primary-tab steps, and the free Postmaster tools.
 
 ### 6.1 The portal's own notices: Updates, and the one sure way to Primary
 

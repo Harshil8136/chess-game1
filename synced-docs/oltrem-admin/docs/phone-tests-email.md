@@ -34,3 +34,13 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 | # | Open | You should see |
 |---|---|---|
 | P1197 | Email: Compose a message, then Templates, then Campaigns' lists | Ready to send opens its details as before; the template form, sender and list cards keep a plain card edge |
+
+From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1840 | Email, Inbox health (under Usage and limits) | A band at the top (Ready for the main inbox, Needs attention or Not ready), each domain's checks with a fix, the last 7 days' bounces and spam reports, tracking, and the free watch tools |
+| P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
+| P1842 | A sent campaign with tracking off | Delivered says "opens and clicks not tracked"; no Clicked figure |
+| P1843 | Settings for campaigns: a footer without a number, then start a campaign | It does not start and asks for a postal address in the footer |
+| P1844 | Compose: an email whose link words show one site (www.example.com) but go to another | Send asks once: the link shows one site and goes to another |
