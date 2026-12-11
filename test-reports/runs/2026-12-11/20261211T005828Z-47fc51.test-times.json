@@ -1,0 +1,282 @@
+{
+  "run": "20261211T005828Z-47fc51",
+  "startedAt": "2026-12-11T00:58:38.872Z",
+  "repos": [
+    {
+      "name": "cf-admin",
+      "commit": "151f4c9982a4e40a842efb0f910a11029ed71857",
+      "ledger": {
+        "rounds": 5,
+        "suiteSeconds": 400,
+        "files": [
+          {
+            "file": "test/jobs-budget.test.ts",
+            "ms": 14645
+          },
+          {
+            "file": "test/cron-control-gate.test.ts",
+            "ms": 7127
+          },
+          {
+            "file": "test/overview.test.ts",
+            "ms": 4131
+          },
+          {
+            "file": "test/analytics-round2.test.ts",
+            "ms": 4089
+          },
+          {
+            "file": "test/ai-inference.test.ts",
+            "ms": 3338
+          },
+          {
+            "file": "test/system-health-checks.test.ts",
+            "ms": 3176
+          },
+          {
+            "file": "test/indexnow.test.ts",
+            "ms": 3023
+          },
+          {
+            "file": "test/analytics.test.ts",
+            "ms": 2620
+          },
+          {
+            "file": "test/pipeline-session.test.ts",
+            "ms": 2023
+          },
+          {
+            "file": "test/content-studio.test.ts",
+            "ms": 2012
+          }
+        ],
+        "tests": [
+          {
+            "test": "test/cron-control-gate.test.ts › control gate in runJob never sheds an essential job, whatever the usage reading says",
+            "ms": 7040
+          },
+          {
+            "test": "test/jobs-budget.test.ts › scheduled job D1 budgets cf-access-reconcile stays inside its declared budget on an idle tick",
+            "ms": 7031
+          },
+          {
+            "test": "test/jobs-budget.test.ts › scheduled job D1 budgets asset-cleanup stays inside its declared budget on an idle tick",
+            "ms": 7025
+          },
+          {
+            "test": "test/analytics-round2.test.ts › GET /api/analytics/{part}, round 2 reads again, without Refresh now, only a kept copy in which a source did not answer",
+            "ms": 4021
+          },
+          {
+            "test": "test/overview.test.ts › GET /api/dashboard/overview gives the Owner every section, and a failing table costs only its own",
+            "ms": 4011
+          },
+          {
+            "test": "test/analytics.test.ts › GET /api/analytics/{part} shows a copy older than ten minutes at once, marked stale, and keeps only a whole new copy read behind it",
+            "ms": 2529
+          },
+          {
+            "test": "test/indexnow.test.ts › IndexNow Engine Resilience broadcastIndexNow with Multi-Endpoint Failover & Dirty-Checking records clean FAIL telemetry when all endpoints return 429 and engages circuit breaker",
+            "ms": 2004
+          },
+          {
+            "test": "test/system-health-checks.test.ts › running checks asks a slow database once more, and reports the second answer",
+            "ms": 1553
+          },
+          {
+            "test": "test/posthog.test.ts › asking PostHog asks once more after a 5xx, and hands a long wait back to the page",
+            "ms": 1504
+          },
+          {
+            "test": "test/system-health-checks.test.ts › security, jobs and Workers reads the jobs' last runs and failures from Analytics Engine and names a job that failed twice",
+            "ms": 1381
+          }
+        ]
+      }
+    },
+    {
+      "name": "cf-astro",
+      "commit": "ee1502e97350bfb82eb0063e3d6c663b7b671938",
+      "ledger": {
+        "rounds": 5,
+        "suiteSeconds": 9,
+        "files": [
+          {
+            "file": "test/revalidate-cache.test.ts",
+            "ms": 499
+          },
+          {
+            "file": "test/heartbeat.test.ts",
+            "ms": 484
+          },
+          {
+            "file": "test/runtime-config-client.test.ts",
+            "ms": 361
+          },
+          {
+            "file": "test/feed-cache.test.ts",
+            "ms": 204
+          },
+          {
+            "file": "test/endpoints.test.ts",
+            "ms": 147
+          },
+          {
+            "file": "test/booking-outbox.test.ts",
+            "ms": 121
+          },
+          {
+            "file": "test/llms-txt.test.ts",
+            "ms": 121
+          },
+          {
+            "file": "test/blog-seo-audit.test.ts",
+            "ms": 104
+          },
+          {
+            "file": "test/observability.test.ts",
+            "ms": 94
+          },
+          {
+            "file": "test/binding-only-secrets.test.ts",
+            "ms": 76
+          }
+        ],
+        "tests": [
+          {
+            "test": "test/revalidate-cache.test.ts › POST /api/revalidate — KV lifetimes and purges writes cms:<key> for 24 hours",
+            "ms": 480
+          },
+          {
+            "test": "test/heartbeat.test.ts › GET /api/health/?probe=heartbeat answers the verdict, the audits and the problems, and records the run",
+            "ms": 406
+          },
+          {
+            "test": "test/runtime-config-client.test.ts › Sentry ignore list defaults drops the Instagram in-app browser autofill error (CF-ASTRO-D) and matches the server list",
+            "ms": 307
+          },
+          {
+            "test": "test/feed-cache.test.ts › the sitemaps keep only a sitemap built from healthy reads sitemap-es.xml is served but not kept when the zone read failed, and kept when it did not",
+            "ms": 109
+          },
+          {
+            "test": "test/booking-outbox.test.ts › drainBookingOutbox stops on its time budget rather than blowing the CPU limit",
+            "ms": 101
+          },
+          {
+            "test": "test/llms-txt.test.ts › the /llms.txt route serves the hand-written summary with the articles, as plain text, and keeps it",
+            "ms": 94
+          },
+          {
+            "test": "test/blog-seo-audit.test.ts › edge-cache purge uses the served Cache-Tag purges the encoded tag, and pings IndexNow with canonical URLs only",
+            "ms": 76
+          },
+          {
+            "test": "test/endpoints.test.ts › POST /api/booking permits a missing Origin in dev mode and proceeds to validation (400)",
+            "ms": 60
+          },
+          {
+            "test": "test/feed-cache.test.ts › serveCachedFeed builds on a miss, keeps the answer for the TTL, and serves the next hit from KV",
+            "ms": 52
+          },
+          {
+            "test": "test/rate-limit-memo.test.ts › checkRateLimit (Memoization & Fallback) returns null (allowed) using local fallback when no binding or KV exists",
+            "ms": 51
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "7136e28af07b235ed992faa410526822eb757145",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 708,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 25188
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 23758
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 16594
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 16408
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 16356
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6989
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6611
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 6439
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 5618
+          },
+          {
+            "file": "packages/cli/test/new-client.test.ts",
+            "ms": 4279
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 11260
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8283
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8142
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 6464
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 5782
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4210
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4209
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 4129
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4089
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+            "ms": 4061
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 [
   {
+    "run": "20261211T005828Z-47fc51",
+    "startedAt": "2026-12-11T00:58:38.872Z",
+    "verdict": "fail",
+    "seconds": 11006,
+    "repos": [
+      "cf-admin",
+      "cf-astro",
+      "oltrem-admin"
+    ],
+    "path": "runs/2026-12-11/20261211T005828Z-47fc51.md"
+  },
+  {
     "run": "20261210T065630Z-605bf1",
     "startedAt": "2026-12-10T06:56:40.844Z",
     "verdict": "fail",
