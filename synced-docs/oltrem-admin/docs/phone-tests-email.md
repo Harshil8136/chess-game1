@@ -49,10 +49,11 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1845 | Email, Sent: open an email | Its steps with times, the reason and What to do; a problem shows Send again |
+| P1845 | Email, Sent: open an email | Its steps, the reason and What to do |
 | P1846 | Inbox: tap Unread, then Starred, then a label chip | The list narrows each time; All brings everything back |
 | P1847 | A sent campaign: People | Chips by result (Delivered, Bounced...); each lists who |
-| P1848 | A list: Add contacts, paste addresses, Check first | Counts of new, known, do-not-mail and invalid, then Add them |
+| P1848 | A list: Add contacts, Check first | The counts, then Add them |
 | P1849 | Email, Sent: open a bounced email | Whether it bounced for good, for now, or was blocked |
-| P1850 | Inbox: reply with Remind me if no reply, 1 day | With no answer it comes back next day, marked No answer yet |
+| P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, it is back next day: No answer yet |
 | P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |
+| P1916 | Email, Settings: Continue with Google | Google's sign-in opens |
