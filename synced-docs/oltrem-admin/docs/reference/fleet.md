@@ -58,7 +58,8 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    login's team adds `note:<team>:<host>` (its workers.dev address if it has no other), where the
    relay sends its notes (none for a team two portals share). No relay
    is only said; a relay in two accounts links nothing and turns the build red.
-9. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
+9. **Links the brand CDN** alike: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
+10. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
    per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error
    lines on a failed deploy. Red when any portal failed or was held, a door or Vendor could not be
    set, or none was found. A failed update is a `failure` row in the portal's Deployments. With the

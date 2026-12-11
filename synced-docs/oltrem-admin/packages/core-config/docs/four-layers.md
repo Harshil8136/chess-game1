@@ -95,6 +95,7 @@ through it.
 |---|---|---|
 | `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number` with `min`, `max`, `unit`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it; read from D1 |
 | `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals (`ai: 'ask'`, as do the parts routes) |
+| `POST /api/settings/brand/apply`, `GET .../brand/selections` | `settings.manage`, the Vendor only | `{ scope: portal\|oltrem\|all, conceptId?, autoTheme?, reset? }`, signed with `settings.brand_key`, sent to the brand CDN, audited `brand.apply`; or the list of choices |
 
 `editableBy` is read against the caller's `standing` from the session: the Vendor changes every
 live setting, an Owner `owner` and `admin` ones, others with `settings.manage` the `admin` ones.
@@ -106,8 +107,9 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.portal_mark` (`MARK_SETTING`) | The tile: empty for initials, `icon:<name>`, or `picture:<file>` under `ui/mark/` in the bucket |
 | `settings.portal_tagline` (`TAGLINE_SETTING`) | The line under the name, 40 characters; empty, "Admin portal" |
 | `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines, pinned under Home by the pin beside a page's title |
+| `settings.brand_cdn`, `settings.brand_key` | The brand CDN's address (empty: off) and the key that signs a change, never shown; Vendor only ([packages/brand](../../brand/README.md)) |
 
-All five are Owner-editable, immediate, and read from memory with the parts on every request.
+The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 
 The region (`region.ts`), on Company, `admin`: `settings.currency` `CAD`, `.country` `CA`,
 `.time_zone` `America/Toronto`, `.locale` `en-CA`. `regionOf`,

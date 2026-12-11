@@ -210,3 +210,4 @@ The later records of 25 November, and those since:
 | [Mail refresh: inbox placement and Inbox health](2026-12-11-inbox-placement-and-health.md) | campaigns untracked by default, Feedback-ID, more signs, 0.1% pause, Inbox health page, email AI actions |
 | [Servers and Claude sessions](2026-12-11-servers-and-claude-sessions.md) | any Linux server by an agent that calls out; watched services; Claude Code sessions; no paid key |
 | [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |
+| [Brand system](2026-12-11-brand-system.md) | logo CDN, Branding page, colours follow the logo; P1860-P1864 |

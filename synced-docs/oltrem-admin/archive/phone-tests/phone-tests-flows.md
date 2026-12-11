@@ -9,7 +9,7 @@ sources: [docs/phone-tests-flows.md, which held these lines until 2026-12-03]
 # Phone tests owed: the flows fixed on 15 November: owed before 2026-11-22
 
 > **In plain words.** The phone tests of changes made before 2026-11-22, moved here from
-> [the living list](../../docs/phone-tests-flows.md) on 2026-12-03 and 2026-12-10 to give the documents room. They still run
+> [the living list](../../docs/phone-tests-flows.md) on 2026-12-03, 2026-12-10 and 2026-12-11 to give the documents room. They still run
 > the same way; a line that passes or fails is noted in the living list.
 
 ### Every form
@@ -194,3 +194,53 @@ From [record](../records/2026-11-22-calm-and-modern.md):
 | P338 | System status | Its figures as plain numbers in a row (16 Checks, 14 OK…), no boxes; a state a dot and a word |
 | P339 | Email settings, Integrations, then Addresses | Find from a domain and Connect sit under the tabs; switching tabs never moves the title or the tabs |
 | P340 | Audit log | Each row's Done is a green dot and the word; the marked tab is underlined with no box behind it |
+
+### Starting setup and imports, 22 November
+
+From [record](../records/2026-11-22-starting-setup-and-imports.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P341 | As the Owner of a new portal, Home | Get started's first step is Set up for your business; it opens the page (on a portal whose modules were saved before, the step is already ticked) |
+| P342 | Set up for your business; tap Shop, then Office | The kinds in one sideways row; each tap shows in words the modules it switches off, the roles and the list it makes |
+| P343 | Pick a kind, Set up the portal for this | "The portal is set up for your business"; switched-off modules shown; Admin above Member; the starter list in Records; Next steps offer Add your locations |
+| P344 | Customers, Import from a spreadsheet; choose a CSV file with Email and Name columns | How many customers were added and how many skipped as customers already; nobody gets an email |
+| P345 | Users, Invite people; empty box, choose a CSV of addresses, Send | "N addresses found" fill the box, nobody invited yet |
+| P346 | Admin, Settings, Features, Reports, switch on Monday summary | The switch stays on after the page reloads |
+| P347 | Your inbox on the Monday after, from 01:00 UTC, on a portal with work done in the last two weeks | "Last week at" the company: the work done last week against the week before, and how to switch it off |
+
+### Five groups and plain names, 22 November
+
+The rows above this section use the names of their day: Records is now Lists, Modules Features,
+Bulk mail Campaigns, Analytics Reports, System status Status, Connect apps Apps, and
+Integrations (the email keys) Email services, under Admin, Integrations.
+
+From [record](../records/2026-11-22-five-groups-and-names.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P354 | The sidebar | Home, then Customers, Work, Team, Email and Admin, Admin last; each group in its own colour |
+| P356 | Admin, System | Five tabs: Status, Alerts, Backups, Deployments, Audit log |
+| P357 | Admin, Settings | Three tabs: Settings, Features, Set up for your business; Features lists the modules under the five groups |
+| P358 | An old bookmark (/records, /settings/parts, /providers) | Each opens, under its new name: Lists, Features, Email services |
+
+From [record](../records/2026-11-22-calm-and-modern.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P359 | Forms (or Users and access, Roles) on the phone, dark, with your Aurora look | No darker strip behind the title; Create form is a compact button beside the title, nothing past an edge |
+| P360 | Look, Aurora, then any page | The background is a faint glow, no patches or blotches behind the content |
+
+### Each section's own Settings tab, 22 November
+
+From [record](../records/2026-11-22-section-settings.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P361 | Admin, Settings, Settings | Name and icon, Colours for everyone, then Each section's settings: a row per section with how many settings it holds; no currencies, no trash days |
+| P362 | Customers, Sales | Three tabs: Quotes, Invoices, Settings; Settings holds both currencies and One currency for all |
+| P363 | Work, Files, Settings tab: change Time in the trash, Save | "Saved", and you stay on Files' Settings tab |
+| P364 | Email, Settings | The sending settings, then Set up: Setup, Addresses, Mail setup, Forwarding; no Email settings row in the sidebar |
+| P366 | Users and access, Settings | The two job switches at the top, then Set up: Access reviews, Vendor access; opening one keeps Settings marked |
+| P367 | Your name at the foot of the sidebar, My access | Your own page, no Users and access tabs; as an Owner, no Ask for access |
+| P368 | Users and access, Groups, a group; Users, someone with a role at a location | The group's page is titled with its name; the role reads "Role at Location"; a grant without an end reads "No end date" |

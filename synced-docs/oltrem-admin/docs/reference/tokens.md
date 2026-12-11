@@ -12,274 +12,284 @@ sources: [config/tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 3 active, 23 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 3 active, 24 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
 planned; Cloudflare, the client's Cloudflare Access application. Source: plan section 6.
 
-- **May do:** none: `worker` when Access stands on the Worker, else a hostname application's audience tag, kept as a secret so it never appears in a file
-- **Used by:** the identity core package, when it verifies the Access token on each request
-- **Stored in:** a Worker secret (wrangler secret put)
-- **Rotation:** none; it changes only if the Access application is recreated
-- **Why:** The Worker must check that a sign-in came through this client's own Access application.
+- May do: none: `worker` when Access stands on the Worker, else a hostname application's audience tag, kept as a secret so it never appears in a file
+- Used by: the identity core package, when it verifies the Access token on each request
+- Stored in: a Worker secret (wrangler secret put)
+- Rotation: none; it changes only if the Access application is recreated
+- Why: The Worker must check that a sign-in came through this client's own Access application.
 
 ## AIRTABLE_CLIENT_ID
 
 planned; Airtable, the Vendor's Airtable integration, without a client secret. Source: archive/records/2026-11-22-airtable-sign-in.md.
 
-- **May do:** none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
-- **Used by:** the connect relay (packages/relay); each portal's signed-in Airtable connections, to renew (modules/data)
-- **Stored in:** a Worker secret of the relay; the relay hands it to the portal, sealed with the connection's tokens
-- **Rotation:** changes only when the integration is made again; set the new id, and the connections signed in with the old one sign in again
-- **Why:** Airtable gives no lasting key: with this id (PKCE, no secret) each portal renews its hour-long tokens.
+- May do: none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
+- Used by: the connect relay (packages/relay); each portal's signed-in Airtable connections, to renew (modules/data)
+- Stored in: a Worker secret of the relay; the relay hands it to the portal, sealed with the connection's tokens
+- Rotation: changes only when the integration is made again; set the new id, and the connections signed in with the old one sign in again
+- Why: Airtable gives no lasting key: with this id (PKCE, no secret) each portal renews its hour-long tokens.
 
 ## BACKUP_PUBLIC_KEY
 
 planned; none: a key pair the portal makes on Backups, Download the backup key, the portal keeps the public half; the Vendor gets the private half once, as a file. Source: plan section 9.3.
 
-- **May do:** none: a public encryption key; it can encrypt a copy and nothing else
-- **Used by:** the backup module, when it encrypts the nightly export
-- **Stored in:** oltrem_meta backup_public_key, or a Worker secret (which wins)
-- **Rotation:** a new pair; keep the old private key for the copies made under it
-- **Why:** A copy in storage must be useless without the offline key.
+- May do: none: a public encryption key; it can encrypt a copy and nothing else
+- Used by: the backup module, when it encrypts the nightly export
+- Stored in: oltrem_meta backup_public_key, or a Worker secret (which wins)
+- Rotation: a new pair; keep the old private key for the copies made under it
+- Why: A copy in storage must be useless without the offline key.
+
+## BRAND_WRITE_KEY
+
+planned; none: 32 random bytes, base64url, the brand CDN Worker. Source: archive/records/2026-12-11-brand-system.md.
+
+- May do: none: signs a change of a portal's logo choice; reads need no key
+- Used by: packages/brand; settings.brand_key
+- Stored in: a Worker secret and a hidden setting
+- Rotation: set both again
+- Why: Only the Vendor changes a portal's logo.
 
 ## CLOUDFLARE_ACCOUNT_ID
 
 planned; Cloudflare, the client's own Cloudflare account. Source: plan section 14.1.
 
-- **May do:** none: an account identifier, not a credential; stored as a secret so it never appears in a public file
-- **Used by:** the client repository's deploy workflow: oltrem release on main, wrangler-action on a branch; the client repository's operations menu: oltrem operate, from main
-- **Stored in:** a GitHub repository secret in the client repository
-- **Rotation:** none; it changes only if the client moves to another account
-- **Why:** wrangler-action must know which account the deploy token belongs to.
+- May do: none: an account identifier, not a credential; stored as a secret so it never appears in a public file
+- Used by: the client repository's deploy workflow: oltrem release on main, wrangler-action on a branch; the client repository's operations menu: oltrem operate, from main
+- Stored in: a GitHub repository secret in the client repository
+- Rotation: none; it changes only if the client moves to another account
+- Why: wrangler-action must know which account the deploy token belongs to.
 
 ## CLOUDFLARE_API_TOKEN
 
 planned; Cloudflare, the client's own Cloudflare account; one token per client, made by hand in that account's dashboard. Source: plan section 9.2 and 14.1.
 
-- **May do:** Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit
-- **Used by:** as CLOUDFLARE_ACCOUNT_ID
-- **Stored in:** as CLOUDFLARE_ACCOUNT_ID
-- **Rotation:** a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
-- **Why:** GitHub Actions runs the gate and the deploy in that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
+- May do: Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit
+- Used by: as CLOUDFLARE_ACCOUNT_ID
+- Stored in: as CLOUDFLARE_ACCOUNT_ID
+- Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
+- Why: GitHub Actions runs the gate and the deploy in that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
 
 ## DISCORD_CLIENT_ID
 
 planned; Discord, the Vendor's Discord application. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the app's public id; it asks for webhook.incoming only
-- **Used by:** the connect relay (packages/relay)
-- **Stored in:** a Worker secret of the relay
-- **Rotation:** when the app is made again
-- **Why:** Discord exchanges the sign-in code for the channel's webhook only with the application's id and secret.
+- May do: none: the app's public id; it asks for webhook.incoming only
+- Used by: the connect relay (packages/relay)
+- Stored in: a Worker secret of the relay
+- Rotation: when the app is made again
+- Why: Discord exchanges the sign-in code for the channel's webhook only with the application's id and secret.
 
 ## DISCORD_CLIENT_SECRET
 
 planned; as DISCORD_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 
-- **May do:** exchanges a sign-in code for what webhook.incoming gives, for this app only
-- **Used by:** as DISCORD_CLIENT_ID
-- **Stored in:** as DISCORD_CLIENT_ID
-- **Rotation:** make a new secret in Discord's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
-- **Why:** as DISCORD_CLIENT_ID
+- May do: exchanges a sign-in code for what webhook.incoming gives, for this app only
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: make a new secret in Discord's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Why: as DISCORD_CLIENT_ID
 
 ## GITHUB_CLIENT_ID
 
 planned; GitHub, the Vendor's GitHub OAuth app. Source: archive/records/2026-12-10-google-sign-in-bridge.md.
 
-- **May do:** none: the public id; asks for user:email
-- **Used by:** as DISCORD_CLIENT_ID
-- **Stored in:** as DISCORD_CLIENT_ID
-- **Rotation:** changes only when the app is made again
-- **Why:** Staff sign-in: GitHub gives a token for the code only to the app's id and secret.
+- May do: none: the public id; asks for user:email
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: changes only when the app is made again
+- Why: Staff sign-in: GitHub gives a token for the code only to the app's id and secret.
 
 ## GITHUB_CLIENT_SECRET
 
 planned; as GITHUB_CLIENT_ID. Source: as GITHUB_CLIENT_ID.
 
-- **May do:** none
-- **Used by:** as DISCORD_CLIENT_ID
-- **Stored in:** as DISCORD_CLIENT_ID
-- **Rotation:** a new secret in the app's settings, then set it
-- **Why:** Same as GITHUB_CLIENT_ID.
+- May do: none
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: a new secret in the app's settings, then set it
+- Why: Same as GITHUB_CLIENT_ID.
 
 ## GITHUB_PACKAGES_READ_TOKEN
 
 planned; GitHub, the vendor's GitHub account; one classic personal access token per machine that installs the kit packages; expires one year after creation. Source: plan section 15.7.
 
-- **May do:** read:packages
-- **Used by:** a developer machine, or an AI tool's cloud environment, that installs the kit packages outside GitHub Actions
-- **Stored in:** that machine's npm configuration, or that environment's own secret store; never a repository or a workflow
-- **Rotation:** make a new classic token with the one scope, replace it on the machine, delete the old one
-- **Why:** GitHub Packages accepts only a classic token outside GitHub Actions, even for reading. The doctor (phase 1) warns thirty days before expiry.
+- May do: read:packages
+- Used by: a developer machine, or an AI tool's cloud environment, that installs the kit packages outside GitHub Actions
+- Stored in: that machine's npm configuration, or that environment's own secret store; never a repository or a workflow
+- Rotation: make a new classic token with the one scope, replace it on the machine, delete the old one
+- Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading. The doctor (phase 1) warns thirty days before expiry.
 
 ## GITHUB_TOKEN
 
 provided; GitHub, the repository's own GitHub Actions run; expires at the end of each run. Owner GitHub. Source: plan section 9.2 and 15.7.
 
-- **May do:** contents: read in the verify workflow (phase 0); packages: read or packages: write in later workflows that install or publish packages
-- **Used by:** every GitHub Actions workflow in this repository and in client repositories
-- **Stored in:** nowhere: GitHub issues it for each run and expires it after
-- **Rotation:** none needed; a new token per run
-- **Why:** Using the run's own token means no stored token for checkout, package installs or publishing.
+- May do: contents: read in the verify workflow (phase 0); packages: read or packages: write in later workflows that install or publish packages
+- Used by: every GitHub Actions workflow in this repository and in client repositories
+- Stored in: nowhere: GitHub issues it for each run and expires it after
+- Rotation: none needed; a new token per run
+- Why: Using the run's own token means no stored token for checkout, package installs or publishing.
 
 ## GOOGLE_CLIENT_ID
 
 planned; Google, the Vendor's Google Cloud OAuth client (a Web application). Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the app's public id; it asks for https://www.googleapis.com/auth/drive.file only
-- **Used by:** the connect relay (packages/relay)
-- **Stored in:** a Worker secret of the relay
-- **Rotation:** when the app is made again
-- **Why:** Google exchanges the sign-in code for a one-time token (the portal makes the sheet with it) only with the client's id and secret.
+- May do: none: the app's public id; it asks for https://www.googleapis.com/auth/drive.file only
+- Used by: the connect relay (packages/relay)
+- Stored in: a Worker secret of the relay
+- Rotation: when the app is made again
+- Why: Google exchanges the sign-in code for a one-time token (the portal makes the sheet with it) only with the client's id and secret.
 
 ## GOOGLE_CLIENT_SECRET
 
 planned; as GOOGLE_CLIENT_ID. Source: as GOOGLE_CLIENT_ID.
 
-- **May do:** exchanges a sign-in code for what https://www.googleapis.com/auth/drive.file gives, for this app only
-- **Used by:** as GOOGLE_CLIENT_ID
-- **Stored in:** as GOOGLE_CLIENT_ID
-- **Rotation:** make a new secret in Google's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
-- **Why:** as GOOGLE_CLIENT_ID
+- May do: exchanges a sign-in code for what https://www.googleapis.com/auth/drive.file gives, for this app only
+- Used by: as GOOGLE_CLIENT_ID
+- Stored in: as GOOGLE_CLIENT_ID
+- Rotation: make a new secret in Google's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Why: as GOOGLE_CLIENT_ID
 
 ## KEK
 
 planned; none: generated locally, the client's Worker. Source: plan section 8.4.
 
-- **May do:** none: a random key that wraps the provider credentials stored encrypted in the database
-- **Used by:** the providers core package (envelope encryption); the connect module's one-click sign-in (its trip cookie)
-- **Stored in:** Secrets Store (KEK_STORE), else a Worker secret
-- **Rotation:** set it to <new> <old>, POST /api/providers/keys/rewrap, then <new>
-- **Why:** Provider credentials are stored encrypted; the wrapping key stays out of the database.
+- May do: none: a random key that wraps the provider credentials stored encrypted in the database
+- Used by: the providers core package (envelope encryption); the connect module's one-click sign-in (its trip cookie)
+- Stored in: Secrets Store (KEK_STORE), else a Worker secret
+- Rotation: set it to <new> <old>, POST /api/providers/keys/rewrap, then <new>
+- Why: Provider credentials are stored encrypted; the wrapping key stays out of the database.
 
 ## KIT_OPS_TOKEN
 
 planned; Cloudflare, the client's own account; account-owned, not a person's. Source: plan section 9.3.
 
-- **May do:** Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account)
-- **Used by:** the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
-- **Stored in:** a Worker secret (wrangler secret put)
-- **Rotation:** a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
-- **Why:** The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.
+- May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account)
+- Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
+- Stored in: a Worker secret (wrangler secret put)
+- Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
+- Why: The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.
 
 ## OLTREM_FLEET_GITHUB_TOKEN
 
 planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 
-- **May do:** Issues: read and write, on the kit repository only (a fine-grained token)
-- **Used by:** oltrem fleet: an issue for each portal that did not update, closed when a later run updates it
-- **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account; optional
-- **Rotation:** make a new fine-grained token with the same access, replace the build secret, delete the old one
-- **Why:** A failed update must reach someone: an issue emails the Vendor. The builder cannot write to GitHub.
+- May do: Issues: read and write, on the kit repository only (a fine-grained token)
+- Used by: oltrem fleet: an issue for each portal that did not update, closed when a later run updates it
+- Stored in: a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account; optional
+- Rotation: make a new fine-grained token with the same access, replace the build secret, delete the old one
+- Why: A failed update must reach someone: an issue emails the Vendor. The builder cannot write to GitHub.
 
 ## OLTREM_FLEET_HOOK
 
 active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fleet; created 2026-12-05. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- **May do:** none: starts one fleet build on main
-- **Used by:** oltrem fleet copies it to a portal whose Vendor turned on Start the fleet every day; that portal's job github.daily-update calls it
-- **Stored in:** a build secret of oltrem-fleet; a copy in that portal's database
-- **Rotation:** make a new hook, replace the build secret; the next run copies it
-- **Why:** Builds run only on a push; a quiet day needs a hook to start one.
+- May do: none: starts one fleet build on main
+- Used by: oltrem fleet copies it to a portal whose Vendor turned on Start the fleet every day; that portal's job github.daily-update calls it
+- Stored in: a build secret of oltrem-fleet; a copy in that portal's database
+- Rotation: make a new hook, replace the build secret; the next run copies it
+- Why: Builds run only on a push; a quiet day needs a hook to start one.
 
 ## OLTREM_FLEET_TOKEN
 
 planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- **May do:** Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' rights: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- **Used by:** oltrem fleet (the fleet build): releases and installs portals (docs/reference/fleet.md)
-- **Stored in:** a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
-- **Rotation:** a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
-- **Why:** Every push updates every portal (the owner's choice); one builder key reaches every client account. Replaces CLOUDFLARE_API_TOKEN for fleet portals.
+- May do: Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' rights: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
+- Used by: oltrem fleet (the fleet build): releases and installs portals (docs/reference/fleet.md)
+- Stored in: a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
+- Rotation: a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
+- Why: Every push updates every portal (the owner's choice); one builder key reaches every client account. Replaces CLOUDFLARE_API_TOKEN for fleet portals.
 
 ## PERSONAL_PAT
 
 active; GitHub, the vendor's GitHub account; the token that publishes the docs mirror; created 2026-10-19. Source: plan section 15.5.
 
-- **May do:** write to the public docs mirror's contents, all the job needs; the vendor confirms no wider
-- **Used by:** the mirror-docs job of .github/workflows/verify.yml, after the identifiers gate on a push to main
-- **Stored in:** an Actions secret of this repository (Settings, Secrets and variables, Actions)
-- **Rotation:** a new token with the same access, set where the mirror job uses it, old one deleted
-- **Why:** The run's own token cannot write to another repository; this existing token could, so it was reused.
+- May do: write to the public docs mirror's contents, all the job needs; the vendor confirms no wider
+- Used by: the mirror-docs job of .github/workflows/verify.yml, after the identifiers gate on a push to main
+- Stored in: an Actions secret of this repository (Settings, Secrets and variables, Actions)
+- Rotation: a new token with the same access, set where the mirror job uses it, old one deleted
+- Why: The run's own token cannot write to another repository; this existing token could, so it was reused.
 
 ## RELAY_PORTALS
 
 planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Cloudflare account. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the portals the relay may return to; per Access team, oidc:<team>:<sha256 of its secret> and note:<team>:<host> for its notes
-- **Used by:** the connect relay (packages/relay)
-- **Stored in:** a relay Worker secret, set by the fleet
-- **Rotation:** the fleet sets it again; no other step
-- **Why:** The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
+- May do: none: the portals the relay may return to; per Access team, oidc:<team>:<sha256 of its secret> and note:<team>:<host> for its notes
+- Used by: the connect relay (packages/relay)
+- Stored in: a relay Worker secret, set by the fleet
+- Rotation: the fleet sets it again; no other step
+- Why: The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
 
 ## RELAY_SEAL_KEY
 
 planned; as RELAY_PORTALS. Source: as RELAY_PORTALS.
 
-- **May do:** none: the relay's P-256 key pair; answers are sealed with it, its public half at /key
-- **Used by:** as RELAY_PORTALS
-- **Stored in:** a relay Worker secret, piped from the script so it never shows
-- **Rotation:** run the script again; sign-ins under way fail and the person presses again
-- **Why:** A trip's state is visible in addresses; without this key anyone who read it could answer it.
+- May do: none: the relay's P-256 key pair; answers are sealed with it, its public half at /key
+- Used by: as RELAY_PORTALS
+- Stored in: a relay Worker secret, piped from the script so it never shows
+- Rotation: run the script again; sign-ins under way fail and the person presses again
+- Why: A trip's state is visible in addresses; without this key anyone who read it could answer it.
 
 ## RELAY_SIGNIN_KEY
 
 active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. Source: archive/records/2026-12-10-google-sign-in-bridge.md.
 
-- **May do:** none: signs Sign in with Google id_tokens
-- **Used by:** the relay's src/oidc.ts
-- **Stored in:** a relay Worker secret, never shown
-- **Rotation:** as RELAY_SEAL_KEY
-- **Why:** Each portal's Access must be able to check that a Google sign-in came from the relay.
+- May do: none: signs Sign in with Google id_tokens
+- Used by: the relay's src/oidc.ts
+- Stored in: a relay Worker secret, never shown
+- Rotation: as RELAY_SEAL_KEY
+- Why: Each portal's Access must be able to check that a Google sign-in came from the relay.
 
 ## SESSION_KEY
 
 planned; none: generated locally, the client's Worker. Source: plan section 9.1.
 
-- **May do:** none: a random key that signs session cookies
-- **Used by:** the identity core package
-- **Stored in:** a Worker secret (wrangler secret put)
-- **Rotation:** generate a new value and set it; sessions signed with the old one end
-- **Why:** Sessions must be signed, and the key must live nowhere but the Worker.
+- May do: none: a random key that signs session cookies
+- Used by: the identity core package
+- Stored in: a Worker secret (wrangler secret put)
+- Rotation: generate a new value and set it; sessions signed with the old one end
+- Why: Sessions must be signed, and the key must live nowhere but the Worker.
 
 ## SLACK_CLIENT_ID
 
 planned; Slack, the Vendor's Slack app, distributed to any workspace. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
 
-- **May do:** none: the app's public id; it asks for incoming-webhook only
-- **Used by:** the connect relay (packages/relay)
-- **Stored in:** a Worker secret of the relay
-- **Rotation:** when the app is made again
-- **Why:** Slack exchanges the sign-in code for the channel's webhook address only with the app's id and secret, which no portal should hold.
+- May do: none: the app's public id; it asks for incoming-webhook only
+- Used by: the connect relay (packages/relay)
+- Stored in: a Worker secret of the relay
+- Rotation: when the app is made again
+- Why: Slack exchanges the sign-in code for the channel's webhook address only with the app's id and secret, which no portal should hold.
 
 ## SLACK_CLIENT_SECRET
 
 planned; as SLACK_CLIENT_ID. Source: as SLACK_CLIENT_ID.
 
-- **May do:** exchanges a sign-in code for what incoming-webhook gives, for this app only
-- **Used by:** as SLACK_CLIENT_ID
-- **Stored in:** as SLACK_CLIENT_ID
-- **Rotation:** make a new secret in Slack's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
-- **Why:** as SLACK_CLIENT_ID
+- May do: exchanges a sign-in code for what incoming-webhook gives, for this app only
+- Used by: as SLACK_CLIENT_ID
+- Stored in: as SLACK_CLIENT_ID
+- Rotation: make a new secret in Slack's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Why: as SLACK_CLIENT_ID
 
 ## SUPABASE_CLIENT_ID
 
 planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth Apps). Source: archive/records/2026-11-22-supabase-one-click.md.
 
-- **May do:** none: the app's public id; the app is registered with projects:read and secrets:read only
-- **Used by:** as SLACK_CLIENT_ID
-- **Stored in:** as SLACK_CLIENT_ID
-- **Rotation:** when the app is made again
-- **Why:** Supabase gives a one-time Management API token (to read the picked project's key) only for the app's id and secret.
+- May do: none: the app's public id; the app is registered with projects:read and secrets:read only
+- Used by: as SLACK_CLIENT_ID
+- Stored in: as SLACK_CLIENT_ID
+- Rotation: when the app is made again
+- Why: Supabase gives a one-time Management API token (to read the picked project's key) only for the app's id and secret.
 
 ## SUPABASE_CLIENT_SECRET
 
 planned; as SUPABASE_CLIENT_ID. Source: as SUPABASE_CLIENT_ID.
 
-- **May do:** exchanges a sign-in code for what projects:read and secrets:read give, for this app only
-- **Used by:** as SLACK_CLIENT_ID
-- **Stored in:** as SLACK_CLIENT_ID
-- **Rotation:** a new secret in the Supabase app, set on the relay; yearly or if exposed
-- **Why:** as SUPABASE_CLIENT_ID
+- May do: exchanges a sign-in code for what projects:read and secrets:read give, for this app only
+- Used by: as SLACK_CLIENT_ID
+- Stored in: as SLACK_CLIENT_ID
+- Rotation: a new secret in the Supabase app, set on the relay; yearly or if exposed
+- Why: as SUPABASE_CLIENT_ID
