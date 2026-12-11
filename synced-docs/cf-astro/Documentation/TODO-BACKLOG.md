@@ -6,6 +6,19 @@
 > 2026-05-29 (moved here from the repository root on 2026-09-15); their open items are leads,
 > not facts, except where a 2026-10-17 note says otherwise.
 
+## 0g. 🧱 Build guard after cf-admin's 500 (2026-12-11)
+
+> cf-admin's pages with scripts answered 500 on 2026-12-11. The cause was
+> `@astrojs/vite-plugin-astro` 0.1.5 (cf-admin `MAINTENANCE.md` DA-9). This site's lockfile
+> still held 0.1.4, and its live Worker logged no such error, read through Cloudflare's API
+> connector. Its server-rendered pages use the same bundled scripts (`BaseLayout.astro`,
+> `Contact.astro`), so the next dependency update would have broken them too.
+
+- [x] `package.json` `overrides` pins `@astrojs/vite-plugin-astro` to 0.1.4.
+- [x] `npm run build` runs `scripts/check-page-scripts.mjs` after `astro build`. The build fails
+      when a page script is missing from the manifest (`test/page-scripts-manifest.test.ts`).
+- [ ] Lift the pin when a later plugin release passes that check.
+
 ## 0f. ⚡ Database waits, found in the speed pass (2026-11-13)
 
 > Found while cutting database round trips
