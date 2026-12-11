@@ -61,7 +61,7 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `job.limits` | `jobs.manage` | `<job>:<memory>:<cpus>:<timeout>:<max_wait>:<retry>` or `<job>:reset` | none | no | Limits for its next run, kept as an override beside the repository's manifest |
 | `job.schedule` | `jobs.manage` | `<job>:<pattern>` or `<job>:repo` | none | no | A schedule from the fixed patterns (never more often than every 5 minutes), kept as a timer drop-in |
 | `tests.token` | `jobs.manage` | `<NAME>:<stage id>` | none | yes | Keep a GitHub token for the code tests, encrypted with the host key as the job's credential `GH_<NAME>`; write-only like `app.secret` (the value is in the request body only, and must be a GitHub token); only the name and last 4 characters are kept |
-| `jobs.secret` | `jobs.manage` | `<job>:<NAME>:<stage id>` | none | yes | Keep a key for a server job (an Oltrem API key, a Claude Code token), encrypted with the host key as the job's credential `job-<job>.<NAME>`; `<NAME>` must be one the job's manifest lists in `secrets` (never `GH_*`, and never the code tests, which keep `tests.token`); write-only like `tests.token` (the value, 8 to 4096 printable characters with no space, is in the request body only); only the name and last 4 characters are kept. When every key the manifest lists exists and the job is neither paused nor blocked, its timer is switched on |
+| `jobs.secret` | `jobs.manage` | `<job>:<NAME>:<stage id>`, or `*:<NAME>:<stage id>` for every job that lists `<NAME>` | none | yes | Keep a key for a server job (an Oltrem API key, a Claude Code token), encrypted with the host key as the job's credential `job-<job>.<NAME>`; `<NAME>` must be one the job's manifest lists in `secrets` (never `GH_*`, and never the code tests, which keep `tests.token`); write-only like `tests.token` (the value, 8 to 4096 printable characters with no space, is in the request body only); only the name and last 4 characters are kept. When every key the manifest lists exists and the job is neither paused nor blocked, its timer is switched on |
 | `tests.untoken` | `jobs.manage` | `<NAME>` | the name | no | Delete a code tests GitHub token |
 | `tests.plan` | `jobs.manage` | `none` or repository ids joined by `:` | none | no | Which catalog repositories the code tests test, from the next run |
 | `claude.start` | `terminal.admin` | none | none | yes | Start Claude on the server as `vps-admin` and keep it on: enabled, so back after a reboot or a crash, and restarted fresh every 7 days (pressed while it runs, it starts again fresh); Owner or Vendor support only, and counted with the admin terminal's hourly limit (private: `features/CLAUDE.md`) |
@@ -245,6 +245,14 @@ and the date into `/etc/vps/jobs/keys/<job>.json`. If every key the manifest lis
 and the job is neither paused nor blocked, it switches the job's timer on (what `66-jobs enable`
 does for one job) and says so in its result line; otherwise the timer stays off and the line
 names what is missing.
+
+With the job part `*` (`*:<NAME>:<stage id>`, the Jobs page's default when another job lists the
+same name) one paste goes to every job whose manifest lists `<NAME>`. The agent accepts `*` only if
+at least one valid manifest lists the name (else `bad_target`, before anything is staged). Root
+reads the stage once and deletes it (also on a refusal), checks the value, then for each such job
+in name order encrypts, updates its keys file and applies the same enable rule, printing one line
+per job (last 4 only). It exits 0 if every job succeeded and 1 if any encryption or timer start
+failed; the code tests are never included. The action id is unchanged, so the audit verb is too.
 
 ## Installing an update (`app.release`, 2026-11-07)
 

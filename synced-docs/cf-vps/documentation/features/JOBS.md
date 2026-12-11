@@ -105,7 +105,7 @@ exception to `job-secret.mjs` is `restore_test`'s lab key, which `scripts/setup/
 makes on the server so that no person ever sees it ([RESTORE-TESTS](RESTORE-TESTS.md#the-lab-key)),
 the code tests' GitHub keys, which the console's Code tests page adds (`tests.token`, see
 [ACTIONS](ACTIONS.md)), and, since 2026-12-11, any key a job's manifest lists in `secrets`, which
-the Jobs page's Set key adds (`jobs.secret`, see [ACTIONS](ACTIONS.md)).
+the Jobs page's Set key adds (`jobs.secret`, see [ACTIONS](ACTIONS.md)), on one job or on every job that lists the name in one press.
 
 **A job's console settings** (since 2026-12-05) are the JSON files in
 `/etc/vps/jobs/<name>.config/` (root-owned, readable by the agent): the runner hands them to the
