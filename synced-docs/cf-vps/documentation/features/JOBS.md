@@ -103,8 +103,9 @@ at a prompt, never echoed, never on a command line). `vps-job@<name>.service` im
 (`--env=NAME`), so no value ever appears in a command line, a log or a run record. The one
 exception to `job-secret.mjs` is `restore_test`'s lab key, which `scripts/setup/lab-key.mjs`
 makes on the server so that no person ever sees it ([RESTORE-TESTS](RESTORE-TESTS.md#the-lab-key)),
-and the code tests' GitHub keys, which the console's Code tests page adds (`tests.token`, see
-[ACTIONS](ACTIONS.md)).
+the code tests' GitHub keys, which the console's Code tests page adds (`tests.token`, see
+[ACTIONS](ACTIONS.md)), and, since 2026-12-11, any key a job's manifest lists in `secrets`, which
+the Jobs page's Set key adds (`jobs.secret`, see [ACTIONS](ACTIONS.md)).
 
 **A job's console settings** (since 2026-12-05) are the JSON files in
 `/etc/vps/jobs/<name>.config/` (root-owned, readable by the agent): the runner hands them to the

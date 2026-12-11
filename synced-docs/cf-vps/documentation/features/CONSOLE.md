@@ -200,6 +200,13 @@ Every page has the same three layers (see the design system, `documentation/refe
   busy rule read live (the last minutes of processor use against the mark, memory, pressure,
   slots). Opening a job or a run shows a sheet; a run shows its timing, steps, the secrets it
   was given (names) and its output, live while it runs.
+- A job whose manifest lists `secrets` (the six sales jobs) has a **Keys** section in its
+  inspector (since 2026-12-11): each key name with "set, ends in ABCD" or "not set", read from
+  the root-written `/etc/vps/jobs/keys/<job>.json`, and with `jobs.manage` a password box and a
+  Set key button for each (`jobs.secret`, a fresh sign-in). The value is write-only: it is never
+  shown again, and the box is cleared the moment the action starts. A key stored with
+  `scripts/setup/job-secret.mjs` shows "not set" until it is set here too, because the page cannot
+  read the credential store. A job off only for want of keys says so ("Waiting for keys").
 - Run now, Stop, Restart, Pause and Resume need `jobs.run`; Block, Unblock and the inspector's
   Change limits and Change schedule need `jobs.manage`; a run's output needs `logs.view`. A job
   that takes input (the restore test) has no Run now: its card links to the Restore tests page.
