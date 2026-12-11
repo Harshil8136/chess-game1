@@ -12,7 +12,8 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 > alerts, the Audit log). [Phone tests owed](phone-tests.md) says how to run them and where a
 > passed or failed line goes.
 
-Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-system.md).
+Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-system.md); from
+19 to 24 November: [the second](../archive/phone-tests/phone-tests-system-2.md).
 The CRM's (Sales: deals, contacts, companies) are in [their own list](phone-tests-crm.md).
 
 ## Owed
@@ -68,60 +69,6 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 | P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the dot turns amber, "Paused", and back |
 | P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show dots and words |
 
-From [record](../archive/records/2026-11-22-lighter-database.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P348 | Settings, Company, Web addresses to watch: add `https://` and your website, Save; open Admin, System, Status after 15 minutes | A Web addresses row in Services says your site answers, state OK |
-| P349 | Settings: add a second line, your website then ` \| ` and words that are not on its page; Status after two runs | The row fails, naming that address with "answered without" and the words, and an alert opens |
-| P350 | System status, Email lane | An Email services row says your service answers and accepts its key, checked hourly |
-| P351 | Audit log, Export, from a day more than 90 days ago (once the portal is that old) | The file still holds that day's rows |
-| P352 | Settings: remove the line of P349, Save; System status after the next run | The Web addresses row is OK again and the alert closes |
-| P353 | Privacy: open a request, Find their data | The audit part is titled "What they did in the portal, last 90 days" |
-
-From [record](../archive/records/2026-11-24-public-hooks-rest.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P510 | Open a shared file's link five times quickly | It opens every time |
-| P511 | After the fleet key has Zone WAF Edit and the next push: Cloudflare, the portal's domain, Security, WAF, Rate limiting rules | One rule, `oltrem_hooks` |
-
-From [record](../archive/records/2026-11-24-company-time-zone.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P529 | Settings, Company: the title reads Company time zone; set America/Mexico_City. After 6 PM there, make an invoice due today | It is taken, not refused as past |
-
-From [record](../archive/records/2026-11-24-audit-log-remade-and-full-width.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P540 | Admin, System, Audit log | Rows read as sentences under Today, Yesterday and dates, at your own clock's times; the summary line says how many entries and refused |
-| P541 | Audit log: type a person's name or a record's name in the search, press Enter | Only rows that mention it; the chips keep the search |
-| P542 | Audit log: tap 7 days, then People, then Refused | Each narrows the list; the summary line's count changes with it |
-| P544 | Sign in twice, then open the Audit log | Your sign-ins are one row with "2 times" |
-| P545 | Users and access, Settings, on a computer | The Options card and the settings card each run the full width, every option with its words |
-| P546 | Integrations, Email services, a provider's setup, on a computer | The key steps and the paste form side by side, filling the width; on a phone, one under the other |
-
-From [record](../archive/records/2026-11-24-layout-rules.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P547 | Users and access, Settings, on a computer, then on a phone | On a computer the setting cards sit side by side and fill the row, with no empty half; on a phone, one under another |
-| P548 | Users and access, Roles, open a role with special permissions, on a computer | The permission cards fill the row in as many columns as fit; a module alone takes the whole row |
-
-From [record](../archive/records/2026-11-24-request-charts.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P560 | A day after the next deploy: System status, Requests | The day's requests and failures, a column an hour, and the slowest routes |
-
-From [record](../archive/records/2026-11-24-backup-second-copy.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P652 | Owner with a bucket joined under Files: Backups, A second copy outside Cloudflare, pick it, Save, Back up now | Saved; after the run, its row says a second copy was kept there and checked by size |
-
 From [record](../archive/records/2026-12-05-needs-you-watcher.md):
 
 | # | Open | You should see |
@@ -137,14 +84,6 @@ From [record](../archive/records/2026-12-04-fleet-installs-new-clients.md):
 |---|---|---|
 | P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
 | P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |
-
-From [record](../archive/records/2026-11-24-audit-log-colour.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P565 | Admin, System, Audit log | Each row's section shows as a coloured dot and name, the colour of its group in the sidebar; refused rows have a red edge |
-| P566 | Sign out and in again, then open the Audit log | Your sign-in row names your browser in a few words, such as Chrome on Android |
-| P575 | Audit log on a phone | No label or fact breaks onto a new line inside its words (Tamper check, Chrome on Windows, 4 times); a fact that does not fit moves down whole |
 
 From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 
@@ -223,3 +162,13 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1492 | Format en-GB; a list | 5 Dec 2026 |
 | P1493 | Add a company | Canada |
 | P1494 | Company: tap United States | USD, New York, en-US |
+
+From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1800 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
+| P1801 | Stop the agent for four minutes | A red Offline since band |
+| P1802 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
+| P1803 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
+| P1804 | Open /servers without access | "Contact your administrator" |

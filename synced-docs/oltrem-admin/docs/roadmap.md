@@ -34,7 +34,7 @@ An edition is a list of modules mounted in the client's Worker; nothing else cha
 |---|---|
 | **Core**, in every portal | `iam`, `users`, `privacy`, settings, `alerts`, audit, health, `jobs`, `backup`, `github` |
 | **Work** | `records`, `forms`, `files`, `tasks`, `approvals`, `announcements`, `bookings`, `timeoff`, `expenses`, `assets`, `timeclock`, `shifts`, `quotes`, `invoices`, `manufacturing`, `shipping`, `receiving`, `crm`, `customers`, `automations`, `analytics`, `connect` |
-| **Admin** | `data` (connected databases), API keys (`iam`) |
+| **Admin** | `data` (connected databases), `server` (Linux servers), API keys (`iam`) |
 | **Messages** | `providers`, and from Oltrem Mail (packed in `vendor/mail/`) `email`, `campaigns`, `mail` |
 | **Developer** | `developer` (webhooks, the API reference) |
 | **Website** (later) | The public site shell, content, SEO, visitor analytics |
@@ -50,7 +50,8 @@ not do yet. Started or later:
 | `customers` | Next: customers who sign themselves up, when a client wants it |
 | `site`, `cms`, `seo`, visitor analytics | Later (plan 4.4) |
 | SMS, WhatsApp | Later |
-| `vps`, `postgres` | Later, optional |
+| `server` | Built, off at first; the Vendor's first run on a live server is owed |
+| `postgres` | Later, optional |
 | Code risks | The `risks` gate is built. Next: a test that tries every `:id` route with another company's session; the 96 older swallowed errors held by `config/risk-baseline.json`, worked down a file at a time |
 
 ## How a round is chosen
