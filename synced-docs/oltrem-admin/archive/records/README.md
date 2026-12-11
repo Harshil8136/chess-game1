@@ -206,3 +206,4 @@ The later records of 25 November, and those since:
 | [Tidy root](2026-12-10-tidy-root.md) | config/, start/, change logs, new README |
 | [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |
 | [The risks gate](2026-12-10-risks-gate.md) | 25 patterns of AI-written code refused before a push; three new safety tests |
+| [Room guard](2026-12-11-room-guard-and-collator.md) | old rows to the bucket from 70% of the size limit; AI door's first call 5 ms lighter |

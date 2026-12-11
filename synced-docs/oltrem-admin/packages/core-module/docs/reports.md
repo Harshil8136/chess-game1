@@ -76,6 +76,11 @@ access).
 in-process for a privacy request and puts the rows in the person's copy, so rows use plain field
 names, no internal ids. No route. Correcting and deleting stay in the module.
 
+`archive` (2026-12-11): tables whose rows older than `keepDays` (30 or more) may move to the
+bucket near the size limit (`health.archive`). One that can hold personal data names a `group` (its
+record's column) and needs `personal`: the module's search reads `archivedRows`, its erase calls
+`forgetArchived`.
+
 ## Customer parts
 
 `customer`: a `title` and `find(env, tenantId, email)` answering the items held for the signed-in
