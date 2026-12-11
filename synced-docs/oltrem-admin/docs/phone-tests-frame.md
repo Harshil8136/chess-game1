@@ -135,3 +135,8 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1560 | Tasks (Done), an announcement, a customer | Times read "Dec 6, 2026, 9:15 a.m. EST", never "2026-12-06 14:15 UTC" |
 | P1561 | Approvals, phone: tap Answered | The chip scrolls into view |
 | P1562 | Audit log after adding a contact and pipeline | "added the contact …", "added a pipeline in CRM" |
+| P1832 | Clients, Sales or Service: open any pop-up, and a case's head | Pink, never the error red; red only on a real failure |
+| P1833 | Deals, Mine or Follow-up overdue with nothing in it | "No follow-ups are overdue" and Show all, no blurb or Add |
+| P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
+| P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
+| P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy requests and Deployments as "Also here" |

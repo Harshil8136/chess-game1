@@ -92,8 +92,8 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 
 | Group | Entries (tabs) |
 |---|---|
-| Customers | Customers (Customers, Privacy requests), Bookings, Sales (Quotes, Invoices), Forms |
+| Customers | Customers (Customers, Portal access; Privacy requests under Clients), Bookings, Sales (Deals, Today, Reports, Team), Billing (Quotes, Invoices, Shipments, Products; its own row since 2026-12-11), Forms |
 | Work | Tasks, Lists, Files, Approvals, Reports |
 | Team | Time (Time off, Time clock, Shifts), Expenses, Equipment, Announcements |
 | Email | Email (Compose, Inbox with Mail, Drafts, Sent, Delivery log, Templates), Campaigns (Campaigns, Mailing lists), Email settings (Setup, Addresses; with Mail, also Mail setup and Forwarding) |
-| Admin | Integrations (Apps, Email services, Developer), Automations, Users and access (Users, Roles, Groups, Locations, Settings; Signed in today and Access requests open under Users, Access reviews and Vendor access under Settings), Settings (Features, Settings), System (Status, Alerts, Backups, Deployments, Audit log, Settings) |
+| Admin | Integrations (Apps, Email services, Developer), Automations, Users and access (Users, Roles, Groups, Locations, Settings; Signed in today and Access requests open under Users, Access reviews and Vendor access under Settings), Settings (Features, Settings), System (Status, Alerts, Backups, Audit log, Settings; Checkup and Deployments under Status) |
