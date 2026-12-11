@@ -307,6 +307,7 @@ action onto a cf-admin verb, module `vps`, target type `vps_console`
 | `job.stop`, `job.restart`, `job.pause`, `job.resume` | `vps_job_control` |
 | `job.block`, `job.unblock`, `job.limits` (target `<job>:<limits>` or `<job>:reset`), `job.schedule` (target `<job>:<pattern>` or `<job>:repo`) | `vps_job_manage` |
 | `tests.token` (target `<NAME>:<stage>`: the key's name, never its value), `tests.untoken` (target `<NAME>`), `tests.plan` (target `none` or repository ids): the Code tests page's GitHub keys and plan (2026-12-05) | `vps_job_manage` |
+| `jobs.secret` (target `<job>:<NAME>:<stage>`: the job and the key's name, never its value): a server job's key set from the Jobs page (2026-12-11) | `vps_job_manage` |
 | `restore.stage`, `restore.start`, `restore.cancel` | `vps_restore_test` |
 | `files.upload`, `files.mkdir`, `files.rename`, `files.delete` | `vps_file_change` |
 | `access.save` | `vps_access_change` |
