@@ -27,7 +27,8 @@ Ready to send, and **More** (Save draft, Save as template, Words or HTML for `em
 marks). Ctrl or Cmd with Enter sends. On a phone it fills the screen, the bar is one row and the
 portal's own bar hides. **Another address** in From opens a dialog for `email.senders.add` or
 `email.senders.manage` ([Senders](senders-and-sending-domains.md#senders-and-sending-domains)).
-Every part works without the script.
+Every part works without the script. A link may start a new email with `?to=`, `?subject=` and
+`?body=` (`startFrom`, each capped; the CRM's Email and Send follow-up use it); never after a send.
 
 **The composer** (`RichBox`, `rich-box.tsx`, shared with signatures): text size, colour, bold,
 italic, underline, strike, lists, quote, alignment, link (Ctrl or Cmd K), remove formatting, undo

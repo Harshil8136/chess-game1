@@ -211,3 +211,4 @@ The later records of 25 November, and those since:
 | [Servers and Claude sessions](2026-12-11-servers-and-claude-sessions.md) | any Linux server by an agent that calls out; watched services; Claude Code sessions; no paid key |
 | [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |
 | [Brand system](2026-12-11-brand-system.md) | logo CDN, Branding page, colours follow the logo; P1860-P1864 |
+| [Sales plan pieces](2026-12-11-sales-plan-kit-pieces.md) | first reply time on forms; public booking page; CRM email and drafted follow-ups |

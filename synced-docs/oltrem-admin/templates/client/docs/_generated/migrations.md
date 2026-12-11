@@ -39,6 +39,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0172_invoices_viewed.sql` | `@oltrem/invoices` |
 | `0173_server.sql` | `@oltrem/server` |
 | `0174_invoices_repeat.sql` | `@oltrem/invoices` |
+| `0175_forms_first_reply.sql` | `@oltrem/forms` |
+| `0176_bookings_public.sql` | `@oltrem/bookings` |
+| `0177_crm_follow_ups.sql` | `@oltrem/crm` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

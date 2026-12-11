@@ -144,3 +144,8 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
 | P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
 | P1863 | Receiving, Add an item; Create list | A narrow card, fields two to a row, dropdown picks |
+| P1864 | A room, Public booking page: title, Mon to Fri 09:00-17:00, you as host, Take bookings, Save | "Taking bookings" and the link |
+| P1865 | Another phone: the link, pick a time, name, email | Times by day; "You are booked"; an email with a cancel link |
+| P1866 | The room's day; CRM, Contacts | The guest on the booking; a contact with a task due then |
+| P1867 | The link again; then the cancel link, Cancel | The time is gone, then free again |
+| P1868 | Make a new link; untick Take bookings | Old link closed; new one closed when off |

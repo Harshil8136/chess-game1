@@ -19,23 +19,22 @@ on the Features page. Sign-in alerts start on; the other three start off.
 |---|---|---|
 | Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Group grants are not noticed. 200 a run; a refused message fails the run after the rest, and the next run sends what is missing. Its check sends nothing. |
 | Health check, `access` | `iam.reviews` | Warns when an open access review is overdue, or none was opened for 90 days (`REVIEW_EVERY_DAYS`). |
-| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to My access's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. The row is written even if none is sent. |
-| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts (not Access's server at the code step); warns on a wrong secret for the Google sign-in, which anyone can send. One query on the audit log's action index. |
+| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to My access's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`; the row is written even if none is sent. |
+| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts (not Access's server at the code step); warns on a wrong Google sign-in secret, which anyone can send. One query on the audit log's action index. |
 
 **The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): with
 `accessLogins` (core-http `accessLoginsFor`), logins Cloudflare Access kept for the portal's
 address (24 hours on the free plan) with no `iam.sign-in` row from 1 minute before to 10 after
-become `iam.access-sign-in` rows (`account` here, `idp`, `ip`, `country`, `ray`; refused unless
-active), folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins
-under 10 minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
+become `iam.access-sign-in` rows (`account` here, `idp`, `ip`, `country`, `ray`; refused unless active),
+folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins under 10
+minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
 
 Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
-whoever looks after access instead. Cloudflare's bot score is not used: it needs Bot Management.
+whoever looks after access instead. Cloudflare's bot score is not used.
 
-**The main-inbox line.** Gmail files automatic notices under Updates whatever the sender does;
-only the reader's filter or contact keeps them in Primary. So the sign-in alert, the invitation
-and the alerts module's emails end with `mainInbox(origin)` (`MAIN_INBOX`), pointing to
-`<portal>/notifications#primary` (`@oltrem/screens`).
+**The main-inbox line.** Gmail files automatic notices under Updates; only the reader's filter or
+contact keeps them in Primary. So the sign-in alert, the invitation and the alerts module's emails
+end with `mainInbox(origin)` (`MAIN_INBOX`), pointing to `<portal>/notifications#primary`.
 
 **Needs you** (`todo`, `src/todo.ts`, under `iam.self`): the requests and approvals the person may
 decide, reviews with grants they may keep or remove, their own grants ending within 7 days; for
@@ -51,7 +50,7 @@ Cloudflare Access stands on the Worker (`ACCESS_AUD` `worker`). `npm run deploy`
 Cloudflare's `cf` (`@oltrem/cli` `src/door.ts`); the Worker holds no key that could change it. The
 door sends anyone a code by email (One-time PIN, one policy for everyone) and leaves the customers'
 pages, webhooks, health check and styles open. Anyone may so take one of the 50 free Zero Trust
-seats for a month, while seeing nothing of the portal.
+seats for a month, seeing nothing of the portal.
 
 Who gets in is this module's list. A sign-in with no active account is refused with `KIT-E-2005`
 ("No account here"), except accepting an invitation (`POST /invitations/accept`,
@@ -62,7 +61,7 @@ lines `address owner|staff|team|vendor`; passed through `createIam({ settings })
 at their first sign-in**: `handover.admitNamed` makes the account at the whole company, the Owner
 as Owner, Staff as Member, Your team as Admin (each role made from its ready set when missing);
 another Vendor gets a Vendor account. The grant is the Vendor's, reason "named at setup", audited
-`iam.setup-admit`. Refused, with why (`test/setup-admit.test.ts`):
+`iam.setup-admit`. Refused (`test/setup-admit.test.ts`):
 
 - no company yet (the Vendor signs in first and makes it);
 - an Owner after the handover (only an Owner adds one then);
@@ -70,9 +69,8 @@ another Vendor gets a Vendor account. The grant is the Vendor's, reason "named a
 - an address with a waiting invitation is accepted as an invitation; a switched-off account stays
   off.
 
-The Users page can also invite them all in one press (`GET /setup-people` lists those without an
-account or invitation); the Vendor is never asked for a second person
-(`templates/client/test/setup-people.test.ts`).
+The Users page can invite them all in one press (`GET /setup-people` lists those without an account
+or invitation); the Vendor is never asked for a second person (`templates/client/test/setup-people.test.ts`).
 
 ## API keys
 
@@ -97,11 +95,11 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`), model and the
   AI door's tools it calls (`KEY_TOOLS`, written only when one is new); its page shows them.
   Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why, naming the
-  permission its role lacks (a fresh-sign-in one: never with the window on). Its page warns where levels or Send pass its role (screens `roleCeiling`).
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first (2026-12-05); the
+  permission its role lacks (a fresh-sign-in one: never with the window on). Its page warns where levels or Send pass its role.
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first; the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
-  app (2026-12-04) only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one
+  app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. The keys page's Connect an AI app
   gives a tile an app, each a window (screens `AiConnect`, `?open=connect-<app>`): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`) whose answer goes to the app.
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
@@ -109,7 +107,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
 - **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day
   (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
   guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
-- **Guards** (`0120`, `guard` JSON, 2026-12-05): `askFirst` refuses any change but an approved
+- **Guards** (`0120`, `guard` JSON): `askFirst` refuses any change but an approved
   run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
   `daily`; `aiMoney` (money shown to AI apps), `hideApi` (direct calls hidden too). A key
@@ -117,10 +115,10 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` (`iam.tidy`)
   pauses sign-ins idle `KEY_SIGN_IN_IDLE_DAYS` (`iam.key-idle-paused`), warns 14 days before an
   end, and emails `daily` keys' makers.
-- **Key Shield** (2026-12-06): keys end `_<crc32>` (`keyCheck`, refused before lookup). A new
+- **Key Shield**: keys end `_<crc32>` (`keyCheck`, refused before lookup). A new
   country (`KEY_PLACES`) is `iam.key-new-place`, or `iam.key-place-paused` with `placeLock`; a
   `decoy` call is `iam.key-decoy-used`; `/leaked` rolls, ends sign-ins, pauses. Alerts wake
-  `iam.tidy` (`keys.alerts` emails once). `HOSTED_NETWORKS` (2026-12-09): a hosted AI app's calls
+  `iam.tidy` (`keys.alerts` emails once). `HOSTED_NETWORKS`: a hosted AI app's calls
   and token rows note `host`, or are Flagged `changed: 'network'` from another network.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
   (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
@@ -129,9 +127,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end).
   `GET /keys/:id?activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows.
 - **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited
   (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`);
-  addresses are counted, never written. `@oltrem/core-health` counts its calls. Tests:
-  `test/keys.test.ts`, `test/app-sign-in.test.ts`.
+  addresses are counted, never written. `@oltrem/core-health` counts its calls.
 
 **Idempotency-Key** (`src/idempotency.ts`, `iam.idempotency`): first answers kept in
-`iam_idempotency`, removed after a day by the daily `iam.tidy`, which also prunes `iam_app_tokens`. Tests:
-`test/idempotency.test.ts`.
+`iam_idempotency`, removed after a day by the daily `iam.tidy`, which also prunes `iam_app_tokens`.

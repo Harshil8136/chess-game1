@@ -89,6 +89,9 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1791 | Your waiting request, Change it: change the amount, Save and ask again | A new request with the new amount; the old one Withdrawn |
 | P1792 | Any request, Ask again | Ask dialog filled from it; Ask makes a new one |
 | P1793 | Receiving, an item on order, More, Ask for approval | Ask dialog as a Purchase with the item and vendor |
+| P1885 | Website forms, with answers from the last 30 days | One line above the list: "First reply, last 30 days: half within ... · ...% within an hour · N waiting" |
+| P1886 | An unreplied answer; reply by email from its page | "Not replied yet", then "Replied after" a time |
+| P1887 | In Mail, reply to someone who filled in a form | Their answer says "Replied after ..."; waiting goes down |
 
 From [record](../archive/records/2026-12-11-brand-system.md):
 

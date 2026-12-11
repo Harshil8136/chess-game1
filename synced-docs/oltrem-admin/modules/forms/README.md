@@ -11,9 +11,8 @@ const forms = createForms<Env>({ bindings, send: (env, message) => sendEmail(env
 const modules = [iam.module, forms.module /* , ... */];
 ```
 
-It returns `store` and the manifest; it stands on IAM. `send` is the
-email module's, with the plain `forms.message` template; without it no reply goes by email and
-nobody is told of new answers. `onAnswer(env, answer)` is called after each public answer is saved
+It returns `store` and the manifest; it stands on IAM. `send` is the email module's, with the plain
+`forms.message` template; without it no reply goes by email and nobody is told of new answers. `onAnswer(env, answer)` is called after each public answer is saved
 (`tenantId`, `formId`, `formName`, `entryId`, `at`, `answers`), out of the sender's wait, errors to
 `report`; the portal joins forms to other parts there (the client template feeds the CRM).
 
@@ -56,14 +55,15 @@ sender saw.
 | Views | `VIEWS`: todo (new and open), new, open, done, all, unread; the ones the person took; a search; a page at a time, newest first. An answer is named by its first short text, email or phone |
 | Taking | Taking, noting or replying to a new answer opens it |
 | Replies | By email to the sender's first address, from the company's sending address, replies coming back to the person; kept beside the notes (`KIT-E-2304` with no address or no email) |
-| Read and unread | Unread for the whole team until first opened: bold, its view and `unread` count from the same grouped read. The page marks it once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
+| Read and unread | Unread for the whole team until first opened: bold, its view and `unread` count from one grouped read. The page marks it once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
+| First reply | `first_reply_at`: the first emailed reply from the answer's page, or Mail's sent reply to its address within 30 days (`store.mailReplied`). Answers show "Replied after ..." or "Not replied yet" |
 | Download | `GET /forms/:id/export` (`forms.export`): CSV of up to `export` (5,000), oldest first, formulas defused; a cut file is named `-first-5000` |
 
 ## The routes
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /forms` | `forms.read` | The visible forms with new and total answers, and the places where one may be made |
+| `GET /forms` | `forms.read` | The visible forms with new and total answers, the places where one may be made, and `reply` (newest 2,000 of 30 days: `answers`, `replied`, `medianMinutes`, `withinHour` %, `waiting`), one line above the list |
 | `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, page after sending, who is told; remove with answers; new address |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
 | `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form, its answers with counts, one with its notes, the CSV |
@@ -76,8 +76,8 @@ Module parts: search (forms by name or line, then answers by text, titled by sen
 Customers (answers, forms answered, not taken, per day and per form; the funnel's enquiries), the
 privacy answer (every answer from or naming the address, with fields, state and notes), and a
 customer's "Your messages" on `/account`: the newest 20 sent with their proved address, form, time,
-state (Received, Being handled, Done) and staff's email replies, never the answer or the notes. No
-Home card: it would count forms a person's places do not show.
+state (Received, Being handled, Done) and staff's email replies, never the answer or notes. No Home
+card: it would count forms a person's places do not show.
 
 Audited with ids only, refusals too: `forms.form-create`, `-update`, `-remove`, `forms.key-renew`,
 `forms.field-add`, `-remove`, `-move`, `forms.entry-update`, `-note`, `-remove`. An arriving
@@ -91,6 +91,7 @@ automations hear of it.
 | `0018` | `forms_forms` (place, name, line, fields as JSON, key, open, page after, who is told and when), `forms_entries` (values as seen, reply address, status, taker, sender digest, search text) and `forms_notes` |
 | `0039` | An index on the reply address in lower case, for the account page |
 | `0071` | `forms_entries.read_at`, every answer already in marked read, and the index `forms_entries_unread` |
+| `0175` | `forms_entries.first_reply_at`, backfilled from reply notes; index `forms_entries_replied` |
 
 Block `2300`–`2399`: `KIT-E-2301` a value does not fit, `2302` the limit of forms or fields, `2303`
 the name is taken, `2304` no email to answer, `2305` too many answers. Not visible is `KIT-E-0404`,
@@ -98,13 +99,4 @@ not allowed at the place `KIT-E-0403`.
 
 ## Tests
 
-`test/forms.test.ts`, in the Workers runtime on a company with two places, four roles and five
-people: the manifest; ids from names, a name taken in another case, a one-choice field, a bad
-address to tell or page after refused; forms seen by place; the public address taking an answer,
-refusing a missing value or unticked box, thanking a robot, refusing an unknown key or closed form,
-JSON for a script, the sixth answer from one sender slowed while another passes, the page after;
-the people told once with a link only; views, counts, search, taking, notes, replies (refused with
-no address), removal by role; read and unread, refused to someone who cannot see the form,
-migration `0071`; fields added, moved and removed while old answers keep theirs; the CSV defused;
-a new address; a form removed with everything; audit without content; a customer's messages; search
-by place.
+`test/forms.test.ts` runs in the Workers runtime on a company with two places, four roles and five people, and names each case; migrations `0071` and `0175` have their backfills tested.

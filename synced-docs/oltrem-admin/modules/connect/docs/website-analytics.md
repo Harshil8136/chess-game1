@@ -14,11 +14,10 @@ sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts, mcp.ts]
 
 Each connection is a providers instance of kind `analytics` (`src/definitions/analytics.ts`): its
 key sealed by the registry, its address built only from pinned fields.
-Email's pages neither list nor count one. `src/web.ts` reads each
-app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
+Email's pages neither list nor count one. `src/web.ts` reads each app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
 before, each day, top pages, sources, countries, devices, browsers, events and people on the site
 now. A report may also hold events, goals, errors, stuck taps and recordings among its figures; entry
-and exit pages, regions, cities, systems, campaigns and goals among its lists; visits by
+and exit pages, regions, cities, systems and campaigns among its lists; visits by
 weekday and hour on the company's clock (`hours`, `zone`); kinds of source with their bounce and
 visit length (`channels`); page speed per device at 3 visits in 4 (`speed`); pages where visitors
 got stuck (`trouble`); right now (`now`); and the app's own page for each part (`links`). PostHog
@@ -43,21 +42,20 @@ with `windowFunnel` (each step within a day of the one before). A question it do
 time zone (Settings) is written into the hours question only when the runtime knows it (`clockOf`),
 else UTC.
 
-**Cloudflare's domain** (`src/edge.ts`, 2026-11-27): beside Web Analytics' site tag, or alone,
-a Cloudflare connection reads its website's domain (`zone`, else the token's only domain, found
-with `GET /zones`; a token made for Web Analytics alone is left quiet). `edge` holds every request
+**Cloudflare's domain** (`src/edge.ts`): beside Web Analytics' site tag, or alone, a Cloudflare
+connection reads its website's domain (`zone`, else the token's only domain, found with
+`GET /zones`; a token made for Web Analytics alone is left quiet). `edge` holds every request
 Cloudflare answered, people and bots alike: requests, data, cache share, threats, HTTPS, distinct
 visitors against the window before, each day (`httpRequests1dGroups`, a year kept), status codes,
-countries, content types, HTTP and TLS versions; over 30 days at most
-(`httpRequestsAdaptiveGroups`), subdomains, pages, cache answers and failed pages. Its security
-(`edgeSecurityQuery`): what each protection did (`securityAction`, `securitySource`; allowed and
-logged requests left out), the pages and countries it acted on most, verified bots by kind, and the
-latest 10 events (`firewallEventsAdaptive`) with their rule; `ipClassMap` says what Cloudflare
-knows of the addresses. Also DNS lookups (`edgeMoreQuery`), Email Routing's mail (outcome, SPF,
-DKIM, DMARC), and Turnstile checks over a week at most (`turnstileQuery`; quiet without Account
-Analytics Read). No visitor's address or browser is asked. The domain alone fills the
-board's figures, and "In plain words" gains `edgeReading`. Six calls: the zone, its year question,
-then detail, its security, DNS and mail, and Turnstile side by side.
+countries, content types, HTTP and TLS versions; over 30 days at most (`httpRequestsAdaptiveGroups`),
+subdomains, pages, cache answers and failed pages. Its security (`edgeSecurityQuery`): what each
+protection did (`securityAction`, `securitySource`; allowed and logged requests left out), the pages
+and countries it acted on most, verified bots by kind, and the latest 10 events
+(`firewallEventsAdaptive`) with their rule; `ipClassMap` says what Cloudflare knows of the
+addresses. Also DNS lookups (`edgeMoreQuery`), Email Routing's mail (outcome, SPF, DKIM, DMARC), and
+Turnstile checks over a week at most (`turnstileQuery`; quiet without Account Analytics Read). No
+visitor's address or browser is asked. The domain alone fills the board's figures, and "In plain
+words" gains `edgeReading`.
 
 **The other six apps** fill the same parts where their APIs allow (the table below). A report's
 calls are shared: `WEB_CALLS` (40 of the 50 a free-plan request may make) split evenly between the
@@ -95,18 +93,18 @@ its recordings (PostHog only; a refusal answers `{ok: false}` with the fix), and
 its blocks (`web.replayBlocks`: `snapshots?blob_v2=true`, at most `REPLAY_BLOCKS`, 500), with `run`
 (`from`, `to`, at most `REPLAY_RUN`, 20, blocks) PostHog's answer itself (`web.replayRun`,
 `REPLAY_TIMEOUT_MS`, 25 s), which the route streams on. It needs Session recording Read (a key) or
-`session_recording:read` (a sign-in); a refusal names that fix. `connect.webList(env, tenantId, id, {days, of})`
-(`web.list`, 2026-11-27) is one HogQL question for `errors` (`$exception` by issue, `LIST_MAX` 50) or
-`events` (each event in these days and the days before, `EVENTS_MAX` 100), two side by side for
-`visitors` (the latest 50 by person, then everyone and those first seen before); it asks for no
-name, address, email or id but the latest visit's. For Cloudflare it is `security`
-(`edgeEventsQuery`: the latest 100 events, counts by action and host from the domain's requests, as
-the free plan keeps no grouped security events) or `workers` (`workersQuery`: each Worker, these days
-beside the days before; needs the account ID and Account Analytics Read), 30 days at most;
-`protection` (`src/protect.ts`): settings beside the free plan's advice and the Security Center
-scan, read live; `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone.
-`LISTS_OF` says which lists each kind keeps. All answer null for an id that is not one of the
-company's apps. The routes mount only with `registry`.
+`session_recording:read` (a sign-in); a refusal names that fix. `connect.webList(env, tenantId, id,
+{days, of})` (`web.list`) is one HogQL question for `errors` (`$exception` by issue, `LIST_MAX` 50)
+or `events` (each event in these days and the days before, `EVENTS_MAX` 100), two for `visitors`
+(the latest 50 by person, then everyone and those first seen before); it asks for no name, address,
+email or id but the latest visit's. For Cloudflare it is `security` (`edgeEventsQuery`: the latest
+100 events and counts by action and host from the domain's requests, as the free plan keeps no
+grouped security events) or `workers` (`workersQuery`: each Worker, these days beside the days
+before; needs the account ID and Account Analytics Read), 30 days at most; `protection`
+(`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
+`connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. `LISTS_OF` says
+which lists each kind keeps. All answer null for an id that is not one of the company's apps. The
+routes mount only with `registry`.
 
 | Route (`/api/connect`) | |
 |---|---|
@@ -125,7 +123,7 @@ Apps page stays inside its 10 queries. Home's Needs you lists failing connection
 `connect.analytics.manage`. The registry audits `providers.create`, `.probe`, `.credential`,
 `.remove`.
 
-**Google Search Console** (2026-12-09) signs in only (relay entry `google-search-console`): the
+**Google Search Console** signs in only (relay entry `google-search-console`): the
 person picks a site from `GET /webmasters/v3/sites`, kept as `site`. Its Search Analytics queries
 fill `clicks`, `impressions`, `ctr` and `position`, never visitors or page views. Countries are
 its three-letter codes. No key.
@@ -161,14 +159,12 @@ asks the same GraphQL and `/zones` through it, renewed at `mcp.cloudflare.com/to
 
 A renewal happens just before a read, from `RENEW_EARLY_MS` (5 minutes) before the end; of two at
 once, the loser reuses the winner's tokens. A refused renewal or read says "PostHog asked you to
-sign in again. Press Reconnect on the connection." A pasted key drops the tokens; signing in drops
-the key.
+sign in again. Press Reconnect on the connection." A pasted key drops the tokens, and signing in the key.
 
 **The check** (`connect.analytics-check`, every 3 hours, "Check the analytics apps" on Scheduled
 jobs): up to `DAILY_AT_ONCE` (3) connections unchecked for 20 hours, oldest first, one at a time. A
 change of state is logged once; otherwise only the check's time is written.
 
 **Words.** Buttons say "Continue with <app>" and "Reconnect", never "Sign in with": Safe Browsing
-flagged a portal as phishing for a logo beside sign-in words and a key box. No page shows a
-company's logo with sign-in words and a key box together; a key box is `SecretInput` (hidden
-typing, not a password box).
+flagged a portal as phishing for a logo beside sign-in words and a key box. No page shows both
+together; a key box is `SecretInput` (hidden typing, not a password box).

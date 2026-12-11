@@ -22,8 +22,8 @@ with the start it must have.
 | Discord | `webhook.incoming` | The picked channel's webhook address (no bot joins) |
 | Google | `openid email …/auth/drive.file`, online, PKCE | Only the new sheet's address (the relay creates it with the token, used once) and `who` |
 | Supabase | None sent (the app has Projects and Secrets read), PKCE, id and secret as HTTP Basic | The project's address, name and `sb_secret_…` key, the Management API token (an hour), refresh token and lifetime; with several projects and none picked, the list (ref, name), no token |
-| Airtable | `data.records:read schema.bases:read`, PKCE, id alone | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; the portal renews itself |
-| PostHog | `project:read query:read session_recording:read` (recordings, for the player, are optional in the client document: a declined scope never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the region that issued the token (`posthog_region` as `region`) and the client id; the portal renews itself |
+| Airtable | `data.records:read schema.bases:read`, PKCE, id alone | Access token (an hour), refresh token (60 days, replaced on use), lifetime, the integration's id; self-renewing |
+| PostHog | `project:read query:read session_recording:read` (the last, for the player, is optional: declining it never stops the sign-in), PKCE, client id `https://<relay>/client/posthog` | Tokens, lifetime, what was allowed (`scoped_teams` as `teams`, `scoped_organizations` as `orgs`), the issuing region (`posthog_region` as `region`) and the client id; self-renewing |
 | Google Analytics | `…/auth/analytics.readonly`, offline, consent each time, PKCE, the Google app | Tokens, lifetime, `who`; renewed through `/renew/google-analytics` |
 | Google Search Console | `…/auth/webmasters.readonly`, as Google Analytics | As above, through `/renew/google-search-console` |
 | Google Calendar | `…/auth/calendar.app.created …/auth/calendar.freebusy`, as Google Analytics | As above, through `/renew/google-calendar` |
@@ -31,10 +31,9 @@ with the start it must have.
 | Google Contacts | `openid email …/auth/contacts.readonly`, online | Token, lifetime, `who` |
 | Google Drive | `openid email …/auth/drive.file`, online | Token, lifetime, `who` |
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
-| Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend`, its scope in the client document | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; the portal renews itself |
+| Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend` | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; self-renewing |
 
-A new service is one entry with its secrets (and their rows in `config/tokens.registry.json`), or none for
-one that reads a client document.
+A new service is one entry with its secrets (rows in `config/tokens.registry.json`), or none for one that reads a client document.
 
 On the way back, only `error=access_denied` is the person saying no (`e=refused`, "You
 cancelled"). Any other `error`, or no code, is the service refusing the request: `e=failed`, and the
@@ -100,15 +99,15 @@ A trip under way then fails; the person presses again.
 
 1. **Deploy it** to the Vendor's Cloudflare account: `pnpm --filter @oltrem/relay run deploy`
    (`scripts/deploy.mjs`). wrangler refuses `secret put` before the Worker exists, so the first
-   deploy asks in the terminal for every secret not set yet: the portals' addresses, then each
-   app's client ID and secret (typed unseen; Enter skips a service, which then answers "not set
-   up"). It makes the seal key itself, hands them all to wrangler in a file deleted straight after,
-   and deploys. Later deploys ask only for a secret added since; a skipped one is set any time with
+   deploy asks for every secret not set yet: the portals' addresses, then each app's client ID and
+   secret (typed unseen; Enter skips a service, which then answers "not set up"). It makes the
+   seal key, hands them all to wrangler in a file deleted straight after, and deploys. Later
+   deploys ask only for a new secret; a skipped one is set with
    `pnpm --filter @oltrem/relay exec wrangler secret put <NAME>` or in the dashboard.
-2. **Slack.** At api.slack.com/apps press Create New App, From scratch, name it and pick any
-   workspace. In OAuth & Permissions add the redirect URL `https://<relay>/back/slack`
-   and the bot scope `incoming-webhook`. Under Manage Distribution, activate public distribution
-  . Copy the Client ID and Secret from Basic Information.
+2. **Slack.** At api.slack.com/apps press Create New App, From scratch, name it, pick any
+   workspace. In OAuth & Permissions add the redirect URL `https://<relay>/back/slack` and the bot
+   scope `incoming-webhook`. Under Manage Distribution, activate public distribution. Copy the
+   Client ID and Secret from Basic Information.
 3. **Discord.** At discord.com/developers/applications press New Application. Under OAuth2 add the
    redirect `https://<relay>/back/discord` and copy the Client ID and Client Secret.
 4. **Google.** In console.cloud.google.com make a project and enable the Google Sheets API. Under
@@ -122,24 +121,21 @@ A trip under way then fails; the person presses again.
    `.../auth/webmasters.readonly`. Calendar: its API and two scopes. Gmail and Contacts: the Gmail
    and People APIs, `.../auth/gmail.send`, `.../auth/contacts.readonly`, `/back/gmail` and
    `/back/google-contacts`. Drive: its API, `/back/google-drive`. Staff sign-in: `/oidc/back`.
-5. **Supabase.** In supabase.com/dashboard open your organization's settings, OAuth Apps, Add
-   application. Give it a name and the redirect URL `https://<relay>/back/supabase`, and under
-   permissions set Projects and Secrets to Read, and Database, Edge Functions, Analytics, Auth and
-   Organizations to Read where listed; never Write. Copy its Client ID and secret.
-6. **Airtable.** At airtable.com/create/oauth press Register new OAuth integration. Give it a name
-   and the redirect URL `https://<relay>/back/airtable`, then under Scopes tick only
-   `data.records:read` and `schema.bases:read`. Do not generate a client secret: the portals renew
-   the tokens with the id alone, and adding a secret later would stop every portal's renewals.
-   Copy its Client ID into `AIRTABLE_CLIENT_ID`.
+5. **Supabase.** In supabase.com/dashboard open the organization's settings, OAuth Apps, Add
+   application: a name, the redirect URL `https://<relay>/back/supabase`, and under permissions
+   Projects and Secrets Read, and Database, Edge Functions, Analytics, Auth and Organizations Read
+   where listed; never Write. Copy its Client ID and secret.
+6. **Airtable.** At airtable.com/create/oauth press Register new OAuth integration: a name, the
+   redirect URL `https://<relay>/back/airtable`, and under Scopes only `data.records:read` and
+   `schema.bases:read`. Do not generate a client secret: the portals renew with the id alone, and a
+   secret added later would stop every portal's renewals. Copy its Client ID into `AIRTABLE_CLIENT_ID`.
 7. **PostHog and Resend.** Nothing to do: the relay serves their own client documents.
-8. **Each portal.** Nothing to do when the portals update through the fleet: each run gives every
+8. **Each portal.** Nothing to do when portals update through the fleet: each run gives every
    portal with its own address the relay's address and keeps `RELAY_PORTALS` to their list
    (docs/reference/fleet.md, step 6). A portal outside the fleet: add its address to
    `RELAY_PORTALS`, and as the Vendor set Settings, System, "Sign-in service for Slack, Discord,
-   Google, Supabase, Airtable and PostHog" to `https://<relay>`. The Apps, data and analytics pages then offer the one-step buttons.
+   Google, Supabase, Airtable and PostHog" to `https://<relay>`; the one-step buttons then show.
 
 ## Tests
 
-`test/relay.test.ts` (each service, inside the Workers runtime with the token endpoints answered by
-the test), `test/oidc.test.ts` (staff sign-in and its notes) and `scripts/relay-deploy.test.mjs`
-(the deploy's secrets and portals); each case is named in its test.
+`test/relay.test.ts`, `test/oidc.test.ts` and `scripts/relay-deploy.test.mjs` name each case.
