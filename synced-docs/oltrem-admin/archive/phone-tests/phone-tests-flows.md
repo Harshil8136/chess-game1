@@ -183,3 +183,14 @@ From [record](../records/2026-11-22-smooth-phone-frame.md):
 | P334 | Modules: scroll to the foot and back, tick a few boxes, Save | Scrolling is smooth; the top bar is solid, nothing shows through it; after Save the page fades back once |
 | P335 | Audit log: open a row's Details that shows an address | Everything stays inside the screen, the Done tag too; the page never slides sideways and its scroll does not jump |
 | P336 | Any page on the phone | The title is small (the size of the top bar's name), the tabs and content start higher |
+
+### Calm and modern, 22 November
+
+From [record](../records/2026-11-22-calm-and-modern.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P337 | Modules, light and dark | A plain page, no colour wash; the chips small rounded squares; Save a flat button; no coloured bar before Work |
+| P338 | System status | Its figures as plain numbers in a row (16 Checks, 14 OK…), no boxes; a state a dot and a word |
+| P339 | Email settings, Integrations, then Addresses | Find from a domain and Connect sit under the tabs; switching tabs never moves the title or the tabs |
+| P340 | Audit log | Each row's Done is a green dot and the word; the marked tab is underlined with no box behind it |

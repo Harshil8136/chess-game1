@@ -17,17 +17,6 @@ Owed from before 2026-11-22: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
-### Calm and modern, 22 November
-
-From [record](../archive/records/2026-11-22-calm-and-modern.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P337 | Modules, light and dark | A plain page, no colour wash; the chips small rounded squares; Save a flat button; no coloured bar before Work |
-| P338 | System status | Its figures as plain numbers in a row (16 Checks, 14 OK…), no boxes; a state a dot and a word |
-| P339 | Email settings, Integrations, then Addresses | Find from a domain and Connect sit under the tabs; switching tabs never moves the title or the tabs |
-| P340 | Audit log | Each row's Done is a green dot and the word; the marked tab is underlined with no box behind it |
-
 ### Starting setup and imports, 22 November
 
 From [record](../archive/records/2026-11-22-starting-setup-and-imports.md):
@@ -147,6 +136,9 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1767 | Approvals, a request | Title with one line under it; a plain Summary card beside Details and Activity; no glowing cards |
 | P1768 | Approvals list, a request an AI app asked | Asked by shows the key's name, not a key address |
 | P1769 | Approvals tabs | Approvals, Rules, Settings; Ask for approval on the title line; tick a row and the Approve bar shows |
+| P1791 | Your waiting request, Change it: change the amount, Save and ask again | A new request with the new amount; the old one Withdrawn |
+| P1792 | Any request, Ask again | Ask dialog filled from it; Ask makes a new one |
+| P1793 | Receiving, an item on order, More, Ask for approval | Ask dialog as a Purchase with the item and vendor |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

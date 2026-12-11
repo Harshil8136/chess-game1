@@ -49,11 +49,18 @@ answer in their place (the row says `inPlaceOf`), so a decider away or gone neve
 `approvals.tell_deciders` (section Settings, off) emails them on a new request; its link opens the
 request with Approve asked (`?open=approval-approve`), so one press answers, and opening it changes
 nothing (mail scanners open links).
+`approvals.reminders` (section Settings, off) runs the daily job `approvals.reminders`: the person a
+rule names, or their stand-in, is emailed once on the day a request is needed, once the day after,
+and once three days after asking when it has no day (`LIMITS.reminders` a run, key
+`approvals.remind:<id>:<day>`); one waiting on more information is skipped.
 
 **Asking from a record.** A quote, an invoice and a deal have **Ask for approval** under More:
 `askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask dialog filled in (type
 other, title, amount, currency, link back); each field is checked again, and someone who may not
-ask is told to contact their administrator.
+ask is told to contact their administrator. A receiving item on order asks as a purchase, with its
+vendor. On a request, **Ask again** opens the dialog filled from it, and the asker's **Change it**
+(while it waits) asks the changed one first, then withdraws the old (`replaces`); one answered
+meanwhile stays.
 
 **AI apps** use `find_approvals`, `read_approval`, `ask_approval`, `reply_approval`,
 `comment_approval` and `withdraw_approval`. The AI door also refuses an answer, the rules, a

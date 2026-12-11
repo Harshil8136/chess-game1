@@ -51,3 +51,7 @@ coloured blocks: a mark and one line under the title, a quiet Summary card (labe
 beside plain Details and Activity cards. The list sits in one card whose tick bar shows once a
 row is ticked; Ask for approval is on the title's line and Rules is a tab. A key that asked shows
 by its name. The floating decision bar lost its accent tint (the quote editor's too). P1767-P1769.
+
+**Last parts, his 11 Dec "begin all".** Change it (while waiting: the new one is asked, then the
+old withdrawn) and Ask again on a request; daily reminders, off by default; Ask for approval on a
+receiving item on order, as a purchase with its vendor. Phone tests in docs/phone-tests-flows.md.
