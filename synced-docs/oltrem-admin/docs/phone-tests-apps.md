@@ -130,3 +130,4 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1910 | Tasks, Board; Move to on a card; Done | The card moves between columns |
 | P1911 | Tasks, Calendar; Next month | Tasks on their due days; a list by day on a phone |
 | P1912 | A task: add and tick a step; a weekly task, mark done | Steps count; next one a week on |
+| P1915 | Settings, Support mailboxes: add an inbox address; mail it; open the case | A new case with the thread; a reply is its first answer |

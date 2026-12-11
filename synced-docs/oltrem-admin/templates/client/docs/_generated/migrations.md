@@ -43,6 +43,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `0176_bookings_public.sql` | `@oltrem/bookings` |
 | `0177_crm_follow_ups.sql` | `@oltrem/crm` |
 | `0178_tasks_board.sql` | `@oltrem/tasks` |
+| `0179_crm_case_emails.sql` | `@oltrem/crm` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
