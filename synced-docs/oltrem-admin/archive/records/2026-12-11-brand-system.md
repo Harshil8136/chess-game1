@@ -35,3 +35,12 @@ live address (this machine cannot reach it), and any logo, since the kit was not
 Branding page, its Settings row and its routes exist only where `settings.brand_key` is set, and
 there the Vendor names any portal by its address. Client portals keep `settings.brand_cdn`, so they
 still show their logo and colours. The key was rotated into the Vendor's portal alone.
+
+**Branding rebuilt (his ask, 16:24Z: "looks terrible", rethink it).** Branding is its own sidebar
+row with four tabs: an overview (a live portal in light and dark, where the logo shows, its colours),
+Logos (search, family chips, a gallery; each logo has a page with every file grouped, Open and Copy
+link, and one Apply step), Portals (Change, Reset, add one by address, reset all behind a dialog)
+and History (Restore, Undo the last change). Motion only there, off under reduced motion. Found on
+the way: since the CDN listed every kit file (@2x, PDF), a portal refused the whole theme and showed
+no CDN logo; a theme now keeps the files it knows. Checked locally against the real CDN Worker on a
+stand-in kit, 390 and 1440 px, light and dark; one Apply went through to the local CDN.

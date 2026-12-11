@@ -12,4 +12,4 @@ size, use) and `conceptOf` (the manifest entry: `id`, `name`, `family`, `dir`, `
 `kitVersion`. Icons later: `icons/v1/`, 24 px grid, 2 px line, round, `currentColor`.
 
 **The portal.** `settings.brand_cdn` (the fleet fills it) and `packages/screens/src/brand.ts`.
-Settings, Branding exists only where `settings.brand_key` is set: the Vendor's portal.
+Branding (own sidebar row) exists only where `settings.brand_key` is set: the Vendor's portal.
