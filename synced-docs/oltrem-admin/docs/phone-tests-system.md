@@ -167,8 +167,8 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1800 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
-| P1801 | Stop the agent for four minutes | A red Offline since band |
-| P1802 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
-| P1803 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
-| P1804 | Open /servers without access | "Contact your administrator" |
+| P1900 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
+| P1901 | Stop the agent for four minutes | A red Offline since band |
+| P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
+| P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
+| P1904 | Open /servers without access | "Contact your administrator" |
