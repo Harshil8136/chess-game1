@@ -49,6 +49,7 @@ git push origin main
   │    ├─ install         npm 12.2.2 ("packageManager"), then npm ci: no dependency install script runs unless allowScripts allows it (2026-11-19)
   │    ├─ build command   npm run build:ci   →  node scripts/release.mjs build --ci
   │    │      npm run build   (astro build; verify is NOT repeated here since 2026-10-10)
+  │    │      page-script check   every bundled <script> a page renders must resolve in the build manifest, or the build fails (2026-12-11, CF-ADMIN-32)
   │    └─ deploy command  npm run deploy:ci  →  node scripts/release.mjs deploy --ci
   │           schema drift check   node scripts/d1_schema_snapshot.mjs --check   (BLOCKING since chunk 5: exit 2 = drift → deploy stops; exit 1 = live schema unreadable → 3 tries, then deploy with a warning)
   │           migrations           wrangler d1 migrations list/apply madagascar-db --remote   ← BEFORE the code
@@ -169,12 +170,14 @@ and somebody has to actually run them.
 | Wrong data written by a migration | a corrective forward migration (record it in the ledger) | D1 Time Travel, unless the damage is broad — the database is shared with cf-astro and Time Travel rewinds *everything* (7-day window on Workers Free; see [`disaster-recovery.md`](disaster-recovery.md) §2) |
 | Deploy refused: "required secret missing" | `npx wrangler secret put <NAME>` then re-run the build | remove the name from `[secrets] required` to make it pass |
 | Deploy refused: "live schema differs from database/schema.snapshot.sql" | production's schema is not what the tests ran against: `node scripts/d1_schema_snapshot.mjs`, commit the regenerated snapshot, push again | never edit the snapshot by hand — a hand edit in `8fcc3d6` left a stale header count that the drift check then flagged |
+| Build refused: "page script(s) missing from the manifest" | a dependency changed how page scripts are named, so those pages would answer 500 (2026-12-11: `@astrojs/vite-plugin-astro` 0.1.5). Pin the last good version in `package.json` `overrides` and build again | remove the check |
 | Deploy refused: "migration blocked (contract)" | add the `-- contract:` line with the reason and the ledger row, or split the destructive step into a later migration | delete the guard |
 
 ## 6. Verification log
 
 | Date | Checked by | Method | Result |
 |------------|-----------|-------------------------------|------------------------|
+| 2026-12-11 | claude | production 500 on `/dashboard` after `151f4c9` (CF-ADMIN-32): Worker rolled back to version `5c7cb6d2` through the Cloudflare API; `node scripts/release.mjs build --ci` run on the lockfile that broke (fails, naming 3 page scripts) and on the fixed one (passes); `test/release-guards.test.ts` | §1 build stage gains the page-script check; §5 row added. Not checked: a Workers Builds log of the fixed push | pass |
 | 2026-11-27 | claude | scope-limited pass for the 45-day gate: every `npm run` command the runbook names (`build`, `build:ci`, `cf:deploy`, `deploy:ci`, `release`, `verify`) exists in `package.json`, and every `scripts/` path it names exists. Not checked: a live release or rollback, a Builds log | pass |
 | 2026-11-19 | claude | the install step: `npm ci` under npm 12.2.2 on Node 22.23 blocked only `esbuild`, `workerd` and `@sentry/cli`, and `npm run verify` and `npm run build` passed with all three denied (`sentry-cli --version` answers from `@sentry/cli-linux-x64`); Cloudflare's build image page read the same day (npm 10.9.2 default, `packageManager` honoured, Node 22.23.4 preinstalled). Not checked: a Builds log (not readable from here) | pass |
 | 2026-09-02 | claude | `node scripts/release.mjs preflight` (refuses a dirty tree; `--allow-dirty` passes), `node scripts/release.mjs migrate` against production (drift check clean, nothing pending), `test/release-guards.test.ts` (12), `test/api-health.test.ts` (4) | pass; Builds commands not yet switched (owner step §3) |
