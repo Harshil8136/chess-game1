@@ -42,6 +42,15 @@ await email.send(env, {
 Mount `email.module` beside IAM and providers; `@oltrem/core-http`'s queue handler calls its
 `onEvent` for `email.send`.
 
+## Checking a list import first
+
+On a list's Add contacts page each way (file, paste, people you emailed) has **Check first**: it
+posts the same words to `POST /lists/:id/import?preview=1`, which writes nothing and answers how
+many are new, already on the list, on the do-not-email list and skipped, with the first five rows
+(one extra read of the do-not-mail list). It also warns, without refusing, of shared inboxes such
+as info@ (emailed, but few replies) and of people at a domain already found to have no mail server
+(they will bounce; a domain not yet looked up is not counted). **Add them** then posts the same words for real.
+
 ## Settings
 
 All on the system layer, an Owner's to change.
@@ -97,3 +106,9 @@ Worker's `email` handler, given `bucket` and `worker`.
 
 `email.write(env, actor, input)` is `POST /write` as a function, with the same checks, Undo and
 Sent; the inbox replies through it with a `thread` (refused with `later`).
+
+## Before sending: pictures without a description
+
+Write and the design check say, on their own line like dead links, when a picture has no
+description (`alt`): people whose mail app blocks pictures see nothing where it is. A 1-pixel
+picture is not counted. Nothing stops the send.

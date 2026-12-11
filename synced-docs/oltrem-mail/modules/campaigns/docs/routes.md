@@ -17,7 +17,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | Routes | Capability | What they do |
 | --- | --- | --- |
 | `GET /places` | `campaigns.write` | Where the person may start one |
-| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=` | `campaigns.read` | The list; one with counts, today, preview, what is missing, `files`, `withoutFile`; its first 100 people |
+| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list; one with counts, today, preview, what is missing, `files`, `withoutFile`; its people 100 a page (`more` says if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
 | `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/list` (CSV body), `POST :id/test` | `campaigns.write` | A draft, its fields and sender (`campaigns.send` once sending), deleting, its file, a test |
 | `POST :id/files?name=&mode=` (`everyone` or `each`), `DELETE :id/files/:fileId` | `campaigns.write` | A draft's files |
 | `POST :id/list/add` (CSV, or `typed=1&confirm=1`), `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |

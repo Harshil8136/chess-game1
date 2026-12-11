@@ -44,3 +44,15 @@ From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
 | P1842 | A sent campaign with tracking off | Delivered says "opens and clicks not tracked"; no Clicked figure |
 | P1843 | Settings for campaigns: a footer without a number, then start a campaign | It does not start and asks for a postal address in the footer |
 | P1844 | Compose: an email whose link words show one site (www.example.com) but go to another | Send asks once: the link shows one site and goes to another |
+
+From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1845 | Email, Sent: open an email | Its steps with times, the reason and What to do; a problem shows Send again |
+| P1846 | Inbox: tap Unread, then Starred, then a label chip | The list narrows each time; All brings everything back |
+| P1847 | A sent campaign: People | Chips by result (Delivered, Bounced...); each lists who |
+| P1848 | A list: Add contacts, paste addresses, Check first | Counts of new, known, do-not-mail and invalid, then Add them |
+| P1849 | Email, Sent: open a bounced email | Whether it bounced for good, for now, or was blocked |
+| P1850 | Inbox: reply with Remind me if no reply, 1 day | With no answer it comes back next day, marked No answer yet |
+| P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |

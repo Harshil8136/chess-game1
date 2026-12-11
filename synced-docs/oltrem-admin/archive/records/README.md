@@ -209,3 +209,4 @@ The later records of 25 November, and those since:
 | [Room guard](2026-12-11-room-guard-and-collator.md) | old rows to the bucket from 70% of the size limit; AI door's first call 5 ms lighter |
 | [Mail refresh: inbox placement and Inbox health](2026-12-11-inbox-placement-and-health.md) | campaigns untracked by default, Feedback-ID, more signs, 0.1% pause, Inbox health page, email AI actions |
 | [Servers and Claude sessions](2026-12-11-servers-and-claude-sessions.md) | any Linux server by an agent that calls out; watched services; Claude Code sessions; no paid key |
+| [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |

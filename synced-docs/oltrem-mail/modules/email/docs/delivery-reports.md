@@ -23,6 +23,13 @@ Each report is one write on its message, which keeps milestones, not a row per e
 
 - **The outcome:** delivered, deferred, bounced or refused, with its time, the provider's words
   (`reason`) and `permanent` (1 for good). One for good is never replaced.
+- **The kind of bounce (2026-12-11):** not stored; `bounceKind` (`src/bounce.ts`) reads it from the
+  stored outcome, `permanent` and `reason`, and Write's delivery story says it in words. The
+  status code decides first (`5.7.x` or any policy, spam or reputation words: **blocked**;
+  `4.x.x` or `5.2.x`, a full mailbox, a busy server: **soft**; `5.1.x`, an address that does not
+  exist: **hard**), then the words, then `permanent`. Only `permanent` still decides the
+  do-not-mail list (a bounce or refusal for good lists the address; three soft bounces in 30 days
+  do too), so the kind changes no behaviour.
 - **The first times:** the first open by a person, by a machine (Brevo's `proxy_open`, Apple's
   proxy, never counted as a reader), the first click, the spam report and the unsubscribe.
 

@@ -56,7 +56,12 @@ Compose button); the frame draws no tabs row over them.
 - **Drafts and Scheduled**: one page, mail rows, Delete or Take back on the ticked rows.
 - **Sent**: cut into days on the company's clock, filtered (all, opened, on the way, problems)
   with counts; an email opens as a conversation with **Forward**, **Send again** and **What became
-  of it** as a timeline.
+  of it** as a timeline: Written, Handed to the service (by name), then Delivered, Bounced for good
+  or for now, Refused, Reported as spam, Opened, Clicked, each with its time and the service's
+  reason. A problem adds a "What to do" line (a final bounce or a spam report puts the address on
+  the do-not-mail list; a temporary bounce is not retried) and a **Send again** button, which only
+  opens a new email in Write. Rows and the open email read one state through `deliveryTag` /
+  `DeliveryPill`. The open email reads one extra row to name the service.
 - **Usage and limits** (`/email/usage`, `src/usage-page.tsx`), in plain words: each provider's
   emails used and left with when it resets (`GET /usage`), the add-ons' gauges, how the allowance
   is protected, and the Cloudflare plan's measured figures (`GET /api/health/budgets`, for those
@@ -70,3 +75,7 @@ through these routes. Its state is `draft`, `scheduled`, `queued` (still takeabl
 to `sent` in one guarded update, so an email taken back (a draft by then) is dropped unsent and two
 racing moves cannot both win. When the queue refuses at once, a draft stays a draft with its
 `problem`, and a new email is not kept, since the page still shows what was typed.
+
+## Add an invite
+
+Next to the paper clip, a calendar menu asks for a title, a day, a start and an end time on the company's clock, and an optional place. Pressing Attach the invite saves the draft and attaches a generated `invite.ics` through the same files route as any file (`POST /api/email/written/:id/files`): a standard `text/calendar` event (RFC 5545, `METHOD:PUBLISH`) with UTC times, every typed value escaped and lines folded at 75 octets (`src/invite.ts`). Nothing else is stored. A missing field or an end before the start is answered in words and nothing is saved.

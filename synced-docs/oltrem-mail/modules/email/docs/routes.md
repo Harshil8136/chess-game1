@@ -31,7 +31,7 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `GET /usage/brief` | `email.read` | The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit |
 | `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month |
 | `GET /health` | `email.read` | Inbox health (2026-12-11), the page `/email/health`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 days of `email_messages` in one query, the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
-| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam (2026-12-11): `{ signs, dead, masked, advice }`; reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
+| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam (2026-12-11): `{ signs, dead, masked, noAlt, advice }` (`noAlt`: pictures with no description, HTML only); reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
 | `GET /ready` | `email.read` | [Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer |
 | `POST /ready/check` | `email.manage` | Each service asked with its key, the From domain checked, then the readiness |
 | `POST /release` | `email.manage` (company) | Held messages released, the first ten sent now, the rest by `email.release` |
@@ -108,7 +108,7 @@ All need `email.senders.use`; see [Write](write.md).
 | `GET /lists/sample` | `email.lists.write` | `list-sample.csv`, two example rows |
 | `GET /lists/:id?q=&after=` | `email.lists.read` | Counts, last import's reason, 50 people |
 | `PATCH /lists/:id` | `email.lists.write` | Name or description |
-| `POST /lists/:id/import?mode=&consent=&note=&source=&typed=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing |
+| `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain already looked up and found to take no mail; a domain not yet asked is not counted) |
 | `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED` |
 | `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
 | `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |
