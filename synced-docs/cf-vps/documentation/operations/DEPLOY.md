@@ -113,7 +113,7 @@ compares the table's fingerprint (`ROUTE_TABLE_ID`) with the Worker's and says w
 
 `npm run agent:deploy [-- <ssh-host>]` (`scripts/deploy-agent.mjs`):
 
-1. Builds the agent with `tsc` and writes `VERSION` (`<git sha>[-dirty]-<timestamp>`).
+1. Builds the agent with `tsc` from the `typescript` 5.x package (the type check, `npm run typecheck`, runs TypeScript 7, installed as `typescript7`; `typescript` stays 5.x because TypeScript 7 has no programmatic API for the tools that import it) and writes `VERSION` (`<git sha>[-dirty]-<timestamp>`).
 2. Packs a tarball and copies it with `host/lib`, `00-baseline`, `30-node` and `60-agent` to a
    temporary folder on the server over SSH.
 3. Runs `60-agent apply.sh install <tarball> <version>` as root. It unpacks the release
