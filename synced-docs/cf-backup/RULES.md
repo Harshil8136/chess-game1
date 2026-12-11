@@ -64,6 +64,9 @@ disagree, the plan wins and this file is the bug. Plan doc 12 §7 describes key 
    `package.json` allows it: `esbuild` and `workerd` are denied (their binaries come from
    platform packages). `.npmrc` sets `min-release-age=7`, so `npm install` only picks
    versions public for 7 days.
+   Since 2026-12-11 `npm run typecheck` runs TypeScript 7 (the native compiler), installed
+   under the alias `typescript7` (owner-approved trial). `typescript` 5.9.3 stays for any tool
+   that imports it as a library, because TypeScript 7 ships no programmatic API.
 5. **`npm run verify` before every push.** Workers Builds runs the same command as its
    build step, before it deploys; a red verify is a blocked deploy. In the workspace
    checkout, also run `python .agents/scripts/checklist.py cf-backup --skip-runtime` from

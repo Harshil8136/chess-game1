@@ -3,10 +3,10 @@
 | Field | Value |
 |-------|-------|
 | source_repo | mascotasmadagascar-cmd/cf-backup |
-| source_commit | 48bd39c8563740f2176a8d8b4c791e0d981ed9e8 |
+| source_commit | 6a7e196850847747b9dea2d23dd7f9092afd4ba7 |
 | source_ref | main |
 | triggered_by | push |
-| synced_at | 2026-11-20T04:17:40.629Z |
+| synced_at | 2026-12-11T02:16:05.626Z |
 | files | 20 |
 
 Published by `.github/workflows/sync-docs.yml`. The list of published files is
