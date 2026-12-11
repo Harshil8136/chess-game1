@@ -140,3 +140,7 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
 | P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
 | P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy requests and Deployments as "Also here" |
+| P1860 | Projects, Quotes, Invoices lists: tap a row | It opens; a chevron ends each row; ticks still work |
+| P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
+| P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
+| P1863 | Receiving, Add an item; Create list | A narrow card, fields two to a row, dropdown picks |

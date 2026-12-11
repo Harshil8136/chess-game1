@@ -73,13 +73,20 @@ a paid one is never voided. A voided draft never reaches the customer; a sent on
 invoice due in `remindBefore` (3) days and each due yesterday and unpaid, with the total and how to
 pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 
+**Repeating invoices** (2026-12-11, migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
+`repeat_send`, and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
+and moves `repeat_next` on in one batch, guarded on the date it read, so a rerun makes none; a
+missed run makes one copy. Month-end days clamp. Past `repeat_until`, or voided, it stops. With
+`send` the copy goes through Send; one that cannot stays a draft and the run reports it to Health.
+Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
+
 ## The pages
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC); chips All, Draft, Sent, Overdue (sent and past due), Paid, Void with counts; a search and a Filter (dates, customer, amount), kept by a saved view; **New invoice** by the title, for an Owner a **Card payments** icon; rows: number, customer, date, due, total, status. `?email=` shows one customer's |
+| `/invoices` | Tiles: Owed to you, Overdue, Paid this month (UTC); chips All, Draft, Sent, Overdue (sent and past due), Paid, Void, Repeating with counts; a search and a Filter (dates, customer, amount), kept by a saved view; **New invoice** by the title, for an Owner a **Card payments** icon; rows: number, customer, date, due, total, status. `?email=` shows one customer's |
 | `/invoices/new` | The editor, top down like the paper: customer (a CRM search fills Bill to, address and links), details (**Payment terms** set the due date), lines, Add discount, Add shipping charge, Tax, notes from Business details, **More options**; the foot: Total, Preview, **Save draft**, **Send**. `?quote=` fills from an accepted quote, `&part=<n>` bills one payment part; `?email=` the customer |
-| `/invoices/:id` | Tiles Status, Total, Due date (red when late) or Paid, Customer, Location; main button Send, or Record payment; Edit (draft), Resend, Download PDF, Duplicate; More: Print, Void invoice; the paper below; after a send, whether the email went, with a link to Email settings |
+| `/invoices/:id` | Tiles Status, Total, Due date (red when late) or Paid, Customer, Location; main button Send, or Record payment; Edit (draft), Resend, Download PDF, Duplicate, Repeat (a line "Repeats every month · next on ..." with Change and Stop repeating once set; a copy says "Made from invoice No. N"); More: Print, Void invoice; the paper below; after a send, whether the email went, with a link to Email settings |
 | `/invoices/:id/change` | The same editor, for a draft |
 
 The account page lists "Your invoices": number, title, state (To pay, Overdue, Paid, Cancelled),
@@ -134,6 +141,8 @@ audited and reported with the payment's id.
 | `POST /invoices/:id/void` | `invoices.make` at its place | Voids a draft or a sent one |
 | `POST /preview` | `invoices.make` at the place | The paper from what is typed so far, saving nothing |
 | `POST /invoices/:id/duplicate` | `invoices.make` at its place | A new draft with the same customer, lines and words, the same days to pay from today |
+| `POST /invoices/:id/repeat` | `invoices.make` at its place | Makes it repeat: `every` (week, month, quarter, year), `next` (today or later), `until` (optional, not before `next`), `send`; not for a void invoice |
+| `POST /invoices/:id/repeat/stop` | `invoices.make` at its place | Stops it repeating; the copies already made stay |
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | Marks an invoice paid by card, above |
 

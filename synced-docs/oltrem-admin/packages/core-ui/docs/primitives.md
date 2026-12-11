@@ -34,7 +34,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Popover` | The popover API | Dismissed by a tap outside; centred without the script |
 | `PeekHead` | A record panel's `<header>` | One bar: section, "2 of 6", icon tools; the name large under it |
 | `Tabs`, `Pagination` | `<nav>` of links | Tabs on an underline (`ui-tabs`), the marked one in its `hue`, never bold, with `icon` and `count`; arrow keys; `rel="prev"`/`"next"`, ends disabled |
-| `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar` |
+| `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar`; with `opens`, the whole row or card opens its title link and ends in a chevron (2026-12-11) |
 | `BulkBar` | A `<form>` to the screens' `/do/bulk` | Counts the ticks and waits for one; a destructive action asks and is red; posts without the script |
 | `Badge`, `StatusPill` | `<span>` | Four health states, always a dot and a word |
 | `Checklist` | `<ul>` | Each check an icon, its state in words, what was found, and what to do |

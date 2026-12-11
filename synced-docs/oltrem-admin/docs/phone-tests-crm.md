@@ -61,3 +61,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1811 | Quote settings: Add a rule (10%, subtotal at least 1000); a quote over 1000 | Volume discount line added at 10% |
 | P1812 | Change or remove that discount; add a line | The rule does not come back |
 | P1791 | Contacts, More, Export, with more than 1,000 contacts | One file with every contact, head once |
+| P1870 | An invoice: Repeat, Every month, next in 2 days | "Repeats every month · next on ...", Change, Stop repeating; listed under Repeating |
+| P1871 | Two days later | A new draft, same lines, "Made from invoice No. N"; next date a month on |
+| P1872 | Change: Send it by itself, Ends before the next one | The copy is emailed; then the repeat line is gone |
