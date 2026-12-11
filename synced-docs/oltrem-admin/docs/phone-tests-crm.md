@@ -43,3 +43,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
 | P1765 | Shipment, Certificate of conformance | PDF opens with PO, drawing, lot |
 | P1766 | Set the statement and signer; reopen it | Your words show |
+| P1791 | Contacts, More, Export, with more than 1,000 contacts | One file with every contact, head once |

@@ -105,7 +105,7 @@ note may mention up to 10 readers (`GET /people`).
 | `/crm/fields` | Custom fields (**Change**, **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
 
 `/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
-Owner, **Remove for good**. **Download CSV** (`crm.export`): the narrowed list, 1,000 rows.
+Owner, **Remove for good**. **Download CSV** (`crm.export`): all of the narrowed list, in pages of 1,000.
 Counts stop at 1,001 (`COUNT_CAP`).
 
 Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
