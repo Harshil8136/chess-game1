@@ -26,6 +26,7 @@ Restore. **Why.** The owner's brand system of 11 Dec: one logo kit, every file t
 instead of a Cloudflare token that could write the whole namespace. The browser caches the theme
 through the page, not localStorage (no flash, no script).
 
-**Checked.** `pnpm verify` (in the commit message); phone tests P1880-P1884. Not checked: the
-Worker, bucket and address are not created yet (waiting for the owner's yes), so nothing was seen
-live.
+**Checked.** `pnpm verify` (in the commit message); phone tests P1880-P1884. On his yes (13:27Z) the
+bucket, the KV namespace, the Worker at brand.oltrem.com and its key were made through the
+Cloudflare API, and both settings were saved in the one portal. Not checked: an answer from the
+live address (this machine cannot reach it), and any logo, since the kit was not uploaded yet.

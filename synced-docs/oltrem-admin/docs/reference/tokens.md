@@ -12,7 +12,7 @@ sources: [config/tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 3 active, 24 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 4 active, 23 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -46,13 +46,13 @@ planned; none: a key pair the portal makes on Backups, Download the backup key, 
 
 ## BRAND_WRITE_KEY
 
-planned; none: 32 random bytes, base64url, the brand CDN Worker. Source: archive/records/2026-12-11-brand-system.md.
+active; none: 32 random bytes, hex, the brand CDN Worker; created 2026-12-11. Source: archive/records/2026-12-11-brand-system.md.
 
 - May do: none: signs a change of a portal's logo choice; reads need no key
 - Used by: packages/brand; settings.brand_key
-- Stored in: a Worker secret and a hidden setting
+- Stored in: a Worker secret, a hidden setting
 - Rotation: set both again
-- Why: Only the Vendor changes a portal's logo.
+- Why: Only the Vendor changes logos.
 
 ## CLOUDFLARE_ACCOUNT_ID
 
