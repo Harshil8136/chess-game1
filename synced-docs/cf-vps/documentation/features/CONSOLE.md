@@ -22,15 +22,18 @@ tags: [feature, console, ui, pages]
 
 - It runs inside the portal's Server page. The portal frames the console and decides who may
   open the page at all; the console decides what each person may do inside it.
-- A bar under the portal header (`src/ui/shell/`) holds the launcher (the current page;
-  opens every page as tiles in their groups, with a search box, Enter opening the first match,
-  and the last five pages visited in this browser; from 768 px it keeps one width whatever the
-  page's name, so the icons beside it never move from page to page); from 768 px every page as an icon in its
-  group, named on hover, in a strip that scrolls sideways when it is narrower than the icons
-  (none is ever dropped); a count of things that need a person, which opens their list (Needs
-  attention); and the live status as a dot and its words. Under 768 px every page is named in
-  one row under the bar, by group, that scrolls sideways and keeps the current page in view
-  (`test/ui-shell-nav.test.ts`). The look and the building blocks are the
+- One slim bar under the portal header (`src/ui/shell/`) holds the launcher (the current page
+  and its icon; opens every page as tiles in their groups, with a search box, Enter opening the
+  first match, a row of group choices that scrolls sideways, and the last five pages visited in
+  this browser) and the live status as a dot and its words. There is no icon strip and no
+  second row of pages, on a phone or a computer. What needs a person (Needs attention) is a
+  small count on the launcher, in the warning colour or the critical one when a failure is
+  among them, and the first row of the pages dialog, which opens its list; the Overview does
+  not list these things itself. Every page stays reachable from the dialog
+  (`test/ui-shell-nav.test.ts`). Since 2026-12-11 the console's colours, surfaces and radii take
+  their values from the Oltrem kit (navy dark surfaces, soft one-colour panels, indigo accent,
+  8 px panels), still at WCAG AA in both themes (`test/design-tokens.test.ts`); the warm clay
+  colour stays on the Claude panel only. The look and the building blocks are the
   design system (`documentation/reference/DESIGN-SYSTEM.md`, private).
 - **The console follows the portal's theme.** It is framed same-origin by the portal, so it
   reads the portal's `data-theme` (dark or light, set by the portal's theme toggle) when it
