@@ -114,6 +114,7 @@ a grant, and nobody else does, whatever their inbox rights, until the person lea
 manage mailboxes there may read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox instead of refused, and a
 mailbox may copy each message to a verified address. Once a day the job reads the zone's rules and
 makes missing ones again, and turns the catch-all on only while that mailbox is chosen.
+A person's mail goes, by default, to their own sign-in email address and is not kept in the portal: Cloudflare must verify that address first (it emails them a link), and until they press it the mail is kept in the portal and a warning names them. A person, or whoever manages the mailbox, may choose instead the portal's inbox or both, for each mailbox; the setting only decides it for people added later.
 
 The familiar parts (Updates, one-press unsubscribe, snooze, mute, sweep, search words, swipe,
 automatic reply, saved replies, No answer yet, stars, labels, quick settings, keys, the storage

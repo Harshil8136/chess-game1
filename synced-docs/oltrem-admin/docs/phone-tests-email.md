@@ -41,7 +41,7 @@ From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
 |---|---|---|
 | P1840 | Email, Inbox health | A band at the top, each domain's checks with a fix, 7 days of bounces and spam reports |
 | P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
-| P1842 | A sent campaign with tracking off | Delivered says "opens and clicks not tracked"; no Clicked figure |
+| P1842 | A sent untracked campaign | "opens and clicks not tracked" |
 | P1843 | Campaign footer without a number, then start | It asks for a postal address |
 | P1844 | Compose: link words show one site, go to another | Send asks once |
 
@@ -57,6 +57,7 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, it is back next day: No answer yet |
 | P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |
 | P1916 | Email, Settings: Continue with Google | Google's sign-in opens |
-| P1917 | A person's first name @ your domain: email them | It arrives in their Inbox, not in others' |
-| P1918 | Email a made-up address @ your domain | It lands in hello@, no bounce |
-| P1919 | Deactivate a person, then email them | It lands in hello@ |
+| P1917 | Email a person's firstname@ | It reaches them only |
+| P1918 | Email a made-up address | In hello@, no bounce |
+| P1919 | Email a deactivated person | In hello@ |
+| P1920 | Mailboxes: a person's row | Where mail goes: own email |

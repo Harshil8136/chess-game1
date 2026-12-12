@@ -23,6 +23,7 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | Setting | `mail.inbox.keep_days` | Remove older mail and its copy; 0 (default) keeps all; the Owner's |
 | Setting | `mail.inbox.spam_score` | File mail scoring at least this as spam; 0 (default) files none |
 | Setting | `mail.people_mailboxes` | `off` (default), `first` (`ana@`) or `first.last` (`ana.perez@`): a mailbox made for each person; the Owner's |
+| Setting | `mail.people_delivery` | `personal` (default: their own sign-in address, kept in the portal until Cloudflare verifies it), `portal` or `both`: where a new person's mail goes; mailboxes already made keep theirs; the Owner's |
 | Setting | `mail.unknown_to` | A mailbox id: keeps mail to addresses with no mailbox, instead of refusing it; empty (default) refuses |
 | Setting | `mail.leavers_to` | A mailbox id: keeps the mail of people who left; empty (default) uses `mail.unknown_to` |
 

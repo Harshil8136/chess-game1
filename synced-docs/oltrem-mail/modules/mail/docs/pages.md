@@ -40,3 +40,4 @@ Never KV (M-3).
 | `1019` | `mail_threads_unread` (Home's card) and `mail_messages_received` (retention) |
 | `1022` | Drops the unread `mail_messages_age` index |
 | `1027` | Mailboxes' `owner`, `goes_to`, `copy_to`, `probe`, `probed_at`, `alerted`; `mail_cloudflare.repaired_at` |
+| `1028` | Mailboxes' `delivery` (where a person's mail goes) and `personal` (their own address) |
