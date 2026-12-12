@@ -145,3 +145,9 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |
 | P1735 | A company with phone, website, LinkedIn, country: About | Coloured groups, icons, flag; call, open and copy work |
 | P1745 | Sales, Products: add one with a code, search it, Archive, Restore | Found; moves and back |
+| P1746 | Product: add 2 price breaks, remove 1, Save | The kept row shows |
+| P1747 | Quote, Add from products (with breaks): quantity 5, 20, then type a price | Price drops; typed price stays |
+| P1748 | Products without amounts access | No prices or breaks |
+| P1749 | Sent quote: Mark as accepted, untick an optional line; another: Mark as declined | Total drops; Declined |
+| P1750 | Send to a non-customer | Email says reply with name and PO |
+| P1751 | Owner sets line costs; someone else saves | Margin shown; costs kept |

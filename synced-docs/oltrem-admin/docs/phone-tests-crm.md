@@ -17,12 +17,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
-| P1746 | Product: add 2 price breaks, remove 1, Save | The kept row shows |
-| P1747 | Quote, Add from products (with breaks): quantity 5, 20, then type a price | Price drops; typed price stays |
-| P1748 | Products without amounts access | No prices or breaks |
-| P1749 | Sent quote: Mark as accepted, untick an optional line; another: Mark as declined | Total drops; Declined |
-| P1750 | Send to a non-customer | Email says reply with name and PO |
-| P1751 | Owner sets line costs; someone else saves | Margin shown; costs kept |
 | P1761 | Products: type the first letters of a name, then of a code; then a middle word | First two find it; the middle word does not |
 | P1762 | Product page, Client prices: pick a company, enter a price, Set the price; Remove | Listed with the company; gone after Remove |
 | P1763 | Quote for that company, Add from products | Line takes the client price, no breaks; another company gets the product price |
@@ -55,7 +49,8 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
 | P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
 | P1894 | A deal with a contact who has email | An Email panel lists their threads |
-| P1930 | A company, computer: facts strip, About, middle | One quiet strip ("No activity · + Schedule"); About plain, labels on one line, City, Province / State, Country; Description in Brief |
+| P1930 | A company, computer: facts strip, About, middle | Its letters on a coloured square before the name; each fact's icon on a coloured tile, the strip only as wide as its words; About groups each a colour, labels on one line; Description in Brief |
 | P1931 | Middle: Activity, then History, chips Notes and System | Activity lists what people logged; each chip narrows History; a key's line reads its name and API |
 | P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |
-| P1933 | Companies list, open one beside it | "6 of 50" by the arrows; Follow, Log, Deal on top; facts two by two, no box; tab counts |
+| P1933 | Companies list, open one beside it | Its mark beside the name; "6 of 50" by the arrows; Follow, Log, Deal on top; four facts on one row; About with no box; tab counts |
+| P1934 | A company, About: tap Domain to change it | One small field, small Save and Cancel under it, no icon over the field; Cancel closes it with no reload |
