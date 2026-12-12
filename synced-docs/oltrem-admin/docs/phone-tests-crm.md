@@ -17,20 +17,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
-| P1721 | New invoice: find a customer, pick a company; Payment terms | Bill to fills; due date follows |
-| P1722 | Add a line, discount, shipping, tax | Total follows |
-| P1723 | Save draft, Edit, Send; Duplicate | Draft; Sent; a new draft |
-| P1724 | Invoices, Quotes: Overdue chip, search, Filter, Clear | Rows narrow; red only Overdue |
-| P1725 | Shipping and Receiving: search and Filter | Rows narrow; Clear returns |
-| P1726 | Ship it; open the slip link signed out; alter it | PDF opens; altered: not found |
-| P1699 | A deal, Link a record; a contact's role | Initials badge + kind chip; coloured role dots |
-| P1727 | Business details; new invoice; a quote | Cards two across; More details chevron; total bar one row; paper full height |
-| P1728 | Contacts, Filter, Last contacted, Last 30 days | Common fields first; one tap filters |
-| P1729 | New quote, before typing; Bill to | Paper at once; name under Prepared for |
-| P1730 | New invoice: paste 2 sheet rows into a line; reload | 2 lines; Restore it brings them back |
-| P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |
-| P1735 | A company with phone, website, LinkedIn, country: About | Coloured groups, icons, flag; call, open and copy work |
-| P1745 | Sales, Products: add one with a code, search it, Archive, Restore | Found; moves and back |
 | P1746 | Product: add 2 price breaks, remove 1, Save | The kept row shows |
 | P1747 | Quote, Add from products (with breaks): quantity 5, 20, then type a price | Price drops; typed price stays |
 | P1748 | Products without amounts access | No prices or breaks |
@@ -69,3 +55,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
 | P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
 | P1894 | A deal with a contact who has email | An Email panel lists their threads |
+| P1930 | A company, computer: facts strip, About, middle | One quiet strip ("No activity · + Schedule"); About plain, labels on one line, City, Province / State, Country; Description in Brief |
+| P1931 | Middle: Activity, then History, chips Notes and System | Activity lists what people logged; each chip narrows History; a key's line reads its name and API |
+| P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |
+| P1933 | Companies list, open one beside it | "6 of 50" by the arrows; Follow, Log, Deal on top; facts two by two, no box; tab counts |

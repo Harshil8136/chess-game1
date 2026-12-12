@@ -131,3 +131,17 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1714 | Open a quote, an invoice and a packing slip, Print | Your name, address, tax numbers at the left; the large word, number and dates at the right; Bill to |
 | P1715 | An invoice: Amount due box; mark it paid | Paid, Balance due; then PAID across the page, Balance due 0.00 |
 | P1716 | Payment terms Net 15, Make an invoice | The due date is 15 days on |
+| P1721 | New invoice: find a customer, pick a company; Payment terms | Bill to fills; due date follows |
+| P1722 | Add a line, discount, shipping, tax | Total follows |
+| P1723 | Save draft, Edit, Send; Duplicate | Draft; Sent; a new draft |
+| P1724 | Invoices, Quotes: Overdue chip, search, Filter, Clear | Rows narrow; red only Overdue |
+| P1725 | Shipping and Receiving: search and Filter | Rows narrow; Clear returns |
+| P1726 | Ship it; open the slip link signed out; alter it | PDF opens; altered: not found |
+| P1699 | A deal, Link a record; a contact's role | Initials badge + kind chip; coloured role dots |
+| P1727 | Business details; new invoice; a quote | Cards two across; More details chevron; total bar one row; paper full height |
+| P1728 | Contacts, Filter, Last contacted, Last 30 days | Common fields first; one tap filters |
+| P1729 | New quote, before typing; Bill to | Paper at once; name under Prepared for |
+| P1730 | New invoice: paste 2 sheet rows into a line; reload | 2 lines; Restore it brings them back |
+| P1731 | Business details: Modern, Navy, Leave it off; Save; open a quote | Navy band, no logo; blocks coloured; bar floats |
+| P1735 | A company with phone, website, LinkedIn, country: About | Coloured groups, icons, flag; call, open and copy work |
+| P1745 | Sales, Products: add one with a code, search it, Archive, Restore | Found; moves and back |

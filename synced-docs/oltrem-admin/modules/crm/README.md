@@ -81,7 +81,8 @@ form; removed, it waits 30 days (**Put back**), then `crm.purge` drops its value
 ## Timeline, files, followers and mentions
 
 Each company, contact and deal keeps a timeline, newest first, 20 a page: made, changed, stage
-moves, links, activities, files.
+moves, links, activities, files. `GET .../timeline?only=` narrows it (`activity`, `notes`,
+`activities`, `deals`, `system`); a line an API key made carries the key's name as `byName`.
 
 Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a picture opens in place.
 
@@ -95,7 +96,7 @@ follower but the actor through `send` (notification or email, by choice). A note
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | Three columns (About in coloured groups, a pencil a field, empties folded; a note box, **Upcoming** over history, Email; Related), phone `?tab=`; **Call**, **Email**, **Add a deal**, **More** (Remove) |
+| `/crm/:object/:id` | A quiet facts strip ("+ Schedule" when nothing waits); three columns: About (plain groups, labels on one line, long texts whole, empties folded), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", one "Nothing linked yet" list, Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
 | `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days), won by month (12 months), activities per person (7 days); CSV each but the months |
