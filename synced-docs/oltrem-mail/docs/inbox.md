@@ -107,7 +107,8 @@ IMAP is not included: the portal is the mail app.
 **People's mailboxes.** While the setting "A mailbox for each person" is on (off by default), the
 `mail.people` job makes each active person of the portal a mailbox on the route domain, with its
 rule and a test message that proves mail arrives (the message carries a header the inbox reads and
-does not keep). People keep their address when their name changes, as in Google Workspace. When a
+does not keep; it is sent ten minutes after the rule is made, once Cloudflare has spread it, and a
+bounced test never puts the address on the do-not-mail list). People keep their address when their name changes, as in Google Workspace. When a
 person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
 kept in the leavers' mailbox. A person's mailbox is private: its owner reads and answers it without
 a grant, and nobody else does, whatever their inbox rights, until the person leaves; then those who
