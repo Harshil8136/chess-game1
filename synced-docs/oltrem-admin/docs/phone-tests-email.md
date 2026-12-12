@@ -61,3 +61,4 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P1918 | Email a made-up address | In hello@, no bounce |
 | P1919 | Email a deactivated person | In hello@ |
 | P1920 | Mailboxes: a person's row | Where mail goes: own email |
+| P1921 | Write, Preview | Phone, Desktop, Dark mode |
