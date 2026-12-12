@@ -104,6 +104,17 @@ rule the key may not make shows its dashboard step and is retried every few minu
 mailbox's first hour, hourly after. Who reads and who sends from each mailbox are capabilities.
 IMAP is not included: the portal is the mail app.
 
+**People's mailboxes.** While the setting "A mailbox for each person" is on (off by default), the
+`mail.people` job makes each active person of the portal a mailbox on the route domain, with its
+rule and a test message that proves mail arrives (the message carries a header the inbox reads and
+does not keep). People keep their address when their name changes, as in Google Workspace. When a
+person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
+kept in the leavers' mailbox. A person's mailbox is private: its owner reads and answers it without
+a grant, and nobody else does, whatever their inbox rights, until the person leaves; then those who
+manage mailboxes there may read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox instead of refused, and a
+mailbox may copy each message to a verified address. Once a day the job reads the zone's rules and
+makes missing ones again, and turns the catch-all on only while that mailbox is chosen.
+
 The familiar parts (Updates, one-press unsubscribe, snooze, mute, sweep, search words, swipe,
 automatic reply, saved replies, No answer yet, stars, labels, quick settings, keys, the storage
 gauge) came from [the research on easier mail](../archive/records/2026-11-02-easier-mail.md) and

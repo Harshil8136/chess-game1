@@ -2,7 +2,7 @@
 title: "@oltrem/email: delivery reports, the do-not-mail list, health, personal data"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-12
 sources: [modules/email/src/email.ts, reports.ts, lists.ts]
 ---
 
@@ -67,7 +67,7 @@ never mailed with "left this list" (`LEFT_WORD`), and an import does not bring t
 | --- | --- | --- |
 | `email.sending` | a message of the last day waits for a provider | one waits for a retry after every provider refused it |
 | `email.quota` (hourly) | an instance at its last tenth (or, if only "left" is known, none) | a provider says none left |
-| `email.domains` | a passing domain now fails, or one added over a day ago never passed | |
+| `email.domains` | a passing domain now fails, one added over a day ago never passed, or replies to a sender address bounce | |
 | `email.kinds` | a kind's pick was removed or is bulk-only | |
 | `email.ready` | a [Ready to send](bulk-mails-pipe.md#ready-to-send) check may cost mail | one stops every email |
 

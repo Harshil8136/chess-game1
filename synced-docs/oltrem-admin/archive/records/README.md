@@ -213,3 +213,4 @@ The later records of 25 November, and those since:
 | [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |
 | [Brand system](2026-12-11-brand-system.md) | logo CDN, Branding page, colours follow the logo; P1860-P1864 |
 | [Sales plan pieces](2026-12-11-sales-plan-kit-pieces.md) | first reply time on forms; public booking page; CRM email and drafted follow-ups |
+| [Mail refresh: a private mailbox for each person](2026-12-12-people-mailboxes.md) | firstname@ mailbox per person, test message, leavers, catch-all, copy, daily repair, alerts |

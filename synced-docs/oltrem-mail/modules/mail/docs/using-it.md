@@ -2,7 +2,7 @@
 title: "@oltrem/mail: using it, the Cloudflare route, records, routes"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-12
 sources: [modules/mail/src/module.ts, cloudflare.ts, records.ts, routes.ts, forwarding.ts, improvmx.ts]
 ---
 
@@ -70,6 +70,17 @@ provider card's press (email's route taker calls `records`), or **Write them** o
 
 A name outside the zone or a refused key ("make the key again with Zone, DNS, Edit") is said per
 record. 12 records a press, one audit row (`mail.records`), the domain checked again after.
+
+## Replies
+
+`createMail` gives email's route taker a `replies` port (`src/replies.ts`) for the Replies check
+(email's `senders-and-sending-domains-2`). `read` finds the domain's zone and reads Email Routing's
+state, its rules (4 pages of 50), the catch-all and the verified destinations: about six calls, none
+that write. `fix` adds one literal rule for an address no rule receives, to the verified destination
+most enabled forward rules use, else to the Worker when a live mailbox holds the address (that
+mailbox keeps the rule's id). It never changes or deletes a rule, never switches Email Routing and
+never touches MX; a key that may not write says what to do in the dashboard. Nothing is read with
+Mail off or on the builder's computer.
 
 ## Routes
 

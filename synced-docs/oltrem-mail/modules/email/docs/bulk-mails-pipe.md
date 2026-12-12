@@ -2,7 +2,7 @@
 title: "@oltrem/email: bulk mail's pipe, the allowance, Ready to send"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-12
 sources: [modules/email/src/bulk.ts, files.ts, usage.ts, ready.ts, routes.ts]
 ---
 
@@ -46,6 +46,7 @@ was found and the fix. `GET /ready` answers it; Write and the provider pages sho
 | An address to send from | none | |
 | Its domain is verified | | never checked, or not passing |
 | Room left to send | the service says none | |
+| Replies can reach you | | a sender address's replies would bounce, or could not be read (never stops mail; [Replies](senders-and-sending-domains-2.md#replies)). `settled` ignores it |
 | Everyday email lands in the inbox | | every service tracks always (`alwaysTracks`: Brevo, Sender), so Promotions; the fix names one that does not. `settled`: never rechecked |
 
 `email.ready` asks each service hourly; **Check again** (`POST /ready/check`) asks now and checks

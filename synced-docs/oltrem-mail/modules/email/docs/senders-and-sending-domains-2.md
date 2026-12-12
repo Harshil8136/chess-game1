@@ -2,8 +2,8 @@
 title: "@oltrem/email: delivery reports set up by API, the Addresses page"
 status: living
 owner: vendor
-last_verified: 2026-11-26
-sources: [modules/email/src/reports.ts, email.ts, pages.tsx]
+last_verified: 2026-12-12
+sources: [modules/email/src/reports.ts, email.ts, pages.tsx, replies.ts, senders.ts]
 ---
 
 # @oltrem/email: delivery reports set up by API, the Addresses page
@@ -23,6 +23,41 @@ itself (`company`), since they act on every place's mail.
 
 Audited: `email.domain-add`, `-check`, `-confirm`, `-remove`, `email.domains-discover`,
 `email.sender-add`, `-update`, `-remove`, `-default`, `email.kinds`.
+
+## Replies
+
+Each sender address must also receive the answers (`src/replies.ts`, the owner's rule of 2026-12-12:
+checked for every portal and address, never fixed per client). The check keeps one line per address
+in its domain's `checks`, `record: "replies"`, `name: <address>`, so it needs no table. It never
+changes the domain's state, its Gmail, Yahoo and Outlook line or the stuck and slipped warnings.
+
+| Found | Line |
+| --- | --- |
+| No MX, or the null MX of RFC 7505 (`noServer`, shared with the lists' server look-up) | fail |
+| MX at another host | pass on the MX alone: the portal cannot see that service's mailboxes |
+| Cloudflare's MX (`route*.mx.cloudflare.net`), rules not read yet, or the Mail add-on off, or the read refused | waiting, saying so (a warning, never a fail) |
+| Cloudflare's MX, Email Routing off | fail, not fixable by the portal (it never switches Routing) |
+| An enabled rule for that exact address, or an enabled catch-all, that sends to the Worker or forwards to a destination Cloudflare verified | pass |
+| Only a switched-off rule, a forward to an unverified address, or a drop | fail, not fixable (an existing rule is never changed) |
+| No rule names it | fail, **fixable** |
+
+**The fix.** The route taker's `replies` port (`RouteTaker.replies`, built by `@oltrem/mail`; see its
+`using-it`) reads the zone once per check and adds one literal rule for a fixable address. The
+destination: the verified one most enabled forward rules of the zone use, else the Worker when a
+live mailbox holds the address, else nothing is added. The line becomes a pass saying what was
+added; the audit row is `email.replies-fix` (system actor `email`). A fix that cannot be made keeps
+the fail and raises the alert `email.replies.<address>` (critical, through the `alerts` option, the
+same shape as the campaigns' `alerts`), again after a day at most (`alertedAt` on the line) and
+resolved once replies arrive or the address is removed.
+
+**When.** The daily domain check, **Check again**, and when an address is added (`add`, `addOwn`:
+`SenderView.replies` comes back with it). The job reads Cloudflare for `REPLY_READS_PER_RUN` (2)
+domains a run and never in a domain's first day (only the MX); the others keep their last lines
+until their next daily check, which keeps the run inside Workers Free's outside-call budget.
+
+**Shown.** Ready to send's "Replies can reach you" (a warning that never stops mail, so Write lists
+it under what is worth a look), Inbox health (its band says Needs attention, never Not ready), the
+Addresses page's checks, and the `email.domains` health warning.
 
 ## The Addresses page
 

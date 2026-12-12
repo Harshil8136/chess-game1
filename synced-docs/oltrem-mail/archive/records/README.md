@@ -75,3 +75,5 @@ Detail (routes, tables, numbers) goes in the document that owns it, not here. Ad
 | [Inbox health: one page for landing in the inbox](2026-12-11-inbox-health-page.md) | the band, domain checks with fixes, 7-day bounces and complaints against Gmail's lines, tracking, the reader's own filter, free watch tools |
 | [Sent tells each email's story; Inbox filter chips](2026-12-11-sent-story-and-inbox-chips.md) | the steps of a sent email with the reason and what to do, Send again, one status helper; Unread, Starred, Has attachment and label chips |
 | [Bounce kinds, cleaner imports, picture notes, reply reminders, invites](2026-12-11-bounce-kinds-and-inbox-time-savers.md) | hard, soft or blocked in Sent, dead domains and shared inboxes in Check first, pictures without a description, Remind me if no reply, Add an invite |
+| [Replies must arrive](2026-12-12-replies-must-arrive.md) | every sender address checked for replies, shown, fixed with one rule where the add-on may, or alerted |
+| [People's mailboxes](2026-12-12-people-mailboxes.md) | a mailbox for each person from the people list, leavers, unknown addresses, copy, owner access, daily repair |

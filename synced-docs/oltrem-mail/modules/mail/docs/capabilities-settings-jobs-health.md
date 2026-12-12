@@ -22,6 +22,9 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | Setting | `mail.cloudflare_first` | Paid mode only: customers' transactional mail through Cloudflare first; off |
 | Setting | `mail.inbox.keep_days` | Remove older mail and its copy; 0 (default) keeps all; the Owner's |
 | Setting | `mail.inbox.spam_score` | File mail scoring at least this as spam; 0 (default) files none |
+| Setting | `mail.people_mailboxes` | `off` (default), `first` (`ana@`) or `first.last` (`ana.perez@`): a mailbox made for each person; the Owner's |
+| Setting | `mail.unknown_to` | A mailbox id: keeps mail to addresses with no mailbox, instead of refusing it; empty (default) refuses |
+| Setting | `mail.leavers_to` | A mailbox id: keeps the mail of people who left; empty (default) uses `mail.unknown_to` |
 
 ## Jobs
 
@@ -29,6 +32,7 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | --- | --- |
 | `mail.cloudflare` | Hourly: each route read back once a day, four companies a run; new staff asked |
 | `mail.soon` | Every 5 minutes while something is on a short clock (a snooze, a mailbox in its first hour, a verify link sent in the last day, a test being resent, an unsettled alias or domain), else hourly; woken by a snooze or a setup press. Brings back due snoozes (one write); reads back verify links (one listing); resends for a day a test refused only for an unonboarded domain (4 companies a run); remakes failed routing rules (5 mailboxes a run); then forwarding, 8 Cloudflare calls at most |
+| `mail.people` | Every 5 minutes, hourly while idle; does nothing while `mail.people_mailboxes` is off and `mail.unknown_to` empty. One read of the people and one of the mailboxes when nothing changed; makes 3 mailboxes a run, resends tests, raises and resolves alerts `mail.mailbox.<address>`; once a day a company reads its routing rules and fixes missing ones and the catch-all; 10 Cloudflare calls a run at most |
 | `mail.inbox` | Hourly: brings back conversations unanswered three days (one write); removes mail past `keep_days` (100 a run), the conversations emptied (by key) and senders kept only for an unsubscribe |
 
 ## Health

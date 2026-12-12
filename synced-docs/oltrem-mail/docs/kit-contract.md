@@ -2,7 +2,7 @@
 title: "The agreement between Oltrem Mail and the kit"
 status: living
 owner: vendor
-last_verified: 2026-11-02
+last_verified: 2026-12-12
 sources: [modules/email/src; modules/campaigns/src; modules/mail/src; kit/kit.json; oltrem-admin vendor/mail/README.md and docs/architecture.md]
 ---
 
@@ -54,7 +54,7 @@ email, which reads it on each message (so the order of building does not matter)
 
 ```ts
 let addon: MailAddon<Env> | undefined;
-const email = createEmail<Env>({ /* as today */ route: () => addon?.route });
+const email = createEmail<Env>({ /* as today */ route: () => addon?.route, alerts /* optional: the kit's alerts module, for replies that bounce */ });
 addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 // modules: [..., email.module, ...(addon ? [withPages(addon.module, mailPages)] : [])]
 ```
@@ -86,7 +86,10 @@ the add-on a message as Email Routing would, so nobody needs a terminal; `oltrem
 posts one to `/cdn-cgi/local/email` on the local portal, which reaches the same handler.
 
 `MailAddonDeps` and `MailAddon` are exported by `@oltrem/email` (`src/addon.ts`), so the client
-types the wiring without importing the add-on. With Mail on, the deploy adds the `send_email`
+types the wiring without importing the add-on. Two optional deps serve people's mailboxes:
+`people(env)` answers every person of the portal, inactive ones too (`PortalPerson`: id,
+tenantId, name, email, active), and `alerts` is the same `EmailAlerts` object email takes. A
+person with no mailbox right at all is still stopped by the kit's route check; the kit lets owners through. With Mail on, the deploy adds the `send_email`
 binding `EMAIL` and the key's three extra rights: Zone, DNS, Edit; Email Routing Rules, Edit; and
 Email Routing Addresses, Edit. Onboarding a domain for Email Sending has no API, so the setup
 page gives that one step as a tap in the Cloudflare dashboard (setup.md section 2). Email
@@ -123,7 +126,7 @@ fingerprint in the kit would place it by the domain's DNS instead.
 
 | Kind | Mail holds | A new one |
 |---|---|---|
-| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; `1000` (email: the route a message is pinned to), `1001` (mail: the Cloudflare route), `1002` (mail: the inbox), `1003` (email: who left a saved list, and the warm-up's first day of a domain), `1004` (mail: Updates, snooze, mute and the senders a person moved), `1005` (mail: automatic replies and "No answer yet"), `1006` (email: each list domain's mail servers), `1007` (mail: forwarding domains and aliases), `1008` (mail: the route test sent again by itself) `1009` (email: which address each kind of mail comes from), `1010` (email: files attached on Write, and the providers' links to them), `1011` (email: who a file belongs to), `1012` (campaigns: the kept tally, the Run log, the list's order index) and `1013` (email: what the last email through a domain's provider showed), `1014` (campaigns: archived campaigns), `1015` (campaigns: their extra fields), `1016` (mail: stars, labels and the other Gmail-style marks), `1017` (email: the emailed code that proves a sender), `1018` (email: the messages by the day they were made, for Home's card), `1019` (mail: the unread conversations, and the messages by arrival), `1020` (campaigns: the index of the people still to be sent; drops the table `campaigns_suppressed` after copying its addresses to the do-not-mail list once more), `1021` (email: the index of the messages still on their way) and `1022` (mail: drops the unused index `mail_messages_age`), then the baselines `1023` to `1025` (2026-12-11), and `1026` (campaigns: the per-campaign tracking switch) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
+| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; `1000` (email: the route a message is pinned to), `1001` (mail: the Cloudflare route), `1002` (mail: the inbox), `1003` (email: who left a saved list, and the warm-up's first day of a domain), `1004` (mail: Updates, snooze, mute and the senders a person moved), `1005` (mail: automatic replies and "No answer yet"), `1006` (email: each list domain's mail servers), `1007` (mail: forwarding domains and aliases), `1008` (mail: the route test sent again by itself) `1009` (email: which address each kind of mail comes from), `1010` (email: files attached on Write, and the providers' links to them), `1011` (email: who a file belongs to), `1012` (campaigns: the kept tally, the Run log, the list's order index) and `1013` (email: what the last email through a domain's provider showed), `1014` (campaigns: archived campaigns), `1015` (campaigns: their extra fields), `1016` (mail: stars, labels and the other Gmail-style marks), `1017` (email: the emailed code that proves a sender), `1018` (email: the messages by the day they were made, for Home's card), `1019` (mail: the unread conversations, and the messages by arrival), `1020` (campaigns: the index of the people still to be sent; drops the table `campaigns_suppressed` after copying its addresses to the do-not-mail list once more), `1021` (email: the index of the messages still on their way) and `1022` (mail: drops the unused index `mail_messages_age`), then the baselines `1023` to `1025` (2026-12-11), `1026` (campaigns: the per-campaign tracking switch) and `1027` (mail: people's mailboxes) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
 | Permission bit planes | `3` email, `13` campaigns, `30` mail | the kit's thread reserves the next free plane in the kit's architecture table first |
 | Error codes | the `1500`s email, the `2500`s campaigns, the `4000`s mail (`4001` to `4009` used) | the kit's thread reserves a block the same way |
 

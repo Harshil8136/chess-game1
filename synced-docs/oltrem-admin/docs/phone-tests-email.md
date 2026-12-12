@@ -39,21 +39,24 @@ From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1840 | Email, Inbox health (under Usage and limits) | A band at the top (Ready for the main inbox, Needs attention or Not ready), each domain's checks with a fix, the last 7 days' bounces and spam reports, tracking, and the free watch tools |
+| P1840 | Email, Inbox health | A band at the top, each domain's checks with a fix, 7 days of bounces and spam reports |
 | P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
 | P1842 | A sent campaign with tracking off | Delivered says "opens and clicks not tracked"; no Clicked figure |
-| P1843 | Settings for campaigns: a footer without a number, then start a campaign | It does not start and asks for a postal address in the footer |
-| P1844 | Compose: an email whose link words show one site (www.example.com) but go to another | Send asks once: the link shows one site and goes to another |
+| P1843 | Campaign footer without a number, then start | It asks for a postal address |
+| P1844 | Compose: link words show one site, go to another | Send asks once |
 
 From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P1845 | Email, Sent: open an email | Its steps, the reason and What to do |
-| P1846 | Inbox: tap Unread, then Starred, then a label chip | The list narrows each time; All brings everything back |
+| P1846 | Inbox: tap Unread, then a label chip | The list narrows; All brings all back |
 | P1847 | A sent campaign: People | Chips by result (Delivered, Bounced...); each lists who |
 | P1848 | A list: Add contacts, Check first | The counts, then Add them |
 | P1849 | Email, Sent: open a bounced email | Whether it bounced for good, for now, or was blocked |
 | P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, it is back next day: No answer yet |
 | P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |
 | P1916 | Email, Settings: Continue with Google | Google's sign-in opens |
+| P1917 | A person's first name @ your domain: email them | It arrives in their Inbox, not in others' |
+| P1918 | Email a made-up address @ your domain | It lands in hello@, no bounce |
+| P1919 | Deactivate a person, then email them | It lands in hello@ |
