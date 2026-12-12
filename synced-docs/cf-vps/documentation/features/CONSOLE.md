@@ -203,7 +203,7 @@ Every page has the same three layers (see the design system, `documentation/refe
 - A job whose manifest lists `secrets` (the six sales jobs) has a **Keys** section in its
   inspector (since 2026-12-11): each key name with "set, ends in ABCD" or "not set", read from
   the root-written `/etc/vps/jobs/keys/<job>.json`, and with `jobs.manage` a password box and a
-  Set key button for each (`jobs.secret`, a fresh sign-in). When another job lists the same key, a checkbox "Also set on every other job that needs <NAME>" (checked by default) makes one paste store it on all of them; unchecked, it sets this job only. The value is write-only: it is never
+  Set key button for each (`jobs.secret`, a fresh sign-in). A key set here is kept once and used by every job that needs it (a line under the keys says so); a key set that way shows "set (shared)". The value is write-only: it is never
   shown again, and the box is cleared the moment the action starts. A key stored with
   `scripts/setup/job-secret.mjs` shows "not set" until it is set here too, because the page cannot
   read the credential store. A job off only for want of keys says so ("Waiting for keys").

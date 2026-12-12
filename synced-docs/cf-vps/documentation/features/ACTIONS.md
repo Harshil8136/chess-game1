@@ -61,7 +61,7 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `job.limits` | `jobs.manage` | `<job>:<memory>:<cpus>:<timeout>:<max_wait>:<retry>` or `<job>:reset` | none | no | Limits for its next run, kept as an override beside the repository's manifest |
 | `job.schedule` | `jobs.manage` | `<job>:<pattern>` or `<job>:repo` | none | no | A schedule from the fixed patterns (never more often than every 5 minutes), kept as a timer drop-in |
 | `tests.token` | `jobs.manage` | `<NAME>:<stage id>` | none | yes | Keep a GitHub token for the code tests, encrypted with the host key as the job's credential `GH_<NAME>`; write-only like `app.secret` (the value is in the request body only, and must be a GitHub token); only the name and last 4 characters are kept |
-| `jobs.secret` | `jobs.manage` | `<job>:<NAME>:<stage id>`, or `*:<NAME>:<stage id>` for every job that lists `<NAME>` | none | yes | Keep a key for a server job (an Oltrem API key, a Claude Code token), encrypted with the host key as the job's credential `job-<job>.<NAME>`; `<NAME>` must be one the job's manifest lists in `secrets` (never `GH_*`, and never the code tests, which keep `tests.token`); write-only like `tests.token` (the value, 8 to 4096 printable characters with no space, is in the request body only); only the name and last 4 characters are kept. When every key the manifest lists exists and the job is neither paused nor blocked, its timer is switched on |
+| `jobs.secret` | `jobs.manage` | `<job>:<NAME>:<stage id>`, or `*:<NAME>:<stage id>` for every job that lists `<NAME>` | none | yes | Keep a key for a server job (an Oltrem API key, a Claude Code token), encrypted with the host key as the one shared credential `jobs-shared.<NAME>` that every job whose manifest lists `<NAME>` uses, now and when installed later (set once, 2026-12-12; a job's own older `job-<job>.<NAME>` stays valid and wins); `<NAME>` must be one the job's manifest lists in `secrets` (never `GH_*`, and never the code tests, which keep `tests.token`); write-only like `tests.token` (the value, 8 to 4096 printable characters with no space, is in the request body only); only the name and last 4 characters are kept. Then the timer of every job whose keys all exist (its own or shared) and that is neither paused nor blocked is switched on |
 | `tests.untoken` | `jobs.manage` | `<NAME>` | the name | no | Delete a code tests GitHub token |
 | `tests.plan` | `jobs.manage` | `none` or repository ids joined by `:` | none | no | Which catalog repositories the code tests test, from the next run |
 | `claude.start` | `terminal.admin` | none | none | yes | Start Claude on the server as `vps-admin` and keep it on: enabled, so back after a reboot or a crash, and restarted fresh every 7 days (pressed while it runs, it starts again fresh); Owner or Vendor support only, and counted with the admin terminal's hourly limit (private: `features/CLAUDE.md`) |
@@ -239,10 +239,13 @@ on the agent, as a file upload's does. The person can always set the key again.
 target is `<job>:<NAME>:<stage id>`, the value is in the body, and the agent stages it in
 `/var/lib/vps/jobs-stage/job_secret/<stage>` only after checking that the job's manifest
 (`secrets = [...]`) lists `<NAME>`. Root `vps job secret` reads the stage once and deletes it,
-checks the manifest again, encrypts the value with `systemd-creds` as
-`/etc/credstore.encrypted/job-<job>.<NAME>` and writes only the name, the last 4 characters
-and the date into `/etc/vps/jobs/keys/<job>.json`. If every key the manifest lists now exists
-and the job is neither paused nor blocked, it switches the job's timer on (what `66-jobs enable`
+checks the manifest again, encrypts the value with `systemd-creds` as the shared
+`/etc/credstore.encrypted/jobs-shared.<NAME>` (since 2026-12-12 a key is set once, never per job;
+`vps-job@` imports `jobs-shared.*` and the runner hands a job a shared key only when its manifest
+lists the name, a job's own `job-<job>.<NAME>` winning) and writes only the name, the last 4
+characters and the date into `/etc/vps/jobs/keys/_shared.json`. Every job whose keys now all
+exist (own or shared) and that is neither paused nor blocked has its timer switched on
+(what `66-jobs enable` does); `vps job share-keys`, run once as root, turns the keys already stored per job into shared ones (what `66-jobs enable`
 does for one job) and says so in its result line; otherwise the timer stays off and the line
 names what is missing.
 
