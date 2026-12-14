@@ -1,0 +1,118 @@
+{
+  "run": "20261214T073538Z-6ea055",
+  "startedAt": "2026-12-14T07:35:49.461Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "e9012f89831576d7a23ba94c7561db9174dc1d13",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 740,
+        "wasSuiteSeconds": 847,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 25653,
+            "was": 26211
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 24445,
+            "was": 24504
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 16449,
+            "was": 16523
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 16436,
+            "was": 16770
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 16081,
+            "was": 16548
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6877,
+            "was": 7043
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 6664,
+            "was": 6703
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6476,
+            "was": 6638
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 5586,
+            "was": 6198
+          },
+          {
+            "file": "packages/cli/test/new-client.test.ts",
+            "ms": 4393,
+            "was": 4361
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 11621,
+            "was": 11728
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8240,
+            "was": 8533
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8064,
+            "was": 8200
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 6385,
+            "was": 6543
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 5905,
+            "was": 6078
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4346,
+            "was": 4374
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 4160,
+            "was": 4228
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4144,
+            "was": 4114
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4097,
+            "was": 4214
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused",
+            "ms": 4075
+          }
+        ]
+      }
+    }
+  ]
+}
