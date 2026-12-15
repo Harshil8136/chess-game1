@@ -20,7 +20,7 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   name, place and folder from the query. A known length streams to the bucket; otherwise it is
   read up to the limit `files.max_upload_mb` (25, at most 5120). Content is stored at `files/<id>`
   before the row; if the row then fails, the content is deleted, so neither is ever left alone.
-- **In parts** (2026-12-09). Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
+- **In parts**. Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
 - **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's

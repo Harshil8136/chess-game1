@@ -52,8 +52,8 @@ The deploy command of the kit's one Workers Builds connection ([the
 fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FLEET_TOKEN` (or
 `CLOUDFLARE_API_TOKEN`).
 
-0. **New portals** (`src/fleet-install.ts`, 2026-12-04): each line of `OLTREM_FLEET_NEW`
-   (`account id | client name | Vendor email`, or `| skip`), and since 2026-12-05 each account
+0. **New portals** (`src/fleet-install.ts`): each line of `OLTREM_FLEET_NEW`
+   (`account id | client name | Vendor email`, or `| skip`), and each account
    with no portal and no other Worker (named after the account, numbered when taken), gets one
    once R2 is on and Zero Trust is set up (made when missing), as `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
    key made by the fleet key, database, migrations, deploy with its secrets, Vendor, alerts,

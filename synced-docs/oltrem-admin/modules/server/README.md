@@ -10,7 +10,7 @@ Capabilities, all Vendor floor (granted per person, never by a role): `server.re
 
 Connect a server makes a one-hour, single-use `curl` line for `/hooks/server/install.sh`; the agent
 (POSIX sh) joins at `/hooks/server/join`, then posts `key=value` lines to `/hooks/server/check-in`.
-Codes and tokens are kept as SHA-256 only. No check-in for 3 minutes shows Offline. The agent and
+Codes and tokens are kept as SHA-256 only. A quiet check-in writes nothing: the server row is written when its state, a task result or the agent version changes, and every 15 minutes otherwise, with one history point; so no write for 20 minutes shows Offline. The audit log gets a row only for first connect, back after missing, task done and agent upgrade (the check-in hook is `quiet`). An idle agent is told `every 300` unless a task moves or the Servers page was read in the last 5 minutes. The agent and
 the portal both refuse sshd, systemd-*, dbus, networking, cloudflared and the agent itself. The
 agent has not yet run on a live systemd server: the Vendor's first use is its check.
 

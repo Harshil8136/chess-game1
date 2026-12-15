@@ -102,6 +102,7 @@ From [record](../archive/records/2026-12-11-brand-system.md):
 | P1882 | History, Restore | That logo again, a new History row |
 | P1883 | Portals, Reset every portal | A dialog first; Cancel changes nothing |
 | P1884 | A client's portal | No Branding row; /branding: Not found |
+| P1888 | Branding, as an Owner without the Vendor's kit permission | Overview and History open; Logos and Portals say which permission is needed (Manage the logo kit and every portal's brand) |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

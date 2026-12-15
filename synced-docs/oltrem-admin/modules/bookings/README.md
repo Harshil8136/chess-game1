@@ -34,7 +34,7 @@ A booking is written only when no other of the resource covers its time, in the 
 `meet` (0123) keeps a Google Meet tick, offered when `meetTick` says so. Bookings are cancelled,
 never deleted; a resource is removed only with nothing booked from now on (`3102`), its past kept.
 
-## The public booking page (2026-12-11)
+## The public booking page
 
 A public resource's link needs no sign-in: plain HTML, no script or cookie, never cached. Hooks under `/hooks/bookings/`:
 

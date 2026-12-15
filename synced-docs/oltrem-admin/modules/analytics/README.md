@@ -38,7 +38,7 @@ Two capabilities, bit plane `16`, held at the company itself: `analytics.read` a
 
 `analytics.rollup` (every 15 minutes, hourly when idle) adds the audit rows since its cursor
 (`oltrem_meta` `analytics.seq`) to daily counts, `LIMITS.chunk` (5,000) rows a statement,
-`chunksPerRun` (4) a run, each statement and the cursor in one transaction, from the log's first row.
+`chunksPerRun` (4) a run, each chunk read once and added up in the Worker, its three tables and the cursor in one batch, from the log's first row.
 
 | Counted | By |
 |---|---|

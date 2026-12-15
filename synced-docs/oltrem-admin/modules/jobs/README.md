@@ -73,5 +73,5 @@ ends, within the free plan's CPU.
 
 | File | Covers |
 |---|---|
-| `test/jobs.test.ts` | The manifest; capabilities at the company; every job listed by part; a failed run, run soon, pause and resume read back as activity; run now and its permission; a timed pause ending; notes, pause all and resume all; a switched-off part; check for work; the status order, last and next run, schedules in words |
-| `test/pages.test.ts` | Overview tiles and Needs you; all jobs with filter and search; timeline and history; a reader told once; a job's actions and five tabs; its forms; the Why notes |
+| `test/jobs.test.ts` | The manifest; capabilities; every job listed by part; a failed run, run soon, pause and resume read back as activity; run now and its permission; a timed pause ending; pause all and resume all; a switched-off part; the status order, last and next run, schedules in words |
+| `test/pages.test.ts` | Overview tiles and Needs you; all jobs with filter and search; timeline and history; a job's actions, tabs and forms; the Why notes |

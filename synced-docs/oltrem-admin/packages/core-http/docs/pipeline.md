@@ -32,11 +32,11 @@ flowchart LR
   M -- "throws" --> PB["problem with the error's code; 5xx reported"]
 ```
 
-Routes mount at `/api/<module id><path>`. A mutation needs same-origin proof (`Origin` or
+Routes mount at `/api/<module id><path>`. A mutation under `/api/*` or `/do/*` needs same-origin proof (`Origin` or
 `Sec-Fetch-Site`), else `KIT-E-0440`. Every answer carries `x-request-id`,
 `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin`, `Permissions-Policy` and
 `frame-ancestors 'self'`, added to a handler's policy (a download keeps its sandbox), else
-`PORTAL_POLICY` (own scripts only); a page `private, no-store`. JSON nests ≤ 32 deep.
+`PORTAL_POLICY` (everything from itself; scripts never inline; images also https, data and blob; forms to itself or https); a page `private, no-store`. JSON nests ≤ 32 deep.
 
 ## What is told
 

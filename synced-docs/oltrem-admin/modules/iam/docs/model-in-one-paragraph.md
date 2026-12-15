@@ -42,7 +42,7 @@ export const ROOMS = defineCapabilities({
 | `id` | `<module>.<name>`, lowercase, stable for ever |
 | `class` | `read`, `operate` or `admin`: how the screens group it |
 | `label` | a few words a person reads, in English at least |
-| `floor` | `owner`: granted only through the Owner role or by the Vendor; `vendor`: the Vendor's alone |
+| `floor` | `owner`: the Owner role, or given by an Owner or the Vendor to a named person for a set time; `vendor`: the Vendor's alone |
 | `freshSignIn`, `secondPerson` | the route runs those gates after an allow |
 | `joins` | another capability of the module, declared before it: when this one is new to the registry it also joins every role holding that one, so a right split out of one already held changes nothing on the day it ships (the CRM's money and owner rights, 2026-12-05) |
 
@@ -58,7 +58,7 @@ routes) runs it when the Worker starts, for the mounted modules whose declaratio
 has not seen (`registrationMark(set)`: the version and a fingerprint of the plane and
 capabilities, kept as the module row's version); `capabilitySets(modules)` is the step from manifests to sets. `loadCapabilityIndex(db)`
 reads the rows; a `capabilityIndexSource` reads them once per isolate and replaces them after a
-registration, and the sessions, the governance and the handover share one, so the compiler and
+registration; the startup keeps the compiled index a day in KV (`iam:capidx:`), so a fresh isolate reads no row, and the sessions, the governance and the handover share one, so the compiler and
 the check read the same index. `createIam(...).index` hands that one to the other modules (their
 `index` option), so their own checks use it too; the client template passes it to each.
 
@@ -68,8 +68,13 @@ the check read the same index. `createIam(...).index` hands that one to the othe
 const index = await loadCapabilityIndex(env.DB);
 const access = await compileAccess(env.DB, principalId, index); // at sign-in, and on a change
 const decision = can(access, index, 'rooms.cancel', scopeId); // { allowed, reason, freshSignIn, secondPerson }
-const scopes = allowedScopes(access, index, 'rooms.read'); // for WHERE scope_id IN (...)
+const scopes = allowedScopes(access, index, 'rooms.read'); // the places, as a list
+const place = scopedQuery(session, index, 'rooms.read', { column: 'r.scope_id', start: 2 });
+// place.sql: `r.scope_id IN (?2, ?3)`, `1=1` (every place) or `0` (none); bind place.binds
 ```
+
+A query filters rows to the caller's places with `scopedQuery`, not by hand (2026-12-15); one JSON bind past 50 places.
+`scripts/scope-queries.test.mjs` holds the hand-written filters to `config/scope-baseline.json`.
 
 `someoneElseDecides(db, index, { tenantId, me, capability, scopeId })` says whether another person
 decides at a place (at most `DECIDERS_CHECKED` compiled); with `mayAnswerOwn` it lets an Owner or
@@ -106,7 +111,8 @@ kilobytes.
 9. Anyone else: an allow bit found on the walk is `allow`; nothing found is `not_granted`.
 
 Floors are applied at compile time: a capability with `floor: owner` enters the allow bits only
-from the Owner role (position `0`), never from another role or an override; a vendor-floor
+from the Owner role (position `0`) or from an allow override an Owner or the Vendor gave, never from
+another role (2026-12-15); a vendor-floor
 capability enters them only from an override the Vendor gave (the join to the granter's kind is
 in the one override query, so the check stays a few hash lookups). A deny override enters the
 bits at any floor, so the Vendor or another Owner can take one permission away from one Owner;

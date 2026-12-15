@@ -33,7 +33,7 @@ settings, one daily job and one public hook, no secret or variable, and one opti
 | Option | Without it |
 |---|---|
 | `send` | Nobody is emailed; a sent invoice still waits on the account page. A `waiting` status (no email service yet) is said on the page with a link to Email settings |
-| `isCustomer` | Only the email's account line, the thanks' and the reminders' depend on it; an invoice goes to any valid address (2026-12-09) |
+| `isCustomer` | Only the email's account line, the thanks' and the reminders' depend on it; an invoice goes to any valid address |
 | `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent one is kept at `invoices/pdf/<tenant>/<invoice>/v<version>.pdf`, written once on send before the email (a failed write fails it), else on first download or resend; reminders never write |
 | `payments` | No card payments; with the providers registry, an Owner connects Stripe (below) |
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
@@ -73,7 +73,7 @@ a paid one is never voided. A voided draft never reaches the customer; a sent on
 invoice due in `remindBefore` (3) days and each due yesterday and unpaid, with the total and how to
 pay, `reminders` (20) of each a run, once each. A missed day is not made up.
 
-**Repeating invoices** (2026-12-11, migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
+**Repeating invoices** (migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
 `repeat_send`, and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
 and moves `repeat_next` on in one batch, guarded on the date it read, so a rerun makes none; a
 missed run makes one copy. Month-end days clamp. Past `repeat_until`, or voided, it stops. With
@@ -95,7 +95,7 @@ lines, total, due or paid day, how to pay while owed; the title opens the printa
 
 ## The private PDF link
 
-The email carries `Download the PDF: <origin>/hooks/invoices/pdf/<id>.<secret>` (2026-12-09), no
+The email carries `Download the PDF: <origin>/hooks/invoices/pdf/<id>.<secret>`, no
 sign-in. The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`,
 `link_until`, migration `0161`) are kept, and the secret is never logged or audited. The public GET
 streams the PDF as it was sent, compared in constant time, and answers a bare 404 for a wrong token,
@@ -152,7 +152,7 @@ a second is used), and the privacy answer (each invoice to a person,
 linking `/invoices?email=`). `store.csv(env, session)` gives the viewable invoices, newest 500, for
 the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).
 
-CRM sync (2026-12-08): `/invoices/new?email=&deal=&company=&contact=` keeps the records in hidden fields (checked on save). The store's `event` hook tells the CRM of sent, resent, paid (by hand or card) and void (a sent invoice only), for its timeline.
+CRM sync: `/invoices/new?email=&deal=&company=&contact=` keeps the records in hidden fields (checked on save). The store's `event` hook tells the CRM of sent, resent, paid (by hand or card) and void (a sent invoice only), for its timeline.
 
 Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.pay`, `.void`.
 

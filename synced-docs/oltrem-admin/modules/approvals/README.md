@@ -39,7 +39,7 @@ request nobody can answer is told so, with a link to invite the right person.
 **AI changes** (`aiHolds`): `askForAi` files one as the key at its place;
 Approve sends it at once as the key (`attach`; a refusal or failure is reported, the yes stands); resent with `approval` within `AI_YES_HOURS`,
 unchanged, it shares that Idempotency-Key, so it runs once. An AI app never approves or
-declines (the owner's pick, 2026-12-10): `answer` refuses a key's account.
+declines: `answer` refuses a key's account.
 
 **Rules** (`approvals.rules`, set on `/approvals/rules` by someone who decides at the company's top
 place): a type (or any) at or over an amount names one person; the highest amount met wins; the
@@ -118,8 +118,7 @@ decider at a place (only the person a rule names is told).
 
 | File | Covers |
 |---|---|
-| `test/approvals.test.ts` | The manifest; asked only where allowed, refusals audited; what waits for each decider soonest first, their own and Needs you; one request seen by asker and deciders only; answered once, a no with its reason, the email; withdrawn by the asker; search; an Owner, then the Vendor, answering their own alone (`self`), refused where someone else decides; a request nobody can answer |
+| `test/approvals.test.ts` | The manifest; who may ask, refusals audited; what waits for each decider and Needs you; one request seen by asker and deciders only; answered once, a no with its reason, the email; withdrawn by the asker; search; an Owner, then the Vendor, answering their own alone (`self`); a request nobody can answer |
 | `test/pages.test.ts` | Approve behind a confirmation; the two notices |
 
-The client template's screens test asks as the Owner, finds no Approve on their own
-request and withdraws it.
+The client template's screens test asks as the Owner, finds no Approve on their own request and withdraws it.

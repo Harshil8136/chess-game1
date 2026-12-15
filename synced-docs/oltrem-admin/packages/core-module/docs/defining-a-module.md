@@ -139,3 +139,5 @@ portal page) and an optional `end(ctx, email)` answering how many it ended. It a
 `GET /api/<module>/leaving?email=` (at most `LEAVING_ITEMS`, 20, with the total) and, with `end`,
 `POST /api/<module>/leaving/end`. A person's Sessions page lists every part, and "They left" turns
 the account off, then calls each `end`; a part without one is listed to close by hand.
+
+**`outboundFetch`** calls a typed-in address: https, a public name, no redirects, time and size caps.

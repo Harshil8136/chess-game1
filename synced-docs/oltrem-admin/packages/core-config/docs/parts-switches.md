@@ -67,7 +67,7 @@ were ever saved.
 
 | Migration | Does |
 |---|---|
-| `0000_baseline.sql` | The kit's whole schema up to 0152, in one file (2026-12-08): `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its own comment says how it was made and checked |
+| `0000_baseline.sql` | The kit's whole schema up to 0152, in one file: `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its own comment says how it was made and checked |
 
 The files it replaced that moved saved lists of modules (0067 to 0125: later starts-off extras
 added, Sign-in alerts taken out) ran on every portal of their day; a new portal has no saved list.

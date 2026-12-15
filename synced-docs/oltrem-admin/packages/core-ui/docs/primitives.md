@@ -30,11 +30,11 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `SecretInput` | A text `<input>`, typing hidden (`ui-secret`), `autocomplete="off"` | A key box that is no password box |
 | `FormField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; a `role="alert"` summary; a grid | `aria-describedby`, `aria-invalid`; the summary links each field; a `Textarea` with `maxLength` gets a counter (`ui-count`, red from nine tenths); short fields side by side where room allows |
 | `InfoTip`, `FormField` `info` | A round button (`ui-info`) and a popover note (`ui-info-tip`) | Named "About {label}"; tap, or `interestfor` hover; `role="note"` |
-| `Dialog`, `DialogButton`, `DialogClose`, `ConfirmDialog`, `DialogSection` | `<dialog closedby="any">` with `command` attributes | A card in the middle of the screen at every size (36 rem, `wide` 46; 16 px from a phone's edges) that grows in and out (2026-12-06); head with an icon tile (red with `danger`), title, line and close; only the body scrolls; a foot with Cancel and `submit`. One system, never nested. Confirm names the object and consequence, focuses Cancel, red last, may demand a typed word. With `form`: "Discard what you typed?" (`ui-dialog-discard`) once a field changed, and Ctrl or Cmd with Enter submits |
+| `Dialog`, `DialogButton`, `DialogClose`, `ConfirmDialog`, `DialogSection` | `<dialog closedby="any">` with `command` attributes | A card in the middle of the screen at every size (36 rem, `wide` 46; 16 px from a phone's edges) that grows in and out; head with an icon tile (red with `danger`), title, line and close; only the body scrolls; a foot with Cancel and `submit`. One system, never nested. Confirm names the object and consequence, focuses Cancel, red last, may demand a typed word. With `form`: "Discard what you typed?" (`ui-dialog-discard`) once a field changed, and Ctrl or Cmd with Enter submits |
 | `Popover` | The popover API | Dismissed by a tap outside; centred without the script |
 | `PeekHead` | A record panel's `<header>` | One bar: section, "2 of 6", icon tools; the name large under it |
 | `Tabs`, `Pagination` | `<nav>` of links | Tabs on an underline (`ui-tabs`), the marked one in its `hue`, never bold, with `icon` and `count`; arrow keys; `rel="prev"`/`"next"`, ends disabled |
-| `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar`; with `opens`, the whole row or card opens its title link and ends in a chevron (2026-12-11) |
+| `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar`; with `opens`, the whole row or card opens its title link and ends in a chevron |
 | `BulkBar` | A `<form>` to the screens' `/do/bulk` | Counts the ticks and waits for one; a destructive action asks and is red; posts without the script |
 | `Badge`, `StatusPill` | `<span>` | Four health states, always a dot and a word |
 | `Checklist` | `<ul>` | Each check an icon, its state in words, what was found, and what to do |
@@ -48,7 +48,7 @@ callout for a state), `Halted` (a stopped part), `Toasts`, `Stats` (drawn with `
 **Chips and toasts.** A chip is `.ui-chip` (`CHIP_BASE`, current `CHIP_CURRENT` = `ui-chip-on`): a
 bordered rounded square, 8 px corners, 13 px words, 32/36 px, tinted when current or ticked. Every
 outcome is a toast in `Toasts`, bottom right on a computer, the foot of a phone (a refusal at the
-top): a card with its tone on its edge and a close; ok and info leave after six seconds unless
+top): a card with its tone on its edge and a close, long words wrapped; ok and info leave after six seconds unless
 hovered or focused; a refusal or `keep` stays. `ProblemNotice` marks `data-refused`, by which the
 script refills the refused form.
 

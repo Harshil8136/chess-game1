@@ -289,3 +289,6 @@ From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
 | P1774 | A user with their own Allow or Deny | No Direct Allow and Deny card; "3 Allowed", "1 Denied" under the areas |
 | P1775 | A user's page, phone and laptop | Status, Role, Last sign-in, Member since in one plain strip, no coloured boxes |
 | P1776 | Users, Pending invitations | Cancel invitation is a quiet button; it asks first |
+| P1960 | Press a choice, then reload at once | The look holds; one request goes after 2 s, none per page |
+| P1961 | Open Customers twice | The second opens as fast; the bell count still moves on a new notice |
+| P1962 | Sign out, sign in as another person | None of the first person's choices show |

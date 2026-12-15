@@ -97,11 +97,4 @@ receipts (they count towards the bucket's 10 GB).
 
 ## Tests
 
-`test/expenses.test.ts`, with a bucket: the manifest; claims only where allowed, every field checked,
-refusals audited; receipts by the claimant only, a wrong type refused, one without a length read,
-served to deciders and refused to others; what waits for each decider, never their own, Needs you
-with the sum; answered and paid once, the four emails; withdrawn only by the claimant while waiting;
-the month's CSV by place, defused, refused without the capability, audited; privacy; an Owner's own
-claim with nobody else deciding, `self: true`, no email; amounts with a point or comma, no thousands
-separator, a currency without decimals. The client template's screens journey claims with a receipt
-photo, is refused three decimals, and withdraws.
+`test/expenses.test.ts`, with a bucket: the manifest; claims only where allowed, every field checked, refusals audited; receipts (claimant only, type and length checked, served to deciders); what waits for each decider, never their own; answered and paid once, the four emails; withdrawn only by the claimant while waiting; the month's CSV (defused, capability, audited); privacy; an Owner's own claim (`self: true`, no email); amount formats. The client template's screens journey claims with a receipt photo, is refused three decimals, and withdraws.

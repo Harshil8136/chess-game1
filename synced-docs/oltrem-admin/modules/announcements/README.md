@@ -61,8 +61,4 @@ place other than the company; how many have not read; reminders to confirm; file
 
 ## Tests
 
-`test/announcements.test.ts`: the manifest; posted only where allowed, title, text and day checked,
-refusals audited; each person's notices newest first with unread counted, Needs you with what to
-confirm; read once and confirmed, readers shown to posters only; shown until its day, then past;
-removed with its reads, the title kept in the log; search. The client template's screens test posts
-one that must be confirmed, sees it read, and removes it.
+`test/announcements.test.ts`: the manifest; who may post, input checked, refusals audited; notices newest first with unread counted, Needs you; read once and confirmed, readers shown to posters only; shown until its day; removal keeps the title in the log; search. The client template's screens test posts one that must be confirmed, sees it read, and removes it.

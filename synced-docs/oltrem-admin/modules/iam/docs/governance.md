@@ -40,7 +40,7 @@ record's `name` and its `changes` (`changesOf`, from `@oltrem/core-audit`). A ro
 |---|---|---|
 | You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position; the Owner role is the Vendor's to edit and is never deleted. Refusals name the permission and the place in words. | `KIT-E-2007` |
 | Never for yourself | Nobody changes their own grants, overrides or groups, or a group they belong to; they request access. | `KIT-E-2008` |
-| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: never allowed by override, denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on anyone else, someone above every role they hold. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
+| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor (2026-12-15): allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), a second Owner's approval of the exact change when another Owner is in force (the Vendor and a lone Owner never wait), and every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on anyone else, someone above every role they hold. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
 | No role twice at one place | A role already held there the same way, in force. | `KIT-E-2010` |
 | Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0, the default, sets none. A given end is at most a year away; `expiresAt: null` means none. An *eligible* grant is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
 | A second person for Owners, if wanted | `iam.owner_second_person` (the Vendor's, off by default): when on, making or ending an Owner needs another holder's approval of the exact change (hashed) within the hour, spent once. Modules use the same approvals for their `secondPerson` capabilities (`requestApproval`, `decideApproval`, `useApproval`). The Vendor is never asked. | `KIT-E-2011`, `KIT-E-2012` |
@@ -98,7 +98,7 @@ invites Owners.
 `approval`, refused until an Owner opens a 1 to 12 hour window with a reason (`openVendorWindow`,
 `closeVendorWindow`); or `incident_only`, where the Vendor declares the incident and opens the
 window itself, audited under its kind. The compiler reads the window, so the map is rebuilt when it
-ends.
+ends. A new company is stored `always` while the Vendor sets it up and becomes `approval` at the handover (2026-12-15); every Owner is told when a window opens or the mode changes.
 
 The Owner role keeps a minimum (`OWNER_MINIMUM`, the module's capabilities below the Vendor's
 floor), and every capability new to the registry joins every Owner role at deploy, so a new

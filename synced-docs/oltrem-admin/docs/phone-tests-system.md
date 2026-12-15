@@ -172,3 +172,7 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
 | P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
 | P1904 | Open /servers without access | "Contact your administrator" |
+| P1950 | Look, as an Owner: pick a theme card, Save the portal's theme | The portal changes colour on the next page; Look shows the card chosen |
+| P1951 | Look, Fine-tune: set the primary to a pale yellow, Save | Refused in words ("too light for white text"); nothing changes |
+| P1952 | Look, Dark style: Dim, then Black, then Deep; open a page in dark | Each page keeps its style; Deep has a darker sidebar than the page |
+| P1953 | Look, Rows: Roomy, Balanced, Compact | List rows grow or shrink; Balanced is the default |

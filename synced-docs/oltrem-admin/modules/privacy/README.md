@@ -84,8 +84,7 @@ for people to ask themselves; business days for the due day.
 
 | File | Covers |
 |---|---|
-| `test/privacy.test.ts` | The manifest and the contract refusing an untitled `personal`; logged at the company only, address lower-cased, due day, refusals audited; the search across modules (capped parts, outside addresses dropped) and the audit log; the copy refused then given, audited; Needs you and the check; a closed request kept |
-| `test/pages.test.ts` | A delete request says what cannot be erased and links each part; an access request offers the copy; a check after a search keeps the results |
+| `test/privacy.test.ts` | The manifest and the contract refusing an untitled `personal`; logged at the company only, due day, refusals audited; the search across modules and the audit log; the copy refused then given, audited; Needs you and the check; a closed request kept |
+| `test/pages.test.ts` | A delete request says what cannot be erased; an access request offers the copy; a check after a search keeps the results |
 
-Each module's `personal` is tested in its own package. The client template's screens test logs a
-request for an address a campaign was sent to, finds it, checks who asks, downloads and closes.
+Each module's `personal` is tested in its own package. The client template's screens test logs a request, finds it, checks who asks, downloads and closes.

@@ -83,8 +83,7 @@ equipment for a day (`@oltrem/bookings` books by the hour); reminders to give ba
 
 | File | Covers |
 |---|---|
-| `test/assets.test.ts` | The manifest; added only where allowed, one item per tag, refusals audited; who sees what; handed only to a person who is on, emailed with note and link; handed on with both moves, taken back, retired only when free and never moved after; search; Needs you by place; privacy; the people offered; an item handed to the person signed in |
-| `test/pages.test.ts` | A non-company address with Invite; a used tag linking its item; other refusals shown as they came |
+| `test/assets.test.ts` | The manifest; who may add, one item per tag, refusals audited; who sees what; handing on and taking back, emailed with note and link; retired only when free; search; Needs you by place; privacy; the people offered |
+| `test/pages.test.ts` | A non-company address with Invite; a used tag linking its item; refusals shown as they came |
 
-The client template's screens journey adds an item as the Owner, hands it to themselves, finds it
-under Yours, takes it back and retires it.
+The client template's screens journey adds an item as the Owner, hands it to themselves, takes it back and retires it.

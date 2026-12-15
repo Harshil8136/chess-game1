@@ -21,7 +21,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
 
 ## What one run does
 
-0. **Order** (2026-12-05): test portals, clients oldest first, then up to 2 new portals (none while
+0. **Order**: test portals, clients oldest first, then up to 2 new portals (none while
    a test portal fails). Nothing starts after 12 min; a throw stops one portal only.
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
    `CLIENT_ID` `<worker>`. Anything else is left alone.
@@ -30,7 +30,7 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    Mail's sending binding (its name from the Worker's until a deploy records the real one).
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched.
-4. **Once a day for clients** (2026-12-05, the owner's pick): a client released less than 20 hours
+4. **Once a day for clients** (the owner's pick): a client released less than 20 hours
    ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the day's
    pushes. Test portals get every push; `[release now]` in the commit's message releases every client.
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
@@ -44,11 +44,11 @@ time, 20 minutes each); a portal takes one to two minutes, and an unchanged one 
    address it then makes sure the zone has the rate-limit rule `oltrem_hooks` (30 calls to `/hooks/`
    in 10 s from one address at one location, refused 10 s at the edge); a zone with a rule of the
    client's own is left as it is (the free plan allows one), and a key without Zone WAF Edit is
-   named with the fix. Then the edge block (2026-12-06): the portal's own key ("Oltrem portal
+   named with the fix. Then the edge block: the portal's own key ("Oltrem portal
    <worker>") gets Zone WAF Edit on that zone, and oltrem_meta `edge` says which zone, so the
    portal keeps one custom rule `oltrem_keys` refusing its Blocked and Flagged keys before the
    Worker runs; a key named plain "Oltrem portal" is taken too, any other is named with the fix.
-   Then the sign-in copy (2026-12-10): the same key gets Access: Audit Logs Read on its account,
+   Then the sign-in copy: the same key gets Access: Audit Logs Read on its account,
    and oltrem_meta `access_log` names the account and the portal's address (its workers.dev one
    without its own), so the portal's hourly `iam.access-sign-in` rows hold Access's logins.
 8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
@@ -102,7 +102,7 @@ Nothing is written in a repository; the key lives only in Cloudflare's build sec
    - Account: Workers Scripts Edit, D1 Edit, Workers KV Storage Edit, Workers R2 Storage Edit,
      Queues Edit, Account Secrets Store Edit, Account Settings Read. Secrets Store Edit binds and
      moves a portal's master key; without it such a portal's release is refused by wrangler. An existing key gets it by Edit on the token: its value stays.
-   - Account, for new clients (2026-12-04): Account API Tokens Edit (the portal's own key, its edge right),
+   - Account, for new clients: Account API Tokens Edit (the portal's own key, its edge right),
      Access: Apps and Policies Edit and Access: Organizations, Identity Providers, and Groups Edit
      (the door).
    - Zone: Workers Routes Edit, Zone WAF Edit.

@@ -19,6 +19,7 @@ sources: [modules/users/src/errors.ts, views.ts, notifications.ts, migrations, t
 | `0056_users_notifications.sql` | `users_notifications` (`id`, `principal_id`, `module`, `subject`, `body`, `link`, `key`, `created_at`, `read_at`; one key per person, indexed newest, unread, age) and `users_notify_choices` (no row is both) |
 | `0070_users_seen.sql` | `users_profiles.seen_at`, written only on Mark as seen (a profile row made on the first press), so a prefetched page marks nothing |
 | `0127_users_look.sql` | `users_profiles.look`; empty is the portal's |
+| `0181_users_prefs.sql` | `users_profiles.prefs` (`oltrem.prefs/1`) and `unread` (the bell's counter, backfilled) |
 
 ## Errors
 

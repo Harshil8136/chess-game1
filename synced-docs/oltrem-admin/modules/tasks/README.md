@@ -101,9 +101,8 @@ Not built: files on a task; a task given to a group.
 
 | File | Covers |
 |---|---|
-| `test/tasks.test.ts` | The manifest; made only by managers, given only to someone who may see it, the email and none to oneself, refusals audited; places, own list, Needs you; done by assignee or manager only; comments and who is told; changed, given to another, removed; bulk with refusals named; the automation's task once per key; search; giving to oneself and the Vendor; Reports; calendar items |
-| `test/board.test.ts` | Stages; done on the board; its cap; a month; steps; repeats |
-| `test/pages.test.ts` | New task on Mine with the place to choose and Me first; one place fixed, none no button; board, calendar |
+| `test/tasks.test.ts` | The manifest; who may make, give, finish, comment on and remove a task, refusals audited; places, own list, Needs you; bulk with refusals named; the automation's task once per key; search; Reports; calendar items |
+| `test/board.test.ts` | Stages, the board and its cap, a month, steps, repeats |
+| `test/pages.test.ts` | New task on Mine, board, calendar |
 
-The client template's screens test makes a task for today, sees it on Home, marks it done, reopens,
-comments, changes and removes it.
+The client template's screens test makes a task, marks it done, reopens, comments, changes and removes it.

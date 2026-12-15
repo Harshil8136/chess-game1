@@ -120,10 +120,4 @@ Not built: routes other than email; an alert emailed again while it stays open; 
 
 ## Tests
 
-`test/alerts.test.ts`: quiet hours within a day or past midnight; the manifest; nobody named; raised
-once, counted, resolved by key; held and critical in quiet hours, released after; refused emails
-retried and held ones sent together; bad settings refused; the routes and acknowledge, audited;
-Get started; error fingerprints, a lost write counted next time, one write a minute; errors resolved
-after a day or by area while a check's stays; a kit error's title; resolve by hand (a check's, a
-person's report); release, note, mute, delete, bulk; paging, `emailing`, the 90-day delete; the
-email's links; `reportError` never throwing.
+`test/alerts.test.ts`: quiet hours; the manifest; raised once, counted, resolved by key; held and critical in quiet hours, released after; refused emails retried; bad settings refused; the routes and acknowledge, audited; Get started; error fingerprints, one write a minute, errors resolved after a day or by area; resolve by hand, release, note, mute, delete, bulk; paging, `emailing`, the 90-day delete; the email's links; `reportError` never throwing.

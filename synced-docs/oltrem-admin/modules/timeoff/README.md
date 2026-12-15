@@ -95,7 +95,7 @@ role, carried over; a shared calendar of who is off.
 
 | File | Covers |
 |---|---|
-| `test/timeoff.test.ts` | The manifest; asked only where allowed, days and kind checked, never twice a day, refusals audited; what waits for each decider (never their own) soonest first, their own, this year's vacation, Needs you; one request seen by asker and deciders only; answered once, a no with reason, the email; who is off with the kind hidden; withdrawn by the asker until it begins; privacy; an Owner's own with nobody else deciding (`self: true`, no email) and refused where someone does; calendar items, gone with the role |
+| `test/timeoff.test.ts` | The manifest; who may ask, days and kind checked, never twice a day, refusals audited; what waits for each decider (never their own); who is off; answered once, a no with reason, the email; withdrawn until it begins; privacy; an Owner's own with nobody else deciding (`self: true`, no email); calendar items |
 | `test/days.test.ts` | Real dates only, Monday to Friday whatever the week's start, split by year |
 
 The client template's screens test asks for time off as the Owner and withdraws it.

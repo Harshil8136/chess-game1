@@ -57,7 +57,7 @@ It refuses:
   for the secret, which may then be missing from `secrets.required` (the master key, `KEK_STORE`,
   2026-11-27), and `env.<NAME>_STORE` counts as listed;
 - an `optionalSecrets` name that is also in `secrets` or in `secrets.required`: an optional secret
-  (2026-12-04, the backup key the portal can keep in its database) may be set on the Worker and
+  (the backup key the portal can keep in its database) may be set on the Worker and
   read as `env.NAME`, but a deploy goes on without it, and it counts against the secret cap;
 - named environments (`env`), and a `wrangler.toml`;
 - an `env.NAME` or `env['NAME']` in the code the manifest does not list. The scan is textual and

@@ -110,7 +110,8 @@ Under `/api/users`.
 | `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins` | `users.manage` at the company | As above |
 | `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage, fresh sign-in |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
-| `GET /me/frame` | `users.self` | The frame's one read: `{ unread, look }` |
+| `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is the counter, kept a minute in memory |
+| `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`): one write, `v` up, session copy and `oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |

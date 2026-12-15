@@ -108,7 +108,8 @@ without `personal`, `MONEY` without `money`, on direct calls too with `maskApi`;
 
 On the owner's computer, `localDoor: { enabled(env), page? }` stands in for Access when
 `enabled(env)` (the template passes `!env.ACCESS_AUD`) and the host is `localhost`, `127.0.0.1` or
-`[::1]`; elsewhere it answers 404 and its cookie is no identity.
+`[::1]` and carries no `cf-ray` (one that does came through Cloudflare); elsewhere it answers 404
+and its cookie is no identity.
 
 | Route | What it does |
 |---|---|

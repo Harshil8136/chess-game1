@@ -26,7 +26,7 @@ const backup = createBackup<Env>({
       databaseId: config.get<string>('backup.database_id'),
     };
   },
-  // May be async: the client template reads the key the portal made from oltrem_meta (2026-12-04).
+  // May be async: the client template reads the key the portal made from oltrem_meta.
   secrets: (env) => ({ opsToken: env.KIT_OPS_TOKEN, publicKey: env.BACKUP_PUBLIC_KEY }),
   // Where POST /key keeps the public half it makes; without it the route is not offered.
   keyStore: { put: (env, publicKey) => saveBackupKey(env, publicKey) },

@@ -75,11 +75,4 @@ at clock-in (it needs a script); a person asking for a fix.
 
 ## Tests
 
-`test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in only
-where allowed, once, out once with the note; own and team weeks with totals and who is in, team
-refused to non-managers, other weeks; Needs you after 12 hours; fixes with a reason by another
-manager, refused without one, ahead of now or elsewhere; added hours refused when overlapping, for
-oneself, for an unknown address or another place, an end before the start as next morning; the
-download by place, refused without the capability or past 62 days, audited; privacy; the people
-offered; an Owner's own hours with nobody else managing (`self: true`). The client template's
-screens journey clocks the Owner in and out.
+`test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in and out once, only where allowed; own and team weeks, team refused to non-managers; Needs you after 12 hours; fixes with a reason; added hours refused when overlapping or for the wrong person or place; the download by place (capability, 62 days, audited); privacy; an Owner's own hours (`self: true`). The client template's screens journey clocks the Owner in and out.

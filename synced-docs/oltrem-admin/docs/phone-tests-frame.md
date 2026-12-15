@@ -151,3 +151,18 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1868 | A Google-busy hour; new link; untick Take bookings | Not offered; old link closed; closed |
 | P1869 | Email tabs; Connect, an app | Compose, Drafts, Sent, Delivery log, Settings; a centred pop-up |
 | P1940 | A company: tap Activity | Tab lights at once; a slow load shows the orb mid-page; the page eases in |
+
+From the menu and Settings round (2026-12-15):
+
+| # | Open | You should see |
+|---|---|---|
+| P1970 | A computer, any page | A rail of icons down the left, each with its whole name under it |
+| P1971 | Press Customers on the rail | A panel opens beside it with its pages; Escape or a tap elsewhere closes it |
+| P1972 | Phone, the menu button | A full-height panel of every area; a tap opens a page |
+| P1973 | Appearance, Menu: Sidebar | The grouped sidebar shows at once and stays; Rail brings the icons back |
+| P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's layout shows |
+| P1975 | Press the bookmark beside a page's title | The page joins Pinned in your menu; press again to take it off |
+| P1976 | Search: `>`, then `#`, then "dark" | Only actions; only records; Dark style found |
+| P1977 | Settings | Search and area tiles, Needs you and Working beside; on a phone, search first |
+| P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
+

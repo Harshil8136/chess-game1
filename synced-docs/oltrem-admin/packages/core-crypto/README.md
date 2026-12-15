@@ -26,7 +26,7 @@ const apiKey = await envelope.open(wrapped, sealed, { tenant, row: instanceId })
 | `rewrap(wrapped)` | the same data key wrapped by the current key-encryption key |
 | `masterKey(stored, secret, failed?)` | the KEK as the envelope takes it (a promise is fine): the Secrets Store value first, the Worker secret beside it while a portal moves, two keys at most; an unreadable store falls back to the secret and tells `failed` |
 
-**Where the KEK lives** (2026-11-27, the owner's pick): in the account's Cloudflare Secrets Store,
+**Where the KEK lives** (the owner's pick): in the account's Cloudflare Secrets Store,
 bound as `KEK_STORE`, where a change shows in the account's audit log and a person who may deploy
 Workers cannot replace it; portals set up before keep the `KEK` Worker secret until `npm run
 deploy` or the fleet moves it (`@oltrem/cli` kek-store.ts). A Worker can only read a stored secret, so the
