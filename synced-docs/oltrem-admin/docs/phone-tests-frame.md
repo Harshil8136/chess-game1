@@ -150,3 +150,4 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1867 | The link again; cancel link, Cancel; book again, staff cancel it | Time gone, then free; guest mailed |
 | P1868 | A Google-busy hour; new link; untick Take bookings | Not offered; old link closed; closed |
 | P1869 | Email tabs; Connect, an app | Compose, Drafts, Sent, Delivery log, Settings; a centred pop-up |
+| P1940 | A company: tap Activity | Tab lights at once; a slow load shows the orb mid-page; the page eases in |
