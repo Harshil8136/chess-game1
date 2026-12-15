@@ -35,7 +35,9 @@ Actions on 2026-10-07 and moved again, to cf-admin's own Cloudflare Cron Trigger
 backup copy staged from the console, unlocked, rebuilt and checked
 ([RESTORE-TESTS](RESTORE-TESTS.md)). The third is `selftest`, the platform's own daily check
 (below). The fourth, since 2026-12-05, is `code_tests`, which tests code for hours every night in
-a slice of its own at the lowest weight on the server (CODE-TESTS.md, private). The controls and the rebuilt page came on 2026-10-08 (change record
+a slice of its own at the lowest weight on the server (CODE-TESTS.md, private). The fifth, since 2026-12-15, is
+`tools_canary`, a weekly light job that tries the newest releases of the code tests' scanners in a
+sealed container with no keys and moves one that passes into the code tests (`promotes`, below). The controls and the rebuilt page came on 2026-10-08 (change record
 `documentation/records/2026-10-08-job-controls.md`, private).
 
 ## The busy gate: the rule every job follows
@@ -89,6 +91,7 @@ A root-owned manifest, `/etc/vps/jobs/<name>.toml` (`parseJobManifest`):
 | `workspace` | A memory-only folder at `/work` of this size, counted inside `memory`, which must leave 512M beside it. None by default |
 | `memory_max`, `cpus_max`, `workspace_max`, `timeout_max`, `max_wait_max` | Ceilings a single run may ask for instead of the values above; a resource without one is fixed. Each is at least its base value; `memory_max` at most 6G, the times at most 4h |
 | `quiet_after` | Optional, 10m to 7d. A scheduled job with no success for this long alerts once (`job_quiet`) |
+| `promotes` | Optional, since 2026-12-15: another job's name. When a run of this job succeeds and wrote `out/pins.json`, the runner checks it (`parsePins` in `contract/tool-pins.ts`: version 1, the four scanners only, exact release file names and SHA-256, at most 16 KiB; any bad field refuses the whole file) and writes it to `/etc/vps/jobs/<that job>.config/pins.json`, which reaches that job as `pins` in `JOB_CONFIG`. A refused file fails the run and changes nothing. The job itself also gets the target's current pins. Only `tools_canary` uses it (`promotes = "code_tests"`) |
 
 The bounds for memory, processor, time and wait limits and retries live in `contract/jobs.ts`
 (`limitProblems`), so the console, the Worker, the root CLI and this manifest check them alike.
@@ -437,5 +440,6 @@ use it to prove every control without stopping or blocking a real job.
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-15 | `promotes` and `tools_canary` against `agent/src/jobs/manifest.ts`, `run.ts` (`promotePins`), `main.ts` (`readConfig`) and `host/66-jobs/files/etc/vps/jobs/tools_canary.toml`; `test/agent/tool-pins.test.ts`, `code-tests-canary.test.ts`, `host-units.test.ts` | The server; the rest of the document; `last_verified` left as it was |
 | 2026-11-29 | The intro, the retired section and the troubleshooting list against `host/66-jobs` (manifests now `restore_test` and `selftest`, `RETIRED`, `step_retire`) and `test/host-units.test.ts` | The server, before `66-jobs retire` runs there; the rest of the document; `last_verified` left as it was |
 | 2026-10-16 | The whole document against the code, read-only: the busy rule, its settings and bounds, and the run record (`contract/jobs.ts`, `host/66-jobs/files/etc/vps/jobs.conf`); the three manifests and timers, the units and the slice (`host/66-jobs/`); the runner, its line, cancel mark, cleanup check, quiet check and retention (`agent/src/jobs/`, `agent/src/main.ts`); `vps job` (`agent/src/cli/jobs.ts`); the actions, their capabilities, confirmations and fresh sign-in, and the units `vps-act-job@`, `vps-act-jobctl@` and `vps-act-jobstop@` (`contract/actions.ts`, `host/65-actions/`); the capabilities, role defaults, floors and fresh policy reads (`contract/capabilities.ts`, `src/http/router.ts`); the Jobs page, the card and which controls show (`src/ui/`); the alert lines and their levels (Vector configuration in `host/`); in cf-admin, the gateway's page access, Viewer refusal and access notice, the activity-log verbs and the `heartbeat-watchdog` job; in cf-astro, that its heartbeat workflow runs only by hand. Added who may see, run and change jobs; corrected Stop (it works for every job, not only a job with input), the controls' conditions, the page's order and its history ranges, the number of alerts (three) and the root needed by `apply.sh status`; private documents are named, not linked, for the public docs mirror. | The live server: which jobs, images, timers and overrides are installed, and any job's runs. Live Cloudflare and GitHub state. No job or control was run. |

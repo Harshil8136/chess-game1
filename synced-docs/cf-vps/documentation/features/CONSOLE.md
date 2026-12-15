@@ -324,7 +324,7 @@ Every page has the same three layers (see the design system, `documentation/refe
   and pictures of the browser tabs; the last run, each repository with a badge per suite
   (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
   wide sheet (CODE-TESTS "The whole report": verdict, a grid of repositories against suites,
-  every finding worst first with filters, each suite's detail drawn as tables and output); the repositories of the catalog with what each can run, a
+  every finding worst first with filters, each suite's detail drawn as tables and output); since 2026-12-15 (CODE-TESTS "Past runs and trends" and "The tool canary"), the last run's findings with the new and fixed since the run before, Trends (a square per run by verdict, findings by severity and run length as bars, each opening that run), Past runs (every run of 31 days, each opening its own whole report with "Since the run before"), and Scanner versions (the weekly canary's verdict per scanner, with Run now, `jobs.run`); the repositories of the catalog with what each can run, a
   Suggested badge, whether a GitHub key reached it on the last run, and a tick for the plan
   (Save, `tests.plan`); the GitHub keys by name and last 4 characters, with Remove
   (`tests.untoken`, the name typed) and a write-only form to add one (`tests.token`, a recent
