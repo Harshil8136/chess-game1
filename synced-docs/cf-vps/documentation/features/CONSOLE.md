@@ -73,7 +73,7 @@ tags: [feature, console, ui, pages]
 
 ## Pages
 
-Twenty-two pages in five groups, by how often they are used (`PAGES` in `src/ui/pages.ts`). The
+Twenty-three pages in five groups, by how often they are used (`PAGES` in `src/ui/pages.ts`). The
 capability opens the page; the Worker and agent enforce it again on every call.
 
 Every page has the same three layers (see the design system, `documentation/reference/DESIGN-SYSTEM.md`, private):
@@ -98,6 +98,7 @@ Every page has the same three layers (see the design system, `documentation/refe
 | Timers | Maintain | `host.view` | What runs on a schedule, and when next? |
 | Logs | Maintain | `logs.view` | What did the journal say? |
 | Restore tests | Maintain | `host.view` | Do backups restore on the server? |
+| Code tests | Maintain | `host.view` | How are my code repositories holding up? |
 | Terminal | Operate | `terminal.ops` | A recorded shell |
 | Files | Operate | `files.view` | Browse and change files |
 | Alerts | Security | `security.view` | What did the audit pipeline flag? |
@@ -308,29 +309,16 @@ Every page has the same three layers (see the design system, `documentation/refe
 - About: what a test proves, the flow, steps A to J, the gates and scores, where the key must
   match, and the limits.
 
-**Code tests** (2026-12-05; the `code_tests` job, see [JOBS](JOBS.md))
+**Code tests** (2026-12-05, rebuilt 2026-12-15; the `code_tests` job, see [JOBS](JOBS.md))
 
-- Status: waiting or running (with the step it is at), or the last run's verdict and when.
-  Header: Run now and, while a run waits or runs, Stop (both `jobs.run`, the Jobs page's own
-  actions; Stop asks first and records the run as cancelled, never alerted or retried); Run now
-  is plain grey while a run goes, its press joining that run, and off while the repository ticks
-  are not saved (2026-12-09).
-- Main: while a run goes, the live view (CODE-TESTS "The live view"): every part running now
-  with a bar and counts, bordered tiles with icons and bars (running for, time left, memory with
-  peak and limit, processor, processes, disk, steps), charts of the whole run in cards with a
-  scale (memory, processor, disk, processes), the failed steps so far, and
-  each repository's steps with a bar of one piece per step; then "Inside the run" (`logs.view`,
-  CODE-TESTS "Inside the run"): live logs of each part, the programs running grouped by part,
-  and pictures of the browser tabs; the last run, each repository with a badge per suite
-  (passed, look at, failed, skipped), a link to the report on GitHub and the whole report in a
-  wide sheet (CODE-TESTS "The whole report": verdict, a grid of repositories against suites,
-  every finding worst first with filters, each suite's detail drawn as tables and output); since 2026-12-15 (CODE-TESTS "Past runs and trends" and "The tool canary"), the last run's findings with the new and fixed since the run before, Trends (a square per run by verdict, findings by severity and run length as bars, each opening that run), Past runs (every run of 31 days, each opening its own whole report with "Since the run before"), and Scanner versions (the weekly canary's verdict per scanner, with Run now, `jobs.run`); the repositories of the catalog with what each can run, a
-  Suggested badge, whether a GitHub key reached it on the last run, and a tick for the plan
-  (Save, `tests.plan`); the GitHub keys by name and last 4 characters, with Remove
-  (`tests.untoken`, the name typed) and a write-only form to add one (`tests.token`, a recent
-  sign-in).
-- About: what runs and when, the low priority and the busy gate, where reports go, and that
-  Claude on the server can start a run.
+- Status: waiting or running (with a live indicator button jumping to Live monitor), or the last run's verdict/outcome and age. Header: Run now and, while a run waits or runs, Stop (both `jobs.run`), plus Refresh and About. URL-synced workspace tabs (`?tab=live|overview|repos|setup&repo=...&run=...`) keep the active tab, selected repository, and open run drawer bookmarkable.
+- Main — four focused workspaces:
+  - **Live monitor** (`?tab=live`, default when active): when idle, shows server readiness (`jobs/fit`: busy-gate headroom, CPU, memory, disk free, and active jobs) and a Run button; when running or queued, shows a horizontal phase stepper, live elapsed timer and timeout bar, memory/processor/processes/disk counters in fixed-width slots (`LiveChart` 5-minute trends), dedicated live trackers for Key Storm (`calls/s`, total calls, errors), Scale/Soak, and Test Round progress bars, live extracted issues (`FAIL`/`WARN`), per-repository step accordions, and **Inside the run** (`logs.view`: live logs with search and tail follow, grouped programs, and zoomable browser tab screenshots).
+  - **Overview & trends** (`?tab=overview`): always keeps the latest run visible (either the verdict hero or a diagnostics banner when `report.json` is absent), four rollup KPIs, an interactive pointer/tap-scrubbable Trends chart across verdicts/severity/duration with a Re-sync button (`localStorage` v2 cache clear & reload), a repo-filterable suite matrix, and a clickable Past runs list (including report-less runs).
+  - **Repositories** (`?tab=repos&repo=<id>`): selector cards per repository, automated health flags (fail streaks, severity spikes, p95 load latency, partial findings, missing access, stale runs, flaky tests), rolling averages, an isolated per-repo suite matrix/sortable table, deep telemetry cards (**Key storm**, **Scale & soak**, **Live load**, **API probes**, **D1 & Cloudflare fit**, **CPU server time**, **Test rounds**), deduplicated recurring issues (`Seen X/Y`), and chronological repository runs.
+  - **Setup & scanners** (`?tab=setup`): interactive catalog of nightly repositories showing all 14 suites per repository and token reachability (`tests.plan`), GitHub token vault with owner coverage (`tests.token`, `tests.untoken`), and the weekly `tools_canary` dashboard (`jobs.run`).
+- Wide sheet (`?run=<id>`): opens any run either in **Full report** mode (with Markdown copy/download, clickable repo drill-down links, sticky navigation, Fix first, Specialized telemetry, Changes vs previous run, Findings filters, Matrix, Suites, and Scanner/Standards metadata) or in **Diagnostics & logs** fallback mode when `report.json` is missing (`jobs/progress` steps + `jobs/log`).
+- About: what runs and when, container resource isolation (`vps-tests.slice`), privacy guarantees, and sealed GitHub tokens.
 
 ### Operate
 
