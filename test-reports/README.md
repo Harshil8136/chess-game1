@@ -3,12 +3,13 @@
 Every night our own server takes the newest code, tests it for hours (every check, every page on a phone and a computer, the time each page costs the server, and the whole test suite again and again in random order) and writes the result here.
 
 > [!CAUTION]
-> **Latest, 2026-12-15: something is broken.** [Read the report](runs/2026-12-15/20261215T050745Z-7e220b.md)
+> **Latest, 2026-12-15: something is broken.** [Read the report](runs/2026-12-15/20261215T174422Z-0240b8.md)
 
 ## Recent runs
 
 | Date | Result | Repositories | Minutes | Report |
 | --- | --- | --- | --- | --- |
+| 2026-12-15 17:44 UTC | ❌ something is broken | oltrem-admin | 162 | [0240b8](runs/2026-12-15/20261215T174422Z-0240b8.md) |
 | 2026-12-15 05:07 UTC | ❌ something is broken | oltrem-admin | 157 | [7e220b](runs/2026-12-15/20261215T050745Z-7e220b.md) |
 | 2026-12-14 07:35 UTC | ⚠️ passed, with things to look at | oltrem-admin | 139 | [6ea055](runs/2026-12-14/20261214T073538Z-6ea055.md) |
 | 2026-12-13 22:27 UTC | ⚠️ passed, with things to look at | oltrem-admin | 144 | [974bd4](runs/2026-12-13/20261213T222716Z-974bd4.md) |
