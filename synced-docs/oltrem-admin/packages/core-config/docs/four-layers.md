@@ -107,7 +107,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.portal_mark` (`MARK_SETTING`) | The tile: empty for initials, `icon:<name>`, or `picture:<file>` under `ui/mark/` in the bucket |
 | `settings.portal_tagline` (`TAGLINE_SETTING`) | The line under the name, 40 characters; empty, "Admin portal" |
 | `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines, pinned under Home by the pin beside a page's title |
-| `settings.brand_cdn`, `settings.brand_key` | The brand CDN's address (empty: off) and the key that signs a change, never shown; Vendor only ([packages/brand](../../brand/README.md)) |
+| `settings.brand_cdn`, `settings.brand_key` | The brand CDN's address (empty: off) and the key that signs a change, never shown; Vendor only (the oltrem-cdn repository) |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 

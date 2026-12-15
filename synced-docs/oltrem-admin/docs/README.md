@@ -65,7 +65,7 @@ tick, the Workflow), [core-health](../packages/core-health/README.md),
 [core-crypto](../packages/core-crypto/README.md), [core-ui](../packages/core-ui/README.md) (tokens,
 primitives), [screens](../packages/screens/README.md) (the frame and pages),
 [cli](../packages/cli/README.md) (the `oltrem` tool), [relay](../packages/relay/README.md) (one-click
-sign-in), [brand](../packages/brand/README.md) (the logo CDN).
+sign-in). The logo CDN has its own repository, oltrem-cdn.
 
 **Modules**: Core [iam](../modules/iam/README.md) (the permission model),
 [users](../modules/users/README.md), [privacy](../modules/privacy/README.md),
