@@ -68,7 +68,8 @@ fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FL
    current, when a client (not a test portal) was released less than 20 hours ago
    (`fleet_released_at`; `[release now]` in the commit's message skips the wait) or `autoUpdate` is false (set by hand, or by a deploy with `ownModules` when the
    repository has its own modules). Otherwise the template is copied to `.fleet/<worker>`, the
-   choices written in, and `oltrem release` run on its account without `WRANGLER_CI_*`.
+   choices written in, and `oltrem release` run on its account without `WRANGLER_CI_*`; then
+   `ensureReplicas` turns D1 read replicas on.
 5. **Sign-in service** (`linkRelay`): `oltrem-relay` on workers.dev in the one account that has
    it; each portal with an address and an empty `connect.relay` gets it (the cached settings
    cleared), and the relay's `RELAY_PORTALS` is set to every address when `relay_mark` differs.

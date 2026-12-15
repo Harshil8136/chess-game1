@@ -123,9 +123,9 @@ identity goes to sign-in, an API call gets 401. Access's record, when present, w
 
 | Handler | What it does |
 |---|---|
-| `fetch` | The pipeline, with its reads grouped: a SELECT's `first()` or `all()` waits one turn, and the reads held by then go as one D1 `batch` (`groupReads`, `src/reads.ts`), one trip, one of an invocation's 50 queries. A lone read, writes, `raw()` and `first(column)` go straight; a write (or a batch that is not all SELECTs) first sends the reads already held, so a read never sees a write asked after it; a failed batch runs each read alone, so a bad query fails only its caller |
-| `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run. The parts are read only when a module has a `scheduled` of its own |
-| `queue` | Each envelope dispatched on `type`, then `onHandled` (the outbox marks it done) and ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), five tries span about 15 minutes before the dead-letter queue |
+| `fetch` | The pipeline, reads grouped: a SELECT's `first()` or `all()` waits one turn, and the reads held then go as one D1 `batch` (`groupReads`, `src/reads.ts`). A lone read, writes, `raw()` and `first(column)` go straight; a write (or a mixed batch) first sends the reads held, so a read never sees a later write; a failed batch reruns each read alone. Deployed, the template wraps it in `readNearest` (`src/replicas.ts`): GETs read a near replica |
+| `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run. Parts are read if a module has a `scheduled` |
+| `queue` | Each envelope dispatched on `type`, then `onHandled` (outbox marks it done), ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), five tries span ~15 minutes, then the dead-letter queue |
 
 With `off` (`@oltrem/core-config`), read once per request: a part's `/api/<id>/` and `/hooks/<id>/`
 answer 404 `KIT-E-0404`, `/healthz` leaves it out, `partsOff` rides on the request for the screens,
@@ -139,5 +139,5 @@ hook: `test/app.test.ts` (the pipeline, hooks, shed, limiter, metrics),
 `test/identity.test.ts`, `test/local-door.test.ts`, `test/key-calls.test.ts` (API keys, idempotency),
 `test/worker.test.ts` (the handlers and retries), `test/parts.test.ts` (parts off), and
 `test/inner.test.ts` (the inner call: one pass, same refusals, told to `onChange`, the fallbacks).
-This package's tests have no database, so `groupReads` is tested on the client template's real
-one, in its `test/worker.test.ts`.
+`test/replicas.test.ts` (sessions); `groupReads` is tested in the client template's
+`test/worker.test.ts`.
