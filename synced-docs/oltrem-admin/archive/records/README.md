@@ -47,7 +47,7 @@ The later records of 25 November, and those since:
 | [The jobs panel polished](2026-11-26-scheduled-jobs-panel-polish.md) | no sideways scroll, previous and next, sticky tabs; P966 |
 | [Scheduled jobs: reasons, Pause all, countdowns](2026-11-26-scheduled-jobs-notes-and-pause-all.md) | a why with each change, pause or resume every job, live times; P967-P969 |
 | [A sign-in used from another country or browser](2026-11-25-sign-in-used-elsewhere.md) | the person emailed and an alert raised once per other place; local times in sign-in emails; P644-P645 |
-| [A real portal on this computer, and the rules for Antigravity](2026-11-25-live-portal-and-antigravity.md) | `npm run live` copies a client's live data into the local database, the live portal only read; `.agents/` gives Antigravity the rule and the skills |
+| [A real portal on this computer, and the rules for Antigravity](2026-11-25-live-portal-and-antigravity.md) | `npm run live` copies a client's live data into the local database, the live portal only read |
 | [The start page for local testing, and connected to live](2026-11-25-start-page-local-and-connected.md) | no deploy on the start page; which data: new, a copy of the live portal, or connected to it after a typed yes; `live-windows.cmd` |
 | [Local or Production: no copy of live data on a computer](2026-11-26-local-or-production.md) | `npm run live` uses the live resources after a typed yes, never a copy; sign-in through Cloudflare Access |
 | [The start page remade: run, retry, reconnect, log](2026-11-26-start-page-remade.md) | Run the portal first with Local or Production as two big choices; a crashed portal starts again by itself; a lost page reconnects |
@@ -88,7 +88,7 @@ The later records of 25 November, and those since:
 | [Sidebar pins and brand buttons](2026-11-28-sidebar-pins-and-brand-buttons.md) | any page pinned under Home by an Owner; `BrandButton` connects in the app's colours, Data's sign-in on its own; P1084-P1086 |
 | [Someone leaves in one press](2026-12-01-someone-leaves.md) | "They left" on a person's Sessions page: account off, file links end, keys and outside services listed to close by hand; P1143-P1144 |
 | [Watched for you](2026-12-01-watched-for-you.md) | Reports' Services tab and the Monday email say what the portal found, fixed and still has open; P1133-P1134 |
-| [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host; each Worker's requests, errors and CPU against the days before; P1076-P1079 |
+| [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host |
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
 | [The Website tab: funnel steps for those who may change them, each board headed by its logo](2026-12-01-website-steps-and-logo.md) | Pick the steps only with `connect.analytics.manage`; a save returns to the same app; the app's logo heads its |
 | [The master key moves into Cloudflare Secrets Store](2026-11-27-master-key-in-secrets-store.md) | the KEK in the account's Secrets Store, put there by npm run deploy and bound by every release; connector keys stay sealed in the database |
@@ -223,3 +223,4 @@ The later records of 25 November, and those since:
 | [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |
 | [Lighter files, cheaper log](2026-12-16-lighter-pages-cheaper-log.md) | redesign phase 6 |
 | [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |
+| [Axe in the weekly run](2026-12-16-axe-weekly.md) | every page in a real browser |
