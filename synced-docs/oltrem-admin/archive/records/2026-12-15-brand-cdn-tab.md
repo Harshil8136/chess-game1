@@ -29,5 +29,7 @@ flowchart LR
 
 **Checked.** Route tests with a stub CDN (signing, refusals, audits, rotation signs the next call
 with the new key), page and form tests, route inventory, `pnpm verify`.
-**Not done.** Requests and cache share on the tab: read on Cloudflare for now. The CDN needs the
-owner's GitHub key once before Upload opens.
+**Later the same night.** The tab shows the CDN Worker's use today (requests against the free
+100,000, errors, CPU per request) through core-health `readWorkerUsage` and the portal's own
+analytics key; History lists logo uploads (`brand.upload`). Cache share needs a zone key the portal
+does not hold, so it is not shown.
