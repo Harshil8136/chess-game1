@@ -176,4 +176,8 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P1951 | Look, Fine-tune: set the primary to a pale yellow, Save | Refused in words ("too light for white text"); nothing changes |
 | P1952 | Look, Dark style: Dim, then Black, then Deep; open a page in dark | Each page keeps its style; Deep has a darker sidebar than the page |
 | P1953 | Look, Rows: Roomy, Balanced, Compact | List rows grow or shrink; Balanced is the default |
-| P2020 | Settings, Company: type EUR, es-MX | The sample invoice below changes with each key; a switched-off row reads Off in amber |
+| P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, kept in view; below it on a phone); a switched-off row reads Off in amber |
+| P2021 | Status | A band in the worst state's colour; problem checks open first |
+| P2022 | Apps and connections | The list first; a tapped row opens it |
+| P2023 | Scheduled jobs | A table (cards on a phone); a paused or failing job has a band |
+| P2024 | Servers, Alerts | No new "A page failed in a browser" |
