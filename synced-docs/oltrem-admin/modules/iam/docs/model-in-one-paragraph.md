@@ -58,7 +58,7 @@ routes) runs it when the Worker starts, for the mounted modules whose declaratio
 has not seen (`registrationMark(set)`: the version and a fingerprint of the plane and
 capabilities, kept as the module row's version); `capabilitySets(modules)` is the step from manifests to sets. `loadCapabilityIndex(db)`
 reads the rows; a `capabilityIndexSource` reads them once per isolate and replaces them after a
-registration; the startup keeps the compiled index a day in KV (`iam:capidx:`), so a fresh isolate reads no row, and the sessions, the governance and the handover share one, so the compiler and
+registration; KV keeps it a day (`iam:capidx:`); the sessions, the governance and the handover share one, so the compiler and
 the check read the same index. `createIam(...).index` hands that one to the other modules (their
 `index` option), so their own checks use it too; the client template passes it to each.
 
@@ -69,12 +69,10 @@ const index = await loadCapabilityIndex(env.DB);
 const access = await compileAccess(env.DB, principalId, index); // at sign-in, and on a change
 const decision = can(access, index, 'rooms.cancel', scopeId); // { allowed, reason, freshSignIn, secondPerson }
 const scopes = allowedScopes(access, index, 'rooms.read'); // the places, as a list
-const place = scopedQuery(session, index, 'rooms.read', { column: 'r.scope_id', start: 2 });
-// place.sql: `r.scope_id IN (?2, ?3)`, `1=1` (every place) or `0` (none); bind place.binds
+const place = scopedQuery(session, index, 'rooms.read', { column: 'r.scope_id', start: 2 }); // .sql, .binds
 ```
 
-A query filters rows to the caller's places with `scopedQuery`, not by hand (2026-12-15); one JSON bind past 50 places.
-`scripts/scope-queries.test.mjs` holds the hand-written filters to `config/scope-baseline.json`.
+Filter rows to the caller's places with `scopedQuery`, never by hand; `config/scope-baseline.json` caps the old ones.
 
 `someoneElseDecides(db, index, { tenantId, me, capability, scopeId })` says whether another person
 decides at a place (at most `DECIDERS_CHECKED` compiled); with `mayAnswerOwn` it lets an Owner or

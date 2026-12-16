@@ -20,7 +20,7 @@ and shadows are reset (`bg-blue-500` does not exist; a test proves it).
 | Colours | `bg`, `surface`, `surface-raised`, `border`, `fg`, `fg-muted`, `primary`, `accent`, `ok`, `attention`, `danger`, `info`, `focus`, each with a `-fg`; `fill`, `fill-fg` (main button, a switch on, a count); `field` (a text box) |
 | Brand | `--brand-radius`, `--brand-font`; the colours come from the seed (below) |
 | Spacing | Tailwind's 4 px scale, plus `gutter` 16, `row-h` 44, `row-h-form` 56, `touch` 44 |
-| Radius | `sm` 4, `md` the brand radius (10), `lg` 12, `full` |
+| Radius | `sm` 4, `md` the brand radius (12), `lg` 16, `full` |
 | Type | `xs` 12/16 to `2xl` 24/32; weights 400, 500, 600; `tabular-nums` for data |
 | Shadows, motion | `sm`, `md`; `fast` 120 ms, `base` 200 ms, one `ease-out` |
 | Group colours | `--ui-hue-blue`, `green`, `amber`, `rose`, `cyan`, `violet`, `teal`, `slate`, each 3:1 or better in both themes; `data-hue` sets the element's `--hue` (`ui-hue-tile`, `ui-panel-icon`) |

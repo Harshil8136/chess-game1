@@ -292,3 +292,7 @@ From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
 | P1960 | Press a choice, then reload at once | The look holds; one request goes after 2 s, none per page |
 | P1961 | Open Customers twice | The second opens as fast; the bell count still moves on a new notice |
 | P1962 | Sign out, sign in as another person | None of the first person's choices show |
+| P2000 | A user, Access | A card (where access comes from, four even buttons), the areas by group with levels; on a phone the card and areas first |
+| P2001 | Press an area | Its page: permissions with On or Off, filters All, On, Off, Changed; All areas link on a phone |
+| P2002 | Pick Allowed, press Save | Stays on that area at the same place; toast; row says On, added |
+| P2003 | Open an old `/see` address | Lands on Access |

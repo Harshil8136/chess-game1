@@ -176,3 +176,4 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P1951 | Look, Fine-tune: set the primary to a pale yellow, Save | Refused in words ("too light for white text"); nothing changes |
 | P1952 | Look, Dark style: Dim, then Black, then Deep; open a page in dark | Each page keeps its style; Deep has a darker sidebar than the page |
 | P1953 | Look, Rows: Roomy, Balanced, Compact | List rows grow or shrink; Balanced is the default |
+| P2020 | Settings, Company: type EUR, es-MX | The sample invoice below changes with each key; a switched-off row reads Off in amber |

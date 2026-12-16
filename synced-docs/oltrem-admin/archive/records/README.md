@@ -217,6 +217,7 @@ The later records of 25 November, and those since:
 | [Mail refresh: where a person's mail goes](2026-12-12-mail-delivery.md) | own email by default, portal inbox or both, kept until Cloudflare's link is pressed |
 | [A calmer CRM record page](2026-12-12-crm-record-refine.md) | Overview, Activity and History; one facts strip; plain About; side panel tools; smaller edit fields |
 | [Colour generator and agent models](2026-12-15-colour-generator-and-agent-models.md) | deriveTokens for light and three dark styles, contrast report; models.json sets each review agent's model; alignment reviewer |
-| [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1 and 2: jobs tick, KV caches, CSP, outbound guard, key ends, look/brand permissions, Vendor approval |
+| [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1-2 |
 | [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | replicas, index 0180, browser budget |
+| [Theme, prefs, menu, looks](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
 | [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |

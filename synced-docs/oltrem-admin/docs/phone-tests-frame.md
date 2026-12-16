@@ -166,3 +166,5 @@ From the menu and Settings round (2026-12-15):
 | P1977 | Settings | Search and area tiles, Needs you and Working beside; on a phone, search first |
 | P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
 
+| P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards; the head on a faint band |
+| P1981 | Customers or Deals list | **View** by the page title: Show as (table, list with preview; Deals also board, calendar), Rows (roomy, balanced, compact), Columns; a pick shows at once and is kept for you; Deals leave empty cells quiet and a next step shows a site, not a link |
