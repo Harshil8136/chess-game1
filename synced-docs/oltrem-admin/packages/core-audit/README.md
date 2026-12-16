@@ -2,8 +2,7 @@
 
 The one audit log of a client Worker: who did what, to what, with what outcome. One writer, one
 table (`oltrem_audit_log`, migration `0003`), written after the response, every row hashed so a
-changed row is found, never a secret. The audit module adds the page's routes, the export, the
-90-day archive and the optional daily seal.
+changed row is found, never a secret. A row has a `kind` (`kindOf`). The module adds the page's routes, the export, the 90-day archive and the optional daily seal.
 
 ## Recording
 
@@ -86,7 +85,9 @@ newest first (`kind` `people`, `automatic`, `keys` or `ai`, a key call through t
 across every page) with a `before` cursor. `range(since, until, limit)` gives a range oldest first.
 `verify({ from, to })` recomputes each row's hash and names those that no longer match, returning the
 stored hashes for the seal. The hash covers every field but the sequence; details are canonical
-JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`).
+JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`) through
+`oltrem_audit_log_kind`, at most `FEED.scan` rows. Key and AI reads are counted per minute
+(`oltrem_audit_reads`); refusals stay rows.
 `actionPatterns(raw, most)` checks what a webhook or an automation listens for (`*`,
 `<module>.*` or one action) and `matchesAction(patterns, action)` matches an action to them.
 
@@ -103,9 +104,9 @@ const audit = createAuditModule<Env>({
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (index `oltrem_audit_log_target`, migration `0059`), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`, `sensitive`: `SENSITIVE`, `signins`: every `iam.sign-in`, `iam.sign-in-moved` and `iam.access-sign-in` row), `q` (100 characters); `count=1` adds `counts`, `signals` and `days` (in the reader's clock by `offset`, over `countSince`); `before` pages; `errors`, `byStatus`: its codes in words |
+| `GET /entries` | `audit.read` at the company | Each reading is a row (`audit.read`). 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (indexed), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`, `sensitive`, `signins`: `SIGN_IN_ACTIONS`), `q` (100 characters); `count=1` adds `counts`, `signals`, `days` (reader's clock by `offset`, over `countSince`) and `reads`; `before` pages; `errors`, `byStatus`: codes in words |
 | `GET /mine`, `/section?module=` | `audit.self` | As `/entries`: one's own rows; a managed section's |
-| `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes that went through since `at` (a day back by default, `SINCE_DAYS` 7 at most), by action, the first `SINCE_KINDS` (6) with counts and the total; not the asker, refusals, the system, or sign-ins and sign-outs; one grouped read on `oltrem_audit_log_at`; an extra that starts off (`audit.since`) |
+| `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes that went through since `at` (a day back, `SINCE_DAYS` 7 at most), by action, the first `SINCE_KINDS` (6) with counts and the total; not the asker's, refusals, system or sign-ins; one grouped read; an extra that starts off (`audit.since`) |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |
 | `GET /export?since=&until=` | `audit.export` (admin) at the company | Whole UTC days as CSV, `EXPORT_MAX` (10,000) rows, through `csvFile`; recorded as `audit.export` |
 

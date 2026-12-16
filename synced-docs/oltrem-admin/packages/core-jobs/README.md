@@ -1,9 +1,8 @@
 # @oltrem/core-jobs
 
-The one tick of a client Worker: modules declare periodic work as jobs on their manifests, and the
-cron runs one tick that reads one table (`oltrem_jobs`), leases each due job, runs it and writes
-what happened. One cron, one table, one writer; a module never registers a cron. Longer work is a
-flow on the one Workflow.
+The one tick of a client Worker: modules declare periodic work as jobs, and the cron runs one tick
+that reads one table (`oltrem_jobs`), leases each due job, runs it and writes what happened. One
+cron, one table, one writer; no module adds a cron. Longer work is a flow.
 
 ## Declaring a job
 
@@ -20,12 +19,11 @@ jobs: [
 | `id` | `<module>.<name>`, stable: its row's key |
 | `every` | `15m`, `6h`, `1d`; a minute at least. The tick's cron (every minute in the client template) is the floor |
 | `idle` | Optional, longer than `every`: the pace after the job answers `'idle'` |
-| `summary` | A few words for the jobs page |
+| `summary` | Page text |
 | `run(env, ctx)` | The work; throws to fail, may answer `'idle'` |
 | `check(env)` | Optional: what waits now, in one sentence, a few reads and no write (**Check for work**) |
 
-`@oltrem/core-module` refuses a bad id, interval or summary, or an `idle` not longer than `every`,
-when the module loads.
+`@oltrem/core-module` refuses a bad id, interval or summary, or an `idle` not longer than `every`.
 
 **Sleeping until there is work.** Every run writes three rows whatever it found (D1's free plan
 gives 100,000 a day), so a job that mostly finds nothing declares `idle`. Whatever gives it work
@@ -42,7 +40,7 @@ export default createWorker({ app, modules, tick: scheduler.tick });
 
 | Step | What happens |
 |---|---|
-| Read | The rows due, through the index on `next_run_at`, in one trip with the settled job list (`jobs_shape` in `oltrem_meta`): nothing due reads one row and writes nothing, and asks no settings. When the declared jobs differ from that list (after a deploy), every row: a row made for each new job (it runs this tick), a changed interval written, the next run brought sooner if due; a due row no module declares any more is parked `PARK_SECONDS` (a day) ahead |
+| Read | The rows due, through the index on `next_run_at`, in one trip with the settled job list (`jobs_shape` in `oltrem_meta`): nothing due reads one row, writes nothing, no settings; the next due time stays in the isolate (`IDLE_RECHECK_SECONDS`), so ticks until then read nothing. When the declared jobs differ from that list (after a deploy), every row: a row made for each new job (it runs this tick), a changed interval written, the next run brought sooner if due; a due row no module declares is parked `PARK_SECONDS` (a day) |
 | Lease | The due jobs, longest waiting first (manifest order on a tie), in one batch of conditional writes (`DEFAULT_LEASE_SECONDS`, 600); one another tick holds is `held`. A lapsed lease is taken by the next tick |
 | Choose | At most `MAX_JOBS_PER_TICK` (3, `maxJobsPerTick`), so each run stays within 10 ms of CPU; at most one daily job (`SPREAD_FROM_SECONDS`, a day or more), the rest `deferred` |
 | Fit the queries | The budget is asked only when a job runs. An invocation may make 50 D1 queries on the free plan (a batch is one). Each job's env counts its queries (`countQueries`, kept as `last_queries`), and a job starts only while the tick's count, its last run's (`FIRST_RUN_QUERIES` 10 before its first) and the last batch stay within `queryBudget` (`DEFAULT_QUERY_BUDGET` 45; or a function of env, such as `PLAN_LIMITS[plan].jobQueries`: 45 free, 900 Paid). A job due every `EVERY_TICK_SECONDS` (300) or less always runs when due; a longer one also leaves room for those. The first job starts whatever it costs. The rest are `deferred` and go first next tick |
@@ -107,6 +105,6 @@ is kept three days. A switched-off module's flows are skipped; a flow whose own 
 
 | File | Covers |
 |---|---|
-| `test/jobs.test.ts` | Rows made; due and not before; a failure reported while another runs; leases held and taken over; a changed interval; an undeclared row kept; the budgets' pause, exempt jobs, an unreadable pause; pauses by hand, `runSoon`, before the first tick; queries counted through a batch, a deferred job first next tick; `'idle'`, `wakeJobs`, a wake while running; due rows only, every row hourly; the contract's refusals; the day line; `standDown` |
+| `test/jobs.test.ts` | Rows made; due and not before; failures reported; leases held and taken over; a changed interval; an undeclared row kept; the budgets' pause and exempt jobs; pauses by hand, `runSoon`; queries counted, a deferred job first next tick; `'idle'`, `wakeJobs`; due rows only; an idle tick reading nothing; the contract's refusals; the day line; `standDown` |
 | `test/parts.test.ts` | Switched-off modules and extras, for jobs and flows |
 | `test/flows.test.ts` | A schedule's flows in module order with named steps, a start by hand, a failed flow reported, no match |

@@ -216,9 +216,10 @@ The later records of 25 November, and those since:
 | [Mail refresh: a private mailbox for each person](2026-12-12-people-mailboxes.md) | firstname@ mailbox per person, test message, leavers, catch-all, copy, daily repair, alerts |
 | [Mail refresh: where a person's mail goes](2026-12-12-mail-delivery.md) | own email by default, portal inbox or both, kept until Cloudflare's link is pressed |
 | [A calmer CRM record page](2026-12-12-crm-record-refine.md) | Overview, Activity and History; one facts strip; plain About; side panel tools; smaller edit fields |
-| [Colour generator and agent models](2026-12-15-colour-generator-and-agent-models.md) | deriveTokens for light and three dark styles, contrast report; models.json sets each review agent's model; alignment reviewer |
+| [Colour generator and agent models](2026-12-15-colour-generator-and-agent-models.md) | deriveTokens, contrast report, agent models, alignment reviewer |
 | [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1-2 |
-| [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | replicas, index 0180, browser budget |
+| [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | read replicas |
 | [Theme, prefs, menu, looks](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
 | [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |
+| [Lighter files, cheaper log](2026-12-16-lighter-pages-cheaper-log.md) | redesign phase 6 |
 | [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |

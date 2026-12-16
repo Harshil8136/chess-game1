@@ -49,20 +49,19 @@ modules.push(health.module);
 
 The `health` module has the job `health.run` (`HEALTH_EVERY`, 5m) and routes under `/api/health`
 behind `health.read` (bit plane 6): `GET /checks` (every listed row), `GET /budgets` (each budget
-as `items`, the `plan`, its `limits`, the live `queue` backlog, and `key` while a missing key
+as `items`, the `plan`, its `limits`, the `queue` backlog, and `key` while a missing key
 leaves them unmeasured), `GET /requests` and `GET /requests/key/:subject`
 ([request figures](cloudflare-plans-budgets.md#request-figures)). Home's Status card is a module
 part (how many fail or need a look).
 
 Each run takes checks waiting to confirm a failure, then checks never run, then the longest
 overdue, at most `CHECKS_PER_RUN` (12); the rest come five minutes later. A run with nothing to
-confirm or wait for answers `'idle'` and sleeps `HEALTH_IDLE` (30m); a first failure brings it back
-in five minutes, so a problem opens within about 35 minutes. Run now checks at once.
+confirm answers `'idle'` and sleeps `HEALTH_IDLE` (30m); a first failure brings it back in five
+minutes, so a problem opens within about 35. Run now checks at once.
 
 Rows are written in one batch only when a check's status, message (first `MESSAGE_MAX`, 400
 characters) or failure count changed, plus one row `STAMPS_ID` (`~checked`, never listed) holding
-when each check last ran. A pass or a warning resets the count. On the second
-failure `onOpen(row, env)` is called once; on the next pass `onClose(row, env)`; a hook's failure
+when each check last ran, with its failures; a run reads it, the open problems and the checks it takes. A pass or warning resets the count. On the second failure `onOpen(row, env)` is called once; on the next pass `onClose(row, env)`; a hook's failure
 goes to `report(error, checkId)` and the run goes on.
 
 `POST /checks/:id/run` (Check again) runs one check now through the job's own path, so two
