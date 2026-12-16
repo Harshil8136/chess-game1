@@ -220,7 +220,8 @@ The later records of 25 November, and those since:
 | [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1-2 |
 | [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | read replicas |
 | [Theme, prefs, menu, looks](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
-| [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |
+| [Script errors](2026-12-15-browser-errors.md) | Alerts |
 | [Lighter files, cheaper log](2026-12-16-lighter-pages-cheaper-log.md) | redesign phase 6 |
 | [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |
-| [Axe in the weekly run](2026-12-16-axe-weekly.md) | every page in a real browser |
+| [Weekly axe](2026-12-16-axe-weekly.md) | real browser |
+| [Audit signals](2026-12-16-audit-signal-indexes.md) | 0183 |

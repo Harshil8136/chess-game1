@@ -54,7 +54,7 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 | A change shown at once | A form or button with `data-optimistic` changes its row (`data-optimistic-row`) or the ticked rows before sending: `hide`, `set:<name>`, `unset:<name>`, `toggle:<name>` (with `aria-pressed` and `data-optimistic-label`). No dimming; the answer puts the true page in place; no answer puts every row back and says the change may not have been saved. |
 | Small helpers | `data-copy` copies a value and says "Copied" (aloud too) for two seconds. `data-fill` (a field's id) with `data-value` puts an example in the field. |
 | Lists to filter | `data-filter` hides the `data-filter-item` rows and emptied `data-filter-group`s of the element it names, and shows its `data-filter-empty` line when none match; the control starts `hidden` with `data-enhance`. |
-| Script errors | An uncaught error is posted to `/do/browser-error` (message, script path, line, page path), once per kind, three a page; the portal passes each kind on once in 10 minutes and opens a warning on Alerts. |
+| Script errors | An uncaught error goes to `/do/browser-error` (message, script, line, page), once per kind, three a page; a kind opens an Alerts warning once in 10 minutes. |
 | Needed by | A box with `data-needed-by` shows its `aria-describedby` element while it is off and one of the named values is on (Features). |
 
 ## The page alone
