@@ -97,12 +97,15 @@ From [record](../archive/records/2026-12-11-brand-system.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1880 | Your portal: Branding | Logo in use, live portal light and dark, where it shows |
-| P1881 | Logos, a logo, One portal, Apply | "Applied"; in 5 minutes its tab icon and sidebar tile change |
-| P1882 | History, Restore | That logo again, a new History row |
+| P1880 | Branding | Logo in use, light and dark |
+| P1881 | Logos, a logo, Apply | "Applied"; icon changes in 5 min |
+| P1882 | History, Restore | That logo, a new row |
 | P1883 | Portals, Reset every portal | A dialog first; Cancel changes nothing |
-| P1884 | A client's portal | No Branding row; /branding: Not found |
-| P1888 | Branding, as an Owner without the Vendor's kit permission | Overview and History open; Logos and Portals say which permission is needed (Manage the logo kit and every portal's brand) |
+| P1884 | A client's portal | /branding: Not found |
+| P1888 | Branding, as an Owner | Logos, Portals, CDN name the permission needed |
+| P1889 | Branding, CDN, GitHub key, Save key | "GitHub key saved"; one deploy Live |
+| P1895 | CDN, Upload a concept's files | "added"; Deploying, then Live |
+| P1896 | CDN, Rotate | Dialog; "Signing key replaced"; Apply still works |
 
 The tests of 22 November for Email settings, Compose and the role editor (P416-P421) are in
 [Phone tests owed: Users and access](phone-tests-users.md).

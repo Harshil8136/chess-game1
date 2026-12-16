@@ -211,7 +211,7 @@ The later records of 25 November, and those since:
 | [Mail refresh: inbox placement and Inbox health](2026-12-11-inbox-placement-and-health.md) | campaigns untracked by default, Feedback-ID, more signs, 0.1% pause, Inbox health page, email AI actions |
 | [Servers and Claude sessions](2026-12-11-servers-and-claude-sessions.md) | any Linux server by an agent that calls out; watched services; Claude Code sessions; no paid key |
 | [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |
-| [Brand system](2026-12-11-brand-system.md) | logo CDN, Branding page, colours follow the logo; P1860-P1864 |
+| [Brand system](2026-12-11-brand-system.md) | logo CDN, Branding page |
 | [Sales plan pieces](2026-12-11-sales-plan-kit-pieces.md) | first reply time on forms; public booking page; CRM email and drafted follow-ups |
 | [Mail refresh: a private mailbox for each person](2026-12-12-people-mailboxes.md) | firstname@ mailbox per person, test message, leavers, catch-all, copy, daily repair, alerts |
 | [Mail refresh: where a person's mail goes](2026-12-12-mail-delivery.md) | own email by default, portal inbox or both, kept until Cloudflare's link is pressed |
@@ -221,3 +221,4 @@ The later records of 25 November, and those since:
 | [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | replicas, index 0180, browser budget |
 | [Theme, prefs, menu, looks](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
 | [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |
+| [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |

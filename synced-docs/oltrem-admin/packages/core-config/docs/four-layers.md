@@ -95,7 +95,8 @@ through it.
 |---|---|---|
 | `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number` with `min`, `max`, `unit`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it; read from D1 |
 | `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals (`ai: 'ask'`, as do the parts routes) |
-| `POST /api/settings/brand/apply`, `GET .../brand/selections` | `settings.manage`, the Vendor only | `{ scope: portal\|oltrem\|all, conceptId?, autoTheme?, reset? }`, signed with `settings.brand_key`, sent to the brand CDN, audited `brand.apply`; or the list of choices |
+| `POST .../brand/apply`, `GET .../brand/selections` | `look.brand.edit` or `brand.kit.manage` | a signed logo choice, audited `brand.apply`; or the choices |
+| `GET .../brand/cdn`, `POST .../brand/files`, `commit`, `github`, `rotate` | `brand.kit.manage`; keys `brand.key.manage` | the CDN tab: deploys, upload, GitHub key, rotation; audited |
 
 `editableBy` is read against the caller's `standing` from the session: the Vendor changes every
 live setting, an Owner `owner` and `admin` ones, others with `settings.manage` the `admin` ones.
@@ -109,7 +110,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines, pinned under Home by the pin beside a page's title |
 | `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `rail` (default) or `sidebar`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
-| `settings.brand_cdn`, `settings.brand_key` | The brand CDN's address (empty: off) and the key that signs a change, never shown; Vendor only (the oltrem-cdn repository) |
+| `settings.brand_cdn`, `settings.brand_key` | The CDN's address (empty: off) and its signing key, never shown |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 
