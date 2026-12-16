@@ -28,3 +28,12 @@ This README is split by section, so each part can be read whole.
 | [cloudflare-plan](docs/cloudflare-plan.md) | The Cloudflare plan; leaving the list; the pages; search, reports, personal data |
 | [routes](docs/routes.md) | Routes; health; the warm-up; tables; settings |
 | [errors](docs/errors.md) | Errors; not built yet; tests |
+
+## Sending limits
+
+The Campaigns page ends with the day's room (`GET /room`), in three views of the same figures:
+room bars with a forecast (the default), percent cards, and one plain status. The forecast is
+today's pace against the daily limit; it names when the limit runs out, says so when too little
+has gone out to tell a pace, and says the rest waits for midnight UTC once the limit is reached.
+`?limits=bars|cards|status` shows one; Keep this view stores it in a cookie for a year in that
+browser (no database row, no KV write).

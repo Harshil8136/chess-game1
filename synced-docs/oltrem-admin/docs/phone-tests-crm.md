@@ -17,7 +17,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
-| P1761 | Products: type the first letters of a name, then of a code; then a middle word | First two find it; the middle word does not |
+| P2206 | Open a customer, task, invoice or quote on a computer, then on a phone | Computer: facts, activity, next steps in three columns; phone: facts, next steps, activity; no empty column |
 | P1762 | Product page, Client prices: pick a company, enter a price, Set the price; Remove | Listed with the company; gone after Remove |
 | P1763 | Quote for that company, Add from products | Line takes the client price, no breaks; another company gets the product price |
 | P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
