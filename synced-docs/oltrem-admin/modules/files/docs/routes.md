@@ -33,15 +33,15 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `POST /stores`, `/stores/:id/check`, `/stores/:id/key`, `DELETE /stores/:id` | `files.access` at the company, Owner | Join and check a bucket; check again; new key; remove an unused one |
 | `POST /stores/move` (`scope`), `/stores/:id/bring-in` (`prefix`, `scope`, `parent`) | `files.access` at the company, Owner | Move 10 of a location's files to its storage now; bring 100 files under a prefix into a folder |
 | `GET /limits`, `PUT /limits` | `files.access`; `files.limits.manage` | The limits page's data; set `totalMb`, `everyoneMb`, `personMaxMb`, `warnPercent`, `rules` (audited `files.room-set`, 204) |
-| `GET /items/:id/access`, `POST /items/:id/access`, `DELETE /access/:id`, `POST /items/:id/restrict` | `files.read` / `files.access`, Manage on the item | Entries here and above; give one (`whoKind`, `whoId`, `level`, `viewOnly`, `endsAt`; a second replaces the first); end one; restrict a folder |
+| `GET /items/:id/access`, `POST /items/:id/access`, `DELETE /access/:id`, `POST /items/:id/restrict` | `files.read` / `files.access`, Manage on the item | Entries; give one (`whoKind`, `whoId`, `level` no higher than held, `viewOnly`, `endsAt`); end one; restrict a folder |
 | `POST /items/:id/copy`, `POST /bulk/trash` (100) | `files.write` | Copy (numbered, counted to room); trash many |
 | `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`); empty a trash now |
 | `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
-| `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload, rename or move, trash, restore |
-| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`); with `email`, a customer share (`days` ≤ 365, `tell`); with `request: true` on a folder, a file request; end one |
-| `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many in one read and one batch |
+| `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload (answers a row: id, name, size, held, type, at, by), rename or move, trash, restore (`root`: its folder is gone) |
+| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`); `email`: a customer share (≤ 365, `tell`); `request`: a file request; end one |
+| `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many at once |
 
-Hooks: `/hooks/files/s/:token` opens a link and takes its passcode; `/hooks/files/r/:token` shows a file request and takes what is sent.
+Hooks: `/hooks/files/s/:token` opens a link and takes its passcode; `/hooks/files/r/:token` takes a file request's files.
 
 **Audit.** Every change, with names and sizes, never content: `files.folder-create`, `-upload`,
 `-copy`, `-update`, `-access-grant`, `-access-remove`, `-restrict`, `-trash`, `-restore`,

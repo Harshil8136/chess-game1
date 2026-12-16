@@ -8,8 +8,8 @@ sources: [archive/records/2026-11-23-files-explorer.md; modules/files/README.md;
 
 # Phone tests owed: Files
 
-> **In plain words.** Phone tests still owed on the Files page since its rebuild on 23 November. A
-> passed or failed line moves to [Phone tests owed](phone-tests.md) with the date.
+> **In plain words.** Phone tests owed on Files. A passed or failed line moves to
+> [Phone tests owed](phone-tests.md) with the date.
 
 ## Owed
 
@@ -228,8 +228,12 @@ From [record](../archive/records/2026-12-09-upload-tray.md):
 | P1693 | Upload a video over 100 MB (Largest upload raised) | It goes up in parts, then Uploaded |
 | P1694 | Files, Trash, as an Owner; Empty trash now | The count, MB and next date; after the confirm, how many went |
 | P1695 | Files, Storage, Check storage | Objects read, and any stored file without a row |
-| P2036 | Files menu meter, a Limits room set, then none | "X of Y used", or "Using X" with no bar |
-| P2096 | Files at 1280 px: press a file | Details beside the list; Esc closes |
-| P2097 | Phone: press a file; Next or swipe | Big-button sheet; next file at once |
+| P2036 | Files menu meter, a Limits room set, then none | "X of Y used" or "Using X" |
+| P2096 | Files at 1280 px: press a file | Details beside; Esc closes |
+| P2097 | Phone: press a file; Next or swipe | Big sheet; next file at once |
 | P2098 | Type in the bar; Grid, By day | Rows filter; view kept |
-| P2099 | Phone: the round New button; go offline | Upload, Take a photo, folder; offline line |
+| P2099 | Phone: the round New button; go offline | Upload, photo, folder; offline |
+| P2103 | Upload 2 files, cut one | Rows at the top; the failed one says why; Retry |
+| P2104 | Long-press a row; Trash, Undo | Floating bar; rows go, return |
+| P2105 | Share: 7-day link; End link | Copied at once; link leaves |
+| P2106 | A held file; a restore, folder gone | Amber notice; toast says top |

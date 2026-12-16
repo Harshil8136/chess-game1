@@ -24,7 +24,8 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
 - **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's
-  fix and Retry; a sum for 2+ files; parts retried; closing the tab asks.
+  fix and Retry; parts retried; closing the tab asks.
+- **In place**: an upload is a line at the top of the folder (bar, Cancel, Retry, code chip), then a row; pictures get a 256 px WebP; ticks show a floating bar with Undo.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
   and a sandboxing policy: a file never runs as a portal page.
 
@@ -63,7 +64,7 @@ person (`files_stars`); **Recent** lists the 50 latest-changed files the person 
 
 | Limit | Rule |
 |---|---|
-| A person | Their own limit, else the largest of their roles' (one role without a limit lifts it), else `files.person_room_mb` (0 by default). Counts what they uploaded, trash included (`KIT-E-2408`). Two uploads at once may pass it by one file. |
+| A person | Their own limit, else the largest of their roles' (a role without one lifts it), else `files.person_room_mb` (0). Counts what they uploaded, trash included (`KIT-E-2408`). |
 | A location | Every file kept there by anyone (`KIT-E-2409`) |
 | All files | `files.total_room_mb` (10 GB, the free R2 allowance), the portal's own bucket only (`KIT-E-2414`) |
 | One person at most | `files.person_room_max_mb` caps every person's and role's limit |

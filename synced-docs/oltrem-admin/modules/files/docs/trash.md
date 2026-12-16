@@ -12,12 +12,11 @@ sources: [modules/files/src/drive.ts, pages.tsx, module.ts]
 
 ## The trash
 
-The trash hides an item and everything in it, and ends its links. Restore puts it back in its
-folder (or the top of its place when the folder is gone), numbered on a clash. Only a trashed item
+The trash hides an item and ends its links; each row says its days left. Restore puts it back in its
+folder (or the top of its place when that is gone), numbered on a clash. Only a trashed item
 is deleted for good (`KIT-E-2404`), with its contents, content and links. The daily job
 `files.empty-trash` deletes what has stayed past `files.trash_days` (30), 100 a run, then removes
-link rows ended a month ago; its check counts and deletes nothing. The Trash shows its size and next deletion, and **Empty trash
-now**. An Owner's **Check storage** lists bucket objects no row names, and rows without content.
+link rows ended a month ago. The Trash shows its size, the next deletion and **Empty trash now**. An Owner's **Check storage** lists bucket objects no row names, and rows without content.
 
 ## The pages
 
@@ -26,12 +25,12 @@ is a card headed by a coloured tile, its name and a count.
 
 | Path | Shows |
 |---|---|
-| `/files` | The page's own menu row under the head (never the sidebar): the places, Starred, Recent, Shared with me, Shared links, Trash; under More, Access review, Held for review, Limits and Storage for whoever manages access; the storage meter. The folder panel: locations (tabs; a menu above three), four Quick access cards, one bar (filter as you type, Enter searches all Files, kind chips, Table, Grid or By day, density) and **New**. A file's name opens its details beside the list (a sheet below 1024 px), with no page load: one read of `/details`; keys and swipe step files; `?item=` draws it server-side. Drop or paste to upload, drag into folders, F2 opens, Delete trashes. After a trash, **Undo** with the days left |
+| `/files` | The page's menu row under the head: the places, Starred, Recent, Shared with me, Shared links, Trash; under More, Access review, Held for review, Limits and Storage; the meter. The folder: locations, four Quick access cards, one bar (filter as you type, Enter searches all Files, kind chips, Table, Grid or By day, density) and **New**. A name opens its details beside the list (a sheet below 1024 px): one read of `/details`; keys and swipe step files. Drop or paste to upload, drag into folders, F2 opens. **Undo** after a trash; the trash rows say the days left |
 | `/files?show=held` | Held files at the person's locations, with why, Release and Move to the trash |
 | `/files?show=shared`, `starred`, `recent` | Shared with me; Starred; Recent |
 | `/files?show=access` (`ends=soon`, `ends=ended`) | The access review (below), with ticks and **End access** |
 | `/files?show=links` | Open links and customer shares the person made or may end, with **End it** |
-| `/files/:id` | One item: Star, a More menu (rename, move, copy, new version, trash, restore, delete for good behind a confirm) and one filled button (Download; Open when View only; none when held; Open the folder). Its preview, **Who has access** (general access with Restrict, a row per person, group or role with its level, inherited entries with Change it there, Add people in a dialog: who as a sideways row, a level, View only, Ends on) and Activity; cards for details, links, customers, file requests, versions and Keep, each form in a dialog |
+| `/files/:id` | One item, in three columns from 1280 px (facts and access; preview and activity; versions and next steps): Star, a More menu (rename, move, copy, new version, trash, restore, delete for good behind a confirm) and one filled button (Download; Open when View only; none when held). **Who has access** (Restrict, a row per person, group or role with its level, Add people in a dialog) and Activity; cards for links, customers, requests, versions and Keep |
 
 In the trash, rows can be ticked and deleted for good, and **Empty the trash** deletes up to 100 a
 press after a confirm. **Move** names every folder of the place by its path (`Accounts / 2026`).
