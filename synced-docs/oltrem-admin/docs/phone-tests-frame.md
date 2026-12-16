@@ -156,15 +156,17 @@ From the menu and Settings round (2026-12-15):
 
 | # | Open | You should see |
 |---|---|---|
-| P1970 | A computer, any page | A rail of icons down the left, each with its whole name under it |
-| P1971 | Press Customers on the rail | A panel opens beside it with its pages; Escape or a tap elsewhere closes it |
+| P1970 | A computer, any page | A rail of icons, each named under it |
+| P1971 | Press Customers on the rail | A panel of its pages opens; Escape or a tap elsewhere closes it |
 | P1972 | Phone, the menu button | A full-height panel of every area; a tap opens a page |
-| P1973 | Appearance, Menu: Sidebar | The grouped sidebar shows at once and stays; Rail brings the icons back |
-| P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's layout shows |
-| P1975 | Press the bookmark beside a page's title | The page joins Pinned in your menu; press again to take it off |
-| P1976 | Search: `>`, then `#`, then "dark" | Only actions; only records; Dark style found |
-| P1977 | Settings | Search and area tiles, Needs you and Working beside; on a phone, search first |
+| P1973 | Appearance, Menu: Sidebar | The sidebar shows at once and stays; Rail brings the icons back |
+| P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's shows |
+| P1975 | Press the bookmark beside a page's title | The page joins Pinned in your menu; press again to remove |
+| P1976 | Search: `>`, then `#`, then "dark" | Actions only; records only; Dark style found |
+| P1977 | Settings | Search, area tiles, Needs you and Working |
 | P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
 
-| P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards; the head on a faint band |
-| P1981 | Customers or Deals list | **View** by the page title: Show as (table, list with preview; Deals also board, calendar), Rows (roomy, balanced, compact), Columns; a pick shows at once and is kept for you; Deals leave empty cells quiet and a next step shows a site, not a link |
+| P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
+| P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept for you |
+| P2025 | Appearance, Sidebar: Dark, on a light page | The sidebar turns dark at once, the page stays light |
+| P2026 | Sidebar: Light, then Match the page | Light at once; Match the page gives the page's colours back |
