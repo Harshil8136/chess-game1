@@ -16,16 +16,17 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | Routes | Capability | What they do |
 |---|---|---|
 | `GET /places` | `files.read` | The places the person may see, with files and bytes |
-| `GET /todo` | `files.read` | Needs you: the person's room past the warning share; all files' room for `files.limits.manage` |
-| `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added against the period before, own storage against room, each connection |
+| `GET /todo` | `files.read` | Needs you: a room past the warning share |
+| `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added, own storage against room |
 | `GET /items` (`scope`, `folder`, `trash=1`) | `files.read` | A folder or the trash, with what the person may do and the trash's days |
-| `GET /items/:id`, `GET /items/:id/content` (`inline=1`) | `files.read` | One item (path, links, move targets); the file, `Range` answered 206. In place: pictures, PDF, sound, video, and any text as `text/plain`, all sandboxed (a PDF with `default-src 'none'` instead, so the viewer works) |
-| `GET /items/:id/activity` (`format=csv`) | `files.read`, Manage on the item | Last 30 audit rows of the item or a folder's contents (200 items), with `who` and `level`; CSV up to 1,000, formula cells quoted |
+| `GET /items/:id`, `GET /items/:id/content` (`inline=1`) | `files.read` | One item (path, links, move targets); the file, `Range` answered 206. In place: pictures, PDF, sound, video and text, sandboxed |
+| `GET /items/:id/activity` (`format=csv`) | `files.read`, Manage on the item | Last 30 audit rows of the item or a folder's contents, with `who` and `level`; CSV up to 1,000 |
 | `PUT /items/:id/keep` (`keepDays`, `hold`) | `files.access`, Manage on the item | A folder's keep days; a legal hold |
 | `GET /access`, `POST /bulk/end-access` (100) | `files.access` | The access review; end many, each refused alone when out of reach |
 | `GET /held`, `POST /items/:id/release` | `files.access` | Held files at the person's locations; release one |
 | `GET /shared` | `files.read` | What Manage access gives the person |
 | `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star or unstar |
+| `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304); a picture's small copy (WebP, 12 KB) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
 | `GET /stores` | `files.access` | Storage connections (bucket, last check, files and bytes), the S3 services to join with their steps, each location's choice |
@@ -37,20 +38,20 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`); empty a trash now |
 | `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
 | `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload, rename or move, trash, restore |
-| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`, answered `sent`); with `email`, a customer share (`days` ≤ 365, `tell`, answered `told`); with `request: true` on a folder, a file request; end one |
+| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`); with `email`, a customer share (`days` ≤ 365, `tell`); with `request: true` on a folder, a file request; end one |
 | `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many in one read and one batch |
 
-Hooks: `GET`/`POST /hooks/files/s/:token` open a link and take its passcode; `GET`/`POST
-/hooks/files/r/:token` show a file request and take what is sent.
+Hooks: `/hooks/files/s/:token` opens a link and takes its passcode; `/hooks/files/r/:token` shows a file request and takes what is sent.
 
 **Audit.** Every change, with names and sizes, never content: `files.folder-create`, `-upload`,
 `-copy`, `-update`, `-access-grant`, `-access-remove`, `-restrict`, `-trash`, `-restore`,
 `-purge`, `-share`, `-share-revoke`, `-release`, `-version`, `-version-restore`; the system's
-`files.share-download`, `-share-locked`, `-request-upload`, `-trash-empty`. Staff downloads and
-previews too (`files.download`, `files.preview`), except picture previews and later video parts.
+`files.share-download`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
+Staff downloads and previews too, except picture previews and later video parts.
 
-No Home card (it would count files beyond a person's reach). The check `files.storage` counts
-files and bytes every 6 hours and warns past 8 GB of the bucket's free 10 GB, which backups share.
+No Home card. The check `files.storage` warns
+every 6 hours past 8 GB of the bucket's free 10 GB, which backups share.
+`files.room-check` recounts weekly.
 
 ## Tables
 
@@ -65,6 +66,7 @@ files and bytes every 6 hours and warns past 8 GB of the bucket's free 10 GB, wh
 | `0082_files_versions_and_stars.sql` | `files_items.content_key` (empty is `files/<id>`), `files_versions`, `files_stars` |
 | `0083_files_requests.sql` | `files_shares.request` |
 | `0084_files_keep.sql` | `files_items.keep_days`, `files_items.hold`, indexed |
+| `0185_files_room.sql` | `files_room` (room counter), `thumb` |
 
 ## Settings
 

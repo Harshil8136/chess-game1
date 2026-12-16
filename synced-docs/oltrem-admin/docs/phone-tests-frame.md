@@ -167,6 +167,12 @@ From the menu and Settings round (2026-12-15):
 | P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
 
 | P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
-| P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept for you |
-| P2025 | Appearance, Sidebar: Dark, on a light page | The sidebar turns dark at once, the page stays light |
-| P2026 | Sidebar: Light, then Match the page | Light at once; Match the page gives the page's colours back |
+| P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
+| P2025 | Sidebar: Dark, Light, Match the page | Each at once |
+| P2100 | Settings, Appearance tile | Opens Menu: Rail or Sidebar |
+| P2101 | Labels under icons: Hide, then Show | Icons only; hover shows the name |
+| P2102 | Hover an area, tap the logo, hover your avatar | Panel fast; logo opens Home; avatar centred |
+| P2032 | Audit log, tap a refused row's chip | A sheet with steps; drag down closes it |
+| P2076 | Audit log, a refused row's chip, as an Owner | A Fix card with Add permission |
+| P2077 | Add permission, Confirm, then Undo | Confirm shows "+ permission"; Undo restores it |
+| P2078 | The same chip without Manage roles | Only a holder may grant it; else Ask for access |

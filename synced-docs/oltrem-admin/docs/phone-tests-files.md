@@ -228,3 +228,8 @@ From [record](../archive/records/2026-12-09-upload-tray.md):
 | P1693 | Upload a video over 100 MB (Largest upload raised) | It goes up in parts, then Uploaded |
 | P1694 | Files, Trash, as an Owner; Empty trash now | The count, MB and next date; after the confirm, how many went |
 | P1695 | Files, Storage, Check storage | Objects read, and any stored file without a row |
+| P2036 | Files menu meter, a Limits room set, then none | "X of Y used", or "Using X" with no bar |
+| P2096 | Files at 1280 px: press a file | Details beside the list; Esc closes |
+| P2097 | Phone: press a file; Next or swipe | Big-button sheet; next file at once |
+| P2098 | Type in the bar; Grid, By day | Rows filter; view kept |
+| P2099 | Phone: the round New button; go offline | Upload, Take a photo, folder; offline line |

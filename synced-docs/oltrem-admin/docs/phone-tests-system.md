@@ -30,7 +30,7 @@ From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1390 | Admin, System, Status | A Storage box above the budgets: a bar and "N MB of 500.0 MB used, … left", with "A warning shows at 80% of the room." |
+| P1390 | Admin, System, Status | A Storage box above the budgets: a bar and "N MB of 500.0 MB used, … left" |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 
@@ -44,7 +44,7 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panel-polish.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P966 | Open a job; press J and K, or the arrows under its name; swipe sideways in the panel | J opens the next job, K the one before, its row tinted; the panel never moves sideways; its tabs stay at its top |
+| P966 | Open a job; press J and K, or the arrows under its name; swipe sideways in the panel | J opens the next job, K the one before; no sideways move |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-notes-and-pause-all.md):
 
@@ -181,3 +181,4 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P2022 | Apps and connections | The list first; a tapped row opens it |
 | P2023 | Scheduled jobs | A table (cards on a phone); a paused or failing job has a band |
 | P2024 | Servers, Alerts | No new "A page failed in a browser" |
+| P2056 | Audit log, 360 px | A folded row opens its rows; a tap opens a sheet; Download if allowed |

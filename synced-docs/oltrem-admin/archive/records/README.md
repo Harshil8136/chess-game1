@@ -225,3 +225,4 @@ The later records of 25 November, and those since:
 | [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |
 | [Weekly axe](2026-12-16-axe-weekly.md) | real browser |
 | [Audit signals](2026-12-16-audit-signal-indexes.md) | 0183 |
+| [Audit page](2026-12-16-audit-page.md) | UI |
