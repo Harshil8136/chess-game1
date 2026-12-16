@@ -36,14 +36,13 @@ From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P667 | API keys, How to use | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL |
+| P667 | API keys, How to use: tap another part's chip, open a POST route | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL; one part's routes at a time, with its Body fields and a cURL call |
 | P679 | Integrations, Developer: the chips; then API keys, How to use | The API keys chip opens the keys; API reference links to How to use and API keys |
 
 From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P794 | API keys, How to use: tap another part's chip, open a POST route | One part's routes at a time, with its Body fields and a cURL call |
 | P795 | How to use, OpenAPI file; then a key's | The JSON file downloads |
 | P796 | Home, as an Owner, a key ending within 7 days or unused 90 | Needs you names the key and opens it |
 
@@ -183,8 +182,7 @@ From [record](../archive/records/2026-12-02-api-keys-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1178 | API keys, only the Owner role | "Make a role for keys first"; Make a Viewer role |
-| P1179 | API keys, computer then phone | Buttons in one row; At a glance beside, then under |
+| P1178 | API keys, only the Owner role; computer then phone | "Make a role for keys first"; Make a Viewer role; buttons in one row; At a glance beside, then under |
 | P1182 | Make one: a section at Edit, 50 a day | Shown once; five tabs |
 | P1184 | Permissions: change a level | Save and Discard appear; saved level on Overview |
 | P1185 | Pause, call with it, Resume | Amber dot; refused; works again |
@@ -196,12 +194,11 @@ From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1231 | Make a key for Cursor | Add to Cursor; its logo |
+| P1231 | Make a key for Cursor, or for Claude with no name | Add to Cursor, its logo; Claude: named Claude |
 | P1233 | Its History | From AI apps, Refused, Changes |
 | P1234 | Claude: add a note (Edit) | Added; History says Claude |
 | P1235 | A key's Overview | A row a level; Connected app |
 | P1236 | Set all shown to Manage; find tas, None | All Manage, Tasks None |
-| P1237 | Make a key for Claude, no name | Named Claude |
 
 ### Users and access, the whole section, 3 December
 
@@ -210,7 +207,7 @@ From [record](../archive/records/2026-12-03-framed-desktop.md):
 | # | Open | You should see |
 |---|---|---|
 | P1331 | Users, Roles, Locations on a computer | Invite, Create role, Add a location at the tabs' right end, no row of their own |
-| P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module |
+| P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module; A Held by tile with the count ("Nobody yet" when none) |
 | P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
 | P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
 
@@ -218,7 +215,6 @@ From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 
 | # | Open | You should see |
 |---|---|---|
-| P1450 | A role, then the Owner role | A Held by tile with the count ("Nobody yet" when none) |
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
 
 From [record](../archive/records/2026-12-05-greyed-out-roles.md):

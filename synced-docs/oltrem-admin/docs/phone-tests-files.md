@@ -40,7 +40,7 @@ From [record](../archive/records/2026-11-23-files-storage.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P479 | As the Owner: Files, Storage | Where files are kept, Storage connections (none), and a row of services |
+| P479 | As the Owner: Files, Storage (More, Storage); set a location to your bucket, Save; Move 10 now, repeat | Where files are kept, Storage connections (none), and a row of services; "10 files moved" and how many are left, then "Nothing is left to move"; files still open |
 | P480 | Pick Cloudflare R2 (or another), follow the steps, paste the fields, Join and check | "The storage was joined and checked", six lines starting OK (or a Note for versioning) |
 | P481 | Set one location to that bucket, Save; upload a file there, open it | "Saved"; it uploads and opens; in the service's dashboard it sits in the bucket under files/ |
 | P482 | Set the location back to This portal's storage; open that file again | It still opens: a file stays where it was stored |
@@ -122,7 +122,6 @@ From [record](../archive/records/2026-11-24-files-storage-moves.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P539 | As the Owner: Files, More, Storage; set a location to your bucket, Save; Move 10 now, repeat | "10 files moved" and how many are left, then "Nothing is left to move"; files still open |
 | P551 | On a working bucket: Bring in files already there, a folder, a location, Bring them in | "N files brought in", with their names; a second press brings none and says they were left out |
 | P552 | Open a brought-in file, then delete one for good from the trash | It opens; the deleted one is gone from the bucket too |
 
@@ -143,7 +142,7 @@ From [record](../archive/records/2026-11-24-files-details-panel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P556 | Press a file's name, as the Vendor or Owner | Type in words ("Program (EXE)", "PDF document"); Changed in your time, by your name; Who has access with its rows and open links |
+| P556 | Press a file's name (as the Vendor or Owner; then Rename, move or share; on the phone) | Type in words ("Program (EXE)", "PDF document"); Changed in your time, by your name; title still "Files"; a card with the file's coloured tile, name, type, size, date, star, menu and Download, and where it is; Details shows local time; the panel head tinted in the file's colour with type, size and a Close button; no Links line; Who has access (rows, open links) and Activity are coloured-icon cards, in full; the panel starts below the top bar: Star, Download, Rename, move or share; in the trash, Restore; a .md has no text box |
 | P557 | In the panel: Add people, pick A group (or A role), pick one, Edit, Give access | Only that list shows; back in the panel with "Access given" and a row with Edit by a green dot |
 | P558 | Activity in the panel | Each line: coloured icon, your name, plain words ("gave Edit access", "uploaded") and local time; no files.access-grant |
 
@@ -152,7 +151,6 @@ From [record](../archive/records/2026-11-25-files-one-title.md):
 | # | Open | You should see |
 |---|---|---|
 | P563 | Files: Starred, Recent, Shared with me, Shared links; More: Held for review, Access review, Limits, Storage | One "Files" heading; marked chip = where you are; each list a card with tile, name, count |
-| P564 | Press a file's name, then Rename, move or share | Title still "Files"; a card with the file's coloured tile, name, type, size, date, star, menu and Download, and where it is; Details shows local time |
 
 From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
 
@@ -160,7 +158,6 @@ From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
 |---|---|---|
 | P567 | Open Files, press + New, on a phone and a computer | The menu opens under the button (on a phone, rising from the foot): Upload files, Upload a folder (computer only), New folder, on coloured tiles |
 | P568 | Open a .md or .txt file's page, then a spreadsheet's | The .md shows its text; the spreadsheet has no box; head tinted in the file's colour, type, size, date, place on one line; coloured card icons |
-| P569 | Press a file's name in the folder | The panel head is tinted in the file's colour with type, size and a Close button; no Links line; Who has access and Activity are coloured-icon cards |
 
 From [record](../archive/records/2026-11-25-files-review.md):
 
@@ -168,13 +165,11 @@ From [record](../archive/records/2026-11-25-files-review.md):
 |---|---|---|
 | P576 | On the phone, press + New, then New folder | All three rows show in full; the menu closes as the dialog opens |
 | P577 | On the phone, open Sort | Every choice shows in full, none cut off |
-| P578 | On the phone, press a file's name | The panel starts below the top bar: Star, Download, Rename, move or share; in the trash, Restore; a .md has no text box; Who has access and Activity show in full |
 | P579 | On the phone, switch to the grid | Two columns, each name on up to two lines |
-| P580 | Move a file to the trash, open Trash, press Restore | The heading reads Trash · and the place; Restore lands back in its folder with "Restored" |
+| P580 | Move a file to the trash; open Trash, press Restore; on the phone, open a PDF's panel | The heading reads Trash · and the place; Restore lands back in its folder with "Restored"; two lines: Moved to the trash, then Deleted for good in 30 days with Undo; the PDF panel shows Open in a new tab, no blank box |
 | P582 | Open the menu of a file kept by Keep for or held | No Move and no Move to the trash |
 | P583 | Search for a name that is not there, then open a deleted file's link | "Clear the search" under the empty list; the gone file shows Back to Files |
-| P584 | Press a file's name, then Close, then another file | The panel slides in from the right as the page dims, slides out on Close, and stays still between files |
-| P586 | Move a file to the trash; on the phone, open a PDF's panel | Two lines: Moved to the trash, then Deleted for good in 30 days with Undo; the PDF panel shows Open in a new tab, no blank box |
+| P584 | Press a file's name, then Close, then another file; the right arrow beside Close, then swipe sideways | The panel slides in from the right as the page dims, slides out on Close, and stays still between files; the arrow and the swipe show the next file, then the one before; no arrow at either end |
 
 From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
 
@@ -191,7 +186,6 @@ From [record](../archive/records/2026-11-25-files-type-and-steps.md):
 | # | Open | You should see |
 |---|---|---|
 | P592 | Open a folder with pictures and PDFs, press Pictures in the Type row | Only the pictures stay; All shows everything again; the counts match |
-| P593 | Press a file's name, the right arrow beside Close, then swipe sideways | The panel shows the next file, then the one before; no arrow at either end |
 | P594 | On a computer, drop a file from the desktop onto a folder's row | It uploads into that folder, and that folder opens |
 
 From [record](../archive/records/2026-11-25-files-storage-management.md):

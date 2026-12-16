@@ -8,13 +8,12 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 
 # Phone tests owed: Backups and System status
 
-> **In plain words.** The phone tests still owed on backups and the System pages (status, jobs,
-> alerts, the Audit log). [Phone tests owed](phone-tests.md) says how to run them and where a
-> passed or failed line goes.
+> **In plain words.** The phone tests owed on backups and the System pages (status, jobs, alerts,
+> the Audit log). [Phone tests owed](phone-tests.md) says how to run them.
 
-Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-system.md); from
-19 to 24 November: [the second](../archive/phone-tests/phone-tests-system-2.md).
-The CRM's (Sales: deals, contacts, companies) are in [their own list](phone-tests-crm.md).
+Before 19 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
+November: [the second](../archive/phone-tests/phone-tests-system-2.md).
+The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
 
@@ -96,7 +95,7 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 | P819 | Computer: the sidebar, then « and » | Portal name, its line and your address in full; folds to icons and back |
 | P820 | Phone menu, tap your name at the foot | Full-width drawer: full email, Look and colours, every colour dot (wrapping) and the three theme buttons |
 | P1598 | Look and colours, dark: Graphite, then Midnight | Grey page, blue button; then navy again |
-| P1601 | Audit log, 90 days, scroll to the end | Older entries load on their own, one day heading each |
+| P1601 | Audit log, 90 days, scroll to the end; When: 30 days | Older entries load on their own, one day heading each; a column a day, red where refused; tap one: that day only |
 | P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon tile and the page over its section; key hints on a computer |
 | P822 | Type set in the pop-up | Pages first, then what the portal finds (Settings, Roles), each with its section's icon; no Search everything row; tap one and the pop-up closes on that page |
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
@@ -120,14 +119,12 @@ From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P852 | Alerts on a phone: open an alert | The tick box is inside the row's head; the open alert uses the full width; the edge runs the full height |
-| P853 | Alerts on a phone: an open alert's mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
+| P852 | Alerts on a phone: open an alert, then its mute track | The tick box is inside the row's head; the open alert uses the full width; the edge runs the full height; Mute emails and 1, 7, 30 days fit with no sideways scroll |
 
 From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P780 | Audit log, When: 30 days | A column a day, red where refused; tap one: that day only |
 | P781 | Sign in from a browser you have not used before, then open the Audit log | Your sign-in row says New browser in amber |
 | P782 | Audit log, search for "approval" or "invoice" | Every row reads as a sentence; no row shows a dotted code like invoices.pay |
 
@@ -152,9 +149,7 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1266 | As staff, then a manager (Filters) | Own rows; the section's |
 | P1267 | Watch the Audit log on; open 20 made-up /hooks/ | An alert names you |
 | P1291 | Tap Sensitive; change a role | Only those; an alert |
-| P1292 | Audit log on a phone; scroll | The day stays on top; initials |
-| P1293 | Audit log on a computer | A row a line: time, code |
-| P1330 | Audit log, bad link | `/audit?module=Nope`: log, no error |
+| P1292 | Audit log on a phone, scroll; on a computer | Phone: the day stays on top, initials; computer: a row a line, time, code |
 | P1690 | Open an AI app token row | "<key> refreshed its access token" |
 | P1290 | Open a booking; History | Its name, each change |
 | P1490 | Settings, Company | CAD, CA, America/Toronto, en-CA |
@@ -177,8 +172,9 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P1952 | Look, Dark style: Dim, then Black, then Deep; open a page in dark | Each page keeps its style; Deep has a darker sidebar than the page |
 | P1953 | Look, Rows: Roomy, Balanced, Compact | List rows grow or shrink; Balanced is the default |
 | P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, kept in view; below it on a phone); a switched-off row reads Off in amber |
-| P2021 | Status | A band in the worst state's colour; problem checks open first |
+| P2021 | Status | A band in the worst state's colour; problem checks open first; 30 bars a check; red = problem day |
 | P2022 | Apps and connections | The list first; a tapped row opens it |
 | P2023 | Scheduled jobs | A table (cards on a phone); a paused or failing job has a band |
 | P2024 | Servers, Alerts | No new "A page failed in a browser" |
-| P2056 | Audit log, 360 px | A folded row opens its rows; a tap opens a sheet; Download if allowed |
+| P2056 | Audit log, 360 px; a bad link | Folded row opens its rows; a tap opens a sheet; Download if allowed; `/audit?module=Nope`: log, no error |
+| P2058 | Customize look | Panel previews; Cancel undoes |

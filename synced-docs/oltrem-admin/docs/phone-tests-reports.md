@@ -61,7 +61,7 @@ From [record](../archive/records/2026-11-26-reports-services.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P984 | Reports, Services | Storage: sizes like 52 MB, Room used as a share |
+| P984 | Reports, Services | Storage: sizes like 52 MB, Room used as a share; "Watched for you": found, fixed, still open; "Backed up", "Who has access" beside "Watched for you" |
 | P985 | Services, 7 days | Webhooks and Automations: went through, failed |
 | P986 | Services, 90 days | Those two say runs are kept 30 days |
 | P987 | Services, Connections | Each with Today or N days ago, failing first |
@@ -73,14 +73,14 @@ From [record](../archive/records/2026-11-26-reports-smarter.md):
 | P988 | Reports, Activity, 30 days | Dotted lines on Each day, listed under it: invoices sent, campaigns, Portal updated |
 | P989 | Reports, Custom | From and To; Show reads those days against as many before |
 | P1000 | Custom on Money | Sections for those days; a line says website apps report 7, 30 or 90 days |
-| P1001 | Features, Reports | Unusual days, off; switched on, Alerts says a far-from-usual day |
-| P1002 | Monday summary email | Money amounts, From visit to paid, website visitors |
+| P1001 | Features, Reports | Unusual days, off; switched on, Alerts says a far-from-usual day; "Monthly report", off on a new portal |
+| P1002 | Monday summary email | Money amounts, From visit to paid, website visitors; Opens with the same three lines |
 
 From [record](../archive/records/2026-11-27-website-board.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1011 | Reports, Website, 30 days | PostHog's figures with Events, Errors, Stuck taps and Recordings, then In plain words |
+| P1011 | Reports, Website, PostHog, 30 days | PostHog's figures with Events, Errors, Stuck taps and Recordings, then In plain words; its board headed by PostHog's logo, not a globe |
 | P1012 | Scroll the Website tab | When visitors come, Right now, How visitors found the website, Pages, Where visitors are, What visitors use |
 | P1013 | How fast pages are | Each device with Good, Needs improvement or Poor beside each reading |
 | P1014 | Where visitors got stuck | Pages with taps that did nothing, quick repeated taps and errors |
@@ -91,9 +91,8 @@ From [record](../archive/records/2026-11-27-website-other-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1017 | Reports, Website, with Plausible, Umami, Google Analytics or Fathom connected | How visitors found the website, Where visits start, What visitors use, and When visitors come |
+| P1017 | Reports, Website, with Plausible, Umami, Google Analytics, Fathom or Cloudflare Web Analytics connected | How visitors found the website, Where visits start, What visitors use, and When visitors come; with Cloudflare, how fast pages are (Good, Needs improvement or Poor) and Right now |
 | P1018 | When visitors come, for Plausible, Google Analytics or Fathom | "the clock set in" and the app's name, instead of your company's time zone |
-| P1019 | Reports, Website, with Cloudflare Web Analytics connected | How fast pages are, with Good, Needs improvement or Poor, and Right now |
 | P1020 | Open in Plausible or Matomo on Pages | The app opens on its own pages report |
 
 From [record](../archive/records/2026-11-27-website-funnel.md):
@@ -204,14 +203,11 @@ From [record](../archive/records/2026-12-01-watched-for-you.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1133 | Reports, Services | "Watched for you": found, fixed, still open |
-| P1134 | Monday summary email | Opens with the same three lines |
 
 From [record](../archive/records/2026-12-01-website-steps-and-logo.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1135 | Reports, Website, PostHog | Its board headed by PostHog's logo, not a globe |
 | P1136 | Funnel, Change the steps, Save the steps | Back on PostHog's board with the new steps, whichever app is first |
 | P1137 | The same board as someone who may read Reports but not change Apps | The funnel without Pick or Change the steps |
 
@@ -219,6 +215,4 @@ From [record](../archive/records/2026-12-05-monthly-report.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1505 | Features, Reports | "Monthly report", off on a new portal |
-| P1506 | Reports, Services | "Backed up", "Who has access" beside "Watched for you" |
 | P1507 | Switch on Monthly report; the email on the 1st | "Last month at" your company: watched, backed up, access, how to stop |

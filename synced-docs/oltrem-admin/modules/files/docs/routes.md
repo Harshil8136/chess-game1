@@ -25,8 +25,8 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /access`, `POST /bulk/end-access` (100) | `files.access` | The access review; end many, each refused alone when out of reach |
 | `GET /held`, `POST /items/:id/release` | `files.access` | Held files at the person's locations; release one |
 | `GET /shared` | `files.read` | What Manage access gives the person |
-| `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star or unstar |
-| `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304); a picture's small copy (WebP, 12 KB) |
+| `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent (`?quick=`), star |
+| `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
 | `GET /stores` | `files.access` | Storage connections (bucket, last check, files and bytes), the S3 services to join with their steps, each location's choice |

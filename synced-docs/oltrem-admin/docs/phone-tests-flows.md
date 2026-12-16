@@ -42,9 +42,8 @@ From [record](../archive/records/2026-11-22-connected-data-pages.md):
 | # | Open | You should see |
 |---|---|---|
 | P386 | Work, Data | "No database connected yet" with Connect a database; Admin, Features lists Data under Work with its words |
-| P387 | Connect a database; paste Upstash's REST URL and Read Only token, Find my database | The page opens with "Connected. The database answered the first check." and its key groups under Tables |
+| P387 | Connect a database; paste Upstash's REST URL and Read Only token, Find my database; or only the URL | With both: "Connected. The database answered the first check." and its key groups under Tables; with only the URL: "This is Upstash Redis", the address filled in, the form first, asking for the Read Only token; no key is ever shown back |
 | P388 | A key group, All keys; a column chip, Next page, then search part of a key | Sort chips above one card per key; search keeps the sort from page one; First page and Clear the search work |
-| P389 | Connect a database; paste only the Upstash URL | "This is Upstash Redis" with the address filled in, the form first, asking for the Read Only token; no key is ever shown back |
 | P390 | Change key; paste a wrong token, Save and check | "The new key is saved, but the database did not answer", then "The service refused the key" with what to press, the service's own words in small type |
 | P391 | Change key with the right token; then Check now twice quickly | "The new key is saved, and the database answered"; the second press answers at once without a new check |
 | P392 | View-only person: Data, Apps; then given Data at Manage, open a database and a service | Data refuses; then no Change key or Remove; a service says "Ask an Owner" |

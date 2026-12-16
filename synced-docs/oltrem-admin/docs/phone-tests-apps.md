@@ -63,7 +63,7 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1369 | API keys, Claude's key, Limits | Recipients per email 200; Emails 5 a day, 0 sent today |
 | P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
 | P1371 | Connect Gemini: Open Gemini, paste, Allow | Back in Gemini, connected, no red notice |
-| P1524 | Connect an AI app with Claude connected | Claude's tile: 1 connected |
+| P1524 | Connect an AI app | With Claude connected, its tile says 1 connected; Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
 | P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
 | P1531 | Make a key | Access ends shows 90 days; the key shown ends in `_` and 8 letters |
 | P1532 | API keys, Make a decoy, Make decoy | Its secret shows once; the list says Decoy |
@@ -86,12 +86,10 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1625 | That key from Gemini: send an email | Not offered; a refusal names what the role lacks |
 | P1626 | Allow an AI app, phone | Says what each role does; Read and change under Viewer stops |
 | P1627 | In Claude: "what time off is waiting", "clock me in" | find_time_off, clock_in answer; no tool past the key's role |
-| P1628 | Connect an AI app | Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
 | P1629 | Viewer Gemini key: ask it to send an email | It says why and what to do |
 | P1650 | Open /access/keys/sign-in bare | No sign-in request, Connect an AI app |
 | P1651 | Key, 2 changes a day: 1 refused, 2 good | Refused one not counted |
-| P1720 | Ask an AI app for CRM reports | Pipeline by stage, win rate |
-| P1790 | Ask an AI app for a client's product prices | Their prices, by product |
+| P1720 | Ask an AI app for CRM reports or a client's product prices | Pipeline by stage, win rate; their prices, by product |
 | P1830 | Ask an AI app what needs someone today | It checks each section's to-do list |
 | P1831 | Ask it for open alerts, the last deploy, failed sign-ins | find_alerts, deploy_status, find_audit_entries answer |
 | P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
@@ -110,7 +108,7 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1423 | Connect Gemini with a second Google account, Allow | Allow says you have a sign-in; list shows Gemini and Gemini 2 |
 | P1424 | API keys list | One row of chips (Active, Paused, Never used, Open to AI and more) with counts; each filters |
 | P1425 | Key: tick Require approval for every change; its AI app adds a task | Waits under Approvals; Approve adds it |
-| P1426 | Ask an AI app to change an invoice, quote or expense | It waits under Approvals, even with Read and change |
+| P1426 | Ask an AI app to change an invoice, quote or expense, or give a CRM deal to someone else or move it to Won | Each waits under Approvals, even with Read and change; other changes to the deal go through |
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |
 | P1428 | Block downloads; ask the AI for a CSV export | Refused: this key may not download files |
 | P1429 | Email me its activity; the AI changes something | The next day, one email listing its changes |
@@ -120,7 +118,6 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1468 | Tick Also hide in API responses; read customers with the key from a program | Emails and amounts come back hidden, as for AI apps |
 | P1469 | Tick Delete with approval; ask the AI to delete a contact | Waits under Approvals; Approve deletes it; the bin never erases |
 | P1470 | Tick Run automations; ask the AI to run one | It runs at once; untick it and the run waits for a yes |
-| P1486 | Ask an AI app to give a CRM deal to someone else, or move it to Won | It waits under Approvals; other changes to the deal go through |
 | P1487 | Audit log, a row an AI app made, open it | "Came in" names the app and its tool, such as its change tool |
 | P1732 | A file's page, Save to Google Drive; pick the Google account | Back on the file: "Saved to Google Drive."; a folder named for the company holds it |
 | P1733 | An invoice or a quote, Save to Google Drive, twice in an hour | The PDF is in the same folder; the second goes with no Google sign-in |

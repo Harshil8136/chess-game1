@@ -168,7 +168,7 @@ From the menu and Settings round (2026-12-15):
 
 | P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
 | P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
-| P2025 | Sidebar: Dark, Light, Match the page | Each at once |
+| P2025 | Sidebar: Dark, Light, Bold, Match the page | Each at once |
 | P2100 | Settings, Appearance tile | Opens Menu: Rail or Sidebar |
 | P2101 | Labels under icons: Hide, then Show | Icons only; hover shows the name |
 | P2102 | Hover an area, tap the logo, hover your avatar | Panel fast; logo opens Home; avatar centred |

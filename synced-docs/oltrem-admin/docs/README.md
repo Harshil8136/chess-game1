@@ -47,6 +47,7 @@ redacted: all of it is written as if public (R-04).
 | [Token registry](reference/tokens.md) | Every credential by name (generated from `config/tokens.registry.json`) |
 | [What verify runs](reference/verify.md) | The gates and what each refuses (generated from `scripts/lib/gates.mjs`) |
 | [Dependencies](reference/dependencies.md) | Every third-party package and why (generated from `config/dependencies.registry.json`) |
+| [The VPS test lab](test-lab.md) | The sealed runner `oltrem-lab`, its schedule, pins and the owner's steps |
 
 **Phone tests owed**, by page, with what to see: [the main list](phone-tests.md),
 [Email and Mail](phone-tests-email.md), [Users and access](phone-tests-users.md),
