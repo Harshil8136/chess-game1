@@ -18,17 +18,17 @@ From [record](../archive/records/2026-12-01-start-by-itself.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1171 | On the PC: `git pull`, double-click `start/windows.cmd`; Stop, pick Local, Start; reopen the file | Opens with Production running, no portal asked; the second time Local starts by itself |
+| P1171 | On the PC: `git pull`, run `start/windows.cmd`; Stop, pick Local, Start; reopen | Opens with Production running, no portal asked; later Local starts alone |
 
 From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P1080 | Home with an alert open nobody took | One row per alert, worst first, with what to do and a button; Assign to me takes it off |
-| P1081 | Integrations: paste a wrong key on a connection and press Check | One email "<name> stopped working"; on Home its row with Check again |
+| P1081 | Integrations: paste a wrong key on a connection and press Check | One email "<name> stopped working"; Home row has Check again |
 | P1082 | Paste the right key back, then press Check again on Home | The row leaves; Alerts shows it resolved |
 | P1083 | Home when backups are two days late | A row with Back up now; it starts a copy, and the row leaves once done |
-| P1084 | As Owner, open an app's board in Reports and press the pin by its title | It shows under Home in the sidebar, by the app's name; the pin again removes it |
+| P1084 | As Owner, pin an app's board in Reports | It shows under Home in the sidebar; pin again removes it |
 | P1085 | As a Member, the same portal | The pinned page shows if you may open it; no pin by titles |
 
 From [record](../archive/records/2026-12-02-one-look-everywhere.md):
@@ -36,9 +36,9 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 | # | Open | You should see |
 |---|---|---|
 | P1190 | A role, then Roles | Permissions, Assigned to, JSON tabs; counts "12 of 76" |
-| P1191 | Settings: change a field, then Discard | The save bar appears at the form's end with Discard and Save changes; Discard puts the value back and hides it |
+| P1191 | Settings: edit a field, Discard | Save bar at the form's end with Discard and Save changes; Discard restores the value and hides it |
 | P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
-| P1193 | Audit log, Tasks, Reports on a phone | The find box and one row of chips, the rest behind Filters; a filter left on keeps Filters open and stays in the link |
+| P1193 | Audit log, Tasks, Reports on a phone | Find box, one row of chips, rest behind Filters; a filter on keeps Filters open, stays in the link |
 | P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
 | P1195 | Home, Settings, Files, Data | Every group one plain card; a meter only for amounts |
 | P1196 | Apps and Data on a phone | Each row shows its section's icon or the service's logo, no letter squares |
@@ -73,7 +73,7 @@ From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
 | P1353 | A key's Permissions, phone | Buttons wrap in the card |
 | P1354 | A task on a computer | History, Change it, Remove it, Mark done on the title's line; no row under the card |
 | P1355 | Scheduled jobs, a job | Run now and Pause beside History; the top card holds only its state and why |
-| P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside the Sign-ins heading; Add the comment as wide as its words |
+| P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside Sign-ins; Add the comment as wide as its words |
 
 From [record](../archive/records/2026-12-04-record-card-on-a-phone.md):
 
@@ -102,18 +102,18 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 |---|---|---|
 | P1363 | API keys | Five coloured counts on top; keys full width; Connect an AI app under them |
 | P1374 | API keys, Connect an AI app, computer and phone | Computer: steps side by side, joined by a line; phone: stacked |
-| P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel and Allow |
-| P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role without tiles; 4 buttons 2x2; revoked: band + Delete key |
+| P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel, Allow |
+| P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role, no tiles; 4 buttons 2x2; revoked: band + Delete key |
 | P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
 | P1380 | A page with tabs, dark; then Look, Aurora | Scrolling: no flicker or flash |
 | P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |
-| P1430 | Any page on a computer, a picture as the icon | Logo first in the sidebar, no white box behind it; the fold button right of the name |
+| P1430 | Any page on a computer, a picture as the icon | Logo first in the sidebar, no white box; fold button right of the name |
 
 From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1420 | Admin, Jobs, a job of a part switched off (Invoices' reminders, for one) | Its next run a day ahead, not overdue; Settings, Parts, switch the part on and Save: within two minutes the job has run |
+| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; Settings, Parts, switch it on, Save: the job runs within two minutes |
 | P1421 | Home, then Reports | Home's deploy card and Reports open as before; Reports' "counted to" at most a quarter of an hour old |
 
 From [record](../archive/records/2026-12-05-apps-page-makeover.md):
@@ -139,7 +139,7 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1833 | Deals, Mine or Follow-up overdue with nothing in it | "No follow-ups are overdue" and Show all, no blurb or Add |
 | P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
 | P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
-| P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy requests and Deployments as "Also here" |
+| P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy, Deployments "Also here" |
 | P1860 | Projects, Quotes, Invoices lists: tap a row | It opens; a chevron ends each row; ticks still work |
 | P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
 | P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
@@ -176,3 +176,6 @@ From the menu and Settings round (2026-12-15):
 | P2076 | Audit log, a refused row's chip, as an Owner | A Fix card with Add permission |
 | P2077 | Add permission, Confirm, then Undo | Confirm shows "+ permission"; Undo restores it |
 | P2078 | The same chip without Manage roles | Only a holder may grant it; else Ask for access |
+| P2136 | Home: press the search | Search opens; chips start things |
+| P2137 | A list, computer: scroll, point at a row | Search stays; row banded |
+| P2138 | Record, form, Connect | Large head; labels left; big cards |

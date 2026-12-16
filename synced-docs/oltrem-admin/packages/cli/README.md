@@ -16,7 +16,7 @@ secrets`** and **`check budgets`**, which keep a client's code out of the kit's 
 own modules, on the kit's packages, free of keys and within the Worker's limits (research 18), and
 **`release`**, the deploy workflow's release on `main` with its health check and step back, and
 **`operate`**, the jobs of the operations menu (research 18 §3.5), and **`fleet`**, which brings
-every client's portal up to date after each push to the kit, and **`live`**, a real portal on the
+every client's portal up to date after each push to the kit (two keys, a test portal first, waves for `[release now]`), and **`live`**, a real portal on the
 Vendor's computer, on production. The tool runs on Node and has no runtime dependency.
 
 ## Contents

@@ -12,7 +12,7 @@ sources: [config/tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 4 active, 23 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 4 active, 25 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -194,15 +194,35 @@ active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fle
 - Rotation: make a new hook, replace the build secret; the next run copies it
 - Why: Builds run only on a push; a quiet day needs a hook to start one.
 
+## OLTREM_FLEET_INSTALL_TOKEN
+
+planned; Cloudflare, the Vendor's own login. Source: as OLTREM_FLEET_GITHUB_TOKEN.
+
+- May do: Account: Account API Tokens, Access Apps and Policies, Access Organizations, Identity Providers, and Groups: Edit; Zone: Zone WAF: Edit
+- Used by: oltrem fleet: a portal's key, door, zone rules
+- Stored in: a build secret of oltrem-fleet
+- Rotation: a new token, replace the secret; yearly
+- Why: Widest right, kept apart.
+
 ## OLTREM_FLEET_TOKEN
 
-planned; Cloudflare, the Vendor's own login (a user token), a member of every client's account. Source: as OLTREM_FLEET_GITHUB_TOKEN.
+planned; as OLTREM_FLEET_INSTALL_TOKEN. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- May do: Account, on all accounts: Workers Scripts: Edit, D1: Edit, Workers KV Storage: Edit, Workers R2 Storage: Edit, Queues: Edit, Account Secrets Store: Edit, Account Settings: Read; Account, new clients and portal keys' rights: Account API Tokens: Edit, Access: Apps and Policies: Edit, Access: Organizations, Identity Providers, and Groups: Edit; Zone, on all zones: Workers Routes: Edit, Zone WAF: Edit; User: Memberships: Read, User Details: Read
-- Used by: oltrem fleet (the fleet build): releases and installs portals (docs/reference/fleet.md)
-- Stored in: a build secret of the oltrem-fleet Worker in the Vendor's Cloudflare account
-- Rotation: a new token with the same permissions, replace the build secret, delete the old; yearly, or at once if exposed
-- Why: Every push updates every portal (the owner's choice); one builder key reaches every client account. Replaces CLOUDFLARE_API_TOKEN for fleet portals.
+- May do: both above
+- Used by: oltrem fleet, as a fallback
+- Stored in: as OLTREM_FLEET_INSTALL_TOKEN
+- Rotation: replace with the two keys
+- Why: The first key. Fallback only.
+
+## OLTREM_FLEET_UPDATE_TOKEN
+
+planned; as OLTREM_FLEET_INSTALL_TOKEN. Source: as OLTREM_FLEET_GITHUB_TOKEN.
+
+- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Queues, Account Secrets Store: Edit; Account Settings: Read; Zone: Workers Routes: Edit; User: Memberships, User Details: Read
+- Used by: oltrem fleet: releases
+- Stored in: as OLTREM_FLEET_INSTALL_TOKEN
+- Rotation: a new token, replace the secret; yearly
+- Why: Updates run code from main: no token or Access rights.
 
 ## PERSONAL_PAT
 

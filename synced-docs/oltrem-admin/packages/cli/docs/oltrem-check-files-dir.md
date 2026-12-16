@@ -49,13 +49,13 @@ let `/healthz` through. It uses the workflow's `CLOUDFLARE_API_TOKEN`. Exit `0` 
 ## `oltrem fleet [--check]`
 
 The deploy command of the kit's one Workers Builds connection ([the
-fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FLEET_TOKEN` (or
-`CLOUDFLARE_API_TOKEN`).
+fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FLEET_UPDATE_TOKEN` and
+`OLTREM_FLEET_INSTALL_TOKEN` (the old `OLTREM_FLEET_TOKEN` does both, and the run says so). Without `OLTREM_FLEET_FIRST`
+nothing updates; `[release now]` still does, in waves.
 
-0. **New portals** (`src/fleet-install.ts`): each line of `OLTREM_FLEET_NEW`
-   (`account id | client name | Vendor email`, or `| skip`), and each account
-   with no portal and no other Worker (named after the account, numbered when taken), gets one
-   once R2 is on and Zero Trust is set up (made when missing), as `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
+0. **New portals** (`src/fleet-install.ts`): only a line of `OLTREM_FLEET_NEW`
+   (`account id | client name | Vendor email`, or `| skip`) installs; no account is found by itself.
+   It gets a portal once R2 is on and Zero Trust is set up (made when missing), as `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
    key made by the fleet key, database, migrations, deploy with its secrets, Vendor, alerts,
    backup settings and the door. Each step looks first; an installed portal only has its door kept.
    A line that does not read turns the run red.

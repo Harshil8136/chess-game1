@@ -99,12 +99,10 @@ From the 2026-11-25 row in the [verification log](../archive/records/2026-11-25-
 
 | # | Open | You should see |
 |---|---|---|
-| P656 | Files, + New; a row's ⋯ menu; New folder, light and dark | Each menu opens at its button, a lightly coloured card with coloured icons; the New folder dialog is tinted, the page behind only dimmed |
 | P657 | Files, + New on a phone and a computer; a file row's ⋯ menu near the foot of the list | Every item shows in full; the menu stays on screen and moves with the page when you scroll |
 | P666 | Settings, pick another colour, Save changes; any form's main button on a slow connection | The orb shows over the button's words; the button keeps its size and nothing moves |
 | P685 | The search box: type token, history, then a setting's or person's name | API keys, then Audit log, under Pages; settings, people and other finds listed under them; a tap opens one |
 | P673 | System, Alerts; Users and access, Settings | Each card has a coloured top edge, its table head a matching tint; the counts carry the colour |
-| P975 | Tap the search box, type new, pick Create API key | Before typing, Actions lists Write an email, Invite a user, New role and more; typing new lists them by name; Create API key opens its form at once |
 | P690 | As an Owner: Users | Signed in today chip opens that list; Not used lately only after 45 days unused |
 | P691 | Signed in today, then New browser or country, then Unusual | Each chip narrows the list and keeps its count; an empty one says None in the last 24 hours |
 | P692 | Users, search a user's full email address | Their page opens straight away; part of an address still lists the matches |
@@ -288,11 +286,17 @@ From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
 |---|---|---|
 | P1774 | A user with their own Allow or Deny | No Direct Allow and Deny card; "3 Allowed", "1 Denied" under the areas |
 | P1775 | A user's page, phone and laptop | Status, Role, Last sign-in, Member since in one plain strip, no coloured boxes |
-| P1776 | Users, Pending invitations | Cancel invitation is a quiet button; it asks first |
-| P1960 | Press a choice, then reload at once | The look holds; one request goes after 2 s, none per page |
-| P1961 | Open Customers twice | The second opens as fast; the bell count still moves on a new notice |
-| P1962 | Sign out, sign in as another person | None of the first person's choices show |
-| P2000 | A user, Access | A card (where access comes from, four even buttons), the areas by group with levels; on a phone the card and areas first |
-| P2001 | Press an area | Its page: permissions with On or Off, filters All, On, Off, Changed; All areas link on a phone |
-| P2002 | Pick Allowed, press Save | Stays on that area at the same place; toast; row says On, added |
-| P2003 | Open an old `/see` address | Lands on Access |
+| P1776 | Users, Pending invitations | Cancel invitation: quiet button; asks first |
+| P1960 | Press a choice, then reload at once | Look holds; one request after 2 s, none per page |
+| P1961 | Open Customers twice | Second opens as fast; the bell still moves on a new notice |
+| P1962 | Sign out, sign in as another person | None of the first person's choices |
+| P2000 | A user, Access | A card, then areas by group with levels |
+| P2001 | Press an area | Its permissions; filters All, On, Off, Changed; All areas link |
+| P2002 | Pick Allowed, press Save | Same area; toast with Undo; row ticks, says On, added |
+| P2107 | Pick, Review changes | Before and after; nothing saved |
+| P2108 | Save, Undo; pick, leave | Restored; leaving asks |
+| P2201 | Access requests: Waiting, All; pick two, Approve | Both given; All lists them as Approved |
+| P2202 | Pick one, set a date, Set end date | Role given until that day |
+| P2203 | Person, Copy access, Preview, Copy | Added list first; then copied |
+| P2204 | Person, Offboard, Offboard | Steps shown; account off |
+| P2205 | Changes to their account, Undo a role | Role ends; new line in history |
