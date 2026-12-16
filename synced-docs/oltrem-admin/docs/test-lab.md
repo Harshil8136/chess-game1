@@ -13,7 +13,7 @@ sources: [tools/test-lab/tools.json; tools/test-lab/run-lab.mjs; scripts/test-la
 > tool, pin, network and schedule), `run-lab.mjs` (how a job is sealed, in its comments) and
 > `promote.mjs` (a pin moves only after a clean canary; a first pin needs `--first-pin`).
 
-**The owner's steps.** Install Podman and gVisor on the VPS and add user `oltrem-lab`; put a
-GitHub token that reads this repository, a read-only deploy key and a read-only Cloudflare token
-in `/srv/test-lab/secrets/`; copy the units from `tools/test-lab/systemd/`, enable the timers, run
-the canary once.
+**The owner's steps.** Install Podman and gVisor on the VPS and add user `oltrem-lab`; add its
+read-only deploy key on GitHub (it also watches main) and a read-only Cloudflare
+token for Prowler in `/srv/test-lab/secrets/`; copy the units from `tools/test-lab/systemd/`,
+enable the timers, run the canary once.
