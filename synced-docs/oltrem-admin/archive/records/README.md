@@ -161,7 +161,7 @@ The later records of 25 November, and those since:
 | [CRM phase 3: views, filters, the deal board, bulk changes and the calendar](2026-12-05-crm-views-board.md) | Board with Move to and drag, views, filters, columns, bulk with Undo, calendar; `ctx.all`; P1410-P1416 |
 | [CRM safety pass: money, owner, bin and export rights, a 30-day bin, the write reserve](2026-12-05-crm-safety-pass.md) | Rights split with `joins`, `crm_bin`, CSV download, bulk 50 and the write reserve, capped counts; P1422-P1426 |
 | [The fleet installs a new client's first portal; the backup key made on the portal](2026-12-04-fleet-installs-new-clients.md) | `OLTREM_FLEET_NEW`, the fleet key's three new rights, `POST /api/backup/key`, `optionalSecrets`; P1405-P1406 |
-| [The free plan's daily allowances: fewer rows read and written](2026-12-05-free-plan-resource-cut.md) | live costs measured; migrations 0116-0117; switched-off jobs parked; Reports counts every 15 min; P1420-P1421 |
+| [Free plan: fewer rows read and written](2026-12-05-free-plan-resource-cut.md) | migrations 0116-0117; switched-off jobs parked; P1420-P1421 |
 | [The Apps page remade](2026-12-05-apps-page-makeover.md) | kind cards, slim app rows, one Connected list; P1431-P1433 |
 | [Clients get kit updates once a day; the test portal on every push](2026-12-05-clients-once-a-day.md) | `fleet_released_at`, 20 hours, `[release now]`; build minutes last past 20 clients |
 | [New clients are found by the fleet](2026-12-05-new-clients-found-by-themselves.md) | empty accounts get a portal; R2 checked, Zero Trust made; unique names (`acme-2-portal`) |
@@ -207,7 +207,7 @@ The later records of 25 November, and those since:
 | [Sign-in logging](2026-12-10-sign-in-logging.md) | refusals with reason and network; hourly Access copy; relay notes; 12 months |
 | [The risks gate](2026-12-10-risks-gate.md) | 25 patterns of AI-written code refused before a push; three new safety tests |
 | [The type check runs on TypeScript 7](2026-12-11-typescript-7-typecheck.md) | native compiler through scripts/typecheck.mjs, 123 s to 34 s, one route handler made async, templates stay on 5.9 |
-| [Room guard](2026-12-11-room-guard-and-collator.md) | old rows to the bucket from 70% of the size limit; AI door's first call 5 ms lighter |
+| [Room guard](2026-12-11-room-guard-and-collator.md) | old rows to the bucket past 70% of the size limit; lighter first AI call |
 | [Mail refresh: inbox placement and Inbox health](2026-12-11-inbox-placement-and-health.md) | campaigns untracked by default, Feedback-ID, more signs, 0.1% pause, Inbox health page, email AI actions |
 | [Servers and Claude sessions](2026-12-11-servers-and-claude-sessions.md) | any Linux server by an agent that calls out; watched services; Claude Code sessions; no paid key |
 | [Mail refresh: Sent's delivery story, Inbox chips, campaign People](2026-12-11-sent-story-and-inbox-chips.md) | delivery steps and bounce kinds, Inbox chips, campaign people by result, import Check first, reply reminders, invites |
@@ -218,4 +218,5 @@ The later records of 25 November, and those since:
 | [A calmer CRM record page](2026-12-12-crm-record-refine.md) | Overview, Activity and History; one facts strip; plain About; side panel tools; smaller edit fields |
 | [Colour generator and agent models](2026-12-15-colour-generator-and-agent-models.md) | deriveTokens for light and three dark styles, contrast report; models.json sets each review agent's model; alignment reviewer |
 | [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1 and 2: jobs tick, KV caches, CSP, outbound guard, key ends, look/brand permissions, Vendor approval |
-| [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | read replicas, booking index 0180, browser budget |
+| [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | replicas, index 0180, browser budget |
+| [Script errors on Alerts](2026-12-15-browser-errors.md) | one warning per kind |
