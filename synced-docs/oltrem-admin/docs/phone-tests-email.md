@@ -27,7 +27,7 @@ From [screens](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P422 | Pick a colour dot in the account menu; then Settings, Colours for everyone: another palette, Save changes | Saved; the portal turns to it on your phone too; the card says saving clears your own pick |
+| P422 | Pick a colour dot in the account menu; then Look, Colours for everyone: another palette, Save changes | Saved; the portal turns to it on your phone too; saving clears your own pick |
 
 From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 

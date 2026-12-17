@@ -144,7 +144,7 @@ From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 | P1261 | Open an AI assistant call's row | Came in: Through the AI assistant door |
 | P1262 | Open a webhook or form row | Request: address, secrets cut; Sent: field names only |
 | P1263 | Open two made-up /hooks/ addresses | One red row listing both; Probes 2 |
-| P1264 | Open a refused row | "403 Not allowed (KIT-E-0403)", meaning, fix |
+| P1264 | Tap a refused row's code chip, offline | Popup opens; Fix loads on press |
 | P1265 | Tap Integrity check, then Export | Pop-ups: daily hashes; From, To, CSV |
 | P1266 | As staff, then a manager (Filters) | Own rows; the section's |
 | P1267 | Watch the Audit log on; open 20 made-up /hooks/ | An alert names you |

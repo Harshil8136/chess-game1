@@ -157,7 +157,7 @@ From the menu and Settings round (2026-12-15):
 | # | Open | You should see |
 |---|---|---|
 | P1970 | A computer, any page | A rail of icons, each named under it |
-| P1971 | Press Customers on the rail | A panel of its pages opens; Escape or a tap elsewhere closes it |
+| P1971 | Press Customers on the rail; press its pin | Its pages, your last 3 under Recent; the pin keeps it open |
 | P1972 | Phone, the menu button | A full-height panel of every area; a tap opens a page |
 | P1973 | Appearance, Menu: Sidebar | The sidebar shows at once and stays; Rail brings the icons back |
 | P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's shows |

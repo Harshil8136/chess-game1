@@ -223,8 +223,8 @@ From [record](../archive/records/2026-12-09-upload-tray.md):
 | P1694 | Files, Trash, as an Owner; Empty trash now | The count, MB and next date; after the confirm, how many went |
 | P1695 | Files, Storage, Check storage | Objects read, and any stored file without a row |
 | P2036 | Files menu meter, a Limits room set, then none | "X of Y used" or "Using X" |
-| P2096 | Files at 1280 px: press a file | Details beside; Esc closes |
-| P2097 | Phone: press a file; Next or swipe | Big sheet; next file at once |
+| P2096 | Files at 1280 px: press a file; narrow it | Details beside; sheet if narrow |
+| P2097 | Phone: press a file; swipe sideways, down | Big sheet; steps; closes |
 | P2098 | Type in the bar; Grid, By day | Rows filter; view kept |
 | P2099 | Phone: the round New button; go offline | Upload, photo, folder; offline |
 | P2103 | Upload 2 files, cut one | Rows at the top; the failed one says why; Retry |

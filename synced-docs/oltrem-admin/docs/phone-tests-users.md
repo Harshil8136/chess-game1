@@ -62,7 +62,7 @@ From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-edito
 |---|---|---|
 | P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's JSON link |
 | P458 | JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
-| P459 | Settings, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
+| P459 | Look, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
 
 From [record](../archive/records/2026-11-24-access-pages-review.md):
 
