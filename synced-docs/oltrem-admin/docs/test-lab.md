@@ -2,7 +2,7 @@
 title: "The VPS test lab"
 status: living
 owner: vendor
-last_verified: 2026-12-16
+last_verified: 2026-12-17
 sources: [tools/test-lab/tools.json; tools/test-lab/run-lab.mjs; scripts/test-lab.test.mjs]
 ---
 
@@ -13,7 +13,7 @@ sources: [tools/test-lab/tools.json; tools/test-lab/run-lab.mjs; scripts/test-la
 > tool, pin, network and schedule), `run-lab.mjs` (how a job is sealed, in its comments) and
 > `promote.mjs` (a pin moves only after a clean canary; a first pin needs `--first-pin`).
 
-**The owner's steps.** Install Podman and gVisor on the VPS and add user `oltrem-lab`; add its
-read-only deploy key on GitHub (it also watches main) and a read-only Cloudflare
-token for Prowler in `/srv/test-lab/secrets/`; copy the units from `tools/test-lab/systemd/`,
-enable the timers, run the canary once.
+**When it runs.** The VPS console's Code tests page starts the nightly or weekly unit, and only
+the Saturday canary keeps its own timer (2026-12-17). Set-up: Podman, gVisor, user `oltrem-lab`,
+a read-only deploy key, Prowler's read-only token in `/srv/test-lab/secrets/`, the units from
+`tools/test-lab/systemd/`.
