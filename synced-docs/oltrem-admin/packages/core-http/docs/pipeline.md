@@ -34,9 +34,9 @@ flowchart LR
 
 Routes mount at `/api/<module id><path>`. A mutation under `/api/*` or `/do/*` needs same-origin proof (`Origin` or
 `Sec-Fetch-Site`), else `KIT-E-0440`. Every answer carries `x-request-id`,
-`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin`, `Permissions-Policy` and
+`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: same-origin` (a handler's own wins), `Permissions-Policy` and
 `frame-ancestors 'self'`, added to a handler's policy (a download keeps its sandbox), else
-`PORTAL_POLICY` (everything from itself; scripts never inline; images also https, data and blob; forms to itself or https); a page `private, no-store`. JSON nests ≤ 32 deep.
+`PORTAL_POLICY` (everything from itself; scripts never inline; images also https, data and blob; forms to itself or https); a page `private, no-store`. JSON nests ≤ 32 deep. Wrong method: 405 `KIT-E-0405`, `Allow`.
 
 ## What is told
 
