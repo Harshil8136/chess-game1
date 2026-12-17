@@ -1,0 +1,117 @@
+{
+  "run": "20261217T073041Z-e7f286",
+  "startedAt": "2026-12-17T07:30:52.891Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "c24b83845367f88ea9cbf95562683eea3ac57088",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 970,
+        "wasSuiteSeconds": 1008,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 27845,
+            "was": 26949
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 27476,
+            "was": 27130
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 27040,
+            "was": 26131
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 17702,
+            "was": 17742
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 17566,
+            "was": 17699
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 7859,
+            "was": 7061
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 6903,
+            "was": 6478
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6847,
+            "was": 7064
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6432,
+            "was": 6165
+          },
+          {
+            "file": "modules/files/test/files.test.ts",
+            "ms": 4892
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 12558,
+            "was": 12334
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8903,
+            "was": 8850
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8716,
+            "was": 8747
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 6454,
+            "was": 6371
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 5882,
+            "was": 5671
+          },
+          {
+            "test": "templates/client/test/screens.test.ts › the screens every page has names, labels, unique ids and a viewport a phone can zoom",
+            "ms": 4999,
+            "was": 4530
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4968,
+            "was": 4760
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 4906
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+            "ms": 4649,
+            "was": 4533
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4629,
+            "was": 4637
+          }
+        ]
+      }
+    }
+  ]
+}
