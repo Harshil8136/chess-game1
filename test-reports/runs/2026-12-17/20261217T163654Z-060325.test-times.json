@@ -1,0 +1,117 @@
+{
+  "run": "20261217T163654Z-060325",
+  "startedAt": "2026-12-17T16:37:05.494Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "ff83b54b0039b481c792e63470dc90aeb24af4e5",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 981,
+        "wasSuiteSeconds": 970,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 26491,
+            "was": 27476
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 25391,
+            "was": 27040
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 24993,
+            "was": 27845
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 17131,
+            "was": 17702
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 16859,
+            "was": 17566
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 6880,
+            "was": 7859
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6551,
+            "was": 6847
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6239,
+            "was": 6432
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 5619,
+            "was": 6903
+          },
+          {
+            "file": "modules/files/test/files.test.ts",
+            "ms": 4709,
+            "was": 4892
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 12012,
+            "was": 12558
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8511,
+            "was": 8903
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8360,
+            "was": 8716
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 6213,
+            "was": 6454
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 5719,
+            "was": 5882
+          },
+          {
+            "test": "templates/client/test/screens.test.ts › the screens every page has names, labels, unique ids and a viewport a phone can zoom",
+            "ms": 4612,
+            "was": 4999
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4383,
+            "was": 4629
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4310,
+            "was": 4968
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+            "ms": 4298
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4296
+          }
+        ]
+      }
+    }
+  ]
+}
