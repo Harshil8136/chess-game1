@@ -1,0 +1,118 @@
+{
+  "run": "20261217T020128Z-beaaf4",
+  "startedAt": "2026-12-17T02:01:39.618Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "8e46a957c8781bc11ca9488f7cfa71824b235053",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 1008,
+        "wasSuiteSeconds": 915,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 27130,
+            "was": 25926
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 26949,
+            "was": 24651
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 26131,
+            "was": 23350
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 17742,
+            "was": 16934
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 17699,
+            "was": 16822
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 7064,
+            "was": 6591
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 7061,
+            "was": 6645
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 6478,
+            "was": 5842
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6165,
+            "was": 6316
+          },
+          {
+            "file": "packages/cli/test/new-client.test.ts",
+            "ms": 4943,
+            "was": 4334
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 12334,
+            "was": 11871
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8850,
+            "was": 8275
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8747,
+            "was": 8402
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 6371,
+            "was": 5982
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 5671,
+            "was": 5792
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4760,
+            "was": 4286
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4637,
+            "was": 4444
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+            "ms": 4533
+          },
+          {
+            "test": "templates/client/test/screens.test.ts › the screens every page has names, labels, unique ids and a viewport a phone can zoom",
+            "ms": 4530,
+            "was": 4314
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4443,
+            "was": 4181
+          }
+        ]
+      }
+    }
+  ]
+}
