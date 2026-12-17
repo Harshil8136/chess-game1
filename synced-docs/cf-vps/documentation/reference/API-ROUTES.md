@@ -107,8 +107,11 @@ text passes `maskSecrets` first. It needs `logs.view`, like `jobs/log`, because 
 a run that does not exist is 404.
 
 `tests` (2026-12-05) is the Code tests page's data (`contract/tests.ts` `TestsView`): the code
-tests' GitHub keys by name and last 4 characters only, the plan of repositories, the catalog of
-what each repository can run, and where reports are published. It takes no parameters.
+tests' GitHub keys by name and last 4 characters only, the plan of repositories and its kinds of
+test (`planKinds`, `null` for every kind), the catalog of what each repository can run, where
+reports are published, and since 2026-12-17 `lab` (`LabView`: the Oltrem lab waiting, running or
+idle, and its last run's outcome and per-tool counts, read from `/var/lib/vps/tests-lab`; `null`
+when it never ran). It takes no parameters.
 
 ## Restore tests
 
