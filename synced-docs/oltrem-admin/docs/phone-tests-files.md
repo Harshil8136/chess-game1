@@ -136,7 +136,7 @@ From [module README](../modules/files/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P555 | Open Files on the phone | Folder name, search button, Sort, List/Grid and + on one row, the list under it; the search box stays open after a search |
+| P555 | Open Files on the phone | Search on its own row; kind chips with counts, Sort and views on the next; Sort has Compact rows |
 
 From [record](../archive/records/2026-11-24-files-details-panel.md):
 
@@ -144,7 +144,7 @@ From [record](../archive/records/2026-11-24-files-details-panel.md):
 |---|---|---|
 | P556 | Press a file's name (as the Vendor or Owner; then Rename, move or share; on the phone) | Type in words ("Program (EXE)", "PDF document"); Changed in your time, by your name; title still "Files"; a card with the file's coloured tile, name, type, size, date, star, menu and Download, and where it is; Details shows local time; the panel head tinted in the file's colour with type, size and a Close button; no Links line; Who has access (rows, open links) and Activity are coloured-icon cards, in full; the panel starts below the top bar: Star, Download, Rename, move or share; in the trash, Restore; a .md has no text box |
 | P557 | In the panel: Add people, pick A group (or A role), pick one, Edit, Give access | Only that list shows; back in the panel with "Access given" and a row with Edit by a green dot |
-| P558 | Activity in the panel | Each line: coloured icon, your name, plain words ("gave Edit access", "uploaded") and local time; no files.access-grant |
+| P558 | Activity in the panel | Names and plain words ("uploaded it"), local time, no raw action or email; two-line title; Download, Share, Star, More in a row |
 
 From [record](../archive/records/2026-11-25-files-one-title.md):
 
