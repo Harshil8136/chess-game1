@@ -18,8 +18,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | # | Open | You should see |
 |---|---|---|
 | P2206 | Open a customer, task, invoice or quote on a computer, then on a phone | Computer: facts, activity, next steps in three columns; phone: facts, next steps, activity; no empty column |
-| P1762 | Product page, Client prices: pick a company, enter a price, Set the price; Remove | Listed with the company; gone after Remove |
-| P1763 | Quote for that company, Add from products | Line takes the client price, no breaks; another company gets the product price |
 | P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
 | P1765 | Shipment, Certificate of conformance | PDF opens with PO, drawing, lot |
 | P1766 | Set the statement and signer; reopen it | Your words show |
@@ -54,3 +52,4 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |
 | P1933 | Companies list, open one beside it | Its mark beside the name; "6 of 50" by the arrows; Follow, Log, Deal on top; four facts on one row; About with no box; tab counts |
 | P1934 | A company, About: tap Domain to change it | One small field, small Save and Cancel under it, no icon over the field; Cancel closes it with no reload |
+| P1990 | Sales, Deals as a table; then Open | Slim figures strip, rows just under the views; count at the foot; Next step whole; Save view at the row's end |

@@ -151,3 +151,5 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1749 | Sent quote: Mark as accepted, untick an optional line; another: Mark as declined | Total drops; Declined |
 | P1750 | Send to a non-customer | Email says reply with name and PO |
 | P1751 | Owner sets line costs; someone else saves | Margin shown; costs kept |
+| P1762 | Product page, Client prices: pick a company, enter a price, Set the price; Remove | Listed with the company; gone after Remove |
+| P1763 | Quote for that company, Add from products | Line takes the client price, no breaks; another company gets the product price |
