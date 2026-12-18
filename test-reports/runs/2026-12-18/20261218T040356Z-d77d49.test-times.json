@@ -1,0 +1,116 @@
+{
+  "run": "20261218T040356Z-d77d49",
+  "startedAt": "2026-12-18T04:04:06.607Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "1f6828a5bb64df876b2a7824fa757ec0ae5f6987",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 974,
+        "wasSuiteSeconds": 981,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 26537,
+            "was": 26491
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 25741,
+            "was": 24993
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 21782,
+            "was": 25391
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 17504,
+            "was": 16859
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 16920,
+            "was": 17131
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 7194,
+            "was": 6880
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6589,
+            "was": 6551
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6231,
+            "was": 6239
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 5964,
+            "was": 5619
+          },
+          {
+            "file": "packages/cli/test/new-client.test.ts",
+            "ms": 4631
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 11994,
+            "was": 12012
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 8782,
+            "was": 8360
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 8711,
+            "was": 8511
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 6416,
+            "was": 6213
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 5703,
+            "was": 5719
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4506,
+            "was": 4383
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 4490
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4283,
+            "was": 4310
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4265,
+            "was": 4296
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+            "ms": 4258
+          }
+        ]
+      }
+    }
+  ]
+}
