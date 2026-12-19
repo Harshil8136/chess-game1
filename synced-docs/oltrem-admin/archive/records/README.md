@@ -39,7 +39,7 @@ The later records of 25 November, and those since:
 
 | Record | What it tells |
 |---|---|
-| [API keys made safer, retries without doubles, webhook replay](2026-11-26-api-keys-safer-retries-replay.md) | a key's account takes a role only on its page; Idempotency-Key and RateLimit headers; webhook secret overlap and Resend missed events; P995-P999 |
+| [API keys made safer, retries without doubles, webhook replay](2026-11-26-api-keys-safer-retries-replay.md) | key roles, Idempotency-Key, RateLimit, webhook overlap; P995-P999 |
 | [API: retries and caching explained, ETag on reads](2026-12-01-api-retries-and-caching.md) | How to use explains Idempotency-Key, rate limit headers and ETag; 409 in Errors; the OpenAPI file declares the headers; a 304 for an unchanged GET; P1142 |
 | [Scheduled jobs remade](2026-11-25-scheduled-jobs-remade.md) | Run now, pause; P880-P885 |
 | [Scheduled jobs in panes](2026-11-26-scheduled-jobs-panes.md) | rows that open, pills; P960-P964 |
@@ -48,7 +48,7 @@ The later records of 25 November, and those since:
 | [Scheduled jobs: reasons, Pause all, countdowns](2026-11-26-scheduled-jobs-notes-and-pause-all.md) | a why with each change, pause or resume every job, live times; P967-P969 |
 | [A sign-in used from another country or browser](2026-11-25-sign-in-used-elsewhere.md) | the person emailed and an alert raised once per other place; local times in sign-in emails; P644-P645 |
 | [A real portal on this computer, and the rules for Antigravity](2026-11-25-live-portal-and-antigravity.md) | `npm run live` copies a client's live data into the local database, the live portal only read |
-| [The start page for local testing, and connected to live](2026-11-25-start-page-local-and-connected.md) | no deploy on the start page; which data: new, a copy of the live portal, or connected to it after a typed yes; `live-windows.cmd` |
+| [The start page for local testing, and connected to live](2026-11-25-start-page-local-and-connected.md) | no deploy there; data new, a copy of live, or live after a typed yes; `live-windows.cmd` |
 | [Local or Production: no copy of live data on a computer](2026-11-26-local-or-production.md) | `npm run live` uses the live resources after a typed yes, never a copy; sign-in through Cloudflare Access |
 | [The start page remade: run, retry, reconnect, log](2026-11-26-start-page-remade.md) | Run the portal first with Local or Production as two big choices; a crashed portal starts again by itself; a lost page reconnects |
 | [The audit log, rich enough to trace a breach or a stolen key](2026-11-25-audit-log-for-investigations.md) | key calls and refusals, downloads, network on each row, settings before and after; pivots; P786-P791 |
@@ -58,7 +58,7 @@ The later records of 25 November, and those since:
 | [Reports: a tab for money, customers and work](2026-11-26-reports-every-part.md) | Activity, Website, Money, Customers and Work tabs; each module brings a section: figures against the period before, a line a day, lists; P970-P974 |
 | [Reports, Money: days to get paid, win rate, each currency](2026-11-26-reports-money.md) | Invoices' days from sent to paid, the quotes' win rate, every currency listed apart once there are two; P976-P978 |
 | [Reports, Money: from visit to paid](2026-11-26-reports-funnel.md) | one funnel across apps on the Money tab: visitors, form answers, quotes sent and accepted, invoices paid, each with its move and the share that carried on; P979-P980 |
-| [Reports: an Email tab, from Email and Campaigns](2026-11-26-reports-email.md) | Email's sent, delivered, opened, bounced, refused, each integration and the addresses that bounce most; Campaigns' people mailed, opens, clicks and each campaign; P981-P983 |
+| [Reports: an Email tab, from Email and Campaigns](2026-11-26-reports-email.md) | Email and Campaigns figures; P981-P983 |
 | [Reports: a Services tab](2026-11-26-reports-services.md) | storage against its room, webhooks and chat apps, automations, each connection's last check and allowance; P984-P987 |
 | [Reports: smarter readings](2026-11-26-reports-smarter.md) | the trend marks campaigns, invoices and new versions; an unusual day in words and, with the Unusual days extra, on Alerts |
 | [Verification log, 25 and 26 November](2026-11-25-to-26-verification-log.md) | the log's last rows, moved when it was retired |
@@ -226,3 +226,4 @@ The later records of 25 November, and those since:
 | [Weekly axe](2026-12-16-axe-weekly.md) | real browser |
 | [Audit signals](2026-12-16-audit-signal-indexes.md) | 0183 |
 | [Audit page](2026-12-16-audit-page.md) | UI |
+| [Customers pages and panel](2026-12-19-customers-and-record-panel.md) | brief of 19 Dec |

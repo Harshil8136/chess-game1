@@ -2,15 +2,15 @@
 title: "Phone tests owed: CRM, quotes and the add-ons: moved 2026-12-09"
 status: record
 owner: vendor
-last_verified: 2026-12-09
-sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
+last_verified: 2026-12-19
+sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09 and 2026-12-19]
 ---
 
 # Phone tests owed: CRM, quotes and the add-ons
 
 > **In plain words.** Phone tests of CRM cases, the quote builder, PDFs, follow-ups, shipping and receiving
-> (7 to 9 December), moved here from [the living list](../../docs/phone-tests-crm.md) on
-> 2026-12-09 to give the documents room. They still run the same way.
+> (7 to 12 December), moved here from [the living list](../../docs/phone-tests-crm.md) on
+> 2026-12-09 and 2026-12-19 to give the documents room. They still run the same way.
 
 | # | Open | You should see |
 |---|---|---|
@@ -153,3 +153,32 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09]
 | P1751 | Owner sets line costs; someone else saves | Margin shown; costs kept |
 | P1762 | Product page, Client prices: pick a company, enter a price, Set the price; Remove | Listed with the company; gone after Remove |
 | P1763 | Quote for that company, Add from products | Line takes the client price, no breaks; another company gets the product price |
+| P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
+| P1765 | Shipment, Certificate of conformance | PDF opens with PO, drawing, lot |
+| P1766 | Set the statement and signer; reopen it | Your words show |
+| P1806 | Website form answers: Start a draft quote; send an answer | Contact; Quotes Drafts has one, nothing sent |
+| P1807 | Quotes off in Features, send an answer | Contact only |
+| P1808 | Lead owner set, send an answer | The draft is theirs |
+| P1809 | Open an invoice's emailed link 3 times, after 2 minutes | Viewed 3 times |
+| P1810 | Open it within 2 minutes of sending | Not counted |
+| P1801 | Failed item: Raise a report; Non-conformance chip | Listed |
+| P1802 | Close it; Download the report | Chip empty; PDF opens |
+| P1803 | Owner: Set the costs | Landed unit cost shows |
+| P1804 | Phone: Scan in search | Box filled |
+| P1805 | Add an item: Scan by Part | Box filled |
+| P1796 | Quote, More, Save as template; New quote | Listed by title; it fills the lines |
+| P1797 | Quotes, Templates: Rename, Remove | New title; gone, quotes stay |
+| P1798 | Quote: record Customer asked, then Our answer | Who and when; Open questions clears |
+| P1799 | Accepted quote (Manufacturing): Job traveler | PDF page per line, empty boxes |
+| P1800 | After a template: lists, search, reports | No template shows |
+| P1811 | Quote settings: Add a rule (10%, subtotal at least 1000); a quote over 1000 | Volume discount line added at 10% |
+| P1812 | Change or remove that discount; add a line | The rule does not come back |
+| P1791 | Contacts, More, Export, with more than 1,000 contacts | One file with every contact, head once |
+| P1870 | An invoice: Repeat, Every month, next in 2 days | "Repeats every month · next on ...", Change, Stop repeating; listed under Repeating |
+| P1871 | Two days later | A new draft, same lines, "Made from invoice No. N"; next date a month on |
+| P1872 | Change: Send it by itself, Ends before the next one | The copy is emailed; then the repeat line is gone |
+| P1890 | Settings, CRM: Draft follow-ups, 2 days; next day, with an unanswered email of yours | A "Follow up: ..." task; nothing sent |
+| P1891 | That contact, Upcoming, Send follow-up | Write opens with address, "Re: ..." and the draft; sent only on Send |
+| P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
+| P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
+| P1894 | A deal with a contact who has email | An Email panel lists their threads |

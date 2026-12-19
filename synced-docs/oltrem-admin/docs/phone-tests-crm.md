@@ -2,7 +2,7 @@
 title: "Phone tests owed: the CRM"
 status: living
 owner: vendor
-last_verified: 2026-12-10
+last_verified: 2026-12-19
 sources: [the CRM records of 4 and 5 December; modules/crm/README.md; modules/quotes/README.md; modules/invoices/README.md]
 ---
 
@@ -17,36 +17,19 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
+| P2230 | Customers, Clients | Four coloured tiles (clients, hot leads, renewals, quiet) and What needs you; one load |
+| P2231 | Companies table: tap Name, then again; a company with a late next step | Sorted, arrow turns round; the row reads late; the total beside the views |
+| P2232 | A company, the side panel: Overview, Activity, History | The pill slides; no reload |
+| P2233 | Fields: drag a field, or Up and Down; Change, its look | New order on the record; options in colours, a section of its own |
+| P2234 | Today, List; Reports, 30 days | Next up, four numbers, the agenda on your clock, Done; tiles for 30 days |
+| P2235 | Products: search a word inside a name | Found; a product with no price says Price on request |
+| P2236 | Portal access with over 200 customers | "200+", Next 200; In Contacts when the CRM is on |
+| P2237 | Bookings, Today; Website forms; Privacy requests | Today's bookings; states as coloured pills; days in words |
+| P2238 | Add a contact: paste an email signature | Name, email, phone, title, company fill, each "pasted"; Save adds it |
+| P2239 | Type an email already in the CRM | An amber line names it, with Open it |
+| P2240 | Import a CSV of 150 rows with your own headings | Match columns, Check, a bar through 3 batches, "150 added · …", Copy skipped rows |
+| P2241 | Bin: Remove for good on the second row | The dialog names that record; it alone goes |
 | P2206 | Open a customer, task, invoice or quote on a computer, then on a phone | Computer: facts, activity, next steps in three columns; phone: facts, next steps, activity; no empty column |
-| P1764 | Shipment: type a lot, then Edit lot numbers | Slip shows Lot |
-| P1765 | Shipment, Certificate of conformance | PDF opens with PO, drawing, lot |
-| P1766 | Set the statement and signer; reopen it | Your words show |
-| P1806 | Website form answers: Start a draft quote; send an answer | Contact; Quotes Drafts has one, nothing sent |
-| P1807 | Quotes off in Features, send an answer | Contact only |
-| P1808 | Lead owner set, send an answer | The draft is theirs |
-| P1809 | Open an invoice's emailed link 3 times, after 2 minutes | Viewed 3 times |
-| P1810 | Open it within 2 minutes of sending | Not counted |
-| P1801 | Failed item: Raise a report; Non-conformance chip | Listed |
-| P1802 | Close it; Download the report | Chip empty; PDF opens |
-| P1803 | Owner: Set the costs | Landed unit cost shows |
-| P1804 | Phone: Scan in search | Box filled |
-| P1805 | Add an item: Scan by Part | Box filled |
-| P1796 | Quote, More, Save as template; New quote | Listed by title; it fills the lines |
-| P1797 | Quotes, Templates: Rename, Remove | New title; gone, quotes stay |
-| P1798 | Quote: record Customer asked, then Our answer | Who and when; Open questions clears |
-| P1799 | Accepted quote (Manufacturing): Job traveler | PDF page per line, empty boxes |
-| P1800 | After a template: lists, search, reports | No template shows |
-| P1811 | Quote settings: Add a rule (10%, subtotal at least 1000); a quote over 1000 | Volume discount line added at 10% |
-| P1812 | Change or remove that discount; add a line | The rule does not come back |
-| P1791 | Contacts, More, Export, with more than 1,000 contacts | One file with every contact, head once |
-| P1870 | An invoice: Repeat, Every month, next in 2 days | "Repeats every month · next on ...", Change, Stop repeating; listed under Repeating |
-| P1871 | Two days later | A new draft, same lines, "Made from invoice No. N"; next date a month on |
-| P1872 | Change: Send it by itself, Ends before the next one | The copy is emailed; then the repeat line is gone |
-| P1890 | Settings, CRM: Draft follow-ups, 2 days; next day, with an unanswered email of yours | A "Follow up: ..." task; nothing sent |
-| P1891 | That contact, Upcoming, Send follow-up | Write opens with address, "Re: ..." and the draft; sent only on Send |
-| P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
-| P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
-| P1894 | A deal with a contact who has email | An Email panel lists their threads |
 | P1930 | A company, computer: facts strip, About, middle | Its letters on a coloured square before the name; each fact's icon on a coloured tile, the strip only as wide as its words; About groups each a colour, labels on one line; Description in Brief |
 | P1931 | Middle: Activity, then History, chips Notes and System | Activity lists what people logged; each chip narrows History; a key's line reads its name and API |
 | P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |

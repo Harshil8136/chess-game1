@@ -51,6 +51,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0184_audit_fold.sql` | `@oltrem/core-config` |
 | `0185_files_room.sql` | `@oltrem/files` |
 | `0186_principal_indexes.sql` | `@oltrem/core-config` |
+| `0187_crm_field_look.sql` | `@oltrem/crm` |
+| `0188_crm_activities_due_day.sql` | `@oltrem/crm` |
+| `0189_crm_products_search.sql` | `@oltrem/crm` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

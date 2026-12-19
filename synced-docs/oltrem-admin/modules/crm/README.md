@@ -95,14 +95,15 @@ follower but the actor through `send` (notification or email, by choice). A note
 | Path | Shows |
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (empty cells quiet; a next step shows its site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
-| `/crm/contacts`, `/companies` | **Table** (name fixed) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | A mark before the name (a company's letters, a deal's, case's or project's icon, on one colour's gradient; also in the side panel's head); the facts strip with each icon on its colour's tile, as wide as its words ("+ Schedule" when nothing waits); three columns: About (each group its colour and tile, labels on one line, long texts whole, empties folded; a value opens a compact field with small Save and Cancel, its quick actions hidden meanwhile), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", one "Nothing linked yet" list, Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
-| `/crm/today` | **List**: due work, late deals, **Log call**; **Board**: work by day |
+| `/crm/clients` | Four tiles and What needs you (`/overview`, one batch of three statements) |
+| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
+| `/crm/:object/:id` | A mark before the name (letters or an icon on a gradient; also in the panel's head); the facts strip (icons on coloured tiles, as wide as its words); three columns: About (coloured groups, labels on one line, empties folded; a value opens a compact field), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
+| `/crm/today` | **List** (`/due?list=1`): next up, four numbers, the agenda on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today |
-| `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days), won by month (12 months), activities per person (7 days); CSV each but the months |
-| `/crm/contacts/import` | **Continue with Google** or a CSV (template to download); known emails skipped |
+| `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
+| `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, any headings: **Match columns**, **Check**, then 50 rows a call with a bar; the result names skipped rows (**Copy**) |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
-| `/crm/fields` | Custom fields (**Change**, **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
+| `/crm/fields` | Custom fields (drag or Up/Down: `PUT /fields/order`; **Change** with its look: section, colours, bands, old after, 0187; **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
 
 `/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
 Owner, **Remove for good**. **Download CSV** (`crm.export`): the narrowed list, in pages of 1,000.
@@ -114,8 +115,8 @@ the bar sets stage (lost asks why), owner, close date, status or lifecycle, up t
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
-**Add** asks a few fields; **Show all fields** has the rest; records to link are typed to find
-(`RecordPicker`). A record opened from a list opens in a panel (`data-peek`).
+**Add** asks a few fields; **More details** has the rest; pasting a signature or address fills empty ones (`/ui/crm-add.js`), and an email or domain already here is named (`GET /same`); records to link are typed to find
+(`RecordPicker`). A list asked with `count=0` skips its total. A record opened from a list opens in a panel (`data-peek`).
 The sidebar has two rows under Customers: **Clients** (an overview, Contacts, Companies, Portal
 access, Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or
 company shows what the other parts hold for its people (`related`), and a deal by its own id too (`?deal=`); each Add opens a new quote or invoice for them.
@@ -135,7 +136,7 @@ the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_ac
 
 Products (0152), what quote and invoice lines are taken from: the Products page (`/crm/products`,
 Sales tabs) and `GET /products` (`crm.read`; `after`, `limit`, `archived=1`, `q` starts a name or
-code), `GET /products/:id`; `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
+code, or is any word of them), `GET /products/:id`; `POST /products`, `PATCH /products/:id`, `POST /products/:id/archive` and
 `/restore` need `crm.manage`. Name, code (SKU, unique when not empty), description, unit, price, 20
 details. The price and the quantity `breaks` (0168: up to 10 of `{from >= 2, price}`, `from` rising, applied on a line's quantity) are `null` without `crm.money.read`, set only with `crm.money.edit`. Archived,
 never removed. Client prices (0169) replace price and breaks on that company's quotes and invoices, same money
@@ -164,12 +165,13 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0168`, `0169` | `crm_products.breaks`; name and code search indexes; `crm_product_prices` |
 | `0177` | `crm_emails_stale`: sent threads by day, for the follow-up job |
 | `0179` | `crm_cases.thread_id` (support mail) |
+| `0187`, `0188`, `0189` | `crm_fields.look`; open activities by due day; products in `crm_search` (any word) |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
-Not built yet: products in search; pages for a stage's required fields and a lost reason on one move (the API takes them); record access; duplicates; automatic sequences by choice.
+Not built yet: pages for a stage's required fields and a lost reason on one move (the API takes them); record access; duplicates; automatic sequences by choice.
 
 ## Tests
 

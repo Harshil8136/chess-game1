@@ -60,7 +60,7 @@ Google busy times; a staff cancel mails the guest.
 
 | Path | Shows |
 |---|---|
-| `/bookings` | **Add a room or item** (a dialog); own bookings to come; resources by place; the clock as "Toronto time" |
+| `/bookings` | **Add a room or item** (a dialog); the week's count and the next booking; own bookings to come, or **Today** at the places you manage (`?today=1`); resources by place; the clock as "Toronto time" |
 | `/bookings/:id` | The week's days and **Another day** (365 ahead) on one row; the day as a time line, a free hour opens **Book it**; **Remove it** under More; a booking's x cancels it; **Public booking page** for managers. A refusal redraws the same day |
 
 | Route | Needs | What it does |

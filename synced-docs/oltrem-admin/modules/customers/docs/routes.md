@@ -17,7 +17,7 @@ Under `/api/customers`. `view` is `customers.view`, `manage` `customers.manage`,
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /people?q=` | view | By name, or name or address holding the words, `LIMITS.listed` (200) at most, with counts and whether the reader may manage |
+| `GET /people?q=&after=` | view | By name, or name or address starting with the words (two index ranges), 200 a page (`next`), counts stopped at 201, whether the reader may manage |
 | `POST /people` | manage | Adds one (address, name, note); `invite: true` emails the link and answers `invited` |
 | `POST /import` | import | A CSV body (`importBytes`, 128 KB; `import`, 1,000 rows): Email and Name needed, Note kept; all or none, a bad row named; existing or repeated addresses skipped; nobody emailed; answers `added`, `skipped` |
 | `GET /people/:id` | view | One customer with their last `signIns` (20) sign-ins |

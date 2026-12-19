@@ -55,7 +55,7 @@ audit log. Each package's README says what it answers.
 
 | Path | Shows |
 |---|---|
-| `/privacy` | Chips Open, Closed; how many past due; **Log a request** in a dialog; open requests by due day |
+| `/privacy` | Chips Open, Closed; how many past due; **Log a request** in a dialog; open requests by due day, in words, on the portal's clock |
 | `/privacy/:id` | State; **Find their data**, **Download a copy** (once checked), **Close it**; the identity check or its form; where their data is; what they were told |
 | `/privacy/:id/copy` | The copy as a file |
 
