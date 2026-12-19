@@ -77,14 +77,14 @@ a note (`COLD_START_NOTE`).
 
 | Part | What it does |
 |---|---|
-| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1; the rest in one GraphQL Analytics call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: a token with Account Analytics Read |
+| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1; the rest in one GraphQL call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: Account Analytics Read |
 | `health.budgets` (lane `budget`) | Fails at 90%, warns from the warning line or a missing or stale figure; a figure counts only on its UTC day. Within `NEW_PERIOD_GRACE_MS` (75 minutes) of midnight a budget measured late the day before is only noted |
 | `health.archive` | With `archive.bucket`: from `ARCHIVE_AT` (70%) of the size limit, moves at most `ARCHIVE_ROWS` (500) of the oldest declared rows past their `keepDays` into `archive/<table>/<group>/<first key>.json`, file first, then deletes those keys. Waits while today's writes are past half; hourly while rows move, else daily |
 | `pause` | For the scheduler, as above |
 | `shed(env)` | For the public hooks (`@oltrem/core-http`): on Free, while a `SHED_BUDGETS` budget (rows read, rows written, requests) fails, it gives `SHED_DETAIL` (the public addresses rest until midnight UTC), so signed-in pages keep the rest; kept `SHED_MEMO_MS` (1 minute) per isolate; a failed read gives null |
-| `budgets(env)` | Each figure, share, status, time and problem, for the page; the rows are read from memory until the next measure is due, then from KV `health:budgets` (`cache`), then D1 |
+| `budgets(env)` | Each figure, share, status, time and problem, with its `group` (today, request, storage, month), `resetsAt` (next 00:00 UTC, the 1st, or null for a size), `warnAt`, `failAt` and `pauses`, for the page; the rows are read from memory until the next measure is due, then from KV `health:budgets` (`cache`), then D1 |
 | `OPS_TOKEN_RECIPE` | Also declared by backup: Account, D1, Edit (backup) and Account, Account Analytics, Read (budgets) |
-| The key's steps | While a measure found the key missing, refused or lacking (`keyStateOf`), `GET /budgets` adds `key`: `state`, `form` (`opsTokenForm` with `OPS_TOKEN_PERMISSIONS` and the client's `permissions`), `workers` (`WORKERS_PAGE`) and `worker`. Status shows three steps: make the key, set it, **Check again now** (which measures first) |
+| The key's steps | While a measure found the key missing, refused or lacking (`keyStateOf`), `GET /budgets` adds `key`: `state`, `form` (`opsTokenForm`, `OPS_TOKEN_PERMISSIONS`, the client's `permissions`), `workers` (`WORKERS_PAGE`) and `worker`. Status shows three steps: make the key, set it, **Check again now** (which measures first) |
 
 ## Workers Paid
 

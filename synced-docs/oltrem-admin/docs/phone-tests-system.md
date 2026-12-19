@@ -29,21 +29,18 @@ From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1390 | Admin, System, Status | A Storage box above the budgets: a bar and "N MB of 500.0 MB used, … left" |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P960 | Admin, Scheduled jobs, phone then computer | Four tiles (Jobs, Last 24 hours, Next tick, Plan allowance); Up next and Just ran; a row per job |
 | P961 | Tap a job's row | It opens in a panel from the right (the whole screen on a phone), the list behind it; X, Escape or a tap outside closes it |
-| P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's green note shows there; Open as a page opens the full page |
+| P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's note shows there; Open as a page opens it whole |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-panel-polish.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P966 | Open a job; press J and K, or the arrows under its name; swipe sideways in the panel | J opens the next job, K the one before; no sideways move |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-notes-and-pause-all.md):
 
@@ -57,7 +54,6 @@ From [record](../archive/records/2026-12-01-scheduled-jobs-late-and-stopped.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1140 | Scheduled jobs, a normal day | No job Late; Next tick counts |
 | P1141 | A job 15 min past due | Late in red under Needs you; all late: Next tick reads Stopped |
 
 From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
@@ -65,8 +61,7 @@ From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
 | # | Open | You should see |
 |---|---|---|
 | P962 | All jobs | One list, grey head, a part's jobs together; each row's schedule, last and next run, 24-hour strip, state |
-| P963 | A job's page: Run now, confirm; then Pause for a day, then Resume | A card in the part's colour at the top with the buttons; a green note after Run now; the dot turns amber, "Paused", and back |
-| P964 | The job's tabs: Overview, Runs, Schedule, Access, About | Every tab's content in boxes with a coloured icon; Runs and Access show dots and words |
+| P963 | A job's sheet: Run now, Pause for a day, Resume | A note after Run now; dot amber "Paused", and back |
 
 From [record](../archive/records/2026-12-05-needs-you-watcher.md):
 
@@ -88,16 +83,14 @@ From [record](../archive/records/2026-11-25-alerts-page-remade.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P810 | Admin, System, Alerts, on a phone | One search, a Show row and a Kind row that scroll sideways, then one line on who is emailed; no big number boxes; each alert one row with a red or amber edge |
+| P810 | Admin, System, Alerts, on a phone | One search, a Show row and a Kind row that scroll sideways, a line on who is emailed; each alert one row |
 | P813 | Alerts: add a note, Save note | The row says Has a note; opened, it shows your note, your name and the time |
 | P814 | Alerts: Mute emails, 7 days | The row says Emails muted; opened, Muted until a week from now; Unmute emails turns it back |
 | P816 | Sign in from another browser, then Alerts | The access alert opens and the person gets the email; no new "Check what you entered" alert |
 | P819 | Computer: the sidebar, then « and » | Portal name, its line and your address in full; folds to icons and back |
-| P820 | Phone menu, tap your name at the foot | Full-width drawer: full email, Look and colours, every colour dot (wrapping) and the three theme buttons |
-| P1598 | Look and colours, dark: Graphite, then Midnight | Grey page, blue button; then navy again |
-| P1601 | Audit log, 90 days, scroll to the end; When: 30 days | Older entries load on their own, one day heading each; a column a day, red where refused; tap one: that day only |
-| P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon tile and the page over its section; key hints on a computer |
-| P822 | Type set in the pop-up | Pages first, then what the portal finds (Settings, Roles), each with its section's icon; no Search everything row; tap one and the pop-up closes on that page |
+| P1601 | Audit log, 90 days, scroll to the end; When: 30 days | Older entries load on their own, one day heading each; a column a day; tap one: that day only |
+| P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon |
+| P822 | Type set in the pop-up | Pages first, then what the portal finds, each with an icon; tap one and the pop-up closes on that page |
 | P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
 | P1301 | Computer, Automations: J, J, Enter; ? | Row 2 marked, opens; keys sheet |
 | P1302 | Users, a session's "5 min ago": hover or tap | The exact time |
@@ -119,7 +112,7 @@ From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P852 | Alerts on a phone: open an alert, then its mute track | The tick box is inside the row's head; the open alert uses the full width; the edge runs the full height; Mute emails and 1, 7, 30 days fit with no sideways scroll |
+| P852 | Alerts on a phone: open an alert, then its mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
 
 From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
 
@@ -167,14 +160,46 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
 | P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
 | P1904 | Open /servers without access | "Contact your administrator" |
-| P1950 | Look, as an Owner: pick a theme card, Save the portal's theme | The portal changes colour on the next page; Look shows the card chosen |
-| P1951 | Look, Fine-tune: set the primary to a pale yellow, Save | Refused in words ("too light for white text"); nothing changes |
-| P1952 | Look, Dark style: Dim, then Black, then Deep; open a page in dark | Each page keeps its style; Deep has a darker sidebar than the page |
-| P1953 | Look, Rows: Roomy, Balanced, Compact | List rows grow or shrink; Balanced is the default |
-| P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, kept in view; below it on a phone); a switched-off row reads Off in amber |
-| P2021 | Status | A band in the worst state's colour; problem checks open first; 30 bars a check; red = problem day |
-| P2022 | Apps and connections | The list first; a tapped row opens it |
-| P2023 | Scheduled jobs | A table (cards on a phone); a paused or failing job has a band |
+| P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, below it on a phone) |
+| P2341 | Status, 390 px | A band: state, problem, "n of m checks pass", one Check again; no wrapped words |
+| P2342 | Status | A row a lane: "n checks", 30 bars, dot and word, ⋯ |
+| P2343 | Status, a lane with a problem | Open; each check has Fix, none Check again; ⋯ has both |
+| P2345 | Free plan tab | Four cards; a figure like "109K of 5M rows" on one line |
+| P2346 | Free plan, Today | "resets" in your zone; bars grey, amber or red past a line |
+| P2347 | Free plan | A band: the closest budget and when measured |
 | P2024 | Servers, Alerts | No new "A page failed in a browser" |
 | P2056 | Audit log, 360 px; a bad link | Folded row opens its rows; a tap opens a sheet; Download if allowed; `/audit?module=Nope`: log, no error |
-| P2058 | Customize look | Panel previews; Cancel undoes |
+| P2301 | Scheduled jobs, 390 px | Plain figures; one card by part; a row: title, pace, 24 marks, next run; nothing wraps by word |
+| P2302 | Search, filter, More | The list narrows; Pause all and Resume all ask first, not red |
+| P2303 | Tap a job, or open /jobs/<id> | A sheet at /jobs?job=...; Back closes; Esc closes; no coloured top border |
+| P2304 | In the sheet | Run now, Run soon, Pause, More work without a reload; four insights; last 20 runs |
+| P2361 | Features, 390 px; switch a part off, Undo | One card, "n of m on", no chips; off at once; Undo returns it |
+| P2362 | Two switches in a second; Customers off, Cancel, confirm | One Audit row; dialog lists what stops |
+| P2363 | Search "zzz"; an off part | "No feature matches"; its extras greyed |
+| P2364 | Status fix button | "Open Features" |
+| P2321 | Integrations, Connected | Even list: mark, kind, dot and word; a row opens it |
+| P2322 | A refused key | Amber "Sign in again", not green |
+| P2323 | Browse | Search, kinds; elsewhere kinds link; no Stripe |
+| P2324 | Browse, no free mark | Initials on brand colour |
+| P2325 | A connection, 390 px | Name line, full sub line, state row; no one-word lines |
+| P2326 | Band, light and dark | Text readable |
+| P2327 | Overview | Plain figure row, no coloured borders |
+| P2328 | Key tab | Added, who, last four, last check; no open form |
+| P2329 | Replace key | One dialog; key checked on save |
+| P2330 | Remove | Dialog names the key; red "Remove <name>" |
+| P2331 | The one that sends | No Remove; says why |
+| P2332 | Domain, Reports tabs | Only where the service has them |
+| P2333 | Test tab | Result under the form |
+| P2334 | Make it send, Take out | Plain buttons |
+| P2335 | Tabs on a phone | No sideways page scroll |
+| P2336 | Dark mode | Band, tabs readable |
+| P2337 | Browse, Find from domain | Found services under Connected |
+| P2381 | Dark mode | Graphite |
+| P2382 | A client's mark | Initials only |
+| P2383 | PNG mark upload | Colours follow it |
+| P2384 | Palettes tab | 2 across |
+| P2385 | A card's line | Ratios, no wrap |
+| P2386 | A stepped palette | One line says so |
+| P2387 | Allowed, list | Ticked saved |
+| P2388 | Allowed, all | Saved |
+| P2389 | Status colours | Readable |

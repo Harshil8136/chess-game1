@@ -41,3 +41,7 @@ Files**. A kept file is not offered Move or the trash. A missing file offers Bac
 
 The portal's search (`GET /api/files/search?q=`, `files.read`) finds files and folders by name,
 folders first, in the places the person's roles reach, never in the trash or inside a file.
+
+## Round 13: the page in colour
+
+One head: tabs Files, Shared, Trash (More for a manager), search and New. Kinds have colour tokens (`--fk-*`, 3:1 in every palette). The row menu lists each action with its key. A ZIP's panel lists the first 200 names from one range read of its tail, then the Cache API (`src/zip.ts`, no D1). Links, Customers and Keep show only once used.

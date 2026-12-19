@@ -50,14 +50,14 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   `BulkBar` with the module's actions, held until a row is ticked; a destructive action asks in a
   dialog. Posts to `/do/bulk`, which calls `POST /api/<module>/bulk/<action>` once and returns with
   `?bulk=<module>.<action>.<done>.<refused>`; the list reports both counts.
-- **The menu**, from 768 px, is a rail of icons with a panel (the portal's default,
-  `settings.nav_layout`) or the grouped sidebar; below 768 px a top bar and a Menu button open the
+- **The menu**, from 768 px, is the sidebar (224 px), compact (196), the rail (72, panel 236) or
+  focus (the portal's default, `settings.nav_layout`); below 768 px a top bar and a Menu button open the
   same areas as a full-height panel. A person picks theirs on Appearance (`prefs.nav`); the Vendor
   may lock the portal's (`settings.nav_locked`, `navLayoutOf` in `src/layout.tsx`). The rail is the
   sidebar closed to icons (`data-nav` and `data-side` on `.ui-frame`): Search, Home, then one icon
   and name for each group, its pages and up to three of its actions in a panel that opens on a
   press (or a pause of the pointer), closes on Escape or a press outside, and moves by the arrow
-  keys. Personal pins (the bookmark beside a title, `prefs.pins`, eight) join the Pinned group. The sidebar, tinted with the portal's colour (`--ui-side`): an arrow that
+  keys. One star beside a title fills Starred (`prefs.stars`, `settings.pinned`); `resolveMenu` lays `settings.menu` and `prefs.menu` over the pages; `/ui/side.js` holds the keys. The sidebar, tinted with the portal's colour (`--ui-side`): an arrow that
   closes it, the mark, Search, Home, the groups and who is signed in; rows 36 px (44 px on touch).
   Search (or `Ctrl K`, `⌘K`, "/") opens the palette `dialog#go-palette`: the pages that match from
   `template[data-go]` (`GoList`, every page and tab the person may open, and the Appearance

@@ -33,8 +33,8 @@ Vendor hold all three by their floors. Missing buttons are explained once, in wo
 
 | Path | Shows |
 |---|---|
-| `/jobs` | Tiles: **Jobs**, **Last 24 hours**, **Next tick** (counting down), **Plan allowance**. Views (`?view=`): **Jobs**, the default (a table: job and summary, schedule, last and next run, state, Run now or Resume; a paused, off or failing row has a coloured band; search and chips; then the Workflow's flows), **Overview** (Needs you, Up next, Just ran), **Timeline** (an hour a cell), **History** (the newest `HISTORY_ROWS` 50 changes by hand). Managers get **Pause all** and **Resume all (N)** (an optional Why). A row opens the job in a side panel (whole screen on a phone; K/J; **Open as a page**). Refreshes every minute, never mid-dialog or mid-typing |
-| `/jobs/:id` | A card in its part's colour: status, part, schedule, why, **Run now**, **Check for work**, **Pause** or **Resume** (confirmed, with an optional Why). Tabs (`?tab=`): **Overview** (next run counting down, last run and cost, runs, share through, last 24 hours, last failure, coming up, what it does), **Runs** (changes by hand and hours it ran), **Schedule** (next five runs, what it does idle, the pause, **Run soon**), **Access**, **About** (part, id, copy link) |
+| `/jobs` | Four plain figures, a toolbar (search, a filter of All parts, one part, Ran in the last day, Failing; **More**: Pause all, Resume all) and one card grouped by part: each row a short title (`titles.ts`, else the job's `title`, else its summary's first clause), pace and last run, 24 hour marks, a state only when not normal, the next run. Jobs off with their part fold into a closed group. `?view=history`: the newest 50 changes by hand. The figures and rows are one live block, refreshed every 300 s from `/jobs?part=rows` |
+| `/jobs?job=<id>` | The job's sheet over the list (a native dialog drawn on the server; `/ui/jobs.js` makes it modal; Esc, R, P): Run now, Run soon, Pause or Resume, **More** (Check for work, Copy link, Open in Audit log), four insights, the last 20 runs (a failed one opens to its error), what it does and touches, changes by hand. `/jobs/:id` redirects here; its forms post there and answer on the sheet |
 
 Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Failing**, **On hold**
 (due while a free-plan budget is past its pause line), **Running**, **Overdue** (15 minutes
@@ -61,7 +61,7 @@ refused with `KIT-E-4201` (block `4200`–`4299`) while its part is off. Audited
 outcome, time, queries), `jobs.run`, `jobs.pause`, `jobs.resume`, the job's id as target; history
 also reads the older `developer.job-run`, `.job-pause`, `.job-resume` rows.
 
-**Cost.** The list is one read of the scheduler's table and the switches; a job's page and History
+**Cost.** The list is one read of the columns it shows (not the last error, not the ring) and the switches; a job's sheet reads one row by id; a run keeps its place in the row's `recent` ring (the last 20, under 4 KB, migration 0187) in the UPDATE it already makes. History
 add one indexed audit read each; nothing is written by looking. **Health**: `jobs.runs` (lane
 `jobs`) warns for late jobs, jobs whose last run failed and jobs paused by hand, skipping
 switched-off ones.
@@ -74,4 +74,4 @@ ends, within the free plan's CPU.
 | File | Covers |
 |---|---|
 | `test/jobs.test.ts` | The manifest; capabilities; every job listed by part; a failed run, run soon, pause and resume read back as activity; run now and its permission; a timed pause ending; pause all and resume all; a switched-off part; the status order, last and next run, schedules in words |
-| `test/pages.test.ts` | Overview tiles and Needs you; all jobs with filter and search; timeline and history; a job's actions, tabs and forms; the Why notes |
+| `test/pages.test.ts` | the grouped list, its filter and fragment; the sheet, its forms and the redirect; History; the Why notes |

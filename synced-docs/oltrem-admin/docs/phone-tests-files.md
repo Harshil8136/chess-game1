@@ -2,7 +2,7 @@
 title: "Phone tests owed: Files"
 status: living
 owner: vendor
-last_verified: 2026-11-24
+last_verified: 2026-12-19
 sources: [archive/records/2026-11-23-files-explorer.md; modules/files/README.md; the records each line links]
 ---
 
@@ -132,25 +132,11 @@ From [record](../archive/records/2026-11-24-files-held-review.md):
 | P553 | As the Vendor or Owner: upload a `.exe` (or a zip holding one), press its name | The panel says Held for review, why, with Release and Move to the trash; Release opens it to everyone who may open it |
 | P554 | Files, More, Held for review (phone: that chip) | Each held file with location and why; Release or Move to the trash returns to the list with a notice; a clerk does not see it |
 
-From [module README](../modules/files/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P555 | Open Files on the phone | Search on its own row; kind chips with counts, Sort and views on the next; Sort has Compact rows |
-
 From [record](../archive/records/2026-11-24-files-details-panel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P556 | Press a file's name (as the Vendor or Owner; then Rename, move or share; on the phone) | Type in words ("Program (EXE)", "PDF document"); Changed in your time, by your name; title still "Files"; a card with the file's coloured tile, name, type, size, date, star, menu and Download, and where it is; Details shows local time; the panel head tinted in the file's colour with type, size and a Close button; no Links line; Who has access (rows, open links) and Activity are coloured-icon cards, in full; the panel starts below the top bar: Star, Download, Rename, move or share; in the trash, Restore; a .md has no text box |
 | P557 | In the panel: Add people, pick A group (or A role), pick one, Edit, Give access | Only that list shows; back in the panel with "Access given" and a row with Edit by a green dot |
-| P558 | Activity in the panel | Names and plain words ("uploaded it"), local time, no raw action or email; two-line title; Download, Share, Star, More in a row |
-
-From [record](../archive/records/2026-11-25-files-one-title.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P563 | Files: Starred, Recent, Shared with me, Shared links; More: Held for review, Access review, Limits, Storage | One "Files" heading; marked chip = where you are; each list a card with tile, name, count |
 
 From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
 
@@ -158,6 +144,18 @@ From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
 |---|---|---|
 | P567 | Open Files, press + New, on a phone and a computer | The menu opens under the button (on a phone, rising from the foot): Upload files, Upload a folder (computer only), New folder, on coloured tiles |
 | P568 | Open a .md or .txt file's page, then a spreadsheet's | The .md shows its text; the spreadsheet has no box; head tinted in the file's colour, type, size, date, place on one line; coloured card icons |
+
+From [module README](../modules/files/docs/trash.md#round-13-the-page-in-colour):
+
+| # | Open | You should see |
+|---|---|---|
+| P2421 | Files at 390 wide, then 1440 | Tabs Files, Shared, Trash; search and New on one row (the head's line on a computer); kind chips with a coloured dot; nothing scrolls sideways |
+| P2422 | Press Pictures, then All | Only pictures stay and the chip is tinted; All restores; Starred and Recent are chips that open their lists |
+| P2423 | A row's three dots | Download D, Share S, Star, Rename F2, Move M, Details I, Move to trash Del in red; one you may not use is grey with its reason |
+| P2424 | Look at the rows in light and dark | Each kind in its own colour (folders in the palette's); Changed by shows a name; a long name breaks only at - _ . or a space; sizes stay on one line |
+| P2425 | Press a ZIP's name, then a PDF's | The ZIP panel says "N files inside" with sizes; the PDF has no list |
+| P2426 | In that panel | Download is the one filled button; Share, Star, More beside it; Activity shows three lines, "You" for yours |
+| P2427 | A file's own page | Head tinted in its kind; Download filled; Activity filters All, Opens, Changes, Sharing; Links, Customers and Keep appear only once used |
 
 From [record](../archive/records/2026-11-25-files-review.md):
 
@@ -169,13 +167,11 @@ From [record](../archive/records/2026-11-25-files-review.md):
 | P580 | Move a file to the trash; open Trash, press Restore; on the phone, open a PDF's panel | The heading reads Trash · and the place; Restore lands back in its folder with "Restored"; two lines: Moved to the trash, then Deleted for good in 30 days with Undo; the PDF panel shows Open in a new tab, no blank box |
 | P582 | Open the menu of a file kept by Keep for or held | No Move and no Move to the trash |
 | P583 | Search for a name that is not there, then open a deleted file's link | "Clear the search" under the empty list; the gone file shows Back to Files |
-| P584 | Press a file's name, then Close, then another file; the right arrow beside Close, then swipe sideways | The panel slides in from the right as the page dims, slides out on Close, and stays still between files; the arrow and the swipe show the next file, then the one before; no arrow at either end |
 
 From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P587 | Open Files on a computer, then on the phone | No Files rows in the sidebar; one row: locations, Starred, Recent, Shared with me, Shared links, Trash, More (manager); current marked |
 | P588 | Trash: tick two rows, Delete for good, then Empty the trash | Each asks first; after yes the rows are gone and a notice says how many |
 | P589 | In a folder tick two files, press Move, choose a folder by its path | Both land in that folder and the page says It was moved |
 | P590 | Shared links (or a file's Links): press End it | A question names the link and says it cannot be undone; Keep it leaves it open |

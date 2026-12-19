@@ -15,12 +15,11 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 
 - **Closed to icons.** The arrow closes the sidebar to the rail (1 of 3): `POST /do/side` posts
   `side` and `back` (`oltrem_side` cookie).
-- **Your account**, at the foot: a menu with the address, My access, Appearance (`/look`),
-  six colour dots (`DOTS`), the theme as three icons, and Sign out. The theme posts `theme`
-  (light, dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
-  `data-theme`), a dot `palette` and `back` to `POST /do/look`. Both return to `back` when it is
-  a portal path, else Home, and refuse a cross-site form; with the script the colours spread from
-  the button as a circle (a 450 ms view transition).
+- **Your account**, at the foot: initials, name and role, and a menu (the ellipsis) with My access,
+  Appearance (`/look`), the theme as three icons, and Sign out. The theme posts `theme` (light,
+  dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
+  `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
+  cross-site form; with the script the colours spread from the button as a circle (450 ms).
 - **On a phone**, a top bar (`PhoneBar`, `ui-phone-bar`): Menu (the sidebar as a drawer, a
   `dialog` opened by `commandfor`; a tap outside closes it), the mark and name to Home, Search,
   and the bell. A set that hides its tabs row (Email) also gets a gear to its Settings tab.

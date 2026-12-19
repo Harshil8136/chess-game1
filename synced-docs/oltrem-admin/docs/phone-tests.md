@@ -32,8 +32,7 @@ From [record](../archive/records/2026-12-03-add-ons.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1172 | Settings, then Modules | every module as before; no **Not installed** section |
-| P1173 | Vendor: Modules, Add-ons, untick one, Save add-ons | Removed at the next update |
+| P1173 | Vendor: Features, Add-ons, untick one, Save add-ons | Removed at the next update |
 
 ### People and access
 

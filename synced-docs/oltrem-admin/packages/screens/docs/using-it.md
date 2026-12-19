@@ -46,10 +46,10 @@ address: the function takes the page as drawn and the page's API and returns wha
 The client template hands `{ '/email': emailFrame }` from `@oltrem/email/pages`, so the delivery log
 sits beside Email's folders like every other Email page.
 
-`nav()` returns `{ layout, locked }` from `settings.nav_layout` and `settings.nav_locked`: the menu's portal default (rail) and the Vendor's lock.
+`nav()` returns `{ layout, locked }` from `settings.nav_layout` and `settings.nav_locked`: the menu's portal default (sidebar) and the Vendor's lock; `menu()` returns `settings.menu`.
 
-`pinned()` returns the `settings.pinned` lines: those pages show under Home for whoever is shown
-their section, and an Owner or the Vendor gets a pin beside each title (`/do/pin`). A page's
+`pinned()` returns the `settings.pinned` lines: those pages show in Starred, locked, for whoever is shown
+their section, and whoever holds `menu.star.everyone` gets a star beside each title (Shift). A page's
 `name` names it there; else its title. `createScreens({ brand, files })` give the portal its own name and icon: `brand()` returns the
 `settings.portal_name`, `settings.portal_mark` and `settings.portal_tagline` (`line`) values, and
 `files(env)` the portal's one bucket, where a picture icon is kept under `ui/mark/`. Without `brand` the name is `portal` and the tile its

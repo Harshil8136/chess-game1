@@ -54,11 +54,10 @@ should start off everywhere also needs a migration adding it to saved lists.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /api/settings/parts` | `settings.parts` | Each mounted part: on or off, always on, needs, needed by, extras, what each stops (`skips`); presets; `business`, `kinds`; `probe=1` reads nothing |
-| `PUT /api/settings/parts` | `settings.parts` at the company | `{ off, business?, reason? }`: an unknown part or extra, a core part or one another part needs is `KIT-E-0422`, named; else saved (every Worker within the snapshot's minute), audited `settings.parts`, then `parts.changed(env, switchedOn)`, where the template wakes Status and the jobs of the parts switched back on (parked while off) |
+| `GET /api/settings/parts` | `settings.parts` | Each mounted part: on or off, always on, needs, needed by, extras, what each stops (`skips`, and the module's `jobs` and `checks`); presets; `business`, `kinds`; `probe=1` reads nothing |
+| `PUT /api/settings/parts` | `settings.parts` at the company | `{ off, business?, reason? }`: an unknown part or extra, a core part or one another part needs is `KIT-E-0422`, named; else saved (every Worker within a minute), one audit row `settings.parts` however many switched (the page batches presses), then `parts.changed(env, switchedOn)`: the template wakes Status and the jobs switched back on |
 
-The set goes to `createApp`, `createWorker`, the scheduler, the flows, health and IAM as their
-`off`. A part's data is never touched, so switching back restores everything. The kind
+The set goes to `createApp`, `createWorker`, the scheduler, flows, health and IAM as `off`. A part's data is never touched, so switching back restores everything. The kind
 (`settings.business`, `BUSINESS_SETTING`) is saved only with the parts; while parts are on, a Get
 started step "Set up for your business" (`/start`) is done once a kind is picked or the modules
 were ever saved.
@@ -67,10 +66,9 @@ were ever saved.
 
 | Migration | Does |
 |---|---|
-| `0000_baseline.sql` | The kit's whole schema up to 0152, in one file: `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its own comment says how it was made and checked |
+| `0000_baseline.sql` | The kit's whole schema up to 0152, in one file: `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its comment says how it was made |
 
-The files it replaced that moved saved lists of modules (0067 to 0125: later starts-off extras
-added, Sign-in alerts taken out) ran on every portal of their day; a new portal has no saved list.
+The files it replaced (0067 to 0125) moved saved lists of modules; a new portal has none.
 
 ## Tests
 

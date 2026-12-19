@@ -93,8 +93,9 @@ through it.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number` with `min`, `max`, `unit`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it; read from D1 |
-| `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals (`ai: 'ask'`, as do the parts routes) |
+| `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it |
+| `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals |
+| `PUT .../look/:key` (`settings.theme`, `settings.nav_*`) | `look.default.edit`; colours `look.brand.edit`; a lock `look.lock` | the Appearance page's Publish: a lock row (`personal.*` false, `settings.nav_locked`) changes only with `look.lock` |
 | `POST .../brand/apply`, `GET .../brand/selections` | `look.brand.edit` or `brand.kit.manage` | a signed logo choice, audited `brand.apply`; or the choices |
 | `GET .../brand/cdn`, `POST .../brand/files`, `commit`, `github`, `rotate` | `brand.kit.manage`; keys `brand.key.manage` | the CDN tab: deploys, upload, GitHub key, rotation; audited |
 
@@ -107,9 +108,11 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.portal_name` (`NAME_SETTING`) | The portal's name, 40 characters; empty, the client file's `name` |
 | `settings.portal_mark` (`MARK_SETTING`) | The tile: empty for initials, `icon:<name>`, or `picture:<file>` under `ui/mark/` in the bucket |
 | `settings.portal_tagline` (`TAGLINE_SETTING`) | The line under the name, 40 characters; empty, "Admin portal" |
-| `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines, pinned under Home by the pin beside a page's title |
-| `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `rail` (default) or `sidebar`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
+| `settings.pinned` (`PINNED_SETTING`) | Up to 8 `Name \| /address` lines: stars for everyone, locked first in Starred; needs `menu.star.everyone`, audited `menu.changed` |
+| `settings.menu` (`MENU_SETTING`) | The menu for everyone: order, hide, lock, roles; `PUT /api/settings/menu` needs `menu.arrange.everyone` (`menu.lock` for a lock) |
+| `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `sidebar` (default), `compact`, `rail` or `focus`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
+| `settings.palettes` | Vendor only: `{ allowed: 'all' or ids, default? }` |
 | `settings.brand_cdn`, `settings.brand_key` | The CDN's address (empty: off) and its signing key, never shown |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.

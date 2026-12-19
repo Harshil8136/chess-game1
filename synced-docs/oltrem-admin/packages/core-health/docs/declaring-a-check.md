@@ -71,7 +71,7 @@ alert: title is lane and first sentence of the message, a "What to do:" line is 
 is the check's own or Check again, so Needs you never offers Assign to me for a problem.
 
 `run(env, ctx)` runs every check at once and returns the ids by status, opened and closed.
-`list(env)` returns rows by lane then id, leaving out undeclared checks. Given `off`
+`list(env)` returns rows by lane then id, leaving out undeclared checks, from KV `health:checks` (`CHECKS_KEPT_MS`; D1 on a miss). Given `off`
 (`@oltrem/core-config`), a switched-off module's checks (or a check whose own id is off) are not run
 or listed, and an open problem of theirs, or of an undeclared check, is closed through `onClose`.
 

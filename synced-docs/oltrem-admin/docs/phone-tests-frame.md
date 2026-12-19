@@ -28,8 +28,6 @@ From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 | P1081 | Integrations: paste a wrong key on a connection and press Check | One email "<name> stopped working"; Home row has Check again |
 | P1082 | Paste the right key back, then press Check again on Home | The row leaves; Alerts shows it resolved |
 | P1083 | Home when backups are two days late | A row with Back up now; it starts a copy, and the row leaves once done |
-| P1084 | As Owner, pin an app's board in Reports | It shows under Home in the sidebar; pin again removes it |
-| P1085 | As a Member, the same portal | The pinned page shows if you may open it; no pin by titles |
 
 From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
@@ -64,7 +62,7 @@ From [record](../archive/records/2026-12-03-section-design-passes.md):
 | P1349 | A time-off request, an expense | One card each; Approve beside the name |
 | P1350 | Equipment, an announcement | Hand it over or Mark as read beside the name |
 | P1351 | Email, Templates, computer | New template at the line's right end |
-| P1352 | Settings, then Features | Chips read Changed 0, On 33, Off 0 |
+| P1352 | Settings, then Features | One card; "n of m on" per group |
 
 From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
 
@@ -72,7 +70,6 @@ From [record](../archive/records/2026-12-04-no-row-for-one-button.md):
 |---|---|---|
 | P1353 | A key's Permissions, phone | Buttons wrap in the card |
 | P1354 | A task on a computer | History, Change it, Remove it, Mark done on the title's line; no row under the card |
-| P1355 | Scheduled jobs, a job | Run now and Pause beside History; the top card holds only its state and why |
 | P1356 | My access, then a task's comment box, on a computer | Report a sign-in beside Sign-ins; Add the comment as wide as its words |
 
 From [record](../archive/records/2026-12-04-record-card-on-a-phone.md):
@@ -93,7 +90,6 @@ From [record](../archive/records/2026-12-04-status-in-plain-words.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1361 | System, Status | Checks named in words; late jobs by name; budgets counted, no codes |
 | P1362 | Backups, something missing | Open the setting, no command |
 
 From [record](../archive/records/2026-12-04-api-keys-page.md):
@@ -105,7 +101,6 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 | P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel, Allow |
 | P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role, no tiles; 4 buttons 2x2; revoked: band + Delete key |
 | P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
-| P1380 | A page with tabs, dark; then Look, Aurora | Scrolling: no flicker or flash |
 | P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |
 | P1430 | Any page on a computer, a picture as the icon | Logo first in the sidebar, no white box; fold button right of the name |
 
@@ -113,7 +108,7 @@ From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; Settings, Parts, switch it on, Save: the job runs within two minutes |
+| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; Features, switch it on: runs within two minutes |
 | P1421 | Home, then Reports | Home's deploy card and Reports open as before; Reports' "counted to" at most a quarter of an hour old |
 
 From [record](../archive/records/2026-12-05-apps-page-makeover.md):
@@ -128,7 +123,6 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | # | Open | You should see |
 |---|---|---|
 | P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
-| P1520 | Look: Grey icons, Compact, Large | Grey icons; closer rows; larger, no sideways scroll |
 | P1523 | Users, a person, Look: Save look | Their next page, any device |
 | P1530 | Home | Get started first, "N done" last; like alerts in one row |
 | P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
@@ -157,11 +151,7 @@ From the menu and Settings round (2026-12-15):
 | # | Open | You should see |
 |---|---|---|
 | P1970 | A computer, any page | A rail of icons, each named under it |
-| P1971 | Press Customers on the rail; press its pin | Its pages, your last 3 under Recent; the pin keeps it open |
-| P1972 | Phone, the menu button | A full-height panel of every area; a tap opens a page |
-| P1973 | Appearance, Menu: Sidebar | The sidebar shows at once and stays; Rail brings the icons back |
 | P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's shows |
-| P1975 | Press the bookmark beside a page's title | The page joins Pinned in your menu; press again to remove |
 | P1976 | Search: `>`, then `#`, then "dark" | Actions only; records only; Dark style found |
 | P1977 | Settings | Search, area tiles, Needs you and Working |
 | P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
@@ -169,7 +159,6 @@ From the menu and Settings round (2026-12-15):
 | P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
 | P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
 | P2025 | Sidebar: Dark, Light, Bold, Match the page | Each at once |
-| P2100 | Settings, Appearance tile | Opens Menu: Rail or Sidebar |
 | P2101 | Labels under icons: Hide, then Show | Icons only; hover shows the name |
 | P2102 | Hover an area, tap the logo, hover your avatar | Panel fast; logo opens Home; avatar centred |
 | P2032 | Audit log, tap a refused row's chip | A sheet with steps; drag down closes it |
@@ -179,3 +168,37 @@ From the menu and Settings round (2026-12-15):
 | P2136 | Home: press the search | Search opens; chips start things |
 | P2137 | A list, computer: scroll, point at a row | Search stays; row banded |
 | P2138 | Record, form, Connect | Large head; labels left; big cards |
+
+From the sidebar and menu round (2026-12-19):
+
+| # | Open | You should see |
+|---|---|---|
+| P2391 | Appearance: Sidebar, Compact, Rail, Focus | 224, 196, 72 px; Focus opens on Needs you |
+| P2392 | Phone: the menu button; Narrow | 80 % wide; Narrow 72 % |
+| P2393 | Phone: the star by a page's title | Filled; the page joins Starred at once; again removes it, no reload |
+| P2394 | Shift and the star, if you may | Starred for all, locked |
+| P2395 | A task due, an approval waiting | A number beside Work; none when nothing waits |
+| P2396 | [, then G C, G M, G H; ? lists them | Menu folds; pages open; nothing while typing |
+| P2397 | Menu foot: the ... button | Name, role; Appearance, Light, Dark, Device, Sign out; no dots |
+| P2398 | System: Free plan; Integrations: Connected, Browse | Tabs of their page, lit; no tab row inside |
+| P2399 | Hide a section as yourself; lock one as an Owner | Yours hides; the locked stays; a hidden page opens by address |
+| P2401 | Appearance, phone | Preview on top; four tabs; no wrapped words |
+| P2402 | You: pick a palette | 2 across; page and preview change, no reload |
+| P2403 | You: Greys, Colour mode, Sidebar look | Each acts at once |
+| P2404 | You: Menu layout, Phone menu width | Four drawings; shows at once |
+| P2405 | Text and density: Compact, Balanced, Roomy | Rows and words change together |
+| P2406 | Use the portal's choices | Every row goes back |
+| P2407 | A locked row | Fixed; "Set by your company" |
+| P2408 | Without look permissions | No Whole portal tab |
+| P2409 | Whole portal: brand | Previews, hex, pills, Refresh from logo |
+| P2410 | Whole portal: palettes | Search, moods; 2 across, 4 on a computer |
+| P2411 | Change a default | Bar "1 change for everyone"; others see nothing |
+| P2412 | Publish, then Undo | Published; Undo puts it back |
+| P2413 | A Lock box | Needs `look.lock`; row held |
+| P2414 | Menu, For me | Grips move, eye hides, chevron opens |
+| P2415 | A page's ... | Hide, roles, Lock, feature off |
+| P2416 | Menu, Default for everyone | Needs the permission; saves with Undo |
+| P2417 | Menu, Preview | The sidebar as it will draw |
+| P2418 | Menu states | Dot and word each |
+| P2419 | Search "Appearance" | Each row found; no reload |
+| P2428 | Files, sidebar open, rail and closed; 390, 1440, 1840 | The portal's mark sits exactly over the icons below it; the sidebar head ends level with the page's head |
