@@ -202,3 +202,4 @@ From the sidebar and menu round (2026-12-19):
 | P2418 | Menu states | Dot and word each |
 | P2419 | Search "Appearance" | Each row found; no reload |
 | P2428 | Files, sidebar open, rail and closed; 390, 1440, 1840 | The portal's mark sits exactly over the icons below it; the sidebar head ends level with the page's head |
+| P2432 | Open alerts | Count on System; opens Alerts |

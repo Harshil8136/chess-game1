@@ -29,6 +29,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   context, where `MailShell` leaves its folders (`SideMenuData`), then the head, then `PageMenu`
   under it. The sidebar's colours are `--ui-side`, `--side-fg`, `--side-fg-3`, `--side-fg-strong`
   and `--side-active-bg`; the page on screen is a pill in them (Deep in dark, Clean in light).
+- **What waits** (`side-wait.tsx`): a count also sits on the row that opens its list (`page`).
   Where a browser lacks `commandfor` (Safari before 26.2, Samsung Internet, Firefox before 144) the
   script does what the button asks and closes a `closedby="any"` dialog on a press outside.
 - **The first page of a fresh copy.** `createScreens` draws the frame once while the Worker loads
