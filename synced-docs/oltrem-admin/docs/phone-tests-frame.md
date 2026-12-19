@@ -18,13 +18,13 @@ From [record](../archive/records/2026-12-01-start-by-itself.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1171 | On the PC: `git pull`, run `start/windows.cmd`; Stop, pick Local, Start; reopen | Opens with Production running, no portal asked; later Local starts alone |
+| P1171 | PC: start/windows.cmd; Stop, Local, Start; reopen | Production running; later Local starts alone |
 
 From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1080 | Home with an alert open nobody took | One row per alert, worst first, with what to do and a button; Assign to me takes it off |
+| P1080 | Home with an alert open nobody took | One row per alert, worst first, with a button; Assign to me takes it |
 | P1081 | Integrations: paste a wrong key on a connection and press Check | One email "<name> stopped working"; Home row has Check again |
 | P1082 | Paste the right key back, then press Check again on Home | The row leaves; Alerts shows it resolved |
 | P1083 | Home when backups are two days late | A row with Back up now; it starts a copy, and the row leaves once done |
@@ -34,7 +34,7 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 | # | Open | You should see |
 |---|---|---|
 | P1190 | A role, then Roles | Permissions, Assigned to, JSON tabs; counts "12 of 76" |
-| P1191 | Settings: edit a field, Discard | Save bar at the form's end with Discard and Save changes; Discard restores the value and hides it |
+| P1191 | Settings: edit a field, Discard | Save bar with Discard and Save changes; Discard restores and hides it |
 | P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
 | P1193 | Audit log, Tasks, Reports on a phone | Find box, one row of chips, rest behind Filters; a filter on keeps Filters open, stays in the link |
 | P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
@@ -98,7 +98,7 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 |---|---|---|
 | P1363 | API keys | Five coloured counts on top; keys full width; Connect an AI app under them |
 | P1374 | API keys, Connect an AI app, computer and phone | Computer: steps side by side, joined by a line; phone: stacked |
-| P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, what it may do, Cancel, Allow |
+| P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, Cancel, Allow |
 | P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role, no tiles; 4 buttons 2x2; revoked: band + Delete key |
 | P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
 | P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |
@@ -108,8 +108,8 @@ From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; Features, switch it on: runs within two minutes |
-| P1421 | Home, then Reports | Home's deploy card and Reports open as before; Reports' "counted to" at most a quarter of an hour old |
+| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; switched on: runs within 2 min |
+| P1421 | Home, then Reports | Deploy card and Reports as before; "counted to" at most 15 min old |
 
 From [record](../archive/records/2026-12-05-apps-page-makeover.md):
 
@@ -201,5 +201,8 @@ From the sidebar and menu round (2026-12-19):
 | P2417 | Menu, Preview | The sidebar as it will draw |
 | P2418 | Menu states | Dot and word each |
 | P2419 | Search "Appearance" | Each row found; no reload |
-| P2428 | Files, sidebar open, rail and closed; 390, 1440, 1840 | The portal's mark sits exactly over the icons below it; the sidebar head ends level with the page's head |
+| P2428 | Files, sidebar open, rail, closed | Mark over the icons; side head level with page head |
 | P2432 | Open alerts | Count on System; opens Alerts |
+| P2433 | Phone menu | Floats, rounded; group number only when folded |
+| P2434 | Appearance: pick Dark sidebar, Rail | Page and preview change; Save, Cancel bar |
+| P2435 | Integrations, then Appearance | Phone bar says Appearance |

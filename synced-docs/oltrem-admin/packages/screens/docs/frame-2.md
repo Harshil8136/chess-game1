@@ -20,7 +20,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
   `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
   cross-site form; with the script the colours spread from the button as a circle (450 ms).
-- **On a phone**, a top bar (`PhoneBar`, `ui-phone-bar`): Menu (the sidebar as a drawer, a
+- **On a phone**, a top bar (`PhoneBar`, `ui-phone-bar`): Menu (the sidebar as a floating drawer, a
   `dialog` opened by `commandfor`; a tap outside closes it), the mark and name to Home, Search,
   and the bell. A set that hides its tabs row (Email) also gets a gear to its Settings tab.
   Nothing sits along the bottom. A head marked `data-bar` drops only its icon and line.
