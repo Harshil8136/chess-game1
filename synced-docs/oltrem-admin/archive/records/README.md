@@ -228,3 +228,4 @@ The later records of 25 November, and those since:
 | [Audit page](2026-12-16-audit-page.md) | UI |
 | [Customers pages and panel](2026-12-19-customers-and-record-panel.md) | brief of 19 Dec |
 | [API keys round 14](2026-12-19-api-keys-round-14.md) | brief of 19 Dec |
+| [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |

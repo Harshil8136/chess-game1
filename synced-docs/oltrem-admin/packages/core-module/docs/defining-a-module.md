@@ -101,7 +101,8 @@ the body unread and reads `request` under its own limit, checking the declared l
 - **Flows:** work too long for the tick, with a `schedule` of five UTC cron fields (`isCron`) or
   started by `startFlow`; the client's one Workflow runs it (`createFlows`). Each
   `step.do(name, callback)` retries alone and keeps its result; code outside a step runs again on
-  resume; `step.sleep` costs no CPU.
+  resume; `step.sleep` and `step.sleepUntil(name, at)` cost no CPU and no step;
+  `step.waitForEvent(name, { type, timeout })` waits for `sendFlowEvent` and throws on the timeout.
 - **Health:** an id, a lane, a summary, `run` answering `ok`, `warn` or `fail`, and `every` (15
   minutes, `CHECK_EVERY`). `@oltrem/core-health` runs them on the tick, keeps the last result and
   opens a problem after two failures in a row. An optional `fix` (a label and an API path) is the
