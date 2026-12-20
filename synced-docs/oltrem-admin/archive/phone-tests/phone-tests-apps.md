@@ -2,6 +2,55 @@
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
 | P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
 
+### Withdrawn 20 December: the New form became a template gallery
+
+| # | Do | See |
+|---|---|---|
+| P1297 | New automation: Another app calls it, Slack, Continue with Slack | Back on Details, channel chosen |
+
+### AI apps sign in without a key, 2 December (moved 20 December)
+
+From [record](../records/2026-12-02-ai-apps-sign-in.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1281 | Claude reads an email; Pause AI access | a•••@…; refused |
+| P1320 | New key from Claude; its Audit row | App, model, Connection |
+| P1321 | Same key from ChatGPT | Paused; Needs you |
+| P1322 | Website, Cloudflare, Protection; Turn on | That row turns green |
+| P1363 | API keys, Connect an AI app: tap Gemini, then Grok | A window each; the page never moves |
+| P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
+| P1366 | In Claude: "make a list Test with a@example.com and b@example.com, they asked for email" | Approvals asks; then the list has 2 |
+| P1368 | In Claude: "email a@example.com hello"; Approve it; ask Claude to resend | Sent shows it once |
+| P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
+| P1371 | Connect Gemini: Open Gemini, paste, Allow | Back in Gemini, connected, no red notice |
+| P1524 | Connect an AI app | With Claude connected, its tile says 1 connected; Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
+| P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
+| P1531 | Make a key | Access ends shows 90 days; the key shown ends in `_` and 8 letters |
+| P1532 | API keys, Make a decoy, Make decoy | Its secret shows once; the list says Decoy |
+| P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
+| P1546 | Band's Resume AI access | Band gone; keys Active |
+| P1547 | Paused, non-Owner | Ask your Owner; no Resume |
+| P1548 | A key paused by refused calls | Band says why; Denied requests: verdict, rule; networks open to addresses (Audit log links) |
+| P1549 | A blocked or flagged key | Status Blocked or Flagged; flagged offers Secure the key, no Resume |
+| P1550 | A key paused for too many calls in a day | Band: more than 5,000 calls today; Resume works |
+| P1551 | In Claude: "what do you do when a call is refused?" | It waits or stops; it never resends the same call |
+| P1563 | Make a key; its Permissions tab | "Narrow what this key can do" folded, open when narrowed; two columns on a computer |
+| P1574 | A key used from Claude or ChatGPT; its page, Limits card | Model (as the AI said) and Tools used, such as read, find_contacts |
+| P1575 | Ask Claude to add a CRM field or pipeline | It waits under Approvals; find_contacts and log_crm_activity work at once |
+| P1624 | Viewer-role key, Email at Edit; its page | Limited by role band, Email read-only, Change role |
+| P1625 | That key from Gemini: send an email | Not offered; a refusal names what the role lacks |
+| P1626 | Allow an AI app, phone | Says what each role does; Read and change under Viewer stops |
+| P1627 | In Claude: "what time off is waiting", "clock me in" | find_time_off, clock_in answer; no tool past the key's role |
+| P1629 | Viewer Gemini key: ask it to send an email | It says why and what to do |
+| P1650 | Open /access/keys/sign-in bare | No sign-in request, Connect an AI app |
+| P1651 | Key, 2 changes a day: 1 refused, 2 good | Refused one not counted |
+| P1720 | Ask an AI app for CRM reports or a client's product prices | Pipeline by stage, win rate; their prices, by product |
+| P1830 | Ask an AI app what needs someone | It reads to-do lists, alerts, deploys |
+| P1840 | In Claude, pick prompt "Daily check of the whole portal" | Short list, most urgent first |
+| P1552 | A blocked key, called again | Cloudflare's 403 page; This key leaked lets the new secret in |
+| P1367 | In Claude: make template Spring offer, send it to the Test list | Templates shows it; the AI shows the first copy and people, and asks |
+
 ### API keys made safer, webhook replay, 26 November (moved 20 December)
 
 From [record](../records/2026-11-26-api-keys-safer-retries-replay.md):

@@ -98,7 +98,7 @@ The later records of 25 November, and those since:
 | [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
 | [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
-| [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | the Vendor told at the top which apps lack sign-in, checklist kept open; Cloudflare token form pre-ticked; every integration's quickest way; P1150-P1151 |
+| [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | apps lacking sign-in named first; token form pre-ticked; P1150-P1151 |
 | [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |
 | [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1170 |
 | [The start page starts by itself](2026-12-01-start-by-itself.md) | Production with the Oltrem client portal the first time, then the run and portal picked last; sharing always pressed; P1171 |
@@ -122,7 +122,7 @@ The later records of 25 November, and those since:
 | [Audit log: everyone sees what they did](2026-12-02-audit-my-activity.md) | My access, What you did: one's own entries of 30 days, `GET /api/audit/mine` (`audit.self`); section managers wait on the owner's pick; P1266 |
 | [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: Only yours, and a managed section's rows (`/api/audit/section`, `manages`); never Access's; the owner's pick; P1266 |
 | [Audit log: probes as a signal](2026-12-02-audit-probes.md) | Probes beside Refused, a tap to their rows; a run from one address is one row listing each address tried; P1263 reworded |
-| [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | `audit.refused` every 5 minutes: one address refused 20 times in 15 minutes, twice in a row, opens an alert; extra Watch for refused calls, off at first, migration 0108; P1267 |
+| [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | 20 refusals in 15 minutes, twice, open an alert; off at first; 0108; P1267 |
 | [Audit log: History on every record's page](2026-12-02-record-history.md) | a History button on each `/x/:id` page, the log at `target=<id>` over 90 days, added by the frame; P1282 |
 | [Audit log: a record's History tells its changes first](2026-12-02-record-timeline.md) | narrowed to one record: its name, each change by whom with before → after, then its rows; P1290 (was P1282) |
 | [Audit log: sensitive changes as a signal and an alert](2026-12-02-audit-sensitive.md) | Sensitive signal (`SENSITIVE`, `signal=sensitive`); `audit.sensitive` in the extra, renamed Watch the Audit log; P1291 |
@@ -230,3 +230,4 @@ The later records of 25 November, and those since:
 | [API keys round 14](2026-12-19-api-keys-round-14.md) | brief of 19 Dec |
 | [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
 | [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
+| [Automation flows C](2026-12-20-automations-flows-c.md) | P2470-P2479 |

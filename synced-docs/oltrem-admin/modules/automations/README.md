@@ -75,29 +75,30 @@ row switch it off (`pausedReason`). One made before has version 0 and runs its a
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
 match, `runsPerTick` (20) a tick (a row that does not fit waits whole), then the due schedules (next
 time written first). With none on it moves to the log's end and sleeps (`'idle'`, 1 h); switching
-one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `automations_runs` and
-the system's `automations.run` in the audit log; `automations.prune` removes runs past 30 days.
+one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
-| `/automations` | Chips All, On, Off, Failing; each with state, trigger, action, last run; **New automation** |
-| `/automations/new` | **When** and **Then** cards (apps with their logos), then **Details**; **Continue with Slack** when a chat app has no channel |
-| `/automations/:id` | State, trigger, what is missing; **Run now**, **Switch on** or off, **Delete**; **Webhook URL**; the form; the newest 50 runs with **Received data** and **Replay** |
+| `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)** |
+| `/automations/new` | Templates by kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
+| `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Replay**, **Open** or **Switch on** |
+| `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, 50 runs |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /actions`, `GET /automations`, `GET /automations/:id` | `automations.read` | The actions and fields; the automations; one with what it needs and its runs; each with `timeZone` |
-| `GET /automations/:id/flow` | read | The builder's view |
-| `POST /drafts`, `PUT /automations/:id/draft` | edit | A new draft; save it |
+| `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | Actions; automations; one with its runs; `timeZone` |
+| `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
+| `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
+| `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it; a copy |
 | `POST /automations/:id/test` | test.run | A practice run |
-| `POST /automations/:id/publish`, `.../restore/:version` | manage | Publish; restore |
-| `POST /automations` (`name`, `trigger` event, schedule or hook, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/address` | `automations.manage` | Make, change, delete, a new webhook URL |
-| `POST /automations/:id/run`, `POST /automations/:id/runs/:run/replay` | `automations.run` | Run now; replay a call |
+| `.../publish`, `.../restore/:version` | manage | Publish; restore |
+| `POST /automations` (`name`, `trigger`, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/address` | `automations.manage` | Make, change, delete, a new webhook URL |
+| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run` | Run now; replay a call |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
-Parts: search, the privacy search (what other apps sent), Reports' Services section. Audited:
+Parts: search, Home's to-do, privacy search, Reports' Services section. Audited:
 `automations.create`, `.update` (fields, never values), `.delete`, `.run-now`, `.publish`,
 `.restore`, the system's `automations.run`. Health `automations.runs` warns on a failing one.
 
@@ -107,13 +108,11 @@ Parts: search, the privacy search (what other apps sent), Reports' Services sect
 run's sender id and what came in (16 KB, gone with the run). `0192`: drafts, `automations_versions`,
 each run's version and path (`s1:o,s2:b1`).
 
-Block `2700`–`2799`: `KIT-E-2701` an action the portal does not have, `2702` not ready to switch
-on, `2703` the company has `max` (50), `2704` no KEK to seal a webhook URL (503), `2705` draft moved,
-`2706` steps to fix.
+Block `2700`–`2799`: `2701` no such action, `2702` not ready to switch on, `2703` `max` (50) reached,
+`2704` no KEK (503), `2705` draft moved, `2706` steps to fix.
 
-Not built yet: steps that change the company's data (a service identity each); AI steps.
+Not built: steps that change company data; AI steps.
 
 ## Tests
 
-Each file under `test/` opens with what it covers; the client template's screens test makes one
-from the pages.
+Each file under `test/` opens with what it covers.
