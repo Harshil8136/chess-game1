@@ -58,12 +58,12 @@ domains a run and never in a domain's first day (only the MX); the others keep t
 until their next daily check, which keeps the run inside Workers Free's outside-call budget.
 
 **Shown.** Ready to send's "Replies can reach you" (a warning that never stops mail, so Write lists
-it under what is worth a look), Inbox health (its band says Needs attention, never Not ready), the
+it under what is worth a look), Deliverability (its band says Needs attention, never Not ready), the
 Addresses page's checks, and the `email.domains` health warning.
 
 ## The Addresses page
 
-Email settings, Addresses (`/email/senders`, from `@oltrem/email/pages`), opened under the Email
+Email settings, Addresses (`/email/settings/addresses`; the old `/email/senders` answers 301; `sendersPage`, from `@oltrem/email/pages`), opened under the Email
 set's **Settings** tab (`/settings/section/email`, `nav.under`) with Setup and the Mail add-on's
 pages. One path: connect a service, then the portal reads its domains and addresses (by itself
 with no domain yet, or **Sync with provider**). The empty state names the next step; someone who

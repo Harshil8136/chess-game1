@@ -43,7 +43,7 @@ the next provider on a subdomain.
 
 ## The simple provider card
 
-Email settings, Setup (`/email/connect`, `src/connect-page.tsx`) is the setup in one press: the
+Email settings, Setup (`/email/settings/connect`; the old `/email/connect` answers 301; `src/connect-page.tsx`) is the setup in one press: the
 From address, an optional subdomain and name, and the key. `POST /connect` (`email.manage` and
 `providers.manage` at the company; audited `email.connect`) does each step and answers each in
 words (`src/card.ts`):

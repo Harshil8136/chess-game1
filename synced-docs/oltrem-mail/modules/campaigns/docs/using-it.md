@@ -35,7 +35,7 @@ const modules = [iam.module, email.module, withPages(campaigns.module, campaigns
 `createCampaigns` returns the `store` and the module manifest. It stands on IAM and sends through
 the email module, to whose templates the client adds `CAMPAIGN_TEMPLATE`. Each audit row names the
 campaign (`name`). Its pages (`@oltrem/campaigns/pages`) give **Campaigns** in the sidebar's Email
-group, with Mailing lists as its tab.
+group, with Audience as its tab.
 
 ## Who may do what
 

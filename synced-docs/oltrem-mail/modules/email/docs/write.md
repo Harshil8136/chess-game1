@@ -45,15 +45,21 @@ Email is drawn as Gmail draws mail, with core-ui's `MailShell`, `ConversationRow
 `ComposeSheet`. The folders sit on the left with Compose on top (on a phone, chips and a round
 Compose button); the frame draws no tabs row over them.
 
-- **The pane** (`shellPane(api, current)`): the add-on's everyday folders with Sent and Drafts,
-  those marked `group: 'more'` under More, the labels, then the managing pages (Delivery log,
-  Templates, what an add-on keeps `last: true`, **Usage and limits**). Gauges at its foot link to
-  Usage and limits: Email's **Sending** (each provider's tightest allowance as last kept, `GET
-  /usage/brief`) and an add-on's own. Built from `mailFolders`, `addMailFolders`,
+- **The pane**, the one menu (`shellPane(api, current)`), four places: the inbox's boxes with Sent and
+  Drafts and scheduled (`/email?box=…`, Inbox first, then Snoozed, Starred, Sent, Drafts and
+  scheduled, Archive, Spam; the rest under More), the labels, a line, then Campaigns,
+  Deliverability and Email settings. Without the Mail add-on it opens with Sent and Drafts and
+  scheduled and `/email` shows Sent. Gauges at its foot link to Usage and limits: **Sending today**
+  (each provider's tightest allowance as last kept, `GET /usage/brief`) and an add-on's own. The
+  pane's two figures are asked once a page. There is no section tabs row and no tools group. Built from `mailFolders`, `addMailFolders`,
   `addMailFolderCounts` (each count asked once a page; a failure shows none), `addMailPane` and
   `paneExtras`.
-- **Pages beside the folders** (`besideFolders`): templates, mailboxes and the kit's delivery log,
-  which the client wires with `createScreens({ frames: { '/email': emailFrame } })`.
+- **Pages beside the folders** (`besideFolders`): Deliverability, Campaigns' tabs, and the kit's
+  sending log, which the client wires with `createScreens({ frames: { '/email/log': emailFrame } })`.
+- **Routes** (`src/places.ts`): `/email` is the inbox, or Sent without Mail; `/email/t/:id` a
+  conversation (a sent one with `?box=sent`); `/email/write` Compose. The old routes answer 301
+  for one release (`moved`): `/email/inbox`, `/email/sent`, `/email/drafts`, `/email/health`,
+  `/email/usage`, `/email/connect`, `/email/senders`, `/email/templates`, `/email/lists`.
 - **Drafts and Scheduled**: one page, mail rows, Delete or Take back on the ticked rows.
 - **Sent**: cut into days on the company's clock, filtered (all, opened, on the way, problems)
   with counts; an email opens as a conversation with **Forward**, **Send again** and **What became
@@ -63,7 +69,7 @@ Compose button); the frame draws no tabs row over them.
   the do-not-mail list; a temporary bounce is not retried) and a **Send again** button, which only
   opens a new email in Write. Rows and the open email read one state through `deliveryTag` /
   `DeliveryPill`. The open email reads one extra row to name the service.
-- **Usage and limits** (`/email/usage`, `src/usage-page.tsx`), in plain words: each provider's
+- **Usage and limits**, a tab of Deliverability (`/email/deliverability?tab=usage`, `src/usage-page.tsx`), in plain words: each provider's
   emails used and left with when it resets (`GET /usage`), the add-ons' gauges, how the allowance
   is protected, and the Cloudflare plan's measured figures (`GET /api/health/budgets`, for those
   who may read System health), unmeasured ones named in a line.

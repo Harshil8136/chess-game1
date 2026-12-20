@@ -57,7 +57,7 @@ answer must hold for the account to send (Brevo's `relay.enabled`).
 
 The portal does a step itself where it can: with a service connected, a missing From address or an
 unchecked domain carries `read`, and **Check again** reads them from the service (`POST
-/domains/discover`) first. A missing service links to Email settings (`/email/connect`). Write's
+/domains/discover`) first. A missing service links to Email settings (`/email/settings/connect`). Write's
 blocker says either that a send now fails (a key check failed) or that mail waits for a ready
 service. Reasons are plain words (`plainReason`, `plainSaid`): each answer once, no codes, the
 reference last.

@@ -32,13 +32,13 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1197 | Email: Compose a message, then Templates, then Campaigns' lists | Ready to send opens its details; template, sender and list cards keep a plain edge |
+| P1197 | Email: Compose a message, then Campaigns, Designs, Audience | Ready to send opens its details; template, sender and list cards keep a plain edge |
 
 From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1840 | Email, Inbox health | A band on top, each domain's checks with a fix, 7 days of bounces and spam reports |
+| P1840 | Email, Deliverability | A band on top, each domain's checks with a fix, 7 days of bounces and spam reports |
 | P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
 | P1842 | A sent untracked campaign | "opens and clicks not tracked" |
 | P1843 | Campaign start with no business address in Settings | It asks for business details |
@@ -51,11 +51,11 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P1845 | Email, Sent: open an email | Its steps, the reason and What to do |
 | P1846 | Inbox: tap Unread, then a label chip | The list narrows; All brings all back |
 | P1847 | A sent campaign: People | Chips by result; each lists who |
-| P1848 | A list: Add contacts, Check first | The counts, then Add them |
+| P1848 | An Audience list: Add contacts, Check first | The counts, then Add them |
 | P1849 | Email, Sent: open a bounced email | Bounced for good, for now, or blocked |
 | P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, back next day: No answer yet |
 | P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |
-| P1916 | Email, Settings: Continue with Google | Google's sign-in opens |
+| P1916 | Email settings: Continue with Google | Google's sign-in opens |
 | P1917 | Email a person's firstname@ | It reaches them only |
 | P1918 | Email a made-up address | In hello@, no bounce |
 | P1919 | Email a deactivated person | In hello@ |

@@ -120,7 +120,7 @@ puts its SPF (the counter measures live records, not this list):
 
 ## 5. Forwarding, as ImprovMX does it
 
-The Forwarding page (`/email/forwarding`, Email's Settings tab) has two views, **ImprovMX** and
+Forwarding (`/email/settings/forwarding`) has two views, **ImprovMX** and
 **Cloudflare**; it opens on ImprovMX unless Cloudflare already forwards a domain and ImprovMX is
 not connected ([bundle F](../archive/records/2026-11-02-forwarding.md),
 [ImprovMX view](../archive/records/2026-11-12-forwarding-through-improvmx.md)).
@@ -203,7 +203,7 @@ or moving one email to Primary. The owner's tests of 2026-11-12 and 2026-11-15 l
 ([cause](../archive/records/2026-11-12-promotions-tab-cause.md),
 [campaigns as letters](../archive/records/2026-11-15-campaigns-as-letters.md)).
 
-The **Inbox health** page (`/email/health`) answers "will our email land in the inbox?": each domain's
+**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?": each domain's
 stored checks with fixes (section 7's Replies too), 7 days of bounce and complaint rates against
 Gmail's lines, whether every service tracks, and the free Postmaster tools.
 
@@ -221,7 +221,7 @@ no sender can set a reader's filter.
 
 A portal that sends as `hello@example.com` must receive the answers. On 12 December one sent as an
 address its domain's Email Routing had no rule for, and every reply bounced (550 5.1.1). Each sender
-address now has a **Replies** line in its domain's check, Ready to send, Inbox health and Write.
+address now has a **Replies** line in its domain's check, Ready to send, Deliverability and Compose.
 
 - **MX.** No MX, or the null MX (RFC 7505), fails. Another host's MX passes on the MX alone.
 - **Cloudflare's MX:** with the Mail add-on's key the zone is read once: Email Routing on and an

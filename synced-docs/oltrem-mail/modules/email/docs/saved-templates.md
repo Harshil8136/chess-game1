@@ -12,7 +12,7 @@ sources: [modules/email/src/templates.ts, design.ts, sanitize.ts, lists.ts, peop
 
 ## Saved templates
 
-Letters and designs the company builds on Email, Templates (`/email/templates`), kept in D1 (unlike
+Letters and designs the company builds on Email, Designs (Campaigns' Designs tab, `/campaigns?tab=designs`; `/email/templates` answers 301), kept in D1 (unlike
 the typed templates, which are code). A row filters them (all, for Write, for campaigns, with code,
 archived); one opens to Edit, Preview (phone, desktop, dark) and Versions.
 
@@ -41,7 +41,7 @@ archived); one opens to Edit, Preview (phone, desktop, dark) and Versions.
 
 ## Saved lists
 
-The people bulk mail goes to, on Campaigns, Lists (`/email/lists`).
+The people bulk mail goes to, on Campaigns, Audience (`/campaigns?tab=audience`; `/email/lists` answers 301).
 
 | Part | What it does |
 | --- | --- |

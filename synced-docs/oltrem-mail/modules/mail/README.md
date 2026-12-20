@@ -23,3 +23,6 @@ This README is split by section, so each part can be read whole.
 | [capabilities-settings-jobs-health](docs/capabilities-settings-jobs-health.md) | Capabilities, settings, jobs, health, errors |
 | [inbox](docs/inbox.md) | The inbox |
 | [pages](docs/pages.md) | Pages; tables |
+
+The add-on adds Mailboxes and forwarding and Rules and blocking to Email settings through
+`addSettingsSection` (`src/settings-sections.ts`, [how](../email/docs/email-settings.md)).
