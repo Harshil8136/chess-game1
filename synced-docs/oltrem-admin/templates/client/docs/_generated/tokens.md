@@ -8,7 +8,7 @@ source: `tokens.registry.json`
 
 > Written by `oltrem docs` from the files named above; never edited by hand. `oltrem docs --check` in verify refuses a stale copy.
 
-Every credential by name only (R-05); no value is written anywhere. 6 name(s), last reviewed 2026-10-21.
+Every credential by name only (R-05); no value is written anywhere. 7 name(s), last reviewed 2026-10-21.
 
 ## `ACCESS_AUD`
 
@@ -94,6 +94,23 @@ Every credential by name only (R-05); no value is written anywhere. 6 name(s), l
 | Rotation | set it to <new> <old>, POST /api/providers/keys/rewrap, then <new> |
 | Why it exists | Provider credentials are stored encrypted; the wrapping key stays out of the database. |
 | Plan | 8.4 |
+
+## `KEY_PEPPER`
+
+| | |
+|---|---|
+| Status | planned |
+| Provider | none: generated locally by the owner |
+| Account | the client's Worker |
+| Stored in | a Worker secret; optional |
+| Scopes | none: peppers new API key hashes (HMAC); optional |
+| Used by | iam (API key hashes) |
+| Owner | vendor |
+| Created | not yet |
+| Expires | never |
+| Rotation | never once keys use it; roll those keys first |
+| Why it exists | A copied database alone cannot test key guesses. |
+| Plan | 9.1 |
 
 ## `KIT_OPS_TOKEN`
 

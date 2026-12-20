@@ -19,6 +19,10 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | `FILES` | r2 |
 | `JOBS` | workflow |
 | `LIMITS` | ratelimit |
+| `LIMIT_120` | ratelimit |
+| `LIMIT_15` | ratelimit |
+| `LIMIT_6` | ratelimit |
+| `LIMIT_60` | ratelimit |
 | `METRICS` | analytics_engine |
 
 | What | Names |
@@ -29,4 +33,9 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | Vars | `CLIENT_ID`, `ENVIRONMENT`, `PUBLIC_HOST` |
 | Secrets (by name) | `ACCESS_AUD`, `KEK`, `KIT_OPS_TOKEN` |
 
-No exception to the caps.
+| Exception | Reason | Approved |
+|---|---|---|
+| `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
+| `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
+| `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
+| `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |

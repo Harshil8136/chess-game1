@@ -10,15 +10,15 @@ sources: [config/tokens.registry.json]
 
 # Token registry: every credential by name
 
-Every token, key and secret, by name only; no value is ever in the repository. Reuse a row that covers the need, or widen one that is close and say so; only then add one, in the same commit. `pnpm verify` refuses a secret name without a row.
+Every token, key and secret, by name only; no value is ever in the repository. Reuse or widen a row before adding one (R-05); `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 4 active, 25 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 4 active, 26 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
 planned; Cloudflare, the client's Cloudflare Access application. Source: plan section 6.
 
-- May do: none: `worker` when Access stands on the Worker, else a hostname application's audience tag, kept as a secret so it never appears in a file
+- May do: none: `worker` when Access stands on the Worker, else a hostname application's audience tag, a secret, so never in a file
 - Used by: the identity core package, when it verifies the Access token on each request
 - Stored in: a Worker secret (wrangler secret put)
 - Rotation: none; it changes only if the Access application is recreated
@@ -66,10 +66,10 @@ planned; Cloudflare, the client's own Cloudflare account. Source: plan section 1
 
 ## CLOUDFLARE_API_TOKEN
 
-planned; Cloudflare, the client's own Cloudflare account; one token per client, made by hand in that account's dashboard. Source: plan section 9.2 and 14.1.
+planned; Cloudflare, the client's own Cloudflare account; one token per client. Source: plan section 9.2 and 14.1.
 
-- May do: Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit
-- Used by: as CLOUDFLARE_ACCOUNT_ID
+- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Account Secrets Store, Queues: Edit
+- Used by: the client repository's deploy workflow (oltrem release on main, wrangler-action on a branch) and operations menu (oltrem operate, from main)
 - Stored in: as CLOUDFLARE_ACCOUNT_ID
 - Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
 - Why: GitHub Actions runs the gate and the deploy in that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
@@ -122,7 +122,7 @@ planned; GitHub, the vendor's GitHub account; one classic personal access token 
 - Used by: a developer machine, or an AI tool's cloud environment, that installs the kit packages outside GitHub Actions
 - Stored in: that machine's npm configuration, or that environment's own secret store; never a repository or a workflow
 - Rotation: make a new classic token with the one scope, replace it on the machine, delete the old one
-- Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading. The doctor (phase 1) warns thirty days before expiry.
+- Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading. The doctor warns 30 days before expiry.
 
 ## GITHUB_TOKEN
 
@@ -136,21 +136,21 @@ provided; GitHub, the repository's own GitHub Actions run; expires at the end of
 
 ## GOOGLE_CLIENT_ID
 
-planned; Google, the Vendor's Google Cloud OAuth client (a Web application). Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
+planned; Google, the Vendor's Google Cloud OAuth client (a Web application). Source: as DISCORD_CLIENT_ID.
 
 - May do: none: the app's public id; it asks for https://www.googleapis.com/auth/drive.file only
-- Used by: the connect relay (packages/relay)
-- Stored in: a Worker secret of the relay
-- Rotation: when the app is made again
-- Why: Google exchanges the sign-in code for a one-time token (the portal makes the sheet with it) only with the client's id and secret.
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: as DISCORD_CLIENT_ID
+- Why: Google exchanges the sign-in code for a one-time token only with the client's id and secret.
 
 ## GOOGLE_CLIENT_SECRET
 
-planned; as GOOGLE_CLIENT_ID. Source: as GOOGLE_CLIENT_ID.
+planned; as GOOGLE_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 
 - May do: exchanges a sign-in code for what https://www.googleapis.com/auth/drive.file gives, for this app only
-- Used by: as GOOGLE_CLIENT_ID
-- Stored in: as GOOGLE_CLIENT_ID
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
 - Rotation: make a new secret in Google's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
 - Why: as GOOGLE_CLIENT_ID
 
@@ -164,13 +164,23 @@ planned; none: generated locally, the client's Worker. Source: plan section 8.4.
 - Rotation: set it to <new> <old>, POST /api/providers/keys/rewrap, then <new>
 - Why: Provider credentials are stored encrypted; the wrapping key stays out of the database.
 
+## KEY_PEPPER
+
+planned; as KEK. Source: plan section 9.1.
+
+- May do: none: peppers new API key hashes (HMAC); optional
+- Used by: iam (API key hashes)
+- Stored in: a Worker secret; optional
+- Rotation: never once keys use it; roll those keys first
+- Why: A copied database alone cannot test key guesses.
+
 ## KIT_OPS_TOKEN
 
-planned; Cloudflare, the client's own account; account-owned, not a person's. Source: plan section 9.3.
+planned; Cloudflare, the client's own account; account-owned, not a person's. Source: as BACKUP_PUBLIC_KEY.
 
 - May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account)
 - Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
-- Stored in: a Worker secret (wrangler secret put)
+- Stored in: as ACCESS_AUD
 - Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
 - Why: The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.
 
@@ -221,7 +231,7 @@ planned; as OLTREM_FLEET_INSTALL_TOKEN. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 - May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Queues, Account Secrets Store: Edit; Account Settings: Read; Zone: Workers Routes: Edit; User: Memberships, User Details: Read
 - Used by: oltrem fleet: releases
 - Stored in: as OLTREM_FLEET_INSTALL_TOKEN
-- Rotation: a new token, replace the secret; yearly
+- Rotation: as OLTREM_FLEET_INSTALL_TOKEN
 - Why: Updates run code from main: no token or Access rights.
 
 ## PERSONAL_PAT
@@ -236,27 +246,27 @@ active; GitHub, the vendor's GitHub account; the token that publishes the docs m
 
 ## RELAY_PORTALS
 
-planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Cloudflare account. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
+planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Cloudflare account. Source: as DISCORD_CLIENT_ID.
 
 - May do: none: the portals the relay may return to; per Access team, oidc:<team>:<sha256 of its secret> and note:<team>:<host> for its notes
-- Used by: the connect relay (packages/relay)
+- Used by: as DISCORD_CLIENT_ID
 - Stored in: a relay Worker secret, set by the fleet
 - Rotation: the fleet sets it again; no other step
 - Why: The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
 
 ## RELAY_SEAL_KEY
 
-planned; as RELAY_PORTALS. Source: as RELAY_PORTALS.
+planned; as RELAY_PORTALS. Source: as DISCORD_CLIENT_ID.
 
 - May do: none: the relay's P-256 key pair; answers are sealed with it, its public half at /key
-- Used by: as RELAY_PORTALS
+- Used by: as DISCORD_CLIENT_ID
 - Stored in: a relay Worker secret, piped from the script so it never shows
 - Rotation: run the script again; sign-ins under way fail and the person presses again
 - Why: A trip's state is visible in addresses; without this key anyone who read it could answer it.
 
 ## RELAY_SIGNIN_KEY
 
-active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. Source: archive/records/2026-12-10-google-sign-in-bridge.md.
+active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. Source: as GITHUB_CLIENT_ID.
 
 - May do: none: signs Sign in with Google id_tokens
 - Used by: the relay's src/oidc.ts
@@ -266,31 +276,31 @@ active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. So
 
 ## SESSION_KEY
 
-planned; none: generated locally, the client's Worker. Source: plan section 9.1.
+planned; as KEK. Source: as KEY_PEPPER.
 
 - May do: none: a random key that signs session cookies
 - Used by: the identity core package
-- Stored in: a Worker secret (wrangler secret put)
+- Stored in: as ACCESS_AUD
 - Rotation: generate a new value and set it; sessions signed with the old one end
 - Why: Sessions must be signed, and the key must live nowhere but the Worker.
 
 ## SLACK_CLIENT_ID
 
-planned; Slack, the Vendor's Slack app, distributed to any workspace. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
+planned; Slack, the Vendor's Slack app, distributed to any workspace. Source: as DISCORD_CLIENT_ID.
 
 - May do: none: the app's public id; it asks for incoming-webhook only
-- Used by: the connect relay (packages/relay)
-- Stored in: a Worker secret of the relay
-- Rotation: when the app is made again
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: as DISCORD_CLIENT_ID
 - Why: Slack exchanges the sign-in code for the channel's webhook address only with the app's id and secret, which no portal should hold.
 
 ## SLACK_CLIENT_SECRET
 
-planned; as SLACK_CLIENT_ID. Source: as SLACK_CLIENT_ID.
+planned; as SLACK_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 
 - May do: exchanges a sign-in code for what incoming-webhook gives, for this app only
-- Used by: as SLACK_CLIENT_ID
-- Stored in: as SLACK_CLIENT_ID
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
 - Rotation: make a new secret in Slack's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
 - Why: as SLACK_CLIENT_ID
 
@@ -299,9 +309,9 @@ planned; as SLACK_CLIENT_ID. Source: as SLACK_CLIENT_ID.
 planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth Apps). Source: archive/records/2026-11-22-supabase-one-click.md.
 
 - May do: none: the app's public id; the app is registered with projects:read and secrets:read only
-- Used by: as SLACK_CLIENT_ID
-- Stored in: as SLACK_CLIENT_ID
-- Rotation: when the app is made again
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
+- Rotation: as DISCORD_CLIENT_ID
 - Why: Supabase gives a one-time Management API token (to read the picked project's key) only for the app's id and secret.
 
 ## SUPABASE_CLIENT_SECRET
@@ -309,7 +319,7 @@ planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth
 planned; as SUPABASE_CLIENT_ID. Source: as SUPABASE_CLIENT_ID.
 
 - May do: exchanges a sign-in code for what projects:read and secrets:read give, for this app only
-- Used by: as SLACK_CLIENT_ID
-- Stored in: as SLACK_CLIENT_ID
+- Used by: as DISCORD_CLIENT_ID
+- Stored in: as DISCORD_CLIENT_ID
 - Rotation: a new secret in the Supabase app, set on the relay; yearly or if exposed
 - Why: as SUPABASE_CLIENT_ID

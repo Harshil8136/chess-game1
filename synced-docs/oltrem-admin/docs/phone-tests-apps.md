@@ -60,18 +60,12 @@ From [record](../archive/records/2026-12-02-ai-apps-sign-in.md):
 | P1364 | Connect an AI app, Le Chat; follow it | Allow page, chat.mistral.ai |
 | P1366 | In Claude: "make a list Test with a@example.com and b@example.com, they asked for email" | Approvals asks; then the list has 2 |
 | P1368 | In Claude: "email a@example.com hello"; Approve it; ask Claude to resend | Sent shows it once |
-| P1369 | API keys, Claude's key, Limits | Recipients per email 200; Emails 5 a day, 0 sent today |
 | P1370 | Change limits, Email sends 1 a day; in Claude send two emails, approving each | The second is refused: today's sends are used |
 | P1371 | Connect Gemini: Open Gemini, paste, Allow | Back in Gemini, connected, no red notice |
 | P1524 | Connect an AI app | With Claude connected, its tile says 1 connected; Microsoft Copilot, Make, Power BI and Excel tiles, each with its steps |
 | P1525 | Gemini's window: Make a key for Gemini | Make a key opens, Gemini picked |
 | P1531 | Make a key | Access ends shows 90 days; the key shown ends in `_` and 8 letters |
 | P1532 | API keys, Make a decoy, Make decoy | Its secret shows once; the list says Decoy |
-| P1533 | A key, Permissions: tick Pause if used from a new country, Save | Overview, Safeguards: Pauses in a new country |
-| P1534 | A key, This key leaked, Secure it | A new secret shows once; Status Paused; the old secret is refused |
-| P1535 | A key, Permissions, Limits | Each label says per what; the choices are numbers |
-| P1536 | API keys with keys | Keys beside the Connect an AI app list (under on a phone) |
-| P1537 | Make a key: pick Your program | The tick sits right, clear of the name; step numbers centred on their titles |
 | P1545 | API keys, Pause AI access | Striped band on top; keys say AI paused |
 | P1546 | Band's Resume AI access | Band gone; keys Active |
 | P1547 | Paused, non-Owner | Ask your Owner; no Resume |
@@ -106,7 +100,6 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1299 | Stripe signature check; a Stripe test event | Runs; unsigned refused |
 | P1300 | Show data; Replay; New webhook URL | Wraps; a second run; old URL 404 |
 | P1423 | Connect Gemini with a second Google account, Allow | Allow says you have a sign-in; list shows Gemini and Gemini 2 |
-| P1424 | API keys list | One row of chips (Active, Paused, Never used, Open to AI and more) with counts; each filters |
 | P1425 | Key: tick Require approval for every change; its AI app adds a task | Waits under Approvals; Approve adds it |
 | P1426 | Ask an AI app to change an invoice, quote or expense, or give a CRM deal to someone else or move it to Won | Each waits under Approvals, even with Read and change; other changes to the deal go through |
 | P1427 | Records read 100 a day; ask the AI to list many customers | After about 100 records it says today's records are read |

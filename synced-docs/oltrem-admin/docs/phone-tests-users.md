@@ -176,29 +176,24 @@ From [record](../archive/records/2026-12-02-one-look-per-job.md):
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
 | P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same rows |
 
-### API keys remade, 2 December
+### API keys redesign, round 14, 19 December
 
-From [record](../archive/records/2026-12-02-api-keys-remade.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1178 | API keys, only the Owner role; computer then phone | "Make a role for keys first"; Make a Viewer role; buttons in one row; At a glance beside, then under |
-| P1182 | Make one: a section at Edit, 50 a day | Shown once; five tabs |
-| P1184 | Permissions: change a level | Save and Discard appear; saved level on Overview |
-| P1185 | Pause, call with it, Resume | Amber dot; refused; works again |
-| P1186 | Pause all, Resume all | All Paused, then Works; in History |
-
-### API keys for AI apps, 2 December
-
-From [record](../archive/records/2026-12-02-api-keys-for-ai-apps.md):
+From [record](../archive/records/2026-12-19-api-keys-round-14.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1231 | Make a key for Cursor, or for Claude with no name | Add to Cursor, its logo; Claude: named Claude |
-| P1233 | Its History | From AI apps, Refused, Changes |
-| P1234 | Claude: add a note (Edit) | Added; History says Claude |
-| P1235 | A key's Overview | A row a level; Connected app |
-| P1236 | Set all shown to Manage; find tas, None | All Manage, Tasks None |
+| P2436 | API keys, computer then phone | Status chips with counts; each key: app mark, status, what it reaches, calls, ends, grade |
+| P2437 | Tick two keys | A bar: Pause, Resume, Set end day |
+| P2438 | New key: Your own program, Next | Three steps; only the role's sections; "So far" card fills |
+| P2439 | Create key | The key once, Copy, a cURL call; never shown again |
+| P2440 | A key's Overview | What it can do, Today against its limits, Health grade, last 24 hours |
+| P2441 | Access: set one section to View | Saved; In plain words changes |
+| P2442 | Safety and limits: Strict | Switches change; preset says Strict |
+| P2443 | Requests, then 7 days | Calls, refusals and slow calls; Live; a row opens its detail |
+| P2444 | History | Visits by day; settings changes named |
+| P2445 | Rotate, 1 day | New key once; the old works a day; "End it now" |
+| P2446 | Report a leak | New secret, key paused, AI sign-ins end |
+| P2447 | Setup tab | Steps for its app, the key masked |
 
 ### Users and access, the whole section, 3 December
 

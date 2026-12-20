@@ -35,7 +35,6 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 |---|---|---|
 | P1190 | A role, then Roles | Permissions, Assigned to, JSON tabs; counts "12 of 76" |
 | P1191 | Settings: edit a field, Discard | Save bar with Discard and Save changes; Discard restores and hides it |
-| P1192 | API keys, a key's Permissions: change a level | The save bar shows only after the change |
 | P1193 | Audit log, Tasks, Reports on a phone | Find box, one row of chips, rest behind Filters; a filter on keeps Filters open, stays in the link |
 | P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
 | P1195 | Home, Settings, Files, Data | Every group one plain card; a meter only for amounts |
@@ -96,10 +95,7 @@ From [record](../archive/records/2026-12-04-api-keys-page.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1363 | API keys | Five coloured counts on top; keys full width; Connect an AI app under them |
-| P1374 | API keys, Connect an AI app, computer and phone | Computer: steps side by side, joined by a line; phone: stacked |
 | P1375 | Allow an AI app (a sign-in from Claude) | One centred column: logo, question, warning, who asks, Cancel, Allow |
-| P1378 | API keys, an AI app's key, phone | Logo before the name; Status, Last used, Role, no tiles; 4 buttons 2x2; revoked: band + Delete key |
 | P1379 | Approvals, Apps, Jobs, Invoices | Standard words: Pending, Healthy, Succeeded, Overdue, Unpaid |
 | P1381 | Automations, Jobs, Status, Approvals | One word per state: Enabled, Healthy, Failing, Pending |
 | P1430 | Any page on a computer, a picture as the icon | Logo first in the sidebar, no white box; fold button right of the name |

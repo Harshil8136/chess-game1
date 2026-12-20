@@ -79,9 +79,9 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
 
 - **What a key is.** A service account (kind `service`) given its role by the grant rules
   (`forKey`; else `KIT-E-2018`): never more than its maker may give, **never Owner**. `okey_` shows
-  once; only its SHA-256 is kept. No device, sign-in row or alert; last use at most hourly; 20 a
+  once; only its SHA-256 is kept (an HMAC, `h2:`, with `KEY_PEPPER`). No device, sign-in row or alert; last use at most hourly; 20 a
   company (`KEYS_MAX`).
-- **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (`KEY_PACES`; slower
+- **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (1 to 120, `KEY_RANGES`; slower
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`; a new key starts at its role, levels under "Narrow what this key can do"), note, pause
   (one key, or `POST /keys/pause` for all the actor could give), a daily change cap (`KEY_DAY_CAPS`),
@@ -118,10 +118,12 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
 - **Key Shield**: keys end `_<crc32>` (`keyCheck`, refused before lookup). A new
   country (`KEY_PLACES`) is `iam.key-new-place`, or `iam.key-place-paused` with `placeLock`; a
   `decoy` call is `iam.key-decoy-used`; `/leaked` rolls, ends sign-ins, pauses. Alerts wake
-  `iam.tidy` (`keys.alerts` emails once). `HOSTED_NETWORKS`: a hosted AI app's calls
+  `iam.tidy` (`keys.alerts` emails once), as do `guard.warn80` (80 % of a cap), `guard.jump`
+  (today over three times yesterday, `key-counts.ts`) and `guard.net` (a new network). `HOSTED_NETWORKS`: a hosted AI app's calls
   and token rows note `host`, or are Flagged `changed: 'network'` from another network.
 - **Managing.** Rotate (`/roll`) shows a new secret once and keeps the old for `overlapHours`
-  (`KEY_OVERLAPS`); Change access grants the new role before ending the old; both and Change limits
+  (`KEY_OVERLAPS`, 24 unless asked; `/stop-old` ends it now); a key making a key never gives more
+  than it holds (`key-clamp.ts`). Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
   the list. Revoke, rotate and delete end its AI sign-ins.
   `GET /keys/:id?activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows.
