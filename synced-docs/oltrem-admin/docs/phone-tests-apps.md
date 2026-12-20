@@ -11,40 +11,7 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 > **In plain words.** Phone tests still owed on Admin, Integrations, Apps. A passed or failed
 > line moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-11-27 (chat alert, analytics apps and their sign-in): [the archived list](../archive/phone-tests/phone-tests-apps.md).
-
-### API keys made safer, webhook replay, 26 November
-
-From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P998 | Developer, a webhook, Rotate secret, 1 day | New secret once; old one signs until tomorrow |
-| P999 | A webhook off after failures | Resend missed events: it is on, ten go every five minutes |
-
-### Vendor checkup of every connection, 26 November
-
-From [record](../archive/records/2026-11-26-vendor-checkup.md):
-
-| # | Open | You should see |
-|---|---|---|
-
-From [record](../archive/records/2026-11-26-relay-linked-by-fleet.md):
-
-| # | Open | You should see |
-|---|---|---|
-
-From [record](../archive/records/2026-11-26-posthog-projects-by-scope.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1009 | Apps, PostHog, Continue with PostHog; pick a project, allow | Back on Connect, project picked, saved; a reload clears a failure |
-
-From [record](../archive/records/2026-11-26-posthog-week-long-sign-in.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1010 | The same, allow | "Pick your PostHog project"; Connect saves it. A failure: an Audit log row naming the step |
+Owed from before 2026-12-02 (chat alert, analytics apps, API keys and the checkup): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
 ### AI apps sign in without a key, 2 December
 
@@ -121,3 +88,19 @@ From [record](../archive/records/2026-12-03-automations-hub.md):
 | P1911 | Tasks, Calendar; Next month | Tasks on their due days; a list by day on a phone |
 | P1912 | A task: add and tick a step; a weekly task, mark done | Steps count; next one a week on |
 | P1915 | Settings, Support mailboxes: add an inbox address; mail it; open the case | A new case with the thread; a reply is its first answer |
+
+### Automations as a flow of steps, 20 December
+
+From [record](../archive/records/2026-12-20-automations-flows-b.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2460 | Automations, New, Start blank | The builder: a When card and an Add step |
+| P2461 | Add step, Send an email; fill To | The card shows the address; "Saved" after a moment |
+| P2462 | Add an If; drag a step into Yes | Two branches; on a phone one at a time with tabs |
+| P2463 | Practice run | Steps tick in turn; "Nothing was sent" |
+| P2464 | A step, If this step fails, Run other steps | A red "If it fails" frame under it to add steps in |
+| P2465 | Publish; then change a step | Live, then Live · draft open; Earlier versions has Restore |
+| P2466 | Runs tab | Each run's steps in words; Practice runs tagged |
+| P2467 | An automation switched off after failures | A warning band saying why |
+

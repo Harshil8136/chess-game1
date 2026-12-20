@@ -129,7 +129,7 @@ The later records of 25 November, and those since:
 | [Audit log: people by their initials, the day in view on a phone](2026-12-02-audit-rows-look.md) | `Avatar` for a person's row, icons for the rest; sticky day under the phone bar; P1292 |
 | [Audit log: one log table, in a developer console's style](2026-12-02-audit-log-table.md) | one hairline card, day bands, rows of time, status code and dot, initials, sentence; grey done bars; P1293 |
 | [Every list in a developer console's look](2026-12-02-console-lists.md) | `Table`: grey head, `mono`; All jobs one list |
-| [Automations: an integration hub](2026-12-03-automations-hub.md) | signed webhook URL in, chat and app actions out, builder, Replay; P1297–P1300 |
+| [Automations: an integration hub](2026-12-03-automations-hub.md) | webhooks, apps; P1297–P1300 |
 | [Lists by the keyboard, exact times](2026-12-03-keyboard-lists.md) | J, K, Enter, X, ? sheet; time tooltips; P1301–P1302 |
 | [Invoices paid by card through Stripe](2026-12-03-card-payments.md) | `payments` kind; Pay by card; signed hook; P1303–P1305 |
 | [Two-way Google Calendar](2026-12-03-google-calendar.md) | sign in; a portal calendar kept in step; busy blocks bookings; P1306–P1308 |
@@ -229,3 +229,4 @@ The later records of 25 November, and those since:
 | [Customers pages and panel](2026-12-19-customers-and-record-panel.md) | brief of 19 Dec |
 | [API keys round 14](2026-12-19-api-keys-round-14.md) | brief of 19 Dec |
 | [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
+| [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
