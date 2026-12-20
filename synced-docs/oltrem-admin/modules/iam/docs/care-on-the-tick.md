@@ -111,7 +111,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
   `daily`; `aiMoney` (money shown to AI apps), `hideApi` (direct calls hidden too). A key
-  tightens guards, never loosens them. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
+  tightens guards, never loosens them; gives at least its own `STRICT`. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
   Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` (`iam.tidy`)
   pauses sign-ins idle `KEY_SIGN_IN_IDLE_DAYS` (`iam.key-idle-paused`), warns 14 days before an
   end, and emails `daily` keys' makers.
