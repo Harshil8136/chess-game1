@@ -98,7 +98,7 @@ The later records of 25 November, and those since:
 | [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
 | [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
 | [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
-| [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | apps lacking sign-in named first; token form pre-ticked; P1150-P1151 |
+| [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | which apps lack sign-in, told at the top; P1150-P1151 |
 | [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |
 | [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1170 |
 | [The start page starts by itself](2026-12-01-start-by-itself.md) | Production with the Oltrem client portal the first time, then the run and portal picked last; sharing always pressed; P1171 |
@@ -231,3 +231,4 @@ The later records of 25 November, and those since:
 | [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
 | [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
 | [Automation flows C](2026-12-20-automations-flows-c.md) | P2470-P2479 |
+| [AI foundations (round 16 A)](2026-12-20-ai-foundations.md) | AI_DB, plane 41 |

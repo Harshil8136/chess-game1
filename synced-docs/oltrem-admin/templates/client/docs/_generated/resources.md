@@ -13,6 +13,8 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 
 | Binding | Kind |
 |---|---|
+| `AI` | ai |
+| `AI_DB` | d1 |
 | `CACHE` | kv |
 | `DB` | d1 |
 | `EVENTS` | queue |
@@ -35,6 +37,7 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 
 | Exception | Reason | Approved |
 |---|---|---|
+| `d1` | Owner's round 16 AI build: AI's own database (AI_DB) | 2026-12-20 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |

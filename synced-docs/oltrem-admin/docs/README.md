@@ -82,7 +82,7 @@ sign-in). The logo CDN has its own repository, oltrem-cdn.
 [manufacturing](../modules/manufacturing/README.md), [shipping](../modules/shipping/README.md), [receiving](../modules/receiving/README.md), [crm](../modules/crm/README.md),
 [customers](../modules/customers/README.md), [automations](../modules/automations/README.md),
 [analytics](../modules/analytics/README.md), [connect](../modules/connect/README.md); Admin
-[data](../modules/data/README.md), [server](../modules/server/README.md); Messages [providers](../modules/providers/README.md) and Oltrem
+[data](../modules/data/README.md), [server](../modules/server/README.md), [ai](../modules/ai/README.md); Messages [providers](../modules/providers/README.md) and Oltrem
 Mail's [email, campaigns and mail](../vendor/mail/README.md) (a packed copy); Developer
 [developer](../modules/developer/README.md).
 

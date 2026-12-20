@@ -11,7 +11,7 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; arch
 > **In plain words.** Phone tests still owed on the Users and access pages. A passed or failed line
 > moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests-users.md).
+Owed from before 2026-11-26: [the archived list](../archive/phone-tests/phone-tests-users.md).
 
 ## Owed
 
@@ -22,57 +22,7 @@ From [record](../archive/records/2026-12-01-someone-leaves.md):
 | P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
 | P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
 
-From [record](../archive/records/2026-11-25-api-keys-management.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P660 | Run the How to use curl line | JSON back; Calls lists it a minute later |
-| P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up |
-| P663 | Change access to another role | Details shows it; History lists each step |
-| P664 | Revoke, then Delete | Then only Delete; the key leaves the list, the Audit log keeps both |
-| P665 | Open an old key account link from Users | Says it is an API key, links its page |
-
-From [record](../archive/records/2026-11-25-api-key-pages-made-over.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P667 | API keys, How to use: tap another part's chip, open a POST route | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL; one part's routes at a time, with its Body fields and a cURL call |
-| P679 | Integrations, Developer: the chips; then API keys, How to use | The API keys chip opens the keys; API reference links to How to use and API keys |
-
-From [record](../archive/records/2026-11-25-api-reference-and-openapi.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P795 | How to use, OpenAPI file; then a key's | The JSON file downloads |
-| P796 | Home, as an Owner, a key ending within 7 days or unused 90 | Needs you names the key and opens it |
-
 Older rows (20 to 25 November): [archive](../archive/phone-tests/phone-tests-users.md).
-
-### Email settings, Compose and the role editor, 22 November
-
-From [record](../archive/records/2026-11-22-email-settings-compose-role-editor.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P418 | The arrow beside Send; then More | Schedule send with a day and time; More opens Save draft and Save as template. Bold, italic and list buttons sit under the message |
-
-From [record](../archive/records/2026-11-23-locked-layout-user-page-policy-editor.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's JSON link |
-| P458 | JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
-| P459 | Look, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
-
-From [record](../archive/records/2026-11-24-access-pages-review.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P505 | Users, Roles, a role, Assigned to | Its name as title; Assigned to, then Rank with Move up, Move down |
-| P506 | Users, Groups with no groups | One empty state, No groups yet, saying what a group is for |
-| P507 | As the Vendor: an Owner, Permissions, phone | One line "N of M permissions ... all but the Vendor's"; no blue box |
-| P508 | The same page, a module with the Owner's own | Only what can be saved: From roles and Deny; Save refuses nothing |
-| P509 | As an Owner (not the Vendor): another Owner, Permissions | Rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
 
 From [screens](../packages/screens/README.md):
 
@@ -80,12 +30,6 @@ From [screens](../packages/screens/README.md):
 |---|---|---|
 | P549 | Users and access, Settings (then System, Settings) | Options in a card, then settings in a card headed Settings (System: one card per part, Alerts, Status, Backups), Set up under them |
 | P574 | System, Audit log: pick Refused, on a phone and on a computer | No Name these filters field above the list; Filters shows 1; open it: Save view among the filters, which asks the name in a dialog |
-
-From [record](../archive/records/2026-11-24-one-line-toolbar-and-colour.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters one line; Filters: When, Who, Result (Refused amber, Failed red), Section; computer adds Export |
 
 From [record](../archive/records/2026-11-25-one-title-no-wrap-lighter-dark.md):
 
@@ -131,12 +75,6 @@ From the dialogs skill:
 | P791 | In that question press Keep editing; tap outside again, press Discard | Keep editing returns to the field; Discard closes the dialog, and reopening it shows it empty |
 | P792 | Open the same dialog, type nothing, tap outside; then type and press Cancel | Both close at once: only a tap outside or Escape after typing asks |
 | P793 | Tasks, New task: type a few words in Notes | A count like "12 / 4000" follows each letter; with a keyboard, Ctrl+Enter saves like the main button |
-
-From [record](../archive/records/2026-11-20-codebase-review.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P653 | Sign in as someone who may give access but lacks a permission a lower role carries; Users, Invite | That lower role is not offered; roles whose every permission they hold are |
 
 From [record](../archive/records/2026-11-25-solid-sidebar-and-page-menus.md):
 

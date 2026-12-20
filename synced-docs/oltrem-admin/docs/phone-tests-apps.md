@@ -13,6 +13,17 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
+### AI foundations, 20 December
+
+From [record](../archive/records/2026-12-20-ai-foundations.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2480 | Integrations, Browse | An AI group: Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI |
+| P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
+| P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
+| P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
+
 ### Automations as an integration hub, 3 December
 
 From [record](../archive/records/2026-12-03-automations-hub.md):

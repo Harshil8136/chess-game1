@@ -9,7 +9,7 @@ sources: [docs/phone-tests-users.md, which held these lines until 2026-12-03]
 # Phone tests owed: Users and access: owed before 2026-11-26
 
 > **In plain words.** The phone tests of changes made before 2026-11-26, moved here from
-> [the living list](../../docs/phone-tests-users.md) on 2026-12-03 and 2026-12-11 to give the documents room. They still run
+> [the living list](../../docs/phone-tests-users.md) on 2026-12-03, 2026-12-11 and 2026-12-20 to give the documents room. They still run
 > the same way; a line that passes or fails is noted in the living list.
 
 ## Owed
@@ -85,3 +85,65 @@ From [record](../records/2026-11-11-users-pages.md):
 | P135 | A user, Sessions: End one sign-in, then Sign out everywhere | Each asks first; the browser is signed out; Sign-in history lists their sign-ins with the browser in words |
 | P134 | A user's page: give another role with Access ends 1 day; then Change it to another role | The row says "until" tomorrow; the change dialog offers Keep first; the grid of modules shows their level in colour |
 | P133 | Users, Invite people: pick a role card, leave No end date, send | Each card says what the role does and how many have it; the invitation is made; its row says the role |
+
+From [record](../records/2026-11-25-api-keys-management.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P660 | Run the How to use curl line | JSON back; Calls lists it a minute later |
+| P662 | Rotate, keep the old secret 1 hour | The new key shown once; calls work with both until the hour is up |
+| P663 | Change access to another role | Details shows it; History lists each step |
+| P664 | Revoke, then Delete | Then only Delete; the key leaves the list, the Audit log keeps both |
+| P665 | Open an old key account link from Users | Says it is an API key, links its page |
+
+From [record](../records/2026-11-25-api-key-pages-made-over.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P667 | API keys, How to use: tap another part's chip, open a POST route | Four chips; cURL, JavaScript, Python with Copy; an endpoint opens its cURL; one part's routes at a time, with its Body fields and a cURL call |
+| P679 | Integrations, Developer: the chips; then API keys, How to use | The API keys chip opens the keys; API reference links to How to use and API keys |
+
+From [record](../records/2026-11-25-api-reference-and-openapi.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P795 | How to use, OpenAPI file; then a key's | The JSON file downloads |
+| P796 | Home, as an Owner, a key ending within 7 days or unused 90 | Needs you names the key and opens it |
+
+### Email settings, Compose and the role editor, 22 November
+
+From [record](../records/2026-11-22-email-settings-compose-role-editor.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P418 | The arrow beside Send; then More | Schedule send with a day and time; More opens Save draft and Save as template. Bold, italic and list buttons sit under the message |
+
+From [record](../records/2026-11-23-locked-layout-user-page-policy-editor.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P457 | The same user, Permissions, JSON | Their policy with Format, Copy, Download; each role's JSON link |
+| P458 | JSON: delete a comma | "Not valid JSON at line N, column N"; a valid edit shows what Save adds and ends |
+| P459 | Look, Name and icon, type a name and a Line | The sidebar, phone bar and tab preview change as you type |
+
+From [record](../records/2026-11-24-access-pages-review.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P505 | Users, Roles, a role, Assigned to | Its name as title; Assigned to, then Rank with Move up, Move down |
+| P506 | Users, Groups with no groups | One empty state, No groups yet, saying what a group is for |
+| P507 | As the Vendor: an Owner, Permissions, phone | One line "N of M permissions ... all but the Vendor's"; no blue box |
+| P508 | The same page, a module with the Owner's own | Only what can be saved: From roles and Deny; Save refuses nothing |
+| P509 | As an Owner (not the Vendor): another Owner, Permissions | Rows offer From roles and Allow only; the line says only the Vendor or another Owner can deny one |
+
+From [record](../records/2026-11-24-one-line-toolbar-and-colour.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P562 | System, Audit log: Filters on a phone; then on a computer | Search and Filters one line; Filters: When, Who, Result (Refused amber, Failed red), Section; computer adds Export |
+
+From [record](../records/2026-11-20-codebase-review.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P653 | Sign in as someone who may give access but lacks a permission a lower role carries; Users, Invite | That lower role is not offered; roles whose every permission they hold are |

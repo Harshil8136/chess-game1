@@ -69,7 +69,7 @@ Every credential by name only (R-05); no value is written anywhere. 7 name(s), l
 | Provider | Cloudflare |
 | Account | the client's own Cloudflare account; one token per client, made by hand in that account's dashboard |
 | Stored in | a GitHub repository secret in the client repository |
-| Scopes | Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit |
+| Scopes | Account, Workers Scripts: Edit; Account, D1: Edit; Account, Workers KV Storage: Edit; Account, Workers R2 Storage: Edit; Account, Account Secrets Store: Edit; Account, Queues: Edit; Account, AI Gateway: Edit (AI's own gateway, made at deploy; without it the portal uses the default gateway) |
 | Used by | the client repository's deploy workflow: oltrem release on main, wrangler-action on a branch; the client repository's operations menu: oltrem operate, from main |
 | Owner | vendor |
 | Created | not yet |

@@ -74,6 +74,12 @@ unless asked for the SQLite tool's format. The run reads `sqlite_master` first; 
 The key is the run's start, `backups/d1/2026-10-21T03-00-00Z.sql.age`, never overwritten, with the
 run id, bookmark and format as metadata. No error carries the token or the signed address.
 
+The AI module's own database (`AI_DB`, round 16) is copied in the same run, with the same key and
+encryption, as a second file under `backups/d1-ai/` (the same name, its own export and its own
+database id; `ai` option of `createBackup`). It is never mixed into the main file, and a restore
+or drill puts it back in its own database. A portal without it, or one whose `ai_meter` table is not
+migrated yet, is skipped with no error, and the run's `verified` line says so.
+
 ## The files
 
 A file is copied as it is (already in the bucket) to `backups/files/<key>~<etag>`, so a changed file

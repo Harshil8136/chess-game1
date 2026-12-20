@@ -11,7 +11,7 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 > **In plain words.** The phone tests owed on backups and the System pages (status, jobs, alerts,
 > the Audit log). [Phone tests owed](phone-tests.md) says how to run them.
 
-Before 19 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
+Before 19 November, and 25 and 26 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
 November: [the second](../archive/phone-tests/phone-tests-system-2.md).
 The CRM's: [their list](phone-tests-crm.md).
 
@@ -79,47 +79,11 @@ From [record](../archive/records/2026-12-04-fleet-installs-new-clients.md):
 | P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
 | P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |
 
-From [record](../archive/records/2026-11-25-alerts-page-remade.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P810 | Admin, System, Alerts, on a phone | One search, a Show row and a Kind row that scroll sideways, a line on who is emailed; each alert one row |
-| P813 | Alerts: add a note, Save note | The row says Has a note; opened, it shows your note, your name and the time |
-| P814 | Alerts: Mute emails, 7 days | The row says Emails muted; opened, Muted until a week from now; Unmute emails turns it back |
-| P816 | Sign in from another browser, then Alerts | The access alert opens and the person gets the email; no new "Check what you entered" alert |
-| P819 | Computer: the sidebar, then « and » | Portal name, its line and your address in full; folds to icons and back |
-| P1601 | Audit log, 90 days, scroll to the end; When: 30 days | Older entries load on their own, one day heading each; a column a day; tap one: that day only |
-| P821 | Search with nothing typed (sidebar, folded icon or phone bar) | A pop-up, not a page: the box, then Opened last (or Go to), rows with an icon |
-| P822 | Type set in the pop-up | Pages first, then what the portal finds, each with an icon; tap one and the pop-up closes on that page |
-| P823 | Press Ctrl K, then Esc; open it again and tap outside it | It opens and closes both ways; the page under it never changed |
-| P1301 | Computer, Automations: J, J, Enter; ? | Row 2 marked, opens; keys sheet |
-| P1302 | Users, a session's "5 min ago": hover or tap | The exact time |
-| P824 | Open an old link to /search | It lands on Home |
-| P825 | Files: search a folder for a word that is elsewhere, tap Search all of Files | The pop-up opens with the word already typed |
-| P841 | Alerts: a row | Severity · kind, title, state and owner; time in your zone |
-| P842 | Open an alert | Observed activity, Recommended response, one band of facts; Technical details folded |
-| P843 | A new-place sign-in alert | Steps if it was them and if not, with Users and Sign-in history links |
-| P844 | Resolve as Other, no words; then with words | Refused; then "Other: your words" |
-| P845 | Add a note, then Remove note | Shown with your name and time; then gone |
-| P846 | Tick two alerts | A foot bar: Selected: 2, assign, resolve, Clear selection |
-| P847 | Mute emails 1 day; then Unmute | Muted until (date) with Unmute; then the 1, 7, 30 days track |
-| P848 | A table in Data; Home | One back link (‹ Data) above the title; figures read label then number |
-| P849 | Computer: point at the bell | Tooltip Notifications, with the unread count |
-| P850 | Alerts: look at the tick boxes | Each box is clear of the row's coloured edge |
-| P851 | A sign-in alert on a computer | Fits one screen |
-
 From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P852 | Alerts on a phone: open an alert, then its mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
-
-From [record](../archive/records/2026-11-25-audit-log-days-and-words.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P781 | Sign in from a browser you have not used before, then open the Audit log | Your sign-in row says New browser in amber |
-| P782 | Audit log, search for "approval" or "invoice" | Every row reads as a sentence; no row shows a dotted code like invoices.pay |
 
 From [record](../archive/records/2026-11-25-audit-log-for-investigations.md):
 

@@ -92,11 +92,11 @@ It refuses:
 | `durable_object` | 2 | `durable_object_class` | 2 |
 | `send_email` (Mail's `EMAIL`, [`oltrem mail`](oltrem-mail.md#oltrem-mail)) | 1 | `analytics_engine` (System status's request figures) | 1 |
 | `cron` | 1 | `var` | 3 |
-| `secret` (`secrets.required`) | 12 | | |
+| `secret` (`secrets.required`) | 12 | `ai` (Workers AI, `@oltrem/ai`) | 1 |
 
 **Exceptions.** Each row lifts one kind's cap by one and needs the kind, a reason and the date of
 the owner's yes; a row missing either stops the check:
-`{ "kind": "r2", "reason": "a public asset host", "approved": "2026-10-20" }`.
+`{ "kind": "r2", "reason": "a public asset host", "approved": "2026-10-20" }`. The client template carries one: a second `d1`, AI's own database `AI_DB` (2026-12-20).
 
 Output: a line of counts, a line per problem on stderr, the rule. Exit `0` agrees, `1` a problem,
 `3` could not run (a missing or unparsable file, an invalid manifest).
@@ -114,10 +114,12 @@ one number, a kit number of `5000` or more, and a client file below `5000` or no
 
 ## `oltrem migrations apply [dir]`
 
-Runs the migrations on the account before the deploy, so they are live before the code. The one
-D1 database is found by `database_name` (no id in the repository); on the first deploy it is made
-with `wrangler d1 create`. Then `wrangler d1 migrations apply <binding> --remote`, with
+Runs the migrations on the account before the deploy, so they are live before the code. The main
+D1 database, then AI's (`AI_DB`, its own `migrations-ai/`), each found by `database_name` (no id in
+the repository); on the first deploy each is made with `wrangler d1 create`, after a check that
+the account has room (a free account holds 10). A failure on AI's database is a warning: the
+portal deploys and AI says "Setting up". A third D1 database is refused. Then `wrangler d1 migrations apply <binding> --remote`, with
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the workflow, or a signed-in wrangler
 through `npm run deploy`. `wrangler deploy` makes the other resources from their names. Exit `0`
-applied, `1` create or apply failed (wrangler's message above), `3` no `wrangler.jsonc` or not
-exactly one D1 database.
+applied, `1` create or apply failed (wrangler's message above), `3` no `wrangler.jsonc` or not one or
+two D1 databases.

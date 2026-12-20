@@ -68,7 +68,7 @@ planned; Cloudflare, the client's own Cloudflare account. Source: plan section 1
 
 planned; Cloudflare, the client's own Cloudflare account; one token per client. Source: plan section 9.2 and 14.1.
 
-- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Account Secrets Store, Queues: Edit
+- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Account Secrets Store, Queues, AI Gateway: Edit
 - Used by: the client repository's deploy workflow (oltrem release on main, wrangler-action on a branch) and operations menu (oltrem operate, from main)
 - Stored in: as CLOUDFLARE_ACCOUNT_ID
 - Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
@@ -228,7 +228,7 @@ planned; as OLTREM_FLEET_INSTALL_TOKEN. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
 planned; as OLTREM_FLEET_INSTALL_TOKEN. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
-- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Queues, Account Secrets Store: Edit; Account Settings: Read; Zone: Workers Routes: Edit; User: Memberships, User Details: Read
+- May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Queues, Account Secrets Store, AI Gateway: Edit; Account Settings: Read; Zone: Workers Routes: Edit; User: Memberships, User Details: Read
 - Used by: oltrem fleet: releases
 - Stored in: as OLTREM_FLEET_INSTALL_TOKEN
 - Rotation: as OLTREM_FLEET_INSTALL_TOKEN

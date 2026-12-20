@@ -19,6 +19,7 @@ sources: [modules/providers/src/definition.ts, definitions/, registry.ts]
 | `data` | `src/definitions/data.ts` | 5, read by [`@oltrem/data`](../../data/README.md) in their `data` block's dialect: Turso (`libsql`), Neon (`neon`), Supabase (`postgrest`), Airtable (`airtable`), Upstash Redis (`upstash-redis`) |
 | `analytics` | `src/definitions/analytics.ts` | 8, read by [`@oltrem/connect`](../../connect/README.md) for `web-report`: PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Google Search Console (sign-in only, no key), Matomo, Fathom |
 | `storage` | `src/definitions/storage.ts` | 7, S3 with `sigv4` for [`@oltrem/files`](../../files/README.md): Amazon S3, Cloudflare R2 elsewhere, Backblaze B2, Wasabi, DigitalOcean Spaces, Supabase Storage, any S3 service |
+| `ai` | `src/definitions/ai.ts` | 9, for [`@oltrem/ai`](../../ai/README.md): Anthropic, OpenAI (optional organization and project), Google Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI on another Cloudflare account (its account id). The check lists one model (OpenRouter reads its key); a probe may send fixed `headers` (Anthropic's version). A key spends nothing until its month limit is set in `ai.limits` |
 | `payments` | `src/definitions/payments.ts` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) card payments: one restricted key; the webhook's secret and id are filled by the portal, never typed |
 
 Each definition is written from the provider's public reference; nothing is guessed. A
