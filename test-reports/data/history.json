@@ -1,5 +1,15 @@
 [
   {
+    "run": "20261220T073622Z-25a324",
+    "startedAt": "2026-12-20T07:36:33.678Z",
+    "verdict": "warn",
+    "seconds": 10683,
+    "repos": [
+      "oltrem-admin"
+    ],
+    "path": "runs/2026-12-20/20261220T073622Z-25a324.md"
+  },
+  {
     "run": "20261220T043254Z-02b23f",
     "startedAt": "2026-12-20T04:33:04.914Z",
     "verdict": "warn",
