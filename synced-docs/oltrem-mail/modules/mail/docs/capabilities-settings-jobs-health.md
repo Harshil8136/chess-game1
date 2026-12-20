@@ -42,7 +42,7 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | --- | --- |
 | `mail.cloudflare` | Warn while a set-up route is not ready, with its line |
 | `mail.forwarding` | Warn for a domain or live alias with a problem (a refused rule, a forward that failed); a link not pressed yet is not one |
-| `mail.inbox` | Fail without the bucket; warn while Mail is off with mailboxes, for a mailbox's problem, a forwarding link unpressed a day on, or past `DB_WARN_BYTES` (250 MB) of rows or `BUCKET_WARN_BYTES` (8 GB) of copies. Two rows read: the running totals, and rows counted only once the highest message number could pass the line |
+| `mail.inbox` | Fail without the bucket, or past `DB_STOP_BYTES` (450 MB) or `BUCKET_STOP_BYTES` (9.5 GB), where arriving mail is refused (alert `mail.inbox.full`, one look per isolate each ten minutes); warn while Mail is off with mailboxes, for a mailbox's problem, a forwarding link unpressed a day on, or past `DB_WARN_BYTES` (250 MB) of rows or `BUCKET_WARN_BYTES` (8 GB) of copies. Two rows read: the running totals, and rows counted only once the highest message number could pass the line |
 
 ## Errors
 

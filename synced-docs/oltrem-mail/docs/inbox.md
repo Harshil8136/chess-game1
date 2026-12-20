@@ -48,7 +48,9 @@ once a client has mailboxes.
 Bodies stay out of D1: a free database stops at 500 MB and the inbox shares the portal's one. At
 30 KB of HTML and 50 messages a day, bodies would pass 500 MB within a year and stop every write
 in the portal. Retention (`mail.inbox.keep_days`) and the health check (past 250 MB of rows or
-8 GB of copies) keep both inside the free plan.
+8 GB of copies) keep both inside the free plan; past 450 MB of rows or 9.5 GB of copies new mail
+is refused ("Mailbox full") with a critical alert, and nothing kept is deleted (the owner's choice,
+2026-12-20).
 
 ## 3. Reading a message
 
