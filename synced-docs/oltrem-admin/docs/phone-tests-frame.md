@@ -24,10 +24,10 @@ From [record](../archive/records/2026-11-28-needs-you-watcher.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1080 | Home with an alert open nobody took | One row per alert, worst first, with a button; Assign to me takes it |
-| P1081 | Integrations: paste a wrong key on a connection and press Check | One email "<name> stopped working"; Home row has Check again |
-| P1082 | Paste the right key back, then press Check again on Home | The row leaves; Alerts shows it resolved |
-| P1083 | Home when backups are two days late | A row with Back up now; it starts a copy, and the row leaves once done |
+| P1080 | Home, an alert nobody took | A row per alert, worst first; Assign to me takes it |
+| P1081 | A connection: wrong key, press Check | One email "<name> stopped working"; Home row has Check again |
+| P1082 | Right key back, Check again on Home | The row leaves; Alerts shows it resolved |
+| P1083 | Backups two days late | Back up now starts a copy; the row leaves once done |
 
 From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
@@ -35,8 +35,8 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 |---|---|---|
 | P1190 | A role, then Roles | Permissions, Assigned to, JSON tabs; counts "12 of 76" |
 | P1191 | Settings: edit a field, Discard | Save bar with Discard and Save changes; Discard restores and hides it |
-| P1193 | Audit log, Tasks, Reports on a phone | Find box, one row of chips, rest behind Filters; a filter on keeps Filters open, stays in the link |
-| P1194 | Scheduled jobs, Data, Customers | Every state a dot and a word; every count a plain number; no badges or bubbles |
+| P1193 | Audit log, Tasks, Reports | Find box, one chip row, rest in Filters; a filter on keeps Filters open and the link |
+| P1194 | Scheduled jobs, Data, Customers | Each state a dot and a word; counts plain numbers; no badges |
 | P1195 | Home, Settings, Files, Data | Every group one plain card; a meter only for amounts |
 | P1196 | Apps and Data on a phone | Each row shows its section's icon or the service's logo, no letter squares |
 
@@ -45,7 +45,7 @@ From [record](../archive/records/2026-12-03-shared-integration-code.md):
 | # | Open | You should see |
 |---|---|---|
 | P1340 | Customers, Data, Files, Invoices: a link in a notice | Bold, brand colour, underlined |
-| P1341 | Records and Forms: open a designer, add a Choice field, move it up, remove it | Same as before; each said in a notice |
+| P1341 | A form designer: add a Choice field, move it up, remove it | Each said in a notice |
 
 From [record](../archive/records/2026-12-03-section-design-passes.md):
 
@@ -104,7 +104,7 @@ From [record](../archive/records/2026-12-05-free-plan-resource-cut.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1420 | Jobs, a job of a part switched off (Invoices' reminders) | Next run a day ahead, not overdue; switched on: runs within 2 min |
+| P1420 | Jobs, a job of a part off (invoice reminders) | Next run a day ahead; on again: runs in 2 min |
 | P1421 | Home, then Reports | Deploy card and Reports as before; "counted to" at most 15 min old |
 
 From [record](../archive/records/2026-12-05-apps-page-makeover.md):
@@ -134,7 +134,7 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 | P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
 | P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
 | P1863 | Receiving, Add an item; Create list | A narrow card, fields two to a row, dropdown picks |
-| P1864 | A room, Public booking page: title, Mon to Fri 09:00-17:00, you as host, Take bookings, Save | "Taking bookings" and the link |
+| P1864 | A room's booking page: title, Mon-Fri 9-5, you as host, Take bookings, Save | "Taking bookings" and the link |
 | P1865 | Another phone: the link, pick a time, name, email | Times by day; "You are booked"; an email with a cancel link |
 | P1866 | The room's day; CRM, Contacts | The guest on the booking; a contact with a task due then |
 | P1867 | The link again; cancel link, Cancel; book again, staff cancel it | Time gone, then free; guest mailed |
@@ -203,3 +203,6 @@ From the sidebar and menu round (2026-12-19):
 | P2434 | Appearance: pick Dark sidebar, Rail | Page and preview change; Save, Cancel bar |
 | P2435 | Integrations, then Appearance | Phone bar says Appearance |
 | P2448 | Appearance, Menu | Real icons; pages open; sidebar preview |
+| P2449 | Integrations as a reader | Browse: no Connect, "Ask your administrator" |
+| P2450 | Offline, change a sidebar choice | "Not saved" note; sent with the next change |
+| P2451 | A member without Settings read | No Settings row |
