@@ -49,6 +49,8 @@ added; the audit row is `email.replies-fix` (system actor `email`). A fix that c
 the fail and raises the alert `email.replies.<address>` (critical, through the `alerts` option, the
 same shape as the campaigns' `alerts`), again after a day at most (`alertedAt` on the line) and
 resolved once replies arrive or the address is removed.
+Only the daily job, **Check again** and an added address fix: `checkNow(env, tenant, domain, false)`,
+which Ready to send calls while a page is read, only reads (2026-12-20), so a GET adds no rule.
 
 **When.** The daily domain check, **Check again**, and when an address is added (`add`, `addOwn`:
 `SenderView.replies` comes back with it). The job reads Cloudflare for `REPLY_READS_PER_RUN` (2)
