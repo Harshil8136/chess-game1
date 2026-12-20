@@ -1,6 +1,6 @@
 # @oltrem/campaigns
 
-Bulk email: a message written in the portal, sent to a list read from a CSV file, in chunks within a
+Bulk email: a message written in the portal, sent to a saved list, in chunks within a
 daily limit the email provider's plan allows. Every message carries the one-click unsubscribe Gmail
 and Yahoo ask bulk senders for (RFC 8058), and the addresses that unsubscribe, complain or bounce
 are kept on the company's do-not-mail list (the email module's) and never sent a
@@ -8,7 +8,7 @@ campaign again. A campaign sits at a place of the company, and the roles held th
 read it, write it and send it, as for every other capability. It goes out from one of the email
 module's sender addresses, on a domain that passes its check.
 
-A campaign is a saved template or plain text, sent to a CSV file or a saved list by an engine that
+A campaign is a saved template or plain text, sent to a saved list by an engine that
 loses nothing in silence: every five minutes it hands each due campaign's next people to the email
 module's bulk pipe, within the Cloudflare plan, the day's limit and the campaign's pace. An answer
 that never came is resent under the same key or left to a person; three refusals in a row, or spam
@@ -37,3 +37,12 @@ today's pace against the daily limit; it names when the limit runs out, says so 
 has gone out to tell a pace, and says the rest waits for midnight UTC once the limit is reached.
 `?limits=bars|cards|status` shows one; Keep this view stores it in a cookie for a year in that
 browser (no database row, no KV write).
+
+**Consent and the gate (2026-12-20).** A campaign's people come only from a saved list; a pasted or
+uploaded CSV inside a campaign is closed. Only people whose consent record allows marketing on the
+send date get it (`email_consent`, the email module's), checked again before each send; the rest
+are skipped as "no consent for marketing". The footer is locked: the business name, mailing address
+and a contact from the portal's `quotes.business_details` setting, then the optional
+`campaigns.footer` line (why they get it), then the unsubscribe link. `gate.ts` is the pure
+compliance check that Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
+carries the link and a `mailto:` form beside it (the sender's own address, subject "unsubscribe").

@@ -18,7 +18,8 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | Capability | `mail.manage` | Set them up; on the Owner floor (Routing changes where a domain's mail goes) |
 | Capability | `mail.inbox.read` | Read the mailboxes at the person's places, change a conversation's state |
 | Capability | `mail.inbox.reply` | Answer from a mailbox's address |
-| Capability | `mail.inbox.manage` | Mailboxes, rules, blocked senders (class admin) |
+| Capability | `mail.inbox.manage` | Mailboxes, rules, blocked senders, and unsubscribing from a sender for the team (class admin) |
+| Capability | `mail.labels.manage` | Make and rename the team's labels (class operate, 2026-12-20) |
 | Setting | `mail.cloudflare_first` | Paid mode only: customers' transactional mail through Cloudflare first; off |
 | Setting | `mail.inbox.keep_days` | Remove older mail and its copy; 0 (default) keeps all; the Owner's |
 | Setting | `mail.inbox.spam_score` | File mail scoring at least this as spam; 0 (default) files none |

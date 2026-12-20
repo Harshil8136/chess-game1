@@ -193,7 +193,7 @@ how that reader treated the sender before. The portal keeps marketing signs off 
 | A link whose words show one site and go to another | Write says it on its own: filters read it as phishing |
 | Complaints | A campaign pauses itself above 0.1% spam reports, Gmail's target (it blocks above 0.3%) |
 | Postmaster data | Bulk mail carries `Feedback-ID: <campaign>:bulk:oltrem`: Postmaster Tools shows spam rate per campaign |
-| A footer without a postal address | A campaign waits for a street or postal code in its footer (CAN-SPAM, CASL) |
+| Business info without a mailing address | A campaign waits for name, address, a contact (CASL) |
 
 The client's own part: everyday mail through a provider that does not track (Resend, Postmark,
 Mailgun); campaigns from their own subdomain (`news.example.com`); everyday mail written as a

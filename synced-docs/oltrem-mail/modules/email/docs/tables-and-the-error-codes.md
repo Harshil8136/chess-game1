@@ -23,6 +23,8 @@ sources: [modules/email/migrations, modules/email/src/errors.ts]
 | `0053` | Each sender's `signature` |
 | `0054` | Templates' `uses`, `style`, `used_count`, `used_at`; Write's `template_id`, `template_version`, `fields`, `format` |
 | `1000` | `email_messages.pinned_route` |
+| `1031` | `email_daily` (a row for each company, UTC day and instance: sent, clean, problems, failed, delivered, bounced_hard, bounced_soft, blocked, complained, opened, clicked, unsubscribed), kept by three triggers on `email_messages` and filled for the last 30 days; `email_list_left_at` |
+| `1029` | `email_consent` (one row per person: basis, method, source, proof, given, ends, topics, withdrawn) and `email_consent_log`; filled from the list members, `import`; each later import records it too (asked gives express, customers a purchase), never reviving a withdrawal or lowering a consent |
 | `1003` | `email_list_left` (who left which list, the message, when); `email_domains.bulk_since`, the warm-up's start |
 | `1006` | `email_mail_servers` (per domain, no tenant: has a server, why not, when); `email_lists.unreachable` |
 | `1009` | `email_kind_senders` (a kind and its sender; no row, the main address) |
@@ -50,6 +52,6 @@ Forgetting an address removes its marks; deleting a list removes the list's.
 | `KIT-E-1509` | `CHANGED_SINCE` | 409 | a template was saved again after the version the change was made to |
 | `KIT-E-1510` | `BAD_LIST` | 422 | a list's file has no column of email addresses or no one to mail, is over 1 MB, or would make the list longer than 50,000 |
 | `KIT-E-1511` | `TOO_LATE` | 409 | Undo or Take back after the queue handed the email over, or for one not waiting to be sent |
-| `KIT-E-1512` | `FILE_REFUSED` | 422 | a file of a kind an email may not carry, empty, or past ten files or 10 MB together; or no email service here can send files |
+| `KIT-E-1512` | `FILE_REFUSED` | 422 | a file of a kind an email may not carry, whose first bytes are not what its name says, empty, or past ten files or 10 MB together; or no email service here can send files |
 | `KIT-E-1513` | `KEY_REFUSED` | 422 | the provider answered 401 or 403 to the key Connect was given: nothing was set up or changed |
 | `KIT-E-1514` | `BAD_TYPED` | 422 | typed or pasted addresses: none can be mailed, none was typed, over 1 MB, or the list would grow past 50,000 |

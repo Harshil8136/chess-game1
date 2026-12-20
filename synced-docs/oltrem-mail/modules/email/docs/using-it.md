@@ -60,6 +60,8 @@ All on the system layer, an Owner's to change.
 | `email.from_address` | empty | The address messages come from. Empty: the company's everyday sender (Email settings, Addresses); with neither, a message fails as `from: there is no address to send from yet` |
 | `email.from_name` | empty | The name they come from; the client's name while empty |
 | `email.undo_seconds` | 10 | How long a sent email waits so Undo can take it back, 5 to 30 (the `undoSeconds` option) |
+| `email.hourly_limit` | 60 | The people (To, Cc, Bcc) one person may write to in an hour from Write, 1 to 500 (the `hourlyLimit` option); past it `KIT-E-0429` names the limit. Counted from the person's queued and sent `email_written` rows; campaigns are not counted |
+| `email.keep_months` | 13 | Months a sent email keeps its recipients' addresses, 3 to 120 (the `keepMonths` option); then `email.anonymise` hashes them (the `hashKey` option) |
 
 ## Templates
 
@@ -112,3 +114,13 @@ Sent; the inbox replies through it with a `thread` (refused with `later`).
 Write and the design check say, on their own line like dead links, when a picture has no
 description (`alt`): people whose mail app blocks pictures see nothing where it is. A 1-pixel
 picture is not counted. Nothing stops the send.
+
+## What it costs the database (phase 3, 2026-12-20)
+
+An email to several people reads its sender, routes and journal rows once, not once for each copy
+(fifty people: 355 statements down to 208, the outbox's four a copy being the rest). An instance
+opened for a send or a campaign slice is kept in the isolate for a minute by its id and
+`updated_at` (`opened.ts`), memory only. The Health, Usage and chart figures come from `email_daily`
+(migration 1031). `email.files` reads one row to learn whether any file or link is due, and does
+nothing else when none is.
+

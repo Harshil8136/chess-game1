@@ -23,14 +23,14 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | Route | Capability | What it does |
 | --- | --- | --- |
 | `GET /messages?status=` | `email.read` | The newest 50 messages: to whom, through which instance, what became of each |
-| `GET /stats` | `email.read` | The last 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures |
+| `GET /stats` | `email.read` | The last 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way) |
 | `GET /home` | `email.read` | The Home card: the last 24 hours sent, waiting and failed, through `email_messages_created` (migration `1018`) |
 | `GET /report?days=&to=` | `email.read` | The Reports page's Email tab: sent and failed against the period before, a line a day; delivered, opened, bounced and refused once reports came in; each integration's messages; the most soft-bounced addresses (`email_softbounces`) |
 | `GET /primary` | `email.self` | Who the portal's own mail comes from: `{ name, from, addresses, domains }`, at most 50, for the Notifications page's Gmail filter and contact card |
 | `POST /primary/test` | `email.self` | A plain untracked test from the main address (`email.primary-test`), keyed by person and minute (`duplicate: true`) |
 | `GET /usage/brief` | `email.read` | The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit |
-| `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month |
-| `GET /health` | `email.read` | Inbox health (2026-12-11), the page `/email/health`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 days of `email_messages` in one query, the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
+| `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month, from `email_daily` |
+| `GET /health` | `email.read` | Inbox health (2026-12-11), the page `/email/health`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 UTC days from `email_daily` (about 7 rows for each service, not every message), the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
 | `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam (2026-12-11): `{ signs, dead, masked, noAlt, advice }` (`noAlt`: pictures with no description, HTML only); reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
 | `GET /ready` | `email.read` | [Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer |
 | `POST /ready/check` | `email.manage` | Each service asked with its key, the From domain checked, then the readiness |

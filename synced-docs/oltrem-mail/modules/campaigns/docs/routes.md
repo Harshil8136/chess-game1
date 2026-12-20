@@ -18,11 +18,10 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | --- | --- | --- |
 | `GET /places` | `campaigns.write` | Where the person may start one |
 | `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list; one with counts, today, preview, what is missing, `files`, `withoutFile`; its people 100 a page (`more` says if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
-| `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/list` (CSV body), `POST :id/test` | `campaigns.write` | A draft, its fields and sender (`campaigns.send` once sending), deleting, its file, a test |
+| `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/test` | `campaigns.write` | A draft, its fields and sender (`campaigns.send` once sending), deleting, its file, a test |
 | `POST :id/files?name=&mode=` (`everyone` or `each`), `DELETE :id/files/:fileId` | `campaigns.write` | A draft's files |
-| `POST :id/list/add` (CSV, or `typed=1&confirm=1`), `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
+| `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
-| `GET :id/sample?blank=`, `GET /template` | `campaigns.read` | The sample CSV; `campaign-list-template.csv` |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, and opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
@@ -88,5 +87,7 @@ All an Owner's.
 | `campaigns.chunk_size` | 25 every five minutes (1 to 1,000), capped by the plan's run |
 | `campaigns.max_recipients` | 2,000 (1 to 50,000) |
 | `campaigns.approval_over` | 1,000 (0 for none) |
-| `campaigns.footer` | Empty: who sends, why, a postal address; needed to start |
+| `campaigns.footer` | Empty: one optional line under the business details, why they get it. The details come from `quotes.business_details` and are needed to start |
 | `campaigns.warmup` | On |
+
+The CSV routes (`POST :id/list`, `POST :id/list/add`, `GET :id/sample`, `GET /template`) were removed on 2026-12-20: people reach a campaign through a saved list, whose import records the consent reason. `GET :id` also answers `gate` (the compliance items) and `audience` (`willGet`, `noConsent`; null on a long list, counted again at the start).

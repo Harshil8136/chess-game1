@@ -19,7 +19,7 @@ From [screens README](../packages/screens/README.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P184 | Compose a To, subject and line, wait three seconds, tap Drafts | Saving, then Saved; the address ends in `?draft=`; it is in Drafts. Add a word, Back: kept. Send: one email goes, the draft is gone |
+| P184 | Write a To, subject and line, wait 20 s, tap Drafts | Saved; it is in Drafts. Add a word, Back: kept. Send: it goes, the draft is gone |
 
 ### Colours for everyone, 22 November
 
@@ -32,16 +32,16 @@ From [record](../archive/records/2026-12-02-one-look-everywhere.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1197 | Email: Compose a message, then Templates, then Campaigns' lists | Ready to send opens its details as before; the template form, sender and list cards keep a plain card edge |
+| P1197 | Email: Compose a message, then Templates, then Campaigns' lists | Ready to send opens its details; template, sender and list cards keep a plain edge |
 
 From [record](../archive/records/2026-12-11-inbox-placement-and-health.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1840 | Email, Inbox health | A band at the top, each domain's checks with a fix, 7 days of bounces and spam reports |
+| P1840 | Email, Inbox health | A band on top, each domain's checks with a fix, 7 days of bounces and spam reports |
 | P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
 | P1842 | A sent untracked campaign | "opens and clicks not tracked" |
-| P1843 | Campaign footer without a number, then start | It asks for a postal address |
+| P1843 | Campaign start with no business address in Settings | It asks for business details |
 | P1844 | Compose: link words show one site, go to another | Send asks once |
 
 From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
@@ -50,10 +50,10 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 |---|---|---|
 | P1845 | Email, Sent: open an email | Its steps, the reason and What to do |
 | P1846 | Inbox: tap Unread, then a label chip | The list narrows; All brings all back |
-| P1847 | A sent campaign: People | Chips by result (Delivered, Bounced...); each lists who |
+| P1847 | A sent campaign: People | Chips by result; each lists who |
 | P1848 | A list: Add contacts, Check first | The counts, then Add them |
-| P1849 | Email, Sent: open a bounced email | Whether it bounced for good, for now, or was blocked |
-| P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, it is back next day: No answer yet |
+| P1849 | Email, Sent: open a bounced email | Bounced for good, for now, or blocked |
+| P1850 | Inbox: reply, Remind me if no reply, 1 day | Unanswered, back next day: No answer yet |
 | P1851 | Email, Write: calendar menu, Add an invite | invite.ics is attached to the draft |
 | P1916 | Email, Settings: Continue with Google | Google's sign-in opens |
 | P1917 | Email a person's firstname@ | It reaches them only |

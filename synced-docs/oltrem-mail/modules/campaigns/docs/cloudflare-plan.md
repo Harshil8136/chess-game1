@@ -29,7 +29,7 @@ one press (M-4):
 
 | Button | What it does |
 | --- | --- |
-| **Only “the list's name”** | From a saved list: a mark in `email_list_left`; skipped and not added again from that list |
+| **Only “the list's name”** | From a saved list: a mark in `email_list_left`; skipped and not added again from that list. A run looks for people who left only when the newest mark is not older than the last run (one index read) |
 | **All campaigns** (main) | Do-not-mail as `unsubscribed`, bulk only; what a mail app's one-click `POST` (RFC 8058) does |
 | **Every email** | `unsubscribed` for every message; never narrowed later |
 

@@ -41,3 +41,4 @@ Never KV (M-3).
 | `1022` | Drops the unread `mail_messages_age` index |
 | `1027` | Mailboxes' `owner`, `goes_to`, `copy_to`, `probe`, `probed_at`, `alerted`; `mail_cloudflare.repaired_at` |
 | `1028` | Mailboxes' `delivery` (where a person's mail goes) and `personal` (their own address) |
+| `1030` | Speed: threads' `box` (generated), `snippet`, `who`, `files` and the index on mailbox, box and time (replacing the list index); mailboxes' `messages`; senders' `threads`; the unread index with the mailbox; the sender index on messages dropped |

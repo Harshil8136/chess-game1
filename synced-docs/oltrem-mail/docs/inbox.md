@@ -66,24 +66,36 @@ is refused ("Mailbox full") with a critical alert, and nothing kept is deleted (
 
 ## 4. The reading frame
 
-- **Sandbox:** `allow-popups allow-popups-to-escape-sandbox allow-same-origin`, so the portal can
-  read the frame's height. Never `allow-scripts` (with same-origin a message could lift its own
-  sandbox; a test fails the build), `allow-forms` or `allow-top-navigation`.
+- **Sandbox:** `allow-popups allow-popups-to-escape-sandbox allow-scripts`, and never
+  `allow-same-origin` (2026-12-20): the frame is an origin of its own, so nothing in it reaches the
+  portal, its cookies or its pages. The one script it runs is ours, a small height handler the
+  reader adds after DOMPurify; the frame's policy allows it by its SHA-256 and nothing else
+  (`script-src 'sha256-...'`), and DOMPurify strips every script a message carries. Never
+  `allow-forms` or `allow-top-navigation`; a test fails the build.
 - **Its own policy in `srcdoc`:** `default-src 'none'; style-src 'unsafe-inline'; img-src data:
-  blob:; font-src data:; media-src 'none'; form-action 'none'; frame-ancestors 'self'`, with
-  `https: http:` added to `img-src` only after **Show images**. Browsers ignore `frame-ancestors`
+  blob:; font-src data:; media-src 'none'; form-action 'none'; frame-ancestors 'self'`, with the
+  portal's picture proxy added to `img-src` only after **Show images**. Browsers ignore `frame-ancestors`
   in a meta tag; the portal's own header sends it.
 - **Links never move the frame:** `<base target="_blank">` is injected and the message's own base
   removed; DOMPurify sets `target="_blank" rel="noopener noreferrer"` on every `<a>`, SVG `<a>` and
   `<area>`, and strips `<form>` and every control. `<meta name="referrer" content="no-referrer">`
   hides the portal's address from senders.
-- **Images:** remote ones are blocked by the policy and by DOMPurify moving their addresses aside;
-  Show images brings back only those on another site (a relative or portal address would be fetched
-  with the reader's cookies). Inline `cid:` pictures show from the parsed message, flat types only
-  (PNG, JPEG, GIF, WebP, AVIF, BMP): an SVG opened from the portal's address would run as the portal.
-- **Height:** a `ResizeObserver` sizes the frame, one scrollbar on a phone; images and tables get
-  `max-width: 100%`.
-- **Trust:** SPF, DKIM and DMARC only from Cloudflare's own header; a link whose words show one
+- **Images:** remote ones are blocked by the policy and by DOMPurify moving their addresses aside.
+  **Show images** asks the portal to sign the https ones (`POST /api/mail/inbox/images`, at most
+  40), and the reader points each at `/hooks/mail/img?u=...&s=...`. That hook fetches an address
+  only when its HMAC matches (no open proxy; the key is the portal's own Cloudflare key under a
+  context word, so nothing new is stored), only over https on a named host and the usual port, up
+  to three redirects each held to the same rules, a PNG, JPEG, GIF, WebP or AVIF of at most 5 MB,
+  kept a day in the Cache API (no database, no KV). `http:` pictures never load. A picture
+  declared two pixels wide or high or less is a tracking pixel and is dropped, never proxied.
+  Inline `cid:` pictures show from the parsed message, flat types only (PNG, JPEG, GIF, WebP,
+  AVIF, BMP): an SVG opened from the portal's address would run as the portal.
+- **Height:** the frame's handler posts its height to the page, which believes only the frame it
+  made and clamps it; a message's frame opens at its last known height, so it does not jump.
+  Images and tables get `max-width: 100%`.
+- **Trust:** SPF, DKIM and DMARC only from Cloudflare's own `Authentication-Results`, and only
+  when it sits above every `Received` header (Cloudflare adds it on top; one below came with the
+  message, and the result is then unknown); a link whose words show one
   address and whose target is another is marked.
 
 ## 5. Threads
