@@ -186,9 +186,9 @@ From [record](../archive/records/2026-12-19-api-keys-round-14.md):
 | P2437 | Tick two keys | A bar: Pause, Resume, Set end day |
 | P2438 | New key: Your own program, Next | Three steps; only the role's sections; "So far" card fills |
 | P2439 | Create key | The key once, Copy, a cURL call; never shown again |
-| P2440 | A key's Overview | What it can do, Today against its limits, Health grade, last 24 hours |
+| P2440 | A key's Overview | What it can do, use today, health, last 24 hours |
 | P2441 | Access: set one section to View | Saved; In plain words changes |
-| P2442 | Safety and limits: Strict | Switches change; preset says Strict |
+| P2442 | Safety: Strict, then a limit | Says Strict; limit opens centred, outside cancels |
 | P2443 | Requests, then 7 days | Calls, refusals and slow calls; Live; a row opens its detail |
 | P2444 | History | Visits by day; settings changes named |
 | P2445 | Rotate, 1 day | New key once; the old works a day; "End it now" |

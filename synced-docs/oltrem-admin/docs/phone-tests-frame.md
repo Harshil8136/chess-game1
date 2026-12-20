@@ -197,8 +197,9 @@ From the sidebar and menu round (2026-12-19):
 | P2417 | Menu, Preview | The sidebar as it will draw |
 | P2418 | Menu states | Dot and word each |
 | P2419 | Search "Appearance" | Each row found; no reload |
-| P2428 | Files, sidebar open, rail, closed | Mark over the icons; side head level with page head |
+| P2428 | Sidebar closed, or Rail | Mark stays over the icons |
 | P2432 | Open alerts | Count on System; opens Alerts |
 | P2433 | Phone menu | Floats, rounded; group number only when folded |
 | P2434 | Appearance: pick Dark sidebar, Rail | Page and preview change; Save, Cancel bar |
 | P2435 | Integrations, then Appearance | Phone bar says Appearance |
+| P2448 | Appearance, Menu | Real icons; pages open; sidebar preview |
