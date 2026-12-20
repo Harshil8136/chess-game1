@@ -1,0 +1,118 @@
+{
+  "run": "20261220T043254Z-02b23f",
+  "startedAt": "2026-12-20T04:33:04.914Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "98ea46ed3fc97264584780c7383404cb1d66422c",
+      "ledger": {
+        "rounds": 10,
+        "suiteSeconds": 926,
+        "wasSuiteSeconds": 869,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 27482,
+            "was": 26699
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 26120,
+            "was": 25547
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 21978,
+            "was": 21078
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 18295,
+            "was": 17324
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 17910,
+            "was": 17182
+          },
+          {
+            "file": "packages/cli/test/fleet.test.ts",
+            "ms": 7156,
+            "was": 6873
+          },
+          {
+            "file": "modules/crm/test/scale.test.ts",
+            "ms": 6682,
+            "was": 6738
+          },
+          {
+            "file": "templates/client/test/worker.test.ts",
+            "ms": 6209,
+            "was": 6302
+          },
+          {
+            "file": "packages/cli/test/deploy.test.ts",
+            "ms": 5703,
+            "was": 5703
+          },
+          {
+            "file": "packages/cli/test/new-client.test.ts",
+            "ms": 4762
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 12653,
+            "was": 12270
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 9092,
+            "was": 8635
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 9090,
+            "was": 8659
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 6541,
+            "was": 6251
+          },
+          {
+            "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+            "ms": 5662,
+            "was": 5778
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 4684,
+            "was": 4451
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 4496,
+            "was": 4398
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 4463,
+            "was": 4288
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+            "ms": 4425,
+            "was": 4337
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 4400,
+            "was": 4322
+          }
+        ]
+      }
+    }
+  ]
+}
