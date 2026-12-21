@@ -231,4 +231,5 @@ The later records of 25 November, and those since:
 | [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
 | [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
 | [Automation flows C](2026-12-20-automations-flows-c.md) | P2470-P2479 |
-| [AI foundations (round 16 A)](2026-12-20-ai-foundations.md) | AI_DB, plane 41 |
+| [AI A](2026-12-20-ai-foundations.md) | AI_DB |
+| [AI B](2026-12-20-ai-face.md) | P2500-P2507 |

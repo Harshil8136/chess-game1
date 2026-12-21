@@ -13,6 +13,21 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
+### AI button and pages, 20 December
+
+From [record](../archive/records/2026-12-20-ai-face.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2500 | Any page with AI on | A ring button beside the bell (beside Search on a phone) |
+| P2501 | Tap it the first time | "Before you start": AI uses system knowledge only; OK |
+| P2502 | Ask "How do I add a customer?" | Typing dots, then an answer, its cost, thumbs, and the line "AI can make mistakes" |
+| P2503 | On a phone, tap in the box | The panel fills the screen; the box stays above the keyboard |
+| P2504 | Sidebar, AI | Tabs Assistant, Usage, Logs, Models, Knowledge, Limits, Settings (last) |
+| P2505 | AI, Knowledge: add "Opening hours"; ask about it | The answer uses it and shows it as a source |
+| P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
+| P2507 | AI off, or a person without Ask AI | No ring button |
+
 ### AI foundations, 20 December
 
 From [record](../archive/records/2026-12-20-ai-foundations.md):

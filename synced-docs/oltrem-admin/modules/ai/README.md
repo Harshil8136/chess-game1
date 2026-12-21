@@ -1,46 +1,50 @@
 # @oltrem/ai
 
-The portal's own AI (round 16): questions, drafts and summaries through one door that every AI
-call passes, inside spending limits that cannot be passed. An add-on, off at first. Plane 41,
-errors `4701` to `4708`, its own database `AI_DB` with migrations from `0001` in
-`migrations-ai/` (ledger `oltrem_ai_migrations`). Wire it with
-`createAi({ index, bindings, config, openKey })`; other modules call `ai.door(env, waitUntil, input)`.
+The portal's own AI: Cloudflare's Workers AI by default, another provider only with a key the
+company added, every call through AI Gateway and inside spending limits no call can pass. Its
+tables live in `AI_DB`, the portal's second database. It is an add-on (part `ai`, off at first),
+in its own sidebar group **AI**.
 
-**Providers.** Cloudflare's Workers AI (the `AI` binding) is the default everywhere and needs no
-key. Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter and Workers AI on
-another account work only with a key the company adds in Providers → AI, sealed like every
-credential; the key is opened inside the call and never logged or sent to the browser.
+## Pages (one set of tabs; the kit adds its Settings tab last)
 
-**Roads** (setting `ai.road`). A, the default: every call goes through AI Gateway (gateway
-`ai.gateway_id`, `default` when empty; the deploy makes `<worker>-ai`), with prompts kept out of
-the gateway's logs. C: Cloudflare's Unified Billing through the gateway, no provider key; not yet
-checked on a live account.
+| Tab | Path | Who |
+|---|---|---|
+| Assistant | `/ai` | everyone: a question, its answer with sources, your earlier questions |
+| Usage | `/ai/usage` | `ai.usage.read`: every limit set, with what is spent ($0.00 before a first call); spend this month by feature, model, person |
+| Logs | `/ai/logs` | your own calls; all with `ai.logs.read`; CSV with `ai.logs.export` |
+| Models | `/ai/models` | `ai.usage.read`: slots, models and prices; `ai.settings.manage` picks each slot's model |
+| Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: library items, questions AI could not answer |
+| Limits | `/ai/limits` | `ai.settings.manage`: spending limits (`ai.budget.manage` to change), feature switches, sections AI may not read; instructions with a Test box |
 
-**Limits.** Before every paid call the door reserves the worst case (input estimate plus the
-slot's most output, plus 15%) on every limit that applies, in one D1 batch: the portal's day and
-month, the person's day and month, the feature's day and the key's month. A trigger refuses a
-hold past a cap, so the whole batch fails and nothing is held; the person is told which limit
-stopped it. The answer settles the real cost; a hold with no answer is charged in full by the
-hourly sweep. Defaults: portal US$1 a day and US$5 a month, a person US$0.50 a day, a feature
-US$0.50 a day, a key nothing until set (`ai.limits`). Workers AI counts neurons against
-Cloudflare's free 10,000 a day (cap 9,000); at a money cap the setting `ai.at_cap` falls back
-to the free model or stops.
+Pages are in `src/pages.tsx` (the list), `pages-use.tsx`, `pages-models.tsx`, `pages-limits.tsx`, `pages-teach.tsx`; they read the
+module's own API and save `ai.limits`, `ai.features`, `ai.modules_off` and `ai.slots` through the kit's `PUT /api/settings/values/:key` as the signed-in person. The simple switches are on the section's own Settings tab (the kit's). A portal that is off or not yet set up says so in a band, never a stale "On".
 
-**Off by default.** Reading portal data (`ai.data_access`) and personal data
-(`ai.personal_access`). The whole module (`ai.enabled`), each module (`ai.modules_off`), the
-fleet (`ai.fleet_off`) and named models (`ai.blocked`) can be switched off. A person may make
-6 calls a minute, the portal 60 (the `LIMIT_6` and `LIMITS` bindings).
+## Routes under `/api/ai`
 
-**Records.** Each call is a row in `ai_calls` (who, feature, model, tokens, cost, outcome) and
-an Analytics Engine point (`ai-call`); the text is kept gzipped in the bucket under `ai/text/`
-for `ai.text_days` (30 by default, 0 keeps none), never for personal data unless allowed. Jobs
-`ai.sweep` (hourly) and `ai.prune` (daily); health check `ai.database`. Until `AI_DB` answers,
-every route answers `KIT-E-4701` (AI is being set up).
+`POST /ask` (answer, `call`, `conv`, `cost`, `model`, `sources`; header `x-ai-used` 0 to 100),
+`GET /boot`, `POST /people/ack`, `POST /calls/:id/vote`, `GET /convs`, `GET /convs/:id`,
+`GET /calls`, `GET /calls.csv`, `GET /usage`, `GET /models`, `GET /settings`, `GET|POST /knowledge`,
+`PATCH /knowledge/:id`, `GET /gaps`, `GET|POST /prompts`, `POST /prompts/:id/restore`,
+`POST /prompts/test`, and `GET /status`, `GET /meters`. Nothing deletes knowledge; keys never
+leave the Providers page.
 
-**Two databases.** Each portal uses 2 D1 databases. A free Cloudflare account holds 10, so 5
-portals per account; the deploy refuses before changing anything on a full account. AI's own
-database spreads the work, but daily reads and writes are shared across the account. The
-nightly backup copies it beside the main one (`backup.ai_database_id`, written by the deploy).
+## Asking
 
-Routes: `GET /api/ai/status`, `GET /api/ai/meters` (`ai.usage.read`), `POST /api/ai/ask`.
-The pages, the panel and the features come in the next pushes (archive/records, round 16).
+The base prompt, then the company, feature and person layers (newest versions from `ai_prompts`),
+then the top five knowledge passages (at most about 2,000 tokens) as data, never instructions.
+The person's own layer comes first and says the company's instructions win. The passages and the
+page title go in a separate message right after the system one, inside a fixed fence line that is
+stripped from library text. `/calls.csv` needs `ai.logs.export`, and holds everyone's calls only
+with `ai.logs.read` too; `/calls` says `mayExport` for the page's download link.
+A reply that begins `NO_ANSWER:` loses the marker and counts the question in `ai_gaps`.
+
+## Personal data
+
+`personal` finds, by address, a person's calls, conversation titles, notice and own instructions
+for a privacy request. Questions are kept only as long as `ai.text_days`: the daily `ai.prune` also
+blanks `ai_convs.title` and deletes `ai_gaps` older than that, and with 0 days no title is stored.
+
+## Files
+
+`door.ts` (the one door), `meter.ts` (limits), `ask.ts`, `kit.ts` (who asks), `routes-me.ts`,
+`routes-admin.ts`, `routes-view.ts`, `privacy.ts`, `settings.ts`, `models.ts`, `log.ts`, `prompts.ts`.
