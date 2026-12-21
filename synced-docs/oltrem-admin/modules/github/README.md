@@ -50,6 +50,8 @@ Under `/api/github`, through the IAM module's sessions and check.
 | `GET /status` | `github.read` | What production runs (the newest run that deployed: its kit version, commit and link), the newest run whatever its outcome, the newest published kit version, and whether it is newer |
 | `GET /runs` | `github.read` | The newest thirty runs, with their outcome and link |
 | `GET /home` | `github.read` | The Home card: the kit version production runs, and whether the last deploy went live or a newer kit is out |
+| `GET /release` | `github.read` | `link`, `auto`, `askedAt` |
+| `POST /release` | `github.release.run` | Release now (fleet.md); Vendor only, audited |
 
 ## Health
 
@@ -60,8 +62,7 @@ version and the commit (or, for a deploy from a computer or the fleet, the way i
 A newer kit says how it arrives: the fleet brings it, or `pnpm exec oltrem upgrade` and
 `npm run deploy` in the repository of a portal kept out of the fleet.
 
-`github.daily-update` (Vendor setting Start the fleet every day, off by default) starts the fleet's
-build daily through `fleet_hook` in oltrem_meta. The daily job `github.prune` removes the reports older than a year (`RUNS_KEPT_DAYS`); the newest
+`github.release` calls the fleet's build every 6 hours (setting `github.auto_release`). The daily job `github.prune` removes the reports older than a year (`RUNS_KEPT_DAYS`); the newest
 report of each repository stays whatever its age, so the check always has one to read.
 
 ## Not here yet
@@ -74,11 +75,11 @@ report of each repository stays whatever its age, so the check always has one to
 ## The table
 
 `github_runs` (migration `0013_github.sql`), as above, with an index on `reported_at`. The
-module has no error codes of its own and no settings.
+module's errors are `KIT-E-1701` and `KIT-E-1702`.
 
 ## Tests
 
 Inside the Workers runtime against the real migration, with rows written as the report writes
 them: nothing known before any run; a deploy on the newest kit, through the route, refused to
 someone without the capability; a failed run that leaves production on the last deploy; a newer
-kit published; a registry that did not answer; the runs in order; and how versions compare.
+kit published; a registry that did not answer; the runs in order; how versions compare; Release now.

@@ -29,13 +29,13 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
-| `GET /stores` | `files.access` | Storage connections (bucket, last check, files and bytes), the S3 services to join with their steps, each location's choice |
-| `POST /stores`, `/stores/:id/check`, `/stores/:id/key`, `DELETE /stores/:id` | `files.access` at the company, Owner | Join and check a bucket; check again; new key; remove an unused one |
-| `POST /stores/move` (`scope`), `/stores/:id/bring-in` (`prefix`, `scope`, `parent`) | `files.access` at the company, Owner | Move 10 of a location's files to its storage now; bring 100 files under a prefix into a folder |
+| `GET /stores` | `files.access` | Storage connections (bucket, check, files, bytes), S3 services, each location's choice |
+| `POST /stores`, `/stores/:id/check`, `/stores/:id/key`, `DELETE /stores/:id` | `files.access` at the company, Owner | Join, check, new key, remove an unused one |
+| `POST /stores/move` (`scope`), `/stores/:id/bring-in` (`prefix`, `scope`, `parent`) | `files.access` at the company, Owner | Move 10 files to its storage; bring in 100 under a prefix |
 | `GET /limits`, `PUT /limits` | `files.access`; `files.limits.manage` | The limits page's data; set `totalMb`, `everyoneMb`, `personMaxMb`, `warnPercent`, `rules` (audited `files.room-set`, 204) |
 | `GET /items/:id/access`, `POST /items/:id/access`, `DELETE /access/:id`, `POST /items/:id/restrict` | `files.read` / `files.access`, Manage on the item | Entries; give one (`whoKind`, `whoId`, `level` no higher than held, `viewOnly`, `endsAt`); end one; restrict a folder |
 | `POST /items/:id/copy`, `POST /bulk/trash` (100) | `files.write` | Copy (numbered, counted to room); trash many |
-| `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`); empty a trash now |
+| `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`, starter only); empty a trash now |
 | `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
 | `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload (answers a row: id, name, size, held, type, at, by), rename or move, trash, restore (`root`: its folder is gone) |
 | `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`); `email`: a customer share (≤ 365, `tell`); `request`: a file request; end one |
@@ -67,6 +67,7 @@ every 6 hours past 8 GB of the bucket's free 10 GB, which backups share.
 | `0083_files_requests.sql` | `files_shares.request` |
 | `0084_files_keep.sql` | `files_items.keep_days`, `files_items.hold`, indexed |
 | `0185_files_room.sql` | `files_room` (room counter), `thumb` |
+| `0194_files_uploads.sql` | `files_uploads` |
 
 ## Settings
 

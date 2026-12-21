@@ -15,5 +15,5 @@ sources: [tools/test-lab/tools.json; tools/test-lab/run-lab.mjs; scripts/test-la
 
 **When it runs.** The VPS console's Code tests page starts the nightly or weekly unit, and only
 the Saturday canary keeps its own timer (2026-12-17). Set-up: Podman, gVisor, user `oltrem-lab`,
-a read-only deploy key, Prowler's read-only token in `/srv/test-lab/secrets/`, the units from
-`tools/test-lab/systemd/`.
+a read-only deploy key, Prowler's read-only token in `/srv/test-lab/secrets/` (else Prowler is
+skipped), the units from `tools/test-lab/systemd/`.

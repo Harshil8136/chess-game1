@@ -14,29 +14,7 @@ sources: [archive/records/2026-11-23-connected-data-edits.md; archive/records/20
 
 ## Owed
 
-Older rows (22 November): [archive](../archive/phone-tests/phone-tests-data.md).
-
-From [record](../archive/records/2026-11-23-connected-data-edits.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P435 | Work, Data, a Supabase, Neon or Turso database, as its manager: Editing (above the tables), Turn on editing | "Editing is on." at the top; Editing says On; before, Change key with a writing key |
-| P436 | Open a table with a primary key and tap a row's first value | The row's page, a box per value; key, binary and JSON columns show their value and why they can't change; No value ticked when empty |
-| P437 | Change one value and press Save changes; open the table again | "Saved. You can undo it under Recent changes…"; the table shows the new value |
-| P438 | One row in two tabs; save a change in each | Second: "The row changed after you opened it", nothing saved; value now, your text under it |
-| P439 | The database's page, Recent changes: open the change, press Undo change | Before and after for each column, whole; then "Undone." and the row holds its old value; the change cannot be undone twice |
-| P440 | As the Owner, a row: Delete row, confirm; then open it under Recent changes and press Undo delete | "The row was deleted…"; after Undo the row is back with every value it had |
-| P441 | Change key back to a key that may only read, then Save changes on a row; then Turn off editing | "The key may only read this database", nothing changed; editing off: "Editing is off", no boxes |
-| P442 | An Airtable or Upstash database's page | No Editing switch; it says its rows can only be read here |
-
-From [record](../archive/records/2026-11-23-connected-data-questions.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P443 | As an Owner, a Neon or Turso database's page, Ask a question in SQL, `SELECT * FROM <a table>` | Its rows |
-| P444 | Ask `DELETE FROM <a table>` | Refused in plain words; the table unchanged |
-| P445 | Ask a question with more than 100 rows | 100 rows and a line saying there are more |
-| P446 | Edit a task or invoice that has notes | The notes show in the box |
+Older rows (22 and 23 November): [archive](../archive/phone-tests/phone-tests-data.md).
 
 From [record](../archive/records/2026-11-23-connected-data-hidden-columns.md):
 

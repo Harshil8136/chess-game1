@@ -167,3 +167,13 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P2387 | Allowed, list | Ticked saved |
 | P2388 | Allowed, all | Saved |
 | P2389 | Status colours | Readable |
+
+From [record](../archive/records/2026-12-21-release-every-6-hours.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2640 | Test portal, Deployments | Release now button |
+| P2641 | Release now | "Release started" |
+| P2642 | Later | New fleet row |
+| P2643 | Client portal | No button |
+| P2644 | Release every 6 hours off | "paused" band |

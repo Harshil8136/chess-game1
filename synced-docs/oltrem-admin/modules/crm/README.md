@@ -20,12 +20,12 @@ const crm = createCrm<Env>({
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
-It returns `store` and the manifest, stands on IAM and the audit log, and adds settings
-`crm.currency`, `crm.form_answers`, `crm.lead_owner` (picked on `/crm/leads`: a person, or `team`),
+It returns `store` and the manifest, stands on IAM and the audit log, adds settings
+`crm.currency`, `crm.form_answers`, `crm.lead_owner` (a person or `team`, on `/crm/leads`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
-`crm.purge` and `crm.follow_ups`; no secret or variable. Without `bucket` files are refused, without
-`send` nobody is told; `mailOn` makes Email actions Write links.
+`crm.purge` and `crm.follow_ups`; no secret or variable. No `bucket`: files refused; no
+`send`: nobody told; `mailOn` makes Email actions Write links.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
@@ -55,7 +55,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Email (H1) | With Mail, each kept message (not spam) and inbox reply links to its contacts and their companies (`store.mailKept`) and sets their last contacted day. The Email panel lists the newest 20 (a deal's: its contacts' and company's). Erase forgets them. Email actions open Write when Mail is on |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
-| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and on a priority change), `dueAt` the next one; a call, meeting or email logged on it is its first answer; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact); more mail reopens it, our reply is its first answer; views Open, Late, Solved; a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS` state); Team counts open cases |
+| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and on a priority change), `dueAt` the next one; a call, meeting or email logged on it is its first answer; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it, our reply is its first answer; views Open, Late, Solved; a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS` state); Team counts open cases |
 | Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client company (none is Internal), deal (linked both ways), owner, start and due days; late past its due day while open; its tasks are task activities logged on it, 50 on its Tasks panel (open first); views Open, Mine, Late, Internal, Unassigned, Done; a board by status |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 

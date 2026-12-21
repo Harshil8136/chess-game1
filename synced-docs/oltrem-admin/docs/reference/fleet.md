@@ -1,29 +1,41 @@
 ---
-title: "The fleet: every push to the kit updates every client's portal"
+title: "The fleet: every 6 hours the kit's changes reach every client's portal"
 status: living
 owner: vendor
-last_verified: 2026-12-16
-sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11, 2026-12-04 and 2026-12-05; Workers Builds limits, read 2026-12-05]
+last_verified: 2026-12-21
+sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11, 2026-12-04, 2026-12-05 and 2026-12-21; Workers Builds limits, read 2026-12-05; build watch paths and deploy hooks, read 2026-12-21; modules/github/src/github.ts]
 ---
 
 # The fleet
 
-> **In plain words.** Every push to the kit's `main` updates the Vendor's test portal, and each
-> client's portal at most once a day, by itself. Cloudflare's builder runs once, in the Vendor's own
-> account: the test portal first, then, when it is healthy, each client due for its day's update,
-> from the choices it made at its first deploy. Each update
-> saves a restore point, applies migrations, deploys, checks the portal answers, and steps back when
-> it does not. A portal that did not update gets a GitHub issue, closed by a later good run.
+> **In plain words.** Every 6 hours the Vendor's test portal starts one build in the Vendor's own
+> account: the test portal first, then, when it is healthy, each client due (at most once a day),
+> from the choices it made at its first deploy. Release now on the test portal's Deployments page
+> releases every portal at once. A run with nothing new updates nobody. Each update saves a restore
+> point, applies migrations, deploys, checks the portal answers, and steps back when it does not.
 
 No client repository and no GitHub Actions minutes are needed: the kit is connected once, to the
 Vendor's account, and reaches the clients' accounts with the keys. It uses the Vendor's free build
 minutes (3,000 a month, 20 minutes a build); a portal takes one to two.
 
+## When it runs (2026-12-21)
+
+A push builds nothing (step 4's watch path), to save build minutes:
+
+- **Every 6 hours** the test portal's job `github.release` calls the deploy hook
+  (`OLTREM_FLEET_HOOK`, kept in its `fleet_hook` by every run). A run
+  with nothing new updates nobody.
+- **Release now** (the test portal's Deployments page, `github.release.run`, the Vendor only)
+  marks `fleet_release_asked` and calls the hook; that run releases every client in waves and
+  clears the mark. `[release now]` in commits is gone.
+- The Vendor setting **Release every 6 hours** pauses the clock. A push of 20+ commits, or of
+  none, still builds.
+
 ## What one run does
 
 0. **Order**: test portals, clients oldest first, then up to 2 new portals (none while
    a test portal fails). Nothing starts after 12 min; a throw stops one portal only.
-   No `OLTREM_FLEET_FIRST`: nothing updates and the run goes red. `[release now]` goes in waves:
+   No `OLTREM_FLEET_FIRST`: nothing updates and the run goes red. Release now goes in waves:
    the test portals (else the first 10%), a health check, then 25% at a time, the check between
    waves. A failed check or update stops the run, names the portal, and holds the rest.
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
@@ -34,50 +46,35 @@ minutes (3,000 a month, 20 minutes a build); a portal takes one to two.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched.
 4. **Once a day for clients** (the owner's pick): a client released less than 20 hours
-   ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the day's
-   pushes. Test portals get every push; `[release now]` in the commit's message releases every client, in waves (step 0).
+   ago says `waiting` and when it is due (`fleet_released_at`); the next run brings it the
+   runs' changes. Test portals get every run; Release now releases every client, in waves (step 0).
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
    is released to bind it; the old secret goes once no data key names it (`fleetKek`).
 6. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`
    and the choices is kept after a good update; a docs-only push updates nobody.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
-   Parts page's add-ons), and runs
-   `oltrem release` (restore point, migrations, deploy, health check, step back). The database is
-   never stepped back: kit migrations only add (`scripts/migrations.test.mjs`). Each database
-   write the fleet makes leaves an Audit log row in the portal (actor Fleet), in the same statement. On a portal's own
-   address it then makes sure the zone has the rate-limit rule `oltrem_hooks` (30 calls to `/hooks/`
-   in 10 s from one address, refused 10 s); a client's own rule is kept (the free plan allows one). Then the edge block: the portal's own key ("Oltrem portal
-   <worker>") gets Zone WAF Edit on that zone and oltrem_meta `edge` names it, so the portal keeps
-   the rule `oltrem_keys` refusing its Blocked and Flagged keys; any other key is named with the fix.
-   Then the sign-in copy: the same key gets Access: Audit Logs Read, and oltrem_meta
-   `access_log` names the account and address, so the hourly `iam.access-sign-in` rows hold Access's logins.
-8. **Links the sign-in service**: finds `oltrem-relay` (workers.dev on) in the accounts the key
-   reaches; each portal with its own address and an empty "Sign-in service" setting gets the relay's
-   address (history `oltrem fleet`, cached settings cleared); a set value is never replaced. The
-   relay's `RELAY_PORTALS` is rewritten only when the portal list changes (`relay_mark`); each relay
-   login's team adds `note:<team>:<host>` (its workers.dev address if it has no other), where the
-   relay sends its notes (none for a team two portals share). No relay
-   is only said; two relays turn the build red.
+   add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
+   the database is never stepped back (kit migrations only add). Each write leaves an Audit log row
+   (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls to
+   `/hooks/` in 10 s, a client's own rule kept), gives the portal's key Zone WAF Edit for
+   `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`).
+8. **Links the sign-in service**: `oltrem-relay`'s address fills each empty "Sign-in service"
+   setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
+   are rewritten when the portal list changes (`relay_mark`). Two relays turn the build red.
 9. **Links the brand CDN** alike: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
-10. **Says how it went**: the accounts reached and any portal-like database passed over, then a line
-   per portal (`updated`, `unchanged`, `off`, `held`, `failed`) with its steps, and wrangler's error
-   lines on a failed deploy. Red when any portal failed or was held, a door or Vendor could not be
-   set, or none was found. A failed update is a `failure` row in the portal's Deployments. With the
-   GitHub token, an issue `Fleet: <worker> did not update` per portal (a comment when open), closed
-   by the first run that updates it.
+10. **Says how it went**: the accounts reached, then a line per portal (`updated`, `unchanged`,
+   `off`, `held`, `failed`) with its steps. Red when a portal failed or was held, a door or Vendor
+   could not be set, or none was found; a failure is a row in the portal's Deployments and, with
+   the GitHub token, an issue `Fleet: <worker> did not update`, closed by the next good run.
 
-**Kept out**: `autoUpdate` false in `build_choices`; set it true to return. A repository with its own modules (`ownModules`) is kept out too: the fleet does not
-build them, so it stays on `npm run deploy`.
+**Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 
 ## A new client
 
-The client adds the Vendor as Super Administrator and a card; the key reaches it when its Account
-Resources are All accounts. The next run (any push, or Retry)
+The client adds the Vendor as Super Administrator and a card. The next run (the 6-hour clock, Release now, or Retry)
 installs only the accounts `OLTREM_FLEET_NEW` lists, one line each: `account id | client name |
 Vendor email` (the portal is named after the client, `acme-portal`; a name another portal has gets a
-number, `acme-2-portal`). No account is found by itself, and `account id | skip` is only a note. R2 must be on, and a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would: workers.dev address, master key in
-Secrets Store, the portal's own key (D1 Write, Account Analytics Read), database, deploy and health
-check, the Vendor's email, alerts, the backup's settings and the Access door. A stopped run carries on. Each release keeps the door (email code, Cloudflare, Google and GitHub through the sign-in service); the relay is told each team (`oidc:`).
+number, `acme-2-portal`). No account is found by itself, and `account id | skip` is only a note. R2 must be on, and a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would (workers.dev address, master key, the portal's own key, database, deploy, health check, Vendor, alerts, backup settings, Access door); a stopped run carries on, and each release keeps the door.
 
 - **The client's account needs a card on file**: R2 stays off without one; the run says so.
 - **The backup key is the Vendor's**: after the first sign-in, Backups, Download the backup key.
@@ -106,18 +103,16 @@ The keys live only in Cloudflare's build secrets.
 4. **Connect the kit once**: Workers and Pages, Create, Import a repository, the kit, project
    `oltrem-fleet`:
    - Branch `main`, root `/`; build `npm run build`; deploy `npm run oltrem -- fleet`;
-     watch paths `packages/*`, `modules/*`, `vendor/*`, `templates/*`.
+     build watch paths: include only `.no-push-builds` (no such file), so no push builds.
    - `OLTREM_FLEET_UPDATE_TOKEN` and `OLTREM_FLEET_INSTALL_TOKEN` (secrets, the two keys; the old
      `OLTREM_FLEET_TOKEN` stays a fallback); `OLTREM_FLEET_FIRST` (required: the test portal's Worker,
      commas for several); `OLTREM_FLEET_NEW` (optional: the accounts to install); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
      email, set on every portal, else copied from one; more addresses after commas are named there as
-     Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook, for Start the fleet every day).
-5. **Try it**: Deployments, Retry; the log lists every portal. `npm run oltrem -- fleet --check` with
+     Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook on `main`, called by the test portal).
+5. **Try it**: the test portal's Deployments, Release now (or Cloudflare's Retry); the log lists every portal. `npm run oltrem -- fleet --check` with
    the key set says the same, changing nothing.
 
-**The update key** can deploy Workers and change their databases, storage and queues, and nothing
-else; **the install key** adds a zone's rules, Access apps and account-owned keys (never members,
-billing or DNS). Rotation is in the [token registry](tokens.md).
+**The update key** deploys Workers and changes their databases, storage and queues only; **the install key** adds zone rules, Access apps and account keys (never members, billing or DNS). Rotation is in the [token registry](tokens.md).
 
 Tests: `packages/cli/test/fleet.test.ts`, `fleet-install.test.ts`, `fleet-safer.test.ts`.

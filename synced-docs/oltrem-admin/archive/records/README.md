@@ -40,7 +40,7 @@ The later records of 25 November, and those since:
 | Record | What it tells |
 |---|---|
 | [API keys made safer, retries without doubles, webhook replay](2026-11-26-api-keys-safer-retries-replay.md) | key roles, Idempotency-Key, RateLimit, webhook overlap; P995-P999 |
-| [API: retries and caching explained, ETag on reads](2026-12-01-api-retries-and-caching.md) | How to use explains Idempotency-Key, rate limit headers and ETag; 409 in Errors; the OpenAPI file declares the headers; a 304 for an unchanged GET; P1142 |
+| [API: retries and caching explained, ETag on reads](2026-12-01-api-retries-and-caching.md) | Idempotency-Key, rate limit headers, ETag and 304 explained; P1142 |
 | [Scheduled jobs remade](2026-11-25-scheduled-jobs-remade.md) | Run now, pause; P880-P885 |
 | [Scheduled jobs in panes](2026-11-26-scheduled-jobs-panes.md) | rows that open, pills; P960-P964 |
 | [Scheduled jobs in a side panel](2026-11-26-scheduled-jobs-side-panel.md) | a job opens beside the list; P960, P961, P965 |
@@ -55,9 +55,9 @@ The later records of 25 November, and those since:
 | [The Audit log: a strip of days, unusual sign-ins, every action in words](2026-11-25-audit-log-days-and-words.md) | the range as a chart of days, a tap lists one day; sign-ins from an unusual country or new browser flagged |
 | [Every dialog remade](2026-11-25-dialogs-remade.md) | head, body, foot |
 | [Reports remade](2026-11-26-reports-remade.md) | one trend with the period before, six figures with their move, what stands out in words, who and when, every |
-| [Reports: a tab for money, customers and work](2026-11-26-reports-every-part.md) | Activity, Website, Money, Customers and Work tabs; each module brings a section: figures against the period before, a line a day, lists; P970-P974 |
+| [Reports: a tab for money, customers and work](2026-11-26-reports-every-part.md) | Activity, Website, Money, Customers and Work tabs, a section per module; P970-P974 |
 | [Reports, Money: days to get paid, win rate, each currency](2026-11-26-reports-money.md) | Invoices' days from sent to paid, the quotes' win rate, every currency listed apart once there are two; P976-P978 |
-| [Reports, Money: from visit to paid](2026-11-26-reports-funnel.md) | one funnel across apps on the Money tab: visitors, form answers, quotes sent and accepted, invoices paid, each with its move and the share that carried on; P979-P980 |
+| [Reports, Money: from visit to paid](2026-11-26-reports-funnel.md) | one funnel on the Money tab, visitors to invoices paid; P979-P980 |
 | [Reports: an Email tab, from Email and Campaigns](2026-11-26-reports-email.md) | Email and Campaigns figures; P981-P983 |
 | [Reports: a Services tab](2026-11-26-reports-services.md) | storage against its room, webhooks and chat apps, automations, each connection's last check and allowance; P984-P987 |
 | [Reports: smarter readings](2026-11-26-reports-smarter.md) | the trend marks campaigns, invoices and new versions; an unusual day in words and, with the Unusual days extra, on Alerts |
@@ -117,10 +117,11 @@ The later records of 25 November, and those since:
 | [AI changes wait for a yes](2026-12-02-ai-changes-wait-for-a-yes.md) | held under Approvals, Mail opened to AI, sign-in fixes; P1282 |
 | [Key powers and AI guides](2026-12-02-key-powers-and-ai-guides.md) | people and keys locked until ticked on a key; mail, people and access guides; P1283 |
 | [One look per job on every page](2026-12-02-one-look-everywhere.md) | record heads, one toolbar, dot-and-word states, one card, meter and save bar; P1190-P1197 |
-| [Audit log: an opened entry in one order](2026-12-02-audit-entry-calmer.md) | why and what changed first, two lined-up fact lists with Show all beside each value, ids under Technical details; a run of reads is one row; keys by name; P1260-P1261 |
+| [Audit log: an opened entry in one order](2026-12-02-audit-entry-calmer.md) | why and what changed first, lined-up facts, ids under Technical details; P1260-P1261 |
+| [Visual laws](2026-12-21-visual-laws.md) | laws.md, 16 page checks, 7 guards |
 | [Audit log: the exact request and error codes explained](2026-12-02-audit-request-and-errors.md) | address with secrets cut, what was sent by field; unknown /hooks/ logged; code meanings; Export and Tamper check pop-ups; P1262-P1265 |
 | [Audit log: everyone sees what they did](2026-12-02-audit-my-activity.md) | My access, What you did: one's own entries of 30 days, `GET /api/audit/mine` (`audit.self`); section managers wait on the owner's pick; P1266 |
-| [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: Only yours, and a managed section's rows (`/api/audit/section`, `manages`); never Access's; the owner's pick; P1266 |
+| [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: yours, and a managed section's rows; P1266 |
 | [Audit log: probes as a signal](2026-12-02-audit-probes.md) | Probes beside Refused, a tap to their rows; a run from one address is one row listing each address tried; P1263 reworded |
 | [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | 20 refusals in 15 minutes, twice, open an alert; off at first; 0108; P1267 |
 | [Audit log: History on every record's page](2026-12-02-record-history.md) | a History button on each `/x/:id` page, the log at `target=<id>` over 90 days, added by the frame; P1282 |
@@ -234,3 +235,4 @@ The later records of 25 November, and those since:
 | [AI A](2026-12-20-ai-foundations.md) | AI_DB |
 | [AI B](2026-12-20-ai-face.md) | P2500-P2507 |
 | [AI C](2026-12-20-ai-features.md) | P2520-P2529 |
+| [Release every 6 hours](2026-12-21-release-every-6-hours.md) | no build per push; Release now; P2640-P2644 |

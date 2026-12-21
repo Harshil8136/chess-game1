@@ -17,6 +17,11 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
+| P2584 | Companies at 360; Team, Deals on a phone | Star on the title row ("+ Add"); labels on one line |
+| P2583 | Clients, Today, Products | One main button; a task says Done; tiles on one line |
+| P2582 | Deals, Cases, Filter, Bin | Proposal blue; every priority dotted; no empty filter cell |
+| P2580 | Contacts, Deals, Cases | All columns fit, tools end at the table edge; card values line up |
+| P2581 | Sales, Reports | Fits a phone |
 | P2230 | Customers, Clients | Four coloured tiles (clients, hot leads, renewals, quiet) and What needs you; one load |
 | P2231 | Companies table: tap Name, then again; a company with a late next step | Sorted, arrow turns round; the row reads late; the total beside the views |
 | P2232 | A company, the side panel: Overview, Activity, History | The pill slides; no reload |

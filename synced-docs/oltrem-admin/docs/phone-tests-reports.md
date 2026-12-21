@@ -19,7 +19,7 @@ From [record](../archive/records/2026-11-26-reports-services.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P984 | Reports, Services | Storage: sizes like 52 MB, Room used as a share; "Watched for you": found, fixed, still open; "Backed up", "Who has access" beside "Watched for you" |
+| P984 | Reports, Services | Storage sizes and Room used; "Watched for you": found, fixed, still open; "Backed up", "Who has access" beside it |
 | P985 | Services, 7 days | Webhooks and Automations: went through, failed |
 | P986 | Services, 90 days | Those two say runs are kept 30 days |
 | P987 | Services, Connections | Each with Today or N days ago, failing first |
@@ -38,7 +38,7 @@ From [record](../archive/records/2026-11-27-website-board.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1011 | Reports, Website, PostHog, 30 days | PostHog's figures with Events, Errors, Stuck taps and Recordings, then In plain words; its board headed by PostHog's logo, not a globe |
+| P1011 | Reports, Website, PostHog, 30 days | Events, Errors, Stuck taps, Recordings, then In plain words; PostHog's logo heads the board, not a globe |
 | P1012 | Scroll the Website tab | When visitors come, Right now, How visitors found the website, Pages, Where visitors are, What visitors use |
 | P1013 | How fast pages are | Each device with Good, Needs improvement or Poor beside each reading |
 | P1014 | Where visitors got stuck | Pages with taps that did nothing, quick repeated taps and errors |
@@ -49,7 +49,7 @@ From [record](../archive/records/2026-11-27-website-other-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1017 | Reports, Website, with Plausible, Umami, Google Analytics, Fathom or Cloudflare Web Analytics connected | How visitors found the website, Where visits start, What visitors use, and When visitors come; with Cloudflare, how fast pages are (Good, Needs improvement or Poor) and Right now |
+| P1017 | Reports, Website, an analytics provider connected | How visitors found it, where visits start, what they use, when they come; Cloudflare adds page speed and Right now |
 | P1018 | When visitors come, for Plausible, Google Analytics or Fathom | "the clock set in" and the app's name, instead of your company's time zone |
 | P1020 | Open in Plausible or Matomo on Pages | The app opens on its own pages report |
 
@@ -57,7 +57,7 @@ From [record](../archive/records/2026-11-27-website-funnel.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1021 | Reports, Website, with PostHog connected: Funnel, then Pick the steps | A pop-up with five steps; type /, then pick a page or event from the list, and Save the steps |
+| P1021 | Reports, Website, PostHog: Funnel, then Pick the steps | A pop-up with five steps; type /, pick a page or event, Save the steps |
 | P1022 | The Funnel after saving two or more steps | A bar per step, numbered, with "% of step 1" after the first |
 | P1023 | Recordings worth watching, then a row | The recording opens in PostHog in a new tab |
 | P1024 | Errors visitors met, then a row | The error opens in PostHog's Error tracking in a new tab |
@@ -67,10 +67,10 @@ From [record](../archive/records/2026-11-27-cloudflare-domain.md):
 | # | Open | You should see |
 |---|---|---|
 | P1025 | Apps, Cloudflare Web Analytics, Connect | Domain and Site tag marked optional, and the token steps asking for three read permissions |
-| P1026 | Reports, Website, with your domain connected | "At Cloudflare:" and your domain, with requests, data served, from the cache, threats stopped and two daily charts |
+| P1026 | Reports, Website, your domain connected | "At Cloudflare:" and your domain: requests, data served, cached, threats stopped, two daily charts |
 | P1027 | How Cloudflare answered | A bar split into worked, moved, refused and failed, and the pages that failed with their answer in words |
 | P1028 | Open in Cloudflare on a part | Cloudflare opens on the domain's Traffic or Caching page |
-| P1029 | Security, under the domain's parts | What each protection did ("Blocked by Your custom rules"), pages and countries acted on most, and the latest events with no visitor address |
+| P1029 | Security, under the domain's parts | What each protection did, top pages and countries, latest events with no visitor address |
 | P1030 | Bots and addresses, then Open in Cloudflare | Known bots by kind and the kinds of addresses; the button opens the domain's Bots page |
 
 From [record](../archive/records/2026-11-27-cloudflare-dns-mail-turnstile.md):
@@ -85,7 +85,7 @@ From [record](../archive/records/2026-11-27-website-full-view.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1034 | Reports, Website | The first app alone: a row of app logos, its name beside its own; Overview and Settings under it; a dashed line for the days before |
+| P1034 | Reports, Website | The first app alone: a row of app logos, its name by its own; Overview and Settings under it; dashed days before |
 | P1035 | Visitors and Page views above the chart | The chart switches figure and keeps its dashed line; the address keeps your pick |
 | P1036 | Right now in the full view, page left open a minute | "It updates every 30 seconds"; the count and pages change without the page reloading |
 | P1037 | Apps, PostHog's connection, then Full view at the top right | Reports opens on PostHog's full view; Settings there brings you back |
@@ -94,7 +94,7 @@ From [record](../archive/records/2026-11-27-reports-explore.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1040 | Reports, Activity: slide a finger along Each day | A line follows the finger, with a card: the day, its count and the same day before with the change |
+| P1040 | Reports, Activity: slide a finger along Each day | A line follows the finger; a card: the day, its count, the day before and the change |
 | P1041 | Tap a day, then the links in its card | The card stays; Open this day in the Audit log opens that day; Zoom to the week around it shows it |
 | P1042 | Tap People active above the chart | The chart draws people, its title says so and the figure is underlined |
 | P1043 | Earlier, then Later, beside the periods | The same number of days just before, then back; no Later on today's period |
@@ -106,7 +106,7 @@ From [record](../archive/records/2026-11-27-website-recordings.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1047 | PostHog's full view, then Recordings beside Overview | A row of chips (All visits, With errors, Stuck taps...) and up to 50 visits, each a sentence with its time and length |
+| P1047 | PostHog's full view, then Recordings | A row of chips and up to 50 visits, each a sentence with its time and length |
 | P1048 | With errors, then Stuck taps | Only visits with errors, then only visits with taps where nothing happened; the address keeps your pick |
 | P1049 | A visit's sentence | "What happened, in order" above the list: pages, taps and errors in words, each with its minute and second |
 | P1050 | Watch on a row, then Open in PostHog | PostHog opens that recording, then its list of recordings, in a new tab |
@@ -116,7 +116,7 @@ From [record](../archive/records/2026-11-27-website-replay.md):
 | # | Open | You should see |
 |---|---|---|
 | P1051 | PostHog's connection on Apps, then Reconnect | PostHog asks again and now lists reading recordings; you come back connected |
-| P1052 | A visit on Recordings, then Play the visit here | "Loading the recording…", then the visit plays in the box, fitted to your screen, with Pause, the bar, the time and 1× |
+| P1052 | A visit on Recordings, then Play the visit here | "Loading the recording…", then it plays fitted to the screen, with Pause, the bar, the time and 1× |
 | P1053 | A time in the visit's steps | The player jumps to that moment and plays from there; 1× moves to 2×, 4×, 8× |
 | P1054 | Play on a visit while PostHog is not reconnected | A sentence saying to press Reconnect, with Fix it on Apps; Play stays there to try again |
 
@@ -124,10 +124,10 @@ From [record](../archive/records/2026-11-27-website-lists.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1055 | PostHog's full view, then Errors | The errors visitors met, the most frequent first, with times and when last met; a row opens its issue in PostHog |
+| P1055 | PostHog's full view, then Errors | Errors visitors met, most frequent first, times and when last met; a row opens it in PostHog |
 | P1056 | Watch on an error's row | Recordings opens that visit's steps and its player |
 | P1057 | Events | Every event the site sent, "Page opened" and the site's own names, each with a move against the days before |
-| P1058 | Visitors | Visitors, New and Returning, then a sentence per visitor (on a phone from Mexico, came from www.google.com); no name, address or email anywhere |
+| P1058 | Visitors | Visitors, New and Returning, then a sentence per visitor (a phone from Mexico, from Google); no name, address or email |
 
 From [record](../archive/records/2026-11-27-reports-focus.md):
 

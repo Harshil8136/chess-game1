@@ -77,7 +77,7 @@ until the fleet set it up. `cleanIp` keeps a network address only when it reads 
 
 **The AI door** (`src/mcp.ts`): `POST /hooks/api/mcp` (`MCP_PATH`, also `/hooks/api`), by key or AI sign-in; a body past `JSON_BODY_MAX` or `JSON_DEPTH_MAX` is 413 before the key is read. Tools
 `guide` (module `ai`, also as resources and prompts), `list_endpoints`, `read`, `change` (Edit or
-Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS` or DELETE; Idempotency-Key from the message),
+Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS`, `MCP_NEVER_ROUTES` or DELETE; Idempotency-Key from the message),
 and each guide action the key may call, as a tool. Only routes the key's role holds are offered (`roleHolds`). Errors keep `action`, `code`, `errors`, `whyNotForAi`; `once` (one key lookup); `fitted` cuts at whole records; the portal guide names actions and `/todo` sections; prompts `portal-daily-check`, `portal-catch-up`; 429 gives `Retry-After`; `asksWhen` lists `MCP_HELD_FIELDS`; `MCP_ASK_ROUTES` ask too. A `body: 'bytes'` change is listed with `file`
 (`FILE_HINT`): its `rows` or `text` go as CSV (`asFile`), its other fields as the query.
 `aiHold` (fields checked first) holds `ask` routes, `MCP_HELD_CHANGES`, `MCP_MONEY_CHANGES` and an `askFirst` key's changes for a yes (without it they only read); the yes sends it (`attach`, `HeldRun`), once with `approval`; else `ask`

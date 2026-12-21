@@ -37,8 +37,8 @@ Each report is one write on its message, which keeps milestones, not a row per e
   status code decides first (`5.7.x` or any policy, spam or reputation words: **blocked**;
   `4.x.x` or `5.2.x`, a full mailbox, a busy server: **soft**; `5.1.x`, an address that does not
   exist: **hard**), then the words, then `permanent`. Only `permanent` still decides the
-  do-not-mail list (a bounce or refusal for good lists the address; three soft bounces in 30 days
-  do too), so the kind changes no behaviour.
+  do-not-mail list (a bounce or refusal for good, or three soft bounces in 30 days), so the kind
+  changes no behaviour.
 - **The first times:** the first open by a person, by a machine (Brevo's `proxy_open`, Apple's
   proxy, never counted as a reader), the first click, the spam report and the unsubscribe.
 
@@ -60,6 +60,7 @@ Each report is one write on its message, which keeps milestones, not a row per e
 | `complained` | bulk only | a spam report |
 | `unsubscribed` | bulk only, or all with **Every email** | the person (`@oltrem/campaigns`), who alone may undo it (**Mail me again**) |
 | `manual` | bulk only | a person in the portal |
+| `not a real mailbox` | all | not stored: `.invalid`, `.test`, `.localhost` |
 
 A report lists only an address its message went to, so a forged one bars nobody. One naming nobody
 means the single recipient; on a message to several it lists nobody (Resend and SES name only
@@ -84,12 +85,12 @@ Two failures in a row open a problem (`@oltrem/core-health`). Sending never wait
 
 ## Personal data
 
-After the keep period (`email.keep_months`, 13) `email.anonymise` (hourly while more wait, else
+After the keep period (`email.keep_months`, 13) `email.anonymise` (hourly while more wait, or
 monthly; 500 a run) replaces the addresses in a finished message's `recipients`, `last_error` and
 `reason` with `hmac:<32 hex>`, an HMAC-SHA-256 of the lower-case address under the key the client
 already gives the providers (`hashKey` option, no new secret). Without that key it keeps every
 address. A message not mailed for the do-not-mail list says how many people and why, never who, and
-a mailbox's `problem` no longer holds an outside sender's address. `email_written` (Sent's text)
+a mailbox's `problem` holds no outside sender's address. `email_written` (Sent's text)
 and the daily counts are not part of this yet.
 
 For a privacy request (`personal`): each message to the address (template, state, last event,

@@ -83,9 +83,9 @@ the holder is responsible for the file.
 
 What a module tells a person lands in their Notifications, by email, or both (`NOTIFY_CHANNELS`:
 `both`, `portal`, `email`, `off`; both until chosen). The template routes staff messages through
-`notifications.deliver(db, notice)`: one read finds the active people and their choices, one batch
-keeps the portal rows, and the answer is the addresses still to email (a customer's is emailed as
-before). A row keeps the subject, up to `NOTIFICATION_TEXT_MAX` (2,000) characters and the last
+`notifications.deliver(db, notice)`: one read finds the people and their choices, one batch keeps
+the rows, and it answers the addresses to email (a customer's is emailed as
+before; never a key's `.invalid` account). A row keeps the subject, up to `NOTIFICATION_TEXT_MAX` (2,000) characters and the last
 portal path in the text (never another site), else the module's first page; one event key per
 person. `createUsers({ notifies })` names the modules listed for choosing. Pages of
 `NOTIFICATIONS_PAGE` (30) by a cursor; the bell counts to `UNREAD_CAP` plus one (100) in one indexed

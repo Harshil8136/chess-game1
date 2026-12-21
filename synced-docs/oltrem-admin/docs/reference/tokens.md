@@ -199,8 +199,8 @@ planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fleet; created 2026-12-05. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
 - May do: none: starts one fleet build on main
-- Used by: oltrem fleet copies it to a portal whose Vendor turned on Start the fleet every day; that portal's job github.daily-update calls it
-- Stored in: a build secret of oltrem-fleet; a copy in that portal's database
+- Used by: oltrem fleet copies it to each test portal (OLTREM_FLEET_FIRST) on every run; that portal's job github.release calls it every 6 hours, and its Release now at once
+- Stored in: a build secret of oltrem-fleet; a copy in the test portal's database
 - Rotation: make a new hook, replace the build secret; the next run copies it
 - Why: Builds run only on a push; a quiet day needs a hook to start one.
 

@@ -110,11 +110,12 @@ wait) and the check `health.queue` (lane `budget`) warns at `QUEUE_WARN_MINUTES`
 ## Request figures
 
 The template writes one point per request to the Analytics Engine dataset `oltrem_requests`
-(`REQUESTS_DATASET`), read back kept `REQUESTS_MEMO_MS` (5 minutes) per isolate:
+(`REQUESTS_DATASET`), read back kept `REQUESTS_MEMO_MS` (5 min) per isolate:
 
 - `GET /api/health/requests`: the last day by hour (requests, 500s, 95th percentile) and the five
-  slowest routes as declared, never an address.
-- `GET /api/health/requests/key/:subject`: one API key's calls over seven days by day (how many
-  refused or failed) and the latest `KEY_CALLS_LISTED` (50) one by one.
+  slowest routes, never an address.
+- `GET /api/health/requests/key/:subject`: one key's calls over seven days by day (refused or
+  failed) and the latest `KEY_CALLS_LISTED` (50) one by one.
 
-Without `budgets`, both answer empty with why. Not measured yet: GitHub Actions minutes.
+Without `budgets`, both answer empty with why. Key reads avoid `IN` (Analytics
+Engine answers 422). Not measured yet: GitHub Actions minutes.

@@ -51,7 +51,8 @@ let `/healthz` through. It uses the workflow's `CLOUDFLARE_API_TOKEN`. Exit `0` 
 The deploy command of the kit's one Workers Builds connection ([the
 fleet](../../../docs/reference/fleet.md) has the why and setup), with `OLTREM_FLEET_UPDATE_TOKEN` and
 `OLTREM_FLEET_INSTALL_TOKEN` (the old `OLTREM_FLEET_TOKEN` does both, and the run says so). Without `OLTREM_FLEET_FIRST`
-nothing updates; `[release now]` still does, in waves.
+nothing updates. The test portal starts a run every 6 hours (pushes start none since
+2026-12-21); its Release now releases every client in waves.
 
 0. **New portals** (`src/fleet-install.ts`): only a line of `OLTREM_FLEET_NEW`
    (`account id | client name | Vendor email`, or `| skip`) installs; no account is found by itself.
@@ -66,7 +67,7 @@ nothing updates; `[release now]` still does, in waves.
 3. **Order:** `OLTREM_FLEET_FIRST` first; one failing or missing holds the rest.
 4. **Each portal:** skipped when `fleet_fingerprint` (the kit's git trees and the choices) is
    current, when a client (not a test portal) was released less than 20 hours ago
-   (`fleet_released_at`; `[release now]` in the commit's message skips the wait) or `autoUpdate` is false (set by hand, or by a deploy with `ownModules` when the
+   (`fleet_released_at`; Release now on the test portal, `fleet_release_asked`, skips the wait) or `autoUpdate` is false (set by hand, or by a deploy with `ownModules` when the
    repository has its own modules). Otherwise the template is copied to `.fleet/<worker>`, the
    choices written in, and `oltrem release` run on its account without `WRANGLER_CI_*`; then
    `ensureReplicas` turns D1 read replicas on.
