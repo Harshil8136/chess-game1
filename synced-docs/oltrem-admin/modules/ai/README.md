@@ -35,7 +35,7 @@ A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`.
 ## Data tools and cards
 
 The model gets the API-keys door's tools (`portal.door`, read only, as the person): `guide`,
-`list_endpoints`, `read`, find and list actions. `ai.data_access` (on) with
+`list_endpoints`, `read`, find and list actions; with `ai.actions.run` also `change` and the change actions, whose call is never run but becomes a Do it card (`propose`). `ai.data_access` (on) with
 `ai.data.read` (everyone) adds record tools; off, guides only. Never `ai.modules_off`, `ai`, `mcp`; masked
 unless personal access is on and held. Six calls, 40 KB, 100 rows a turn, fenced;
 `ai_calls.reads`: ids. With `ai.actions.run` a reply may end in `CARDS:` and a JSON list;

@@ -46,6 +46,7 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2767 | AI, Do it on a setting | The setting changes, Undo puts it back |
 | P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
 | P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
+| P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
 
 ### AI phase 2, 21 December
 
