@@ -82,7 +82,7 @@ one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `aut
 | Path | Shows |
 |---|---|
 | `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)** |
-| `/automations/new` | Templates by kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
+| `/automations/new` | 16 templates, at least three for each kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Try again**, **Open** or **Switch on** |
 | `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, 50 runs |
 

@@ -154,3 +154,17 @@ From [record](../records/2026-12-04-fleet-installs-new-clients.md):
 |---|---|---|
 | P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
 | P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |
+
+## Release every 6 hours (moved 2026-12-21)
+
+From [record](../records/2026-12-21-release-every-6-hours.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2640 | Test portal, Deployments | Release now button |
+| P2641 | Release now | "Release started" |
+| P2642 | Later | New fleet row |
+| P2643 | Client portal | No button |
+| P2644 | Release every 6 hours off | "paused" band |
+| P2760 | System tabs | "Usage" where "Free plan" was; same page |
+| P2761 | An empty list (Files, empty folder) | Its title no smaller than the text under it |

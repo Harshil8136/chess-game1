@@ -56,6 +56,12 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2774 | AI, Activity | Four figures, Spent this month included |
 | P2775 | AI, Activity, a row's "Everything this call did" | Question, each tool used, answer, model, tokens, cost, time, the chat's calls and total |
 | P2776 | AI, Activity times | 12-hour Toronto times ("9:37 a.m.") |
+| P2777 | AI, Models | Each job: logo, model name and price; Change lists only models you can use |
+| P2778 | AI, Settings | Limits in one small table, a switch for each section, one Save settings |
+| P2779 | AI, Activity, Last 7 days, then a person | Only their calls that week; Show older calls pages back |
+| P2781 | AI tabs on a phone | Chat, Activity, Models, Knowledge, Settings all fit, words only |
+| P2782 | Ask AI: "Email bob@example.com that his quote is ready" | It looks up your sender, then a Send card with the address filled in |
+| P2783 | Ask AI on a phone | The suggestions are one sideways row |
 
 ### AI phase 2, 21 December
 
@@ -84,21 +90,6 @@ From [record](../archive/records/2026-12-21-ai-phase-2.md):
 | P2945 | Browse | Search, job chips with counts in a sideways row, Suggested, sections by job, a "Connected" mark on cards |
 | P2946 | Open /connect | You land on Browse; /connect?show=analytics lands on its Analytics chip |
 | P2947 | One service | Head with Test now, Replace key and Disconnect (red, asks first); up to four figures, two a row on a phone |
-
-### AI foundations, 20 December
-
-From [record](../archive/records/2026-12-20-ai-foundations.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2480 | Integrations, Browse | An AI group: Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI |
-| P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
-| P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
-| P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
-| P2540 | A task, AI, Break it down, Add these | Up to 10 steps added to the task |
-| P2541 | Quotes, New, Draft from a sentence: "3 chairs at 120 each" | A draft quote with 3 chairs at 120, marked Made by AI |
-| P2542 | Files, a PDF or text file, Summarise | A short summary card; the file is unchanged |
-| P2543 | Reports, under a chart, Explain this chart | A few plain sentences about the trend |
 
 ### Automations as a flow of steps, 20 December
 
@@ -135,4 +126,5 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P3046 | An automation that is switched off | One "Switched off" band with Switch on; the map's bar says Off, not Draft |
 | P3047 | The builder of a short automation | The map is as tall as its steps, not the whole screen |
 | P3048 | Automations, Cards | Each card: name, state and trigger on one line, last run beside Copy and Export |
+| P3049 | New automation, each kind of work | At least three templates each; a template's card says its trigger in words |
 

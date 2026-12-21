@@ -118,7 +118,7 @@ From the sidebar and menu round (2026-12-19):
 | P2992 | A changed row | Under its control: "Oltrem default: value · Reset"; Reset puts the default back |
 | P2993 | A row's ⋯ menu | Reset to the Oltrem default with its value, See its history (who and when, in the row), Copy a link, Show its key |
 | P2994 | Billing Settings on a phone | The segment scrolls on its own line; the control sits under the label; menus stay on screen |
-| P2995 | Features | The ready sets are one row in the summary card, "Yours · N of M on" first; each shows its difference |
+| P2995 | Features | The ready sets wrap in the summary card, "On now" first; each shows its difference |
 | P2996 | Press a ready set | A diff of what goes off and what comes on opens in the card; nothing changes until Use this set; Keep mine closes it |
 | P2997 | Features, switch a part with extras off | Its wire turns grey, its extras dim, say "needs <part> on" and cannot be switched; AI sits in its own violet group |
 | P2998 | Settings, then Features | The Features tile and the Features page give the same "N of M on" |

@@ -39,7 +39,7 @@ CPU up to Cloudflare's 25 MiB; production's figure is still to be read.
 
 | Kept in | What |
 |---|---|
-| D1 | Headers, the 200-character snippet, attachment names and sizes, thread links, flags, and an FTS5 index without content over the first 8 KB of text (`SEARCH_BYTES`) |
+| D1 | Headers, the 200-character snippet, attachment names and sizes, thread links, flags, a contentless FTS5 index of the first 8 KB of text (`SEARCH_BYTES`; `rebuildSearch` remakes it) |
 | R2 | The whole message as received |
 
 Bodies stay out of D1: a free database stops at 500 MB and the inbox shares the portal's; at 30 KB

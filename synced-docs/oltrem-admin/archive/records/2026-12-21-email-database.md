@@ -25,8 +25,17 @@ starts `own` once its email package has the second handle (`dist/core.js`). A wr
 refuses for a company made since the last look copies the companies and runs once more.
 templates/client/src/mail-move.ts: `planMove` (dry run, reads only: tables parents first, rows on
 each side, what stops a move; search indexes are rebuilt, not copied), `copyPage` (resumable,
-idempotent pages by primary key) and `checkMove` (row counts). Nothing calls them on a live portal.
-**Left.** The move job (3 AM, write pause, check, flip, search index rebuilt), restores of AI_DB
-and MAIL_DB, phase 4 archive shards, phase 5 drops the old copies 30+ days later.
+idempotent pages by primary key) and `checkMove` (row counts).
+**The move (owner's yes, 21 Dec 21:29Z).** A portal marked `moving` (the test portal first, by
+hand; clients after it checks out) moves at night. The flow
+`email.move` (3 AM Toronto) sets `switching`: reads stay on the main database, writes are refused
+for a few minutes (incoming mail is retried by the sender). After 90 s it empties MAIL_DB's email
+tables, copies each in steps, checks the rows and switches to `own`; a copy that does not check
+out goes back to `moving` and runs again the next night. The search index cannot be copied (D1
+refuses writes to FTS tables' own tables), so Mail's `rebuildSearch` remakes it after the switch.
+The main database keeps its rows until phase 5.
+**Left.** The deploy marking existing portals `moving` (after the test portal), restores of AI_DB
+and MAIL_DB, phase 4 archive shards, phase 5 drops the old copies.
 **Checked.** Tests: mail-store (switch, companies, late company, failure), mail-move (dry run,
-pages, check), CLI sync, new-portal mark, backup setup and copy; not checked: a live deploy.
+pages, check, the whole move, write pause), CLI sync and new-portal mark, backup setup and copy; not
+checked: a live move.

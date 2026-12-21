@@ -141,8 +141,13 @@ The later records of 25 November, and those since (from 10 December):
 | [Email database](2026-12-21-email-database.md) | MAIL_DB |
 | [Home round 17 v2](2026-12-21-home-round-17.md) | P2900-P2907 |
 | [System round 25, Status](2026-12-21-system-round-25.md) | Status as a control room; P2952-P2957 |
+| [Servers without sudo](2026-12-21-servers-install-kit.md) | no-sudo install, removal from either end, mode chip; P3041-P3044 |
 | [Access round 26](2026-12-21-access-round-26.md) | access map, role head; P2968-P2974 |
 | [Settings v2, round 22](2026-12-21-settings-v2.md) | search in the head row, Billing's two columns, Features sets; P2986-P2997 |
 | [Integrations v2, round 23](2026-12-21-integrations-v2.md) | Connected as a live map, Connect steps; P2999-P3004 |
 | [Motion kit, part A](2026-12-21-motion-kit-a.md) | To Sent, toast stack, delete collapse; P3005-P3008 |
 | [Motion kit, part B](2026-12-21-motion-kit-b.md) | segments glide, odometer, icon morphs, magnet, spotlight; P3009-P3014 |
+| [System pages' look faults](2026-12-21-system-look-fixes.md) | visual run 1 on Status, Jobs, Settings, Alerts; P3100-P3105 |
+| [Look faults, run 1 B](2026-12-21-look-faults-run1-b.md) | Files, Integrations, Home, role page, Appearance; P3120-P3131 |
+| [Time clock billing](2026-12-21-timeclock-invoice.md) | Bill hours to a draft; P2630-P2633 |
+| [Onboarding checklist](2026-12-21-onboarding.md) | Staff documents, new-hire steps; P3060-P3065 |

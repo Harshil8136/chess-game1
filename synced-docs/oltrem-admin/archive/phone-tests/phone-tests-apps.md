@@ -2,6 +2,21 @@
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
 | P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
 
+### AI foundations, 20 December (moved 21 December)
+
+From [record](../records/2026-12-20-ai-foundations.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2480 | Integrations, Browse | An AI group: Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI |
+| P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
+| P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
+| P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
+| P2540 | A task, AI, Break it down, Add these | Up to 10 steps added to the task |
+| P2541 | Quotes, New, Draft from a sentence: "3 chairs at 120 each" | A draft quote with 3 chairs at 120, marked Made by AI |
+| P2542 | Files, a PDF or text file, Summarise | A short summary card; the file is unchanged |
+| P2543 | Reports, under a chart, Explain this chart | A few plain sentences about the trend |
+
 ### AI features, 21 December (moved 21 December)
 
 From [record](../records/2026-12-20-ai-features.md):
@@ -33,17 +48,6 @@ From [record](../records/2026-12-20-ai-face.md):
 | P2505 | AI, Knowledge: add "Opening hours"; ask about it | The answer uses it and shows it as a source |
 | P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
 | P2507 | AI off, or a person without Ask AI | No ring button |
-
-### AI foundations, 20 December (moved 21 December)
-
-From [record](../records/2026-12-20-ai-foundations.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2480 | Integrations, Browse | An AI group: Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI |
-| P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
-| P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
-| P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
 
 ### Automations as an integration hub, 3 December (moved 21 December)
 

@@ -227,3 +227,21 @@ From [record](../records/2026-11-03-mail-tick.md):
 The Mail add-on's own owed tests (its bundles A, B, C, F and L) are listed in Oltrem Mail's
 documents, packed in [vendor/mail](../../vendor/mail/README.md); they are run with a domain on the
 Cloudflare route.
+
+Moved from [the living list](../../docs/phone-tests-email.md) on 2026-12-21 (train 25):
+
+From [record](../records/2026-12-02-one-look-everywhere.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1197 | Email: Compose a message, then Campaigns, Designs, Audience | Ready to send opens its details; template, sender and list cards keep a plain edge |
+
+From [record](../records/2026-12-11-inbox-placement-and-health.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1840 | Email, Deliverability | A band on top, each domain's checks with a fix, 7 days of bounces and spam reports |
+| P1841 | A campaign, Send step, Pace | A "Track opens and clicks" box, unticked; Save the pace keeps your choice |
+| P1842 | A sent untracked campaign | "opens and clicks not tracked" |
+| P1843 | Campaign start with no business address in Settings | It asks for business details |
+| P1844 | Compose: link words show one site, go to another | Send asks once |

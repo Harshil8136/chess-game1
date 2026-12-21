@@ -65,6 +65,8 @@ Each kit file's integrity hash is in `kit.json`.
 | `0198_goals.sql` | `@oltrem/goals` |
 | `0199_timeclock_breaks.sql` | `@oltrem/timeclock` |
 | `0200_survey.sql` | `@oltrem/survey` |
+| `0201_timeclock_invoiced.sql` | `@oltrem/timeclock` |
+| `0202_staffdocs_onboarding.sql` | `@oltrem/staffdocs` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

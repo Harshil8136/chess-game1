@@ -14,6 +14,8 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 Before 19 November, and 25 and 26 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
 November: [the second](../archive/phone-tests/phone-tests-system-2.md); the Scheduled jobs panes and notes
 of 26 November and 1 December, and the Servers rows of 11 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
+of 26 November and 1 December: [the third](../archive/phone-tests/phone-tests-system-3.md);
+servers and checks owed since 11 December, releases, checks and jobs of 21 December: [the fourth](../archive/phone-tests/phone-tests-system-4.md).
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
@@ -22,6 +24,15 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 
 | # | Open | You should see |
 |---|---|---|
+| P1900 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
+| P1901 | Stop the agent for four minutes | A red Offline since band |
+| P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
+| P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
+| P1904 | Open /servers without access | "Contact your administrator" |
+| P3041 | Connect a server; run the Without sudo line | Connected; chip User service or Restarts by cron; a note says what is missing |
+| P3042 | Connect a server; run the sudo line | Chip System service, no note |
+| P3043 | Remove a connected server; wait five minutes | Its agent is gone from the server |
+| P3044 | Run the uninstall line on a server | The server leaves the list; the Audit log says removed on the server |
 | P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, below it on a phone) |
 | P2341 | Status, 390 px | A band: state, problem, "n of m checks pass", one Check again; no wrapped words |
 | P2342 | Status | A row a lane: "n checks", 30 bars, dot and word, ⋯ |
@@ -66,18 +77,6 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P2388 | Allowed, all | Saved |
 | P2389 | Status colours | Readable |
 | P3017 | Features, Scheduled jobs, Alerts, System status, Browse's filter; Settings at 390 | Amber "Off" and "Overdue" read clearly; info buttons, job and alert tabs and links press easily; "See every setting" sits by its heading |
-
-From [record](../archive/records/2026-12-21-release-every-6-hours.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2640 | Test portal, Deployments | Release now button |
-| P2641 | Release now | "Release started" |
-| P2642 | Later | New fleet row |
-| P2643 | Client portal | No button |
-| P2644 | Release every 6 hours off | "paused" band |
-| P2760 | System tabs | "Usage" where "Free plan" was; same page |
-| P2761 | An empty list (Files, empty folder) | Its title no smaller than the text under it |
 
 From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
 
@@ -142,3 +141,32 @@ From [record](../archive/records/2026-12-21-system-round-25.md): Alerts.
 | P3012 | Any plus that opens a menu or a row; an icon-only Copy | The plus turns into a cross as it opens; Copy's icon becomes a check for two seconds and back |
 | P3013 | Browse, press the 44 px filter icon; Settings, press its search icon | The field opens out of the icon instead of appearing at once |
 | P3014 | Computer only: move the mouse near Connect or Use this set; over a Browse card or a palette | The button leans up to 4 px toward the pointer and back; a very faint light follows the pointer over the card; neither on a phone |
+
+From [record](../archive/records/2026-12-21-system-look-fixes.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3100 | System, Status | All five tabs fit. A part never checked lately has grey day bars, not green. The key step reads in plain words; "Where exactly" opens the names |
+| P3101 | System, Usage | "Not every limit is measured yet" while any figure says Not measured |
+| P3102 | Scheduled jobs | The ⋯ button sits beside the views; long job and part names wrap; a late job says how late once; Flows give their time in words, in your time zone |
+| P3103 | Settings | Tiles and section cells fill their rows; names and switch notes wrap |
+| P3104 | Settings, Features | Off is grey; "On now" and the ready sets wrap, none cut; descriptions read whole |
+| P3105 | System, Alerts | Open, Mine, Unassigned and Resolved all fit; times are local |
+### Look faults, visual run 1 (2026-12-21)
+
+From [record](../archive/records/2026-12-21-look-faults-run1-b.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3120 | Files on a computer | The search, pin, Ask AI and bell side by side, none over another |
+| P3121 | Files, an empty folder | One card: "Drop files or a folder here.", no box inside it |
+| P3122 | Phone: Files, the Quick access cards | A long address ends in an ellipsis with the date still shown |
+| P3123 | Integrations, Browse | The filter and All count the same; jobs are underlined tabs that fade at the edge |
+| P3124 | Browse, the Email group | "Sends the portal’s mail" once under the heading; cards say API or SMTP, no repeated tags |
+| P3125 | Browse in dark | Resend's mark shows; Sender and Sender (SMTP) read SE and SS |
+| P3126 | Phone: Integrations' tabs | Words only; Developer is whole |
+| P3127 | Phone: Home | A sum keeps CAD beside the figure; the setup step is one row with Start at its right |
+| P3128 | Home with things waiting | No "need you" pill and no repeat of what Needs you lists; the band says "Check …" and names the parts |
+| P3129 | Phone 360: a role's page | The JSON tab is whole; the figure says Owner only; group headings are plain |
+| P3130 | The same page, light and dark | The level segments and the picked one have clear edges |
+| P3131 | Phone: Appearance | The small preview shows whole lines only, nothing over the Readable badge |

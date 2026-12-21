@@ -43,6 +43,6 @@ are skipped as "no consent for marketing"; a campaign `topic` (1038) also skips 
 and a contact from the portal's `quotes.business_details` setting, then the optional
 `campaigns.footer` line, then the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the pure
 compliance check that Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
-carries the link and a `mailto:` form beside it (the sender's own address, subject "unsubscribe").
+carries the link and a `mailto:` (sender's address, subject "unsubscribe"; Mail acts on DMARC pass).
 
 **The list, the builder and the results (2026-12-21).** A slim list; a draft opens in a builder (autosave, Duplicate, A/B subject test); a sent one shows its results. Steps: [a campaign step by step](docs/a-campaign-step-by-step.md).
