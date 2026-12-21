@@ -9,10 +9,9 @@ sources: [the records in this folder]
 # Records
 
 > **In plain words.** The kit's history: one dated record per bigger change, frozen once written.
-> It lives outside `docs/` so no agent loads it for a task; open it only to answer what was done
-> and when. Living documents say what is true now and link here at most once.
+> It lives outside `docs/` so no agent loads it for a task; open it for what was done and when. Living documents say what is true now and link here at most once.
 
-**Writing a new record** (the docs gate holds one dated after 2026-11-26 to 4 KB):
+**Writing a new record** (at most 4 KB):
 
 ```markdown
 ---
@@ -33,14 +32,14 @@ sources: [<commits>]
 Detail (routes, tables, numbers) goes in the document that owns it, not here. Add one row below.
 
 Earlier months: [October 2026](2026-10.md), the 118 records from the first commit to 31 October;
-[November 2026](2026-11.md), its records from the 1st to the 24th and the first of the 25th.
+[November 2026](2026-11.md), its records from the 1st to the 24th and the first of the 25th;
+[December 2026](2026-12.md), the records of 1 to 9 December.
 
-The later records of 25 November, and those since:
+The later records of 25 November, and those since (from 10 December):
 
 | Record | What it tells |
 |---|---|
 | [API keys made safer, retries without doubles, webhook replay](2026-11-26-api-keys-safer-retries-replay.md) | key roles, Idempotency-Key, RateLimit, webhook overlap; P995-P999 |
-| [API: retries and caching explained, ETag on reads](2026-12-01-api-retries-and-caching.md) | Idempotency-Key, rate limit headers, ETag and 304 explained; P1142 |
 | [Scheduled jobs remade](2026-11-25-scheduled-jobs-remade.md) | Run now, pause; P880-P885 |
 | [Scheduled jobs in panes](2026-11-26-scheduled-jobs-panes.md) | rows that open, pills; P960-P964 |
 | [Scheduled jobs in a side panel](2026-11-26-scheduled-jobs-side-panel.md) | a job opens beside the list; P960, P961, P965 |
@@ -71,10 +70,10 @@ The later records of 25 November, and those since:
 | [Records moved out of docs/, and kept short](2026-11-26-records-out-of-docs.md) | records live in archive/records/, hidden from search; a new record is 4 KB at most, from a template |
 | [The Apps page in colour, every Connect a pop-up, no fake login](2026-11-26-apps-pop-ups-and-no-fake-login.md) | logos on their own colour, every Connect a pop-up, a refused key reopens it |
 | [A Checkup page that checks every connection daily](2026-11-26-vendor-checkup.md) | Status, Checkup: every outside connection with its last check, Check every connection now; an hourly job checks each daily |
-| [The sign-in service linked to every portal by the fleet](2026-11-26-relay-linked-by-fleet.md) | each fleet run finds the relay, fills every portal's empty Sign-in service setting and keeps the relay's list of portals; nobody pastes either; P1008 |
+| [The sign-in service linked to every portal by the fleet](2026-11-26-relay-linked-by-fleet.md) | each fleet run fills every portal's empty Sign-in service and the relay's portal list; P1008 |
 | [Sign-ins fixed: outside calls Cloudflare Workers refused](2026-11-26-workers-redirect-mode.md) | `redirect: 'error'` throws in Workers; now `'manual'` with `res.ok`, and lint refuses the old mode |
 | [Continue with PostHog fixed: projects read the way PostHog allows](2026-11-26-posthog-projects-by-scope.md) | a sign-in for chosen projects could not list them, so each failed; now each project by its own address in |
-| [Continue with PostHog fixed again: its 7-day sign-in accepted, failures in the audit log](2026-11-26-posthog-week-long-sign-in.md) | its 7-day token was refused silently; now kept a day and renewed, failed sign-ins audited with their step; P1010 |
+| [Continue with PostHog fixed again: its 7-day sign-in accepted, failures in the audit log](2026-11-26-posthog-week-long-sign-in.md) | its 7-day token was refused silently; now renewed, failed sign-ins audited; P1010 |
 | [Website tab remade as a full board, PostHog read in full](2026-11-27-website-board.md) | each analytics app's report as a board of about 15 parts, each opening the app's own page; PostHog asked four questions |
 | [The other six website apps fill the board too](2026-11-27-website-other-apps.md) | Plausible, Umami, Google Analytics, Matomo, Fathom and Cloudflare fill the board's parts where their APIs allow, sharing one request's calls; P1017-P1020 |
 | [PostHog on the Website board: recordings, errors and a funnel](2026-11-27-website-funnel.md) | the recordings and errors worth a look, each opening in PostHog, and a funnel from two to five steps picked in a pop-up |
@@ -86,122 +85,15 @@ The later records of 25 November, and those since:
 | [PostHog's errors, events and visitors in an app's full view](2026-11-27-website-lists.md) | Errors by how often with their latest visit, every event against the days before, visitors never named with new and returning; P1055-P1058 |
 | [Needs you becomes a watcher](2026-11-28-needs-you-watcher.md) | each open alert one row with its fix (Check again, Back up now, Assign to me); a connection that stops working is an alert, emailed once, closed when it answers; P1080-P1083 |
 | [Sidebar pins and brand buttons](2026-11-28-sidebar-pins-and-brand-buttons.md) | any page pinned under Home by an Owner; `BrandButton` connects in the app's colours, Data's sign-in on its own; P1084-P1086 |
-| [Someone leaves in one press](2026-12-01-someone-leaves.md) | "They left" on a person's Sessions page: account off, file links end, keys and outside services listed to close by hand; P1143-P1144 |
-| [Watched for you](2026-12-01-watched-for-you.md) | Reports' Services tab and the Monday email say what the portal found, fixed and still has open; P1133-P1134 |
 | [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host |
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
-| [The Website tab: funnel steps for those who may change them, each board headed by its logo](2026-12-01-website-steps-and-logo.md) | Pick the steps only with `connect.analytics.manage`; a save returns to the same app; the app's logo heads its |
 | [The master key moves into Cloudflare Secrets Store](2026-11-27-master-key-in-secrets-store.md) | the KEK in the account's Secrets Store, put there by npm run deploy and bound by every release; connector keys stay sealed in the database |
 | [Reports: charts you can explore](2026-11-27-reports-explore.md) | read a chart day by day against the period before; a tap opens the day or zooms to its week; P1040-P1046 |
 | [Reports: one pop-up, no blank room, a report for each kind of work](2026-11-27-reports-focus.md) | the browser titles off the chart; panes stacked in three columns; an area or action opens its own report |
 | [The Apps page remade on the twenty UX laws](2026-11-28-apps-page-remade.md) | a find box, one-row cards with one pill, the app's colour on hover, connected cards marked, failing first; the laws in the design skill; P1120-P1122 |
-| [Files: a room filling up shows in Needs you](2026-12-01-files-room-in-needs-you.md) | own room and all files' room past the warning share on Home; P602-P603 |
-| [Alerts: the tick box in the row's gutter](2026-12-01-alerts-tick-gutter.md) | the box inside the row's head, an open alert the full width on a phone, the edge the full height, Mute emails fits; P852-P853 |
-| [Scheduled jobs: Late jobs and a stopped tick](2026-12-01-scheduled-jobs-late-and-stopped.md) | Late after 15 min; all late: Stopped; P1140-P1141 |
-| [Integrations: sign-in first, and why it was hidden](2026-12-01-integrations-sign-in-first.md) | which apps lack sign-in, told at the top; P1150-P1151 |
-| [Install fixes itself](2026-12-01-install-fixes-itself.md) | known install faults fixed, then retried; deps gate checks packed files |
-| [Sturdier and lighter](2026-12-01-sturdier-and-lighter.md) | switched-off parts never run on a guess; stalled storage gives up; outbox replay 12 a call; form page dark; P1170 |
-| [The start page starts by itself](2026-12-01-start-by-itself.md) | Production with the Oltrem client portal the first time, then the run and portal picked last; sharing always pressed; P1171 |
-| [The unused Zag.js widgets removed](2026-12-01-zag-widgets-removed.md) | Combobox, Menu and DateRange and their five packages; nothing visible changes |
-| [The reads a page starts together go as one batch](2026-12-01-reads-grouped.md) | core-http groups same-turn SELECTs into one D1 batch; Home 35 queries → 6, every sidebar page 180 → 76; nothing visible changes |
-| [AI assistants read the portal with an API key](2026-12-02-ai-door-read-only.md) | MCP at /hooks/api/mcp: list what the key can read, then read; GET only through the key checks; How to use, AI assistants; P1159-P1160 |
-| [One look per job, starting with a person's page](2026-12-02-one-look-per-job.md) | Design rules as one look per job and a page grammar; owner-rules.md; design-a-screen skill; retired-looks test; a person's page rebuilt; P1172-P1177 |
-| [API keys remade](2026-12-02-api-keys-remade.md) | levels per section, pause, daily cap, hours, AI on or off, note; one look per job; P1178-P1186 |
-| [API keys for AI apps](2026-12-02-api-keys-for-ai-apps.md) | app picker with logos, setup steps, AI changes, History; P1230-P1234 |
-| [API keys clearer](2026-12-02-api-keys-clearer.md) | a row a level, Used with, Set all shown to; P1235-P1237 |
-| [AI apps sign in without a key](2026-12-02-ai-apps-sign-in.md) | paste the AI door, Allow page, hour-long sign-ins; migration 0107; P1270-P1274 |
-| [The AI guide in the AI door](2026-12-02-ai-guide.md) | module guides, the key's limits, ask-first and never changes; P1275-P1277 |
-| [API key pages tightened](2026-12-02-key-pages.md) | commands by the name, sidebar groups, brand logo rows; P1278-P1279 |
-| [A way back and search for keys](2026-12-02-way-back-and-search.md) | ‹ tab on a record's title line; search opens API keys and groups; P1280 |
-| [AI safety switches](2026-12-02-ai-safety-switches.md) | Personal details hidden from AI, Stop all AI, self-pausing keys, MCP 2026-07-28; P1281 |
-| [AI changes wait for a yes](2026-12-02-ai-changes-wait-for-a-yes.md) | held under Approvals, Mail opened to AI, sign-in fixes; P1282 |
-| [Key powers and AI guides](2026-12-02-key-powers-and-ai-guides.md) | people and keys locked until ticked on a key; mail, people and access guides; P1283 |
-| [One look per job on every page](2026-12-02-one-look-everywhere.md) | record heads, one toolbar, dot-and-word states, one card, meter and save bar; P1190-P1197 |
-| [Audit log: an opened entry in one order](2026-12-02-audit-entry-calmer.md) | why and what changed first, lined-up facts, ids under Technical details; P1260-P1261 |
 | [Visual laws](2026-12-21-visual-laws.md) | laws.md, 16 page checks, 7 guards |
-| [Audit log: the exact request and error codes explained](2026-12-02-audit-request-and-errors.md) | address with secrets cut, what was sent by field; unknown /hooks/ logged; code meanings; Export and Tamper check pop-ups; P1262-P1265 |
-| [Audit log: everyone sees what they did](2026-12-02-audit-my-activity.md) | My access, What you did: one's own entries of 30 days, `GET /api/audit/mine` (`audit.self`); section managers wait on the owner's pick; P1266 |
-| [Audit log: own entries for everyone, a section's for its managers](2026-12-02-audit-section-managers.md) | without `audit.read`: yours, and a managed section's rows; P1266 |
-| [Audit log: probes as a signal](2026-12-02-audit-probes.md) | Probes beside Refused, a tap to their rows; a run from one address is one row listing each address tried; P1263 reworded |
-| [Audit log: an alert on repeated refusals](2026-12-02-audit-watch.md) | 20 refusals in 15 minutes, twice, open an alert; off at first; 0108; P1267 |
-| [Audit log: History on every record's page](2026-12-02-record-history.md) | a History button on each `/x/:id` page, the log at `target=<id>` over 90 days, added by the frame; P1282 |
-| [Audit log: a record's History tells its changes first](2026-12-02-record-timeline.md) | narrowed to one record: its name, each change by whom with before → after, then its rows; P1290 (was P1282) |
-| [Audit log: sensitive changes as a signal and an alert](2026-12-02-audit-sensitive.md) | Sensitive signal (`SENSITIVE`, `signal=sensitive`); `audit.sensitive` in the extra, renamed Watch the Audit log; P1291 |
-| [Audit log: people by their initials, the day in view on a phone](2026-12-02-audit-rows-look.md) | `Avatar` for a person's row, icons for the rest; sticky day under the phone bar; P1292 |
-| [Audit log: one log table, in a developer console's style](2026-12-02-audit-log-table.md) | one hairline card, day bands, rows of time, status code and dot, initials, sentence; grey done bars; P1293 |
-| [Every list in a developer console's look](2026-12-02-console-lists.md) | `Table`: grey head, `mono`; All jobs one list |
-| [Automations: an integration hub](2026-12-03-automations-hub.md) | webhooks, apps; P1297–P1300 |
-| [Lists by the keyboard, exact times](2026-12-03-keyboard-lists.md) | J, K, Enter, X, ? sheet; time tooltips; P1301–P1302 |
-| [Invoices paid by card through Stripe](2026-12-03-card-payments.md) | `payments` kind; Pay by card; signed hook; P1303–P1305 |
-| [Two-way Google Calendar](2026-12-03-google-calendar.md) | sign in; a portal calendar kept in step; busy blocks bookings; P1306–P1308 |
-| [AI apps: ready-made actions](2026-12-03-ai-actions.md) | a tool per job; P1310 |
-| [The size gate holds startup time and the real limit](2026-12-03-startup-gate.md) | startup ≤ 500 ms, ≤ 64 MiB; compressed size only printed |
-| [Keys locked to their AI app; Cloudflare protection](2026-12-03-ai-app-lock-and-protection.md) | `seen`, `0112`; one press; P1320–P1322 |
-| [Each portal is built with only the add-ons it has](2026-12-03-add-ons.md) | `src/addons.ts`, `oltrem addons`; Parts lists Not installed |
-| [The framed look on every page](2026-12-03-framed-desktop.md) | head band, record cards, graphite dark, 1440 px cap; P1172 |
-| [Section by section: Customers to Admin](2026-12-03-section-design-passes.md) | `RecordHead` in core-ui, page `lead`; every section; P1342–P1352 |
-| [The Vendor picks add-ons on the portal](2026-12-03-add-ons-on-the-page.md) | Parts page, no command; the release builds them |
-| [Audit log: its code trimmed and made harder to break](2026-12-03-audit-code-trim.md) | `facts()`, `readView()`, one limiter; bad filter, cookie, date safe; P1330 |
-| [One copy of the helpers every package repeated](2026-12-03-shared-helpers.md) | `core-crypto/bytes`, `core-ui/words`, `connect/types` |
-| [One field check, one who-else-decides, old phone tests archived](2026-12-03-shared-checks.md) | `core-module/fields`, `someoneElseDecides`; `archive/phone-tests/` |
-| [Quote and invoice lines shared; three silent failures made loud](2026-12-03-priced-lines-and-louder-failures.md) | `pricedLines`, `PriceLines`; alerts, backup, providers |
-| [One sign-in renewal, one key box, one field designer, one link look](2026-12-03-shared-integration-code.md) | `renewSignIn`, `envelopeOnce`, `companyOf`, `TextLink`; P1340–P1341 |
-| [No row of its own for one small button](2026-12-04-no-row-for-one-button.md) | record commands on the title's line, head buttons wrap; P1353–P1356 |
-| [A record's card on a phone](2026-12-04-record-card-on-a-phone.md) | even buttons, centred facts, `Fact.wide`, empty-day stubs; P1357–P1359 |
-| [The portal's mark: bigger and finished](2026-12-04-bigger-portal-mark.md) | 40 px, one-hue fade, soft shadow; P1360 |
-| [System pages in plain words, without commands](2026-12-04-status-in-plain-words.md) | check summaries, budget and job names, backup settings buttons; P1361-P1362 |
-| [The API keys page: counts across the top](2026-12-04-api-keys-page.md) | count tiles, keys full width, AI card under them; P1363 |
-| [Connect an AI app and Allow an AI app: no wide empty bands](2026-12-04-ai-steps-side-by-side.md) | `Steps` `row`, a column a step from 56rem; the Allow page one centred column; CSS 219 KiB; P1374-P1375 |
-| [Connect an AI app: a tile an app, each opening its own window](2026-12-05-ai-connect-tiles.md) | `AiConnect` tiles and windows, `signInOf`, `?app=` on Make a key, N connected; P1524-P1525 |
-| [Key Shield: catch, slow and stop a stolen API key](2026-12-06-key-shield.md) | checksum, wrong-key slowdown, new country, decoys, This key leaked, 90-day end; P1531-P1534 |
-| [A key's head led by its app's logo; standard status words](2026-12-04-key-head-and-standard-words.md) | `AiAppLogo large`, key facts on tiles, Active/Pending/Healthy and the rest; P1378-P1379 |
-| [No flicker on a stuck tabs row or a fixed background; one word per state](2026-12-04-flicker-and-one-word-per-state.md) | solid sticky tabs, Aurora and Sunrise on a fixed layer, Enabled/Healthy/Succeeded everywhere; P1380-P1381 |
-| [CRM phase 0: room measured, a storage meter](2026-12-04-crm-phase-0-room.md) | startup 132 ms of 500, 454 idle job runs, size warning at 400 MB; P1390 |
-| [CRM phase 1: the data core and the first Sales pages](2026-12-04-crm-data-core.md) | `@oltrem/crm`, migration 0114, plane 34, errors 4300; Deals, Contacts, Companies; P1391-P1395 |
-| [CRM phase 2: the record page, its timeline, files, followers and custom fields](2026-12-04-crm-record-page.md) | Migration 0115; About, Activity, Related; side panel; `/crm/fields`; P1396-P1401 |
-| [CRM phase 3: views, filters, the deal board, bulk changes and the calendar](2026-12-05-crm-views-board.md) | Board with Move to and drag, views, filters, columns, bulk with Undo, calendar; `ctx.all`; P1410-P1416 |
-| [CRM safety pass: money, owner, bin and export rights, a 30-day bin, the write reserve](2026-12-05-crm-safety-pass.md) | Rights split with `joins`, `crm_bin`, CSV download, bulk 50 and the write reserve, capped counts; P1422-P1426 |
-| [The fleet installs a new client's first portal; the backup key made on the portal](2026-12-04-fleet-installs-new-clients.md) | `OLTREM_FLEET_NEW`, the fleet key's three new rights, `POST /api/backup/key`, `optionalSecrets`; P1405-P1406 |
-| [Free plan: fewer rows read and written](2026-12-05-free-plan-resource-cut.md) | migrations 0116-0117; switched-off jobs parked; P1420-P1421 |
-| [The Apps page remade](2026-12-05-apps-page-makeover.md) | kind cards, slim app rows, one Connected list; P1431-P1433 |
-| [Clients get kit updates once a day; the test portal on every push](2026-12-05-clients-once-a-day.md) | `fleet_released_at`, 20 hours, `[release now]`; build minutes last past 20 clients |
-| [New clients are found by the fleet](2026-12-05-new-clients-found-by-themselves.md) | empty accounts get a portal; R2 checked, Zero Trust made; unique names (`acme-2-portal`) |
-| [API keys get safety guards](2026-12-05-ai-key-guards.md) | `guard` column (0120): ask first, no downloads, records a day, daily email; money asks; idle sign-ins pause; P1425-P1429 |
-| [API keys: money hidden, delete with a yes, one clear card](2026-12-05-key-permissions-and-safeguards.md) | `guard` money/api, powers delete 8 and run 16, Permissions and safeguards; P1466-P1470 |
-| [CRM pages rebuilt](2026-12-05-crm-pages-rebuild.md) | details, colour, add from a record; migration 0119; P1460-P1464 |
-| [Section icons in four styles](2026-12-05-icon-styles.md) | Phosphor duotone default, Solid, Outline, Classic; look's third part; P1476-P1478 |
-| [The fleet moves a lost master key](2026-12-05-fleet-moves-master-key.md) | new stored key; data keys rewrapped hourly; old secret then removed |
-| [What you can't give is greyed out, with why](2026-12-05-greyed-out-roles.md) | `mine`, `denied`, `lacking`; checked where a role is given; P1483-P1485 |
-| [Calmer colours](2026-12-05-calmer-tokens.md) | fields match the card, radius 6/8, lighter shadows, `.ui-pill`; P1479 |
-| [Modern look](2026-12-05-modern-look.md) | quiet grey frame, colour on data; P1511 |
-| [Home: next step first](2026-12-06-home-get-started-first.md) | open steps first, done folded; repeated alerts one row; P1530 |
-| [Find box on its own line](2026-12-06-phone-find-box.md) | phone toolbar wraps, tiles 12rem, buttons off crowded tabs; P1552 |
-| [Users and access reworked](2026-12-06-users-access-rework.md) | role search, refused reasons, More menu, role tally, one open review; P1553-P1559 |
-| [Alerts, error codes, audit entry](2026-12-07-alerts-and-error-codes.md) | false alerts stopped; /docs/errors; compact open entry; P1598-P1600 |
-| [Sections switched off](2026-12-07-sections-off.md) | CRM and others off for a role, group or person, Off wins; migration 0149; P1602-P1603 |
-| [JSON view](2026-12-08-json-view.md) | one box with Check, exact errors, standard words; P1634-P1635 |
-| [Deactivate, not delete](2026-12-09-deactivate-not-delete.md) | keys, roles, groups deactivated; P1712-P1714 |
-| [Export and import rights](2026-12-09-export-import-permissions.md) | own permission per export, import, bulk; P1702-P1703 |
 | [Access follow-ups](2026-12-10-access-follow-ups.md) | undo, Get started, places; calm remove dialogs; P1772-P1773 |
 | [Own Allow and Deny on areas](2026-12-10-own-allow-deny-on-areas.md) | no Direct card; plain record head; P1774-P1776 |
-| [Look choices](2026-12-05-look-choices.md) | icon colour, density, text size per person; P1520, P1523 |
-| [Needs you as a real watcher](2026-12-05-needs-you-watcher.md) | Check again route, plain health alerts, SPF/DMARC check; migration 0124; P1500-P1503 |
-| [The owner's monthly report](2026-12-05-monthly-report.md) | optional email on the 1st; Backed up and Who has access sections; migration 0125; P1505-P1507 |
-| [The visual QA loop](2026-12-06-visual-qa-loop.md) | page pictures, Haiku inspectors, Sonnet lead; readable times, CRM audit words, chosen chip in view; P1560-P1562 |
-| [Every pop-up a card in the middle of the screen](2026-12-06-dialogs-centred.md) | dialogs and confirms centred on a phone too, growing in and out, side panels still slide; P854-P856 |
-| [Quotes and invoices as full documents](2026-12-08-document-groundwork.md) | taxes, discounts, schedule, links; migrations 0150-0152 |
-| [The quote builder with a live preview](2026-12-08-quote-builder.md) | one editor, live paper, products, settings; P1605-P1609 |
-| [Quotes as PDF files](2026-12-08-quote-pdf.md) | `paperPdf`, a kept copy at send, Download PDF for staff and customers; P1610-P1612 |
-| [Quotes and invoices as full documents](2026-12-08-document-groundwork.md) | taxes, discounts, schedule, links, one sums file; CRM products; migrations 0150-0152 |
-| [The quote builder with a live preview](2026-12-08-quote-builder.md) | one editor, live totals and paper, products, settings, duplicate; P1605-P1609 |
-| [The CRM made over](2026-12-08-crm-makeover.md) | facts once, About first, one-row heads, no red pop-ups, bookings time line; P1613-P1617 |
-| [One baseline migration](2026-12-08-one-baseline-migration.md) | 129 kit files in one |
-| [CRM sync](2026-12-08-crm-sync.md) | related by link, new quote or invoice from a record, timeline lines, accepted quote wins its deal; P1620-P1623 |
-| [Quote follow-ups and part invoices](2026-12-09-quote-follow-ups.md) | follow-up emails by rule (quote, company, portal), an invoice for each payment part; P1664-P1666 |
-| [Manufacturing as an add-on](2026-12-09-manufacturing-addon.md) | the Manufacturing line details leave the quotes for their own add-on; a module may offer line detail sets |
-| [Shipping as an add-on](2026-12-09-shipping-addon.md) | packing slips and partial shipments of accepted quotes in their own add-on; P1667-P1669 |
-| [Receiving as an add-on](2026-12-09-receiving-addon.md) | supplier orders and goods received with batch, inspection and certificate in their own add-on; P1670-P1672 |
-| [Upload tray](2026-12-09-upload-tray.md) | tray on every page, parts past 100 MB, Trash meter; P1690-P1695 |
 | [Google sign-in](2026-12-10-google-sign-in-bridge.md) | relay as OIDC provider for each portal's Access door |
 | [Approvals makeover](2026-12-10-approvals-makeover.md) | types, amounts, Needs info, rules |
 | [Tidy root](2026-12-10-tidy-root.md) | config/, start/, change logs, new README |
@@ -236,3 +128,8 @@ The later records of 25 November, and those since:
 | [AI B](2026-12-20-ai-face.md) | P2500-P2507 |
 | [AI C](2026-12-20-ai-features.md) | P2520-P2529 |
 | [Release every 6 hours](2026-12-21-release-every-6-hours.md) | no build per push; Release now; P2640-P2644 |
+| [Wiki](2026-12-21-wiki.md) | P2560-P2567 |
+| [Stock](2026-12-21-stock.md) | P2580-P2587 |
+| [Staff documents](2026-12-21-staffdocs.md) | P2590-P2595 |
+| [Logos](2026-12-21-logos.md) | P2710-4 |
+| [Logos](2026-12-21-logos.md) | P2710-7 |

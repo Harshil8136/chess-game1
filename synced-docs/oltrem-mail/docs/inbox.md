@@ -74,8 +74,8 @@ is refused ("Mailbox full") with a critical alert, and nothing kept is deleted (
   `<form>` and every control; `no-referrer` hides the portal's address.
 - **Images:** remote ones are blocked by the policy and by DOMPurify. **Show images** has the
   portal sign the https ones (`POST /api/mail/inbox/images`, 40 at most) and the reader points each
-  at `/hooks/mail/img?u=...&s=...`: a signed address only (no open proxy), https on a named host and
-  the usual port, three redirects at most, a PNG, JPEG, GIF, WebP or AVIF of 5 MB at most, kept a day in the Cache API; 60 fetches a minute in an isolate, then 429. A picture two pixels wide or high or less is a tracking pixel, never
+  at `/hooks/mail/img?u=...&s=...`: a signed address only (no open proxy; 7 days), https on a named host and
+  the usual port, three redirects at most, a PNG, JPEG, GIF, WebP or AVIF of 5 MB at most, a day in the Cache API; 60 fetches a minute an isolate, then 429. A picture two pixels wide or high or less is a tracking pixel, never
   proxied. Inline `cid:` pictures show from the parsed message, never as SVG.
 - **Height:** the frame posts its height to the page, which believes only the frame it made and
   clamps it; a frame opens at its last known height (localStorage, 200 messages). Images and tables get `max-width: 100%`.

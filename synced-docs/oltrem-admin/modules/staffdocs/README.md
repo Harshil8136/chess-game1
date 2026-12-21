@@ -1,0 +1,49 @@
+# @oltrem/staffdocs
+
+Staff documents: a licence, certificate, training record, ID or contract that belongs to one person
+at a location, with the day it expires and a reminder before it does. Free plan, one table in the
+client's one database, nothing deleted (a document is archived).
+
+## What it does
+
+- A document has a person, a location, a kind (licence, certificate, training, id, contract,
+  other), a title, an optional number, an issue day, an optional expiry day, a reminder window
+  (0, 14, 30, 60 or 90 days before; 30 by default) and a note.
+- **Who sees what.** A person always sees their own documents. `staffdocs.read` shows everyone's at
+  a location; `staffdocs.manage` (bit plane 44) adds, changes, renews and archives them there and
+  also shows them.
+- **Reminders.** A document inside its reminder window, or past its day, waits in Needs you for the
+  people who manage its location and for the person it belongs to, with a link to it. A window of
+  0 reminds on the expiry day itself and after.
+- **Renew** records a new document that replaces the old one: the old one is archived and linked
+  (`replaced_by`) in one batch, so the history is kept and a renewed document cannot be restored.
+- Days are plain `YYYY-MM-DD`, counted in UTC.
+
+## Routes (under `/api/staffdocs`)
+
+| Route | Needs |
+|---|---|
+| `GET /docs` (`view` all, due, archived; `q`; `personId`) | any account; the store narrows it |
+| `POST /docs` | `staffdocs.manage` at the location |
+| `GET /docs/:id` | the person, or `staffdocs.read` or `manage` at its location |
+| `PATCH /docs/:id`, `POST /docs/:id/renew`, `POST /docs/:id/archive` | `staffdocs.manage` |
+| `GET /search`, `GET /todo` | any account; the store narrows them |
+
+The AI door's action is `find_staff_documents`. Every change is an audit row:
+`staffdocs.create`, `.edit`, `.renew`, `.archive`, `.unarchive`.
+
+## Pages
+
+`/staffdocs` (a line of numbers, All, Due soon and Archived, search, New document, a table of
+person, document, kind, expiry and state) and `/staffdocs/:id` (facts, Renew, Edit, Archive, the
+chain of renewals).
+
+## Mounting
+
+```ts
+const staffdocs = createStaffDocs<Env>({ bindings: (e) => ({ db: e.DB }) });
+// modules: [iam.module, staffdocs.module]; pages: import { pages } from '@oltrem/staffdocs/pages'
+```
+
+The migration is `migrations/0197_staffdocs.sql` (additive, idempotent). `person_id` is the
+person's account id (`iam_principals.id`).

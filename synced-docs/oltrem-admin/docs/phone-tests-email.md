@@ -66,3 +66,9 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P2547 | Compose, phone | One tool row; Aa |
 | P2548 | Inbox, phone | Compose at bottom right |
 | P2549 | Campaign draft, type | Draft · saved |
+| P2551 | Email settings head | One Email tab |
+| P2552 | Settings switch | Saves; no Save |
+| P2553 | Deliverability | One score strip |
+| P2554 | Designs, Campaigns | New on title line |
+| P2555 | Email settings, Addresses | Back: Email settings |
+| P2556 | Sent, nothing sent | No empty reading pane |

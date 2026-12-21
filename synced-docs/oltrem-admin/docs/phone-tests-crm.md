@@ -35,9 +35,12 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P2240 | Import a CSV of 150 rows with your own headings | Match columns, Check, a bar through 3 batches, "150 added · …", Copy skipped rows |
 | P2241 | Bin: Remove for good on the second row | The dialog names that record; it alone goes |
 | P2206 | Open a customer, task, invoice or quote on a computer, then on a phone | Computer: facts, activity, next steps in three columns; phone: facts, next steps, activity; no empty column |
-| P1930 | A company, computer: facts strip, About, middle | Its letters on a coloured square before the name; each fact's icon on a coloured tile, the strip only as wide as its words; About groups each a colour, labels on one line; Description in Brief |
-| P1931 | Middle: Activity, then History, chips Notes and System | Activity lists what people logged; each chip narrows History; a key's line reads its name and API |
-| P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |
-| P1933 | Companies list, open one beside it | Its mark beside the name; "6 of 50" by the arrows; Follow, Log, Deal on top; four facts on one row; About with no box; tab counts |
-| P1934 | A company, About: tap Domain to change it | One small field, small Save and Cancel under it, no icon over the field; Cancel closes it with no reload |
-| P1990 | Sales, Deals as a table; then Open | Slim figures strip, rows just under the views; count at the foot; Next step whole; Save view at the row's end |
+| P2510 | A company, phone, opened with `?view=history` | Activity tab marked, history shown |
+| P2511 | A company with a contact, computer: Related | Contacts count beside Add and the link icon; "Link more"; long names two lines |
+| P2512 | A contact's email; a deal's contact with a role | Email wraps at @ or a dot; "…" on the name's line |
+| P2513 | Overview composer; empty Activity | "Type"; "Add a subject, due date…"; "Log one"; plain bell |
+| P2514 | A case, very long contact name, phone at 360 | Name two lines at most |
+| P2515 | A record with notes this month, under the view tabs | 12 slim bars, newest right, "N logged in 12 weeks"; none when nothing logged |
+| P2516 | A deal, phone at 360: Amount, Stage; the head | Values end in "…" inside their box; Follow a bell; actions on one line |
+| P2517 | A company with coloured choice values, light; empty kinds | Pills read clearly; Add, Invite, Attach on one edge |
+| P2518 | A contact with a company, dark, at 360 | Company once (About); boxes visible; History chips wrap |

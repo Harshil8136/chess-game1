@@ -3,14 +3,14 @@ title: "Phone tests owed: CRM, quotes and the add-ons: moved 2026-12-09"
 status: record
 owner: vendor
 last_verified: 2026-12-19
-sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09 and 2026-12-19]
+sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09, 2026-12-19 and 2026-12-21]
 ---
 
 # Phone tests owed: CRM, quotes and the add-ons
 
 > **In plain words.** Phone tests of CRM cases, the quote builder, PDFs, follow-ups, shipping and receiving
 > (7 to 12 December), moved here from [the living list](../../docs/phone-tests-crm.md) on
-> 2026-12-09 and 2026-12-19 to give the documents room. They still run the same way.
+> 2026-12-09, 2026-12-19 and 2026-12-21 to give the documents room. They still run the same way.
 
 | # | Open | You should see |
 |---|---|---|
@@ -182,3 +182,9 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09 and 2
 | P1892 | Edit, Send; mark the task Done | It shows under Email; no second task for that thread |
 | P1893 | A contact's Email action, field and list cell | Write with To filled (Mail off: mail app) |
 | P1894 | A deal with a contact who has email | An Email panel lists their threads |
+| P1930 | A company, computer: facts strip, About, middle | Its letters on a coloured square before the name; each fact's icon on a coloured tile, the strip only as wide as its words; About groups each a colour, labels on one line; Description in Brief |
+| P1931 | Middle: Activity, then History, chips Notes and System | Activity lists what people logged; each chip narrows History; a key's line reads its name and API |
+| P1932 | Related: a linked deal, its "…" | Count pills; stage and Primary as tags; Unlink in the menu; empty kinds one list, Portal access Invite |
+| P1933 | Companies list, open one beside it | Its mark beside the name; "6 of 50" by the arrows; Follow, Log, Deal on top; four facts on one row; About with no box; tab counts |
+| P1934 | A company, About: tap Domain to change it | One small field, small Save and Cancel under it, no icon over the field; Cancel closes it with no reload |
+| P1990 | Sales, Deals as a table; then Open | Slim figures strip, rows just under the views; count at the foot; Next step whole; Save view at the row's end |

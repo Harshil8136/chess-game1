@@ -77,6 +77,49 @@ From [record](../archive/records/2026-12-01-sturdier-and-lighter.md):
 |---|---|---|
 | P1170 | A form's public address on a phone set to dark, send it | the thank-you page is dark, its text and link easy to read |
 
+### The Wiki
+
+From [record](../archive/records/2026-12-21-wiki.md). First tick Wiki on the Parts page.
+
+| # | Open | You should see |
+|---|---|---|
+| P2560 | Wiki | All pages, Due for review, Archived in a row; a search; New page |
+| P2561 | New page, a title, start from How-to | The editor with the How-to headings filled in |
+| P2562 | Write a list, **bold** and [[its own title]], Save | Saved; the list, the bold words and a link to the page |
+| P2563 | The page, New page inside, then Wiki | The new page under the first in the tree |
+| P2564 | Edit on two tabs, Save on both | The second says the page changed meanwhile, and keeps its words |
+| P2565 | History, Version 1, Bring this version back | The old words are back; every version is listed |
+| P2566 | Review schedule, Every month | Owner you, next review in a month |
+| P2567 | Archive (a page with nothing inside) | Gone from All pages; under Archived with a warning band and Restore it |
+
+### Stock
+
+From [record](../archive/records/2026-12-21-stock.md). First tick Stock on the Parts page.
+
+| # | Open | You should see |
+|---|---|---|
+| P2580 | Stock | Items, Low and Out counts on one line; All, Low, Archived in a row; New item |
+| P2581 | New item: a name, unit kg, reorder at 2, starting 5 | The item with 5 kg on hand |
+| P2582 | Out 3.5, Record | "The move is recorded"; 1.5 kg left, Low; the move in the list |
+| P2583 | Out 9 | Refused with how much is on hand; nothing changes |
+| P2584 | Needs you | The low item, with a link to it |
+| P2585 | Count 10 | 10 kg on hand; Low gone |
+| P2586 | Archive | Gone from All; under Archived with a warning band and Restore |
+| P2587 | Receiving, receive an item whose part is an item's SKU; then Stock | That item's count went up by what came |
+
+### Staff documents
+
+From [record](../archive/records/2026-12-21-staffdocs.md). First tick Staff documents on the Parts page.
+
+| # | Open | You should see |
+|---|---|---|
+| P2590 | Staff documents | Active, due soon and expired counts on one line; All, Due soon, Archived; New document |
+| P2591 | New document: a person, Licence, expires in 10 days | "Expires in 10 days" in the warning colour; it is under Due soon |
+| P2592 | Needs you, as that person and as a manager | The document, with a link to it |
+| P2593 | The document, Renew with a new expiry | The new one opens; the old one is archived and listed under Renewals |
+| P2594 | As a member without the Staff documents role | Only your own documents |
+| P2595 | Search a document number | That document |
+
 ## Passed
 
 None yet. A line moves here with the date it passed and the phone it was run on.

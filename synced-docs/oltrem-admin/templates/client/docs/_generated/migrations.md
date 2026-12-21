@@ -59,6 +59,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0192_automations_flows.sql` | `@oltrem/core-config` |
 | `0193_automations_runs_at.sql` | `@oltrem/core-config` |
 | `0194_files_uploads.sql` | `@oltrem/files` |
+| `0195_wiki.sql` | `@oltrem/wiki` |
+| `0196_stock.sql` | `@oltrem/stock` |
+| `0197_staffdocs.sql` | `@oltrem/staffdocs` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

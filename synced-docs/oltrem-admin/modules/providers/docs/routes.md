@@ -26,6 +26,7 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `POST /instances` | manage | Sets one up from a definition, a label and every listed field; `201` |
 | `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one (a database error stops the save, never dropping it); a suggestion becomes confirmed |
 | `POST /instances/:id/activate`, `/disable` | manage | This one sends (the old active one becomes the first failover); out of the order |
+| `POST /definitions/:id/test` | manage | Fields not yet kept, tried with the provider (round 23: test before keeping): the probe's answer and what it listed; nothing stored, never a key |
 | `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long and its words kept, audited `providers.probe` |
 | `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`; never a key. `probe=1` reads nothing |
 | `POST /detect` | manage | A domain's public DNS read for providers it uses; each new one a `suggested` instance with its evidence, audited `providers.detect` |
@@ -61,7 +62,7 @@ provider.
 | SMTP | TCP: 465 TLS, 587 STARTTLS before any credential, AUTH PLAIN or LOGIN, MIME written here; port 25 refused |
 | The message | Checked once: well-formed addresses, no line break in a header, 50 recipients, no forbidden header (`From`, `Bcc`) |
 | Refusals | `KIT-E-1407` with the status and a one-line answer, secrets blanked. `SEND_TIMEOUT_MS`, `BATCH_TIMEOUT_MS`. `failureOf(error)`: `network` (may have sent), `speed` (429), `allowance` (402 or a quota 429), `account` (401, 403), `message` (4xx), `provider` (5xx), `other` |
-| Probes | Never throw: `{ ok, checkedAt, latencyMs, detail }`, with `sunset`, `deprecated`. `probe.ready` fails an account that cannot send yet |
+| Probes | Never throw: `{ ok, checkedAt, latencyMs, detail }`, with `sunset`, `deprecated`, `items` (the first four names of a `data` list). `probe.ready` fails an account that cannot send yet |
 | Batches | A `batch` block (`path`, `max`, `idsPath`, `idPath`, `idempotencyHeader`) lets `sendBatch(opened, messages, key)` send `max` at once; `batchSize` is 1 without it. Resend: 100 a call |
 | Usage | A `usage` block reads `day`, `month` and `plan` windows (`used`, `limit`, `left`, `resets`, a `when`); `usage(opened)` never throws. Read for Resend, Brevo, SendGrid, SES, SMTP2GO |
 | Test inbox | `testInbox` (Resend's `delivered@resend.dev`): `@oltrem/email` sends one there while a domain is unproven, since each counts against the allowance |
