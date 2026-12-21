@@ -41,7 +41,11 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2762 | Ask AI for a contact's phone | Masked, unless contact access is on |
 | P2763 | AI, Activity | Figures, chart by model, calls with steps |
 | P2764 | AI, Models, Writer, Change | Saving changes only that slot |
-| P2555 | Appearance, AI, pick a mark | Button and panel change, no reload |
+| P2765 | Appearance, AI, pick a mark | Button and panel change, no reload |
+| P2766 | AI, Models | Each job says Auto and names the model it runs |
+| P2767 | AI, Do it on a setting | The setting changes, Undo puts it back |
+| P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
+| P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
 
 ### AI phase 2, 21 December
 

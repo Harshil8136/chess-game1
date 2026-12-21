@@ -1,19 +1,19 @@
 # @oltrem/ai
 
 The portal's own AI: Cloudflare's Workers AI by default, another provider only with a key the
-company added, every call through AI Gateway and inside spending limits no call can pass. Its tables live in `AI_DB`, the second database. An add-on (part `ai`, on from the start), in the sidebar group **AI**.
+company added, every call through AI Gateway and inside spending limits no call can pass. Tables in `AI_DB`. An add-on (part `ai`, on from the start), in the sidebar group **AI**.
 
 ## Pages (one set of tabs; the kit adds its Settings tab last)
 
 | Tab | Path | Who |
 |---|---|---|
 | Assistant | `/ai` | everyone: a question, its answer with sources, your earlier questions |
-| Activity | `/ai/activity` (old `/usage`, `/logs`) | figures, chart, calls; all with `ai.logs.read`; CSV with `ai.logs.export` |
-| Models | `/ai/models` | `ai.usage.read`: a card for each slot: model, price in words; `ai.settings.manage` changes it |
+| Activity | `/ai/activity` | figures, chart, calls; all with `ai.logs.read`; CSV with `ai.logs.export` |
+| Models | `/ai/models` | `ai.usage.read`: a card per slot: model, price; `ai.settings.manage` changes it |
 | Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: library items, questions AI could not answer |
 | Limits | `/ai/limits` | `ai.settings.manage`: spending limits (`ai.budget.manage` to change), feature switches, sections AI may not read; company instructions with a Test box |
 
-Pages: `src/pages.tsx` (the list), `pages-assistant.tsx`, `pages-activity.tsx`, `pages-models.tsx`, `pages-settings.tsx`, `pages-knowledge.tsx`; they use the module's API and save `ai.limits`, `ai.features`, `ai.modules_off` and `ai.slots` through the kit's `PUT /api/settings/values/:key` as the signed-in person. Off: a band says so.
+Pages: `src/pages.tsx` (the list) and one `pages-<page>.tsx` each; they use the module's API and save `ai.limits`, `ai.features`, `ai.modules_off` and `ai.slots` through the kit's `PUT /api/settings/values/:key` as the signed-in person. Off: a band says so.
 
 ## Routes under `/api/ai`
 
@@ -26,8 +26,8 @@ Pages: `src/pages.tsx` (the list), `pages-assistant.tsx`, `pages-activity.tsx`, 
 ## Asking
 
 The base prompt, then the company, feature and person layers (newest from `ai_prompts`),
-then the top five knowledge passages (at most about 2,000 tokens) as data, never instructions.
-The person's own layer comes first and says the company's instructions win. The passages and the
+then the top five knowledge passages (at most 2,000 tokens) as data, never instructions.
+The person's layer comes first; the company's instructions win. The passages and the
 page title go in a separate message right after the system one, inside a fixed fence line that is
 stripped from library text. `/calls.csv` needs `ai.logs.export`, and everyone's calls need `ai.logs.read` too; `/calls` says `mayExport`.
 A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`.
@@ -47,11 +47,15 @@ card as the person (`via: 'ai'`), practises it, or holds it in Approvals.
 Daily `ai.models.refresh`: https CDN price file (100 KB, validated) + providers' lists (no redirects)
 into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3, then a total). `mailAi(door, caller)`: Mail's hook.
 
+Auto (`src/auto.ts`): an empty slot takes the newest fast (quick, writer) or strong (thinker)
+model of a keyed provider, else Workers AI. A page's `ai` (`AiPage`) puts its review prompts
+first; a setting changed by Do it answers `undo` and fires `oltrem:ai-changed`.
+
 ## Personal data
 
 `personal` finds, by address, a person's calls (with their kept text in the bucket), titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, usage rows past 400 days, errors past 90 and instruction versions beyond 20 (200 rows a table a run); 0 days stores no title.
 
 ## Files
 
-`door.ts` (the one door), `meter.ts` (limits), `ask.ts`, `kit.ts` (who asks), `routes-me.ts`,
-`routes-admin.ts`, `routes-view.ts`, `privacy.ts`, `settings.ts`, `models.ts`, `log.ts`, `prompts.ts`, `tools.ts`, `cards.ts`, `routes-cards.ts`, `portal.ts`.
+`door.ts` (the one door), `meter.ts` (limits), `kit.ts` (who asks), `auto.ts` (Auto); the other
+files are named for what they hold.
