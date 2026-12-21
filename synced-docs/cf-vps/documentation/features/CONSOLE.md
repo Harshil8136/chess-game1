@@ -20,6 +20,8 @@ tags: [feature, console, ui, pages]
 
 ## How the console behaves
 
+- Nothing empty takes room (the owner, 2026-12-21): a list or panel with nothing to show says so
+  in one compact row, never a tall box; `test/design-hygiene.test.ts` refuses a tall empty note.
 - It runs inside the portal's Server page. The portal frames the console and decides who may
   open the page at all; the console decides what each person may do inside it.
 - One slim bar under the portal header (`src/ui/shell/`) holds the launcher (the current page
