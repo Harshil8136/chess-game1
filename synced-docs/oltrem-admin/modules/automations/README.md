@@ -66,8 +66,8 @@ A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`
 and writes a version that never changes; Restore makes an old one the draft; a practice run sends
 nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
 `automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
-keyed `<run key>.<step>`. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running. Five failed runs in a
-row switch it off (`pausedReason`). One made before has version 0 and runs its action as before.
+keyed `<run key>.<step>`. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running; once a day the prune asks the Workflow about 10 runs going over a day, and one it errored, stopped or ended without its end is closed Failed. Five failed runs in a
+row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed to the alerts' recipients). One made before has version 0 and runs its action as before.
 
 ## How it runs
 

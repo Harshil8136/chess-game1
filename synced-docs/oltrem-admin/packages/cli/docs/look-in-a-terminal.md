@@ -96,7 +96,7 @@ It refuses:
 
 **Exceptions.** Each row lifts one kind's cap by one and needs the kind, a reason and the date of
 the owner's yes; a row missing either stops the check:
-`{ "kind": "r2", "reason": "a public asset host", "approved": "2026-10-20" }`. The client template carries one: a second `d1`, AI's own database `AI_DB` (2026-12-20).
+`{ "kind": "r2", "reason": "a public asset host", "approved": "2026-10-20" }`. The template has two `d1` rows: `AI_DB`, `MAIL_DB`.
 
 Output: a line of counts, a line per problem on stderr, the rule. Exit `0` agrees, `1` a problem,
 `3` could not run (a missing or unparsable file, an invalid manifest).
@@ -104,8 +104,8 @@ Output: a line of counts, a line per problem on stderr, the rule. Exit `0` agree
 ## `oltrem migrations sync [dir] [--check]`
 
 Copies every installed `@oltrem/*` package's `migrations/*.sql` into the client's `migrations/`
-and writes `migrations/kit.json` (each file with a `sha256-` base64 checksum, and the kit versions
-`oltrem upgrade` recorded, which it keeps). A second run copies nothing. `--check` writes nothing
+and writes `migrations/kit.json` (checksums, and the kit versions
+`oltrem upgrade` recorded); also `migrations-ai/`, `migrations-mail/`. A second run copies nothing. `--check` writes nothing
 and fails on a missing copy or stale `kit.json`; a client's verify runs it so.
 
 It refuses a copy that differs from the package's (ship a new number instead), two packages with
@@ -115,12 +115,11 @@ one number, a kit number of `5000` or more, and a client file below `5000` or no
 ## `oltrem migrations apply [dir]`
 
 Runs the migrations on the account before the deploy, so they are live before the code. The main
-D1 database (bound `DB`) first, then every optional one in order (AI's `AI_DB` with its own
-`migrations-ai/`), each found by `database_name` (no id in the repository); a missing one is made
+D1 database (bound `DB`) first, then every optional one (`AI_DB`, `MAIL_DB`), each with its own folder, found by `database_name`; a missing one is made
 with `wrangler d1 create`. Only the main one is required: an optional one that cannot be made (a
-full free account holds 10) is a warning, and `npm run deploy` and `oltrem release` deploy
-without its binding that time, so that part says "Setting up" (2026-12-21; before, a full account
-stopped the whole deploy); a failed apply on an optional one is a warning too. Nothing is refused on a count alone. Then
+full free account) or applied is a warning, and `npm run deploy` and `oltrem release`
+deploy without its binding that time, so that part says "Setting up". No count alone refuses.
+A new portal marks `MAIL_DB` as email's home. Then
 `wrangler d1 migrations apply <binding> --remote`, with
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the workflow, or a signed-in wrangler
 through `npm run deploy`. `wrangler deploy` makes the other resources from their names. Exit `0`

@@ -75,3 +75,19 @@ From [record](../records/2026-11-23-connected-data-hidden-columns.md):
 | P460 | As an Owner, a table's Hide or mask columns: mask one, hide one, Save columns | Saved; the key column not offered |
 | P461 | As someone without hidden columns, open that table | The hidden one gone with a line saying so; the masked one shows its last 4 characters |
 | P462 | As that person, search for a value of the masked column | No row found by it |
+
+From [README](../../modules/data/docs/a-supabase-project-beyond-its-tables.md#questions-in-sql):
+
+| # | Open | You should see |
+|---|---|---|
+| P520 | A Neon or Turso database's Ask page, type a question; Download CSV, or add a name and Save question | `answer.csv` downloads with the same rows Ask shows; saved as that name, a chip with the name above the box |
+| P521 | Open that file in a spreadsheet where a value starts with `=` | The value shows as typed with an apostrophe before it, nothing runs |
+| P571 | Press the chip | The box filled with that question, and Remove saved question |
+| P572 | Remove saved question | Removed; the chip gone |
+| P704 | On the database's page, Ask: SELECT count(*) FROM public.<a table> | One row with the count |
+
+From [README](../../modules/data/docs/timed-check-and-home.md#editing):
+
+| # | Open | You should see |
+|---|---|---|
+| P522 | A database with more than 10 changes, its page, Older changes, then Newest changes | The next 10 older changes, then the newest again |

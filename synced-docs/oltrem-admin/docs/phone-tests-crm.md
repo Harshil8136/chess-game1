@@ -45,4 +45,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P2517 | A company with coloured choice values, light; empty kinds | Pills read clearly; Add, Invite, Attach on one edge |
 | P2518 | A contact with a company, dark, at 360 | Company once (About); boxes visible; History chips wrap |
 | P2519 | A case, computer, then phone | Conversation, reply box, two clocks, Details; phone one column |
-| P2520 | A project, computer then phone | Ring, 8-week plan (red today line), tasks by when due; phone scrolls plan |
+| P2520 | A project, computer then phone | Ring, 8-week plan with a today line, tasks by when due; phone scrolls plan |
+| P2521 | A done project; a case with long names | Ring full, "Done" in the head; names on one line, no band |

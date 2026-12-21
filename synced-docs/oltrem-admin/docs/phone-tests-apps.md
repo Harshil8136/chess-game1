@@ -27,6 +27,8 @@ From [record](../archive/records/2026-12-21-logos.md):
 | P2715 | Integrations, Browse | SendGrid, Mailjet, Groq, Mistral, DeepSeek, OpenRouter, Amazon S3 and SES in their own logos; S3-compatible and SMTP a plain icon |
 | P2716 | Connect Anthropic | One guide link, steps 1 to 4; under the key field "Starts with sk-ant-, looks right" once a right key is in |
 | P2717 | Connect it with a wrong key | "Anthropic did not accept the key"; nothing new under Connected |
+| P2718 | API keys, Connect an app | Le Chat, Windsurf, n8n, Zapier, Make and Microsoft Copilot in their own logos |
+| P2719 | Connect Resend; type a key not starting re_ | "The key starts with re_" under the field; xAI shows its logo on Browse |
 
 ### AI features, 21 December
 

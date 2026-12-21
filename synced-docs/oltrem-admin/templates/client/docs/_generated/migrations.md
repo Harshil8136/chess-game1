@@ -80,6 +80,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1035_campaigns_builder.sql` | `@oltrem/campaigns` |
 | `1036_email_audience.sql` | `@oltrem/email` |
 | `1037_email_review.sql` | `@oltrem/email` |
+| `1038_campaigns_topic.sql` | `@oltrem/campaigns` |
 
 | This client's migration |
 |---|

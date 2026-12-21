@@ -26,7 +26,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, and opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
 | `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test |
-| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`); save a draft's name, subject, preview text unaudited; set or clear the A/B test |
+| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`); save a draft's name, subject, preview text, topic unaudited; set or clear the A/B test |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |
 | `POST :id/start` (`at`), `/unschedule`, `/pause`, `/resume`, `/cancel`, `/decide` (`choice`) | `campaigns.send` | The stages; `start` answers `asked` or `approvedAlone` |
@@ -73,6 +73,7 @@ it is on. `campaigns.warmup` turns it off.
 | `1015` | `field_map` |
 | `1020` | Drops `campaigns_suppressed` (widening the do-not-mail list once more); `campaigns_recipients_waiting` replaces the index by state |
 | `1026` | `tracking` (0 by default: opens and clicks are not tracked unless the campaign says so) |
+| `1038` | `topic` ('' by default: everyone; else only people with no topics chosen or this one) |
 
 Figures read `email_messages` by message key. Pages read the counters kept on the campaign;
 providers' reports are read for the people sent to and kept in `tally` a minute while running, ten

@@ -136,3 +136,4 @@ The later records of 25 November, and those since (from 10 December):
 | [Goals](2026-12-21-goals.md) | P2600-P2603 |
 | [Survey](2026-12-21-survey.md) | one-tap ratings, CSAT; P2620-P2626 |
 | [Time clock breaks](2026-12-21-timeclock-breaks.md) | breaks, overtime, billable; P2610-P2614 |
+| [Email database](2026-12-21-email-database.md) | MAIL_DB |

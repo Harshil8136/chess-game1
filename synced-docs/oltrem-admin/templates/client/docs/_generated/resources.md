@@ -25,6 +25,7 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | `LIMIT_15` | ratelimit |
 | `LIMIT_6` | ratelimit |
 | `LIMIT_60` | ratelimit |
+| `MAIL_DB` | d1 |
 | `MAIL_PRESENCE` | durable_object |
 | `METRICS` | analytics_engine |
 
@@ -39,6 +40,7 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | Exception | Reason | Approved |
 |---|---|---|
 | `d1` | Owner's round 16 AI build: AI's own database (AI_DB) | 2026-12-20 |
+| `d1` | Owner's overnight ask of 2026-12-21: email in its own database (MAIL_DB) | 2026-12-21 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |
 | `ratelimit` | Owner's round 14 API keys build: any per-minute value | 2026-12-19 |

@@ -72,3 +72,4 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P2554 | Designs, Campaigns | New on title line |
 | P2555 | Email settings, Addresses | Back: Email settings |
 | P2556 | Sent, nothing sent | No empty reading pane |
+| P2760 | Email settings, change two boxes | One Save changes; both kept |
