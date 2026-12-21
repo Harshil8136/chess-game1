@@ -70,6 +70,7 @@ and the console. A route is reached in two forms:
 | `jobs/fit` | GET | `host.view` | 15 s |
 | `tests` | GET | `host.view` | 15 s |
 | `jobs/history` | GET | `host.view` | 15 s |
+| `jobs/digests` | GET | `host.view` | 15 s |
 | `timers` | GET | `host.view` | 15 s |
 | `storage` | GET | `host.view` | 15 s |
 | `network` | GET | `host.view` | 15 s |
@@ -83,10 +84,14 @@ what waits or runs now with the reason it waits, the latest finished runs, and t
 it stands this second (`gate`, read from the agent's own one-second readings; the agent caches
 the answer for 2 s). `jobs/log` takes `job` and `run` and returns the last 256 KiB of that run's
 output with the run's record; anything that is not a job name and a run id is 400 `bad_run`,
-and a run that does not exist is 404. `jobs/history` takes an optional `job` and `days` (1 to 31,
+and a run that does not exist is 404. `jobs/history` takes an optional `job` and `days` (1 to 90,
 7 when absent; a value outside is clamped) and returns every finished run of those days, newest
 first, with each job's counts and timings (`JobHistory`); a `job` that is not a job name is 400
-`bad_job`, and the answer is cached for 15 s. `jobs/progress` and `jobs/report` take the same two parameters, with the same
+`bad_job`, and the answer is cached for 15 s. `jobs/digests` takes a required `job` and `days` (1 to 90,
+31 when absent, clamped) and returns the same with each reportable run's digest (`JobDigests`:
+`digests` by run id, null when the run left no code tests report, and `reportDays`, the retention).
+`jobs/report` answers 410 `report_trimmed` for a run older than `retention_days` whose record and
+digest are all that is kept. `jobs/progress` and `jobs/report` take the same two parameters, with the same
 errors: the first returns the run's record, its live steps (the job's `@@step` lines) and its
 memory, processor and disk readings so far (`usage`, null before the first), the
 second the record and the report the job left (404 when it left none). Both hold names, counts

@@ -145,8 +145,10 @@ secret but never one. Only the code tests have any: their plan and key names.
 6. **The result is kept and alerted.** The run's folder holds `record.json` (with the limits
    and image it ran with and the names, never the values, of the secrets it was given),
    `output.log` (up to 5 MiB) and `out/`; the day's `runs.jsonl` gets one line for the run, so
-   the history never opens every record. Day folders older than `retention_days` (30) are
-   deleted when that job next finishes a run.
+   the history never opens every record. A code tests report also leaves `digest.json`. When that
+   job next finishes a run, run folders older than `retention_days` (30) are trimmed to
+   `record.json` and `digest.json`, and day folders older than 90 days (`HISTORY_KEEP_DAYS`, or
+   `retention_days` when longer) are deleted.
 
 A run ends `succeeded`, `failed`, `missed`, or `cancelled` when a person stopped it from the
 console (Stop, Restart, Block, or Cancel test for a job with input): `vps job` (or
