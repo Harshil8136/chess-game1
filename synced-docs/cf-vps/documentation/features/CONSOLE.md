@@ -223,7 +223,8 @@ Every page has the same three layers (see the design system, `documentation/refe
 
 - Status: "All N services running", or the running, failed, restarting and not-running counts,
   which add up to the total.
-- Main: failed services in their own panel, then every unit in a table with Failed, Running and
+- Main: one bar of every service by state (running, restarting, failed, exited or inactive,
+  with the counts as its legend), failed services in their own panel, then every unit in a table with Failed, Running and
   All chips and a search box. A unit opens a sheet with its state, live properties,
   dependencies, journal and copyable commands. Restart, Start and Stop need `services.control`,
   and Stop also a sign-in from the last 10 minutes; protected units show none.
