@@ -18,6 +18,7 @@ client's one database, nothing deleted (a document is archived).
 - **Renew** records a new document that replaces the old one: the old one is archived and linked
   (`replaced_by`) in one batch, so the history is kept and a renewed document cannot be restored.
 - Days are plain `YYYY-MM-DD`, counted in UTC.
+- A cut list says so under the table (`more`).
 
 ## Routes (under `/api/staffdocs`)
 

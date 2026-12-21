@@ -17,6 +17,8 @@ It returns `store` and the manifest and stands on IAM and the audit log. No bind
 variable or job. Two capabilities on bit plane 43, read at the item's place: `stock.read` (see
 items and moves, search) and `stock.edit` (add, change, move, archive).
 
+A cut list says so under the table (`more`).
+
 ## An item
 
 Limits are `LIMITS` in `src/base.ts`.
