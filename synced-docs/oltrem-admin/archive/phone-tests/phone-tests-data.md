@@ -67,3 +67,11 @@ From [record](../records/2026-11-23-connected-data-questions.md):
 | P444 | Ask `DELETE FROM <a table>` | Refused in plain words; the table unchanged |
 | P445 | Ask a question with more than 100 rows | 100 rows and a line saying there are more |
 | P446 | Edit a task or invoice that has notes | The notes show in the box |
+
+From [record](../records/2026-11-23-connected-data-hidden-columns.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P460 | As an Owner, a table's Hide or mask columns: mask one, hide one, Save columns | Saved; the key column not offered |
+| P461 | As someone without hidden columns, open that table | The hidden one gone with a line saying so; the masked one shows its last 4 characters |
+| P462 | As that person, search for a value of the masked column | No row found by it |

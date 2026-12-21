@@ -26,7 +26,7 @@ Each runs in a client repository; exit `0` passes, `1` a problem, `3` no `oltrem
 
 Run by the client template's deploy workflow on `main` after its checks; no person types it.
 
-1. **A restore point:** the database's Time Travel bookmark, printed in the log. Restoring to it
+1. **A restore point:** each database's Time Travel bookmark (AI's own too), printed in the log. Restoring to it
    waits for the owner's yes (`operate`).
 2. **The version now** (`versionNow`): the one carrying most traffic in `wrangler deployments
    status`.

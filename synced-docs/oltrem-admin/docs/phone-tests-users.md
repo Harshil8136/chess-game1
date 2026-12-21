@@ -22,20 +22,7 @@ From [record](../archive/records/2026-12-01-someone-leaves.md):
 | P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
 | P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
 
-Older rows (20 to 26 November): [archive](../archive/phone-tests/phone-tests-users.md).
-
-### One look per job on a person's page, 2 December
-
-From [record](../archive/records/2026-12-02-one-look-per-job.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined; one card: avatar, name, four facts, tabs at its foot; What they can do by sidebar group |
-| P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON top right; no tiles, bars or pills |
-| P1174 | The same on a phone | One column, the list first, What they have under it; no name cut short |
-| P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge; Access ends and Save changes at the card's foot; no Deny tick |
-| P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
-| P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same rows |
+Older rows (20 November to 2 December): [archive](../archive/phone-tests/phone-tests-users.md).
 
 ### API keys redesign, round 14, 19 December
 

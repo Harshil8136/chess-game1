@@ -16,14 +16,6 @@ sources: [archive/records/2026-11-23-connected-data-edits.md; archive/records/20
 
 Older rows (22 and 23 November): [archive](../archive/phone-tests/phone-tests-data.md).
 
-From [record](../archive/records/2026-11-23-connected-data-hidden-columns.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P460 | As an Owner, a table's Hide or mask columns: mask one, hide one, Save columns | Saved; the key column not offered |
-| P461 | As someone without hidden columns, open that table | The hidden one gone with a line saying so; the masked one shows its last 4 characters |
-| P462 | As that person, search for a value of the masked column | No row found by it |
-
 From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#questions-in-sql):
 
 | # | Open | You should see |

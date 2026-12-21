@@ -1,15 +1,15 @@
 ---
-title: "Phone tests owed: Users and access: owed before 2026-11-27"
+title: "Phone tests owed: Users and access: owed before 2026-12-03"
 status: record
 owner: vendor
 last_verified: 2026-12-03
 sources: [docs/phone-tests-users.md, which held these lines until 2026-12-03]
 ---
 
-# Phone tests owed: Users and access: owed before 2026-11-27
+# Phone tests owed: Users and access: owed before 2026-12-03
 
-> **In plain words.** The phone tests of changes made before 2026-11-27, moved here from
-> [the living list](../../docs/phone-tests-users.md) on 2026-12-03, 2026-12-11, 2026-12-20 and 2026-12-21 to give the documents room. They still run
+> **In plain words.** The phone tests of changes made before 2026-12-03, moved here from
+> [the living list](../../docs/phone-tests-users.md) on 2026-12-03, 2026-12-11, 2026-12-20 and 2026-12-21 (twice) to give the documents room. They still run
 > the same way; a line that passes or fails is noted in the living list.
 
 ## Owed
@@ -285,3 +285,16 @@ From [record](../records/2026-11-26-api-keys-safer-retries-replay.md):
 |---|---|---|
 | P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
 | P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../records/2026-12-01-api-retries-and-caching.md)) |
+
+### One look per job on a person's page, 2 December (moved 2026-12-21)
+
+From [record](../records/2026-12-02-one-look-per-job.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1172 | Open a user, computer then phone | Tabs parted by lines, the open one underlined; one card: avatar, name, four facts, tabs at its foot; What they can do by sidebar group |
+| P1173 | Their Permissions on a computer | One even list (icon, name, level, "2 of 9", arrow) beside What they have; List or JSON top right; no tiles, bars or pills |
+| P1174 | The same on a phone | One column, the list first, What they have under it; no name cut short |
+| P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge; Access ends and Save changes at the card's foot; no Deny tick |
+| P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
+| P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same rows |

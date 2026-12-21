@@ -143,6 +143,20 @@ From [record](../archive/records/2026-12-21-timeclock-breaks.md):
 | P2613 | Team, a person with over 44 hours in the week | Regular, Overtime (amber) and Billable under their name; Overtime reads "none" otherwise |
 | P2614 | Settings, Company, Overtime: day 8, week 40 | The week's Overtime changes at once; 0 and 0 shows none |
 
+### Survey
+
+From [record](../archive/records/2026-12-21-survey.md). First tick Survey on the Parts page.
+
+| # | Open | You should see |
+|---|---|---|
+| P2620 | Survey, Ask for a rating: your own address, About Invoice | "The email is on its way"; an email with "How did we do with ..." and a link |
+| P2621 | The same again, within a week | A refusal, "Already asked"; no second email |
+| P2622 | The link on your phone | The label and five big buttons, 1 to 5; nothing about the customer |
+| P2623 | Tap 4 | "Thank you" and an optional comment box; the link then shows nothing |
+| P2624 | Write a comment, Send | "Your comment is in"; sending another shows nothing |
+| P2625 | Survey | The figures, a column for each month, your answer in the table with a coloured word |
+| P2626 | As a member without Survey | The page is not offered |
+
 ## Passed
 
 None yet. A line moves here with the date it passed and the phone it was run on.

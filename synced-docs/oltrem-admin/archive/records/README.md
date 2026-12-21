@@ -83,7 +83,7 @@ The later records of 25 November, and those since (from 10 December):
 | [PostHog's recordings in an app's full view](2026-11-27-website-recordings.md) | 50 visits narrowed by chips, a sentence each, one visit's steps in order, each recording watched in PostHog; P1047-P1050 |
 | [PostHog recordings played inside the portal](2026-11-27-website-replay.md) | Play, or a time in the steps, plays the visit in the page with Pause, seek and speed; the recording streamed through the portal; P1051-P1054 |
 | [PostHog's errors, events and visitors in an app's full view](2026-11-27-website-lists.md) | Errors by how often with their latest visit, every event against the days before, visitors never named with new and returning; P1055-P1058 |
-| [Needs you becomes a watcher](2026-11-28-needs-you-watcher.md) | each open alert one row with its fix (Check again, Back up now, Assign to me); a connection that stops working is an alert, emailed once, closed when it answers; P1080-P1083 |
+| [Needs you becomes a watcher](2026-11-28-needs-you-watcher.md) | each open alert one row with its fix; a broken connection is an alert, emailed once; P1080-P1083 |
 | [Sidebar pins and brand buttons](2026-11-28-sidebar-pins-and-brand-buttons.md) | any page pinned under Home by an Owner; `BrandButton` connects in the app's colours, Data's sign-in on its own; P1084-P1086 |
 | [Cloudflare's security events and Workers in an app's full view](2026-11-28-cloudflare-lists.md) | What its security stopped, the latest 100 first, with counts by action and host |
 | [Reports' Website tab shows one analytics app at a time, each by its logo](2026-11-28-apps-apart.md) | No board of every app at once; the first app opens alone; an Apps row of logos, each named on hover; P1087-P1089 |
@@ -134,4 +134,5 @@ The later records of 25 November, and those since (from 10 December):
 | [Logos](2026-12-21-logos.md) | P2710-4 |
 | [Logos](2026-12-21-logos.md) | P2710-7 |
 | [Goals](2026-12-21-goals.md) | P2600-P2603 |
+| [Survey](2026-12-21-survey.md) | one-tap ratings, CSAT; P2620-P2626 |
 | [Time clock breaks](2026-12-21-timeclock-breaks.md) | breaks, overtime, billable; P2610-P2614 |

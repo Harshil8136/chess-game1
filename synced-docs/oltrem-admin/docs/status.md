@@ -23,5 +23,4 @@ sources: [this repository; archive/records/2026-11-26-status-history.md]
 | 4 | The acceptance: two providers as rows with test accounts, detection on the sandbox domain, a canary and a delivery webhook round trip, failover by disabling the active row | the sandbox and the owner's test accounts |
 | 5 | The acceptance: a nightly export of the sandbox under the bucket lock, a restore drill, the kit version, every budget on Status | the sandbox |
 | 6 | Publishing to GitHub Packages and previews on a branch | not planned: Oltrem stays private, each client repository carries the kit inside it |
-| Kit tool | The restore point marks only the main database, not `AI_DB` | not started |
 | All | The phone tests owed | the owner: [the lists](phone-tests.md) |

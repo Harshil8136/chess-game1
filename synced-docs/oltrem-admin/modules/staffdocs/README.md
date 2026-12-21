@@ -29,7 +29,8 @@ client's one database, nothing deleted (a document is archived).
 | `PATCH /docs/:id`, `POST /docs/:id/renew`, `POST /docs/:id/archive` | `staffdocs.manage` |
 | `GET /search`, `GET /todo` | any account; the store narrows them |
 
-The AI door's action is `find_staff_documents`. Every change is an audit row:
+The AI door's action is `find_staff_documents`; its changes ask first. A privacy request finds the
+person's documents (`personal`). Every change is an audit row:
 `staffdocs.create`, `.edit`, `.renew`, `.archive`, `.unarchive`.
 
 ## Pages

@@ -106,6 +106,8 @@ A website form's file field (`@oltrem/forms`, 2026-12-21) sends its files the sa
 `drive.takeFormFiles`: at the form's place in Website forms / the form's name (folders made when
 missing, a slash in the name kept out), each judged, counted and numbered as above, shown as
 "address (website form)" and audited `files.form-upload`; one refused is named on the answer.
+A form adds at most 100 MB a day (`FORM_DAY_BYTES`, `KIT-E-2416`); a refusal is audited
+`files.form-full`, so a flood of answers cannot fill the storage.
 
 ## Shared with a customer
 
