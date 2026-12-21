@@ -5,7 +5,7 @@ manifest check** that keeps a client's Worker at one of each resource (plan 9.1,
 **`migrations sync`** and **`migrations apply`** for the kit's migrations (plan 10), **`setup`** for
 the steps a new client repository needs (plan 15.3), **`docs`** for the generated reference (plan
 15.5), **`check agents`** and **`check tokens`** for the instruction files and the token registry
-(plan 15.1, 9.4), the **doctor** with its ten checks, and, since phase 3, **`new module`**, which
+(plan 15.1, 9.4), the **doctor** with its twelve checks, and, since phase 3, **`new module`**, which
 writes a complete module into a client repository from the kit's module template (plan 4.3 and 18),
 and, since phase 5, **`backup setup`**, what the nightly backup needs on the account after the first
 deploy, **`backup drill`**, the monthly restore drill (plan 9.3), **`github report`**, the deploy

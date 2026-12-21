@@ -3,7 +3,7 @@ title: "@oltrem/cli: `oltrem mail`, `oltrem upgrade`, `oltrem doctor`, in the ki
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [packages/cli/src/mail.ts, upgrade.ts, checks.ts, doctor.ts, scripts/package.mjs]
+sources: [packages/cli/src/mail.ts, upgrade.ts, template-sync.ts, checks.ts, doctor.ts, scripts/package.mjs]
 ---
 
 # @oltrem/cli: `oltrem mail`, `oltrem upgrade`, `oltrem doctor`, in the kit repository
@@ -51,9 +51,13 @@ After installing a new kit version, before verify. It writes nothing until every
 | `UP-SIZE-01` | The dry-run bundle against 64 MiB (`SIZE_LIMIT`) and the startup against 1 s; warns from 70 % |
 
 Then it removes any `assets` line (`withoutAssets`: a Worker with assets gets no Access sign-in),
-copies the new migrations, writes the reference, records the versions in `migrations/kit.json`
-and prints each `@oltrem/*` package's `CHANGELOG.md` notes since the last recorded version. Then
-`pnpm verify`, commit, push. Exit `0` wrote, `2` wrote with warnings, `1` a check failed, `3` no
+copies the new migrations, takes in the client template's new parts (`src/template-sync.ts`),
+writes the reference, records the versions in `migrations/kit.json` and prints each `@oltrem/*` package's `CHANGELOG.md` notes since the last recorded version. Then
+`pnpm verify`, commit, push.
+
+**The template sync** adds what is missing (bindings such as `ai` and `AI_DB`, their manifest
+rows, kit packages from `kit/`, new template files) and rewrites the kit's own files; Mail stays
+`oltrem mail add`'s. Exit `0` wrote, `2` wrote with warnings, `1` a check failed, `3` no
 wrangler configuration or kit package.
 
 **`--from <folder>`** takes a newer `pnpm kit:pack` folder into `kit/` (exactly one file per
@@ -74,6 +78,7 @@ Runs the check registry (`src/checks.ts`) here: one line per check, `pass`, `fai
 | `MANIFEST-01` | the Worker matches its manifest; skipped without one | the rule or file |
 | `MIG-01` | every kit migration copied unchanged, `kit.json` current | `oltrem migrations sync` |
 | `MAIL-01` | Mail all in or all out, and a named package installed | `oltrem mail add` or `remove`; `pnpm install` |
+| `AI-01` | `AI_DB`, the `ai` binding and `@oltrem/ai` are in | `oltrem upgrade` |
 | `WF-01` | `.github/workflows/deploy.yml` is there | copy it from the template |
 | `CF-SEC-02` | `secrets.required` names exactly the mounted modules' key recipes | the two blocks to write |
 | `TOKEN-01` | every secret name used has a registry row | add the row with its reason |

@@ -45,7 +45,7 @@ are checked against it by `pnpm check:agents`.
 
 | Command | What it does |
 |---|---|
-| `pnpm verify` | the one gate: every check below in order, one line each; the failing one prints in full |
+| `pnpm verify` | the one gate: every check below, one line each; the failing one prints in full |
 | `pnpm dev` | the client template's portal on this computer, its screens behind a sign-in only `localhost` has |
 | `pnpm ui:build` | rebuilds the screens' stylesheet |
 | `pnpm test` | the tests of the verify chain itself (`scripts/*.test.mjs`) |
