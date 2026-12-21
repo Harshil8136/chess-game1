@@ -64,12 +64,11 @@ is refused ("Mailbox full") with a critical alert, and nothing kept is deleted (
 
 - **Sandbox:** `allow-popups allow-popups-to-escape-sandbox allow-scripts`, never
   `allow-same-origin`, `allow-forms` or `allow-top-navigation` (a test holds it): the frame is an
-  origin of its own. Its one script is ours, a height handler allowed by its SHA-256; DOMPurify
-  strips every script a message carries.
-- **Its own policy in `srcdoc`:** `default-src 'none'; style-src 'unsafe-inline'; img-src data:
-  blob:; font-src data:; media-src 'none'; form-action 'none'; frame-ancestors 'self'`, with the
-  portal's picture proxy added to `img-src` only after **Show images**. Browsers ignore
-  `frame-ancestors` in a meta tag; the portal's own header sends it.
+  origin of its own. Its one script is ours, `height.js`, named by address (a `srcdoc` frame keeps
+  the portal's no-inline policy too); only it may be read cross-origin. DOMPurify strips every
+  script a message carries. Pages start the reader with `boot.js`, never inline.
+- **Its own policy in `srcdoc`:** `default-src 'none'`, height.js, inline styles, data: and blob:
+  pictures, no forms; the picture proxy only after **Show images**.
 - **Links never move the frame:** `<base target="_blank">` is injected and the message's own base
   removed; DOMPurify sets `target="_blank" rel="noopener noreferrer"` on every link and strips
   `<form>` and every control; `no-referrer` hides the portal's address.

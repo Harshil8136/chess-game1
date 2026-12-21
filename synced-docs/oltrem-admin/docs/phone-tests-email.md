@@ -61,3 +61,8 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P1919 | Email a deactivated person | In hello@ |
 | P1920 | Mailboxes: a person's row | Where mail goes: own email |
 | P1921 | Write, Preview | Phone, Desktop, Dark mode |
+| P2545 | Open a received email | Words show, contact fills |
+| P2546 | Compose, no sender | One red line |
+| P2547 | Compose, phone | One tool row; Aa |
+| P2548 | Inbox, phone | Compose at bottom right |
+| P2549 | Campaign draft, type | Draft · saved |

@@ -13,25 +13,24 @@ sources: [modules/email/src/write-page.tsx, pages.tsx, folders.tsx, usage-page.t
 
 ## Write
 
-Email, Compose (`/email/write`) sends one email a person writes, as a mail app does. With no
+Email, Compose (`/email/write`) sends one email a person writes. With no
 address to send from, the page is the setup: connect an email service (Email, Providers), then read
 its addresses (`?intent=discover`, `POST /domains/discover`) or add one. [Ready to
 send](bulk-mails-pipe.md#ready-to-send) sits in the Send bar: a green check while every check
 passes, words when one needs a look; it opens to every check with Check again (`?intent=recheck`).
-A check that stops all mail shows a card above Compose with the page that fixes it.
+A check that stops all mail is one red line atop the card: its fix and Check again (`ReadyStrip`).
 
 **The compose card** (`ComposeSheet`): From, To, Cc and Bcc (folded behind **Cc/Bcc** while
-empty), Subject, the message, and a bar at its foot: **Send** with its **Schedule send** arrow, a
-paper clip (a dropped or pasted file attaches too, `data-drop-file`), the template picker, Preview,
+empty), Subject as the heading (**Send separately** once two are in), the message, and a bar: **Send** with its **Schedule send** arrow, a
+paper clip (or drop or paste a file, `data-drop-file`), the template picker, Preview,
 Ready to send, and **More** (Save draft, Save as template, Words or HTML for `email.write.code`, the
-marks). Ctrl or Cmd with Enter sends. On a phone it fills the screen, the bar is one row and the
-portal's own bar hides. **Another address** in From opens a dialog for `email.senders.add` or
+marks). Ctrl or Cmd with Enter sends. On a phone it fills the screen, Send is its plane, the tools scroll, formatting hides
+behind **Aa** and the portal's bar hides; on a computer it is one centred column. **Another address** in From opens a dialog for `email.senders.add` or
 `email.senders.manage` ([Senders](senders-and-sending-domains.md#senders-and-sending-domains)).
-Every part works without the script. A link may start a new email with `?to=`, `?subject=`, `?body=` (`startFrom`, capped; the CRM uses it).
+A link may start a new email with `?to=`, `?subject=`, `?body=` (`startFrom`, capped).
 
-**The composer** (`RichBox`, `rich-box.tsx`, shared with signatures): text size, colour, bold,
-italic, underline, strike, lists, quote, alignment, link (Ctrl or Cmd K), remove formatting, undo
-and redo, over a box that shows the email as it will look. The kit's frame script (`data-rich`)
+**The composer** (`RichBox`, `rich-box.tsx`, shared with signatures): text size and colour, marks,
+lists, quote, alignment, link (Ctrl or Cmd K), undo and redo, over a box that shows the email as it will look. The kit's frame script (`data-rich`)
 fills the plain box with its HTML, posted with `editor=rich` and cleaned again by `cleanRich`. A
 paste keeps only the composer's tags. HTML code pasted or typed (a whole email, a table, a chat's
 fenced block: `codeIn`, `isHtmlCode`) becomes the email's HTML for someone allowed code, and words
