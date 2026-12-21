@@ -3,8 +3,8 @@
 | Field | Value |
 |-------|-------|
 | source_repo | mascotasmadagascar-cmd/cf-vps |
-| source_commit | c04a7118ea491c08c6aa9d2190369035af0516b4 |
-| synced_at | 2026-12-21T15:28:12.952Z |
+| source_commit | 083f62b409e08ee50c6c8679a5379e5b8bacc715 |
+| synced_at | 2026-12-21T21:30:35.751Z |
 | files | 15 |
 
 Published by `.github/workflows/sync-docs.yml` from the allow-list in `scripts/docs-mirror.mjs`; everything else in the repository is private.

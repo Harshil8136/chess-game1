@@ -199,7 +199,9 @@ Every page has the same three layers (see the design system, `documentation/refe
 - Main: the runs that are running or waiting, with a live output link and Stop; a card per job
   (state, schedule in words and the next run, last run, the latest 24 results, limits, last
   success) with its controls; a history (today, 7 or 30 days) filtered by result, job and what started
-  it, with each job's success rate, timings and a timeline; and "Could a job start now?", the
+  it, with a runs chart (finished runs per hour for today, per day otherwise, stacked as succeeded,
+  failed or missed, and cancelled, with the totals as its legend), each job's success rate, timings
+  and a timeline; and "Could a job start now?", the
   busy rule read live (the last minutes of processor use against the mark, memory, pressure,
   slots). Opening a job or a run shows a sheet; a run shows its timing, steps, the secrets it
   was given (names) and its output, live while it runs.
