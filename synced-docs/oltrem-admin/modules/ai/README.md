@@ -8,7 +8,7 @@ company added, every call through AI Gateway and inside spending limits no call 
 | Tab | Path | Who |
 |---|---|---|
 | Assistant | `/ai` | everyone: a question, its answer with sources, your earlier questions |
-| Usage | `/ai/usage` | `ai.usage.read`: every limit set, with what is spent ($0.00 before a first call); spend this month by feature, model, person |
+| Usage | `/ai/usage` | `ai.usage.read`: every limit set, with what is spent ($0.00 before a first call); spend this month by feature and model, and by person only with `ai.logs.read` (everyone's history) |
 | Logs | `/ai/logs` | your own calls; all with `ai.logs.read`; CSV with `ai.logs.export` |
 | Models | `/ai/models` | `ai.usage.read`: slots, models and prices; `ai.settings.manage` picks each slot's model |
 | Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: library items, questions AI could not answer |
