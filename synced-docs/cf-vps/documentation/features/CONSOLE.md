@@ -613,7 +613,9 @@ screen shows. Access edits save to the local test database on the PC, never the 
 - One screen per page: `src/ui/screens/*.tsx`. What a page says and lists is a pure function in
   `src/ui/<page>-view.ts` (the status sentence, counts, filters, ordering), tested in
   a matching `test/ui-*.test.ts`; the screen only draws what it returns. Alerts and Timeline
-  share `audit-view.ts`; Restore tests use `restore.ts`.
+  share `audit-view.ts`; Restore tests use `restore.ts`. An About sheet's parts and mono text:
+  `src/ui/components/about.tsx`. The agent's answers are typed once, in `contract/views.ts`;
+  the collectors import those types rather than declaring their own.
 - The Terminal: `src/ui/screens/Terminal.tsx`; its keys, swipes and text size in
   `src/ui/terminal-keys.ts`; the text Copy all and Select text take in `src/ui/terminal-text.ts`; its connection in `src/ui/terminal-link.ts`; the typed letters it
   draws before the echo in `src/ui/terminal-predict.ts`; the socket in
