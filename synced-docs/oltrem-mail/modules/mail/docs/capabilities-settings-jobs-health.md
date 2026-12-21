@@ -18,6 +18,8 @@ sources: [modules/mail/src/module.ts, inbox.ts, errors.ts]
 | Capability | `mail.manage` | Set them up; on the Owner floor (Routing changes where a domain's mail goes) |
 | Capability | `mail.inbox.read` | Read the mailboxes at the person's places, change a conversation's state |
 | Capability | `mail.inbox.reply` | Answer from a mailbox's address |
+| Capability | `mail.notes.read` | See a conversation's internal notes (class read) |
+| Capability | `mail.notes.edit` | Write a note and mention a reader of the mailbox (class operate) |
 | Capability | `mail.inbox.manage` | Mailboxes, rules, blocked senders, and unsubscribing from a sender for the team (class admin) |
 | Capability | `mail.labels.manage` | Make and rename the team's labels (class operate, 2026-12-20) |
 | Setting | `mail.cloudflare_first` | Paid mode only: customers' transactional mail through Cloudflare first; off |

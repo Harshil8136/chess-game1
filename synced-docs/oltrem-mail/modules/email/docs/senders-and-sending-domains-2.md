@@ -73,7 +73,7 @@ A sideways row of views (`?view=`), each with its count (domains "1 of 2" until 
 
 | View | What it holds |
 | --- | --- |
-| **Addresses** | A pane per domain: its state tag (**Verified**, **Not verified yet**, **Not checked yet**) and "Through Resend, checked 2 hours ago"; its addresses with Edit and Remove; **Defaults** where two could serve. **Add an address** opens one dialog (domain as chips, **Everyday** first) |
+| **Addresses** | A pane per domain: its state tag (**Verified**, **Not verified yet**, **Not checked yet**) and when it was checked; its addresses with Edit and Remove; **Defaults** where two could serve. **Add an address** opens one dialog (domain as chips, **Everyday** first) |
 | **Domains** | A pane per domain with **Check again**, the **Gmail, Yahoo and Outlook rules** line, and **Checks and DNS records: 2 of 3 pass** folded (open while failing); **Remove the domain** once it has no address |
 | **Kinds of mail** | Each kind's address; shown only when there are kinds |
 

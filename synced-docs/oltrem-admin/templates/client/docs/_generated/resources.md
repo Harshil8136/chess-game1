@@ -25,12 +25,13 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | `LIMIT_15` | ratelimit |
 | `LIMIT_6` | ratelimit |
 | `LIMIT_60` | ratelimit |
+| `MAIL_PRESENCE` | durable_object |
 | `METRICS` | analytics_engine |
 
 | What | Names |
 |---|---|
 | Queues | `oltrem-client-events`, `oltrem-client-events-dlq` |
-| Durable Object classes | none |
+| Durable Object classes | `MailPresence` |
 | Crons | `* * * * *` |
 | Vars | `CLIENT_ID`, `ENVIRONMENT`, `PUBLIC_HOST` |
 | Secrets (by name) | `ACCESS_AUD`, `KEK`, `KIT_OPS_TOKEN` |

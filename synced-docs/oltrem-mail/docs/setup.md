@@ -18,28 +18,26 @@ and 3, forwarding in bundle F. Routes and settings: the email module's README an
 
 One card (Email, Set up) does every step in one press and lists each in words.
 
-- **The From address.** Its domain is read after the @; "Use a different sending subdomain" (or a
-  an address typed at `mail.example.com`) sets up that subdomain at the provider. The zone is found by
-  walking up the name, and records are written relative to it.
+- **The From address.** Its domain is read after the @; "Use a different sending subdomain" (or an
+  address at `mail.example.com`) sets up that subdomain. The zone is found by walking up the name.
 - **Continue with Resend first** (2026-12-01, the owner: sign-in first, keys last). Where the kit's
   sign-in service can sign in to Resend, the card opens with Resend's button, apart from the key
   box: sign in on Resend's page (full access, no app registered), come back "Signed in to Resend",
-  type only the address. The token lasts 15 minutes and is renewed before each use; a refresh
-  Resend no longer knows says "sign in again". Back unconnected, the page says why.
+  type only the address. The token lasts 15 minutes, renewed before each use; a refresh Resend no
+  longer knows says "sign in again". Back unconnected, the page says why.
 - **Continue with Google for Gmail** (2026-12-05, the owner: Google's review-free scopes only).
   Where the sign-in service offers `gmail`: scope `gmail.send`, which reads no mail. Back signed in,
-  the card asks only for the name; the sender is the Google account's own address
-  (domain vouched for by Gmail), no delivery reports (a bounce returns to that inbox), at most 500 a
-  day, counted by the portal. Gmail is never a tap choice: it has no key.
+  the card asks only for the name; the sender is the Google account's own address, no delivery
+  reports (a bounce returns to that inbox), at most 500 a day, counted by the portal. Gmail is never a tap choice: it has no key.
 - **The key.** Its start names the provider: `re_` Resend, `xkeysib-` Brevo, `SG.` SendGrid,
   `api-` SMTP2GO, `AKIA` Amazon SES. Otherwise (Mailjet and Postmark keys look generic) the
-  domain's DNS preselects one, and only then a sideways row of logos asks for a tap. A key of the
-  wrong kind (Brevo's SMTP key) is refused in words.
+  domain's DNS preselects one, and only then a row of logos asks for a tap. A key of the wrong kind
+  (Brevo's SMTP key) is refused in words.
 - **Extra fields only when needed:** Mailjet its secret key; Amazon SES a secret and region; SMTP a
   host, user and password.
 - **Then by itself:** the domain added at the provider and its records written on Cloudflare (only
   added, never a second SPF, a parent's DMARC never weakened); a domain not passing is checked
-  every five minutes in its first hour, hourly in its first day, then daily, and warns on System
+  every five minutes in its first hour, hourly in its first day, then daily, warning on System
   health after a day; each domain says whether it is ready for Gmail, Yahoo and Outlook; delivery
   reports registered (section 3); the placement test
   ([the record](../archive/records/2026-11-02-sets-itself-up.md)).
@@ -47,8 +45,7 @@ One card (Email, Set up) does every step in one press and lists each in words.
 ## 2. "Use Cloudflare email"
 
 Cloudflare Email Sending to any recipient is not on Workers Free, but the `send_email` binding
-still sends, with no count limit, to the account's verified addresses from a domain with Email
-Routing on. The card starts from the portal's main address (`email.from_address`,
+sends, with no count limit, to the account's verified addresses from a domain with Email Routing on. The card starts from the portal's main address (`email.from_address`,
 `email.from_name`) and sets up both plans:
 
 1. **Where mail is received.** A domain that receives mail elsewhere (Google Workspace, Microsoft
@@ -56,12 +53,13 @@ Routing on. The card starts from the portal's main address (`email.from_address`
    records are never replaced without an explicit choice.
 2. **Email Routing on** (`POST /zones/{zone_id}/email/routing/dns`, which adds and locks MX and
    SPF), with Email Routing Rules Edit and DNS Edit ([decision 3](plan.md#11-the-owners-decisions)).
-   A 403 shows the one dashboard tap.
+   A 403 shows the dashboard tap.
 3. **Staff verified:** each is added to Verified Destination Addresses and presses Cloudflare's link
    once; the state is read back on demand, every five minutes for a day, then daily, kept in the
    database, never KV.
-4. **The domain onboarded for sending, and the test.** Cloudflare has no onboarding API: a dashboard tap, and the key never needs Email Sending Edit. A test
-   refused only for that is sent again every five minutes for a day (`mail.soon`). An unverified
+4. **The domain onboarded for sending, and the test.** Cloudflare has no onboarding API: a dashboard
+   tap, and the key never needs Email Sending Edit. A test refused only for that is sent again every
+   five minutes for a day (`mail.soon`). An unverified
    recipient says "verify it first"; any other failure says "could not check, try again" and never
    guesses a mode (R-10). The mode is Paid only when the plan setting says Workers Paid, and a plan
    change asks for the test again. In Paid mode Cloudflare writes its records on
@@ -81,8 +79,8 @@ never the raw `EmailMessage`; the binding is `"send_email": [{ "name": "EMAIL" }
 ## 3. Delivery reports, registered by themselves
 
 The Sent timeline, the do-not-mail list and the bulk self-pause (0.1% complaints, 5% bounces) need
-the provider's reports, so once a domain checks out the portal registers its address for
-delivered, bounced, complained and opened:
+provider reports, so once a domain checks out the portal registers for delivered, bounced,
+complained and opened:
 
 | Provider | Registered by | A report checked by |
 |---|---|---|
@@ -91,8 +89,8 @@ delivered, bounced, complained and opened:
 | Mailjet | its event callback API, one call per event | the token in the address |
 | The others | the kit's guided manual step | the kit's six signature schemes |
 
-- **The address** is `/hooks/email/<provider instance>/<token>`: `/api/` sits behind sign-in and
-  the cross-site check, `/hooks/` before sign-in for this. One per instance.
+- **The address** is `/hooks/email/<provider instance>/<token>` (`/hooks/` sits before sign-in,
+  `/api/` behind it). One per instance.
 - **The secret** is sealed under the kit's KEK, not a Worker secret, so it has no registry row (R-05).
 - **Limits:** Resend's webhook API needs a full-access key (else the manual step); Mailjet has no
   "delivered", its "sent" means accepted; "opened" overcounts (Apple Mail opens for privacy), so it
@@ -108,7 +106,7 @@ main provider is down to its last tenth.
 SPF allows 10 DNS lookups and 2 that find nothing; past that receivers treat it as broken. The
 portal counts as RFC 7208 does (`include`, `a`, `mx`, `ptr`, `exists`, `redirect`, through every
 include), warns at 9 (`SPF_FULL_AT`) and refuses a provider that would pass 10. Where each route
-puts its SPF (the counter measures live records, not this list):
+puts its SPF (the counter reads live records):
 
 | Route | Its SPF | Added at the root |
 |---|---|---|
@@ -120,10 +118,9 @@ puts its SPF (the counter measures live records, not this list):
 
 ## 5. Forwarding, as ImprovMX does it
 
-Forwarding (`/email/settings/forwarding`) has two views, **ImprovMX** and
-**Cloudflare**; it opens on ImprovMX unless Cloudflare already forwards a domain and ImprovMX is
-not connected ([bundle F](../archive/records/2026-11-02-forwarding.md),
-[ImprovMX view](../archive/records/2026-11-12-forwarding-through-improvmx.md)).
+Forwarding (`/email/settings/forwarding`) has two views, **ImprovMX** and **Cloudflare**; it opens
+on ImprovMX unless Cloudflare already forwards a domain and ImprovMX is not connected
+([bundle F](../archive/records/2026-11-02-forwarding.md)).
 
 ### 5.1 Through ImprovMX, with its key
 
@@ -132,9 +129,9 @@ not connected ([bundle F](../archive/records/2026-11-02-forwarding.md),
 ([`IMPROVMX_API_KEY`](reference/tokens.md)). The view then reads ImprovMX live, at most 10 calls:
 the account and plan, the first 8 domains (the rest named) with whether each forwards, their
 aliases (200 a domain) with people and webhook counts, a records check (MX, SPF, DKIM, DMARC) and
-the newest 20 messages. Add a domain, add an alias (`*` for every other address), change and delete
-go to ImprovMX at once, audited by address, people checked first (ten at most); ImprovMX's refusals
-show in its words. **Disconnect** forgets the key; the aliases keep forwarding. While connected,
+the newest 20 messages. Adding a domain or alias (`*` for every other address), changing and
+deleting go to ImprovMX at once, audited by address, people checked first (ten at most); its
+refusals show in its words. **Disconnect** forgets the key; the aliases keep forwarding. While connected,
 the Cloudflare view rests: its jobs and checks skip those domains and delete nothing.
 
 ### 5.2 Through Cloudflare
@@ -147,8 +144,8 @@ verified in Email Routing: Cloudflare emails each a link, eight a press and the 
 five-minute job, and the alias starts once one is pressed.
 
 A domain is looked up in the account's zone (never cached DNS): with no MX, Routing is turned on;
-with Cloudflare's, its state is read; with ImprovMX's, aliases are set ahead and mail keeps going to
-ImprovMX until **Move from ImprovMX**; with another service's, nothing changes (use a subdomain).
+with Cloudflare's, its state is read; with ImprovMX's, aliases are set ahead and mail keeps going
+there until **Move from ImprovMX**; with another service's, nothing changes (use a subdomain).
 
 **Read from ImprovMX** takes the key for that press only (never stored) and imports every domain's
 aliases, 200 a page, in at most 12 ImprovMX calls beside 35 Cloudflare ones; an unreached domain is
@@ -165,15 +162,14 @@ saying so; the same list again changes nothing.
 4. ImprovMX's MX are deleted and Routing turned on; if Cloudflare refuses either, ImprovMX's records
    go back at once.
 
-**Move back** adds ImprovMX's MX beside Cloudflare's (both forward), turns Routing off
-and takes Cloudflare's include out; ImprovMX is never changed by either. It is refused, with
-dashboard steps, while the zone also carries the sending route, another forwarding domain or
-mailboxes.
+**Move back** adds ImprovMX's MX beside Cloudflare's (both forward), turns Routing off and takes
+Cloudflare's include out; ImprovMX is never changed by either. It is refused, with dashboard steps,
+while the zone also carries the sending route, another forwarding domain or mailboxes.
 
 **On the builder's computer** Cloudflare is never asked: domains say "On this computer", people
-count as confirmed, and **Send a test** (here and on Mailboxes) reports forwarded, kept or refused.
-Every Cloudflare and DNS call is counted: 35 a press, 8 a five-minute run, inside Workers Free's 50.
-Moves, move backs and imports are audited, refusals too.
+count as confirmed, and **Send a test** reports forwarded, kept or refused. Every Cloudflare and DNS
+call is counted: 35 a press, 8 a five-minute run, inside Workers Free's 50. Moves, move backs and
+imports are audited, refusals too.
 
 ## 6. Landing in Gmail's Primary tab, not Promotions
 
@@ -182,30 +178,30 @@ how that reader treated the sender before. The portal keeps marketing signs off 
 
 | Sign | What the portal does |
 |---|---|
-| Tracking pixels and rewritten links | Everyday mail asks the provider not to track where it can for one message (Postmark, SendGrid, Mailgun, Mailjet); Resend tracks only when switched on for the domain |
-| A provider that tracks every message (Brevo, Sender) | Everyday mail goes through another provider first; with none, Ready to send names the fix |
-| `List-Unsubscribe` and an unsubscribe footer | Only on campaigns, which need both and mostly land in Promotions (not spam) |
-| A campaign that reads as an advert | Sent as a plain letter; its preview names each sign (an offer in the subject, capitals, rows of !, many links, a design, a newsletter From name) |
-| An everyday email that reads as an offer | Write asks once, naming each sign and any link that goes nowhere (`#`, yourwebsite.com) |
-| One address for campaigns and everyday mail | The campaign page warns: Gmail learns the address as Promotions |
-| Campaign tracking | Off since 2026-12-11: a campaign asks the provider not to track unless its **Track opens and clicks** switch (Pace) is on; Resend follows the domain's switch |
-| Short links, mostly-picture emails, a fake `Re:`/`Fwd:` subject, a subject over 90 characters | Named on Write (short links, pictures) and the campaign preview (all four) |
-| A link whose words show one site and go to another | Write says it on its own: filters read it as phishing |
-| Complaints | A campaign pauses itself above 0.1% spam reports, Gmail's target (it blocks above 0.3%) |
+| Tracking pixels and rewritten links | Everyday mail asks the provider not to track where it can; Resend tracks only when switched on for the domain |
+| A provider that tracks every message (Brevo, Sender) | Everyday mail goes through another provider first; else Ready to send names the fix |
+| `List-Unsubscribe` and an unsubscribe footer | Only on campaigns, which need both and land in Promotions, not spam |
+| A campaign that reads as an advert | Sent as a letter; its preview names each sign (offer in the subject, capitals, rows of !, many links, a design, a newsletter From name) |
+| An everyday email that reads as an offer | Write asks once, naming each sign and any dead link (`#`, yourwebsite.com) |
+| One address for campaigns and everyday mail | The campaign page warns: Gmail files it under Promotions |
+| Campaign tracking | Off: a campaign asks the provider not to track unless its **Track opens and clicks** switch (Pace) is on; Resend follows the domain's switch |
+| Short links, mostly-picture emails, a fake `Re:`/`Fwd:`, a subject over 90 characters | Named on Write (links, pictures) and the campaign preview (all four) |
+| A link whose words show one site and go to another | Write says it: filters read it as phishing |
+| Complaints | A campaign pauses itself above 0.1% spam reports, Gmail's target; all pause at 0.3% in 30 days (`campaigns.paused.complaints`), never resumed by themselves |
 | Postmaster data | Bulk mail carries `Feedback-ID: <campaign>:bulk:oltrem`: Postmaster Tools shows spam rate per campaign |
-| Business info without a mailing address | A campaign waits for name, address, a contact (CASL) |
+| Business info without an address | A campaign waits for name, address, contact (CASL) |
 
-The client's own part: everyday mail through a provider that does not track (Resend, Postmark,
-Mailgun); campaigns from their own subdomain (`news.example.com`); everyday mail written as a
-letter from a person's name with a read reply address; DMARC to `p=quarantine` once reports pass;
-Gmail Postmaster Tools and Yahoo's Sender Hub (free) to watch the domain; a few customers replying
-or moving one email to Primary. The owner's tests of 2026-11-12 and 2026-11-15 landed in Promotions for their content, not their sending
-([cause](../archive/records/2026-11-12-promotions-tab-cause.md),
-[campaigns as letters](../archive/records/2026-11-15-campaigns-as-letters.md)).
+The client's own part: everyday mail through a provider that does not track (Resend, Postmark, Mailgun); campaigns from their own subdomain (`news.example.com`); everyday mail as a
+letter from a person with a read reply address; DMARC to `p=quarantine` once reports pass;
+Gmail Postmaster Tools and Yahoo's Sender Hub (free); a few customers replying or moving one email
+to Primary. Why November's tests landed in Promotions: [cause](../archive/records/2026-11-12-promotions-tab-cause.md).
 
-**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?": each domain's
-stored checks with fixes (section 7's Replies too), 7 days of bounce and complaint rates against
-Gmail's lines, whether every service tracks, and the free Postmaster tools.
+**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?" from one
+`GET /api/email/deliverability` (stored checks, 30 `email_daily` rows, 30 audit rows; no provider, no
+DNS): a score ring from groups A and B, Checks with Fix links, 30-day rates (spam 0.1% target, 0.3%
+limit; bounces 2%), Room to send, a 30-row timeline, tracking and the free Postmaster tools. The
+DMARC helper offers the next record (none, quarantine, reject) only after 30 days of aligned mail,
+not stored yet ("not enough data"); paste-only, as the Cloudflare route only adds records.
 
 ### 6.1 The portal's own notices: Updates, and the one sure way to Primary
 
@@ -231,4 +227,4 @@ address now has a **Replies** line in its domain's check, Ready to send, Deliver
   else (a live mailbox holds it) the Worker. Never a change or delete, Routing on or off, or MX.
   Audited `email.replies-fix`. Otherwise a critical alert names the steps, a day apart at most.
 
-It never stops mail; it runs daily, on **Check again** and when an address is added ([details](../modules/email/docs/senders-and-sending-domains-2.md)).
+It never stops mail; it runs daily, on **Check again** and on a new address ([details](../modules/email/docs/senders-and-sending-domains-2.md)).

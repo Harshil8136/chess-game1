@@ -17,17 +17,17 @@ queue message per email would spend the free plan's 10,000 queue operations a da
 
 | Part | What it does |
 | --- | --- |
-| `bulk.route(env, tenantId, senderId, { files? })` | The instance the sender's domain was set up through while active or a failover, else the active one; never switched mid-send. Answers `batch` (100 for Resend, 1 without a batch), `repeatable` (the provider honours a key), `left` (`{ left, window, resets }` or null) and `files` (bytes a message may carry; `files: true` makes the batch 1). A removed, everyday-only or not-passing sender is the reason it cannot |
+| `bulk.route(env, tenantId, senderId, { files? })` | The instance the sender's domain was set up through while active or a failover, else the active one; never switched mid-send. Answers `batch` (100 for Resend, else 1), `repeatable`, `left` (`{ left, window, resets }` or null) and `files` (bytes a message may carry; it makes the batch 1). A removed, everyday-only or not-passing sender is the reason it cannot |
 | `bulk.send(env, { tenantId, senderId, template, items, key, tag?, files? })` | One slice: one batch call under `key`, or one call each, `PARALLEL` (6) at a time. The do-not-mail list and `lists.unreachable` are read at the send (skipped as `no mail reaches it (...)`). Every result is kept in `email_messages` in one statement. Items with `attachments` go one per call |
 | `emailed(env, session, limit)` | The addresses the person wrote to from Write lately, for a campaign's **From your email** |
-| `files` | A campaign's files, in Write's tables with owner `campaign`: `on`, `add` (`person` `*`, an address, or empty for the list's file column; `CAMPAIGN_FILES_MAX` 1,000 and `CAMPAIGN_FILES_BYTES` 1 GB; one over `FILES_MAX_BYTES` goes as a link), `list`, `remove`, `removeAll`, `links` (a day-long link per file a run sends). `email.files` never removes them |
+| `files` | A campaign's files, in Write's tables with owner `campaign`: `on`, `add` (`person` `*`, an address, or empty for the list's file column; `CAMPAIGN_FILES_MAX` 1,000 and `CAMPAIGN_FILES_BYTES` 1 GB), `list`, `remove`, `removeAll`, `links` (a day-long link per file a run sends). `email.files` never removes them |
 | Each person's outcome | `sent` (provider id); `refused` for good, with the words; `skipped` (do-not-mail); `repeat`, no answer from a keyed provider: sent again under the same key; `unclear`, no answer from an unkeyed one: never sent again by itself; `again`, nothing sent (a 503 too): a later run. No answer is sorted by `providerFailure` (`src/routes.ts`) |
 | The run stops | On slow down, allowance used up, a refused key, account or domain, or a failure: the rest `again`, `stop` saying why and the seconds to wait |
 
 ## Allowance
 
 `createEmail(...).usage` reads each provider's used and left through the providers module's
-`usage` block, at most every `USAGE_FRESH_MS` (15 minutes) when a page or the bulk engine needs it,
+`usage` block, at most every `USAGE_FRESH_MS` (10 minutes) when a page needs it (a send reads only what is kept),
 kept on the instance. Between asks, a send's usage headers (Resend's) move the kept figures on,
 never failing a taken send; a send-only key keeps the headers' figures. Beside it, the portal's own
 count per instance today, this week and month, from `email_messages`. A figure not given stays

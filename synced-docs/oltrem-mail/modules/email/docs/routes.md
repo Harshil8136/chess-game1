@@ -26,12 +26,15 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `GET /stats` | `email.read` | The last 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way) |
 | `GET /home` | `email.read` | The Home card: the last 24 hours sent, waiting and failed, through `email_messages_created` (migration `1018`) |
 | `GET /report?days=&to=` | `email.read` | The Reports page's Email tab: sent and failed against the period before, a line a day; delivered, opened, bounced and refused once reports came in; each integration's messages; the most soft-bounced addresses (`email_softbounces`) |
+| `GET /quick-replies` | `email.senders.use` | `{ items: [{ id, name, body, personal }] }`: the letters the person may use, shared and own |
+| `POST /written/:id/files/copy` | `email.write` | `{ from }`: copies a sent email's files onto the author's draft |
 | `GET /primary` | `email.self` | Who the portal's own mail comes from: `{ name, from, addresses, domains }`, at most 50, for the Notifications page's Gmail filter and contact card |
 | `POST /primary/test` | `email.self` | A plain untracked test from the main address (`email.primary-test`), keyed by person and minute (`duplicate: true`) |
 | `GET /usage/brief` | `email.read` | The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit |
 | `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month, from `email_daily` |
 | `GET /health` | `email.read` | Deliverability (2026-12-11), the page `/email/deliverability`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 UTC days from `email_daily` (about 7 rows for each service, not every message), the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
-| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam (2026-12-11): `{ signs, dead, masked, noAlt, advice }` (`noAlt`: pictures with no description, HTML only); reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
+| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam: `{ signs, dead, masked, noAlt, advice, score, band, fixes }`; reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
+| `POST /score` (message, `kind`, `fromEmail`, `full`) | `email.read` | The inbox-placement score, 0 to 100 (see [Score](#score-and-limits)): `{ score, band, fixes, checks, cap, caps, blocked, notChecked }`. Fast by default (content, links, HTML; no read); `full: true` adds the From domain's stored checks and the 30-day rollup. No provider, no DNS, no write |
 | `GET /ready` | `email.read` | [Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer |
 | `POST /ready/check` | `email.manage` | Each service asked with its key, the From domain checked, then the readiness |
 | `POST /release` | `email.manage` (company) | Held messages released, the first ten sent now, the rest by `email.release` |
@@ -108,10 +111,28 @@ All need `email.senders.use`; see [Write](write.md).
 | `GET /lists/sample` | `email.lists.write` | `list-sample.csv`, two example rows |
 | `GET /lists/:id?q=&after=` | `email.lists.read` | Counts, last import's reason, 50 people |
 | `PATCH /lists/:id` | `email.lists.write` | Name or description |
-| `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain already looked up and found to take no mail; a domain not yet asked is not counted) |
+| `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain found to take no mail) |
 | `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED` |
 | `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
 | `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |
 | `DELETE /lists/:id` | `email.lists.write` | Delete it and its people |
 | `GET /lists/:id/download/ready` | `email.lists.export` | `{ ready: true }`, or `KIT-E-2004` for a fresh sign-in |
 | `GET /lists/:id/download` | `email.lists.export` | The CSV; audited |
+
+## Score and limits
+
+`src/score/` (pure, shared by Compose, designs and campaigns): A authentication 30, B reputation 25, C content 20, D links 15, E HTML 10. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50, an unsafe link 25 (these block Send to all), complaints at 0.3% 45, a test domain 30, a merge tag left 60. A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, Web Risk and SpamCheck are off with monthly caps.
+
+`src/limits/`: `catalog.ts` is each provider's free and paid plan; `roomRow` the tightest window; `fit` never lets a send pass the room; `mayAsk` allows a provider read every 10 minutes at most, only while an Email page is open, never in a send. `LimitsMeter` is the one meter, `LimitsLine` the builder's Send line.
+
+## Audience (Campaigns › Audience)
+
+| Route | Capability | What |
+|---|---|---|
+| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with kept counts (at most 1,000; counted only on a press), and 50 people from `email_consent` by chip (all, may, ends, dnm), group or address start |
+| `POST /audience/counts` | `email.lists.read` | Count the groups again |
+| `POST /audience/groups` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic) and `topic` |
+| `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
+| `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |
+
+Public hooks under `/hooks/email`: `/f/:formId` (a filled hidden field, a post under 2 s or one with no time is dropped; 5 sign-ups per address hash and 30 per company an hour, kept by one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page behind an HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey`. Optional `contacts(env, tenantId, q, limit)` lists Customers and CRM people for "No consent" rows.

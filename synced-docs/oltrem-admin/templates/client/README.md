@@ -12,7 +12,7 @@ person needs is in [ai.md](./ai.md).
 | Who messages come from | `email.from_address` and `email.from_name` (in `oltrem.config.ts` settings, or an Owner's Settings page); providers are connected on Integrations |
 | Oltrem Mail | Also sends through Cloudflare and keeps mail sent to the portal's mailboxes (the Worker's `email` handler hands each to Mail, kept in the bucket under `mail/inbox/`); the CRM links each kept message and inbox reply to its contacts (Mail's `kept` hook); without it the portal sends through its providers and refuses every address. In when `src/mail.ts` wires it, written only by `pnpm exec oltrem mail add` or `mail remove --confirm remove`; `mail status` says where it stands |
 | Which add-ons it is built with | The Vendor's ticks on Settings, Modules, Add-ons; each release writes them into `src/addons.ts` and the Worker carries only those |
-| What runs on its own | The tick every minute, at most three jobs a run, and the one Workflow, `KitJobs` on `JOBS`, which the tick starts for the nightly backup |
+| What runs on its own | The tick every minute, at most three jobs a run, and the one Workflow, `KitJobs` on `JOBS`, which the tick starts for the nightly backup; Mail's `MAIL_PRESENCE` object (the "is replying" warning) |
 | Who hears of a problem | A lasting Status problem is an alert to `alerts.recipients`, held in `alerts.quiet_hours` |
 | This client's own modules | `modules/`, made by `oltrem new module`, listed in `src/modules.ts`; `oltrem check modules` keeps each within its walls and its migrations adding only |
 | The kit's files | The two workflows, `src/index.ts`, the kit's tests and configuration, `ai.md`: never edited here (`oltrem check files`) |

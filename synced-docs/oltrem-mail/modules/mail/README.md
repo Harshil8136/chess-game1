@@ -10,7 +10,7 @@ sends exactly as before. It also brings the inbox (docs/inbox.md): mail to the b
 addresses kept in the portal, read safely on a phone and answered from the mailbox's address; and
 forwarding the way ImprovMX does it (docs/setup.md section 5): aliases to one or several people,
 the catch-all, an import of ImprovMX's aliases and a guided move of each domain from ImprovMX,
-with Move back.
+with Move back. The inbox works as a team (assign, Done, Board, notes, who is replying).
 What an AI app is told about it, its guide and ready-made actions, is in `src/guide.ts`.
 
 ## Contents

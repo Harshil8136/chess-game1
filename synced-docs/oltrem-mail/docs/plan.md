@@ -51,10 +51,10 @@ when the key does not name its provider); the portal does the rest and sends a t
 one button; each staff member presses Cloudflare's confirmation link once.
 
 **Is it worth it?** Yes, for "the simplest, cheapest, safest mail for a small business": one home
-for all mail, staff mail and alerts free, an inbox that would otherwise cost $6 to $8 a mailbox a
-month, bulk mail that is never sent twice and honours consent, and 12,000 to 15,000 free emails a
-month. Not to replace providers for customers' mail on the free plan (Cloudflare forbids it), run
-a mail server, or copy Google Workspace.
+for all mail, free staff mail and alerts, an inbox that would cost $6 to $8 a mailbox a month,
+bulk mail never sent twice and honouring consent, 12,000 to 15,000 free emails a month. Not to
+replace providers for customers' mail (Cloudflare forbids it), run a mail server, or copy Google
+Workspace.
 
 **Both setups in one repository?** Yes: one Mail setup page, two cards; a business can use both.
 

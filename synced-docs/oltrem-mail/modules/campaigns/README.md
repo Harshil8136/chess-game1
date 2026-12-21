@@ -43,6 +43,8 @@ uploaded CSV inside a campaign is closed. Only people whose consent record allow
 send date get it (`email_consent`, the email module's), checked again before each send; the rest
 are skipped as "no consent for marketing". The footer is locked: the business name, mailing address
 and a contact from the portal's `quotes.business_details` setting, then the optional
-`campaigns.footer` line (why they get it), then the unsubscribe link. `gate.ts` is the pure
+`campaigns.footer` line (why they get it), then the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the pure
 compliance check that Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
 carries the link and a `mailto:` form beside it (the sender's own address, subject "unsubscribe").
+
+**The list, the builder and the results (2026-12-21).** A slim list; a draft opens in a six-line builder (autosave, Duplicate, A/B subject test); a sent one shows its results. Steps: [a campaign step by step](docs/a-campaign-step-by-step.md).

@@ -23,6 +23,8 @@ mail = createMail<Env>({
   email, bindings, on, settings, binding, token, account, plan, index, report,
   bucket: (env) => env.FILES, // the portal's one bucket: the inbox's stored copies
   worker: () => WORKER_NAME, // the name in the client's wrangler file: each mailbox's rule sends here
+  notify: (env, tenantId, principalId, { title, href }) => notifyPerson(env, tenantId, principalId, title, href), // optional
+  presence: (env) => env.MAIL_PRESENCE, // optional: "is replying"
   local: (env) => !env.ACCESS_AUD, // optional: on the builder's computer, mailboxes without Email Routing
 });
 // mount withPages(mail.module, mailPages) beside email.module
@@ -35,7 +37,7 @@ export default {
 };
 ```
 
-docs/kit-contract.md says what each dependency is and how the kit wires them.
+The Worker entry exports `MailPresence` from `@oltrem/mail`. docs/kit-contract.md says what each dependency is and how the kit wires them.
 
 ## The Cloudflare route
 
@@ -50,8 +52,7 @@ docs/kit-contract.md says what each dependency is and how the kit wires them.
 | Its answers | Sorted by `cloudflareFailure` (`src/routes.ts`, `CLOUDFLARE_CODES`): a refusal, setup problem (Sending not ready, a verified-only plan), throttle or used-up day lets the providers try; a receiving server's refusal fails the message; a server error or unknown code pins it (M-1), and since the binding takes no key it reads "May have been sent" |
 | Stopping | `DELETE /api/mail/cloudflare` forgets it here; Routing and verified addresses stay in Cloudflare |
 
-The route's id, `cloudflare`, goes on each message's row in place of an instance id. Cloudflare's
-delivery events are not wired yet.
+The route's id, `cloudflare`, goes on each message's row in place of an instance id; Cloudflare's delivery events are not wired yet.
 
 ## Records on Cloudflare
 
@@ -68,19 +69,17 @@ provider card's press (email's route taker calls `records`), or **Write them** o
 | A DMARC record here or above | Kept, never weakened (`wantedOf` in `@oltrem/email`); with none, the provider's, else `v=DMARC1; p=none` |
 | A new SPF past 10 lookups | Not written; use a subdomain |
 
-A name outside the zone or a refused key ("make the key again with Zone, DNS, Edit") is said per
-record. 12 records a press, one audit row (`mail.records`), the domain checked again after.
+A name outside the zone or a refused key ("make the key again with Zone, DNS, Edit") is said per record. 12 records a press, one audit row (`mail.records`), the domain rechecked.
 
 ## Replies
 
 `createMail` gives email's route taker a `replies` port (`src/replies.ts`) for the Replies check
-(email's `senders-and-sending-domains-2`). `read` finds the domain's zone and reads Email Routing's
-state, its rules (4 pages of 50), the catch-all and the verified destinations: about six calls, none
-that write. `fix` adds one literal rule for an address no rule receives, to the verified destination
-most enabled forward rules use, else to the Worker when a live mailbox holds the address (that
-mailbox keeps the rule's id). It never changes or deletes a rule, never switches Email Routing and
-never touches MX; a key that may not write says what to do in the dashboard. Nothing is read with
-Mail off or on the builder's computer.
+(email's `senders-and-sending-domains-2`). `read` finds the zone and reads Email Routing's state,
+rules (4 pages of 50), catch-all and verified destinations: about six calls, none that write. `fix`
+adds one literal rule for an address no rule receives, to the verified destination most enabled
+forward rules use, else to the Worker when a live mailbox holds the address (that mailbox keeps the
+rule's id). It never changes or deletes a rule, switches Email Routing or touches MX; a key that may
+not write says what to do in the dashboard. Nothing is read with Mail off or on the builder's computer.
 
 ## Routes
 
@@ -110,9 +109,8 @@ Every `mail.manage` route needs it at the company itself (`company`).
 | `POST /api/mail/forwarding/improvmx/domains/:domain/records` | `mail.manage` | ImprovMX checks its records: `{ valid, lines, words }` |
 | `GET /api/mail/forwarding/improvmx/domains/:domain/logs` | `mail.read` | The newest 20 messages forwarded or tried |
 | `POST`, `PATCH`, `DELETE /api/mail/forwarding/improvmx/domains/:domain/aliases[/:id]` | `mail.manage` | Aliases at ImprovMX (`alias`, `*`; `forwardTo` 1 to 10), audited by address |
-| `GET`, `POST /api/mail/try` | `mail.read`; `mail.manage` | On the builder's computer only (404 elsewhere): a test handed to the Worker as Email Routing would; `went` is `forwarded`, `kept` or `refused` |
+| `GET`, `POST /api/mail/try` | `mail.read`; `mail.manage` | Builder's computer only (404 elsewhere): a test handed to the Worker as Email Routing would; `went` is `forwarded`, `kept` or `refused` |
 
 The inbox's routes are in [the inbox](inbox.md). Each step answers `{ ok, words, dashboard? }`. A
 key Cloudflare does not accept (401, or codes 6003, 6111, 9106, 9109, 10000, 10001) is named with
-the fix: a new `KIT_OPS_TOKEN`, or forwarding through ImprovMX. Each call to Cloudflare or ImprovMX
-waits `CALL_MS` (15 s) at most.
+the fix: a new `KIT_OPS_TOKEN`, or ImprovMX. A call to Cloudflare or ImprovMX waits `CALL_MS` (15 s) at most.

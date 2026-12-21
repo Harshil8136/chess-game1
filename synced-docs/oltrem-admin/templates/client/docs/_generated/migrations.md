@@ -66,6 +66,12 @@ Each kit file's integrity hash is in `kit.json`.
 | `1029_email_consent.sql` | `@oltrem/email` |
 | `1030_mail_speed.sql` | `@oltrem/mail` |
 | `1031_email_speed.sql` | `@oltrem/email` |
+| `1032_mail_updates_unread.sql` | `@oltrem/mail` |
+| `1033_email_quick_replies.sql` | `@oltrem/email` |
+| `1034_mail_team.sql` | `@oltrem/mail` |
+| `1035_campaigns_builder.sql` | `@oltrem/campaigns` |
+| `1036_email_audience.sql` | `@oltrem/email` |
+| `1037_email_review.sql` | `@oltrem/email` |
 
 | This client's migration |
 |---|

@@ -17,7 +17,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | Routes | Capability | What they do |
 | --- | --- | --- |
 | `GET /places` | `campaigns.write` | Where the person may start one |
-| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list; one with counts, today, preview, what is missing, `files`, `withoutFile`; its people 100 a page (`more` says if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
+| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list (name, stage, counters); one with counts, today, preview, what is missing, `files`; its people 100 a page (`more` says if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
 | `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/test` | `campaigns.write` | A draft, its fields and sender (`campaigns.send` once sending), deleting, its file, a test |
 | `POST :id/files?name=&mode=` (`everyone` or `each`), `DELETE :id/files/:fileId` | `campaigns.write` | A draft's files |
 | `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
@@ -25,6 +25,8 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, and opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
+| `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test |
+| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`); save a draft's name, subject, preview text unaudited; set or clear the A/B test |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |
 | `POST :id/start` (`at`), `/unschedule`, `/pause`, `/resume`, `/cancel`, `/decide` (`choice`) | `campaigns.send` | The stages; `start` answers `asked` or `approvedAlone` |
@@ -90,4 +92,4 @@ All an Owner's.
 | `campaigns.footer` | Empty: one optional line under the business details, why they get it. The details come from `quotes.business_details` and are needed to start |
 | `campaigns.warmup` | On |
 
-The CSV routes (`POST :id/list`, `POST :id/list/add`, `GET :id/sample`, `GET /template`) were removed on 2026-12-20: people reach a campaign through a saved list, whose import records the consent reason. `GET :id` also answers `gate` (the compliance items) and `audience` (`willGet`, `noConsent`; null on a long list, counted again at the start).
+The CSV routes were removed on 2026-12-20: people reach a campaign through a saved list, whose import records the consent reason. `GET :id` also answers `gate` (the compliance items) and `audience` (`willGet`, `noConsent`; null on a long list).
