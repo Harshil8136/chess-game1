@@ -62,18 +62,18 @@ Values are `{{path | formatter}}` over `event`, `automation`, `company`, `sN`, `
 (`src/expr.ts`, no eval). A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
-A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`lint`, `KIT-E-2706`)
+A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`lint`, and that the publisher holds each action's `capability`, `KIT-E-2706`)
 and writes a version that never changes; Restore makes an old one the draft; a practice run sends
-nothing and skips waits. A flow with no wait, loop or AI runs in the tick; any other starts
+nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
 `automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
-keyed `<run key>.<step>`. The tick wakes a run waiting for an audited action. Five failed runs in a
+keyed `<run key>.<step>`. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running. Five failed runs in a
 row switch it off (`pausedReason`). One made before has version 0 and runs its action as before.
 
 ## How it runs
 
 `automations.run` (`RUN_JOB`), every 5 minutes while one is on, reads `readPerTick` (100) audit
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
-match, `runsPerTick` (20) a tick (a row that does not fit waits whole), then the due schedules (next
+match, `runsPerTick` (20) a tick, the last hour's runs counted once per automation (a row that does not fit waits whole), then the due schedules (next
 time written first). With none on it moves to the log's end and sleeps (`'idle'`, 1 h); switching
 one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
 
