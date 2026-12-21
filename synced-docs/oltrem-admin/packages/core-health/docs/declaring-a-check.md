@@ -85,6 +85,11 @@ critical outage warns, its service first; a minor problem is OK in the page's wo
 does not answer or answers another shape is said and stays OK, so it never opens an alert. Outside
 words are kept plain, 80 characters. It is an extra that starts off; off, no page is asked.
 
+## Database changes applied
+
+Given `migrations` (the files of `migrations/kit.json`), `health.migrations` (storage, 1h) fails
+naming the first missing from `oltrem_migrations`. It never stops the portal.
+
 ## Web addresses to watch
 
 Given `watched` (`addresses(env)`, and `fetch` for tests), the check `health.addresses` (lane

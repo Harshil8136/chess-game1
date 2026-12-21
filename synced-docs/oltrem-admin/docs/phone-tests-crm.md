@@ -17,13 +17,13 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
+| P2741 | Service, Cases | Figures, counted chips, priority edge, clock rings, amber "No one" |
+| P2740 | Sales, Today | Late band, numbers with small lines, your day by the hour, pipeline and case clocks |
 | P2584 | Companies at 360; Team, Deals on a phone | Star on the title row ("+ Add"); labels on one line |
 | P2583 | Clients, Today, Products | One main button; a task says Done; tiles on one line |
 | P2582 | Deals, Cases, Filter, Bin | Proposal blue; every priority dotted; no empty filter cell |
 | P2580 | Contacts, Deals, Cases | All columns fit, tools end at the table edge; card values line up |
 | P2581 | Sales, Reports | Fits a phone |
-| P2230 | Customers, Clients | Four coloured tiles (clients, hot leads, renewals, quiet) and What needs you; one load |
-| P2231 | Companies table: tap Name, then again; a company with a late next step | Sorted, arrow turns round; the row reads late; the total beside the views |
 | P2232 | A company, the side panel: Overview, Activity, History | The pill slides; no reload |
 | P2233 | Fields: drag a field, or Up and Down; Change, its look | New order on the record; options in colours, a section of its own |
 | P2234 | Today, List; Reports, 30 days | Next up, four numbers, the agenda on your clock, Done; tiles for 30 days |
@@ -44,3 +44,5 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P2516 | A deal, phone at 360: Amount, Stage; the head | Values end in "…" inside their box; Follow a bell; actions on one line |
 | P2517 | A company with coloured choice values, light; empty kinds | Pills read clearly; Add, Invite, Attach on one edge |
 | P2518 | A contact with a company, dark, at 360 | Company once (About); boxes visible; History chips wrap |
+| P2519 | A case, computer, then phone | Conversation, reply box, two clocks, Details; phone one column |
+| P2520 | A project, computer then phone | Ring, 8-week plan (red today line), tasks by when due; phone scrolls plan |

@@ -32,6 +32,9 @@ or variable.
 | `send` | An email sender (template `analytics.message`); without it, no Monday summary or monthly report |
 | `report` | Where a failure of `web`, `events` or a summary part goes |
 
+`analytics.figures(env, period?)` reads every module's `report` section as each company's first
+Owner (this month so far by default), for Goals' job; never on a page view.
+
 Two capabilities, bit plane `16`, held at the company itself: `analytics.read` and `analytics.export` (the Reports CSV; joins read).
 
 ## How it counts

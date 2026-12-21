@@ -55,7 +55,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Email (H1) | With Mail, each kept message (not spam) and inbox reply links to its contacts and their companies (`store.mailKept`) and sets their last contacted day. The Email panel lists the newest 20 (a deal's: its contacts' and company's). Erase forgets them. Email actions open Write when Mail is on |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
-| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and on a priority change), `dueAt` the next one; a call, meeting or email logged on it is its first answer; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it, our reply is its first answer; views Open, Late, Solved; a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS` state); Team counts open cases |
+| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email logged on it answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it, our reply is its first answer; views Open, Mine, Late, No one on it, Waiting on client, Solved (counts: `/overview?of=cases`); a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`); Team counts open cases |
 | Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client company (none is Internal), deal (linked both ways), owner, start and due days; late past its due day while open; its tasks are task activities logged on it, 50 on its Tasks panel (open first); views Open, Mine, Late, Internal, Unassigned, Done; a board by status |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
@@ -94,11 +94,11 @@ follower but the actor through `send` (notification or email, by choice). A note
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (empty cells quiet; a next step shows its site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
+| `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Four tiles and What needs you (`/overview`, one batch of three statements) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | A mark before the name (letters or an icon); the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
-| `/crm/today` | **List** (`/due?list=1`): next up, four numbers, the agenda on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
+| `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
 | `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, any headings: **Match columns**, **Check**, then 50 rows a call with a bar; the result names skipped rows (**Copy**) |
@@ -127,10 +127,10 @@ Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one n
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import` needs `crm.import.edit`.
-`GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it through `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
+`GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
 `GET /pipelines` also gives the buying `roles`.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
-`createCrm({ ai })` adds Summarise and Suggest a next step to a contact's and a deal's page (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for people with `crm.read` and `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task. Closed AI shows its reason.
+`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task. Closed AI shows its reason.
 The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 **Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write. Nothing sends by itself.
@@ -176,4 +176,4 @@ Not built yet: pages for a stage's required fields and a lost reason on one move
 
 ## Tests
 
-`test/crm.test.ts` (manifest, records, rights), `views`, `team`, `emails`, `scale` (rows read and written at 100,000 contacts), `reporting`, `safety`, `products`, `timeline`, and the pages on the real API; the template's screens test holds each list, a record and the fields page to 10 queries.
+`test/crm.test.ts` (manifest, records, rights), `views`, `team`, `emails`, `scale` (rows at 100,000 contacts), `reporting`, `safety`, `products`, `timeline`, and the pages on the real API; the template's screens test holds each list, a record and the fields page to 10 queries.

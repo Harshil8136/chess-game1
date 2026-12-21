@@ -1,14 +1,14 @@
 ---
-title: "Phone tests owed: Users and access: owed before 2026-11-26"
+title: "Phone tests owed: Users and access: owed before 2026-11-27"
 status: record
 owner: vendor
 last_verified: 2026-12-03
 sources: [docs/phone-tests-users.md, which held these lines until 2026-12-03]
 ---
 
-# Phone tests owed: Users and access: owed before 2026-11-26
+# Phone tests owed: Users and access: owed before 2026-11-27
 
-> **In plain words.** The phone tests of changes made before 2026-11-26, moved here from
+> **In plain words.** The phone tests of changes made before 2026-11-27, moved here from
 > [the living list](../../docs/phone-tests-users.md) on 2026-12-03, 2026-12-11, 2026-12-20 and 2026-12-21 to give the documents room. They still run
 > the same way; a line that passes or fails is noted in the living list.
 
@@ -208,3 +208,80 @@ From the 2026-11-26 row in the [verification log](../records/2026-11-25-to-26-ve
 | # | Open | You should see |
 |---|---|---|
 | P990 | Users and access, Users, on a computer then a phone | Each user one row: name, roles, last sign-in, any state but Active; on a phone the roles under the name |
+
+From [screens](../../packages/screens/README.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P549 | Users and access, Settings; System, Settings | Options card, then Settings card (System: a card per part), Set up below |
+| P574 | Audit log, Refused, phone and computer | No name field above; Filters shows 1; Save view asks the name in a dialog |
+
+From [record](../records/2026-11-25-one-title-no-wrap-lighter-dark.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P654 | Files, then Starred, Recent and Shared with me | "Files" at the same size and place on each; no title on a line of its own; the chip shows which is open |
+| P655 | Dark theme: Files, Users and access, a user | Blue-tinted greys, not near-black; tile beside each name on a phone; no words on two lines |
+
+From the 2026-11-25 row in the [verification log](../records/2026-11-25-to-26-verification-log.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P657 | Files, + New; a file's ⋯ menu near the foot | Every item in full; menu stays on screen and scrolls with the page |
+| P666 | Settings, another colour, Save on a slow connection | Orb over the button's words; button keeps its size |
+| P685 | The search box: type token, history, then a setting's or person's name | API keys, then Audit log, under Pages; settings, people and other finds listed under them; a tap opens one |
+| P673 | System, Alerts; Users and access, Settings | Each card has a coloured top edge, its table head a matching tint; the counts carry the colour |
+| P690 | As an Owner: Users | Signed in today chip opens that list; Not used lately only after 45 days unused |
+| P691 | Signed in today, then New browser or country, then Unusual | Each chip narrows the list and keeps its count; an empty one says None in the last 24 hours |
+| P692 | Users, search a user's full email address | Their page opens straight away; part of an address still lists the matches |
+| P693 | As a member, ask for a role on My access; then as the Owner open Users | "1 access request waits for you" at the top, Review opens Access requests |
+| P694 | As an Owner: Users, Signed in today, History | Every sign-in, newest first; Signed in and Refused narrow it; Older shows the next fifty, Newest comes back |
+| P695 | Sign-in history, then Users: Download CSV | Each saves a CSV; the Audit log names each download |
+| P696 | As a member with no access to manage people: Users | No Download CSV button |
+| P770 | As an Owner, a user with a role; Roles, Change | Each role card says what it gains in green and loses in red; the one held says Their role now |
+| P771 | On the same user, Add role | Each card says what it would add; none says Loses |
+| P772 | On a user, Roles, Copy access | Each other user with a role you may give that this one lacks, saying exactly what Copy adds |
+| P773 | Press Copy on one of them | "The access was copied": new roles listed, old ones kept |
+
+From [record](../records/2026-11-25-dialogs-remade.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P750 | Customers, Add a customer; computer, phone | Rose icon tile head; email and name side by side, stacked on a phone; fixed foot |
+| P751 | Expenses, Claim an expense, scroll the form on a phone | Only the fields scroll; the head and the Claim it foot stay |
+| P753 | A user's page, Block sign-in; then any list's bulk Remove | The icon tile and the main button red |
+| P754 | Any dialog: press the close button, then open it again and tap outside it | It closes both ways; the page stays where it was |
+
+From the dialogs skill:
+
+| # | Open | You should see |
+|---|---|---|
+| P790 | Customers, Add a customer: type a name, tap outside the dialog | It stays open; its foot asks "Discard what you typed?" with Keep editing and Discard |
+| P791 | In that question press Keep editing; tap outside again, press Discard | Keep editing returns to the field; Discard closes the dialog, and reopening it shows it empty |
+| P792 | Open the same dialog, type nothing, tap outside; then type and press Cancel | Both close at once: only a tap outside or Escape after typing asks |
+| P793 | Tasks, New task: type a few words in Notes | A count like "12 / 4000" follows each letter; with a keyboard, Ctrl+Enter saves like the main button |
+
+From [record](../records/2026-11-25-solid-sidebar-and-page-menus.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P674 | Any page, light and dark; then close the sidebar | Sidebar one solid colour, icons bare in their group colour; the page tinted with a bar at its edge |
+| P675 | Email, then Drafts, then More | Nothing under Email in the sidebar; under the title Compose, folders as chips with counts; More opens Settings |
+| P676 | Integrations | Apps, Email services, API keys and Developer as tabs; API keys opens the keys |
+| P677 | Home, System and a list with coloured sections, light and dark | The group colours bright and even, easy to tell apart on both themes |
+| P760 | Phone: Email, Compose, open an email | Folder row on lists; Compose and email fill the screen; formatting bar above Send |
+
+From the 2026-11-26 row in the [verification log](../records/2026-11-25-to-26-verification-log.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P990 | Users and access, Users, on a computer then a phone | Each user one row: name, roles, last sign-in, any state but Active; on a phone the roles under the name |
+
+### API keys made safer, webhook replay, 26 November
+
+From [record](../records/2026-11-26-api-keys-safer-retries-replay.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
+| P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../records/2026-12-01-api-retries-and-caching.md)) |

@@ -320,3 +320,35 @@ From [record](../records/2026-11-22-section-settings.md):
 | P366 | Users and access, Settings | The two job switches at the top, then Set up: Access reviews, Vendor access; opening one keeps Settings marked |
 | P367 | Your name at the foot of the sidebar, My access | Your own page, no Users and access tabs; as an Owner, no Ask for access |
 | P368 | Users and access, Groups, a group; Users, someone with a role at a location | The group's page is titled with its name; the role reads "Role at Location"; a grant without an end reads "No end date" |
+
+### Permissions anyone can follow, 22 November
+
+From [record](../records/2026-11-22-permissions.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P369 | Roles, then Create role | Roles Admin, Member, Viewer; Start from offers the same; module levels None, View, Edit, Manage; fresh sign-in a small tag beside its permission |
+| P371 | On that page pick Deny on one permission, Save without the box; then tick "Yes, deny what I picked", Save | First "Confirm the deny" with your pick kept; then saved, and that row reads No, denied for them |
+| P372 | An old link to someone's Overrides page | It opens their Permissions page |
+| P373 | Roles, any role but the Owner | Rank "N of M, the Owner first" with Move up and Move down; Move up says the rank was changed and the role moves up the list |
+| P374 | A role, JSON tab; paste an Allow `lists.*` statement, Save | Names like `lists.read`; Copy copies; after Import only Lists' permissions ticked |
+| P375 | The same box with `"Effect":"Deny"`; then a user's Permissions, JSON | Refused, text kept; the user's JSON lists each role and own Allow or Deny |
+
+The Apps page's tests (P376-P385, P468-P474, P512-P514, P797-P798, P910-P916, P930-P947) are in [Phone tests owed: the Apps page](../../docs/phone-tests-apps.md).
+
+### Connected data, the Data pages, 22 November
+
+You need a database to read: an Upstash Redis database (free) with its Read Only token is the
+quickest.
+
+From [record](../records/2026-11-22-connected-data-pages.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P386 | Work, Data | "No database connected yet" with Connect a database; Admin, Features lists Data under Work with its words |
+| P387 | Connect a database; paste Upstash's REST URL and Read Only token, Find my database; or only the URL | With both: "Connected. The database answered the first check." and its key groups under Tables; with only the URL: "This is Upstash Redis", the address filled in, the form first, asking for the Read Only token; no key is ever shown back |
+| P388 | A key group, All keys; a column chip, Next page, then search part of a key | Sort chips above one card per key; search keeps the sort from page one; First page and Clear the search work |
+| P390 | Change key; paste a wrong token, Save and check | "The new key is saved, but the database did not answer", then "The service refused the key" with what to press, the service's own words in small type |
+| P391 | Change key with the right token; then Check now twice quickly | "The new key is saved, and the database answered"; the second press answers at once without a new check |
+| P392 | View-only person: Data, Apps; then given Data at Manage, open a database and a service | Data refuses; then no Change key or Remove; a service says "Ask an Owner" |
+| P393 | Remove database; Keep database, then Remove database again | One confirm saying the database itself is not touched; Keep leaves it; Remove lands on Data with "The database is removed from the portal" |

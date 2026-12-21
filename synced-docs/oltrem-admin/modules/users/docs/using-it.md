@@ -103,7 +103,7 @@ Under `/api/users`.
 
 | Routes | Needs | What they do |
 |---|---|---|
-| `GET /people`, `GET /people/:id` | `users.read` | The directory (`q`, `kind`, `active`), one person |
+| `GET /people`, `GET /people/:id` | `users.read` | The directory (`q`, `kind`, `active`, `state`, `role`, `counts`), one person |
 | `POST /people/:id/deactivate`, `/reactivate`, `/block`, `/unblock`, `/sign-out` | `users.manage` | As above; `sign-out` answers `{ ended }` |
 | `GET /people/:id/sessions`, `DELETE` and `PATCH /people/:id/sessions/:device` | `users.manage` | Sessions, end one, set its end time |
 | `PATCH /people/:id/profile` | `users.manage` | Another's profile |

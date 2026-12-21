@@ -74,7 +74,7 @@ sign-in). The logo CDN has its own repository, oltrem-cdn.
 [backup](../modules/backup/README.md), [github](../modules/github/README.md); Work
 [records](../modules/records/README.md), [forms](../modules/forms/README.md),
 [files](../modules/files/README.md), [tasks](../modules/tasks/README.md),
-[approvals](../modules/approvals/README.md), [announcements](../modules/announcements/README.md), [wiki](../modules/wiki/README.md), [stock](../modules/stock/README.md), [staffdocs](../modules/staffdocs/README.md),
+[approvals](../modules/approvals/README.md), [announcements](../modules/announcements/README.md), [wiki](../modules/wiki/README.md), [stock](../modules/stock/README.md), [staffdocs](../modules/staffdocs/README.md), [goals](../modules/goals/README.md),
 [bookings](../modules/bookings/README.md), [timeoff](../modules/timeoff/README.md),
 [expenses](../modules/expenses/README.md), [assets](../modules/assets/README.md),
 [timeclock](../modules/timeclock/README.md), [shifts](../modules/shifts/README.md),

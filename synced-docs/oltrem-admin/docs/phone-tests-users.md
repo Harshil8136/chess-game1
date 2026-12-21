@@ -11,7 +11,7 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; arch
 > **In plain words.** Phone tests still owed on the Users and access pages. A passed or failed line
 > moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-11-26: [the archived list](../archive/phone-tests/phone-tests-users.md).
+Owed from before 2026-11-27: [the archived list](../archive/phone-tests/phone-tests-users.md).
 
 ## Owed
 
@@ -22,23 +22,7 @@ From [record](../archive/records/2026-12-01-someone-leaves.md):
 | P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
 | P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
 
-Older rows (20 to 25 November): [archive](../archive/phone-tests/phone-tests-users.md).
-
-From [screens](../packages/screens/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P549 | Users and access, Settings (then System, Settings) | Options in a card, then settings in a card headed Settings (System: one card per part, Alerts, Status, Backups), Set up under them |
-| P574 | System, Audit log: pick Refused, on a phone and on a computer | No Name these filters field above the list; Filters shows 1; open it: Save view among the filters, which asks the name in a dialog |
-
-### API keys made safer, webhook replay, 26 November
-
-From [record](../archive/records/2026-11-26-api-keys-safer-retries-replay.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P997 | Recent sign-in window on; wait past it, make a key | It asks you to sign in again |
-| P1142 | How to use: Retries and caching, then Errors | Four lines, a cURL call with Idempotency-Key; a 409 row ([record](../archive/records/2026-12-01-api-retries-and-caching.md)) |
+Older rows (20 to 26 November): [archive](../archive/phone-tests/phone-tests-users.md).
 
 ### One look per job on a person's page, 2 December
 
@@ -168,3 +152,6 @@ From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
 | P2203 | Person, Copy access, Preview, Copy | Added list first; then copied |
 | P2204 | Person, Offboard, Offboard | Steps shown; account off |
 | P2205 | Changes to their account, Undo a role | Role ends; new line in history |
+| P2560 | Review, Download CSV | A row a role |
+| P2561 | Users, past 100 people | 1–100 of N; Next |
+| P2562 | Roles, a role with a section off | Sections off: name |

@@ -85,3 +85,33 @@ From [record](../records/2026-11-25-audit-log-days-and-words.md):
 |---|---|---|
 | P781 | Sign in from a browser you have not used before, then open the Audit log | Your sign-in row says New browser in amber |
 | P782 | Audit log, search for "approval" or "invoice" | Every row reads as a sentence; no row shows a dotted code like invoices.pay |
+
+From [record](../records/2026-11-25-audit-log-for-investigations.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P786 | Audit log | Signals with counts; tap one: only those rows |
+| P1770 | Audit log, Sign-ins; open a row | Every sign-in; refused say why; opened: Signed in with, Network, Address |
+| P1771 | Sign in with Google, press Cancel at Google; Audit log, Sign-ins | Refused row: the person cancelled the sign-in; Step: Returning from Google |
+| P787 | Open any row you made today | What changed first; then When, Who, Device beside Place, Network, Request; the rest under Technical details |
+| P788 | Download a list as CSV; open the Audit log | "downloaded <file>"; File and Size |
+| P789 | Change a setting, then open its row | What changed: old value muted, new in green |
+| P790 | With an API key, call the portal once with a wrong secret | A red row naming the key and the reason; Show all beside API key narrows to it |
+| P791 | Open a row; Show all beside Address, then Network | The log narrows to each, "(show all)" returns |
+| P1260 | AI app reads a few pages; open the Audit log | One row "<key> made N reads in <sections>"; open: each read, its time |
+| P1261 | Open an AI assistant call's row | Came in: Through the AI assistant door |
+| P1262 | Open a webhook or form row | Request: address, secrets cut; Sent: field names only |
+| P1263 | Open two made-up /hooks/ addresses | One red row listing both; Probes 2 |
+| P1264 | Tap a refused row's code chip, offline | Popup opens; Fix loads on press |
+| P1265 | Tap Integrity check, then Export | Pop-ups: daily hashes; From, To, CSV |
+| P1266 | As staff, then a manager (Filters) | Own rows; the section's |
+| P1267 | Watch the Audit log on; open 20 made-up /hooks/ | An alert names you |
+| P1291 | Tap Sensitive; change a role | Only those; an alert |
+| P1292 | Audit log on a phone, scroll; on a computer | Phone: the day stays on top, initials; computer: a row a line, time, code |
+| P1690 | Open an AI app token row | "<key> refreshed its access token" |
+| P1290 | Open a booking; History | Its name, each change |
+| P1490 | Settings, Company | CAD, CA, America/Toronto, en-CA |
+| P1491 | USD; Add a deal | In USD; old deals keep theirs |
+| P1492 | Format en-GB; a list | 5 Dec 2026 |
+| P1493 | Add a company | Canada |
+| P1494 | Company: tap United States | USD, New York, en-US |

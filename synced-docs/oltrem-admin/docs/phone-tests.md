@@ -120,6 +120,29 @@ From [record](../archive/records/2026-12-21-staffdocs.md). First tick Staff docu
 | P2594 | As a member without the Staff documents role | Only your own documents |
 | P2595 | Search a document number | That document |
 
+### Goals
+
+From [record](../archive/records/2026-12-21-goals.md). First tick Goals on the Parts page.
+
+| # | Open | You should see |
+|---|---|---|
+| P2600 | Goals, Refresh figures | "Figures read" with the time; New goal lists figures with their values |
+| P2601 | New goal: a figure, a target | One row: value / target, a bar, the pace, a small chart |
+| P2602 | A goal behind after the 10th | "Behind" in the warning colour; it is in Needs you |
+| P2603 | The goal | A chart of each day this month; Edit, Archive |
+
+### Time clock: breaks, overtime, billable
+
+From [record](../archive/records/2026-12-21-timeclock-breaks.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2610 | Time clock, clocked in, Break (minutes) 30, Clock out | The stretch's hours are 30 minutes shorter; "break 30 min" beside the place |
+| P2611 | Clock out with a break longer than the stretch | A refusal, "Break too long"; you stay clocked in |
+| P2612 | Team, Add hours: Break 60, Billable ticked, Client "Example Co" | The stretch shows "break 60 min" and "billable to Example Co" |
+| P2613 | Team, a person with over 44 hours in the week | Regular, Overtime (amber) and Billable under their name; Overtime reads "none" otherwise |
+| P2614 | Settings, Company, Overtime: day 8, week 40 | The week's Overtime changes at once; 0 and 0 shows none |
+
 ## Passed
 
 None yet. A line moves here with the date it passed and the phone it was run on.

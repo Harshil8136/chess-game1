@@ -65,7 +65,7 @@ The later records of 25 November, and those since (from 10 December):
 | [Living documents trimmed](2026-11-26-living-docs-trimmed.md) | proposals, the verification log and done work out of the living set; phone-test sources once; wrong names fixed |
 | [Big READMEs split into pages](2026-11-26-readmes-split.md) | 16 READMEs over 16 KB split into 67 pages beside them; dated asides stripped |
 | [Website analytics apps on the Apps page](2026-11-26-website-analytics-apps.md) | PostHog, Plausible, Umami and Cloudflare Web Analytics connected with a read-only key under Apps, Analytics |
-| [Google Analytics, Matomo and Fathom on the Apps page](2026-11-26-more-analytics-apps.md) | three more website analytics apps: a GA4 service account signed in the Worker, Matomo in one request, Fathom five calls at a time; P917-P919 |
+| [Google Analytics, Matomo and Fathom on the Apps page](2026-11-26-more-analytics-apps.md) | GA4, Matomo and Fathom added as website analytics apps; P917-P919 |
 | [Sign in with PostHog and Google Analytics](2026-11-26-analytics-sign-in.md) | sign-in through the relay, key second; tokens renewed; daily check, "sign in again" on Home; P933-P939 |
 | [Records moved out of docs/, and kept short](2026-11-26-records-out-of-docs.md) | records live in archive/records/, hidden from search; a new record is 4 KB at most, from a template |
 | [The Apps page in colour, every Connect a pop-up, no fake login](2026-11-26-apps-pop-ups-and-no-fake-login.md) | logos on their own colour, every Connect a pop-up, a refused key reopens it |
@@ -75,10 +75,10 @@ The later records of 25 November, and those since (from 10 December):
 | [Continue with PostHog fixed: projects read the way PostHog allows](2026-11-26-posthog-projects-by-scope.md) | a sign-in for chosen projects could not list them, so each failed; now each project by its own address in |
 | [Continue with PostHog fixed again: its 7-day sign-in accepted, failures in the audit log](2026-11-26-posthog-week-long-sign-in.md) | its 7-day token was refused silently; now renewed, failed sign-ins audited; P1010 |
 | [Website tab remade as a full board, PostHog read in full](2026-11-27-website-board.md) | each analytics app's report as a board of about 15 parts, each opening the app's own page; PostHog asked four questions |
-| [The other six website apps fill the board too](2026-11-27-website-other-apps.md) | Plausible, Umami, Google Analytics, Matomo, Fathom and Cloudflare fill the board's parts where their APIs allow, sharing one request's calls; P1017-P1020 |
+| [The other six website apps fill the board too](2026-11-27-website-other-apps.md) | the other six website apps fill the board's parts where their APIs allow; P1017-P1020 |
 | [PostHog on the Website board: recordings, errors and a funnel](2026-11-27-website-funnel.md) | the recordings and errors worth a look, each opening in PostHog, and a funnel from two to five steps picked in a pop-up |
 | [Cloudflare's own figures for the website's domain](2026-11-27-cloudflare-domain.md) | requests, cache, threats, status codes, countries, security events and bots; P1025-P1030 |
-| [Cloudflare's DNS, routed mail and Turnstile on the Website board](2026-11-27-cloudflare-dns-mail-turnstile.md) | DNS lookups, mail through Email Routing and Turnstile join the domain's part, and its sentences join "In plain words"; P1031-P1033 |
+| [Cloudflare's DNS, routed mail and Turnstile on the Website board](2026-11-27-cloudflare-dns-mail-turnstile.md) | DNS, Email Routing and Turnstile join the domain's part; P1031-P1033 |
 | [An analytics app's full view on Reports](2026-11-27-website-full-view.md) | Each app's own view: Apps row, Settings, every call, a chart against the days before, PostHog's right now every 30 seconds; P1034-P1037 |
 | [PostHog's recordings in an app's full view](2026-11-27-website-recordings.md) | 50 visits narrowed by chips, a sentence each, one visit's steps in order, each recording watched in PostHog; P1047-P1050 |
 | [PostHog recordings played inside the portal](2026-11-27-website-replay.md) | Play, or a time in the steps, plays the visit in the page with Pause, seek and speed; the recording streamed through the portal; P1051-P1054 |
@@ -133,3 +133,5 @@ The later records of 25 November, and those since (from 10 December):
 | [Staff documents](2026-12-21-staffdocs.md) | P2590-P2595 |
 | [Logos](2026-12-21-logos.md) | P2710-4 |
 | [Logos](2026-12-21-logos.md) | P2710-7 |
+| [Goals](2026-12-21-goals.md) | P2600-P2603 |
+| [Time clock breaks](2026-12-21-timeclock-breaks.md) | breaks, overtime, billable; P2610-P2614 |

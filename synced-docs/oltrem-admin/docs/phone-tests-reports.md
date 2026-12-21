@@ -11,7 +11,7 @@ sources: [the Reports records of 26 and 27 November in archive/records/; modules
 > **In plain words.** The phone tests still owed on Admin, Reports. A passed or failed line
 > moves to [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
 
-Owed from before 2026-11-27: [the archived list](../archive/phone-tests/phone-tests-reports.md).
+Owed from before 2026-11-28: [the archived list](../archive/phone-tests/phone-tests-reports.md).
 
 ## Owed
 
@@ -38,7 +38,7 @@ From [record](../archive/records/2026-11-27-website-board.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1011 | Reports, Website, PostHog, 30 days | Events, Errors, Stuck taps, Recordings, then In plain words; PostHog's logo heads the board, not a globe |
+| P1011 | Reports, Website, PostHog, 30 days | Events, Errors, Stuck taps, Recordings, then In plain words; PostHog's logo heads it, not a globe |
 | P1012 | Scroll the Website tab | When visitors come, Right now, How visitors found the website, Pages, Where visitors are, What visitors use |
 | P1013 | How fast pages are | Each device with Good, Needs improvement or Poor beside each reading |
 | P1014 | Where visitors got stuck | Pages with taps that did nothing, quick repeated taps and errors |
@@ -49,8 +49,8 @@ From [record](../archive/records/2026-11-27-website-other-apps.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1017 | Reports, Website, an analytics provider connected | How visitors found it, where visits start, what they use, when they come; Cloudflare adds page speed and Right now |
-| P1018 | When visitors come, for Plausible, Google Analytics or Fathom | "the clock set in" and the app's name, instead of your company's time zone |
+| P1017 | Reports, Website, analytics connected | How visitors found it, where they start, what they use, when; Cloudflare: page speed, Right now |
+| P1018 | When visitors come, for Plausible, Google Analytics or Fathom | "the clock set in" and the app's name, not your time zone |
 | P1020 | Open in Plausible or Matomo on Pages | The app opens on its own pages report |
 
 From [record](../archive/records/2026-11-27-website-funnel.md):
@@ -67,7 +67,7 @@ From [record](../archive/records/2026-11-27-cloudflare-domain.md):
 | # | Open | You should see |
 |---|---|---|
 | P1025 | Apps, Cloudflare Web Analytics, Connect | Domain and Site tag marked optional, and the token steps asking for three read permissions |
-| P1026 | Reports, Website, your domain connected | "At Cloudflare:" and your domain: requests, data served, cached, threats stopped, two daily charts |
+| P1026 | Reports, Website, domain connected | "At Cloudflare:", your domain: requests, served, cached, threats stopped, two daily charts |
 | P1027 | How Cloudflare answered | A bar split into worked, moved, refused and failed, and the pages that failed with their answer in words |
 | P1028 | Open in Cloudflare on a part | Cloudflare opens on the domain's Traffic or Caching page |
 | P1029 | Security, under the domain's parts | What each protection did, top pages and countries, latest events with no visitor address |
@@ -78,7 +78,7 @@ From [record](../archive/records/2026-11-27-cloudflare-dns-mail-turnstile.md):
 | # | Open | You should see |
 |---|---|---|
 | P1031 | DNS lookups, under the domain's parts | Names looked up most, kinds of record and answers in words (Found, No such name) |
-| P1032 | Turnstile (a domain with a Turnstile form) | Checks shown and the share passed over the last 7 days; Open in Cloudflare opens Turnstile |
+| P1032 | Turnstile (a domain with a Turnstile form) | Checks shown and the share passed, last 7 days; Open in Cloudflare opens Turnstile |
 | P1033 | In plain words, at the top of the board | A line on requests and the cache's share, and one on what the protections did |
 
 From [record](../archive/records/2026-11-27-website-full-view.md):
@@ -87,15 +87,15 @@ From [record](../archive/records/2026-11-27-website-full-view.md):
 |---|---|---|
 | P1034 | Reports, Website | The first app alone: a row of app logos, its name by its own; Overview and Settings under it; dashed days before |
 | P1035 | Visitors and Page views above the chart | The chart switches figure and keeps its dashed line; the address keeps your pick |
-| P1036 | Right now in the full view, page left open a minute | "It updates every 30 seconds"; the count and pages change without the page reloading |
+| P1036 | Right now in the full view, page left open a minute | "It updates every 30 seconds"; it changes with no reload |
 | P1037 | Apps, PostHog's connection, then Full view at the top right | Reports opens on PostHog's full view; Settings there brings you back |
 
 From [record](../archive/records/2026-11-27-reports-explore.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1040 | Reports, Activity: slide a finger along Each day | A line follows the finger; a card: the day, its count, the day before and the change |
-| P1041 | Tap a day, then the links in its card | The card stays; Open this day in the Audit log opens that day; Zoom to the week around it shows it |
+| P1040 | Reports, Activity: slide a finger along Each day | A line follows the finger; a card: the day, its count, the day before, the change |
+| P1041 | Tap a day, then the links in its card | The card stays; Open this day in the Audit log opens that day; Zoom to the week shows it |
 | P1042 | Tap People active above the chart | The chart draws people, its title says so and the figure is underlined |
 | P1043 | Earlier, then Later, beside the periods | The same number of days just before, then back; no Later on today's period |
 | P1044 | Tap the dashed line's key under the chart | The period before hides, then shows again |
@@ -116,9 +116,9 @@ From [record](../archive/records/2026-11-27-website-replay.md):
 | # | Open | You should see |
 |---|---|---|
 | P1051 | PostHog's connection on Apps, then Reconnect | PostHog asks again and now lists reading recordings; you come back connected |
-| P1052 | A visit on Recordings, then Play the visit here | "Loading the recording…", then it plays fitted to the screen, with Pause, the bar, the time and 1× |
+| P1052 | A visit on Recordings, then Play the visit here | "Loading the recording…", then it plays fitted, with Pause, the bar, the time, 1× |
 | P1053 | A time in the visit's steps | The player jumps to that moment and plays from there; 1× moves to 2×, 4×, 8× |
-| P1054 | Play on a visit while PostHog is not reconnected | A sentence saying to press Reconnect, with Fix it on Apps; Play stays there to try again |
+| P1054 | Play on a visit while PostHog is not reconnected | Press Reconnect, with Fix it on Apps; Play stays to try again |
 
 From [record](../archive/records/2026-11-27-website-lists.md):
 
@@ -145,7 +145,7 @@ From [record](../archive/records/2026-11-28-cloudflare-lists.md):
 | # | Open | You should see |
 |---|---|---|
 | P1076 | Cloudflare's full view on Reports | Chips Overview, Security, Workers and Settings; no Recordings, Errors or Visitors |
-| P1077 | Tap Security | Counts stopped by action (and host), then the latest events: page, what happened, when, from where; no address or browser |
+| P1077 | Tap Security | Counts stopped by action (and host), then the latest: page, what, when, from where; no address or browser |
 | P1078 | Tap Workers | Each Worker with requests against the days before and median CPU; Open in Cloudflare and a Worker's name open Cloudflare |
 | P1079 | Tap 90 days on Security or Workers | The page says the last 30 days, the most Cloudflare keeps in detail |
 
@@ -153,7 +153,7 @@ From [record](../archive/records/2026-11-28-apps-apart.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1087 | Reports, Website: tap Cloudflare's logo, then PostHog's | Each app alone with its name beside its logo; nothing of the other app's figures |
+| P1087 | Reports, Website: tap Cloudflare's logo, then PostHog's | Each app alone, its name by its logo; none of the other's |
 | P1088 | On a computer, rest the pointer on a logo | Its full name |
 | P1089 | The same row in the dark theme | PostHog's black logo drawn light |
 

@@ -62,7 +62,7 @@ Values are `{{path | formatter}}` over `event`, `automation`, `company`, `sN`, `
 (`src/expr.ts`, no eval). A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
-A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`lint`, and that the publisher holds each action's `capability`, `KIT-E-2706`)
+A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`lint`, and that the publisher holds each action's `capability`, and `ai.assistant.run` for an AI step, `KIT-E-2706`)
 and writes a version that never changes; Restore makes an old one the draft; a practice run sends
 nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
 `automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
@@ -83,7 +83,7 @@ one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `aut
 |---|---|
 | `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)** |
 | `/automations/new` | Templates by kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
-| `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Replay**, **Open** or **Switch on** |
+| `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Try again**, **Open** or **Switch on** |
 | `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, 50 runs |
 
 | Route | Needs | What it does |
@@ -95,7 +95,7 @@ one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `aut
 | `POST /automations/:id/test` | test.run | A practice run |
 | `.../publish`, `.../restore/:version` | manage | Publish; restore |
 | `POST /automations` (`name`, `trigger`, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/address` | `automations.manage` | Make, change, delete, a new webhook URL |
-| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run` | Run now; replay a call |
+| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run` | Run now; a failed run again under its own key (steps that worked are not redone), or a call again |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
 Parts: search, Home's to-do, privacy search, Reports' Services section. Audited:

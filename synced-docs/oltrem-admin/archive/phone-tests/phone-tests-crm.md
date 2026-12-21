@@ -188,3 +188,5 @@ sources: [docs/phone-tests-crm.md, which held these lines until 2026-12-09, 2026
 | P1933 | Companies list, open one beside it | Its mark beside the name; "6 of 50" by the arrows; Follow, Log, Deal on top; four facts on one row; About with no box; tab counts |
 | P1934 | A company, About: tap Domain to change it | One small field, small Save and Cancel under it, no icon over the field; Cancel closes it with no reload |
 | P1990 | Sales, Deals as a table; then Open | Slim figures strip, rows just under the views; count at the foot; Next step whole; Save view at the row's end |
+| P2230 | Customers, Clients | Four coloured tiles (clients, hot leads, renewals, quiet) and What needs you; one load |
+| P2231 | Companies table: tap Name, then again; a company with a late next step | Sorted, arrow turns round; the row reads late; the total beside the views |

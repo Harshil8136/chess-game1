@@ -19,7 +19,6 @@ sources: [this repository; archive/records/2026-11-26-status-history.md]
 | 0 | The CPU measurement of three sample screens in the sandbox | the sandbox |
 | 0 | The first week's open questions: the configuration layers, encryption in the Worker, the test runner on GitHub, the secrets cap | not started |
 | 1 | The acceptance: a blank client repository deploys from GitHub with no hand-pasted id and one stored token, the doctor green, a red push not deployed | the sandbox |
-| 3 | The migration ledger check at the Worker's start | not started |
 | 3 | The manifest's words in other languages, per-module docs and contract tests generated from manifests | not started (English first; Spanish later) |
 | 4 | The acceptance: two providers as rows with test accounts, detection on the sandbox domain, a canary and a delivery webhook round trip, failover by disabling the active row | the sandbox and the owner's test accounts |
 | 5 | The acceptance: a nightly export of the sandbox under the bucket lock, a restore drill, the kit version, every budget on Status | the sandbox |

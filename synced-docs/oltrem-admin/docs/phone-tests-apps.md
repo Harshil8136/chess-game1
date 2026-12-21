@@ -99,7 +99,8 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P2474 | Import the exported file | A new draft with the same steps |
 | P2475 | New automation | Kinds in a sideways row, templates, Describe it marked Coming soon |
 | P2476 | A template, Use this | The builder with its steps, ready to fill in |
-| P2477 | Needs attention (on the list, after a failed run) | The run with Replay; a paused one with Switch on |
+| P2477 | Needs attention (on the list, after a failed run) | The run with Try again; a paused one with Switch on |
 | P2478 | Runs tab, Show on map | The run's steps lit on the map; Clear goes back |
 | P2479 | Timeline tab | One bar per step, waits as long bars, "A run takes about …" |
+| P2550 | Runs tab, a failed run, Try again | A new run; the email of a step that worked is not sent twice |
 

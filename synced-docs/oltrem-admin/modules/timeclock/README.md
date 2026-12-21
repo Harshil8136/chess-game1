@@ -16,7 +16,8 @@ const modules = [iam.module, /* ... */ withPages(timeclock.module, timeclockPage
 ```
 
 It returns `store` and the manifest, stands on IAM, the audit log and the company's clock, adds no
-binding, secret, variable or setting, and sends no email.
+binding, secret or variable, and sends no email. Its one setting, `timeclock.overtime`, is read
+through the optional `config` option (`config: settingsFor`); without it the rule is Ontario's.
 
 Two capabilities on bit plane 25, read at the stretch's place: `timeclock.clock` and
 `timeclock.manage` (everyone's hours, add, fix (closing an open one), download). Everyone sees their
@@ -31,6 +32,7 @@ Limits are `LIMITS` in `src/timeclock.ts`.
 | Place, person | Where and who |
 | Start, end | Kept in UTC, shown on the company's clock; no end while clocked in |
 | Note | `note` (500) at clock-in; one at clock-out is added below |
+| Break, billable, client | `breakMinutes` (taken out of the hours), `billable`, `client` (120) |
 | Fix | Who added or fixed it, when, why (`reason` 500) |
 
 One open stretch a person, refused by the clock-in statement and a unique index (`KIT-E-3501`);
@@ -50,12 +52,12 @@ ten possible managers checked, from compiled access).
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /entries` (`view` `VIEWS`: mine, team; `week`) | `timeclock.self`; team needs `timeclock.manage` somewhere | The week from Monday, `listed` (500), totals by person, places, the open stretch |
-| `POST /in`, `POST /out` | `timeclock.clock` at the place; `timeclock.self` | Clock in or out, with a note |
-| `POST /entries` | `timeclock.manage` at the place (one's own as above) | Adds a stretch for a person who is on, with why |
+| `POST /in`, `POST /out` | `timeclock.clock` at the place; `timeclock.self` | Clock in or out, with a note; out also takes `breakMinutes` |
+| `POST /entries` | `timeclock.manage` at the place (one's own as above) | Adds a stretch for a person who is on, with why, and `breakMinutes`, `billable`, `client` |
 | `GET /people` | `timeclock.manage` somewhere | People who are on, the reader first, `people` (200) |
 | `GET /entries/:id` | `timeclock.self`, worker or manager | One, with whether the reader may fix it |
-| `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one |
-| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours, formulas defused), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
+| `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one; the break, billable and client too, kept when left out |
+| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break, formulas defused, ending with Break minutes, Billable and Client), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
 
 Module parts: Needs you (still in after `longHours` 12 hours where the person manages) and the
 privacy answer (every stretch a person worked). Audited, refusals too: `timeclock.in`, `.out`,
@@ -64,15 +66,30 @@ privacy answer (every stretch a person worked). Audited, refusals too: `timecloc
 ## Table and errors
 
 Migration `0035`: `timeclock_entries` (place, person, start, end, note, the fix), with a unique index
-holding one open stretch a person.
+holding one open stretch a person. Migration `0199` adds `break_minutes`, `billable` and `client`.
 
 Block `35xx`: `KIT-E-3501` clocked in already, `3502` not clocked in, `3503` not one's own while
-someone else manages, `3504` the times do not work (ahead of now or overlapping). Bad input, an
+someone else manages, `3504` the times do not work (ahead of now or overlapping), `3505` a break longer than the stretch. Bad input, an
 unknown address or a fix without a reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: hours against planned [shifts](../shifts/README.md); breaks, overtime, rounding; location
+## Breaks, overtime and billable hours
+
+A stretch's `minutes` are the time between its start and end minus `breakMinutes`, never below 0; a
+break longer than the stretch is `KIT-E-3505`. At clock-out the stretch is as long as it has run.
+A manager's add or fix gives all three; a fix that leaves one out keeps what the stretch had.
+
+The week's totals per person split into `regular`, `overtime` and `billable` minutes (`src/overtime.ts`,
+a pure calculation): in each day, the minutes above the day's cap are overtime; then the week's
+regular minutes above the week's cap become overtime too. A cap of 0 is no limit. The rule is the
+setting `timeclock.overtime`, `{ day: 0 to 24, week: 0 to 168 }` hours, default `{ day: 0, week: 44 }`
+(Ontario, the kit's default region), set by an Owner in Settings, Company; `EntryList.rule` returns
+the rule in force. The week page shows Regular, Overtime (coloured when there is some) and
+Billable under each person.
+
+Not built: hours against planned [shifts](../shifts/README.md); rounding; paid breaks and break
+rules; location
 at clock-in (it needs a script); a person asking for a fix.
 
 ## Tests
 
-`test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in and out once, only where allowed; own and team weeks, team refused to non-managers; Needs you after 12 hours; fixes with a reason; added hours refused when overlapping or for the wrong person or place; the download by place (capability, 62 days, audited); privacy; an Owner's own hours (`self: true`). The client template's screens journey clocks the Owner in and out.
+`test/overtime.test.ts` holds the pure calculation and a stretch's extras. `test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in and out once, only where allowed; own and team weeks, team refused to non-managers; Needs you after 12 hours; fixes with a reason; added hours refused when overlapping or for the wrong person or place; the download by place (capability, 62 days, audited); privacy; an Owner's own hours (`self: true`); breaks at clock-out, add and fix, and the week's overtime under two rules. The client template's screens journey clocks the Owner in and out.
