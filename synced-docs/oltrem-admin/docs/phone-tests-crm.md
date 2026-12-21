@@ -17,6 +17,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
+| P3041 | Clients, Contacts; Deals list; Cases on a phone | Tabs start "Overview"; names clear of Stage; titles on two lines |
 | P3040 | Deals board, drag a card | Card lifts, lanes tint, a slot opens; a miss flies back |
 | P2741 | Service, Cases | Figures, counted chips, priority edge, clock rings, amber "No one" |
 | P2740 | Sales, Today | Late band, numbers with small lines, your day by the hour, pipeline and case clocks |

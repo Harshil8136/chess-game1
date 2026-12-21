@@ -417,3 +417,14 @@ From [record](../records/2026-12-05-look-choices.md):
 | P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
 | P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
 | P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy, Deployments "Also here" |
+| P1860 | Projects, Quotes, Invoices lists: tap a row | It opens; a chevron ends each row; ticks still work |
+| P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
+| P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
+| P1863 | Receiving, Add an item; Create list | A narrow card, fields two to a row, dropdown picks |
+| P1864 | A room's booking page: title, Mon-Fri 9-5, you as host, Take bookings, Save | "Taking bookings" and the link |
+| P1865 | Another phone: the link, pick a time, name, email | Times by day; "You are booked"; an email with a cancel link |
+| P1866 | The room's day; CRM, Contacts | The guest on the booking; a contact with a task due then |
+| P1867 | The link again; cancel link, Cancel; book again, staff cancel it | Time gone, then free; guest mailed |
+| P1868 | A Google-busy hour; new link; untick Take bookings | Not offered; old link closed; closed |
+| P1869 | Email tabs; Connect, an app | Compose, Drafts, Sent, Delivery log, Settings; a centred pop-up |
+| P1940 | A company: tap Activity | Tab lights at once; a slow load shows the orb mid-page; the page eases in |

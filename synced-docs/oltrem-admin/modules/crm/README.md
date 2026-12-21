@@ -95,7 +95,7 @@ follower but the actor through `send` (notification or email, by choice). A note
 | Path | Shows |
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
-| `/crm/clients` | Four tiles and What needs you (`/overview`, one batch of three statements) |
+| `/crm/clients` | Overview tab: four tiles, What needs you (`/overview`, one batch of 3 statements) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | A mark before the name (letters or an icon); the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |

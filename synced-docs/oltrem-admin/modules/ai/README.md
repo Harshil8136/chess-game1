@@ -48,8 +48,9 @@ Daily `ai.models.refresh`: https CDN price file (100 KB, validated) + providers'
 into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3, then a total). `mailAi(door, caller)`: Mail's hook.
 
 Auto (`src/auto.ts`): an empty slot takes the newest fast (quick, writer) or strong (thinker)
-model of a keyed provider, else Workers AI. A page's `ai` (`AiPage`) puts its review prompts
+model of a keyed provider, else Workers AI's first of `PREFERRED_CHAT` (Gemma 4 26B, tested on the portal's own questions). A page's `ai` (`AiPage`) puts its review prompts
 first; a setting changed by Do it answers `undo` and fires `oltrem:ai-changed`.
+`/ai/activity?call=<id>` (`GET /calls/:id/story`): one call in full.
 
 ## Personal data
 

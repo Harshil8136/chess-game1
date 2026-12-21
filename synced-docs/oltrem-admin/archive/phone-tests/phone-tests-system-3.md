@@ -47,3 +47,13 @@ From [record](../records/2026-11-26-scheduled-jobs-panes.md):
 |---|---|---|
 | P962 | All jobs | One list, grey head, a part's jobs together; each row's schedule, last and next run, 24-hour strip, state |
 | P963 | A job's sheet: Run now, Pause for a day, Resume | A note after Run now; dot amber "Paused", and back |
+
+The Servers rows (moved 2026-12-21, train 24), from [record](../records/2026-12-11-servers-and-claude-sessions.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1900 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
+| P1901 | Stop the agent for four minutes | A red Offline since band |
+| P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
+| P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
+| P1904 | Open /servers without access | "Contact your administrator" |

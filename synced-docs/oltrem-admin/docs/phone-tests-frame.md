@@ -12,19 +12,7 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 > from [the main list](phone-tests.md) so each list stays small enough to read whole. They run
 > the way that list says; a passed or failed line is noted there.
 
-Owed from before 2026-11-19, and from 28 November to 5 December (and the 5 December look rows): [the archived list](../archive/phone-tests/phone-tests-frame.md).
-
-| P1860 | Projects, Quotes, Invoices lists: tap a row | It opens; a chevron ends each row; ticks still work |
-| P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
-| P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |
-| P1863 | Receiving, Add an item; Create list | A narrow card, fields two to a row, dropdown picks |
-| P1864 | A room's booking page: title, Mon-Fri 9-5, you as host, Take bookings, Save | "Taking bookings" and the link |
-| P1865 | Another phone: the link, pick a time, name, email | Times by day; "You are booked"; an email with a cancel link |
-| P1866 | The room's day; CRM, Contacts | The guest on the booking; a contact with a task due then |
-| P1867 | The link again; cancel link, Cancel; book again, staff cancel it | Time gone, then free; guest mailed |
-| P1868 | A Google-busy hour; new link; untick Take bookings | Not offered; old link closed; closed |
-| P1869 | Email tabs; Connect, an app | Compose, Drafts, Sent, Delivery log, Settings; a centred pop-up |
-| P1940 | A company: tap Activity | Tab lights at once; a slow load shows the orb mid-page; the page eases in |
+Owed from before 2026-11-19, and from 28 November to 5 December (and the 5 December look rows, and the list, booking and Email tab rows to 14 December): [the archived list](../archive/phone-tests/phone-tests-frame.md).
 
 From the menu and Settings round (2026-12-15):
 

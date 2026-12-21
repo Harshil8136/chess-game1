@@ -13,7 +13,7 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 
 Before 19 November, and 25 and 26 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
 November: [the second](../archive/phone-tests/phone-tests-system-2.md); the Scheduled jobs panes and notes
-of 26 November and 1 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
+of 26 November and 1 December, and the Servers rows of 11 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
@@ -22,11 +22,6 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1900 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
-| P1901 | Stop the agent for four minutes | A red Offline since band |
-| P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
-| P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
-| P1904 | Open /servers without access | "Contact your administrator" |
 | P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, below it on a phone) |
 | P2341 | Status, 390 px | A band: state, problem, "n of m checks pass", one Check again; no wrapped words |
 | P2342 | Status | A row a lane: "n checks", 30 bars, dot and word, ⋯ |

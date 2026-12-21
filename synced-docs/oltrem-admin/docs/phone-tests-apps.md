@@ -50,6 +50,12 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
 | P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
 | P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
+| P2771 | Ask AI: "Take me to where I approve email" | One line with an Approvals link; no API paths, English only |
+| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0 of 9,000 today" under the box, no stray bar, Send as big as a fingertip |
+| P2773 | Ask AI: a failed answer | "AI could not answer." in plain words, never a raw code |
+| P2774 | AI, Activity | Four figures, Spent this month included |
+| P2775 | AI, Activity, a row's "Everything this call did" | Question, each tool used, answer, model, tokens, cost, time, the chat's calls and total |
+| P2776 | AI, Activity times | 12-hour Toronto times ("9:37 a.m.") |
 
 ### AI phase 2, 21 December
 
@@ -126,4 +132,7 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P2478 | Runs tab, Show on map | The run's steps lit on the map; Clear goes back |
 | P2479 | Timeline tab | One bar per step, waits as long bars, "A run takes about …" |
 | P2550 | Runs tab, a failed run, Try again | A new run; the email of a step that worked is not sent twice |
+| P3046 | An automation that is switched off | One "Switched off" band with Switch on; the map's bar says Off, not Draft |
+| P3047 | The builder of a short automation | The map is as tall as its steps, not the whole screen |
+| P3048 | Automations, Cards | Each card: name, state and trigger on one line, last run beside Copy and Export |
 
