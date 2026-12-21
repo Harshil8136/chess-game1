@@ -53,6 +53,13 @@ No Home card. The check `files.storage` warns
 every 6 hours past 8 GB of the bucket's free 10 GB, which backups share.
 `files.room-check` recounts weekly.
 
+**AI (round 16, phase 2, with the AI add-on).** `GET /items/:id/ai/state` (`offer` false for a
+folder, a held file or a kind it cannot read); `POST /items/:id/ai/summarise` (`files.read` and
+`ai.assistant.run` at the company) reads a text file or a PDF (Workers AI `toMarkdown`, 10 MB at
+most) through the drive's own `open` (place, rights, recorded as a preview); at most 60,000
+characters go to the writer slot (feature `files`), fenced, contact details masked unless personal
+access is on and held. The answer is a card with its cost; nothing is saved.
+
 ## Tables
 
 | Migration | Adds |

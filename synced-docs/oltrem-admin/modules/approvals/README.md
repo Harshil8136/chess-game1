@@ -122,3 +122,5 @@ decider at a place (only the person a rule names is told).
 | `test/pages.test.ts` | Approve behind a confirmation; the two notices |
 
 The client template's screens test asks as the Owner, finds no Approve on their own request and withdraws it.
+
+**Home figures (round 17 v2).** `home:` is `waiting` (requests at places the person decides, never their own). Needs you offers Approve as one press when exactly one request waits; a no says why, so Decline opens the page.

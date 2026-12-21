@@ -80,6 +80,8 @@ missed run makes one copy. Month-end days clamp. Past `repeat_until`, or voided,
 `send` the copy goes through Send; one that cannot stays a draft and the run reports it to Health.
 Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 
+**Home figures (round 17 v2).** `home:` is `due` (the amount owed in the largest currency, note "N late") and `sales` (paid in the period by the day it was paid, with a chart); a person without Others sees only what they made or prepared.
+
 ## The pages
 
 | Path | Shows |

@@ -30,3 +30,13 @@ sources: [packages/screens/src/access.tsx, pages.tsx, backups.tsx, checkup.tsx, 
 | `/github` | Kit version, a newer release and how it arrives (the fleet, or `pnpm exec oltrem upgrade` and `npm run deploy`), deploys from GitHub, a computer and the fleet | `/api/github/status`, `runs` |
 | `/health` | A band in the worst state's colour; one row per check, worst first, problems open (what to do, fix page, Check again, Turn off); a check unseen 30 minutes warns; budgets; a narrow Cloudflare key's steps | `/api/health/checks`, `budgets` |
 | `/health/checkup` | Checkup, for Integrations readers: counts, Check every connection now, every outside connection failing first (logo, kind, last words, a retiring API's day, what fixed itself), Open on its part's page | `/api/providers/checkup` |
+
+**The access map** (round 26, `src/access-map.tsx`; its rules are the lazy sheet `/ui/am.css`). A
+person's Overview (`PersonAccessMap`, from the access check) and a role's Permissions (`RoleMap`,
+from the role's list) draw one component, `AccessMap`, and count with one function, `areaCount`, so
+a person holding only a role reads the role's numbers. A tile is an area: a segment for each plain
+permission, its level word, and its count; special permissions are not counted and show once as rose
+chips. The level segments are radios and `:has`, no script: they dim the other tiles to 28% and never
+remove one; Find an area hides, as every find box does. A role's head (`src/role-page.tsx`) holds its
+icon, the facts line, Copy as a new role, JSON and, for the Owner role seen by anyone but the Vendor,
+a Read only pill and one slim note; the editor follows the map and is absent for that role.

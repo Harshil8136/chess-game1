@@ -12,7 +12,8 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 > the Audit log). [Phone tests owed](phone-tests.md) says how to run them.
 
 Before 19 November, and 25 and 26 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
-November: [the second](../archive/phone-tests/phone-tests-system-2.md).
+November: [the second](../archive/phone-tests/phone-tests-system-2.md); the Scheduled jobs panes and notes
+of 26 November and 1 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
@@ -29,39 +30,6 @@ From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
 
 | # | Open | You should see |
 |---|---|---|
-
-From [record](../archive/records/2026-11-26-scheduled-jobs-side-panel.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P961 | Tap a job's row | It opens in a panel from the right (the whole screen on a phone), the list behind it; X, Escape or a tap outside closes it |
-| P965 | In the panel: a tab, Run now, then Open as a page | Tabs change in the panel; Run now's note shows there; Open as a page opens it whole |
-
-From [record](../archive/records/2026-11-26-scheduled-jobs-panel-polish.md):
-
-| # | Open | You should see |
-|---|---|---|
-
-From [record](../archive/records/2026-11-26-scheduled-jobs-notes-and-pause-all.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P967 | Pause all for 1 hour with a reason, then Resume all | A green note each time; History lists each change with the reason |
-| P968 | A job: Run now with a reason, then Pause with one | The reason shows in Runs and History; the paused card says "Why:" |
-| P969 | Watch Next tick, and a job due within the hour | Seconds count down without a reload and roll on after 0 |
-
-From [record](../archive/records/2026-12-01-scheduled-jobs-late-and-stopped.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1141 | A job 15 min past due | Late in red under Needs you; all late: Next tick reads Stopped |
-
-From [record](../archive/records/2026-11-26-scheduled-jobs-panes.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P962 | All jobs | One list, grey head, a part's jobs together; each row's schedule, last and next run, 24-hour strip, state |
-| P963 | A job's sheet: Run now, Pause for a day, Resume | A note after Run now; dot amber "Paused", and back |
 
 From [record](../archive/records/2026-12-05-needs-you-watcher.md):
 
@@ -148,3 +116,48 @@ From [record](../archive/records/2026-12-21-release-every-6-hours.md):
 | P2642 | Later | New fleet row |
 | P2643 | Client portal | No button |
 | P2644 | Release every 6 hours off | "paused" band |
+| P2760 | System tabs | "Usage" where "Free plan" was; same page |
+| P2761 | An empty list (Files, empty folder) | Its title no smaller than the text under it |
+
+From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
+
+| # | Open | You should see |
+|---|---|---|
+| P2950 | Status, with a check the timer has not run lately | Grey "Not run lately", "N not run" on its lane; the title and Copy the report count the same |
+
+From [README](../modules/jobs/README.md#the-pages):
+
+| # | Open | You should see |
+|---|---|---|
+| P2951 | Scheduled jobs, a five-minute job with nothing to do | "in 6 h, or when work comes", never a bare "in 6 h" |
+
+From [record](../archive/records/2026-12-21-system-round-25.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2952 | Status, with no Cloudflare key | One amber band: a title, then three numbered steps side by side, one link each; stacked on a phone |
+| P2953 | Status | A ring that draws in, its number the passes, a pulsing dot in the title; the title, ring and Copy the report agree |
+| P2954 | Status, with a check the timer has not run lately | One violet card "One cause behind most of this", "+N checks", Open Scheduled jobs; none when nothing is stale |
+| P2955 | Status: Every check, the last 30 days | All lanes closed but the worst; press one: it opens smoothly to a line per check, a small button each |
+| P2956 | A lane's ⋯ menu, on a problem | Turn off X is there, not under the check |
+| P2957 | Status on a phone, light and dark | Cells on a second row, no times, legend wraps, nothing cut off; with reduced motion nothing moves |
+
+From [record](../archive/records/2026-12-21-system-round-25.md): Scheduled jobs.
+
+| # | Open | You should see |
+|---|---|---|
+| P2958 | Scheduled jobs | A strip of four cells (Jobs, Last 24 hours, Overdue, Next run): two a row on a phone, an odd last cell across the row |
+| P2959 | Search, then Up next, By part, Problems | Up next is open; By part shows each part's head as its name and a count pill, never "Access2"; Problems shows its count |
+| P2960 | Up next: the tracks | Lanes for the busy parts and Tidy-ups, short marks left of Now, rings to its right; a failed run is red |
+| P2961 | Up next: the list | Overdue first with "2 h late", Next hour counting down each second, Later today; six rows each, the rest under "N more"; one "N off" row with Show; no run cells or chevron on a phone |
+| P2962 | Light and dark, one other palette | Every part readable, no glow or blur, text not tiny, the side column below the list on a phone |
+
+From [record](../archive/records/2026-12-21-system-round-25.md): Alerts.
+
+| # | Open | You should see |
+|---|---|---|
+| P2963 | Alerts, with nobody emailed | An amber band "Nobody is emailed about alerts" and Choose who is emailed, which opens the notification settings; gone once someone is set |
+| P2964 | Alerts: Today | Open, Critical, Warnings, Assigned (two a row on a phone); 24 bars grow in, red over amber, hours to come empty, times in your zone |
+| P2965 | The filter row | One row: Open, Mine, Unassigned, Resolved with counts; the search does not zoom on a phone; Filter holds severity and kind |
+| P2966 | Pick a group, then Resolve all | Same signal and title are one row with ×N; the panel is beside the list on a computer, below it on a phone; Resolve all N asks why, then every alert of the group is resolved |
+| P2967 | Light and dark | Every part readable, no glow or blur, text not tiny |

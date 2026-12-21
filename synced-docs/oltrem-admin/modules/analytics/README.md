@@ -114,6 +114,11 @@ clock. Whose work narrows actions, not people figures.
 | `GET /web/:id/replay` (`visit`, `from`, `to`) | `analytics.read` | One recording for the player: its blocks (`key`, `start`, `end`), or with `from` and `to` (at most 20 blocks, else 422) that run as `application/x-ndjson`; a refusal is `{ok: false}` with the fix; 404 for another app |
 | `GET /parts` | `analytics.read` | The modules' sections (module, title, tab), whether `web` is wired, and today (UTC) |
 
+**AI (round 16, phase 2, with the AI add-on).** `GET /ai/state`, `POST /ai/explain` (`analytics.read`
+and `ai.assistant.run` at the company). **Explain this chart** under each trend chart sends its
+own numbers (at most 400 points), never rows, to the writer slot (feature `analytics`),
+fenced; a card with its cost; nothing saved.
+
 ## Tables, errors
 
 `0024_analytics.sql`: `analytics_daily` (day, action, outcome, kind, count) and `analytics_people`

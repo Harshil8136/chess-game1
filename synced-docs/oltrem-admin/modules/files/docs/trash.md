@@ -45,3 +45,12 @@ folders first, in the places the person's roles reach, never in the trash or ins
 ## Round 13: the page in colour
 
 One head: tabs Files, Shared, Trash (More for a manager), search and New. Kinds have colour tokens (`--fk-*`, 3:1 in every palette). The row menu lists each action with its key. A ZIP's panel lists the first 200 names from one range read of its tail, then the Cache API (`src/zip.ts`, no D1). Links, Customers and Keep show only once used.
+
+## Round 24: the details panel (2026-12-21)
+
+The panel's head is a band in the file's kind colour: the kind and Previous, Next and Close on a
+line above, the name the band's whole width (two lines at most), then size and when it changed.
+One row of actions (Download in the kind's colour), then a grid of facts: Where, Changed,
+Versions, Access, Links; a list shows only when it has lines. A ZIP's names drop their shared top
+folder. Before a pick, the column shows what the folder holds by kind (a bar, a line each). Kind
+tints mix in oklab to keep their hue. The search fills the head; Quick access is one line.

@@ -99,3 +99,5 @@ role, carried over; a shared calendar of who is off.
 | `test/days.test.ts` | Real dates only, Monday to Friday whatever the week's start, split by year |
 
 The client template's screens test asks for time off as the Owner and withdraws it.
+
+**Home figures (round 17 v2).** `home:` is `off` (people with approved time off from today through six days) and `today` (the person's own day off as a Today row).

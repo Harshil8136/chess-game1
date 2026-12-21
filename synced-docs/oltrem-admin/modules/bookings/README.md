@@ -56,6 +56,8 @@ After a booking (out of the wait, failures reported): `send` mails guest (cancel
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
 Google busy times; a staff cancel mails the guest.
 
+**Home figures (round 17 v2).** `home:` is `booked` (today's bookings in the company's zone, note "N this month") and `today` (a Today list of the person's own bookings by time); own bookings only without Others.
+
 ## Pages and routes
 
 | Path | Shows |

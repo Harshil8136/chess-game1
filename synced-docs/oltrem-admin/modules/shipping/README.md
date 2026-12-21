@@ -7,3 +7,5 @@ prices; `billTo` fills Ship to. Its email links a private PDF (`GET /hooks/shipp
 A line may carry a lot (`POST /shipments/:id/lots`). `GET /shipments/:id/certificate` (PDF, and
 `/certificate/paper`) is a certificate of conformance; settings `shipping.certificate_statement`
 and `shipping.certificate_signer`.
+
+**Home figures (round 17 v2).** `home:` is `toship` (shipments ready to go out, at the places the person may view).

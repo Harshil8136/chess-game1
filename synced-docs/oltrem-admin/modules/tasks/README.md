@@ -53,6 +53,8 @@ Given by another person or an automation, the assignee gets one email (who, plac
 giving to oneself sends nothing. A comment is emailed to the assignee and the maker while they may
 still see it, never to its writer.
 
+**Home figures (round 17 v2).** `home:` is four figures under `/home/<id>`, each the person's own tasks at the places they read: `due` (due today and late, note "N late"), `done` (finished in the period, with a chart), `open`, and `today` (a Today list from the calendar feed).
+
 ## Pages and routes
 
 | Path | Shows |
@@ -88,6 +90,10 @@ company once per `key`, so a retried run makes one.
 Audited, refusals too: `tasks.create`, `.update`, `.done`, `.reopen`, `.comment`, `.remove`, `.stage`, `.step`, `.repeat`; a bulk
 press writes one row per task with `bulk: true`, in the batch of its change.
 
+## AI: Break it down
+
+With the AI add-on built (feature `tasks`, writer slot) **Break it down** proposes at most 10 steps (120 characters, no repeats, within a task's 50) and makes nothing; **Add these** posts each to `POST /tasks/:id/steps` as the person. Routes `GET /ai/state`, `POST /tasks/:id/ai/breakdown` (`tasks.manage` and `ai.assistant.run` at the company). Contact details masked unless personal access is on.
+
 ## Tables and errors
 
 Migrations `0026` (`tasks_items`: place, title, notes, assignee, due day, state, maker, doer, the
@@ -104,5 +110,6 @@ Not built: files on a task; a task given to a group.
 | `test/tasks.test.ts` | The manifest; who may make, give, finish, comment on and remove a task, refusals audited; places, own list, Needs you; bulk with refusals named; the automation's task once per key; search; Reports; calendar items |
 | `test/board.test.ts` | Stages, the board and its cap, a month, steps, repeats |
 | `test/pages.test.ts` | New task on Mine, board, calendar |
+| `test/ai.test.ts` | Break it down with a stand-in door: cleaned and capped steps, refusals, the card and its forms |
 
 The client template's screens test makes a task, marks it done, reopens, comments, changes and removes it.

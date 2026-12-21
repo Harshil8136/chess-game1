@@ -142,3 +142,15 @@ From [record](../archive/records/2026-12-10-own-allow-deny-on-areas.md):
 | P2560 | Review, Download CSV | A row a role |
 | P2561 | Users, past 100 people | 1–100 of N; Next |
 | P2562 | Roles, a role with a section off | Sections off: name |
+
+From [record](../archive/records/2026-12-21-access-round-26.md):
+
+| ID | Do | Expect |
+|---|---|---|
+| P2968 | Users, the Owner, Overview | A map of area tiles under their sidebar groups; a level word and N of M on each |
+| P2969 | Tap Manage above the map | The other tiles fade, none leaves; All brings them back |
+| P2970 | Type in Find an area | Only the matching areas stay; a clear line when none |
+| P2971 | Roles, Owner | Read only pill, one slim note, no editor; the same map and numbers as the person |
+| P2972 | Roles, Front desk | Facts strip, the map, then the editor with its Save |
+| P2973 | A person with a special permission | Rose chips under the map, not in any count |
+| P2974 | Light, dark, 390 and 1280 | Readable, no glow, text not tiny |

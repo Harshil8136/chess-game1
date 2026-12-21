@@ -17,3 +17,5 @@ This README is split by section, so each part can be read whole.
 | [trash](docs/trash.md) | The trash; The pages; Search |
 | [routes](docs/routes.md) | The routes; Tables; Settings; Errors |
 | [tests](docs/tests.md) | Tests |
+
+**Home figures (round 17 v2).** `home:` is `added` (files updated in the period, counted from the drive's recent 50, with a chart, and the latest five as a side list); a file the person may not open is neither counted nor named.

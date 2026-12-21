@@ -69,6 +69,7 @@ rem columns), `ui-tcard` (`-title`, `-go`, `-sub`, `-foot`, `-link`) with its ti
 `ui-scard` (`-head`), `ui-parts` (a chip row there is one segmented control), `ui-settings-cols`
 (from 84 rem), `ui-footbar` (a save bar at the foot), `ui-steps` (numbered steps on a line).
 Logos: `ui-logo` (40 px, white in light, clear in dark; `inkOf(colour)` for a mark too dark there)
-and `ui-brand` (the Apps tile, the mark in `--ui-on-brand` on `--brand`). Cards lift under the
-pointer, not under reduced motion. Scrollbars are slim in the element's `--hue`. A sidebar group's
+and `ui-brand` (the Apps tile, the mark in `--ui-on-brand` on `--brand`). A sidebar group's
 heading folds it (`data-fold`, `data-folded`).
+
+`AiMark({ mark, size, label })`: one of 41 AI marks as inline svg, from the map `pnpm ui:build` generates.

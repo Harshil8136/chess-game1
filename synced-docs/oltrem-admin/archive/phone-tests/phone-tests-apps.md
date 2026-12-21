@@ -2,6 +2,49 @@
 | P1003 | Status | A Checkup chip under the tabs; it opens Status, Checkup with Status still marked |
 | P1004 | Status, Checkup | Every connected service, failing first: logo, last check and when, Open |
 
+### AI features, 21 December (moved 21 December)
+
+From [record](../records/2026-12-20-ai-features.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2520 | An automation, AI helpers, Explain | What the automation does, in plain words |
+| P2521 | AI helpers, Describe it: "When a deal is won, email me" | A draft that passes the checks; Use as the draft fills the builder |
+| P2522 | An automation with an AI step, Practice run | The step's answer in the run; Practice tag, nothing sent |
+| P2523 | A CRM contact, AI, Summarise | A short summary of its history |
+| P2524 | A CRM deal, Suggest a next step, Add this task | The task form filled in |
+| P2525 | Ask AI panel, the model chip | Quick, writer, thinker; the next answer uses the one picked |
+| P2526 | Ask AI panel, History | Your conversations; one opens with its turns |
+| P2527 | AI Settings: AI may read records on; ask "How many open deals?" | An answer from your records |
+| P2528 | Ask "Add a task to call a customer tomorrow" | A card with route and body; Do it adds it, Audit says via AI |
+| P2529 | AI, Models | New or Retiring beside models the daily refresh flagged |
+
+### AI button and pages, 20 December (moved 21 December)
+
+From [record](../records/2026-12-20-ai-face.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2500 | Any page with AI on | A ring button beside the bell (beside Search on a phone) |
+| P2501 | Tap it the first time | "Before you start": AI uses system knowledge only; OK |
+| P2502 | Ask "How do I add a customer?" | Typing dots, then an answer, its cost, thumbs, and the line "AI can make mistakes" |
+| P2503 | On a phone, tap in the box | The panel fills the screen; the box stays above the keyboard |
+| P2504 | Sidebar, AI | Tabs Assistant, Usage, Logs, Models, Knowledge, Limits, Settings (last) |
+| P2505 | AI, Knowledge: add "Opening hours"; ask about it | The answer uses it and shows it as a source |
+| P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
+| P2507 | AI off, or a person without Ask AI | No ring button |
+
+### AI foundations, 20 December (moved 21 December)
+
+From [record](../records/2026-12-20-ai-foundations.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2480 | Integrations, Browse | An AI group: Anthropic, OpenAI, Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI |
+| P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
+| P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
+| P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
+
 ### Automations as an integration hub, 3 December (moved 21 December)
 
 From [record](../records/2026-12-03-automations-hub.md):

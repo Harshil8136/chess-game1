@@ -40,6 +40,8 @@ occurrence writes both).
 | Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, `ERROR_KEYS_MAX` 200 keys), the occurrences between added to the next |
 | Ending | The release job resolves one not seen for a day (`ERROR_QUIET_MS`); `resolveErrors(env, area)` closes every open error of exactly that area at once |
 
+A server error whose `status` is 400 to 499 is the caller's fault, not the portal's: `reportError` raises nothing for it (`clientFault`).
+
 The client template's `report`, which every module and the pipeline call, prints the error and
 hands it to `reportError` under `waitUntil`.
 
@@ -59,13 +61,18 @@ woken in the write that leaves one waiting (`wakeJobsStatement`). It deletes res
 
 ## The Alerts page
 
-`packages/screens/src/alerts.tsx`: one row per alert under its day, in the viewer's zone (UTC only
-in the technical details), with a severity edge, title, times seen, its section, who is on it and
-its email.
+`packages/screens/src/alerts.tsx` and `alerts-inbox.tsx` (round 25, an incident inbox): a warning
+band when nobody is emailed (**Choose who is emailed**), a Today card (Open, Critical, Warnings,
+Assigned and 24 hour bars by severity, in the viewer's zone), one row of segments (Open, Mine,
+Unassigned, Resolved, with counts), search, and a Filter menu (severity, kind). Alerts of one part,
+kind and title fold into a group (×N); the picked group (`?g=`) fills a side panel, sticky on a
+computer and below the list on a phone. **Resolve all N** and Assign to me post the group's ids
+(at most 100) to `POST /bulk`: one query, the same `alerts.manage` check as one alert. Each alert
+of the group keeps its own row below, opened in place (UTC only in the technical details).
 
 | Part | What it does |
 |---|---|
-| Chips | View (Open, Unassigned, Assigned to me, Critical, Resolved, Everything) and kind (Checks, Errors, Account access); a search over title, detail, section, key, assignee and note |
+| Segments | View (Open, Mine, Unassigned, Resolved; `?show=critical` and `all` still read) and, in Filter, severity and kind (Checks, Errors, Account access); a search over title, detail, section, key, assignee and note |
 | A row opened | Observed activity, Recommended response (for account access, what to do if it was them or not), the facts in one band, technical details folded (fingerprint with Copy, id, source, UTC times), an internal note |
 | Actions (`alerts.manage`) | Assign to me or Unassign; Resolve incident, which asks why (`RESOLUTIONS`: Legitimate activity verified, Unauthorized activity contained, False positive, Duplicate, Problem fixed, Other with 200 characters), kept as `resolution`; Mute emails 1, 7 or 30 days or Unmute; Copy alert details |
 | Ticked rows | A bar with the count and Clear selection: assign, resolve (Other for one alert only) or delete together |

@@ -88,3 +88,5 @@ against clocked hours.
 `test/shifts.test.ts` (drafts, publishing, taking, changes, copying, privacy, the audit, calendar
 items, on the Mexico City clock) and `test/pages.test.ts` (the week, publishing, one change); each
 case is named in its test. The client template's screens journey plans, publishes and copies a week.
+
+**Home figures (round 17 v2).** `home:` is `today`: the person's own published shifts that start today, by time, in the Today list.

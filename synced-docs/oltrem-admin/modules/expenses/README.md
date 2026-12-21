@@ -98,3 +98,5 @@ receipts (they count towards the bucket's 10 GB).
 ## Tests
 
 `test/expenses.test.ts`, with a bucket: the manifest; claims only where allowed, every field checked, refusals audited; receipts (claimant only, type and length checked, served to deciders); what waits for each decider, never their own; answered and paid once, the four emails; withdrawn only by the claimant while waiting; the month's CSV (defused, capability, audited); privacy; an Owner's own claim (`self: true`, no email); amount formats. The client template's screens journey claims with a receipt photo, is refused three decimals, and withdraws.
+
+**Home figures (round 17 v2).** `home:` is `spent` (claims approved or paid in the period by the day spent, in the currency with most, with a chart; no budget exists in the portal, so none is shown).

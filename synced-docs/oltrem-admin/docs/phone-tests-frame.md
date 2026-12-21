@@ -2,7 +2,7 @@
 title: "Phone tests owed: Home and the frame"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-21
 sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the records each line links]
 ---
 
@@ -20,7 +20,7 @@ From [record](../archive/records/2026-12-05-look-choices.md):
 |---|---|---|
 | P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
 | P1523 | Users, a person, Look: Save look | Their next page, any device |
-| P1530 | Home | Get started first, "N done" last; like alerts in one row |
+| P1530 | Home | The setup card shows "Set up: X of Y" and the next step |
 | P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
 | P1560 | Tasks (Done), an announcement, a customer | Times read "Dec 6, 2026, 9:15 a.m. EST", never "2026-12-06 14:15 UTC" |
 | P1561 | Approvals, phone: tap Answered | The chip scrolls into view |
@@ -49,8 +49,6 @@ From the menu and Settings round (2026-12-15):
 | P1970 | A computer, any page | A rail of icons, each named under it |
 | P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's shows |
 | P1976 | Search: `>`, then `#`, then "dark" | Actions only; records only; Dark style found |
-| P1977 | Settings | Search, area tiles, Needs you and Working |
-| P1978 | Settings, a feature that is off | Under Working in the warning colour, with Turn on |
 
 | P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
 | P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
@@ -61,7 +59,7 @@ From the menu and Settings round (2026-12-15):
 | P2076 | Audit log, a refused row's chip, as an Owner | A Fix card with Add permission |
 | P2077 | Add permission, Confirm, then Undo | Confirm shows "+ permission"; Undo restores it |
 | P2078 | The same chip without Manage roles | Only a holder may grant it; else Ask for access |
-| P2136 | Home: press the search | Search opens; chips start things |
+| P2136 | Home: the search | The top bar's search opens; Home has no second box |
 | P2137 | A list, computer: scroll, point at a row | Search stays; row banded |
 | P2138 | Record, form, Connect | Large head; labels left; big cards |
 
@@ -106,3 +104,33 @@ From the sidebar and menu round (2026-12-19):
 | P2449 | Integrations as a reader | Browse: no Connect, "Ask your administrator" |
 | P2450 | Offline, change a sidebar choice | "Not saved" note; sent with the next change |
 | P2451 | A member without Settings read | No Settings row |
+
+### Home, round 17 v2
+
+| P2900 | Home on a phone, a portal with invoices or deals | Date, greeting, one sentence, up to three count pills; the first tile is within the first screen |
+| P2901 | Press a period chip: Today, 7 days, This month, Quarter | The tiles, chart and note follow it; 7 days is the plain `/` |
+| P2902 | Tap another tile | Its days are drawn in the chart, this period against last |
+| P2903 | The pencil on the tiles, pick up to four, Save | The picked tiles come first; a fifth is refused |
+| P2904 | A row in Needs you with buttons | One or two buttons under it, 44 px tall; a button you may not use is absent |
+| P2905 | Today and the side list | Your day by time; new clients or files beside it, nothing empty |
+| P2906 | The health line | "All parts running", or the warning band "N parts need a look" with Status |
+| P2907 | A brand-new portal | "Welcome to your portal", the big setup card with three steps and the kind of business, the health line; no tiles |
+
+### Settings home and System usage, round 22
+
+| # | Open | You should see |
+|---|---|---|
+| P2920 | Settings, type "quiet" in the find box, Enter | Matching settings with their section; one opens its section, scrolls to the row and flashes it |
+| P2921 | Save any setting, then Settings | "Changed lately" shows it as "name · section · you, when"; a portal with no change shows no row |
+| P2922 | The area tiles | Each title opens its area; Features says "N of M on" with a meter; a part that is off has no tile |
+| P2923 | "Each section's own settings" | Two columns on a phone, three on a computer: "N changed" or "Oltrem defaults" |
+| P2924 | Quick switches: flip one; Recently changed | On or Off word follows the switch and it saves; the list shows who and when |
+| P2925 | A phone, or a window under 1100 px | Needs you, Quick switches and Recently changed sit under the tiles; the personal tile reads "Your view" |
+| P2926 | System | Tabs Status, Usage, Alerts, Backups, Settings; the word "free" nowhere on Usage |
+| P2927 | Usage, Cloudflare account; as an Owner flip the plan switch | Off by default; counts with bars follow the plan; a member sees the switch greyed |
+| P2928 | Any long page, scroll to the bottom | The sidebar still fills the screen to the bottom |
+| P2929 | Billing, Settings tab | Groups as cards with "N settings · M changed"; a row has a name, its help sentence and its control; a changed row has a bar, a Changed tag and Reset |
+| P2930 | Billing Settings: press Reset on a changed row | The value goes back to its default and the row loses its bar; no sideways scroll |
+| P2931 | Billing Settings on a phone | Chips of the groups sit above the toolbar and scroll sideways; the control sits under its label; a switch stays on the right |
+| P2932 | Features | "N of M on" with a meter by group; All, On and Off chips; every row has an icon, one line and On or Off beside its switch; Off rows are tinted |
+| P2933 | Features, turn a part off | Its group count, the meter and the total follow; "Off also turns off" names the parts that depend on it |

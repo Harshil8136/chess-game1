@@ -69,6 +69,8 @@ Discount rules (`quotes.discount_rules`, 20 at most, empty is off): a name, a pe
 Extras: Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
 index arms, pinned by `test/scale.test.ts`.
 
+**Home figures (round 17 v2).** `home:` is `waiting` (sent quotes, note "N run out this week", facts `waiting` and `soon`); a person without Others sees their own.
+
 ## The pages
 
 | Path | Shows |
@@ -80,6 +82,10 @@ index arms, pinned by `test/scale.test.ts`.
 | `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days, Follow-up emails, Discount rules |
 
 The account page lists "Your quotes" with **Accept the quote** and **Decline** while open (`/account/act/quotes/<id>/<accept|decline>`); once sent and not withdrawn the title opens the printable page (`/account/open/...`) beside **Download PDF** (`/account/download/...`).
+
+## AI: Draft from a sentence
+
+With the AI add-on built (feature `quotes`, writer slot) **New quote** shows a sentence box. `POST /ai/draft` (`quotes.make` and `ai.assistant.run` at the company; `GET /ai/state`) makes a **draft** through the store's `create` as the person: never sent, 30 days valid. Money is only what the sentence states (else 0, "Price to fill"); products only from the list the person can see; no cost is set.
 
 ## The private PDF link
 

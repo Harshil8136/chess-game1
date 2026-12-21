@@ -52,7 +52,10 @@ behind `health.read` (bit plane 6): `GET /checks` (every listed row), `GET /budg
 as `items`, the `plan`, its `limits`, the `queue` backlog, and `key` while a missing key
 leaves them unmeasured), `GET /requests` and `GET /requests/key/:subject`
 ([request figures](cloudflare-plans-budgets.md#request-figures)). Home's Status card is a module
-part (how many fail or need a look).
+part (how many fail or need a look). The Status page reads a pass older than 30 minutes (`STALE_MS`) as
+"Not run lately": grey, and counted apart from need a look in its hero card (ring, title), lanes and AI
+report alike; a cause card says once that the timer stopped. Lanes are closed but the worst, and a
+check's Turn off is in its lane's menu.
 
 Each run takes checks waiting to confirm a failure, then checks never run, then the longest
 overdue, at most `CHECKS_PER_RUN` (12); the rest come five minutes later. A run with nothing to

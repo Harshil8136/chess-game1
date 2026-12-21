@@ -15,13 +15,6 @@ sources: [archive/records/2026-11-23-files-explorer.md; modules/files/README.md;
 
 Owed from 23 and 24 November: [the archived list](../archive/phone-tests/phone-tests-files.md).
 
-From [record](../archive/records/2026-11-25-files-file-page-makeover.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P567 | Open Files, press + New, on a phone and a computer | The menu opens under the button (on a phone, rising from the foot): Upload files, Upload a folder (computer only), New folder, on coloured tiles |
-| P568 | Open a .md or .txt file's page, then a spreadsheet's | The .md shows its text; the spreadsheet has no box; head tinted in the file's colour, type, size, date, place on one line; coloured card icons |
-
 From [module README](../modules/files/docs/trash.md#round-13-the-page-in-colour):
 
 | # | Open | You should see |
@@ -33,50 +26,6 @@ From [module README](../modules/files/docs/trash.md#round-13-the-page-in-colour)
 | P2425 | Press a ZIP's name, then a PDF's | The ZIP panel says "N files inside" with sizes; the PDF has no list |
 | P2426 | In that panel | Download is the one filled button; Share, Star, More beside it; Activity shows three lines, "You" for yours |
 | P2427 | A file's own page | Head tinted in its kind; Download filled; Activity filters All, Opens, Changes, Sharing; Links, Customers and Keep appear only once used |
-
-From [record](../archive/records/2026-11-25-files-review.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P576 | On the phone, press + New, then New folder | All three rows show in full; the menu closes as the dialog opens |
-| P577 | On the phone, open Sort | Every choice shows in full, none cut off |
-| P579 | On the phone, switch to the grid | Two columns, each name on up to two lines |
-| P580 | Move a file to the trash; open Trash, press Restore; on the phone, open a PDF's panel | The heading reads Trash · and the place; Restore lands back in its folder with "Restored"; two lines: Moved to the trash, then Deleted for good in 30 days with Undo; the PDF panel shows Open in a new tab, no blank box |
-| P582 | Open the menu of a file kept by Keep for or held | No Move and no Move to the trash |
-| P583 | Search for a name that is not there, then open a deleted file's link | "Clear the search" under the empty list; the gone file shows Back to Files |
-
-From [record](../archive/records/2026-11-25-files-menu-trash-move.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P588 | Trash: tick two rows, Delete for good, then Empty the trash | Each asks first; after yes the rows are gone and a notice says how many |
-| P589 | In a folder tick two files, press Move, choose a folder by its path | Both land in that folder and the page says It was moved |
-| P590 | Shared links (or a file's Links): press End it | A question names the link and says it cannot be undone; Keep it leaves it open |
-| P591 | Search a folder for a word that is elsewhere | Search all of Files opens the portal search with that word |
-
-From [record](../archive/records/2026-11-25-files-type-and-steps.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P592 | Open a folder with pictures and PDFs, press Pictures in the Type row | Only the pictures stay; All shows everything again; the counts match |
-| P594 | On a computer, drop a file from the desktop onto a folder's row | It uploads into that folder, and that folder opens |
-
-From [record](../archive/records/2026-11-25-files-storage-management.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P595 | Open Files, Limits as an Owner | Room for files card: a bar (10 GB at first), fields for all files, per person, one person's most, warning share |
-| P596 | Set Most room for one person to 100, a person's own limit to 500, press Save | The page says it was saved; that row reads 100 MB, and Own limits says it counts as 100 |
-| P597 | On People press Change beside a person | The Own limits form opens with that person chosen |
-| P598 | Open Files, Storage | A Cloudflare use card: R2 storage, Class A and Class B bars, The other services; numbers show within 15 minutes of a token being set; before, not measured yet |
-| P599 | Open Files, Limits without the permission to set it | The numbers show without fields; a line says an Owner gives that permission under Users and access |
-
-From [record](../archive/records/2026-11-25-files-supabase-storage.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P600 | Files, Storage: press Supabase Storage in the services row | Your Supabase projects, joined under Data; pressing one fills in its project ref |
-| P601 | Make an S3 key on Supabase (Storage, S3); paste it with bucket and region; Join and check | Every check passes (versioning as a note); the bucket is offered to a location; Bring in lists its files |
 
 From [record](../archive/records/2026-12-01-files-room-in-needs-you.md):
 
@@ -104,3 +53,13 @@ From [record](../archive/records/2026-12-09-upload-tray.md):
 | P2104 | Long-press a row; Trash, Undo | Floating bar; rows go, return |
 | P2105 | Share: 7-day link; End link | Copied at once; link leaves |
 | P2106 | A held file; a restore, folder gone | Amber notice; toast says top |
+
+From [module README](../modules/files/docs/trash.md#round-24-the-details-panel-2026-12-21):
+
+| # | Open | You should see |
+|---|---|---|
+| P2910 | Files on a computer: press a PDF's name | A pink band: kind and arrows on top, the whole name on two lines |
+| P2911 | The same panel: actions and facts | One row of buttons, Download pink; Where, Changed, Versions, Access, Links as small tiles |
+| P2912 | Close the panel, reload | "In this folder": a coloured bar by kind, a line each with count and size |
+| P2913 | Phone: open a file | Download on its own line, the rest in one row |
+| P2914 | Press an error code chip | Coloured mark, title, what happened; Technical details; Close |

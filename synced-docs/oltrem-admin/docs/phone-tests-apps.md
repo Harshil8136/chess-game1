@@ -2,7 +2,7 @@
 title: "Phone tests owed: the Apps page"
 status: living
 owner: vendor
-last_verified: 2026-11-25
+last_verified: 2026-12-21
 sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11-22-apps-page-and-one-click-connect.md; archive/records/2026-11-26-analytics-sign-in.md; archive/records/2026-11-26-relay-linked-by-fleet.md; archive/records/2026-11-23-apps-logs-connected-look.md; archive/records/2026-11-24-everyones-links.md; modules/connect/README.md; modules/developer/README.md]
 ---
 
@@ -11,7 +11,7 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 > **In plain words.** Phone tests still owed on Admin, Integrations, Apps. A passed or failed
 > line moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup): [the archived list](../archive/phone-tests/phone-tests-apps.md).
+Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup), the 3 December hub and AI rounds A to C: [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
 ### Real logos and the connect panel, 21 December
 
@@ -30,26 +30,22 @@ From [record](../archive/records/2026-12-21-logos.md):
 | P2718 | API keys, Connect an app | Le Chat, Windsurf, n8n, Zapier, Make and Microsoft Copilot in their own logos |
 | P2719 | Connect Resend; type a key not starting re_ | "The key starts with re_" under the field; xAI shows its logo on Browse |
 
-### AI features, 21 December
+### AI redesign, 21 December
 
-From [record](../archive/records/2026-12-20-ai-features.md):
+From [record](../archive/records/2026-12-21-ai-redesign.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P2520 | An automation, AI helpers, Explain | What the automation does, in plain words |
-| P2521 | AI helpers, Describe it: "When a deal is won, email me" | A draft that passes the checks; Use as the draft fills the builder |
-| P2522 | An automation with an AI step, Practice run | The step's answer in the run; Practice tag, nothing sent |
-| P2523 | A CRM contact, AI, Summarise | A short summary of its history |
-| P2524 | A CRM deal, Suggest a next step, Add this task | The task form filled in |
-| P2525 | Ask AI panel, the model chip | Quick, writer, thinker; the next answer uses the one picked |
-| P2526 | Ask AI panel, History | Your conversations; one opens with its turns |
-| P2527 | AI Settings: AI may read records on; ask "How many open deals?" | An answer from your records |
-| P2528 | Ask "Add a task to call a customer tomorrow" | A card with route and body; Do it adds it, Audit says via AI |
-| P2529 | AI, Models | New or Retiring beside models the daily refresh flagged |
+| P2760 | Ask AI "Which customers do we have?" | Steps, then an answer with sources |
+| P2761 | Ask AI on a phone | A sheet from below; drag down folds it |
+| P2762 | Ask AI for a contact's phone | Masked, unless contact access is on |
+| P2763 | AI, Activity | Figures, chart by model, calls with steps |
+| P2764 | AI, Models, Writer, Change | Saving changes only that slot |
+| P2555 | Appearance, AI, pick a mark | Button and panel change, no reload |
 
-### AI button and pages, 20 December
+### AI phase 2, 21 December
 
-From [record](../archive/records/2026-12-20-ai-face.md):
+From [record](../archive/records/2026-12-21-ai-phase-2.md):
 
 | # | Open | You should see |
 |---|---|---|
@@ -62,6 +58,19 @@ From [record](../archive/records/2026-12-20-ai-face.md):
 | P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
 | P2507 | AI off, or a person without Ask AI | No ring button |
 
+### Integrations as a switchboard, 21 December
+
+| # | Open | You should see |
+|---|---|---|
+| P2940 | Integrations | Five tabs at most, Settings last, no gear by the bell; Apps is no tab |
+| P2941 | Connected, with a service or two | A summary (connected, jobs, needs you), one lane for each job that is on, each service a plug with its mark and "Answered N min ago" |
+| P2942 | A service whose last check failed | Its plug in attention colour, and a row under Needs you with Check now (Replace if its key is refused or over 90 days old) |
+| P2943 | Email on, nothing connected | A lane tinted "Not set up yet" with a dashed slot; with Email off, no Email lane |
+| P2944 | Cloudflare R2 or Workers AI connected | Cloudflare's mark and "Built in", never the word free |
+| P2945 | Browse | Search, job chips with counts in a sideways row, Suggested, sections by job, a "Connected" mark on cards |
+| P2946 | Open /connect | You land on Browse; /connect?show=analytics lands on its Analytics chip |
+| P2947 | One service | Head with Test now, Replace key and Disconnect (red, asks first); up to four figures, two a row on a phone |
+
 ### AI foundations, 20 December
 
 From [record](../archive/records/2026-12-20-ai-foundations.md):
@@ -72,6 +81,10 @@ From [record](../archive/records/2026-12-20-ai-foundations.md):
 | P2481 | Connect one with a wrong key | Its check fails and says so; nothing is saved as connected |
 | P2482 | Settings, Parts (Vendor) | AI listed under Settings, off, with the 2-databases note |
 | P2483 | Switch AI on, then Settings, search "AI" | The AI switches (data access and personal data off) |
+| P2540 | A task, AI, Break it down, Add these | Up to 10 steps added to the task |
+| P2541 | Quotes, New, Draft from a sentence: "3 chairs at 120 each" | A draft quote with 3 chairs at 120, marked Made by AI |
+| P2542 | Files, a PDF or text file, Summarise | A short summary card; the file is unchanged |
+| P2543 | Reports, under a chart, Explain this chart | A few plain sentences about the trend |
 
 ### Automations as a flow of steps, 20 December
 

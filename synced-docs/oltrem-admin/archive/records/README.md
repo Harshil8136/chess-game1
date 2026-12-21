@@ -29,7 +29,7 @@ sources: [<commits>]
 **Checked.** `pnpm verify` summary; phone tests P<n>-P<m>; what was not checked.
 ```
 
-Detail (routes, tables, numbers) goes in the document that owns it, not here. Add one row below.
+Detail goes in the document that owns it, not here. Add one row below.
 
 Earlier months: [October 2026](2026-10.md), the 118 records from the first commit to 31 October;
 [November 2026](2026-11.md), its records from the 1st to the 24th and the first of the 25th;
@@ -111,8 +111,8 @@ The later records of 25 November, and those since (from 10 December):
 | [A calmer CRM record page](2026-12-12-crm-record-refine.md) | Overview, Activity and History; one facts strip; plain About; side panel tools; smaller edit fields |
 | [Colour generator and agent models](2026-12-15-colour-generator-and-agent-models.md) | deriveTokens, contrast report, agent models, alignment reviewer |
 | [Fewer reads, safer access](2026-12-15-fewer-reads-and-safer-access.md) | redesign phases 1-2 |
-| [Nearest database copy](2026-12-15-d1-replicas-and-bundle-budget.md) | read replicas |
-| [Theme, prefs, menu, looks](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
+| [DB replicas](2026-12-15-d1-replicas-and-bundle-budget.md) | read replicas |
+| [Theme, prefs](2026-12-15-theme-prefs-nav-looks.md) | redesign phases 3-5 |
 | [Script errors](2026-12-15-browser-errors.md) | Alerts |
 | [Lighter files, cheaper log](2026-12-16-lighter-pages-cheaper-log.md) | redesign phase 6 |
 | [Brand CDN tab](2026-12-15-brand-cdn-tab.md) | upload, keys |
@@ -121,12 +121,14 @@ The later records of 25 November, and those since (from 10 December):
 | [Audit page](2026-12-16-audit-page.md) | UI |
 | [Customers](2026-12-19-customers-and-record-panel.md) | 19 Dec |
 | [API keys 14](2026-12-19-api-keys-round-14.md) | 19 Dec |
-| [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
-| [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
-| [Automation flows C](2026-12-20-automations-flows-c.md) | P2470-P2479 |
+| [Flows A](2026-12-20-automations-flows-a.md) | 0192 |
+| [Flows B](2026-12-20-automations-flows-b.md) | P2460+ |
+| [Flows C](2026-12-20-automations-flows-c.md) | P2470+ |
 | [AI A](2026-12-20-ai-foundations.md) | AI_DB |
-| [AI B](2026-12-20-ai-face.md) | P2500-P2507 |
-| [AI C](2026-12-20-ai-features.md) | P2520-P2529 |
+| [AI B](2026-12-20-ai-face.md) | P2500+ |
+| [AI C](2026-12-20-ai-features.md) | P2520+ |
+| [AI D](2026-12-21-ai-phase-2.md) | P2540+ |
+| [AI E](2026-12-21-ai-redesign.md) | P2550+ |
 | [Release every 6 hours](2026-12-21-release-every-6-hours.md) | no build per push; Release now; P2640-P2644 |
 | [Wiki](2026-12-21-wiki.md) | P2560-P2567 |
 | [Stock](2026-12-21-stock.md) | P2580-P2587 |
@@ -137,3 +139,6 @@ The later records of 25 November, and those since (from 10 December):
 | [Survey](2026-12-21-survey.md) | one-tap ratings, CSAT; P2620-P2626 |
 | [Time clock breaks](2026-12-21-timeclock-breaks.md) | breaks, overtime, billable; P2610-P2614 |
 | [Email database](2026-12-21-email-database.md) | MAIL_DB |
+| [Home round 17 v2](2026-12-21-home-round-17.md) | P2900-P2907 |
+| [System round 25, Status](2026-12-21-system-round-25.md) | Status as a control room; P2952-P2957 |
+| [Access round 26](2026-12-21-access-round-26.md) | access map, role head; P2968-P2974 |

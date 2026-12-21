@@ -110,10 +110,18 @@ the body unread and reads `request` under its own limit, checking the declared l
 
 ## Home and search
 
-**`home`**: a title, a capability and a `read` answering `value`, an optional `note` and a state
-(`ok`, `attention`, `failing`, `unknown`, or `off` for work switched off: a quiet "Off", not
-counted). It adds `GET /api/<module>/home` under that capability; a module with its own `GET /home`
-is refused (`KIT-E-1005`).
+**`home`**: one figure, or a list of them: an `id` (needed when more than one), a `rank`, a title, a
+capability and a `read(env, { session, period })` answering `value`, an optional `note` and a state
+(`ok`, `attention`, `failing`, `unknown`, or `off`: a quiet "Off", not counted). It adds
+`GET /api/<module>/home` (a list: `/home/<id>`) under that capability; `?period=today|7d|month|quarter`
+reaches `period`. `group` is `'business'` (a tile on Home) or `'health'` (the default, a part of the
+health line). `read` sees who asks, so a card counts only what that person may read. A tile adds
+`series` (days, values, `prev`) and `trend` (use `flow`, `periodOf`, `windowOf`, `bars`,
+`changeNote`); `list: 'today' | 'side'` with `rows` makes a Today or side list (`todayWidget` builds
+one from a store's `calendar`); `facts` feed the day in brief. A `todo` item may carry `action` or
+up to two `actions` (a label, an `/api/` path, an optional `body` and `capability`): Home draws them
+as buttons, for people who hold the capability. A module with its own `GET /home` is refused
+(`KIT-E-1005`).
 
 **`search`**: a title, a capability and `find(words, ctx)` answering hits (title, optional note, a
 portal page). It adds `GET /api/<module>/search?q=`: under two letters finds nothing, a hit outside
