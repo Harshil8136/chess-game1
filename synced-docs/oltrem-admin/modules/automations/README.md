@@ -57,7 +57,7 @@ fail.
 
 A flow (`src/flow.ts`) is a tree of steps: the actions handed in, `if`, `paths`, `loop` (200 items),
 `wait` (a span or a date, business days, quiet hours), `waitfor` (an audited action, with a time to
-give up), `stop`, `note`; `ai` and the portal-change kinds show as coming soon and block publishing.
+give up), `stop`, `note`; the portal-change kinds show as coming soon and block publishing. `ai` is open only when the portal passes `ai` (see AI step below), AI is on and the `automations` feature switch is on; otherwise the builder shows the reason and publishing names it.
 Values are `{{path | formatter}}` over `event`, `automation`, `company`, `sN`, `item`, `error`
 (`src/expr.ts`, no eval). A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
 steps, 6 levels, 10 paths, 900 Workflow steps a run.
@@ -111,7 +111,21 @@ each run's version and path (`s1:o,s2:b1`).
 Block `2700`–`2799`: `2701` no such action, `2702` not ready to switch on, `2703` `max` (50) reached,
 `2704` no KEK (503), `2705` draft moved, `2706` steps to fix.
 
-Not built: steps that change company data; AI steps.
+Not built: steps that change company data.
+
+## AI step and helpers (round 16)
+
+`createAutomations({ ai })` takes an `AutomationAi` (`src/ai.ts`); `automationAi({ call, available })`
+builds it from one call to the AI add-on's door (feature key `automations`). The `ai` step has a
+`job` (`sort` and `extract` use the quick slot and answer JSON, `summarise` and `draft` the writer
+slot), a `prompt`, optional `text` and `schema`; its value for later steps is `{{s1.text}}`,
+`{{s1.data.label}}`, `{{s1.cost}}`. Practice runs call the door with `practice: true`
+(Workers AI, nothing paid). A live run is `automation:<id>` to the door. A refusal (off, at a limit)
+fails the step with the door's words and is not retried. Builder panel (server-rendered forms, plain
+POSTs): Describe it (`POST /ai/describe`, thinker; the draft must pass `lint`, one retry naming the
+problems, never saved), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
+(`POST /automations/:id/ai/suggest`, thinker, hints). All need `automations.edit`; the flow view
+(`GET /automations/:id/flow`) carries `ai: { ok } | { ok: false, reason }`.
 
 ## Tests
 

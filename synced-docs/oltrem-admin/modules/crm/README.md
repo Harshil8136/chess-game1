@@ -97,7 +97,7 @@ follower but the actor through `send` (notification or email, by choice). A note
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (empty cells quiet; a next step shows its site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Four tiles and What needs you (`/overview`, one batch of three statements) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | A mark before the name (letters or an icon on a gradient; also in the panel's head); the facts strip (icons on coloured tiles, as wide as its words); three columns: About (coloured groups, labels on one line, empties folded; a value opens a compact field), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
+| `/crm/:object/:id` | A mark before the name (letters or an icon); the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
 | `/crm/today` | **List** (`/due?list=1`): next up, four numbers, the agenda on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
@@ -120,17 +120,18 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 The sidebar has two rows under Customers: **Clients** (an overview, Contacts, Companies, Portal
 access, Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or
 company shows what the other parts hold for its people (`related`), and a deal by its own id too (`?deal=`); each Add opens a new quote or invoice for them.
-`store.docEvent` writes a quote's or invoice's step (sent, resent, accepted, declined, withdrawn, paid, void) as one done activity on the deal, else the contact, else the company, else the contact by address: **email** for sent and resent, **note** for the rest, created by the portal, the page in its body. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (the quotes setting is off by default), with the quote's total as its amount when the currencies match; it leaves a deal alone whose won stage asks for what it lacks. Both skip below the write floor and never throw.
+`store.docEvent` writes a quote's or invoice's step (sent, resent, accepted, declined, withdrawn, paid, void) as one done activity (deal, else contact, company or address): **email** for sent and resent, **note** for the rest. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (the quotes setting is off by default), with the quote's total as its amount when the currencies match, unless the won stage asks for what it lacks. Both skip below the write floor and never throw.
 Home's Get started lists CRM steps (`onboarding`, `crm.manage`); the leads one needs `formsOn`.
 
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import` needs `crm.import.edit`.
-`GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it through `/hooks/api/crm/feed/deals` while the fresh sign-in window is off (the default); with it on, a key is refused.
+`GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it through `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
 `GET /pipelines` also gives the buying `roles`.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
-the AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
+`createCrm({ ai })` adds Summarise and Suggest a next step to a contact's and a deal's page (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for people with `crm.read` and `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task. Closed AI shows its reason.
+The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 **Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write. Nothing sends by itself.
 

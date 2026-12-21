@@ -13,6 +13,23 @@ sources: [archive/records/2026-12-02-ai-apps-sign-in.md; archive/records/2026-11
 
 Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup): [the archived list](../archive/phone-tests/phone-tests-apps.md).
 
+### AI features, 21 December
+
+From [record](../archive/records/2026-12-20-ai-features.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2520 | An automation, AI helpers, Explain | What the automation does, in plain words |
+| P2521 | AI helpers, Describe it: "When a deal is won, email me" | A draft that passes the checks; Use as the draft fills the builder |
+| P2522 | An automation with an AI step, Practice run | The step's answer in the run; Practice tag, nothing sent |
+| P2523 | A CRM contact, AI, Summarise | A short summary of its history |
+| P2524 | A CRM deal, Suggest a next step, Add this task | The task form filled in |
+| P2525 | Ask AI panel, the model chip | Quick, writer, thinker; the next answer uses the one picked |
+| P2526 | Ask AI panel, History | Your conversations; one opens with its turns |
+| P2527 | AI Settings: AI may read records on; ask "How many open deals?" | An answer from your records |
+| P2528 | Ask "Add a task to call a customer tomorrow" | A card with route and body; Do it adds it, Audit says via AI |
+| P2529 | AI, Models | New or Retiring beside models the daily refresh flagged |
+
 ### AI button and pages, 20 December
 
 From [record](../archive/records/2026-12-20-ai-face.md):

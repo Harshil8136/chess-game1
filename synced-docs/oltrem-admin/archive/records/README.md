@@ -226,10 +226,11 @@ The later records of 25 November, and those since:
 | [Weekly axe](2026-12-16-axe-weekly.md) | real browser |
 | [Audit signals](2026-12-16-audit-signal-indexes.md) | 0183 |
 | [Audit page](2026-12-16-audit-page.md) | UI |
-| [Customers pages and panel](2026-12-19-customers-and-record-panel.md) | brief of 19 Dec |
-| [API keys round 14](2026-12-19-api-keys-round-14.md) | brief of 19 Dec |
+| [Customers](2026-12-19-customers-and-record-panel.md) | 19 Dec |
+| [API keys 14](2026-12-19-api-keys-round-14.md) | 19 Dec |
 | [Automation flows A](2026-12-20-automations-flows-a.md) | 0192 |
 | [Automation flows B](2026-12-20-automations-flows-b.md) | P2460-P2467 |
 | [Automation flows C](2026-12-20-automations-flows-c.md) | P2470-P2479 |
 | [AI A](2026-12-20-ai-foundations.md) | AI_DB |
 | [AI B](2026-12-20-ai-face.md) | P2500-P2507 |
+| [AI C](2026-12-20-ai-features.md) | P2520-P2529 |
