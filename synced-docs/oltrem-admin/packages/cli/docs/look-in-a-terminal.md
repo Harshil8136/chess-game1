@@ -115,11 +115,14 @@ one number, a kit number of `5000` or more, and a client file below `5000` or no
 ## `oltrem migrations apply [dir]`
 
 Runs the migrations on the account before the deploy, so they are live before the code. The main
-D1 database, then AI's (`AI_DB`, its own `migrations-ai/`), each found by `database_name` (no id in
-the repository); on the first deploy each is made with `wrangler d1 create`, after a check that
-the account has room (a free account holds 10). A failure on AI's database is a warning: the
-portal deploys and AI says "Setting up". A third D1 database is refused. Then `wrangler d1 migrations apply <binding> --remote`, with
+D1 database (bound `DB`) first, then every optional one in order (AI's `AI_DB` with its own
+`migrations-ai/`), each found by `database_name` (no id in the repository); a missing one is made
+with `wrangler d1 create`. Only the main one is required: an optional one that cannot be made (a
+full free account holds 10) is a warning, and `npm run deploy` and `oltrem release` deploy
+without its binding that time, so that part says "Setting up" (2026-12-21; before, a full account
+stopped the whole deploy); a failed apply on an optional one is a warning too. Nothing is refused on a count alone. Then
+`wrangler d1 migrations apply <binding> --remote`, with
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the workflow, or a signed-in wrangler
 through `npm run deploy`. `wrangler deploy` makes the other resources from their names. Exit `0`
-applied, `1` create or apply failed (wrangler's message above), `3` no `wrangler.jsonc` or not one or
-two D1 databases.
+applied, `1` create or apply failed (wrangler's message above), `3` no `wrangler.jsonc`, no D1
+database bound `DB`, or more than 10.
