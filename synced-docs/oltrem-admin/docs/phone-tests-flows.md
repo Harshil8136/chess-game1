@@ -91,6 +91,7 @@ From [record](../archive/records/2026-11-22-first-run-and-home.md):
 | P1885 | Website forms, with answers from the last 30 days | One line above the list: "First reply, last 30 days: half within ... · ...% within an hour · N waiting" |
 | P1886 | An unreplied answer; reply by email from its page | "Not replied yet", then "Replied after" a time |
 | P1887 | In Mail, reply to someone who filled in a form | Their answer says "Replied after ..."; waiting goes down |
+| P2540 | Website forms, New form, Quote request; send it from a page with a file attached | The answer lists the file as a link; it opens in Files, Website forms, Quote request |
 
 From [record](../archive/records/2026-12-11-brand-system.md):
 

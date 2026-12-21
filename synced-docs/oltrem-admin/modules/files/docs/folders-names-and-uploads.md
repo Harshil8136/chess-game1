@@ -102,6 +102,11 @@ keeps its name (numbered on a clash) and shows "name (file request)"; audited
 the folder is trashed (`410`). A sending is read only within the largest upload. The maker is
 emailed once per sending; a failed email never fails it.
 
+A website form's file field (`@oltrem/forms`, 2026-12-21) sends its files the same way, through
+`drive.takeFormFiles`: at the form's place in Website forms / the form's name (folders made when
+missing, a slash in the name kept out), each judged, counted and numbered as above, shown as
+"address (website form)" and audited `files.form-upload`; one refused is named on the answer.
+
 ## Shared with a customer
 
 With `@oltrem/customers`, a person who may share can share a file with a customer's address for 30

@@ -31,7 +31,7 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts
 | Check | What happens |
 |---|---|
 | The key | Names a form taking answers, else `404` |
-| The body | Form encoding (either kind) or JSON, 512 KB; fields the form does not ask are ignored |
+| The body | Form encoding (either kind) or JSON, 512 KB; with a file field, multipart up to 20 MB with its length told; fields the form does not ask are ignored |
 | Each value | Needed ones present (a needed box ticked); number, date, email, phone, one of the choices, text within its length (`KIT-E-2301`) |
 | The trap | `TRAP` (`_hp`), never filled by a person: a robot is thanked and nothing kept |
 | The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) for the form, then `429` (`KIT-E-2305`). The sender is a one-way digest of address and form; the address is not kept |
@@ -43,7 +43,11 @@ sent, once per form in `notifyMinutes` (15).
 ## Fields
 
 `FIELD_KINDS`: short text (`text` 200), long text (`longText` 4,000), email, phone, number, date
-(year-month-day), choice (2 to `options` 20), tick box. A field's id comes from its name (`Your
+(year-month-day), choice (2 to `options` 20), tick box, file (2026-12-21). A file field's files
+(`files` 5 an answer) go through the `files` option to the portal's Files, at the form's place in
+Website forms / the form's name, judged and checked as any upload; the answer keeps each file's id,
+name and size, and why any was not kept, and is kept either way. Without `files` a file field
+takes nothing and is never needed. Removing an answer leaves its files in Files. A field's id comes from its name (`Your
 name` is `your_name`). `fields` (20) a form, `forms` (50) a company (`KIT-E-2302`); names unique
 (`KIT-E-2303`). A removed field stops being asked; old answers keep every value with the name the
 sender saw.
