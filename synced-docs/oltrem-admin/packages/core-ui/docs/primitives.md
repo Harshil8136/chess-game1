@@ -63,7 +63,7 @@ chips, table heads, hovers). Search: `ui-go`, `ui-go-head`, `ui-go-row`. Home: `
 `ui-welcome`, `ui-dials` > `ui-dial` with `ui-dial-ring` (`ui-ring`, `ui-ring-fill`),
 `ui-home-grid`, `ui-home-col`, `ui-home-row`, `ui-glance` > `ui-glance-row`, `ui-head-bell`. Lists:
 `ui-rlist` > `ui-rrow` (`-name`, `-perms`, `-held`, `-go`), `ui-mlist` > `ui-mrow` (`-name`,
-`-text`, `-needs`, `-box`, `ui-mrow-sub`, `ui-mrow-warn`), `ui-spec` (`-group`, `-head`, `-row`,
+`-text`, `-needs`, `-box`, `ui-mrow-warn`), `ui-spec` (`-group`, `-head`, `-row`,
 `-needs`), `ui-presets`, `ui-role-top`, `ui-role-note`, `ui-role-tools`. Cards: `ui-tgrid` (16.5
 rem columns), `ui-tcard` (`-title`, `-go`, `-sub`, `-foot`, `-link`) with its tile, `ui-tag`,
 `ui-scard` (`-head`), `ui-parts` (a chip row there is one segmented control), `ui-settings-cols`

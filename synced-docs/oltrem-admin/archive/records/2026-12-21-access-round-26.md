@@ -22,6 +22,14 @@ The editor sits below the map for every other role; a tile leads to it.
 **Why.** The owner's round 26 spec: one look per job, and the same numbers on both pages.
 **Not built.** The person's 64 px ring avatar and back link (the page head already names them once);
 Signed in on and Recent activity cards (the Overview reads neither); "Who has it" as a list (the
-role's edit view reads no names; the People figure and Assigned to remain). Users list: next part.
+role's edit view reads no names; the People figure and Assigned to remain). Users list: see below.
 **Sheet.** `/ui/am.css` (7 KiB); app.css did not grow. **Checked.** Tests in screens, core-ui and the
 template; `pnpm verify` parts named in the commit. P2968-P2974.
+
+**Users list (section 2).** `people-list.tsx` (new) draws it: the figure strip (3 a row on a phone,
+`ui-amul-fst`), an invite row in place that posts the existing `/people/invite` form (role
+`required`, the roles `givable` offers, so no Owner unless allowed; `from=people` returns to Users),
+the table with named columns and a fingerprint (one cell a person's area, from the roles already
+read and one capabilities read: no query a person), one segment Everyone, Active, Invited, Off, and a
+side column of Roles and Waiting on you (reviews due: open within 7 days). `UsersList` moved there;
+the old links went. `am.css` 13 KiB. Tests `people-list.test.ts`. P2975-P2984.

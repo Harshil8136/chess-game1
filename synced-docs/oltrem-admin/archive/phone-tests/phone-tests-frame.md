@@ -396,3 +396,5 @@ From [record](../records/2026-12-05-apps-page-makeover.md):
 |---|---|---|
 | P1431 | Integrations, Apps | One card per kind; slim rows, small Connect |
 | P1432 | Apps, a chat alert made | Connected: one row each, worst first |
+| P2929 | Billing, Settings tab | Groups as cards with "N settings · M changed"; a row has a name, its help sentence and its control; a changed row has a bar, a Changed tag and Reset |
+| P2931 | Billing Settings on a phone | Chips of the groups sit above the toolbar and scroll sideways; the control sits under its label; a switch stays on the right |

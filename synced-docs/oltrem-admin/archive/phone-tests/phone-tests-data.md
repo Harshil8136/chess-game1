@@ -91,3 +91,16 @@ From [README](../../modules/data/docs/timed-check-and-home.md#editing):
 | # | Open | You should see |
 |---|---|---|
 | P522 | A database with more than 10 changes, its page, Older changes, then Newest changes | The next 10 older changes, then the newest again |
+
+From [README](../../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-supabase-project-beyond-its-tables):
+
+| # | Open | You should see |
+|---|---|---|
+| P681 | Press Users | The project's sign-ups, one line each with email, how they sign in, joined, last sign-in, Confirmed and Blocked; Next page when there are more than 25 |
+| P682 | Press Storage, then a bucket, then a folder | Buckets marked Public or Private; inside, the path as links at the top, folders first, each file's size and type |
+| P683 | Press Health | Memory, disk and connections as percentages with a coloured dot, database size and load; any figure Supabase does not give is a dash, or the page says why the metrics could not be read; Under the figures, a Requests chart (Data API, Auth, Storage, Realtime) with Last hour, Last day, Last 7 days, and Backups; without a token, one note saying how to add one |
+| P700 | As an Owner, a Supabase database, Change key: paste an access token made at supabase.com/dashboard/account/tokens, leave the key empty, Save and check | Checked; the Access token field was not required |
+| P702 | Press Logs, then Database, then Last day, and search a word | The newest lines with their level, the chips kept while searching |
+| P703 | Press Functions, then Advisors | Each Edge Function with its state; the advisors' findings counted by Fix now, Look at, Note, each with a link to Supabase's guide |
+| P755 | Remove a Supabase database, then Data, Connect Supabase, Sign in with Supabase | Connects with no token pasted; Logs, Functions, Advisors, Requests and Backups open without asking for one |
+| P756 | Come back to that database's Logs more than an hour later | The lines load (the token was renewed on the way); a sign-in Supabase ended instead says to paste a token or sign in again |

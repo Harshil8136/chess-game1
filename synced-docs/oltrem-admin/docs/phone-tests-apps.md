@@ -29,6 +29,9 @@ From [record](../archive/records/2026-12-21-logos.md):
 | P2717 | Connect it with a wrong key | "Anthropic did not accept the key"; nothing new under Connected |
 | P2718 | API keys, Connect an app | Le Chat, Windsurf, n8n, Zapier, Make and Microsoft Copilot in their own logos |
 | P2719 | Connect Resend; type a key not starting re_ | "The key starts with re_" under the field; xAI shows its logo on Browse |
+| P2720 | Integrations, Browse, light then dark | Gmail, Google Calendar, GitHub, Discord, Supabase, PostHog in full colour; GitHub and Resend white in dark |
+| P2721 | Integrations, Connect Anthropic; paste a key, tap Show, then Test the key | No name field; steps Create, Paste, Choose models, Connect; the key shows; lines appear one by one |
+| P2722 | With AI on, the same page | Model cards in a row and Monthly limit; after Connect, AI, Models shows the pick |
 
 ### AI redesign, 21 December
 

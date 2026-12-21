@@ -3,7 +3,7 @@ title: "@oltrem/email: using it, settings, templates, sending and failover"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [modules/email/src/email.ts, routes.ts, usage.ts, addon.ts]
+sources: [modules/email/src/email/, routes.ts, usage.ts, addon.ts]
 ---
 
 # @oltrem/email: using it, settings, templates, sending and failover

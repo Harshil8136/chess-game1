@@ -43,17 +43,6 @@ From [record](../archive/records/2026-12-19-api-keys-round-14.md):
 | P2446 | Report a leak | New secret, key paused, AI sign-ins end |
 | P2447 | Setup tab | Steps for its app, the key masked |
 
-### Users and access, the whole section, 3 December
-
-From [record](../archive/records/2026-12-03-framed-desktop.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1331 | Users, Roles, Locations on a computer | Invite, Create role, Add a location at the tabs' right end, no row of their own |
-| P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module; A Held by tile with the count ("Nobody yet" when none) |
-| P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
-| P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
-
 From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 
 | # | Open | You should see |
@@ -154,3 +143,14 @@ From [record](../archive/records/2026-12-21-access-round-26.md):
 | P2972 | Roles, Front desk | Facts strip, the map, then the editor with its Save |
 | P2973 | A person with a special permission | Rose chips under the map, not in any count |
 | P2974 | Light, dark, 390 and 1280 | Readable, no glow, text not tiny |
+| P2975 | Users | Six figures, three a row on a phone; Invite row dashed under them, then the table |
+| P2976 | Invite row, press Invite with no role | The browser asks for the role; nothing is sent |
+| P2977 | Invite row, an address and a role, Invite | Back on Users with the invited note; the person shows under Invited |
+| P2978 | Invite row, a user who may not give Owner | Owner is not in the role list |
+| P2979 | Table | Named columns on a computer; a phone shows name and role, then the fingerprint |
+| P2980 | Fingerprint | One cell per area, darker for more; the same Owner reads the same as on their page |
+| P2981 | Everyone, Active, Invited, Off | One segment with counts; no Signed in today or Access requests link above the list |
+| P2982 | Only one person | One slim line: One person so far. Invite someone above. |
+| P2983 | Side column (below on a phone) | Roles with head-count and fingerprint, Create role; Waiting on you with counts |
+| P2984 | Light, dark, 390 and 1280 | Readable, no glow, text not tiny |
+| P2985 | Phone: a case or a project | Back link above the name, not over it; the star on the name's line, buttons under it |

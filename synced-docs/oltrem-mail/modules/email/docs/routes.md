@@ -3,7 +3,7 @@ title: "@oltrem/email: routes"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [modules/email/src/email.ts, templates.ts, lists.ts, written.ts]
+sources: [modules/email/src/email/, templates.ts, lists.ts, written.ts]
 ---
 
 # @oltrem/email: routes

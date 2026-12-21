@@ -126,7 +126,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   than it holds (`key-clamp.ts`). Change access grants the new role before ending the old; both and Change limits
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
   the list. Revoke, rotate and delete end its AI sign-ins.
-  `GET /keys/:id?activity=1` adds its last `KEY_ACTIVITY_ROWS` audit rows.
+  `GET /keys/:id?activity=1` adds its last `KEY_HISTORY_ROWS` audit rows.
 - **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited
   (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`);
   addresses are counted, never written. `@oltrem/core-health` counts its calls.

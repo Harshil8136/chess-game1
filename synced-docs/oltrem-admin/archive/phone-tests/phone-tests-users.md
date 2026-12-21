@@ -298,3 +298,14 @@ From [record](../records/2026-12-02-one-look-per-job.md):
 | P1175 | Open Email, pick Allow on one row | A blue dot at the row's left edge; Access ends and Save changes at the card's foot; no Deny tick |
 | P1176 | Pick Deny on another row, then set both back | "Yes, deny what I picked" appears; set back, Save goes away |
 | P1177 | JSON at the top right, then their Overview | Their own policy, List and JSON last in its tools; What they can do in the same rows |
+
+### Users and access, the whole section, 3 December (moved 2026-12-21)
+
+From [record](../records/2026-12-03-framed-desktop.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1331 | Users, Roles, Locations on a computer | Invite, Create role, Add a location at the tabs' right end, no row of their own |
+| P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module; A Held by tile with the count ("Nobody yet" when none) |
+| P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
+| P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |

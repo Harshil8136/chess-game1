@@ -3,7 +3,7 @@ title: "@oltrem/email: delivery reports set up by API, the Addresses page"
 status: living
 owner: vendor
 last_verified: 2026-12-12
-sources: [modules/email/src/reports.ts, email.ts, pages.tsx, replies.ts, senders.ts]
+sources: [modules/email/src/reports.ts, email/, pages.tsx, replies.ts, senders.ts]
 ---
 
 # @oltrem/email: delivery reports set up by API, the Addresses page

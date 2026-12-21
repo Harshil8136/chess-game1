@@ -72,7 +72,8 @@ access).
 ## Personal data
 
 `personal`: a `title` and `find(env, tenantId, email)` answering the rows held under that address
-(lower case), at most 200 (`PERSONAL_ROWS`), with `more` and an `href`. The privacy module calls it
+(lower case), at most 200 (`PERSONAL_ROWS`), with `more` and an `href` (`personalFound`; `tagged`
+names each table's rows). The privacy module calls it
 in-process for a privacy request and puts the rows in the person's copy, so rows use plain field
 names, no internal ids. No route. Correcting and deleting stay in the module.
 

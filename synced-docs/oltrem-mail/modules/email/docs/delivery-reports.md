@@ -3,7 +3,7 @@ title: "@oltrem/email: delivery reports, the do-not-mail list, health, personal 
 status: living
 owner: vendor
 last_verified: 2026-12-12
-sources: [modules/email/src/email.ts, reports.ts, lists.ts]
+sources: [modules/email/src/email/, reports.ts, lists.ts]
 ---
 
 # @oltrem/email: delivery reports, the do-not-mail list, health, personal data

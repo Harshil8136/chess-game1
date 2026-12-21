@@ -129,8 +129,25 @@ From the sidebar and menu round (2026-12-19):
 | P2926 | System | Tabs Status, Usage, Alerts, Backups, Settings; the word "free" nowhere on Usage |
 | P2927 | Usage, Cloudflare account; as an Owner flip the plan switch | Off by default; counts with bars follow the plan; a member sees the switch greyed |
 | P2928 | Any long page, scroll to the bottom | The sidebar still fills the screen to the bottom |
-| P2929 | Billing, Settings tab | Groups as cards with "N settings · M changed"; a row has a name, its help sentence and its control; a changed row has a bar, a Changed tag and Reset |
 | P2930 | Billing Settings: press Reset on a changed row | The value goes back to its default and the row loses its bar; no sideways scroll |
-| P2931 | Billing Settings on a phone | Chips of the groups sit above the toolbar and scroll sideways; the control sits under its label; a switch stays on the right |
 | P2932 | Features | "N of M on" with a meter by group; All, On and Off chips; every row has an icon, one line and On or Off beside its switch; Off rows are tinted |
 | P2933 | Features, turn a part off | Its group count, the meter and the total follow; "Off also turns off" names the parts that depend on it |
+
+### Settings v2, round 22
+
+| # | Open | You should see |
+|---|---|---|
+| P2986 | Settings on a phone | The search is a dashed, tinted box on its own line under the title (sliders mark, no magnifier); its example changes every 3 seconds |
+| P2987 | Settings on a computer, press / | The search, up to 380 px beside the bell, takes focus and its outline turns solid; the sidebar's Search (Ctrl K) still looks different |
+| P2988 | Settings, "Changed lately" on a phone | One row of chips that scrolls sideways inside itself; the page does not move |
+| P2989 | A portal with AI switched on, then off | The violet AI tile with Models, Usage and Limits shows only while AI is on |
+| P2990 | Billing, Settings tab | Settings and, beside them on a computer, the sample invoice; no list of sections on the left; groups with an icon, "N settings · N changed" and Reset N |
+| P2991 | Billing Settings, the bar while scrolling | A segment names each group and follows you; Find a Billing setting; Changed only N opens the changed ones; the ⋯ menu offers Reset the N changed |
+| P2992 | A changed row | Under its control: "Oltrem default: value · Reset"; Reset puts the default back |
+| P2993 | A row's ⋯ menu | Reset to the Oltrem default with its value, See its history (who and when, in the row), Copy a link, Show its key |
+| P2994 | Billing Settings on a phone | The segment scrolls on its own line; the control sits under the label; menus stay on screen |
+| P2995 | Features | The ready sets are one row in the summary card, "Yours · N of M on" first; each shows its difference |
+| P2996 | Press a ready set | A diff of what goes off and what comes on opens in the card; nothing changes until Use this set; Keep mine closes it |
+| P2997 | Features, switch a part with extras off | Its wire turns grey, its extras dim, say "needs <part> on" and cannot be switched; AI sits in its own violet group |
+| P2998 | Settings, then Features | The Features tile and the Features page give the same "N of M on" |
+

@@ -37,7 +37,7 @@ Every module has the same shape; the names below are the ones to keep.
 | `package.json` | `@oltrem/<id>`, `private`, the exports `.` (`src/index.ts`) and `./pages` (types `src/pages.public.d.ts`, default `src/pages.tsx`), `typecheck` running both programs, `test` running vitest; dependencies from the catalog (`catalog:`) or the workspace |
 | `src/types.ts` | what the API answers, read by the Worker code and the pages alike; no imports from either |
 | `src/<feature>.ts` | the store: every read and change, the capability check at the row's place (`can`), each change inside `recorded(...)` so it and its refusal are audited |
-| `src/module.ts` | `defineCapabilities` (classes `read`, `operate`, `admin`; labels in `en` and `es`), the routes with their zod/mini schemas, then `defineModule` with `todo`, `search`, `errors` and `migrations` |
+| `src/module.ts` | `defineCapabilities` (classes `read`, `operate`, `admin`; labels in `en` and `es`), the routes with their zod/mini schemas, then `defineModule` with `todo`, `search`, `errors` and `migrations`; a handler answers `noContent()`, reads `idOf(ctx)` and `sessionOf(ctx)`, and reads an upload with `readOrRefuse` (all shared, never copied) |
 | `src/errors.ts` | `defineErrors` with the module's block, only when the core's codes do not say it |
 | `src/index.ts` | the public exports: the factory, the capabilities, the store's types |
 | `src/pages.tsx` | the pages, JSX on the server; read and change only through `ctx.api` so the capabilities decide; options in sideways rows (`ChipRow`, `ChoiceChips`, `CommandRow`), dialogs for forms, `ConfirmDialog` before anything removed (R-12) |

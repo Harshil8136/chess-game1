@@ -117,5 +117,5 @@ The template writes one point per request to the Analytics Engine dataset `oltre
 - `GET /api/health/requests/key/:subject`: one key's calls over seven days by day (refused or
   failed) and the latest `KEY_CALLS_LISTED` (50) one by one.
 
-Without `budgets`, both answer empty with why. Key reads avoid `IN` (Analytics
-Engine answers 422). Not measured yet: GitHub Actions minutes.
+Without `budgets`, both answer empty with why; a refused query says it in Analytics Engine's
+own words. Key reads avoid `IN` (it answers 422). Not measured yet: GitHub Actions minutes.
