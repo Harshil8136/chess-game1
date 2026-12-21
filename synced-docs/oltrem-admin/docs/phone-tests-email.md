@@ -73,3 +73,5 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P2555 | Email settings, Addresses | Back: Email settings |
 | P2556 | Sent, nothing sent | No empty reading pane |
 | P2760 | Email settings, change two boxes | One Save changes; both kept |
+| P3020 | Inbox, swipe a row left past 40% | Green side says Archive; row folds; Undo |
+| P3021 | Compose, press Send | Busy, then a drawn tick and Sent |
