@@ -48,11 +48,13 @@ you.
    | macOS | `start/mac.command` | Right-click it and choose **Open** |
    | Linux | `start/linux.sh` | Choose **Run**, or run `./start/linux.sh` |
 
-3. It checks for **Node.js 22** and offers to install it (winget on Windows, Homebrew on a Mac).
+3. It checks for **Node.js 22.12** and offers to install it (winget on Windows, Homebrew on a Mac).
    The first time it installs the kit (a few minutes, nothing installed for the whole computer);
    a failed install is diagnosed and retried by itself (`scripts/lib/install.mjs`).
 4. **Every start** brings in the newest kit from GitHub (never over your own changes), installs
-   what it needs and runs the checks.
+   what it needs (a changed package list or Oltrem Mail package too) and runs the checks. Commits
+   made on this computer (an editor's work) are merged with the kit's; when both changed the same
+   lines, or a new change touches a file changed here, git changes nothing and the page names why.
 5. **The start page** opens in your browser:
    - **Run the portal:** **Local** (a new portal with its own data, at an address such as
      <http://localhost:8787>) or **Production** (your real portal on this computer, on its live
@@ -73,7 +75,7 @@ portals by itself (the fleet).
 
 ### The same in a terminal
 
-With Node 22 or newer, from this folder:
+With Node 22.12 or newer, from this folder:
 
 | Command | What it does |
 |---|---|
@@ -81,7 +83,7 @@ With Node 22 or newer, from this folder:
 | `npm start` | the start page |
 | `npm run dev` | the portal on this computer ([first run](./templates/client/README.md#on-your-own-computer)) |
 | `npm run live` | a client's real portal on this computer, after a typed yes ([`oltrem live`](packages/cli/docs/oltrem-check-files-dir.md#oltrem-live---portal-worker---yes)) |
-| `npm run update` | gets the newest kit and says what is new |
+| `npm run update` | gets the newest kit the same way a start does, installs what changed and says what is new |
 | `npm run setup` | puts the portal on Cloudflare, with questions and progress in a page (`npm run deploy` in the terminal) |
 | `npm run verify` | the gate every change passes before it is pushed ([what it runs](./docs/reference/verify.md)) |
 

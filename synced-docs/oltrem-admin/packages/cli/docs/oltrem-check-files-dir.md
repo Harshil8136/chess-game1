@@ -94,7 +94,7 @@ the start page, **Production** beside **Local**).
    folder a running portal still holds is named with its fix.
 4. **Connect:** refused while the live database is behind this kit's migrations; then a typed
    `yes` (`--yes`). The database, files, cache and queue are the live ones (remote bindings, ids
-   only in `.live/`).
+   only in `.live/`), and so are AI's own database, when the portal has one, and Workers AI.
 5. **Run** `scripts/dev.mjs --connected`. Sign in with your own address: your roles apply and
    every change is real.
 
