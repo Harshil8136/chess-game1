@@ -191,3 +191,12 @@ From [record](../records/2026-11-25-files-supabase-storage.md):
 |---|---|---|
 | P600 | Files, Storage: press Supabase Storage in the services row | Your Supabase projects, joined under Data; pressing one fills in its project ref |
 | P601 | Make an S3 key on Supabase (Storage, S3); paste it with bucket and region; Join and check | Every check passes (versioning as a note); the bucket is offered to a location; Bring in lists its files |
+
+### Rows moved 2026-12-21
+
+From [record](../records/2026-12-01-files-room-in-needs-you.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P602 | As an Owner set Room per person small and Warning share to 50; upload past half; open Home | Needs you says Your room for files is N% used, with what is used of what; pressing it opens the trash |
+| P603 | Set Room for all files small enough to pass the warning share; open Home | Needs you says The room for all files is N% used; it opens Limits. Without the permission to set the room, it is not shown |

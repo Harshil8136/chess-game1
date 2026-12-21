@@ -309,3 +309,34 @@ From [record](../records/2026-12-03-framed-desktop.md):
 | P1332 | A role, then the Owner role | Modules in boxes by sidebar group; Find a module; A Held by tile with the count ("Nobody yet" when none) |
 | P1333 | A group | Members and Roles tiles; Members and Roles cards side by side, each with its form inside |
 | P1334 | Locations, then Invite people | Each location on its own coloured icon; Invite's addresses left, role right |
+
+### Rows moved 2026-12-21
+
+From [record](../records/2026-12-01-someone-leaves.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
+| P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
+
+Older rows (20 November to 2 December): [archive](./phone-tests-users.md).
+
+### Rows moved 2026-12-21, motion kit part B
+
+From [record](../records/2026-12-05-greyed-out-roles.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1483 | New role, Viewer, with a Deny of your own | "Left out what you can’t give"; that box greyed, "Denied to you" |
+| P1484 | Invite, a user's Permissions | Its role greyed, who to ask |
+| P1485 | New key, every role carries it | "No role you can give a key" |
+
+From [record](../records/2026-12-06-users-access-rework.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1553 | Users, search Front desk | Assigned to; Deactivated in amber |
+| P1554 | Invite a good and a bad address | The bad one stays, with why |
+| P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner" |
+| P1557 | Access reviews, Start a review | An open location is not offered |
+| P1559 | Vendor access, At any time | Warning colour; asks first |

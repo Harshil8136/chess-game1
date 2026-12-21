@@ -115,3 +115,42 @@ From [record](../records/2026-11-25-audit-log-for-investigations.md):
 | P1492 | Format en-GB; a list | 5 Dec 2026 |
 | P1493 | Add a company | Canada |
 | P1494 | Company: tap United States | USD, New York, en-US |
+
+### Rows moved 2026-12-21
+
+From [record](../records/2026-12-01-alerts-tick-gutter.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P852 | Alerts on a phone: open an alert, then its mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
+
+### Rows moved 2026-12-21, motion kit part B
+
+From [record](../records/2026-12-06-dialogs-centred.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P854 | Any Delete or Remove button | A card mid-screen, not at the bottom; grows in; red Delete last |
+| P855 | A New pop-up, then Cancel | Grows in, shrinks out smoothly |
+| P856 | Filters, or the bell | Still slides in from the side |
+
+From [record](../records/2026-12-04-crm-phase-0-room.md):
+
+| # | Open | You should see |
+|---|---|---|
+
+From [record](../records/2026-12-05-needs-you-watcher.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1500 | Home, with a problem open on Status | What failed, What to do, a Check again button |
+| P1501 | Press Check again twice | The second says checked less than a minute ago |
+| P1502 | Assign to me on an alert; Home | It stays below the rest, "Taken by you" |
+| P1503 | Features, Email services: switch on Email domain checks; Status, Check again | A domain missing SPF or DMARC is named, with what to do |
+
+From [record](../records/2026-12-04-fleet-installs-new-clients.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
+| P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |

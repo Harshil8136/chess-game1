@@ -33,6 +33,7 @@ From [record](../archive/records/2026-12-03-add-ons.md):
 | # | Open | You should see |
 |---|---|---|
 | P1173 | Vendor: Features, Add-ons, untick one, Save add-ons | Removed at the next update |
+| P3016 | Home at 390 and 360, light and dark | The period chips never run under the change-tiles button; the chart dates sit clear of "The 7 days before" |
 
 ### People and access
 

@@ -26,13 +26,7 @@ From [module README](../modules/files/docs/trash.md#round-13-the-page-in-colour)
 | P2425 | Press a ZIP's name, then a PDF's | The ZIP panel says "N files inside" with sizes; the PDF has no list |
 | P2426 | In that panel | Download is the one filled button; Share, Star, More beside it; Activity shows three lines, "You" for yours |
 | P2427 | A file's own page | Head tinted in its kind; Download filled; Activity filters All, Opens, Changes, Sharing; Links, Customers and Keep appear only once used |
-
-From [record](../archive/records/2026-12-01-files-room-in-needs-you.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P602 | As an Owner set Room per person small and Warning share to 50; upload past half; open Home | Needs you says Your room for files is N% used, with what is used of what; pressing it opens the trash |
-| P603 | Set Room for all files small enough to pass the warning share; open Home | Needs you says The room for all files is N% used; it opens Limits. Without the permission to set the room, it is not shown |
+| P3015 | Files at 390; press Starred, the sort arrows, List and Grid | Files, Shared, Trash, More and Settings all in sight, words only; each press is easy to hit |
 
 From [record](../archive/records/2026-12-09-upload-tray.md):
 

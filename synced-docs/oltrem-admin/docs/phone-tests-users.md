@@ -15,15 +15,6 @@ Owed from before 2026-11-27: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
-From [record](../archive/records/2026-12-01-someone-leaves.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1143 | Another person's Sessions page | When they leave: each item "ends with the press" or "close by hand" |
-| P1144 | They left, then End their access | Account off, sessions gone, their file links end; the rest stays listed |
-
-Older rows (20 November to 2 December): [archive](../archive/phone-tests/phone-tests-users.md).
-
 ### API keys redesign, round 14, 19 December
 
 From [record](../archive/records/2026-12-19-api-keys-round-14.md):
@@ -42,30 +33,13 @@ From [record](../archive/records/2026-12-19-api-keys-round-14.md):
 | P2445 | Rotate, 1 day | New key once; the old works a day; "End it now" |
 | P2446 | Report a leak | New secret, key paused, AI sign-ins end |
 | P2447 | Setup tab | Steps for its app, the key masked |
+| P3018 | Users and access, Roles, at 390 | "Create role" presses easily, its look unchanged |
 
 From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 
 | # | Open | You should see |
 |---|---|---|
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
-
-From [record](../archive/records/2026-12-05-greyed-out-roles.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1483 | New role, Viewer, with a Deny of your own | "Left out what you can’t give"; that box greyed, "Denied to you" |
-| P1484 | Invite, a user's Permissions | Its role greyed, who to ask |
-| P1485 | New key, every role carries it | "No role you can give a key" |
-
-From [record](../archive/records/2026-12-06-users-access-rework.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1553 | Users, search Front desk | Assigned to; Deactivated in amber |
-| P1554 | Invite a good and a bad address | The bad one stays, with why |
-| P1555 | A deactivated user | Amber band, Reactivate or "Ask your Owner" |
-| P1557 | Access reviews, Start a review | An open location is not offered |
-| P1559 | Vendor access, At any time | Warning colour; asks first |
 
 From [record](../archive/records/2026-12-07-alerts-and-error-codes.md):
 

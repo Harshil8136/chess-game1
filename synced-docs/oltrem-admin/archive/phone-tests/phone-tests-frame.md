@@ -398,3 +398,22 @@ From [record](../records/2026-12-05-apps-page-makeover.md):
 | P1432 | Apps, a chat alert made | Connected: one row each, worst first |
 | P2929 | Billing, Settings tab | Groups as cards with "N settings · M changed"; a row has a name, its help sentence and its control; a changed row has a bar, a Changed tag and Reset |
 | P2931 | Billing Settings on a phone | Chips of the groups sit above the toolbar and scroll sideways; the control sits under its label; a switch stays on the right |
+
+### The look choices, 5 December (moved 2026-12-21)
+
+From [record](../records/2026-12-05-look-choices.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
+| P1523 | Users, a person, Look: Save look | Their next page, any device |
+| P1530 | Home | The setup card shows "Set up: X of Y" and the next step |
+| P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
+| P1560 | Tasks (Done), an announcement, a customer | Times read "Dec 6, 2026, 9:15 a.m. EST", never "2026-12-06 14:15 UTC" |
+| P1561 | Approvals, phone: tap Answered | The chip scrolls into view |
+| P1562 | Audit log after adding a contact and pipeline | "added the contact …", "added a pipeline in CRM" |
+| P1832 | Clients, Sales or Service: open any pop-up, and a case's head | Pink, never the error red; red only on a real failure |
+| P1833 | Deals, Mine or Follow-up overdue with nothing in it | "No follow-ups are overdue" and Show all, no blurb or Add |
+| P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
+| P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
+| P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy, Deployments "Also here" |

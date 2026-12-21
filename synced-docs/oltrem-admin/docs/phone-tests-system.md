@@ -18,42 +18,6 @@ The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
 
-From [record](../archive/records/2026-12-06-dialogs-centred.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P854 | Any Delete or Remove button | A card mid-screen, not at the bottom; grows in; red Delete last |
-| P855 | A New pop-up, then Cancel | Grows in, shrinks out smoothly |
-| P856 | Filters, or the bell | Still slides in from the side |
-
-From [record](../archive/records/2026-12-04-crm-phase-0-room.md):
-
-| # | Open | You should see |
-|---|---|---|
-
-From [record](../archive/records/2026-12-05-needs-you-watcher.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1500 | Home, with a problem open on Status | What failed, What to do, a Check again button |
-| P1501 | Press Check again twice | The second says checked less than a minute ago |
-| P1502 | Assign to me on an alert; Home | It stays below the rest, "Taken by you" |
-| P1503 | Features, Email services: switch on Email domain checks; Status, Check again | A domain missing SPF or DMARC is named, with what to do |
-
-From [record](../archive/records/2026-12-04-fleet-installs-new-clients.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1405 | New portal, as Vendor: Backups | A Backup key card, Download the backup key; no command |
-| P1406 | Press it; open Backups again | A file downloads; the card is gone; the database can be ticked |
-
-From [record](../archive/records/2026-12-01-alerts-tick-gutter.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P852 | Alerts on a phone: open an alert, then its mute track | Mute emails and 1, 7, 30 days fit with no sideways scroll |
-
-
 From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 
 | # | Open | You should see |
@@ -80,7 +44,7 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P2362 | Two switches in a second; Customers off, Cancel, confirm | One Audit row; dialog lists what stops |
 | P2363 | Search "zzz"; an off part | "No feature matches"; its extras greyed |
 | P2364 | Status fix button | "Open Features" |
-| P2321 | Integrations, Connected | Even list: mark, kind, dot and word; a row opens it |
+| P2321 | Integrations, Connected | Map with your logo at the hub, cards by job; a card opens the service |
 | P2322 | A refused key | Amber "Sign in again", not green |
 | P2323 | Browse | Search, kinds; elsewhere kinds link; no Stripe |
 | P2324 | Browse, no free mark | Initials on brand colour |
@@ -106,6 +70,7 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 | P2387 | Allowed, list | Ticked saved |
 | P2388 | Allowed, all | Saved |
 | P2389 | Status colours | Readable |
+| P3017 | Features, Scheduled jobs, Alerts, System status, Browse's filter; Settings at 390 | Amber "Off" and "Overdue" read clearly; info buttons, job and alert tabs and links press easily; "See every setting" sits by its heading |
 
 From [record](../archive/records/2026-12-21-release-every-6-hours.md):
 
@@ -161,3 +126,24 @@ From [record](../archive/records/2026-12-21-system-round-25.md): Alerts.
 | P2965 | The filter row | One row: Open, Mine, Unassigned, Resolved with counts; the search does not zoom on a phone; Filter holds severity and kind |
 | P2966 | Pick a group, then Resolve all | Same signal and title are one row with ×N; the panel is beside the list on a computer, below it on a phone; Resolve all N asks why, then every alert of the group is resolved |
 | P2967 | Light and dark | Every part readable, no glow or blur, text not tiny |
+| P2999 | Connected, 390 px | Map with your logo (or initials) in the hub; no line crosses it; failed service amber; no sideways scroll |
+| P3000 | Pick a job in the segment | Only its cards stay; the other nodes dim; All brings them back |
+| P3001 | Filter services; the + button | Cards narrow as you type; + opens Browse; Not set up yet only for parts that are on |
+| P3002 | Browse | Filter N services leads the chip row (an icon on a phone); chips scroll inside |
+| P3003 | Connect a service | No "Name on this portal"; Paste and the eye work; Connect saves under the service's name |
+| P3004 | A service page | Test now, Replace key, ⋯ on one row; Disconnect in ⋯ asks first |
+
+### Motion kit, part A (round 23)
+
+| # | Open | You should see |
+|---|---|---|
+| P3005 | A service page, Test now | The words slide up to a drawn tick and "Tested", back after 3 s; a failure shows no tick |
+| P3006 | Make two changes quickly | The toasts stack small behind the newest, three at most; touch spreads them, swipe sideways sends them away |
+| P3007 | Alerts, a resolved one, Delete | The row fades and closes; Undo with a ring brings it back and says Restored; left alone it is deleted after 6 s |
+| P3008 | Press any button | A small press to 97% and back; nothing else moves; with reduced motion on, nothing animates |
+| P3009 | Connected, press another job in the segment; People, press another state | The pale mark slides under the words to the new choice and the page follows; nothing else moves |
+| P3010 | Access map, pick another level; Settings, tap another group in the jump bar | The chosen box slides to the new choice (no jump) |
+| P3011 | Jobs or a page that follows something live, when a figure changes | Only the digits that changed turn, like an odometer; nothing turns when the figure is the same |
+| P3012 | Any plus that opens a menu or a row; an icon-only Copy | The plus turns into a cross as it opens; Copy's icon becomes a check for two seconds and back |
+| P3013 | Browse, press the 44 px filter icon; Settings, press its search icon | The field opens out of the icon instead of appearing at once |
+| P3014 | Computer only: move the mouse near Connect or Use this set; over a Browse card or a palette | The button leans up to 4 px toward the pointer and back; a very faint light follows the pointer over the card; neither on a phone |

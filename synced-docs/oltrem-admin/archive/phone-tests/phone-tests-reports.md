@@ -326,3 +326,19 @@ From [record](../records/2026-11-28-apps-apart.md):
 | P1087 | Reports, Website: tap Cloudflare's logo, then PostHog's | Each app alone, its name by its logo; none of the other's |
 | P1088 | On a computer, rest the pointer on a logo | Its full name |
 | P1089 | The same row in the dark theme | PostHog's black logo drawn light |
+
+### Rows moved 2026-12-21
+
+From [record](../records/2026-12-01-watched-for-you.md):
+
+| # | Open | You should see |
+|---|---|---|
+
+### Rows moved 2026-12-21
+
+From [record](../records/2026-12-01-website-steps-and-logo.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P1136 | Funnel, Change the steps, Save the steps | Back on PostHog's board with the new steps, whichever app is first |
+| P1137 | The same board as someone who may read Reports but not change Apps | The funnel without Pick or Change the steps |

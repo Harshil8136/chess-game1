@@ -143,3 +143,6 @@ The later records of 25 November, and those since (from 10 December):
 | [System round 25, Status](2026-12-21-system-round-25.md) | Status as a control room; P2952-P2957 |
 | [Access round 26](2026-12-21-access-round-26.md) | access map, role head; P2968-P2974 |
 | [Settings v2, round 22](2026-12-21-settings-v2.md) | search in the head row, Billing's two columns, Features sets; P2986-P2997 |
+| [Integrations v2, round 23](2026-12-21-integrations-v2.md) | Connected as a live map, Connect steps; P2999-P3004 |
+| [Motion kit, part A](2026-12-21-motion-kit-a.md) | To Sent, toast stack, delete collapse; P3005-P3008 |
+| [Motion kit, part B](2026-12-21-motion-kit-b.md) | segments glide, odometer, icon morphs, magnet, spotlight; P3009-P3014 |

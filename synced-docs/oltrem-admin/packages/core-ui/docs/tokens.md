@@ -43,4 +43,28 @@ the top layer; only the frame has a z-index.
 **Motion.** Pages swap at once, with no fade (only the marked tab or section glides on a `ui-mark`);
 nothing slides in by itself; no `backdrop-filter`. Groups fold through a `0fr`
 grid track, drawers slide, a dialog grows in from 96% and rises 10 px (`@starting-style`), folds
-drop in (`ui-unfold`), buttons press to 96%. None runs under reduced motion.
+drop in (`ui-unfold`), buttons press to 97%. None runs under reduced motion.
+
+**Motion kit** (`/ui/motion.css` and `/ui/motion.js`, linked in every page's head by `page-head.ts`, so
+no page names them; rules are `ui-m-*` or `html.ui-m-on`, at rest nothing changes, all under
+`no-preference`). `window.oltremMotion`: `sent`, `collapse`, `toast`, `draw`, `roll`. **To Sent**: a
+submit button `class="ui-m-send"` holding `<SentLabel done="Sent">words</SentLabel>` (`.ui-m-a`,
+`.ui-m-b`); a normal form post shows busy, then done on the page's new ok notice, back after 3 s; a
+fetch calls `sent(btn, 'busy' | 'done' | '')`. **Delete collapse**: `data-m-collapse="li"` on a form
+(`ConfirmDialog collapse="li"`), or `collapse(row, {text, commit, undo})`: the row fades and slides 8 px,
+its height closes, Undo (a shrinking ring, 6 s) reopens it and the toast says "Restored"; else
+`commit` posts. **Toast stack**: three shown, 0.94 and 0.88, spreads on hover or tap, swipe sideways
+on a phone. **Tick**: `.ui-m-tick` with a `pathLength="1"` path, `draw(el)`. **Odometer**:
+`data-m-roll="key"` on a value in `[data-live]`; changed digits turn. **Press**: any `active:scale-*`
+control, 80 ms in, 160 ms out. **Part B** (2026-12-21): *segments glide*: a
+chosen item that changes in `.ui-swb-seg`, `.ui-s2-seg`, `.ui-jx-seg` or `.ui-amap-opts` (in place, or on
+the page that arrives with the same row) slides a `.ui-m-mark` behind the words by transform, 250 ms,
+copying the item's own look; `.ui-seg` and `.ui-tabs` keep frame.js's `ui-mark`. *Odometer*: frame.js's live
+swap rolls the changed digits of a `[data-live] .ui-figs dd > span` through `roll`; `data-m-roll` covers
+any other polled value (wired to none yet). *Icons*: a plus inside `[aria-expanded]` or
+`summary` turns 45 degrees (`.ui-m-plus`, added by the script) when open; a Copy icon becomes a check
+for the `data-copied` two seconds (120 ms rotate and fade). Mouse only (`hover` and `pointer: fine`,
+never reduced motion): `data-m-magnet` on the page's one primary action (4 px within 40 px) and
+`data-m-spot` on a big catalogue card (a neutral `--ui-fg` 4% spotlight, `--m-x`, `--m-y`). A phone's
+44 px filter (`.ui-s2-fq`, `.ui-swb-bar .ui-swb-flt`) opens by a clip-path reveal out of the icon. The
+slide direction (`data-dir`) was removed on 2026-12-07 and stays removed.

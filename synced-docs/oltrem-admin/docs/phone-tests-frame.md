@@ -12,24 +12,8 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 > from [the main list](phone-tests.md) so each list stays small enough to read whole. They run
 > the way that list says; a passed or failed line is noted there.
 
-Owed from before 2026-11-19, and from 28 November to 5 December: [the archived list](../archive/phone-tests/phone-tests-frame.md).
+Owed from before 2026-11-19, and from 28 November to 5 December (and the 5 December look rows): [the archived list](../archive/phone-tests/phone-tests-frame.md).
 
-From [record](../archive/records/2026-12-05-look-choices.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1511 | Any page, its tabs, a list | White page; tabs underlined; square ticks |
-| P1523 | Users, a person, Look: Save look | Their next page, any device |
-| P1530 | Home | The setup card shows "Set up: X of Y" and the next step |
-| P1552 | Keys, phone; Contacts | Find box on its own line; buttons clear |
-| P1560 | Tasks (Done), an announcement, a customer | Times read "Dec 6, 2026, 9:15 a.m. EST", never "2026-12-06 14:15 UTC" |
-| P1561 | Approvals, phone: tap Answered | The chip scrolls into view |
-| P1562 | Audit log after adding a contact and pipeline | "added the contact …", "added a pipeline in CRM" |
-| P1832 | Clients, Sales or Service: open any pop-up, and a case's head | Pink, never the error red; red only on a real failure |
-| P1833 | Deals, Mine or Follow-up overdue with nothing in it | "No follow-ups are overdue" and Show all, no blurb or Add |
-| P1834 | Any list with a filter on: Save view | Name the view, blue Save view button, big close X |
-| P1835 | Health, Free plan budgets before a reading; Shifts, Timeclock | "Not measured", grey; times in "Toronto time" |
-| P1836 | Sidebar: Sales, Billing, Clients, System | Sales 4 tabs; Billing: Quotes, Invoices, Shipments, Products; Privacy, Deployments "Also here" |
 | P1860 | Projects, Quotes, Invoices lists: tap a row | It opens; a chevron ends each row; ticks still work |
 | P1861 | Quotes and Invoices on a computer | Date and total stay on one line |
 | P1862 | Billing, Settings; Settings page | One column of headed groups, no side menu; "Changed 0, of N settings" |

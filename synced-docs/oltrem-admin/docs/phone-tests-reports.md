@@ -15,18 +15,6 @@ Owed from before 2026-11-28: [the archived list](../archive/phone-tests/phone-te
 
 ## Owed
 
-From [record](../archive/records/2026-12-01-watched-for-you.md):
-
-| # | Open | You should see |
-|---|---|---|
-
-From [record](../archive/records/2026-12-01-website-steps-and-logo.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P1136 | Funnel, Change the steps, Save the steps | Back on PostHog's board with the new steps, whichever app is first |
-| P1137 | The same board as someone who may read Reports but not change Apps | The funnel without Pick or Change the steps |
-
 From [record](../archive/records/2026-12-05-monthly-report.md):
 
 | # | Open | You should see |
