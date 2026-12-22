@@ -63,6 +63,9 @@ within 60 minutes (`TWO_COUNTRIES_MINUTES`) `unusual`, with `countries`. A first
 with nothing. Either flag calls `signedIn` with a `SignInEvent` (with `timeZoneOf`), which
 `createIam` turns into the sign-in alert ([care-on-the-tick](care-on-the-tick.md#care-on-the-tick)).
 
+**Who is here** (`seen.ts`): on the recheck `markSeen` sets one bit on the person's row, once a half
+hour, and keeps two days; `seenSpans` reads them for Signed in.
+
 **A sign-in used elsewhere.** Each request of a known sign-in is compared with where it was made
 (`movedTo`; an inner call is placed by the browser's request, `edge`): another country, or another browser by name (`deviceName`), is kept in `moved` (at
 most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved`, and passed to `signInMoved`. `createIam` always

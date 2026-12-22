@@ -101,7 +101,6 @@ an email's files go within the hour of its deletion.
 
 ## Not built yet
 
-- Filling a list from the customers module.
 - The domain calls follow Resend's and Brevo's references, untested against live accounts;
   Resend's "domain is not verified" words are matched as documented.
 - A client's generated Modules page lists routes, not public hooks.

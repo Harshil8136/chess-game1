@@ -114,6 +114,7 @@ All need `email.senders.use` ([Write](write.md)).
 | `PATCH /lists/:id` | `email.lists.write` | Name or description |
 | `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain found to take no mail) |
 | `POST /lists/:id/people` (`from`, `stage`, `consent`, `note`, `preview`) | `email.lists.write` | Add CRM contacts (needs `crm.read`) or Customers people (`customers.view`), all or one stage, 5,000 at most, through the client's `listSources`; people marked not to be contacted stay out (`leftOut`) |
+| `GET /lists/:id/values?field=` | `email.lists.read` | What its people have in a field, most common first (100), with counts |
 | `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED`; `sources`: where else they may add from |
 | `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
 | `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |

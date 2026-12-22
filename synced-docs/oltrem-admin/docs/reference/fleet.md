@@ -108,8 +108,8 @@ The keys live only in Cloudflare's build secrets.
    `oltrem-fleet`:
    - Branch `main`, root `/`; build `npm run build`; deploy `npm run oltrem -- fleet`;
      build watch paths: include only `.no-push-builds` (no such file), so no push builds.
-   - `OLTREM_FLEET_UPDATE_TOKEN` and `OLTREM_FLEET_INSTALL_TOKEN` (secrets, the two keys); `OLTREM_FLEET_FIRST` (required: the test portal's Worker,
-     commas for several); `OLTREM_FLEET_NEW` (optional: the accounts to install); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
+   - `OLTREM_FLEET_UPDATE_TOKEN` and `OLTREM_FLEET_INSTALL_TOKEN` (secrets, the two keys); `OLTREM_FLEET_FIRST` (required: the test portal, `worker@account id`,
+     commas for several; the id keeps another account from passing for it); `OLTREM_FLEET_NEW` (optional: the accounts to install); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
      email, set on every portal, else copied from one; more addresses after commas are named there as
      Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook on `main`, called by the test portal).

@@ -8,16 +8,14 @@ sources: [modules/email/src; modules/campaigns/src; modules/mail/src; kit/kit.js
 
 # The agreement between Oltrem Mail and the kit
 
-> **In plain words.** Oltrem Mail runs inside the portal the kit builds, so it uses the kit's
-> sign-in, permissions, audit trail, settings and look instead of making its own. This page says
-> what mail takes from the kit, what it gives back, which numbers each side holds, and how a
-> change crosses from one repository to the other. The owner asked for each
-> repository to have its own thread, with the two threads talking whenever a change touches
-> this agreement.
+> **In plain words.** Oltrem Mail runs inside the portal the kit builds and uses the kit's
+> sign-in, permissions, audit trail, settings and look. This page says
+> what mail takes from the kit, what it gives back, each side's numbers, and how a
+> change crosses from one repository to the other.
 
 ## What mail takes from the kit
 
-Mail never builds its own version of any of these.
+Mail never builds its own of these.
 
 | Need | From the kit | The rule |
 |---|---|---|
@@ -70,7 +68,9 @@ addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 | `index`, `report` | the capability index and the error reporter, as for every module |
 | `bucket` | the client's one bucket (`FILES`); the inbox keeps each message whole under `mail/inbox/`; without it the inbox refuses mail and its health check fails. `@oltrem/email` takes the same bucket in `bindings` for files attached on Write, under `mail/attachments/`; without it Write offers no files. `@oltrem/campaigns` takes it there too, for old campaigns' people (`archive/campaigns_recipients/`); without it they stay in the database |
 | `worker` | the Worker's own name, as the client's wrangler file names it; each mailbox's routing rule sends its mail to it |
-| `notify`, `presence` | optional, team inbox: `notify(env, tenantId, principalId, { title, href })` tells a person a note mentioned them; `presence(env)` is the namespace of the `MailPresence` Durable Object (`MAIL_PRESENCE`, SQLite-backed, class exported by the Worker entry), else no "is replying" |
+| `notify`, `presence` | optional, team inbox: `notify(env, tenantId, principalId, { title, href })` tells a person a note mentioned them, a conversation is theirs or a reply is late; `presence(env)` is the namespace of the `MailPresence` Durable Object (`MAIL_PRESENCE`, SQLite-backed, class exported by the Worker entry), else no "is replying" |
+| `tasks` | optional: `may(env, session, scopeId)` and `add(env, actor, task, origin)`, the kit's Tasks module (its rights, telling and audit), for a task made of a conversation; without it none is offered |
+| `automations` | optional: `(env)`, whether automations are on, for a rule |
 | `local` | optional: true only on the builder's computer (the kit hands `(env) => !env.ACCESS_AUD`, so a deployed portal is never local); a mailbox is then made without Email Routing, so mail tried there reaches the inbox; forwarding asks Cloudflare nothing (each domain is "on this computer", everyone an alias names counts as confirmed, nothing moves); and Send a test is offered on Forwarding and Mailboxes |
 
 The client's Worker hands every arriving message to the add-on, and refuses mail when there is
@@ -123,7 +123,7 @@ is placed by one tap; an `spfIncludes: ['spf.mailjet.com']` fingerprint would pl
 
 | Kind | Mail holds | A new one |
 |---|---|---|
-| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; mail's, email's and campaigns' from `1000` up to `1039` (each one's table lists what it makes: [mail](../modules/mail/docs/pages.md), [email](../modules/email/docs/tables-and-the-error-codes.md), [campaigns](../modules/campaigns/docs/routes.md)), `1023` to `1025` being the baselines (2026-12-11) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
+| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; mail's, email's and campaigns' from `1000` up to `1043` (each one's table lists what it makes: [mail](../modules/mail/docs/pages.md), [email](../modules/email/docs/tables-and-the-error-codes.md), [campaigns](../modules/campaigns/docs/routes.md)), `1023` to `1025` being the baselines (2026-12-11) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
 | Permission bit planes | `3` email, `13` campaigns, `30` mail | the kit's thread reserves the next free plane in the kit's architecture table first |
 | Error codes | the `1500`s email, the `2500`s campaigns, the `4000`s mail (`4001` to `4009` used) | the kit's thread reserves a block the same way |
 

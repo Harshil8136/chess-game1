@@ -154,16 +154,8 @@ year at 50 a day); R2 holds about 130,000 messages of 75 KB in 10 GB; retention 
 
 ## 10. Built, phase by phase
 
-| Phase | What | Record |
-|---|---|---|
-| 1 | This repository and the move of email and campaigns, packed both ways | [phase 1](../archive/records/2026-11-02-phase-1-move.md) |
-| 2 | The Cloudflare route, its card, Free and Paid modes, one error list, the journal | [phase 2](../archive/records/2026-11-02-phase-2-cloudflare-route.md) |
-| 3 | The provider card, records on Cloudflare, delivery reports, the backup, the SPF count | [phase 3](../archive/records/2026-11-02-phase-3-provider-card.md) |
-| 4 | The inbox | [phase 4](../archive/records/2026-11-02-phase-4-inbox.md) |
-| 5 | Consent in three scopes, do-not-mail, the unsubscribe page and headers, the warm-up | [phase 5](../archive/records/2026-11-02-phase-5-consent.md) |
-
-Later work (forwarding, Gmail's style, settings set once, campaigns as letters) has its records in
-[archive/records](../archive/records/README.md). Not built: signed click tracking, mailboxes for AI
+The five phases (the move, the Cloudflare route, the provider card, the inbox, consent) were built on
+2026-11-02. Their records, and those of later work, are in [archive/records](../archive/records/README.md). Not built: signed click tracking, mailboxes for AI
 agents, importing old mail.
 
 ## 11. The owner's decisions

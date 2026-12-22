@@ -29,10 +29,12 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
    server tries again (or the forwarding address takes it).
 5. `kept` (MailAddonDeps), when the portal hands one, is told the plain facts of each message kept
    and reply sent: ids, direction, the other side's addresses (20 at most), subject, time.
-   Never a body or spam; it runs under `waitUntil`, a failure only reported.
-
-The parse took 0.7 ms for 128 KB of HTML (Node 22, 2026-11-02), so arrival stays inside 10 ms of
-CPU up to Cloudflare's 25 MiB; production's figure is still to be read.
+   Never a body or spam; a failure is only reported.
+6. A rule may start automations (`mail.arrive`; `starts.ts`): a team mailbox's new conversation from
+   a proven sender, once an email, 50 a sender and 200 in all a day; never a machine's mail within
+   an hour of ours to its domain. The audit entry names the rule and mailbox, not the sender.
+7. A conversation moved to another team mailbox (`move`, 500 messages at most) keeps the answers to
+   its old address (`moved_from`), and its assignee if they read the new one.
 
 ## 2. Where each part is kept
 
@@ -41,23 +43,19 @@ CPU up to Cloudflare's 25 MiB; production's figure is still to be read.
 | D1 | Headers, the 200-character snippet, attachment names and sizes, thread links, flags, a contentless FTS5 index of the first 8 KB of text (`SEARCH_BYTES`; `rebuildSearch` remakes it) |
 | R2 | The whole message as received |
 
-Bodies stay out of D1: a free database stops at 500 MB and the inbox shares the portal's; at 30 KB
-and 50 messages a day, bodies would pass it within a year. Retention (`mail.inbox.keep_days`)
+Bodies stay out of D1: they would fill it within a year. Retention (`mail.inbox.keep_days`)
 and the health check (past 250 MB of rows or 8 GB of copies) keep both inside the free plan; past 450 MB of rows or 9.5 GB of copies new mail
-is refused ("Mailbox full") with a critical alert, and nothing kept is deleted (the owner's choice,
-2026-12-20). A flood that nearly uses the day's row writes is held under `mail/held/` and filed later.
+is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the owner's choice). A flood that nearly uses the day's writes waits in `mail/held/` (no mailbox by then: `mail/unclaimed/`).
 
 ## 3. Reading a message
 
-1. The phone fetches the first 256 KB of the stored copy (`READ_BYTES`, an R2 range read), or all
-   of it when smaller, so a large HTML invoice shows in full. The Worker checks the person's right
+1. The phone fetches the first 256 KB of the stored copy (`READ_BYTES`, an R2 range read). The Worker checks the person's right
    to the mailbox and passes the bytes along unparsed.
 2. The phone parses them with postal-mime and cleans the HTML with DOMPurify (both load only on the
    Inbox) into the reading frame (section 4).
 3. Past 256 KB, or with unread attachments, **Load full message & attachments (X.X MB)** fetches
-   the whole copy, so a person sees attachments are there before spending data. An attachment's
-   place is known only by reading up to it, so a byte range cannot cut it out.
-4. Search covers the first 8 KB of each message's text, and the page says so.
+   the whole copy.
+4. Search covers the first 8 KB of each message's text; the page says so.
 
 ## 4. The reading frame
 

@@ -26,10 +26,11 @@ sources: [packages/screens/src/screens.tsx, start.tsx, look-page.tsx, looks.ts, 
 | `/setup/company` | The first Owner's invitation link with Copy; a refusal keeps what was typed (`companyRefusal`) | `POST /api/iam/tenant` |
 | `/accept?token=` | One card under the logo (`door.tsx`), as any page is without an account: who invited, colleagues, three lines of what the role does, **Join** (to `/?done=joined`); one that ran out asks its sender for another; no account names the address; a refusal, its next step | `/api/iam/invitations/mine`, `accept`, `ask-again` |
 | `/records?from=` | Every visible list as a tile with its last three records, 24 at a time; with none yet, the new list itself | `/api/records/lists/tiles` |
-| `/records/new?start=` | One box: the names of the columns, or rows pasted; the list to come drawn beside it (`lists-text.ts` reads it here and in the browser) | `/api/records/lists` |
-| `/records/:id?q=&field=&value=&sort=&dir=&view=&add=&page=` | One list (`lists.tsx`): a table whose cells change in place (`/ui/lists.js`), or a board by its first choice; Add, columns, spreadsheet, icon | `/api/records/lists/:id`, `items`, `board` |
-| `/records/:id/items/:item` | One record with who added and changed it; change and Remove | `.../items/:item` |
-| `/records/:id/fields` | The designer (`field-designer.tsx`, shared with Forms): fields with up, down, Remove; Add a field; name and location; Remove an empty list | `/api/records/lists/:id` |
+| `/records/new?start=` | One box for column names or pasted rows, the list drawn beside it (`lists-text.ts`) | `/api/records/lists` |
+| `/records/:id?q=&field=&value=&sort=&dir=&view=&add=&page=` | One list (`lists.tsx`): a table whose cells change in place (`/ui/lists.js`), the last added first, or a board by its first choice; Add, columns, rows pasted or from a file (`/ui/lists-new.js`), icon | `/api/records/lists/:id`, `items`, `board` |
+| `/records/:id/items/:item` | One record (`lists-record.tsx`), each value changed in place; Remove | `.../items/:item` |
+| `/records/:id/fields` | The columns (`lists-columns.tsx`): a line each, opened to change or remove it; up, down; Add a column | `/api/records/lists/:id` |
+| `/records/:id/settings` | The list's name and who can see it; Remove an empty list | `/api/records/lists` |
 | `/forms` | None yet: six ready forms, each drawn as you press it, fields to untick, Create the form. Then the visible forms, how each is doing and whether it is open | `/api/forms/forms` |
 | `/forms/new?start=` | Name, location, a ready form (`forms-start.tsx`) | `/api/forms/forms` |
 | `/forms/:id?view=&mine=&q=&page=` | The inbox: status chips with counts (to do, new, open, done, all, Unread), unread in bold, the person's own, search, paged; Try, design, download | `/api/forms/forms/:id`, `entries` |

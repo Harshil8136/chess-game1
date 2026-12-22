@@ -34,19 +34,13 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3104 | Open an item, Tidy the text; then Delete, Undo | The text waits for Save; Undo puts it back |
 | P3105 | AI, Settings: tap Tasks, Reads only | It slides over |
 | P3106 | Tap another role | Its own columns |
-
-### Integrations as a switchboard, 21 December
-
-| # | Open | You should see |
-|---|---|---|
-| P2940 | Integrations | Five tabs at most, Settings last, no gear by the bell; Apps is no tab |
-| P2941 | Connected, with a service or two | One list by job: Working, then Not set up yet; each row its logos and its last checks as bars. A row opens under itself on a phone, beside the list on a computer; Check now asks every service again |
-| P2942 | A service whose last check failed | Its row says "Resend refused its key", its job is open, with who sends for now and New key (Check now when it did not answer); a job with nothing left working is under Needs you |
-| P2943 | A job under Not set up yet | What it gives, then its services with Connect; a job whose part is off is not listed |
-| P2944 | AI, and Storing files | Cloudflare's mark and "Built in"; a bucket, database or app connected on its own page counts here too |
-| P2945 | Browse | Search, job chips with counts in a sideways row, Suggested, sections by job, a "Connected" mark on cards |
-| P2946 | Open /connect | You land on Browse; /connect?show=analytics lands on its Analytics chip |
-| P2947 | One service | Head with Test now, Replace key and Disconnect (red, asks first); up to four figures, two a row on a phone |
+| P3107 | AI, Chat: the clock, a past chat | Its answers |
+| P3108 | A role without “Use the AI assistant” | No AI anywhere |
+| P3109 | Activity, What AI can do: a question | Typed, not sent |
+| P3110 | Ask “what can you do” | Questions to tap |
+| P3111 | Ask “move <a deal> to Won” | A card |
+| P3112 | Ask “give <a customer> 10% off” | The quote's new total, Undo |
+| P3113 | Paperclip, add a PDF, ask its total | Its answer |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-automations-records.md):
 

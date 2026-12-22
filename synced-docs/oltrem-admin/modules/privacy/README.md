@@ -41,11 +41,10 @@ Limits are `LIMITS` in `src/privacy.ts`.
    checked after a search, the search runs again.
 4. **Open their copy**: one page to read, print or save as a PDF (`copy-page.ts`: plain labels, days in
    words, no ids); **Data file** is the same as JSON. Neither is cached, each is audited. Until the check
-   is written down, **Check who is asking** leads to it instead.
-5. **Correct or delete** in the module that holds the data, by its link and rules; nothing is deleted
-   from here. For a delete, the page says plainly that no module erases a person's rows yet, what
-   can be stopped (a quote withdrawn, a customer switched off, an unpublished shift removed) and what
-   is kept for the record (sent quotes and invoices, answered requests, the audit log).
+   is written down the page offers neither.
+5. **Correct or delete** in the module that holds the data; nothing is deleted from here. For a delete,
+   the page says that no module erases a person's rows yet, what can be stopped and what is kept for
+   the record.
 6. **Close it**: `STATUSES` answered or refused, with what they were told (`answer` 2,000). A closed
    request stays as it was (`KIT-E-2802`); a new ask is a new request.
 
@@ -57,8 +56,8 @@ audit log. Each package's README says what it answers.
 
 | Path | Shows |
 |---|---|
-| `/privacy` | Chips Open, Closed; how many past due; **Log a request** in a dialog; open requests by due day, in words, on the portal's clock |
-| `/privacy/:id` | State; **Find their data**, **Open their copy** and **Data file** (once checked), **Close it**; the identity check or its form; where their data is; what they were told |
+| `/privacy` | Requests to answer, days left in a ring (amber under ten, red when late), the picked one beside them; **Request**; `?show=closed` |
+| `/privacy/:id` | This one picked: **I know them**, **Find their data** (a tile a part), **Open their copy** and **Data file** (once checked, access only), **Close the request** |
 | `/privacy/:id/copy` | The data file |
 
 | Route | Needs | What it does |
@@ -87,6 +86,6 @@ for people to ask themselves; business days for the due day.
 | File | Covers |
 |---|---|
 | `test/privacy.test.ts` | The manifest and the contract refusing an untitled `personal`; logged at the company only, due day, refusals audited; the search across modules and the audit log; the copy refused then given, audited; Needs you and the check; a closed request kept |
-| `test/pages.test.ts` | A delete request says what cannot be erased; an access request offers the copy; a check after a search keeps the results |
+| `test/pages.test.ts` | A delete request says what cannot be erased; no copy before the check; a check after a search keeps the results; the rings |
 
 Each module's `personal` is tested in its own package. The client template's screens test logs a request, finds it, checks who asks, downloads and closes.

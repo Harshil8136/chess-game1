@@ -1,9 +1,9 @@
 # @oltrem/assets
 
-The company's equipment (laptops, phones, keys, tools, badges) at each place, and who holds which
-since when. An item is handed to a person with a note, straight on to the next, or taken back; it is
-retired once nobody holds it, saying why. Every move is kept and the recipient emailed. What people
-whose account is off still hold shows in Needs you.
+The company's equipment (laptops, phones, keys, tools) at each place, and who holds which since when.
+An item is handed on, given back or taken back, each undone in one press; it is retired once nobody
+holds it, saying why. Every move is kept. What people whose account is off still hold shows in Needs
+you and on top of the page, with the email that asks for it.
 
 ## Using it
 
@@ -23,12 +23,13 @@ const assets = createAssets<Env>({
 const modules = [iam.module, /* ... */ withPages(assets.module, assetsPages)];
 ```
 
-It returns `store` and the manifest and stands on IAM and the audit log; without `send` nobody is
-emailed. No binding, secret, variable or setting.
+It returns `store` and the manifest and stands on IAM and the audit log. `send` tells a person of the
+company; `mail` emails any address (without it nobody is asked back); `outbox` holds the news until
+Undo has passed. No binding, secret, variable or setting.
 
 Two capabilities on bit plane 24, read at the item's place: `assets.view` and `assets.manage` (add,
-hand over, take back, retire). Whoever holds an item always sees it (`assets.self`, every account);
-anyone else cannot open it.
+edit, hand on, take back, retire). Whoever holds an item sees it and gives it back (`assets.self`,
+every account).
 
 ## An item
 
@@ -50,21 +51,22 @@ nobody holds it.
 
 | Path | Shows |
 |---|---|
-| `/assets` | Chips In service, Yours, Retired with counts; **Add equipment** in a dialog (place as chips, name, tag, notes); a used tag links the item that has it; items with state (Available, In use, Return due when the holder is off, Retired), holder and since when, tag and place |
-| `/assets/:id` | The holder; **Hand it over** or **Hand it to someone else** (addresses offered, the reader first, a note), **Take it back** (confirmed), **Retire it** (with reason); notes; moves |
+| `/assets` | A row a person with their things, whoever left first, then the shelf; press or drag a thing to hand it on; with nothing yet, or `?add=many`, a box read one thing a line (core-ui `readThings`) |
+| `/assets/things`, `/retired`, `/yours` | Everything in a list; what was retired; the reader's own, to give back |
+| `/assets/:id` | Who had it as a line in time, its moves, Edit, Hand on, Take back, Retire |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /items` (`view` `VIEWS`: all, mine, retired) | `assets.self` | `listed` (200) from `scanned` (1,000), with places, whether the person manages each, counts |
-| `POST /items` | `assets.manage` at the place | Adds an item |
-| `GET /items/:id` | `assets.self`, holder or viewer | One with its moves and whether the reader manages it |
-| `POST /items/:id/give` | `assets.manage` at its place | Hands it to an address with a note; they are emailed |
-| `GET /people` | `assets.manage` somewhere | People who are on, the reader first, `people` (200) |
-| `POST /items/:id/return`, `/retire` | `assets.manage` at its place | Take back with a note; retire with a reason |
+| `GET /items` (`view` `VIEWS`, `find`) | `assets.self` | `listed` (200) from `scanned` (1,000), with places and counts |
+| `POST /items`, `/items/many` | `assets.manage` at the place | Adds one, or `added` (100) with who has each |
+| `GET /items/:id` | `assets.self`, holder or viewer | One with its moves |
+| `PATCH /items/:id`; `POST …/give`, `/retire` | `assets.manage` at its place | Changes it; hands it on; retires it |
+| `POST /items/:id/return` | `assets.self`, holder or manager | Back on the shelf |
+| `POST /undo` | `assets.self` | The person's own last move, `UNDO_SECONDS` (25) |
+| `POST /ask` | `assets.manage` | Emails somebody who left |
+| `GET /people`, `/places` | `assets.manage`, `assets.view` | Who it may go to; where it is kept |
 
-Module parts: search (name or tag, where visible or held), Needs you (items held by people whose
-account is off, where the person manages, and from whom), and the privacy answer (every move to and
-from a person). Audited, refusals too: `assets.add`, `.give`, `.return`, `.retire`.
+Module parts: search, Needs you, the leaving list and the privacy answer. Audited, refusals too.
 
 ## Tables and errors
 
@@ -76,14 +78,13 @@ Block `34xx`: `KIT-E-3401` the tag names another item, `3402` not a person of th
 `3403` it can no longer change that way. Bad input or retiring without a reason is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
-Not built: photos and signatures at hand-over; kinds, value, purchase date and a spreadsheet; booking
-equipment for a day (`@oltrem/bookings` books by the hour); reminders to give back.
+Not built: photos and signatures at hand-over; value and purchase date; reminders to give back.
 
 ## Tests
 
 | File | Covers |
 |---|---|
-| `test/assets.test.ts` | The manifest; who may add, one item per tag, refusals audited; who sees what; handing on and taking back, emailed with note and link; retired only when free; search; Needs you by place; privacy; the people offered |
-| `test/pages.test.ts` | A non-company address with Invite; a used tag linking its item; refusals shown as they came |
+| `test/assets.test.ts` | Who may do and see what; one item per tag; moves, undo, the news and the emails; many at once; search; privacy |
+| `test/pages.test.ts` | Who has what; the first day; the line in time; Undo; refusals that link their fix |
 
-The client template's screens journey adds an item as the Owner, hands it to themselves, takes it back and retires it.
+The client template's screens journeys walk both.

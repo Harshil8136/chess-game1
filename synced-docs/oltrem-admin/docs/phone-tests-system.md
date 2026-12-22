@@ -45,7 +45,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3298 | Add a key to an account; look again within 15 minutes | "New key" under Changes to access |
 | P4206 | A server on the phone, each view | All five names fit, right under the head; warnings on Overview; its state amber when something is wrong; offline, apps read "Was running" |
 | P4207 | A server that is offline; Settings on a live one | Its last figures in grey with their age, one band; Settings starts with one empty website and Add more |
-| P4208 | A server still on the first agent: Move to the new agent, accept, run the line there | The page waits, then opens the same server with its history, now live |
+| P4208 | A server whose agent needs an update: Update the agent, accept, run the line there | The page waits, then opens the same server with its history, now live |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-servers-disk-and-certificates.md):
 
@@ -64,20 +64,11 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3230 | Tasks, then tick one | No bar above the list; ticking shows one at the foot of the screen with the count and Mark done, and the list does not move |
-| P3231 | Home, Needs you | No "Invalid input" items |
-| P3232 | Settings, Time, Overtime | "No daily limit, over 44 hours a week", no brackets or quotes |
-| P3233 | Forms, Create form; Lists, Create list | The name once, at the top |
-| P3283 | Website forms with none made; press Ask for a visit, untick Address, Create the form | The preview changes at each press; the code opens with Copy the code |
-| P3284 | An answer | What they sent, New, Open, Done, Take it, Make a quote, Add a task; Send the reply or Keep it as a note |
-| P3234 | Roles, New role; Reports, Services; Status | Section names are not smaller than the text under them |
-| P3235 | Appearance, with no palette library | The palette's name, no greyed button |
-| P3236 | Settings, System, the report for an AI | "Workers" or "Workers Paid", not "free plan" |
 | P3670 | Settings, Client portals (your own portal, after a release run) | Every client on one line, the worst first with why; tap one for its checks and limits; tap a red or amber figure at the top for only those |
 | P3671 | Client portals, a client, Open its Status | That client's own Status page in a new tab |
 | P3672 | Client portals, Settings, switch off, then on | The page says it is off; back on, the list returns |
-| P3690 | Audit log, tap a line of the map, then an hour | Only that person's entries of those hours |
+| P3690 | Audit log, tap anywhere on a person's line of the map, then an hour over it | Only that person's entries, at times in that hour; the hour is underlined |
 | P3691 | Audit log, a setting's change, Put back | The old value is back, with an entry of its own |
 | P3760 | Sign in as a Viewer, open Users, then your own name | The account opens, no refusal; the sidebar says Viewer |
-| P3761 | Users and access, Access reviews, start one at the company; press Keep on your own row, then Keep everything left, then Close the review | Your row offers Keep alone; an API key shows by its name; the review closes with one Owner |
-| P3762 | A privacy request: before the check, then after It is them, press Open their copy | First only Check who is asking; then a page with plain labels to print or save as a PDF, and Data file beside it |
+| P3761 | Users and access, Requests, Start; Keep the ones in use, Keep on your own row, Finish | Unused roles first; your row offers Keep alone; an API key by its name; one Owner can finish |
+| P3762 | A privacy request for a copy: before I know them, then after it, press Open their copy | First no copy, only the check; then a page with plain labels to print or save as a PDF, and Data file beside it |

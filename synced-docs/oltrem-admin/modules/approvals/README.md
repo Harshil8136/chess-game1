@@ -10,21 +10,12 @@ waits on Home; the asker is emailed the answer. An automation can follow each st
 ```ts
 const approvals = createApprovals<Env>({
   bindings: (env) => ({ db: env.DB }),
-  send: async (env, m) => {
-    await email.send(env, {
-      tenantId: m.tenantId,
-      template: APPROVAL_MESSAGE.id,
-      to: [{ email: m.to }],
-      data: { subject: m.subject, text: m.text },
-      messageKey: m.key,
-    });
-  },
+  send: (env, m) => sendMail(env, APPROVAL_MESSAGE.id, m), // to, subject, text, key
 });
 const modules = [iam.module, /* ... */ withPages(approvals.module, approvalsPages)];
 ```
 
-It returns `store` and the manifest and stands on IAM and the audit log; without `send` nobody is
-emailed. No binding, secret or variable.
+Without `send` nobody is emailed. No binding, secret or variable.
 
 Two capabilities on bit plane 19, read at the request's place: `approvals.ask` and
 `approvals.decide`. The asker always sees and may withdraw their own while it waits
@@ -44,9 +35,9 @@ It can be resent with `approval` within `AI_YES_HOURS`,
 unchanged, it shares that Idempotency-Key, so it runs once. An AI app never approves or
 declines: `answer` refuses a key's account.
 
-**Rules** (`approvals.rules`, set on `/approvals/rules` by someone who decides at the company's top
-place): a type (or any) at or over an amount names one person; the highest amount met wins; the
-row keeps `decider`. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
+**Rules** (`approvals.rules`, set on Settings, `/approvals/rules`, by someone who decides at the
+company's top place): a type (or any) at or over an amount names one person; the highest amount met
+wins; the row keeps `decider`. The page draws them as steps (`ladder.ts`), one press each. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
 a day), answer it, and must still decide at the place (`KIT-E-3003`); an Owner or the Vendor may
 answer in their place (the row says `inPlaceOf`), so a decider away or gone never leaves one stuck.
 `approvals.tell_deciders` (section Settings, off) emails them on a new request; its link opens the
@@ -56,7 +47,7 @@ nothing (mail scanners open links).
 rule names, or their stand-in, is emailed once on the day a request is needed, once the day after,
 and once three days after asking when it has no day (all of them, the oldest first, read
 `LIMITS.reminders` at a time; addresses match whatever their capitals; key
-`approvals.remind:<id>:<day>`); one waiting on more information is skipped.
+`approvals.remind:<id>:<day>`); one that waits for a reply is skipped.
 
 **Asking from a record.** A quote, an invoice and a deal have **Ask for approval** under More:
 `askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask dialog filled in (type
@@ -88,9 +79,9 @@ Limits are `LIMITS` in `src/approvals.ts`.
 
 | Path | Shows |
 |---|---|
-| `/approvals` | Chips For you (own ones too where they may answer alone), Asked by you, Answered; search and Filter (asked by, days asked), kept across chips; **Ask for approval** and **Rules** on the title's line; one card of rows (mark, title on one line, type and amount, asker or the key's name, how long ago, needed by, late in red); on For you, tick and **Approve** several in a bar shown once a row is ticked (asked first; AI changes left for their own page) |
-| `/approvals/rules` | The rules as rows (two spare to add), read-only to others; **While you are away** to name a stand-in |
-| `/approvals/:id` | Title with its mark and one line (type, amount, place); a Summary card beside the work (amount, then status, type, location, asker, asked, needed by, decider, vendor, link, answer); a Needs info notice with the reply box; notices for one's own or nobody to answer; an AI change as **What will change** (its fields, raw call under Technical details, until when it may be sent); Activity timeline (its audit rows) with a comment box; **More info**, **Decline** (a quick reason, a note for Other) and **Approve** (confirmed) in a bar along the foot; **Withdraw it** (confirmed) in the head |
+| `/approvals` | For you, From you, Answered; search and Filter kept across them. Rows with what waits in all, the pressed one beside them (`?ask=<id>`; on a computer the first by itself): amount, why, **Good to know** (`know.ts`: the vendor this year, the last one alike, this type this month), then **Approve**, **Decline** and **Ask a question**, each opening on its spot and asked once more. From you: three steps a request, with whom and how soon they usually answer (`usualOf`, from 5 answers), a question answered on the row. **Ask for approval** reads the day and the price off its one line and says who it goes to. Ticked rows are approved together |
+| `/approvals/rules` | **Settings**, for people who decide: a line of steps for each type (press one to pick who, with Undo), an amount to try, **While you are away** (the last day from their time off), the two emails |
+| `/approvals/:id` | The same with what happened and a comment; an AI change's fields, the raw call under Technical details; a right's length; Change it, Ask again, Withdraw it under More |
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -100,14 +91,15 @@ Limits are `LIMITS` in `src/approvals.ts`.
 | `POST /requests/:id/answer` | `approvals.decide` at its place (one's own as above) | Approve or decline, a no with its note; the asker emailed unless their own |
 | `GET /rights?cap=`, `POST /rights` (`cap`, `days` 1, 7 or 0, `why`, `chat`) | `approvals.self` | A request for one right (`rights.ts`), as Ask AI fills it: a yes gives it through IAM for the days the answerer picks, only what they hold; never by bulk |
 | `POST /requests/:id/info`, `/reply`, `/comment` (`text`) | decider; asker; either | Ask for more (asker emailed); reply (the questioner emailed); comment |
-| `GET /settings`, `PUT /settings` (`rules`), `PUT /stand-in` | self; decider at the top; decider | The rules and stand-ins; change the rules; name one's own stand-in or none |
+| `GET /settings`, `PUT /settings` (`rules`, `tellDeciders`, `remind`: what is sent is saved), `PUT /stand-in` | self; decider at the top; decider | The rules, emails and stand-ins; change them; name one's own stand-in or none |
+| `GET /deciders` | `approvals.decide` | Who a step or a stand-in may name, with names |
 | `POST /requests/:id/withdraw` | `approvals.self`, asker | While it waits |
 | `POST /bulk/approve` (`ids`) | `approvals.decide` | `approveMany`: each as one answer, `approvedAtOnce` (5) a press; an AI change refused |
 
 Module parts: Needs you (waiting, and needed by today or earlier) and search (titles of one's own
 and where one decides). Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`,
-`.info`, `.reply`, `.comment`, `.unsent`. The page's steps are those audit rows (no table of its own); with the
-audit archive on, older ones move to the archive.
+`.info`, `.reply`, `.comment`, `.unsent`. What happened reads those audit rows; the
+audit archive moves older ones out.
 
 ## Table and errors
 
@@ -116,15 +108,13 @@ adds kind, amount, currency, vendor, link, info_asked, decider. Block `30xx`: `K
 one's own, `3002` no longer waiting, `3003` a rule gives it to someone else. Bad input or a no without a
 reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: two answers or answers in a row; reminders; files (a link does it); an email to every
-decider at a place (only the person a rule names is told).
-
 ## Tests
 
 | File | Covers |
 |---|---|
-| `test/approvals.test.ts` | The manifest; who may ask, refusals audited; what waits for each decider and Needs you; one request seen by asker and deciders only; answered once, a no with its reason, the email; withdrawn by the asker; search; an Owner, then the Vendor, answering their own alone (`self`); a request nobody can answer |
-| `test/pages.test.ts` | Approve behind a confirmation; the two notices |
+| `test/approvals.test.ts` | Who may ask, answer, withdraw and see; rules, stand-ins, reminders, emails, audit |
+| `test/pages.test.ts` | The list with one beside it; one's own as steps; Settings |
+| `test/know.test.ts` | Good to know, the usual time, the rules as steps |
 | `test/rights.test.ts` | A right asked for and given |
 
-**Home figures (round 17 v2).** `home:` is `waiting` (requests at places the person decides, never their own). Needs you offers Approve as one press when exactly one request waits; a no says why, so Decline opens the page.
+**Home.** `home:` is `waiting` (never one's own). Needs you offers Approve in one press when exactly one waits; Decline opens the page.

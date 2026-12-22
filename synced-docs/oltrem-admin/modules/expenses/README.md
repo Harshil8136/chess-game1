@@ -15,20 +15,13 @@ const expenses = createExpenses<Env>({
   config: settingsFor, // expenses.currency
   timeZone: clock, // the company clock (regionOf, timeZoneFor)
   outbox, // the news waits here until Undo is over; without one it is sent at once
-  send: async (env, m) => {
-    await email.send(env, {
-      tenantId: m.tenantId,
-      template: EXPENSE_MESSAGE.id,
-      to: [{ email: m.to }],
-      data: { subject: m.subject, text: m.text },
-      messageKey: m.key,
-    });
-  },
+  send: tell('expenses', EXPENSE_MESSAGE.id), // through the email module
+  billing, // a claim for a client goes on their invoice (`Billing` in src/bill.ts)
 });
 const modules = [iam.module, /* ... */ withPages(expenses.module, expensesPages)];
 ```
 
-It returns `store` and the manifest and stands on IAM, the audit log and settings. Without the
+Without the
 bucket (the client's one R2 bucket, apart from the drive) claims have no receipts; without `send`
 nobody is emailed. No binding, secret or variable.
 
@@ -38,10 +31,8 @@ their own, and adds or replaces the receipt or withdraws while it waits (`expens
 account); anyone else cannot open a claim or its receipt.
 
 **One's own claim.** An Owner or the Vendor answers and pays their own when no other person who is
-on may decide at its place, so a company of one is never stuck; at most ten possible deciders are
-checked (with more, it waits). The audit row says `self: true` and nobody is emailed. Once someone
-else decides there, it waits for them (`KIT-E-3301`). Who decides is read from compiled access, so
-a deny or override counts.
+on may decide at its place, so a company of one is never stuck; the audit row says `self: true` and nobody is emailed. Once someone
+else decides there, it waits for them (`KIT-E-3301`).
 
 ## A claim
 
@@ -55,12 +46,14 @@ Limits are `LIMITS` in `src/expenses.ts`.
 | What for, where | `description` (1,000), `merchant` (200); the day spent is today or before |
 | Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`) |
 | State | `STATES`: waiting, approved or declined once, paid; withdrawn while waiting. Only a claim in the right state changes, so two answers give one (`KIT-E-3302`) |
+| Kept for later | As typed so far with its receipt, 20 a person (`kept` JSON, `0252`), seen by its person alone; the row stands as withdrawn, so nothing counts it, until it is sent |
+| For a client | `client`, asked while Billing is on. After its yes, whoever decides and makes invoices there puts it on that client's waiting draft or a new one (`billing`, `invoice_id`, `0253`); a voided invoice frees it. The receipt stays here |
 | The answer | Who, when, a reason (always for a no, `reason` 1,000); who marked it paid and when |
 
 A receipt goes only to the claimant and the deciders, as a download or a photo in place, under a
 sandboxing policy, its type never sniffed.
 
-A receipt is kept under a new key at each upload and the row changes only while the claim waits
+Each upload has a new key and the row changes only while the claim waits
 (`receipt_key`, migration `0224`), so a slow upload cannot replace the receipt of a claim answered
 meanwhile; the one it replaces is deleted.
 
@@ -70,7 +63,7 @@ meanwhile; the one it replaces is deleted.
 |---|---|
 | `/expenses` (To answer) | What waits, by person; the open claim's receipt beside it, what to look at first, **Say no** (with why) and **Yes, pay it**, then the next opens; **Yes to the clear ones** in one press. With no claim ever: the kinds and what happens. Whoever only claims goes to Yours |
 | `/expenses/pay` (To pay) | By person: the total to send, a line for each currency, their claims, one **I paid it**; six months, what it was for, and the downloads |
-| `/expenses/yours` (Yours) | The claim, photo first (camera, file, drop or paste), and one's own with where each one is. A refused receipt keeps the claim and says so |
+| `/expenses/yours` (Yours) | The claim, photo first (camera, file, drop or paste), and one's own with who each waits for. The kind follows the place typed (`KNOWN`, own claims first). A refused receipt keeps the claim and says so |
 | `/expenses/:id` | One claim whole, with what the reader may do |
 
 **Undo.** An answer or a payment is taken back for 25 seconds (`UNDO`, `src/answers.ts`), the page
@@ -83,40 +76,36 @@ and builds the month's ZIP in the browser, so the Worker only hands over files.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /claims` (`view` `VIEWS`: mine, waiting, approved) | `expenses.self` | `listed` (100), the oldest first, at the places filtered in SQL, with places, the counts of every claim waiting, what is owed and currency; by default waiting for a decider, else their own |
-| `POST /claims` | `expenses.claim` at the place | Claims |
+| `GET /claims` (`view` `VIEWS`: mine, waiting, approved) | `expenses.self` | `listed` (100), the oldest first, with places, counts, what is owed and currency; by default waiting for a decider, else their own |
+| `POST /claims`, `POST /claims/later` | `expenses.claim` at the place | Claims, or sends one kept (`id`); keeps one |
+| `DELETE /claims/:id` | `expenses.self`, claimant | Removes one kept, with its receipt |
 | `GET /claims/:id` | `expenses.self`, claimant or decider | One, with what the reader may do |
-| `PUT /claims/:id/receipt?name=` | `expenses.self`, claimant while waiting | The body is the file with its type; one without a length is read up to the limit |
+| `PUT /claims/:id/receipt?name=` | `expenses.self`, claimant while waiting | The body is the file with its type |
 | `GET /claims/:id/receipt` (`inline=1`) | `expenses.self`, claimant or decider | A download or a photo in place (`KIT-E-3304` with none) |
-| `POST /claims/:id/answer`, `/paid` | `expenses.decide` at its place (one's own as above) | Approve or decline (a no with its reason), or mark an approved one paid; answers `at`, for Undo |
-| `POST /approved`, `/paid` | `expenses.decide` | Several at once (`ids`): only those still in the right state, for approve only without a flag; answers the ids it changed |
+| `POST /claims/:id/answer`, `/paid` | `expenses.decide` at its place (one's own as above) | Approve, decline with a reason, or mark an approved one paid; answers `at`, for Undo |
+| `POST /claims/:id/invoice` | `expenses.decide` and `billing.capability` at its place | Puts it on the draft for `email`, once (`KIT-E-3305`) |
+| `POST /approved`, `/paid` | `expenses.decide` | Several at once (`ids`): those still in the right state, approve only without a flag; answers what it changed |
 | `POST /undo` | `expenses.decide` | Takes back what the person did at `at`, while nobody was told |
 | `POST /claims/:id/ask` | `expenses.decide` | Emails the claimant for the missing receipt, once a day |
 | `GET /month?month=` | `expenses.decide` | Approved by month, six of them, and by kind |
 | `POST /claims/:id/withdraw` | `expenses.self`, claimant | Withdraws while waiting |
-| `GET /export?month=2026-10` (or `2026`; `receipts=1`) | `expenses.export` | The month's or year's approved and paid claims where the person decides, by day, as CSV (plain digits, formulas defused), `exported` (5,000), named `-first-5000` past it; with receipts, as text beside their ids and names |
+| `GET /export?month=2026-10` (or `2026`; `receipts=1`) | `expenses.export` | Approved and paid claims where the person decides, as CSV (formulas defused), `exported` (5,000); with receipts, as text beside their ids and names |
 
-Module parts: Needs you (waiting answers, approved ones to pay with their sum), Reports under Money
-(made, claimed, paid back, waiting, per day and by category), and the privacy answer (every claim a
-person made). Audited, refusals too: `expenses.claim`, `.receipt`, `.approve`, `.decline`, `.pay`,
-`.undo`, `.ask`, `.withdraw`, `.export` (month and rows); an automation can follow `expenses.claim` or `.approve`.
+Module parts: Needs you, Reports under Money, and the privacy answer (every claim a person made). Audited, refusals too: `expenses.claim`, `.receipt`, `.approve`, `.decline`, `.pay`,
+`.undo`, `.ask`, `.withdraw`, `.keep`, `.remove`, `.invoice`, `.export`; an automation can follow `expenses.claim` or `.approve`.
 
 ## Table and errors
 
-Migration `0033`: `expenses_claims` (place, claimant, day, amount and currency, category, where, what
-for, the receipt's name, type and size, state, the answer, who paid and when); `0224` adds
-`receipt_key`.
+`expenses_claims` (`0033`), with `receipt_key` (`0224`), `kept` (`0252`), `client` and `invoice_id` (`0253`).
 
 Block `33xx`: `KIT-E-3301` not one's own while someone else decides, `3302` it can no longer change
-that way, `3303` that receipt cannot be kept, `3304` no receipt. Bad input or a no without a reason
-is `KIT-E-0422`, no capability `KIT-E-0403`.
+that way, `3303` that receipt cannot be kept, `3304` no receipt, `3305` not billable. 
 
-Not built: mileage and per-diem; limits by category or role and two answers above an amount;
-reading the amount from the photo; paying from the portal; the files' storage check counting
-receipts (they count towards the bucket's 10 GB).
+Not built: mileage and per-diem; limits and two answers above an amount; reading the amount from the
+photo; paying from the portal; receipts in the files' storage check.
 
 ## Tests
 
-`test/expenses.test.ts`, with a bucket: the manifest; claims only where allowed, every field checked, refusals audited; receipts (claimant only, type and length checked, served to deciders); what waits for each decider, never their own; answered and paid once, the four emails; withdrawn only by the claimant while waiting; the month's CSV (defused, capability, audited); privacy; an Owner's own claim (`self: true`, no email); amount formats. `test/answers.test.ts`: several at once with one changed meanwhile, paid from two screens counts once, Undo in time and late, one email a person, the flags, asking for a receipt, the month and its files. The client template's screens journey claims with a receipt photo, is refused three decimals, and withdraws; `packages/screens/test/expenses.test.ts` reads the ZIP back.
+`test/`: claims, answers, a client's invoice and the pages; the screens journey claims, is refused and withdraws; `packages/screens/test/expenses.test.ts` reads the ZIP back.
 
-**Home figures (round 17 v2).** `home:` is `spent` (claims approved or paid in the period by the day spent, in the currency with most, with a chart; no budget exists in the portal, so none is shown).
+**Home figures.** `home:` is `spent`: claims approved or paid in the period, in the main currency, with a chart.

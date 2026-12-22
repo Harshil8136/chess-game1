@@ -42,7 +42,7 @@ Create `201`, change or end `204`, read `200`.
 | `GET /report?days=&to=` | `iam.read` | "Who has access" (Reports, monthly report): people who can sign in, added, switched off, API keys in use |
 | `GET`, `POST /me/requests`, `DELETE /me/requests/:id` | `iam.self` | My access requests |
 | `GET`, `POST /me/approvals`, `POST /approvals/:id/decision` | `iam.self` | Approvals I asked for; ask; decide one (same power, not the asker) |
-| `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | The company, the registry and every list, filtered by status, scope, role, subject or person; `/bindings?inForce=true`, `subjectIds=a,b` for one page of people |
+| `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | `/groups?faces=true` adds member faces. The company, the registry and every list, filtered by status, scope, role, subject or person; `/bindings?inForce=true`, `subjectIds=a,b` for one page of people |
 | `GET /people/:id/access?scopeId=` | `iam.read` | "See it as": every capability with its `name`, whether the person may use it there and why (`owner`, `allow`, `deny`, `not_granted`, a floor), and its `sources` (`sourcesOf`). Read only; no session made |
 | `GET /capabilities?roleId=&scopeId=` | `iam.read` | Per permission `mine` and `denied`; `/roles` adds `mine`, `lacking` |
 | `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `POST /overrides/many`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions; `/many` a whole Save in one batch, all or none |
@@ -50,11 +50,11 @@ Create `201`, change or end `204`, read `200`.
 | `GET`, `PUT /sections` | `iam.read`, `iam.sections.manage` | Sections off for a role, group or person (`through`: from their groups, roles; no `subjectId`: all of a kind, `bySubject`); never your own ([record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-07-sections-off.md)) |
 | `/keys` (list, make, read, change, delete), `/keys/:id/roll`, `/stop-old`, `/access`, `/pause`, `/resume`, `/remove`, `POST /keys/pause`, `/keys/bulk` (an end day for 6 at most), `GET /sign-in/ask`, `POST /sign-in/allow` | `iam.keys.manage` | API keys, AI sign-in ([care-on-the-tick](care-on-the-tick.md#api-keys)); `/remove` deactivates |
 | `POST /invitations`, `/invitations/many`, `/invitations/:id/again`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one (token once) or 50 in one batch (`made`, `refused`); `send` emails the first `INVITE_MAIL_MANY`; again; withdraw |
-| `POST /requests/:id/decision`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/keep-rest`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request; open (one open review a location), decide, keep every undecided grant and close a review |
+| `POST /requests/:id/decision`, `/requests/:id/undo`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/keep-rest`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request, take the answer back within the hour; open (one open review a location), decide, keep the undecided grants (`inUse`: the used ones) and close a review |
 | `GET`, `POST /fix`, `POST /fix/undo` | `iam.self`, then `iam.roles.manage` | The error popup's Fix card: plan, add one permission, undo; never the Owner role or a floor permission |
 | `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below your standing, with capabilities you hold where it is given; `DELETE` deactivates |
 | `POST`, `PATCH`, `DELETE /groups…`, `POST /groups/:id/members`, `DELETE /groups/:id/members/:principalId` | `iam.groups.manage` | Groups and members, never yourself; `DELETE` deactivates |
-| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent (`KIT-E-2010`) |
+| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent (`KIT-E-2010`); `POST /scopes/:id/move-people` moves its roles elsewhere |
 | `PUT /tenant/vendor-access`, `POST /tenant/vendor-window` | `iam.tenant.manage` | How the Vendor may enter; an Owner's window |
 | `POST /tenant/incident`, `DELETE /tenant/vendor-window` | `iam.self` | The Vendor declares an incident; the Vendor or an Owner closes a window |
 | `POST /tenant` | `iam.vendor.manage` | The Vendor creates the company and invites its first Owner |
@@ -96,3 +96,4 @@ In the one ledger `oltrem_migrations`, each additive and idempotent:
 | `0101_iam_idempotency.sql` | `iam_idempotency`, keyed by key and Idempotency-Key |
 | `0107_iam_app_tokens.sql` | `iam_app_tokens` (hashed), `iam_api_keys.signed_in` |
 | `0109_iam_api_key_powers.sql` | `iam_api_keys.powers` |
+| `0261_access_use.sql` | `iam_review_items.used_at`, `used_how`; `iam_principals.seen_day`, `seen_slots`, `seen_slots_before` |

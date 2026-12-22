@@ -20,7 +20,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list (name, stage, counters); one with counts, today, preview, what is missing, `files`; its people 100 a page (`more` says if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
 | `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/test` | `campaigns.write` | A draft, its fields and sender (`campaigns.send` once sending), deleting, its file, a test |
 | `POST :id/files?name=&mode=` (`everyone` or `each`), `DELETE :id/files/:fileId` | `campaigns.write` | A draft's files |
-| `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
+| `POST :id/use-list` (`listId`, `add`, `part`: a `field` and up to 20 `values`, '' being empty; kept as `listPart` for a copy or the same list again, null for all of it), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
@@ -74,11 +74,12 @@ it is on. `campaigns.warmup` turns it off.
 | `1020` | Drops `campaigns_suppressed` (widening the do-not-mail list once more); `campaigns_recipients_waiting` replaces the index by state |
 | `1026` | `tracking` (0 by default: opens and clicks are not tracked unless the campaign says so) |
 | `1038` | `topic` ('' by default: everyone; else only people with no topics chosen or this one) |
+| `1040` | `welcome` (the rule as JSON, a form's or a date's, with how far people were taken); index `email_consent_signups` |
+| `1043` | `list_part` |
 
 Figures read `email_messages` by message key. Pages read the counters kept on the campaign;
-providers' reports are read for the people sent to and kept in `tally` a minute while running, ten
-minutes after. A 2,000-person campaign reads 10 rows as a draft, 18 sending, 103 for its people and
-3 for the list (`test/campaigns.test.ts`, "rows read").
+providers' reports are kept in `tally` a minute while running, ten minutes after. A test holds the
+rows read for 2,000 people (`test/campaigns.test.ts`, "rows read").
 
 ## Settings
 
@@ -87,10 +88,11 @@ All an Owner's.
 | Key | Default |
 | --- | --- |
 | `campaigns.daily_limit` | 200 (1 to 100,000), under Brevo's free 300 |
+| `campaigns.rest_days` | 0, off (to 30): skips who had another campaign since; `pace.restDays`: its own |
 | `campaigns.chunk_size` | 25 every five minutes (1 to 1,000), capped by the plan's run |
 | `campaigns.max_recipients` | 2,000 (1 to 50,000) |
 | `campaigns.approval_over` | 1,000 (0 for none) |
-| `campaigns.footer` | Empty: one optional line under the business details, why they get it. The details come from `quotes.business_details` and are needed to start |
+| `campaigns.footer` | A line under the business details, which (`quotes.business_details`) are needed to start |
 | `campaigns.warmup` | On |
 
-The CSV routes were removed on 2026-12-20: people reach a campaign through a saved list, whose import records the consent reason. `GET :id` also answers `gate` (the compliance items) and `audience` (`willGet`, `noConsent`; null on a long list).
+`GET :id` also answers `gate` (the compliance items) and `audience` (`willGet`, `noConsent`; null on a long list).

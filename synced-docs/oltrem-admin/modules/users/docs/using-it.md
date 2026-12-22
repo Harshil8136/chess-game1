@@ -69,7 +69,7 @@ For `users.manage` at the company:
 
 | Route | What it answers |
 |---|---|
-| `GET /signed-in` | The last 24 hours' sign-ins by person, from the audit log (`SIGNED_IN_ROWS` 500, `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then the refused ones with their reason. No session record is read: a browser open since yesterday is not listed; `probe=1` answers `{ may: true }` for the screens' tab |
+| `GET /signed-in` | The last 24 hours' sign-ins by person, from the audit log (`SIGNED_IN_ROWS` 500, `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then the refused ones with their reason. With each person `seen` (half hours, from IAM), each sign-in its `answer`, each refusal the near miss `like`. A browser open since yesterday is not listed; `probe=1`: only whether the caller may |
 | `POST /sign-out-everyone` | An Owner or the Vendor (else `KIT-E-2104`): `signed_out_at` on every other active person and one policy version move: all refused within five minutes, not the Vendor or service accounts; audited |
 | `GET /sign-ins` | The audit log's sign-ins (90 days), `SIGN_INS_PAGE` (50) a page by `before`; `outcome`, `q` |
 | `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and of 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, cells through `csvCell`; audited `users.export`, `users.export-sign-ins` |
@@ -107,9 +107,11 @@ Under `/api/users`.
 | `GET /people/:id/sessions`, `DELETE` and `PATCH /people/:id/sessions/:device` | `users.manage` | Sessions, end one, set its end time |
 | `PATCH /people/:id/profile` | `users.manage` | Another's profile |
 | `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins` | `users.manage` at the company | As above |
+| `POST /people/:id/sign-ins/:device/ask`, `/fine` | `users.manage` at the company | Asks "Was this you?" (Notifications, email); marks it fine |
+| `POST /me/sign-ins/:device/mine` | `users.self` | The person's yes; one from that same browser is said as such |
 | `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage, fresh sign-in |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
-| `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is the counter, kept a minute in memory |
+| `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is the counter, kept a minute in memory; `?fresh=true`, which the page after a form asks, reads it again |
 | `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`, with `side`: the sidebar dark, light or the page's): one write, `v` up, session copy and `oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |

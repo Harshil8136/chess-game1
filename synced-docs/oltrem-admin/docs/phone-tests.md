@@ -46,6 +46,9 @@ split on 2026-11-15 like the Email list.
 | P4022 | The same list: Add, then type its first column | One new row on top; saved by itself once what is needed is there |
 | P4023 | A list with a choice: Board; move a card (on a phone, its arrows) | A column a choice; the card moves and says so |
 | P4024 | Create list: paste rows from a spreadsheet | The list drawn beside the box with a kind on each column; "Create list with N rows" |
+| P4025 | A list, More, Change the columns: press one, change its name or kind, Save | Every value is still there; a kind that does not fit is refused |
+| P4026 | A list: the arrow at a row's end; press a value | One card; the value changes where it stands |
+| P4027 | A list, More, Bring in rows: paste a few | "Add N rows" names the columns they fill |
 
 ### The Files page, 23 November
 
@@ -93,11 +96,15 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | # | Open | You should see |
 |---|---|---|
 | P3273 | Settings, Region | Country, currency, time zone and language picked from lists |
-| P3274 | Users and Access, Roles, Groups | Create sits in the page's head and opens a dialog |
 | P3275 | Any list on a phone | Bell and Ask AI one size, search full width |
 | P3276 | Customers, Quotes, Invoices | Each address on one line |
-| P3277 | Backups | No commands and no cron lines |
 | P3278 | Features: switch one off, open Time off, press Search | Search opens and lists pages |
+| P4300 | Backups: a red night, then a switch | Why it stopped; the switch saves at once |
+| P4301 | Users, Access requests: Give, Undo | Given with an end, then taken back |
+| P4303 | Developer: Webhook, an address, Send a test, Save | The test result, then its card |
+| P4305 | Groups: a face, take out, Undo | Out at once, then back |
+| P4306 | Locations: press one, Add | Its detail opens; Add goes inside |
+| P4307 | Users, Signed in today: Ask on an amber line | Says they were asked |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-settings-tiles-live.md):
 

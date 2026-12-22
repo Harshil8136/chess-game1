@@ -57,6 +57,7 @@ Mount `backup.module` beside IAM. The tick starts due flows (`flows.startDue`), 
 | `export and copy` | The export asked with `KIT_OPS_TOKEN`, polled each second up to 300 times for a signed address; the dump downloaded without the token and encrypted to `BACKUP_PUBLIC_KEY`, streamed when its length is known, else held in memory. Tried three times, within fifteen minutes each |
 | `verify` | The bucket's size and MD5 must equal what the run sent, else `KIT-E-1605`; opening is the drill's job |
 | `copy outside` | Only with a second copy chosen: read back and kept, still encrypted, in that storage connection, checked by size; a failure is reported (an alert) but never fails the run |
+| `archived records 1`, … | Each run that copies the database: the files under `archive/`, below |
 | `files start`, `files 1`, … | Only with files: from where the last run stopped (`files_after`), `FILES_PAGE` (100) files a step, at most `FILE_STEPS` (100) steps; out of steps, it records where it stopped |
 | `record` | `ok` with the key, sizes before and after encryption, bookmark, recipient, the check, files copied |
 | `record the failure` | `failed` with code, detail and what was copied; the error goes on to the flow runner, which reports it once |
@@ -79,6 +80,10 @@ run, same key and encryption, each as its own file under `backups/d1-ai/` or `ba
 (own export and database id; the `ai` and `mail` options of `createBackup`), never mixed into the
 main file; the drill and restore read them. One not there, or not migrated
 yet (no `ai_meter` or `mail_store`), is skipped with no error, and `verified` says so.
+
+Old rows the room guard (`health.archive`) moved to `archive/` are in no export, so each database
+backup also copies that folder, whatever the choice about files, the way files are copied: as they
+are, only new or changed ones, into `backups/files/`. The second copy outside does not hold them.
 
 ## The files
 
@@ -113,7 +118,9 @@ Under `/api/backup`.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /runs` | `backup.read` | The newest thirty: when, who, outcome, copy and size, parts, step, check, a failure's fix |
+| `GET /runs` | `backup.read` | The newest sixty: when, who, outcome, copy and size, parts, step, check, a failure's fix |
+| `GET /runs/:id/copy` | `backup.restore.run` at the company | One night's copy, locked; audited `backup.download` |
+| `GET /target` | `backup.run`, the Vendor | This portal's account and database, found with its Cloudflare key |
 | `GET /status` | `backup.read` | `ready` and what is missing, nightly on and its schedule, `choice`, the run now |
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |

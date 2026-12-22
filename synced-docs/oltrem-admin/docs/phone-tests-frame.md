@@ -40,6 +40,13 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3306 | Tasks with nothing due today | What you finished in 14 days, what is next, tasks nobody has with Take it |
 | P3307 | Any page, phone turned sideways or a half-width window | The page's name, Ask AI and the bell are there beside the menu |
 | P3308 | Tasks, Team | A face a person with their count; a face shows their days; the arrows give it or move it, with Undo |
+| P3309 | Approvals with a few waiting, computer | The first is open beside the list; Approve, Yes: the next one opens |
+| P3310 | Approvals, press one | A sheet: amount, why, Good to know, Approve; Close returns to the list |
+| P3311 | Ask for approval: "Laptop 1480 by friday" | The amount and the day fill in; it says who it goes to |
+| P3312 | Approvals, From you | Each as three steps; a question is answered on the row; a no has Ask again |
+| P3313 | Approvals, Settings: press a step | A person to pick, saved at once with Undo; an amount to try marks its step |
+| P3314 | As staff: Home, Settings, Browse | Nothing to press that is then refused |
+| P3315 | Tasks | Its tabs beside the title |
 
 ### Browser code safety (2026-12-22)
 

@@ -16,7 +16,7 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | --- | --- |
 | Draft | A name and a place, then a subject, plain-text message with merge fields, and people. Only a draft is changed or deleted |
 | A saved list | **Send email** on a list opens `/campaigns?list=<id>`: a draft named for the list and the day |
-| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`); no CSV, typed or picked address goes into a campaign (2026-12-20): make a list on Lists, which records why each person may be emailed. A draft nobody is on takes the first list whole; later ones add. **Take people off** too |
+| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`), which records why each person may be emailed; no CSV or typed address. A draft nobody is on takes the first list whole; later ones add. **Take people off** too |
 | From | A bulk sender the person may use, on a passing domain, the domain's bulk default first; changeable until sent or cancelled. An address that also sends everyday mail is warned against |
 | Merge fields | `{{first_name}}`, or `{{first_name\|there}}` with words for empty; `{{email}}` and `{{name}}` always exist |
 | **Personalization** | Each field the message names, with its state (From a column, N empty, **N would be blank**, Same text for everyone), **Value from** (a column, a known other name such as `Celular` for `phone`, or `SAME_FOR_EVERYONE` `-`) and **Default value**, saved by `POST /campaigns/:id/fields`. A field anyone would get blank stops the start until it has a default |

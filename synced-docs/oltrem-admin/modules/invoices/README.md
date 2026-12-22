@@ -76,6 +76,9 @@ once paid, it leaves an amount to give back, which **Record refund** records (it
 **One payment for several** (`src/several.ts`): on the statement, the longest due first, 10 at a
 time, all or none, one receipt.
 
+**A line from another module** (`src/on-draft.ts`, `addToDraft`): on the customer's newest draft at the
+place in the currency, never one that bills a quote, corrects or repeats.
+
 **Repeating invoices** (migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
 `repeat_send`, and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
 and moves `repeat_next` on in one batch, guarded on the date it read, so a rerun makes none; a
@@ -89,11 +92,11 @@ Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Owed to you, Late, Paid this month (part payments too), each a filter, beside the money by week; chips for the states that hold any; a search and a Filter, kept by a saved view; **New invoice**, for an Owner a **Card payments** icon; rows grouped by next step, accepted quotes to invoice among them, one button each. `?email=` shows one customer's |
+| `/invoices` | Owed to you, Late, Paid this month (part payments too), each a filter, beside the money by week; chips for the states that hold any; a search and a Filter, kept by a saved view; **New invoice**; rows by next step, accepted quotes among them, each opening beside the list. `?email=`: one customer's |
 | `/invoices/statement?email=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
-| `/invoices/money` | **Who owes you**: each customer by age (not due, 1 to 30 days late, 31 to 60, 61 to 90, over 90). **Payments received**: by method and day, less refunds. **Sales tax**: sales and each tax on invoices sent in the period, not void. The last two take any days (five years); each has a CSV |
-| `/invoices/new`, `/invoices/:id/change` | The editor, top down like the paper: customer (a CRM search fills it), details (**Payment terms** set the due date), lines, Add discount, Add shipping charge, Tax, notes from Business details, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote, `&part=<n>` bills one payment part; `?email=` the customer |
-| `/invoices/:id` | Main button Send, or Record payment; Edit (draft), Remind, Correct, Resend, Download PDF, Duplicate, Repeat; More: Credit note, Print, Void; the paper |
+| `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices with a payment recorded in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void. The last two take any days; each has a CSV |
+| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote, `&part=<n>` bills one payment part; `?email=` the customer |
+| `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More; the paper; beside it **From quote to paid** (`jobOf`), What happened |
 
 The account page lists "Your invoices", how to pay while owed; the title opens the printable page, **Download PDF** the file.
 
@@ -108,7 +111,7 @@ link before it; reminders and receipts add their own (`link_more`). Never cached
 
 ## Card payments
 
-`/invoices/payments`, for an Owner (`invoices.make` and Owner or Vendor), shows the steps of the
+`/invoices/payments`, under Billing's Settings tab, for an Owner (`invoices.make` and Owner or Vendor), shows the steps of the
 kit's Stripe definition (`@oltrem/providers`) and one field: a restricted key
 (`rk_`; others are refused) with Checkout Sessions and Webhook Endpoints set to
 Write. On Connect the portal makes its own webhook at Stripe (`HEARD_EVENTS`, to
@@ -120,9 +123,9 @@ webhook, then the key.
 While connected, each invoice the customer owes shows **Pay by card** on `/account`, which
 makes a Stripe checkout page for the balance due in Stripe's units (`toStripe`), carrying the invoice and company; nothing is
 stored. Pressed again within the hour: the same page. Stripe's call is checked: the connection's token, its signature
-(five minutes), a paid checkout of this company. One batch then records it, only while sent, for the
-whole balance, once by its Stripe id; the customer is thanked. Another amount or a voided invoice is
-refused, audited and reported with the payment's id.
+(five minutes), a paid checkout of this company. One batch then records it once by its Stripe
+id; the customer is thanked. More than is due (the page was open while a payment was typed) is
+kept and shown to refund. A voided invoice is refused, audited and reported.
 
 ## The routes
 
@@ -130,7 +133,7 @@ refused, audited and reported with the payment's id.
 |---|---|---|
 | `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`, `by=next`) | `invoices.view` | `listed` (100) from `scanned` (500) rows (`from`/`to` move that window, a whole `customer` address skips it; `window.full` when words narrowed a full one), with places, counts, currency, sums, `money`, `weeks` |
 | `POST /invoices` | `invoices.make` at the place | Makes a draft |
-| `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote |
+| `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote; `quote=` one quote's, with what is paid and owed |
 | `GET /invoices/:id` | `invoices.view` at its place | One, and whether the reader makes invoices there |
 | `GET /money/owed`, `/received`, `/tax`, each with `/csv` | `invoices.view` | The money pages' figures (`src/ledger.ts`, indexes `0228`); `from`, `to` are days, this month when left out |
 | `GET /invoices/:id/pdf` | `invoices.view` at its place | A PDF (`paperPdf`): a draft made now, DRAFT across it; a sent invoice the copy kept at send, as sent |

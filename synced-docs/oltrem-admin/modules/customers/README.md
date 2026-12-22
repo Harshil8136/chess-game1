@@ -4,7 +4,7 @@ Customers: people outside the company who sign in at `/account` to see what is t
 them by address and name; a customer signs in with an emailed eight-digit code, no password, never
 through the staff door, or by "Continue with" a sign-in service the company uses (OpenID Connect).
 Staff see each last sign-in, switch a customer off, end their sign-ins and email them the link.
-Every step is audited.
+Every step is audited. A failed code gets one answer, so a stranger never learns who is a customer.
 
 The account page shows a section for each module that declares a customer part, read for the
 address the customer proved: forms (their messages and replies), files shared with them, quotes

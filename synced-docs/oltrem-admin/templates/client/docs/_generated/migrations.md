@@ -106,8 +106,14 @@ Each kit file's integrity hash is in `kit.json`.
 | `0248_crm_case_wake.sql` | `@oltrem/crm` |
 | `0249_crm_contact_other_email.sql` | `@oltrem/crm` |
 | `0250_bookings_things.sql` | `@oltrem/bookings` |
+| `0251_bookings_series.sql` | `@oltrem/bookings` |
+| `0252_expenses_kept.sql` | `@oltrem/expenses` |
+| `0253_expenses_client.sql` | `@oltrem/expenses` |
 | `0255_records_look.sql` | `@oltrem/records` |
 | `0256_users_morning.sql` | `@oltrem/users` |
+| `0257_records_added.sql` | `@oltrem/records` |
+| `0261_access_use.sql` | `@oltrem/core-config` |
+| `0264_crm_project_health.sql` | `@oltrem/crm` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -125,6 +131,14 @@ Each kit file's integrity hash is in `kit.json`.
 | `1037_email_review.sql` | `@oltrem/email` |
 | `1038_campaigns_topic.sql` | `@oltrem/campaigns` |
 | `1039_email_links.sql` | `@oltrem/email` |
+| `1040_campaigns_welcome.sql` | `@oltrem/campaigns` |
+| `1041_mail_share.sql` | `@oltrem/mail` |
+| `1042_mail_late.sql` | `@oltrem/mail` |
+| `1043_campaigns_list_part.sql` | `@oltrem/campaigns` |
+| `1044_mail_rule_automate.sql` | `@oltrem/mail` |
+| `1045_campaigns_rest.sql` | `@oltrem/campaigns` |
+| `1046_mail_moved.sql` | `@oltrem/mail` |
+| `1047_campaigns_design_subject.sql` | `@oltrem/campaigns` |
 
 | This client's migration |
 |---|

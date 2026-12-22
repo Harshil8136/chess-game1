@@ -16,7 +16,7 @@ sources: [modules/backup/src/backup.ts, errors.ts, migrations]
 |---|---|---|
 | `backup.account_id` | setting, system layer, vendor only, sensitive | the Cloudflare account the database lives in |
 | `backup.database_id` | setting, system layer, vendor only, sensitive | the client's one D1 database |
-| `backup.copy_database` | setting, system layer, owner | whether a run copies the database when it is not told; on |
+| `backup.copy_database` | setting, system layer, owner | whether a run copies the database, with the records archived from it, when it is not told; on |
 | `backup.copy_files` | setting, system layer, owner | whether a run copies the files when it is not told; off |
 | `backup.outside_store` | setting, system layer, owner | the storage connection a second copy of each database copy goes to; empty for none |
 | `KIT_OPS_TOKEN` | Worker secret | an account token with two permissions, Account, D1, Edit for the export and Account, Account Analytics, Read for Status's budgets: the only Cloudflare token inside the Worker; its recipe is `@oltrem/core-health`'s |
@@ -50,6 +50,7 @@ age -d -i oltrem-backup-key.txt copy.sql.age > copy.sql
 | `KIT-E-1606` | `NOTHING_CHOSEN` | 422 | a backup was asked for with neither the database nor the files ticked |
 | `KIT-E-1607` | `KEY_EXISTS` | 409 | the backup key was asked for once one is set: a second would leave the copies made so far unopenable with the new file |
 | `KIT-E-1608` | `KEY_VENDOR_ONLY` | 403 | someone other than a Vendor asked for the backup key |
+| `KIT-E-1611` | `COPY_GONE` | 404 | the night asked for has no copy any more: it was cleared, or the run failed |
 
 A public key that is not an `age1` recipient is `KIT-E-1307` (`@oltrem/core-crypto`).
 

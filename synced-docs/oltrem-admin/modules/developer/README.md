@@ -44,7 +44,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 
 | Path | Shows |
 |---|---|
-| `/developer` | Chips: Webhooks, API reference, API keys. The webhooks with state and last delivery, **Add a webhook**, how a receiver checks one |
+| `/developer` | Chips: Webhooks, API reference, API keys. A card a webhook: its events, last thirty deliveries, switch, and **Send again** for failed ones. **Webhook** takes an address, sends a test, then asks what it hears |
 | `/developer?show=reference` | A note leading to API keys, then each module folded: routes (method, path, summary, capability), hooks, jobs, checks, error codes |
 | `/developer/webhooks/:id` | State; the secret once; **Send a test**, **Switch off** or on, **Rotate secret**, **Resend missed events**, **Remove**; address, events, description; the newest `listed` (50) deliveries with **Try again**, above them a glance (`src/deliveries.ts`: share delivered, waiting, typical and slowest answer, the newest failure and what to do) |
 
@@ -55,6 +55,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | `GET /webhooks`, `GET /webhooks/:id` | `developer.read` | The webhooks (with `oldSecretUntil`); one with its deliveries, and for a manager `missed` (`{count, more, fromSeq}`, null while nothing can be missed) |
 | `POST /webhooks` (`url`, `events`, `description`, `format`), `PATCH /webhooks/:id` (those and `on`), `DELETE /webhooks/:id` | `developer.manage` | Add, change, remove |
 | `POST /webhooks/:id/rotate` (`overlapHours`), `/test`, `/replay` (`fromSeq`; `{queued, fromSeq}`), `POST /deliveries/:id/retry` | `developer.manage` | Rotate, test, resend, retry |
+| `GET /board`, `POST /webhooks/:id/resend` | `developer.read`, `developer.manage` | Each webhook with its last 30 deliveries; send again those that did not arrive, oldest first, 5 a press |
 | `GET /reference` | `developer.read` | The API as the modules declare it; `?schemas=all` or `?schemas=iam,files` adds route bodies as JSON Schema, once per isolate |
 
 Module parts: Reports' Services section (deliveries through and failed, share on the first try,

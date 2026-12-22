@@ -20,6 +20,7 @@ the portal both refuse the ways in, the network, firewalls, tunnels, systemd's o
 
 Removing from the portal keeps the token's hash, so the agent's next check-in is answered
 `uninstall` and it deletes itself; `uninstall` on the server posts `/hooks/server/leave` first.
+An agent already there runs again when a new line cannot join (not one kept by crontab).
 
 Terms: a server is connected, and acted on, only once a person with `server.admin` (never a key) has
 accepted the Server Access Terms in the portal and the installer got its own yes. The text and its
