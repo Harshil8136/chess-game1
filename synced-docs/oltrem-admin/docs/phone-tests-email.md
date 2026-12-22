@@ -66,3 +66,4 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P3141 | New quick reply | Asks who only |
 | P3142 | Compose, 2 letters in To | People suggested |
 | P3143 | Audience, computer | Buttons not over folders |
+| P3237 | Audience, computer | Sections stand apart; two-line rows have air |

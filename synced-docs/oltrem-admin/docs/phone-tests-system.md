@@ -58,25 +58,6 @@ From [record](../archive/records/2026-12-21-system-look-fixes.md):
 | P3103 | Settings | Tiles and section cells fill their rows; names and switch notes wrap |
 | P3104 | Settings, Features | Off is grey; "On now" and the ready sets wrap, none cut; descriptions read whole |
 | P3105 | System, Alerts | Open, Mine, Unassigned and Resolved all fit; times are local |
-### Look faults, visual run 1 (2026-12-21)
-
-From [record](../archive/records/2026-12-21-look-faults-run1-b.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3120 | Files on a computer | The search, pin, Ask AI and bell side by side, none over another |
-| P3121 | Files, an empty folder | One card: "Drop files or a folder here.", no box inside it |
-| P3122 | Phone: Files, the Quick access cards | A long address ends in an ellipsis with the date still shown |
-| P3123 | Integrations, Browse | The filter and All count the same; jobs are underlined tabs that fade at the edge |
-| P3124 | Browse, the Email group | "Sends the portal’s mail" once under the heading; cards say API or SMTP, no repeated tags |
-| P3125 | Browse in dark | Resend's mark shows; Sender and Sender (SMTP) read SE and SS |
-| P3126 | Phone: Integrations' tabs | Words only; Developer is whole |
-| P3127 | Phone: Home | A sum keeps CAD beside the figure; the setup step is one row with Start at its right |
-| P3128 | Home with things waiting | No "need you" pill and no repeat of what Needs you lists; the band says "Check …" and names the parts |
-| P3129 | Phone 360: a role's page | The JSON tab is whole; the figure says Owner only; group headings are plain |
-| P3130 | The same page, light and dark | The level segments and the picked one have clear edges |
-| P3131 | Phone: Appearance | The small preview shows whole lines only, nothing over the Readable badge |
-
 From [record](../archive/records/2026-12-21-look-faults-run2-b.md):
 
 | # | Open | You should see |
@@ -129,3 +110,6 @@ From [record](../archive/records/2026-12-22-visual-run-6.md):
 | P3234 | Roles, New role; Reports, Services; Status | Section names are not smaller than the text under them |
 | P3235 | Appearance, with no palette library | The palette's name, no greyed button |
 | P3236 | Settings, System, the report for an AI | "Workers" or "Workers Paid", not "free plan" |
+| P3670 | Settings, Client portals (your own portal, after a release run) | Every client on one line, the worst first with why; tap one for its checks and limits |
+| P3671 | Client portals, a client, Open its Status | That client's own Status page in a new tab |
+| P3672 | Client portals, Settings, switch off, then on | The page says it is off; back on, the list returns |

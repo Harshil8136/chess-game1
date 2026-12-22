@@ -26,11 +26,12 @@ Each runs in a client repository; exit `0` passes, `1` a problem, `3` no `oltrem
 
 Run by the client template's deploy workflow on `main` after its checks; no person types it.
 
-1. **A restore point:** each database's Time Travel bookmark (AI's own too), printed in the log. Restoring to it
-   waits for the owner's yes (`operate`).
+1. **A restore point:** each database's Time Travel bookmark (AI's own too), in the log. Restoring waits for the
+   owner's yes (`operate`).
 2. **The version now** (`versionNow`): the one carrying most traffic in `wrangler deployments
    status`.
-3. **The migrations**, as `migrations apply`. A failure stops the release.
+3. **The migrations**, as `migrations apply`. A failure stops the release. Then the version and
+   bookmarks are kept in oltrem_meta `release_points`.
 4. **The deploy.** A binding the account refuses and the portal can run without is taken out of
    the release's copy, deployed again once, and named in the log. When the portal's master key is
    in its account's Secrets Store (`<worker>_kek`, put there by `oltrem deploy`), the copy gets the
@@ -116,7 +117,7 @@ command against production.
 |---|---|---|
 | `check the setup` | Reads only: the version running, the five latest, the restore point now, waiting migrations, the required secrets, `/healthz` | none |
 | `apply waiting migrations` | As `migrations apply`, without a deploy | none |
-| `replace a Worker secret` | Sets one of `secrets.required` from the repository secret of the same name, on standard input; the owner adds that secret first and deletes it after | the name |
+| `replace a Worker secret` | Sets one of `secrets.required` (never `KEK`) from the repository secret of the same name, on standard input; the owner adds it first, deletes it after | the name |
 | `step back the code` | `wrangler rollback` to the version given or the one before | a version, or none |
 | `restore the database` | Time Travel to a bookmark or time (RFC 3339 or epoch seconds); prints the bookmark that undoes it | the point; `MAIL_DB:` or `AI_DB:` first for those |
 

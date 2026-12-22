@@ -52,7 +52,7 @@ minutes apart within 45 queries.
 
 | Hold | What it does |
 |---|---|
-| `pause` (Status's, `@oltrem/core-health`) | Asked once by a tick with a due job; while it gives a reason every due job but the `exempt` is `paused`, kept due. `PAUSE_EXEMPT`: System health's own, the jobs that make room (`*.prune` names each) and the releases. One that cannot be read is reported (`'pause'`) and jobs run |
+| `pause` (Status's, `@oltrem/core-health`) | Asked once by a tick with a due job; while it gives a reason every due job but the `exempt` is `paused`, kept due. `PAUSE_EXEMPT`: System health's own and the alerts' release; while only the main database's size is over, the jobs that make room (`*.prune` names each) and mail too. One that cannot be read is reported (`'pause'`) and jobs run |
 | `off` (Features, `@oltrem/core-config`) | A switched-off module's due jobs wait, listed in `switchedOff` and parked `PARK_SECONDS` (a day) ahead, so the ticks between read nothing; so does a job whose own id is off (an extra such as `audit.seal`). Switched back on, the Parts page's `wakeParts(env, ids)` makes their jobs due now; switched on another way, they run within the day |
 | A pause by hand | `setPaused(env, id, by, until?)` makes it `stopped`, kept due and passed by before the parts are asked; `until` ends it on the first tick past, listing it in `resumed` |
 

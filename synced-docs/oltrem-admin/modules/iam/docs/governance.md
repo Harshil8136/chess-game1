@@ -26,10 +26,10 @@ await governance.grant(env, actorOf(ctx), { subjectKind: 'principal', subjectId,
 `createGovernance` holds every write that changes who may do what: grants and their end, eligible
 grants and activations, roles, groups and members, scopes, overrides, requests, approvals and
 reviews. Each reads the actor's standing from their session's compiled map, writes the rows,
-refreshes affected sessions (`invalidate` for one person, `invalidateTenant` after a group, role or
-tree change) and writes an audit row, refusals included, with the policy hash. Rows name what they
-touched in words: `role`, `person`, `group`, the grant's `name` (`Clerk for ann@example.com`), and
-a role's changes with the permissions `added` and `removed`.
+refreshes affected sessions (`invalidate`, or `invalidateTenant` after a group, role or tree
+change) and writes an audit row, refusals too, with the policy hash. Rows name what they
+touched: `role`, `person`, `group`, the grant's `name` (`Clerk for ann@example.com`), and a
+role's changes with permissions `added` and `removed`.
 
 Every module audits through `recorded(options, actor, action, target, details, work, outcome?)`:
 it runs the work, then writes the row whatever happened. The work gets `note(facts)` for the
@@ -38,19 +38,19 @@ record's `name` and its `changes` (`changesOf`, from `@oltrem/core-audit`). A ro
 
 | Rule | What it means | Refused with |
 |---|---|---|
-| You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position; the Owner role is the Vendor's to edit and is never deleted. Refusals name the permission and the place in words. | `KIT-E-2007` |
-| Never for yourself | Nobody changes their own grants, overrides or groups, or a group they belong to; they request access. | `KIT-E-2008` |
-| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor (2026-12-15): allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), a second Owner's approval of the exact change when another Owner is in force (the Vendor and a lone Owner never wait), and every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on anyone else, someone above every role they hold. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
+| You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position, and by one who manages roles and outranks it wherever it is given; the Owner role is the Vendor's to edit and is never deleted. Refusals name permission and place. | `KIT-E-2007` |
+| Never for yourself | Nobody changes their own grants, overrides or groups; they request access. | `KIT-E-2008` |
+| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), another Owner's approval of the exact change when one is in force (the Vendor and a lone Owner never wait), every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on others, someone above all their roles. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
 | No role twice at one place | A role already held there the same way, in force. | `KIT-E-2010` |
-| Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0, the default, sets none. A given end is at most a year away; `expiresAt: null` means none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
+| Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0 (default) none. A given end is at most a year away; `expiresAt: null` is none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
 | A second person for Owners, if wanted | `iam.owner_second_person` (the Vendor's, off by default): when on, making or ending an Owner needs another holder's approval of the exact change (hashed) within the hour, spent once. Modules use the same approvals for their `secondPerson` capabilities (`requestApproval`, `decideApproval`, `useApproval`). The Vendor is never asked. | `KIT-E-2011`, `KIT-E-2012` |
-| The last Owner stays | The last Owner at the root is never ended, except by the Vendor before the handover. | `KIT-E-2009` |
-| Requests | A person asks for a role at a scope with a reason; it waits a week; whoever could grant it decides, and an approval grants in the decider's name. The requester may withdraw. | |
-| Reviews | `openReview` lists every grant under a scope, due in two weeks; each is marked keep or remove by someone above it; `closeReview` refuses while one is undecided and ends the removed. An Owner is never removed in a review. | `KIT-E-2013` |
-| Groups and scopes | A member joins only by the hand of someone who could make each of the group's grants. The tree is the Owners' (`iam.scopes.manage`): four levels, the root stays, anything with grants in its history is never deleted. | `KIT-E-2010` |
+| The last Owner stays | Only active people with an open-ended Owner grant at the root count, via groups too. The last is never ended (but by the Vendor before handover), its group never removed or emptied. | `KIT-E-2009` |
+| Requests | A person asks for a role at a scope with a reason; it waits a week; whoever could grant it decides, granting in their name. The requester may withdraw. | |
+| Reviews | `openReview` lists every grant under a scope, due in two weeks, each marked keep or remove by someone above it; `closeReview` refuses while one is undecided, then ends the removed. An Owner is never removed in a review. | `KIT-E-2013` |
+| Groups and scopes | A member joins or leaves, and a group is removed, only by the hand of someone who could make each of its grants. The tree is the Owners' (`iam.scopes.manage`): four levels, the root stays, nothing with grants in its past is deleted. | `KIT-E-2010` |
 
 `KIT-E-2010` ("That cannot be done") also covers an unknown role, scope or person, a date out of
-range, or a thing in use, its detail naming what to change. Before the company exists every write
+range, or a thing in use, its detail saying what to change. Before the company exists each write
 is refused: "The company is not made yet: name it first on the Home page."
 
 ## The Vendor and the handover
@@ -66,8 +66,7 @@ await handover.acceptInvitation(env, ctx.identity, token, ctx.requestId); // or 
 **The Vendor** exists before the company: tenant-less, every capability and floor, its address set
 at setup. It alone creates the company, one per portal (`KIT-E-2014`), with its root scope, the
 **Owner role** at position `0` (every capability but the Vendor's) and an invitation to the first
-Owner. It holds no role, group or override: its access is its kind, and the company decides how it
-may enter.
+Owner. It holds no role, group or override; the company decides how it may enter.
 
 **Several Vendors.** Any `vendor` account is a Vendor, each signing in and audited under its own
 address. More come from setup (`vendor`, in at first sign-in) or Vendor access (`addVendor`, `POST

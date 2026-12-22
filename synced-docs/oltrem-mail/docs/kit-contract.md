@@ -41,7 +41,7 @@ Each module's README owns the lists of its capabilities, settings, errors and ro
 
 ### How a client wires the add-on
 
-The kit's tool writes one file into a client that ticked Mail, and leaves it out otherwise:
+The kit's tool writes one file into a client that ticked Mail:
 
 ```ts
 // src/mail.ts, written by the kit's tool when Mail is ticked
@@ -53,14 +53,14 @@ email, which reads it on each message (so the order of building does not matter)
 
 ```ts
 let addon: MailAddon<Env> | undefined;
-const email = createEmail<Env>({ /* as today */ route: () => addon?.route, alerts /* optional: the kit's alerts module, for replies that bounce */ });
+const email = createEmail<Env>({ /* as today */ route: () => addon?.route, alerts /* optional: the kit's alerts */, writesLeft /* optional: D1 rows left today, for a CSV import */ });
 addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 // modules: [..., email.module, ...(addon ? [withPages(addon.module, mailPages)] : [])]
 ```
 
 | Dependency | What the client hands in |
 |---|---|
-| `bindings` | the client's one database |
+| `bindings` | `db`, email's database; `core`, the main one when they differ: the providers, the audit log and people are read there |
 | `on` | whether the `mail` part is on (ticked at setup and not switched off) |
 | `settings` | the portal's settings, read live; mail reads `mail.cloudflare_first` |
 | `binding` | `env.EMAIL`, the `send_email` binding the deploy adds with Mail |
@@ -74,7 +74,7 @@ addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 | `local` | optional: true only on the builder's computer (the kit hands `(env) => !env.ACCESS_AUD`, so a deployed portal is never local); a mailbox is then made without Email Routing, so mail tried there reaches the inbox; forwarding asks Cloudflare nothing (each domain is "on this computer", everyone an alias names counts as confirmed, nothing moves); and Send a test is offered on Forwarding and Mailboxes |
 
 The client's Worker hands every arriving message to the add-on, and refuses mail when there is
-none, so a client without Mail never keeps mail by accident:
+none:
 
 ```ts
 email: (message, env, ctx) =>
@@ -109,8 +109,7 @@ bucket.
 
 The reader script is served by the public hook `GET /hooks/mail/reader/<version>/<file>`. Its
 answer is kept for ever (`public, max-age=31536000, immutable`), since its address changes with any
-byte of it; the kit's HTTP layer sets `no-store` on a hook's answer unless it is such a GET file
-(checked 2026-11-20 against the kit's `packages/core-http/src/app.ts`).
+byte of it; the kit's HTTP layer sets `no-store` on any other hook's answer.
 
 The route taker the add-on hands back also writes a sending domain's missing records on
 Cloudflare (`records`, optional on `RouteTaker`), which email's provider card calls in the same
@@ -124,7 +123,7 @@ is placed by one tap; an `spfIncludes: ['spf.mailjet.com']` fingerprint would pl
 
 | Kind | Mail holds | A new one |
 |---|---|---|
-| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; mail's, email's and campaigns' from `1000` up to `1034` (each one's table lists what it makes: [mail](../modules/mail/docs/pages.md), [email](../modules/email/docs/tables-and-the-error-codes.md), [campaigns](../modules/campaigns/docs/routes.md)), `1023` to `1025` being the baselines (2026-12-11) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
+| Migrations | `0011`, `0020`, `0043` to `0050`, `0052` to `0054`, in the kit's one series; mail's, email's and campaigns' from `1000` up to `1038` (each one's table lists what it makes: [mail](../modules/mail/docs/pages.md), [email](../modules/email/docs/tables-and-the-error-codes.md), [campaigns](../modules/campaigns/docs/routes.md)), `1023` to `1025` being the baselines (2026-12-11) | mail's new migrations number from `1000` up; the kit keeps its own series below; a client's own start at `5000` |
 | Permission bit planes | `3` email, `13` campaigns, `30` mail | the kit's thread reserves the next free plane in the kit's architecture table first |
 | Error codes | the `1500`s email, the `2500`s campaigns, the `4000`s mail (`4001` to `4009` used) | the kit's thread reserves a block the same way |
 

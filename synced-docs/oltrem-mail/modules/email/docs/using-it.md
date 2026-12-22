@@ -44,16 +44,16 @@ Mount `email.module` beside IAM and providers; `@oltrem/core-http`'s queue handl
 
 ## Checking a list import first
 
-On a list's Add contacts page each way (file, paste, people you emailed) has **Check first**: it
+Each way on a list's Add contacts page has **Check first**: it
 posts the same words to `POST /lists/:id/import?preview=1`, which writes nothing and answers how
 many are new, already on the list, on the do-not-email list and skipped, with the first five rows
-(one extra read of the do-not-mail list). It also warns, without refusing, of shared inboxes such
+(one more read). It also warns, without refusing, of shared inboxes such
 as info@ (emailed, but few replies) and of people at a domain already found to have no mail server
-(they will bounce; a domain not yet looked up is not counted). **Add them** then posts the same words for real.
+(they will bounce). **Add them** posts them for real.
 
 ## Settings
 
-All on the system layer, an Owner's to change.
+System layer, an Owner's to change.
 
 | Name | Default | What it is |
 | --- | --- | --- |
@@ -65,12 +65,12 @@ All on the system layer, an Owner's to change.
 
 ## Templates
 
-A template is code: an id `<module>.<name>`, a summary, a data schema (checked before rendering,
+A template is code: an id `<module>.<name>`, a summary, a data schema (checked first,
 `KIT-E-1505` with each field), a subject, a text body, an optional HTML body and optional headers
 (a bulk message's `List-Unsubscribe`). The `html` tag escapes every value that is not itself
 `html`, so typed text never becomes markup.
 
-Each message goes to the provider tagged with its template (`bookings-confirmed`). All but bulk
+Each message is tagged with its template (`bookings-confirmed`). All but bulk
 mail goes with `tracking: false`; providers that can (Postmark, SendGrid, Mailgun, Mailjet) are
 asked not to track opens and clicks, which Gmail reads as marketing. Bulk mail is tagged with the
 campaign's name and marked bulk. The module's own template is `email.canary`.
@@ -79,17 +79,17 @@ campaign's name and marked bulk. The module's own template is `email.canary`.
 
 | Step | What happens |
 | --- | --- |
-| `send` | Renders, checks the message (addresses, header lines, 1 to 50 in To, 50 in all with `cc` and `bcc`, none twice) and queues it through the outbox under its message key, so a key asked twice is queued once |
+| `send` | Renders, checks it (addresses, header lines, 1 to 50 in To, 50 in all with `cc` and `bcc`, none twice) and queues it through the outbox under its message key, so a key asked twice is queued once |
 | A reply | `thread: { inReplyTo, references }` sets `In-Reply-To` and `References`; each id one `<...>` on one line (`KIT-E-0422`), the newest 20 kept (`THREAD_IDS`) |
-| History | Every message's row is kept (no text): it lists late spam reports and unsubscribes, stops a second send under a key, and is Sent's delivery line. `email.outbox` removes finished outbox rows after 7 days (`OUTBOX_DONE_DAYS`), 2,000 a run (`OUTBOX_PRUNE_RUN`) |
-| No route ready | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider is ready. A provider that went away after queuing does the same |
+| History | Every message's row is kept (no text): for late spam reports and unsubscribes, stops a second send under a key, and is Sent's delivery line. `email.outbox` removes finished outbox rows after 7 days (`OUTBOX_DONE_DAYS`), 2,000 a run (`OUTBOX_PRUNE_RUN`) |
+| No route ready | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider is ready. A provider that went away after queuing does the same; a wait for an allowance also ends when a provider is added or changed |
 | Replays | The same job replays 10 outbox rows a run (`REPLAY_ROWS`): released rows, rows the queue refused (again after 1, 5, 30 and 120 minutes) and unconfirmed rows. Five refusals or eight unconfirmed sends (about two days) make a row `dead`, reported |
 | The lease | `deliver` takes one row per key (new, waiting, retrying, or a lapsed two-minute lease); `sent` or `failed` is acknowledged without a send; one held by another delivery is `KIT-E-1502` and comes back |
-| Route order | An add-on's route first (Mail's Cloudflare route), then the active instance, then failovers by order. For everyday mail, an instance at its last tenth of an allowance (`src/usage.ts`, no call made) moves behind the others, and one whose provider always tracks (`alwaysTracks`) behind one that can send untracked. Bulk keeps the order. The route that took it is kept (`instance_id`, or `cloudflare`) |
+| Route order | An add-on's route (Mail's Cloudflare route), then the active instance, then failovers by order. For everyday mail, an instance at its last tenth of an allowance (`src/usage.ts`, no call made) moves behind the others, and one whose provider always tracks (`alwaysTracks`) behind one that can send untracked. Bulk keeps the order. The route that took it is kept (`instance_id`, or `cloudflare`) |
 | Each answer | Sorted in `src/routes.ts`: the message is wrong or the receiver refused (fails now); the route may not carry it, is not set up, is too fast or out of allowance (next route); or no clear answer (a timeout, a broken connection, 500, 502, 504) |
-| No clear answer | It may have been sent: the row is pinned (`pinned_route`) and never sent elsewhere (M-1). A keyed route (`keyed`, or `repeatable`) is retried there only, up to 6 tries (`PINNED_TRIES`); any other (Brevo, Cloudflare) fails at once as **May have been sent**, naming the route. A 503 means not taken, so it fails over. The route is written before the call |
-| Taken | Written outside the route's own `try`, three tries, so a database failure never reads as the route failing; a last failure is reported with the key |
-| Refused | The next route tries; all refusing for now is `retrying` (`KIT-E-1504`, back to the queue), ending after 30 deliveries (`MAX_TRIES`, about 17 hours). All refusing the account (401, 403) or the message (4xx) fails at once |
+| No clear answer | It may have been sent: the row is pinned (`pinned_route`) and never sent elsewhere (M-1). A keyed route (`keyed`, or `repeatable`) is retried there only, up to 6 tries (`PINNED_TRIES`); any other (Brevo, Cloudflare) fails at once as **May have been sent**, naming the route. A 503 fails over. The route is written before the call |
+| Taken | Written outside the route's `try`, three tries, so a database failure never reads as a route failure; the last is reported |
+| Refused | The next route tries; all refusing for now is `retrying` (`KIT-E-1504`, back to the queue), ending after 30 (`MAX_TRIES`). All refusing the account (401, 403) or the message (4xx) fails at once. A used-up allowance with a known reset waits for it, spending no try |
 | Never sendable | An unknown template, stale data, an address refused as such: `failed`, acknowledged |
 
 The subject and body are never stored; the row keeps the addresses. An address on the do-not-mail
@@ -110,7 +110,7 @@ Sent; the inbox replies through it.
 ## Before sending: pictures without a description
 
 Write and the design check name, like dead links, a picture with no description (`alt`), which
-shows nothing where a mail app blocks pictures. A 1-pixel picture is not counted; nothing stops the send.
+shows nothing where pictures are blocked. A 1-pixel picture is not counted; the send goes.
 
 ## What it costs the database (phase 3, 2026-12-20)
 

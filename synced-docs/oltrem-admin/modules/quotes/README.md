@@ -91,7 +91,7 @@ With the AI add-on built (feature `quotes`, writer slot) **New quote** shows a s
 
 Customers are almost never signed in, so the email carries `Download the PDF: <origin>/hooks/quotes/pdf/<id>.<secret>`. The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`, `link_until`, `0160`) are kept, and the secret is never logged or audited. The public GET streams the PDF as it was sent (the copy kept at `quotes/pdf/...`), compared in constant time, and answers a bare 404 for a wrong token, an ended link or a withdrawn quote. It ends 30 days after the quote's last day; a resend makes a new link and the old one stops. Reminders and follow-ups carry no link. The pipeline rate-limits and logs every call to `/hooks`; answers are `no-store`, `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, as an attachment.
 
-The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows, presets, live totals and a preview (600 ms after typing). Pasted sheet rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept a week (past Save, until saved) and offered back.
+The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows, presets, live totals and a preview (600 ms after typing). Pasted sheet rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept a week (past Save, until saved) and offered back, saying if the record changed since.
 
 ## The routes
 

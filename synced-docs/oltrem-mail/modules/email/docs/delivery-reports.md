@@ -75,7 +75,7 @@ never mailed with "left this list" (`LEFT_WORD`), and an import does not bring t
 
 | Check | Warn | Fail |
 | --- | --- | --- |
-| `email.sending` | a message of the last day waits for a provider | one waits for a retry after every provider refused it |
+| `email.sending` | a message waits for a provider, failed in the last day, or stopped mid-send | one waits for a retry after every provider refused it |
 | `email.quota` (hourly) | an instance at its last tenth (or, if only "left" is known, none) | a provider says none left |
 | `email.domains` | a passing domain now fails, one added over a day ago never passed, or replies to a sender address bounce | |
 | `email.kinds` | a kind's pick was removed or is bulk-only | |
@@ -86,7 +86,7 @@ Two failures in a row open a problem (`@oltrem/core-health`). Sending never wait
 ## Personal data
 
 After the keep period (`email.keep_months`, 13) `email.anonymise` (hourly while more wait, or
-monthly; 500 a run) replaces the addresses in a finished message's `recipients`, `last_error` and
+monthly; 500 rows read a run, from the `email.anonymise_mark` setting on) replaces the addresses in a finished message's `recipients`, `last_error` and
 `reason` with `hmac:<32 hex>`, an HMAC-SHA-256 of the lower-case address under the key the client
 already gives the providers (`hashKey` option, no new secret). Without that key it keeps every
 address. A message not mailed for the do-not-mail list says how many people and why, never who, and

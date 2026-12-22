@@ -55,15 +55,15 @@ audited.
 
 | Action | What it does | Audited |
 |---|---|---|
-| Deactivate, reactivate | Off ends its sessions (`KIT-E-2005` next request) and keeps grants, groups and history | `users.deactivate`, `users.reactivate` |
+| Deactivate, reactivate | Off ends its sessions (`KIT-E-2005` next request) and the API keys they look after (`apiKeys`, said first); keeps grants, groups, history | `users.deactivate`, `users.reactivate` |
 | Block | With `until` (up to `BLOCK_MAX_DAYS`, 366) writes `iam_principals.blocked_until` and ends every session (the door says `KIT-E-2017` and the time); without a time, switches the account off | `users.block` |
 | Unblock | Lifts either kind (`KIT-E-2101` when none); ended sign-ins stay ended | `users.unblock` |
 | Sessions | See another's remembered sign-ins (`moved`: where else it was used), end one, or all ("Sign out everywhere"); never your own here; an Owner or the Vendor ends anyone's | `users.session-end`, `users.sign-out` |
 | A session's end time | `endsAt` up to `SESSION_END_MAX_DAYS` (30), `null` clears | `users.session-change` |
 | Profile | Another's name or locale | `users.profile` |
 
-Ending every session writes `signed_out_at` and moves the policy version before stored sessions go,
-so one that outlives the removal is refused within one recheck; a failed removal goes to `report`.
+Ending every session is written and moves the policy version before stored sessions go, so one that
+outlives it is refused within one recheck; a failed removal goes to `report`.
 
 ## Sign-ins and downloads
 
@@ -71,13 +71,12 @@ For `users.manage` at the company:
 
 | Route | What it answers |
 |---|---|
-| `GET /signed-in` | Sign-ins of the last 24 hours by person, from the audit log's `iam.sign-in` rows (one batch, `SIGNED_IN_ROWS` 500 and `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then the refused sign-ins with their reason (no account, deactivated, blocked, sign-in ended). No session record is read, so a browser still open from yesterday is not listed; `probe=1` answers `{ may: true }` for the screens' tab |
-| `POST /sign-out-everyone` | An Owner or the Vendor (else `KIT-E-2104`): `signed_out_at` on every other active person and one policy version move, so all are refused within five minutes; the Vendor and service accounts untouched; audited `users.sign-out-everyone` |
-| `GET /sign-ins` | Every sign-in the audit log holds (90 days), `SIGN_INS_PAGE` (50) a page by `before`, narrowed by `outcome` and `q` |
+| `GET /signed-in` | The last 24 hours' sign-ins by person, from the audit log (`SIGNED_IN_ROWS` 500, `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `signedOutAt`, then the refused ones with their reason. No session record is read: a browser open since yesterday is not listed; `probe=1` answers `{ may: true }` for the screens' tab |
+| `POST /sign-out-everyone` | An Owner or the Vendor (else `KIT-E-2104`): `signed_out_at` on every other active person and one policy version move: all refused within five minutes, not the Vendor or service accounts; audited |
+| `GET /sign-ins` | The audit log's sign-ins (90 days), `SIGN_INS_PAGE` (50) a page by `before`; `outcome`, `q` |
 | `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and of 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, cells through `csvCell`; audited `users.export`, `users.export-sign-ins` |
 
-The downloads take personal data out; nothing new is kept, the audit row names who took one, and
-the holder is responsible for the file.
+The downloads take personal data out: the audit row names who took one, who then answers for the file.
 
 ## Notifications
 

@@ -53,7 +53,7 @@ calendar app (`calendar:google-calendar`, `calendar:apple-calendar`, `calendar:o
 `calendar`); a new one replaces only that app's.
 
 A link closes for good when its person deletes it, when an Owner signs out, blocks or switches off
-the person (`iam_principals.signed_out_at` at or after it was made; old links stay closed), or
+the person (`iam_principals.signed_out_at` since it was made; a sign out everywhere is not one), or
 after `idleDays` unread; it is deleted at the next try. During a block, or for a list the person
 may no longer see, it opens nothing.
 

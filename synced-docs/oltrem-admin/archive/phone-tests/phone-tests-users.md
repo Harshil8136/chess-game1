@@ -407,3 +407,23 @@ From [record](../records/2026-12-10-own-allow-deny-on-areas.md):
 | P2560 | Review, Download CSV | A row a role |
 | P2561 | Users, past 100 people | 1–100 of N; Next |
 | P2562 | Roles, a role with a section off | Sections off: name |
+
+### API keys redesign, round 14, 19 December (moved 22 December)
+
+From [record](../records/2026-12-19-api-keys-round-14.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2436 | API keys, computer then phone | Status chips with counts; each key: app mark, status, what it reaches, calls, ends, grade |
+| P2437 | Tick two keys | A bar: Pause, Resume, Set end day |
+| P2438 | New key: Your own program, Next | Three steps; only the role's sections; "So far" card fills |
+| P2439 | Create key | The key once, Copy, a cURL call; never shown again |
+| P2440 | A key's Overview | What it can do, use today, health, last 24 hours |
+| P2441 | Access: set one section to View | Saved; In plain words changes |
+| P2442 | Safety: Strict, then a limit | Says Strict; limit opens centred, outside cancels |
+| P2443 | Requests, then 7 days | Calls, refusals and slow calls; Live; a row opens its detail |
+| P2444 | History | Visits by day; settings changes named |
+| P2445 | Rotate, 1 day | New key once; the old works a day; "End it now" |
+| P2446 | Report a leak | New secret, key paused, AI sign-ins end |
+| P2447 | Setup tab | Steps for its app, the key masked |
+| P3018 | Users and access, Roles, at 390 | "Create role" presses easily, its look unchanged |

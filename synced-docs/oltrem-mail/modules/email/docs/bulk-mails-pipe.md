@@ -17,11 +17,11 @@ queue message per email would spend the free plan's 10,000 queue operations a da
 
 | Part | What it does |
 | --- | --- |
-| `bulk.route(env, tenantId, senderId, { files? })` | The instance the sender's domain was set up through while active or a failover, else the active one; never switched mid-send. Answers `batch` (100 for Resend, else 1), `repeatable`, `left` (`{ left, window, resets }` or null) and `files` (bytes a message may carry; it makes the batch 1). A removed, everyday-only or not-passing sender is the reason it cannot |
+| `bulk.route(env, tenantId, senderId, { files? })` | The instance the sender's domain was set up through while active or a failover, else the active one; never switched. Answers `batch` (100 for Resend, else 1), `repeatable`, `left` (`{ left, window, resets }` or null) and `files` (bytes a message may carry; it makes the batch 1). A removed, everyday or failing sender is why not |
 | `bulk.send(env, { tenantId, senderId, template, items, key, tag?, files? })` | One slice: one batch call under `key`, or one call each, `PARALLEL` (6) at a time. The do-not-mail list and `lists.unreachable` are read at the send (skipped as `no mail reaches it (...)`). Every result is kept in `email_messages` in one statement. Items with `attachments` go one per call |
 | `emailed(env, session, limit)` | The addresses the person wrote to from Write lately, for a campaign's **From your email** |
 | `files` | A campaign's files, in Write's tables with owner `campaign`: `on`, `add` (`person` `*`, an address, or empty for the list's file column; `CAMPAIGN_FILES_MAX` 1,000 and `CAMPAIGN_FILES_BYTES` 1 GB), `list`, `remove`, `removeAll`, `links` (a day-long link per file a run sends). `email.files` never removes them |
-| Each person's outcome | `sent` (provider id; a key already sent is not mailed again); `refused` for good; `skipped` (do-not-mail, or `chose other topics`; a key failed or queued); `repeat`, no answer from a keyed provider: resent under its key; `unclear`, no answer from an unkeyed one: never resent alone; `again`, nothing sent (a 503): a later run. Sorted by `providerFailure` |
+| Each person's outcome | `sent` (provider id; a key already sent is not mailed again); `refused` for good; `skipped` (do-not-mail, or `chose other topics`; a key failed or queued); `repeat`, no answer from a keyed provider: resent under its key, by that provider only; `unclear`, unkeyed or another provider: never resent alone; `again`, nothing sent (a 503): a later run. Sorted by `providerFailure` |
 | The run stops | On slow down, allowance used up, a refused key, account or domain, or a failure: the rest `again`, `stop` saying why and the seconds to wait |
 
 ## Allowance

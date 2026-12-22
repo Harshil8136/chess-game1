@@ -122,7 +122,7 @@ planned; GitHub, the vendor's GitHub account; one classic personal access token 
 - Used by: a developer machine, or an AI tool's cloud environment, that installs the kit packages outside GitHub Actions
 - Stored in: that machine's npm configuration, or that environment's own secret store; never a repository or a workflow
 - Rotation: make a new classic token with the one scope, replace it on the machine, delete the old one
-- Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading. The doctor warns 30 days before expiry.
+- Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading.
 
 ## GITHUB_TOKEN
 
@@ -250,7 +250,7 @@ planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Clou
 
 - May do: none: the portals the relay may return to; per Access team, oidc:<team>:<sha256 of its secret> and note:<team>:<host> for its notes
 - Used by: as DISCORD_CLIENT_ID
-- Stored in: a relay Worker secret, set by the fleet
+- Stored in: a relay Worker secret, set by the fleet (past 4.8 KB also RELAY_PORTALS_2, _3)
 - Rotation: the fleet sets it again; no other step
 - Why: The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
 

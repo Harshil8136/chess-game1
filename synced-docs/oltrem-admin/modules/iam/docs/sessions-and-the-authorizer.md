@@ -45,13 +45,14 @@ policy version.
 
 **Devices.** A device is one Access sign-in, keyed by its `iat`. Its first request adds it (one
 write; the 10 latest kept, `DEVICE_LIMIT`). `revokeDevice` ends one (`KIT-E-2006` until a new
-sign-in), `revokeAll` ends all in one write, `setDeviceEnd` sets an end up to 30 days. A record
-holding an ended sign-in is kept until a day after it began.
+sign-in), `revokeAll` ends all (`sessions_ended_at`, stored record or not), `setDeviceEnd` sets an end (30
+days at most). An ended sign-in's record is kept a day. A record KV had no writes left for stays
+in memory (`session-memory.ts`).
 
 **Blocks.** An account with `blocked_until` ahead or `is_active = 0` is `KIT-E-2017` with the time.
 A block or switch off writes `signed_out_at`, moves the policy version and removes the record; the
-next compile keeps it as `notBefore`, so earlier sign-ins stay ended while one made during a block
-works once it is over. A recompile refuses an account blocked since, so a stale record lasts one
+next compile keeps it as `notBefore`: earlier sign-ins stay ended, one made during a block works
+after it. A recompile refuses an account blocked since, so a stale record lasts one
 recheck at most.
 
 **Recorded and compared**, after the answer (`waitUntil`), once per new device: one D1 batch writes

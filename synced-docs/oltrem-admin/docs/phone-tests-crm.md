@@ -57,3 +57,6 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P3132 | Invoice part 1 of a quote with an exempt line | A "tax exempt" line; that part again refused |
 | P3143 | A project: add a stage and a milestone | A bar and a diamond on the plan; Mark done turns them green |
 | P3143 | A project: add a stage and a milestone | A bar and a diamond on the plan; Mark done: green |
+| P3210 | Send two invoice drafts, newer first | Each takes the next number as sent |
+| P3211 | Record part of an invoice, then the rest; Undo one | Balance due falls, then Paid; Undo asks why, owed again |
+| P3158 | A contact on a phone | Its buttons fit one line; AI is one line of two buttons, no card |

@@ -33,7 +33,7 @@ with the start it must have.
 | Cloudflare | `offline_access user:read account:read account-analytics.read account-settings.read analytics.read zone.read`, PKCE, `resource=https://mcp.cloudflare.com/mcp`, client id `https://<relay>/client/cloudflare`, its MCP server (no app registered, nothing made public) | Access token, refresh token, lifetime and the client id; the portal asks through the MCP server and renews itself |
 | Resend | `full_access` (the portal adds the domain and registers delivery reports, not only sends), PKCE, client id `https://<relay>/client/resend` | Access token (15 minutes), refresh token (replaced on use), lifetime and the client id; self-renewing |
 
-A new service is one entry with its secrets (rows in `config/tokens.registry.json`), or none for one that reads a client document.
+A new service is one entry with its secrets (token registry rows), or none with a client document.
 
 On the way back, only `error=access_denied` is the person saying no (`e=refused`, "You
 cancelled"). Any other `error`, or no code, is the service refusing the request: `e=failed`, and the
@@ -48,16 +48,16 @@ relay logs the error and up to 200 characters of `error_description`, never the 
 | The sheet (Google) | The portal seals the link's address and title to the relay's key in the state; the relay writes only `=IMPORTDATA("<portal>/hooks/connect/sheet/<32 letters>.csv")` into the new sheet and seals back only its `https://docs.google.com/` address. A state without it is refused before sign-in: no Google token reaches a portal |
 | The project (Supabase) | Lists the account's projects (`GET /v1/projects`); reads a sealed `{project}` only when it is one of them, else the only one, else sends the list; the key is the first `secret` from `GET /v1/projects/<ref>/api-keys?reveal=true`; none sends address and name alone. Three calls |
 
-Who renews is not checked: a refresh token issued to the Vendor's app renews here for anyone
-holding it. Portals keep theirs sealed; a signature from each portal would close the rest (not built).
+Who renews is unchecked: a refresh token issued to the Vendor's app renews here for anyone
+holding it. Portals keep theirs sealed; a signature per portal would close the rest (not built).
 
 ## Its secrets
 
-Fourteen Worker secrets (two past the cap, approved), required in `wrangler.jsonc`, by name only (rows in the token registry):
+Fourteen Worker secrets (two past the cap, approved), required in `wrangler.jsonc`, by name (token registry rows):
 
 | Secret | Holds |
 |---|---|
-| `RELAY_PORTALS` | The portal addresses it may return to, separated by spaces or commas |
+| `RELAY_PORTALS` | The portal addresses it may return to, spaces or commas between; past 4.8 KB also `RELAY_PORTALS_2`, `_3` |
 | `RELAY_SEAL_KEY` | Its own key pair, from `scripts/seal-key.mjs` |
 | `RELAY_SIGNIN_KEY` | The P-256 key that signs Sign in with Google's id_tokens (made in Cloudflare's API) |
 | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Each app's |
@@ -67,7 +67,7 @@ A service with empty secrets, no seal key, or one this relay does not know (a ne
 answers "not set up" to a listed portal, which offers the other way; otherwise "No such service."
 and no redirect.
 
-`/ready` names the apps it can sign in to; a portal offers those alone.
+`/ready` names the apps it can sign in to (a portal offers only those) and its list pieces (the fleet splits only then).
 
 ## Sign in with Google or GitHub for portal staff
 
@@ -102,7 +102,7 @@ A trip under way then fails; the person presses again.
    deploy asks for every secret not set yet: the portals' addresses, then each app's client ID and
    secret (typed unseen; Enter skips a service, which then answers "not set up"). It makes the
    seal key, hands them all to wrangler in a file deleted straight after, and deploys. Later
-   deploys ask only for a new secret; a skipped one is set with
+   deploys are the fleet's (docs/reference/fleet.md, step 8); a skipped secret is set with
    `pnpm --filter @oltrem/relay exec wrangler secret put <NAME>` or in the dashboard.
 2. **Slack.** At api.slack.com/apps press Create New App, From scratch, name it, pick any
    workspace. In OAuth & Permissions add the redirect URL `https://<relay>/back/slack` and the bot
@@ -130,9 +130,8 @@ A trip under way then fails; the person presses again.
    `schema.bases:read`. Do not generate a client secret: the portals renew with the id alone, and a
    secret added later would stop every portal's renewals. Copy its Client ID into `AIRTABLE_CLIENT_ID`.
 7. **PostHog and Resend.** Nothing to do: the relay serves their own client documents.
-8. **Each portal.** Nothing to do when portals update through the fleet: each run gives every
-   portal with its own address the relay's address and keeps `RELAY_PORTALS` to their list
-   (docs/reference/fleet.md, step 6). A portal outside the fleet: add its address to
+8. **Each portal.** Nothing to do with the fleet: each run gives every portal with its own
+   address the relay's address and keeps `RELAY_PORTALS` to their list (fleet.md, step 8). A portal outside the fleet: add its address to
    `RELAY_PORTALS`, and as the Vendor set Settings, System, "Sign-in service for Slack, Discord,
    Google, Supabase, Airtable and PostHog" to `https://<relay>`; the one-step buttons then show.
 

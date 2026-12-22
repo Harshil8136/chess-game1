@@ -14,9 +14,9 @@ sources: [modules/campaigns/src/campaigns.ts, pages.tsx, module.ts]
 
 The run follows Status's `health.cloudflare_plan`. Free: at most `RUN_MAX.free` (50) messages and
 the plan's outside calls less `CALLS_KEPT` (10), stopping before the day's database writes run out
-(`WRITES_PER_EMAIL`, about ten rows a message, measured with the operations token). Workers Paid: up to 1,000 messages, and writes past the allowance are billed, not refused.
-`GET /room` and **Room today** show the messages left under the daily limit, the writes and the
-messages they allow, the run size and the queue's backlog. A run never hands a provider more than
+(`WRITES_PER_EMAIL`, ~10 rows each; unmeasured, `UNMEASURED_RUN` 10 a run; a list past them is refused). Workers Paid: up to 1,000 messages, and writes past the allowance are billed, not refused.
+**Room today** (`GET /room`) shows the daily limit's rest, the writes and
+messages they allow, run size and queue backlog. A run never hands a provider more than
 its `left`; at none, the campaign waits until the time given, else tomorrow.
 
 ## Leaving the list

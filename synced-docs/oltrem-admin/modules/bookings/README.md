@@ -26,7 +26,7 @@ Limits are `LIMITS` in `src/bookings.ts`.
 | Part | What it is |
 |---|---|
 | What | A resource: `name` (100), `notes` (1,000) |
-| When | A day and time on the company's clock, 15 minutes to `minutes` (1,440) in steps of 15 (the pages offer `LENGTHS`, 30 minutes to 8 hours), up to `ahead` (365) days. A skipped time lands an hour later, a repeated one takes the first |
+| When | A time on the company's clock, 15 minutes to `minutes` (1,440) in steps of 15 (pages offer `LENGTHS`), up to `ahead` (365) days. A skipped time lands an hour later, a repeated one takes the first |
 | What for, who | `title` (120); the booker, seen by anyone who may book there |
 
 A booking is written only when no other of the resource covers its time, in the same statement
@@ -41,11 +41,11 @@ A public resource's link needs no sign-in: plain HTML, no script or cookie, neve
 | Hook | What it does |
 |---|---|
 | `GET /:key` | Open times by day (14 days with any), company clock; `?at=` a time's form, `?from=` later |
-| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`) |
+| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`) |
 | `GET`, `POST /cancel/:id/:token` | Asks, then cancels once before it begins; token kept as SHA-256, compared in constant time; any wrong link 404 (`3107`) |
 
 A page not ready is a 404 (`3104`): off, unknown key, removed, no hours or title, no active host.
-`openTimes` cuts each weekday's window into times, minus notice, past and overlaps.
+`openTimes` cuts each weekday's window into times, minus notice, past and overlaps (read from a day back: a booking lasts a day at most).
 
 Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_minutes` (15 to 120),
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
@@ -56,14 +56,14 @@ After a booking (out of the wait, failures reported): `send` mails guest (cancel
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
 Google busy times; a staff cancel mails the guest.
 
-**Home figures (round 17 v2).** `home:` is `booked` (today's bookings in the company's zone, note "N this month") and `today` (a Today list of the person's own bookings by time); own bookings only without Others.
+**Home figures.** `home:` is `booked` (today's bookings in the company's zone, "N this month") and `today` (the person's own bookings by time); own only without Others.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
 | `/bookings` | **Add a room or item** (a dialog); the week's count and the next booking; own bookings to come, or **Today** at the places you manage (`?today=1`); resources by place; the clock as "Toronto time" |
-| `/bookings/:id` | The week's days and **Another day** (365 ahead) on one row; the day as a time line, a free hour opens **Book it**; **Remove it** under More; a booking's x cancels it; **Public booking page** for managers. A refusal redraws the same day |
+| `/bookings/:id` | The week's days and **Another day** on one row; the day as a time line, a free hour opens **Book it**; **Remove it** under More; a booking's x cancels it; **Public booking page** for managers. A refusal redraws the day |
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -87,4 +87,4 @@ Not built: weekly repeats; a yes before a booking; a week view across resources;
 
 ## Tests
 
-`test/bookings.test.ts` (Mexico City clock), `test/public.test.ts` (open times, booking, limits, cancel tokens, every refusal), `test/pages.test.ts` and the template's screens test (add, book, refused, cancel, remove).
+`test/bookings.test.ts` (Mexico City clock), `test/public.test.ts` (open times, booking, limits, cancel tokens, every refusal), `test/pages.test.ts` and the template's screens test.

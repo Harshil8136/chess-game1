@@ -19,7 +19,7 @@ import { withPages } from '@oltrem/core-module';
 
 const customers = createCustomers<Env>({
   bindings: (env) => ({ db: env.DB }),
-  // The code and the link are plain messages; the client template sends them through email.
+  // Codes and links go out as plain email.
   send: async (env, message) => {
     await email.send(env, {
       tenantId: message.tenantId,
@@ -29,10 +29,9 @@ const customers = createCustomers<Env>({
       messageKey: message.key,
     });
   },
-  // Seals each sign-in service's client secret; without it, no service can be connected.
+  // Seals the sign-in services' secrets.
   kek: (env) => env.KEK,
-  // The portal's modules, made after this one: each that declares `customer` adds its section
-  // to the account page.
+  // Each module that declares `customer` adds a section to the account page.
   modules: () => modules,
 });
 const modules = [iam.module, /* ... */ withPages(customers.module, customersPages)];
@@ -53,9 +52,8 @@ createApp<Env>({
 });
 ```
 
-`createCustomers` returns the `store`, the `services`, the module and `door`, on the IAM module and
-the audit log. It adds four tables and no binding, variable or setting, reusing the providers' KEK.
-
+`createCustomers` returns the `store`, `services`, module and `door`, on IAM and the audit log:
+four tables, no binding, variable or setting; the providers' KEK.
 
 ## The door and Cloudflare Access
 
@@ -68,8 +66,8 @@ Access sign-in. The pipeline hands `/account` to the door before reading any Acc
   path still needs Access, so a customer's cookie opens no staff page;
 - its forms need the portal's own `Origin` or `Sec-Fetch-Site: same-origin`; answers are
   `no-store`;
-- a form body is read only to 4 KB (`FORM_MAX`); a path that is not valid percent-encoding leads
-  back to the account or the sign-in, never an error.
+- with a bot check connected, the sign-in shows Turnstile; no pass, no write;
+- a form body is read only to 4 KB (`FORM_MAX`); a badly encoded path leads back to the account.
 
 ## Signing in
 
@@ -84,19 +82,19 @@ sequenceDiagram
   D->>DB: store the code's hash, ten minutes
   D->>E: the code, only to a customer's address
   D-->>C: 303 to /account/code (the same for any address)
-  C->>D: POST /account/code (six digits)
+  C->>D: POST /account/code (8 digits)
   D->>DB: right, unused, in time? mark used; a new sign-in
   D-->>C: 303 to /account with the sign-in cookie
 ```
 
 | Rule (`LIMITS`) | Why |
 |---|---|
-| The same answer and code page for any address | Nobody learns who is a customer |
-| Only addresses staff added, and on, get a code | The company decides who its customers are |
-| Six digits drawn evenly, kept as the SHA-256 of its row id and itself | A database copy shows no code |
-| `codeMinutes` (10), once; a new code ends the last; `tries` (5) wrong end it (`customers.code-burned`) | One in a million a try, five tries a code |
-| `perAddress` (5) codes an hour; `perNetwork` (30) requests an hour by the network's hash | No flooded mailbox, no address sweeping |
-| 32 random bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30), kept as its SHA-256, marked used at most hourly | HTTPS only, unreadable by scripts, a copy opens nothing |
+| The same answer for any address | Nobody learns who is a customer |
+| Only addresses staff added, and on, get a code | The company decides its customers |
+| Eight digits drawn evenly, kept as the SHA-256 of its row id and itself | A database copy shows no code |
+| `codeMinutes` (10), once; a right one ends all; `tries` (5) wrong end it (`customers.code-burned`); `wrongANetwork` (20) an hour | No guessing |
+| `perAddress` (6) codes an hour, 4 by one network; `perNetwork` (30) an hour by the network's hash (IPv6 by /64); `perMinute` (10) rows for no-code requests, in memory | No flooded mailbox, no sweeping, no lock-out |
+| 32 bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30), kept as its SHA-256, marked used at most hourly | No script reads it, a copy opens nothing |
 | Ends after 30 days, on sign out, sign out of other devices, switched off, or staff ending sign-ins | A lost phone is closed from either side |
 
 Each sign-in is audited `customers.sign-in` by `customers.door`.
@@ -126,7 +124,7 @@ sequenceDiagram
 
 | Rule (`SERVICE_LIMITS`) | Why |
 |---|---|
-| Connecting reads `<issuer>/.well-known/openid-configuration` (kept `discoveryMinutes`, 60); its issuer must be the one typed, its addresses HTTPS | A typo or look-alike is refused first |
+| Connecting reads `<issuer>/.well-known/openid-configuration` (kept `discoveryMinutes`, 60): the issuer typed, HTTPS only | A typo or look-alike is refused |
 | The secret is sealed under the KEK with its own data key, bound to its row, never shown again | A database copy shows no secret |
 | `state`, `nonce` and PKCE `S256` in `__Host-oltrem_customer_with` for `returnMinutes` (10) | No finishing another browser's sign-in, replay or stolen code |
 | The ID token comes straight from the token endpoint (OpenID Connect Core 3.1.3.7); issuer, audience (and `azp`), nonce and times (`skewSeconds`, 120) checked | It answers this sign-in only |

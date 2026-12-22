@@ -1,7 +1,7 @@
 # @oltrem/customers
 
 Customers: people outside the company who sign in at `/account` to see what is theirs. Staff add
-them by address and name; a customer signs in with a six-digit emailed code, no password, never
+them by address and name; a customer signs in with a eight-digit emailed code, no password, never
 through the staff door, or by "Continue with" a sign-in service the company uses (OpenID Connect).
 Staff see each last sign-in, switch a customer off, end their sign-ins and email them the link.
 Every step is audited.

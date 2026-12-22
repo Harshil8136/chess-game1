@@ -34,8 +34,9 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts
 | The body | Form encoding (either kind) or JSON, 512 KB; with a file field, multipart up to 20 MB with its length told; fields the form does not ask are ignored |
 | Each value | Needed ones present (a needed box ticked); number, date, email, phone, one of the choices, text within its length (`KIT-E-2301`) |
 | The trap | `TRAP` (`_hp`), never filled by a person: a robot is thanked and nothing kept |
-| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) for the form, then `429` (`KIT-E-2305`). The sender is a one-way digest of address and form; the address is not kept |
-| The answer | A browser gets a small page (thanks, or what to fix, with a link back; dark on a device set to dark) or the form's own page after sending; a script asking for JSON gets `{ "ok": true }` or the problem, from any website |
+| The bot check | A `bot_check` field, one connected: no pass, `403`, nothing kept |
+| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) for the form, then `429` (`KIT-E-2305`). The sender is a one-way digest; the address is not kept |
+| The answer | A browser gets a small page (thanks, or what to fix; dark on a dark device) or the form's page after sending; a script asking for JSON gets `{ "ok": true }` or the problem, from any website |
 
 The people a form names (`notify`, 5 addresses) are emailed a link to the inbox, never what was
 sent, once per form in `notifyMinutes` (15).
@@ -58,9 +59,9 @@ sender saw.
 |---|---|
 | Views | `VIEWS`: todo (new and open), new, open, done, all, unread; the ones the person took; a search; a page at a time, newest first. An answer is named by its first short text, email or phone |
 | Taking | Taking, noting or replying to a new answer opens it |
-| Replies | By email to the sender's first address, from the company's sending address, replies coming back to the person; kept beside the notes (`KIT-E-2304` with no address or no email) |
-| Read and unread | Unread for the whole team until first opened: bold, its view and `unread` count from one grouped read. The page marks it once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
-| First reply | `first_reply_at`: the first emailed reply from the answer's page, or Mail's sent reply to its address within 30 days (`store.mailReplied`). Answers show "Replied after ..." or "Not replied yet" |
+| Replies | Emailed to the sender's first address from the company's address, answers back to the person; kept beside the notes (`KIT-E-2304` with no address or no email) |
+| Read and unread | Unread for the team until first opened: bold, with its `unread` count from one grouped read. Marked once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
+| First reply | `first_reply_at`: the first emailed reply from the answer's page, or Mail's sent reply to its address within 30 days (`store.mailReplied`). Shown as "Replied after ..." or "Not replied yet" |
 | Download | `GET /forms/:id/export` (`forms.export`): CSV of up to `export` (5,000), oldest first, formulas defused; a cut file is named `-first-5000` |
 
 ## The routes
@@ -70,7 +71,7 @@ sender saw.
 | `GET /forms` | `forms.read` | The visible forms with new and total answers, the places where one may be made, and `reply` (newest 2,000 of 30 days: `answers`, `replied`, `medianMinutes`, `withinHour` %, `waiting`), one line above the list |
 | `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, page after sending, who is told; remove with answers; new address |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
-| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form, its answers with counts, one with its notes, the CSV |
+| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form (with `botcheck`, the site key), its answers with counts, one with its notes, the CSV |
 | `POST /forms/:id/entries/:entry/read` | `forms.read` | `{ read: true }` (or no body) or `false`; 204 |
 | `PATCH /forms/:id/entries/:entry`, `POST …/notes` | `forms.handle` | Mark, take or let go; a note, or an email reply |
 | `DELETE /forms/:id/entries/:entry` | `forms.remove` | Removes it with its notes |
@@ -103,4 +104,4 @@ not allowed at the place `KIT-E-0403`.
 
 ## Tests
 
-`test/forms.test.ts` runs in the Workers runtime on a company with two places, four roles and five people, and names each case; migrations `0071` and `0175` have their backfills tested.
+`test/forms.test.ts` runs in the Workers runtime on a company with two places, four roles and five people; migrations `0071` and `0175` have their backfills tested.

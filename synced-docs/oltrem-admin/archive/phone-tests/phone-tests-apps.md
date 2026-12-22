@@ -192,26 +192,6 @@ From [record](../records/2026-11-26-posthog-week-long-sign-in.md):
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
 
-### AI redesign, 21 December (moved 22 December)
-
-| # | Open | You should see |
-|---|---|---|
-| P2760 | Ask AI "Which customers do we have?" | Steps, then an answer with sources |
-| P2761 | Ask AI on a phone | A sheet from below; drag down folds it |
-| P2762 | Ask AI for a contact's phone | Masked, unless contact access is on |
-| P2763 | AI, Activity | Figures, chart by model, calls with steps |
-| P2764 | AI, Models, Writer, Change | Saving changes only that slot |
-| P2765 | Appearance, AI, pick a mark | Button and panel change, no reload |
-| P2766 | AI, Models | Each job says Auto and names the model it runs |
-| P2767 | AI, Do it on a setting | The setting changes, Undo puts it back |
-| P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
-| P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
-| P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
-| P2771 | Ask AI: "Take me to where I approve email" | One line with an Approvals link; no API paths, English only |
-| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0% of today’s allowance" under the box, no stray bar, Send as big as a fingertip |
-| P2773 | Ask AI: a failed answer | "AI could not answer." in plain words, never a raw code |
-| P2774 | AI, Activity | Four figures, Spent this month included |
-
 ### Automations as a flow of steps, 20 December (moved 22 December)
 
 From [record](../records/2026-12-20-automations-flows-b.md):
@@ -226,3 +206,39 @@ From [record](../records/2026-12-20-automations-flows-b.md):
 | P2465 | Publish; then change a step | Live, then Live · draft open; Earlier versions has Restore |
 | P2466 | Runs tab | Each run's steps in words; Practice runs tagged |
 | P2467 | An automation switched off after failures | A warning band saying why |
+
+### AI phase 2, 21 December (moved 22 December)
+
+From [record](../records/2026-12-21-ai-phase-2.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2500 | Any page with AI on | A ring button beside the bell (beside Search on a phone) |
+| P2501 | Tap it the first time | "Before you start": AI uses system knowledge only; OK |
+| P2502 | Ask "How do I add a customer?" | Typing dots, then an answer, its cost, thumbs, and the line "AI can make mistakes" |
+| P2503 | On a phone, tap in the box | The panel fills the screen; the box stays above the keyboard |
+| P2504 | Sidebar, AI | Tabs Assistant, Usage, Logs, Models, Knowledge, Limits, Settings (last) |
+| P2505 | AI, Knowledge: add "Opening hours"; ask about it | The answer uses it and shows it as a source |
+| P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
+| P2507 | AI off, or a person without Ask AI | No ring button |
+
+### AI pages, 21 December (moved 22 December)
+
+From [record](../records/2026-12-21-ai-redesign.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2777 | AI, Models | Each job: logo, model, thinking, price; every provider is a sideways tab |
+| P2778 | AI, Settings | Limits in one small table, a switch for each section, one Save settings |
+| P2781 | AI tabs on a phone | Chat, Activity, Models, Knowledge, Settings all fit, words only |
+| P2783 | Ask AI on a phone | The suggestions are one sideways row |
+| P2784 | Ask AI on a phone, tap the box | The page does not zoom in |
+| P2785 | Service (cases), Ask AI | Suggestions about cases, not deals |
+| P2775 | AI, Activity, a question | Each step, the right it needed, its time and cost, then the answer |
+| P2776 | AI, Activity, Changes | What AI changed; Undo puts one back |
+| P2779 | AI, Activity, Find "quote", then 7 days | Only those questions |
+| P2786 | Ask AI: "Bob's latest quote?", then "Email it to him" | It knows who |
+| P2787 | On a computer, open Ask AI | A small button; the panel has a line and a faint tint |
+| P2790 | Ask AI to mark a deal won | A card waits: Do it |
+| P2793 | AI, Models, Change on Quick | Pick a model, then its own thinking levels; Save keeps both |
+| P2788 | Ask AI: "Remind me Friday to call Ana" | Done at once, with Undo; Undo removes the task |

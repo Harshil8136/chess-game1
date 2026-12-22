@@ -75,7 +75,7 @@ row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed 
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
 match, `runsPerTick` (20) a tick, the last hour's runs counted once per automation (a row that does not fit waits whole), then the due schedules (next
 time written first). With none on it moves to the log's end and sleeps (`'idle'`, 1 h); switching
-one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
+one on wakes it. Past `perHour` (60) one skipped run says so; the rest of the hour writes nothing. Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
 
 ## Pages and routes
 

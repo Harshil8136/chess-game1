@@ -40,7 +40,7 @@ after writing (a failed install: run `pnpm install`), `3` could not run.
 
 ## `oltrem upgrade [dir]`
 
-After installing a new kit version, before verify. It writes nothing until every check passes:
+After a new kit version, before verify. It writes nothing until every check passes:
 
 | Id | Check |
 |---|---|
@@ -52,18 +52,18 @@ After installing a new kit version, before verify. It writes nothing until every
 
 Then it removes any `assets` line (`withoutAssets`: a Worker with assets gets no Access sign-in),
 copies the new migrations, takes in the client template's new parts (`src/template-sync.ts`),
-writes the reference, records the versions in `migrations/kit.json` and prints each `@oltrem/*` package's `CHANGELOG.md` notes since the last recorded version. Then
+writes the reference, records the versions in `migrations/kit.json` and prints the `CHANGELOG.md` notes since then. Then
 `pnpm verify`, commit, push.
 
 **The template sync** adds what is missing (bindings such as `ai` and `AI_DB`, their manifest
 rows, kit packages from `kit/`, new template files) and rewrites the kit's own files; Mail stays
-`oltrem mail add`'s. Exit `0` wrote, `2` wrote with warnings, `1` a check failed, `3` no
+`oltrem mail add`'s. A template cron, variable, flag, required secret or queue consumer it lacks stops it, each named. Exit `0` wrote, `2` wrote with warnings, `1` a check failed, `3` no
 wrangler configuration or kit package.
 
 **`--from <folder>`** takes a newer `pnpm kit:pack` folder into `kit/` (exactly one file per
 package, older ones removed) and rewrites the `file:./kit/` dependencies and overrides. A missing
 or doubled package changes nothing. It installs nothing: run `pnpm install`, then `oltrem upgrade`.
-The kit's own files are not rewritten by it. Exit `0` taken, `1` a problem.
+ Exit `0` taken, `1` a problem.
 
 ## `oltrem doctor`
 

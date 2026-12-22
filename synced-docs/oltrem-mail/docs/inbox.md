@@ -29,8 +29,7 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
    server tries again (or the forwarding address takes it).
 5. `kept` (MailAddonDeps), when the portal hands one, is told the plain facts of each message kept
    and reply sent: ids, direction, the other side's addresses (20 at most), subject, time.
-   Never a body or spam; it runs under `waitUntil`, a failure only reported. The CRM
-   links the conversation to its contacts with it.
+   Never a body or spam; it runs under `waitUntil`, a failure only reported.
 
 The parse took 0.7 ms for 128 KB of HTML (Node 22, 2026-11-02), so arrival stays inside 10 ms of
 CPU up to Cloudflare's 25 MiB; production's figure is still to be read.
@@ -103,6 +102,8 @@ the portal's colours and one with a background on a light card. Quoted text fold
 - No plus addresses (`sales+t4k9@`): Email Routing passes them on only with subaddressing on, so
   answers would bounce, and stored ids already thread them. An arriving `+tag` is taken off to find
   the mailbox.
+- A conversation shows its latest 200 messages. The same reply pressed again within ten minutes
+  sends nothing more.
 
 ## 6. Mailboxes
 
@@ -118,7 +119,7 @@ rule and a test message that proves mail arrives (the message carries a header t
 does not keep; it goes ten minutes after the rule is made, and a bounced test never puts the
 address on the do-not-mail list). People keep their address when their name changes. When a
 person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
-kept in the leavers' mailbox. A person's mailbox is private: its owner reads and answers it without
+kept in the leavers' mailbox; arrival checks the list before any forward to them. A person's mailbox is private: its owner reads and answers it without
 a grant, and nobody else does, whatever their inbox rights, until the person leaves; then those who
 manage mailboxes there may read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox instead of refused; a
 mailbox may copy each message to a verified address. Once a day the job reads the zone's rules and
@@ -133,7 +134,6 @@ one SQLite Durable Object a conversation, opened only when the reply box is used
 socket, under the free plan's 2,000 a day), holding nothing. How each works:
 [`modules/mail/docs/inbox.md`](../modules/mail/docs/inbox.md).
 
-The familiar parts (Updates, unsubscribe, snooze, mute, sweep, search words, swipe, automatic
-reply, saved replies, No answer yet, stars, labels, quick settings, keys, the storage gauge) came from [the research on easier mail](../archive/records/2026-11-02-easier-mail.md) and
+The familiar parts came from [the research on easier mail](../archive/records/2026-11-02-easier-mail.md) and
 [on Gmail's style](../archive/records/2026-11-11-gmail-style.md); the module's inbox page says how
 each works.

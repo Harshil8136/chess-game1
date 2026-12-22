@@ -14,14 +14,6 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 
 Owed from before 2026-11-19, and from 28 November to 5 December (and the 5 December look rows, and the list, booking and Email tab rows to 14 December): [the archived list](../archive/phone-tests/phone-tests-frame.md).
 
-From the menu and Settings round (2026-12-15):
-
-| # | Open | You should see |
-|---|---|---|
-| P1970 | A computer, any page | A rail of icons, each named under it |
-| P1974 | As the Vendor, lock the portal's menu; sign in as another person | Their Menu choice is greyed; the portal's shows |
-| P1976 | Search: `>`, then `#`, then "dark" | Actions only; records only; Dark style found |
-
 | P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
 | P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
 | P2025 | Sidebar: Dark, Light, Bold, Match the page | Each at once |
@@ -123,3 +115,14 @@ From the sidebar and menu round (2026-12-19):
 | P2997 | Features, switch a part with extras off | Its wire turns grey, its extras dim, say "needs <part> on" and cannot be switched; AI sits in its own violet group |
 | P2998 | Settings, then Features | The Features tile and the Features page give the same "N of M on" |
 
+### Browser code safety (2026-12-22)
+
+From [record](../archive/records/2026-12-22-browser-safety.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3150 | Another person signs in on your phone, Search | None of your recent pages |
+| P3151 | Settings twice, then Reset a changed one | Reset once |
+| P3152 | A record panel form, press twice fast | One change |
+| P3153 | Type in a pop-up, or a new key unticked: Back | Asked first |
+| P3154 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

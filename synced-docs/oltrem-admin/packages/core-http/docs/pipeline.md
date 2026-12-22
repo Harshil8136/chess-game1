@@ -15,7 +15,7 @@ sources: [packages/core-http/src/app.ts, idempotency.ts]
 ```mermaid
 flowchart LR
   R["request"] --> I["request id"] --> H["security headers"] --> Z{"/healthz?"}
-  Z -- "yes" --> OK["200, the module ids"]
+  Z -- "yes" --> OK["200, the module ids; 503 when DB does not answer SELECT 1"]
   Z -- "no, /api/*" --> N["no-store, same-origin check (CSRF)"] --> D["identity from ctx.access"]
   D -- "no ctx.access, or incomplete" --> P401["problem 401"]
   D --> U["startup hook, once per isolate"] --> A{"route open to any identity?"}
@@ -50,11 +50,9 @@ A hook that throws goes to `report`; the answer stays as it was.
 ## Idempotency-Key and a key's pace
 
 With `idempotency`, a key's POST, PUT, PATCH or DELETE with `Idempotency-Key` (1 to 255 printable
-characters) runs once (`src/idempotency.ts`): claimed with method, path and body hash, the answer
-kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` a repeat gets it with
+characters) runs once (`src/idempotency.ts`), the answer kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` (ten minutes from the AI door) a repeat gets it with
 `Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too
-big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store never fails a
-call. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
+big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store fails no call. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
 also `RateLimit`; refusals are one `iam.key-refused` row a minute per address and code (a proven key's per country), at most `REFUSED_ROWS_A_MINUTE` (20) in all (rest in `notLoggedBefore`). A 200 JSON GET up to
 1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, a bodiless 304.
 

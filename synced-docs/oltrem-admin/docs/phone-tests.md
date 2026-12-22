@@ -8,17 +8,16 @@ sources: [the records under archive/records/ from 2026-10-21 to 2026-11-03, thei
 
 # Phone tests owed
 
-> **In plain words.** The one list of what is still owed on a real phone, grouped by page, each a
-> few taps with what you should see. A line that passes moves to "Passed" with its date; one that
-> fails becomes a fix. A new change adds its line in the same commit (Email or Mail pages in
-> [their own list](phone-tests-email.md), Users and access in [theirs](phone-tests-users.md),
-> backup or System status in [theirs](phone-tests-system.md)).
+> **In plain words.** What is still owed on a real phone, by page. A passed line moves to "Passed"
+> with its date; a failed one becomes a fix. A change adds its line in the same commit (Email in
+> [its list](phone-tests-email.md), Users in [theirs](phone-tests-users.md), System in
+> [theirs](phone-tests-system.md)).
 
 Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests.md).
 
-**How to run them.** Use one portal you can sign in to, open each page on the phone (light and dark
-if you have time). A line passes when what it says is what you see and nothing is cut off,
-overlaps, or needs a sideways scroll of the whole page (a row of chips may scroll sideways).
+**How to run them.** On one portal, open each page on the phone (light and dark if you can). A
+line passes when you see what it says, with nothing cut off, overlapping or scrolling the whole
+page sideways.
 
 ## Owed
 
@@ -115,6 +114,10 @@ From [record](../archive/records/2026-12-21-settings-tiles-live.md):
 | P3207 | Settings, Health and safety tile | "N of M checks OK" or "N checks need a look", then the newest backup's age |
 | P3208 | Settings, System tile | The number of jobs (or "Jobs need a look") and how long ago the last release was |
 | P3209 | Settings, Apps and connections tile | "N connected"; a service that refuses its key or does not answer is named, in the attention colour |
+| P3211 | Integrations | Bot check: Turnstile, two keys; a wrong secret is refused |
+| P3212 | /account/sign-in, bot check on | Turnstile above the button; no tick, refused |
+| P3213 | A form's Bot check field; a booking page | Turnstile shows; no tick, refused |
+| P3214 | A user with an API key, Deactivate | Says how many keys stop, links to API keys |
 
 From [record](../archive/records/2026-12-22-stock-transfers.md):
 

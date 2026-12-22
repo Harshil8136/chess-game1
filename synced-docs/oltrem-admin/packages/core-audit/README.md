@@ -68,14 +68,14 @@ rows never wait. A module's own row for the request wins (`takeRecorded`).
 
 `createHookAudit` (`onHook`): a hook call is a row by `outside`, `<module>.received`, with the
 `HookCall` facts and notes. At most `HOOK_ROWS_A_MINUTE` (30) a route per isolate, `HOOK_UNKNOWN_A_MINUTE` (5)
-for an unknown address, 1,000 a day, no refused GET; the rest are counted on the next row.
+for an unknown address; refused ones 1,000 a day, then one an hour, no GET; the rest are counted.
 
 ## Reading and checking
 
 `list({ actor, action, target, module, outcome, kind, q, count, since, until, before, limit })` pages
 newest first (`kind`: `people`, `automatic`, `keys`, `ai`; `q` anywhere, `%` and `_` literal; `count` adds counts
 across every page) with a `before` cursor. `range(since, until, limit)` gives a range oldest first.
-`verify({ from, to })` recomputes each row's hash and names those that no longer match. The hash covers every field but the sequence, `kind` and `fold`; details are canonical JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`), at most `FEED.scan` rows. Key and AI reads are counted per minute (`oltrem_audit_reads`); refusals stay rows.
+`verify({ from, to })` names the rows whose hash no longer matches: it covers all but the sequence, `kind` and `fold`; details are canonical JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`), at most `FEED.scan` rows. Key and AI reads are counted per minute (`oltrem_audit_reads`); refusals stay rows.
 `actionPatterns(raw, most)` checks what a webhook or an automation listens for (`*`,
 `<module>.*` or one action) and `matchesAction(patterns, action)` matches an action to them.
 

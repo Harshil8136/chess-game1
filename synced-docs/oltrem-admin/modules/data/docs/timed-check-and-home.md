@@ -70,16 +70,16 @@ read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 - **Types:** for Turso, text in a number column goes as a number or is refused.
 - **A change:** only differing values are written, by one UPDATE or PATCH matching the key and each
   old value (`IS`, `IS NOT DISTINCT FROM`, `eq.`, `is.`), values as parameters. No match is
-  `KIT-E-4105`; the form shows what changed since, so a second press never overwrites unseen.
+  `KIT-E-4105`; the form shows what changed since.
 - **A delete** (an Owner's) keeps the row first (unless clearly refused); cascades are not put back,
   and the confirm says so.
-- **Undo:** once each, only while the values are still what it made (else `KIT-E-4105`); a delete
-  is put back (Neon with `OVERRIDING SYSTEM VALUE`); an undo is listed as a change.
+- **Undo:** once each, never past a new database, while the values are still what it made (else
+  `KIT-E-4105`); a delete is put back (Neon with `OVERRIDING SYSTEM VALUE`); an undo is listed as a change.
 - **Kept** in the bucket at `data/changes/<company>/<connection>/<id>.json` (key, values before and
   after, who, when) for `KEEP_DAYS` (30), pruned on listing and hourly, and on removal or a host
   move; left out of backups (`NOT_COPIED`) and of privacy searches.
-- **Audit:** `data.row-change`, `data.row-delete`, `data.row-undo` with the table, a numeric key
-  (else only key column names), the change id and changed columns, never values; a refusal by code
+- **Audit:** `data.row-change`, `data.row-delete`, `data.row-undo` with the table, a number or UUID
+  key (else key column names), the change id and changed columns, never values; a refusal by code
   and title only.
 
 ## Hidden and masked columns

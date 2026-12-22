@@ -62,17 +62,17 @@ A key reaching no match says how to make one that does.
 
 ## Questions in SQL
 
-With `data.questions.run`, one statement on a Neon or Turso database's Ask page, up to 100 rows. The
-database keeps it reading even with a key that writes:
+With `data.questions.run`, one statement on the Ask page, up to 100 rows. The database
+keeps it reading even with a key that writes:
 
 - **Neon**: a read-only batch (`Neon-Batch-Read-Only`), a cursor (`DECLARE … CURSOR FOR`), `SET LOCAL
   statement_timeout` 3 s, 101 rows fetched; it must start `SELECT`, `WITH`, `VALUES` or `TABLE`.
 - **Turso**: libSQL's `describe` first, run only when `is_readonly` and it returns rows; queries
   wrapped in `SELECT * FROM (…) LIMIT 101`, `PRAGMA` and `EXPLAIN` as typed.
 - **Both** refuse a semicolon, an empty question and one over `QUESTION_MAX` (10,000 characters).
-- **Supabase** through the Management API as its read-only role; Airtable and Upstash have none.
+- **Supabase** through the Management API as its read-only role; `EXPLAIN` first, refused when
+  it reads `auth`, `vault`, `storage` or the catalog, even by a view.
 
 Audited `data.question` (who, connection, row count), never the question or rows. **Download CSV**
-asks again and writes `answer.csv` through the kit's CSV writer (formula starts escaped), audited
-with `download: csv`. Saved questions: `SAVED_MAX` (20) a database, names up to `SAVED_NAME_MAX`
+asks again and writes `answer.csv` (formula starts escaped), audited with `download: csv`. Saved questions: `SAVED_MAX` (20) a database, names up to `SAVED_NAME_MAX`
 (60), one bucket file at `data/questions/<company>/<connection>.json`, deleted with the connection.

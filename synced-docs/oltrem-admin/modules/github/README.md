@@ -1,12 +1,10 @@
 # @oltrem/github
 
 The client's repository as the portal sees it (plan 4.4): the kit version production runs,
-whether a newer kit is published, the last run of the deploy workflow and its outcome, and a
-check on Status that says when production is behind the code. There is no GitHub token
-in the Worker or anywhere else (plan 9.2): the deploy workflow reports each run on main into
-the portal's database with `oltrem github report` (`@oltrem/cli`), using the Cloudflare deploy
-token it already holds, and the module reads those rows. What the page shows is as fresh as the
-last run.
+whether a newer one is published, the last deploy and its outcome, and a check on Status that says
+when production is behind the code; on the Vendor's test portal, every client's portal too. There is
+no GitHub token anywhere (plan 9.2): the deploy workflow reports each run on main into the portal's
+database with `oltrem github report` (`@oltrem/cli`) and its Cloudflare deploy token.
 
 ## Using it
 
@@ -32,14 +30,12 @@ on main, whatever happened before it:
 ## What a report holds
 
 One row per run attempt in `github_runs`: the repository, the commit, the branch, the outcome
-(`success`, `failure` or `cancelled`), the kit version installed for the run (the version of
-`@oltrem/core-http`; the core packages are released together), the newest kit version the
-package registry published, the link to the run, and when it was reported. A version the run
-could not learn is kept as unknown, never guessed. A run re-run with the same attempt replaces
-its row. `npm run deploy` (from a computer) and the fleet write a row of the same shape after
-their health check, so Deployments shows what production runs whichever way it was put up: its
-ref is `npm run deploy` or `fleet`, its repository and link are empty, its commit is the
-repository's (empty for the fleet), and it does not ask the registry for the newest kit.
+(`success`, `failure` or `cancelled`), the kit version installed (that of `@oltrem/core-http`), the
+newest published, the link to the run, and when it was reported. A version the run
+could not learn is kept as unknown, never guessed; the same attempt again replaces its row.
+`npm run deploy` and the fleet write the same row after their health check: the ref is
+`npm run deploy` or `fleet`, the repository and link are empty, the commit is the repository's
+(empty for the fleet), and the registry is not asked.
 
 ## Routes
 
@@ -50,27 +46,31 @@ Under `/api/github`, through the IAM module's sessions and check.
 | `GET /status` | `github.read` | What production runs (the newest run that deployed: its kit version, commit and link), the newest run whatever its outcome, the newest published kit version, and whether it is newer |
 | `GET /runs` | `github.read` | The newest thirty runs, with their outcome and link |
 | `GET /home` | `github.read` | The Home card: the kit version production runs, and whether the last deploy went live or a newer kit is out |
+| `GET /clients` | `github.clients.read` | Client portals (`/portals`): every client, the worst first, with why; Vendor only |
 | `GET /release` | `github.read` | `link`, `auto`, `askedAt` |
 | `POST /release` | `github.release.run` | Release now (fleet.md); Vendor only, audited |
 
 ## Health
 
 `github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, since
-production may then be behind the code, with the run's link (fleet: its build log); **warn** when a newer kit is
+production may be behind, with the run's link (fleet: its build log); **warn** when a newer kit is
 published than production runs, and before any run is reported; **ok** otherwise, with the kit
-version and the commit (or, for a deploy from a computer or the fleet, the way it was put up).
-A newer kit says how it arrives: the fleet brings it, or `pnpm exec oltrem upgrade` and
-`npm run deploy` in the repository of a portal kept out of the fleet.
+version and the commit (or how it was put up). A newer kit says how it arrives: the fleet, or
+`pnpm exec oltrem upgrade` and `npm run deploy` in a repository kept out of it.
 
-`github.release` calls the fleet's build every 6 hours (setting `github.auto_release`). The daily job `github.prune` removes the reports older than a year (`RUNS_KEPT_DAYS`); the newest
-report of each repository stays whatever its age, so the check always has one to read.
+`github.release` calls the fleet's build every 6 hours (setting `github.auto_release`).
+
+`github.clients` runs while `github.client_watch` is on, which the fleet does in the Vendor's test
+portal: every 15 minutes it asks 20 clients' `/healthz` whether they answer (down after two misses; one
+behind a sign-in page is not judged) and raises each problem once: no answer or email not sending (critical),
+a failed update (warning). An alert closes when its problem ends. Email and updates are as the last fleet run read them. The daily job `github.prune` removes reports older than a year (`RUNS_KEPT_DAYS`), never the newest
+of a repository.
 
 ## Not here yet
 
 - The docs mirror's status, for a client that keeps a mirror.
-- The newest kit: a run asks the public npm registry (`pnpm view`) for a package the kit does not
-  publish there, so it records the newest version as unknown. Taking that lookup out is proposed
-  in [the codebase review](../../archive/records/2026-11-20-codebase-review.md).
+- The newest kit: a run asks the public npm registry for a package the kit does not publish there,
+  so it records unknown ([the codebase review](../../archive/records/2026-11-20-codebase-review.md)).
 
 ## The table
 
@@ -79,7 +79,5 @@ module's errors are `KIT-E-1701` and `KIT-E-1702`.
 
 ## Tests
 
-Inside the Workers runtime against the real migration, with rows written as the report writes
-them: nothing known before any run; a deploy on the newest kit, through the route, refused to
-someone without the capability; a failed run that leaves production on the last deploy; a newer
-kit published; a registry that did not answer; the runs in order; how versions compare; Release now.
+Inside the Workers runtime against the real migration: the reports and their check
+(`github.test.ts`), Release now, and the clients' page and alerts (`clients.test.ts`).

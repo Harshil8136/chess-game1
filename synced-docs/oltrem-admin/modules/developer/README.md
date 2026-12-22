@@ -38,7 +38,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | Resend missed events | `POST /webhooks/:id/replay` queues the events after `fromSeq` (default the newest it took) up to where the job read, never one it took or still waits on; `replayMax` (1,000) a press, one `INSERT ... SELECT` (no Worker CPU); sent ten a run. Switches it on and wakes the job. Offered with the count while it is off or failing |
 | Automations | `post(env, tenantId, id, {key, type, text?, data})`: one delivery per connection and key, a chat with the automation's own text; an `automationsOnly` connection takes no audit events |
 | Kept | Deliveries `keptDays` (30), pruned daily by `developer.prune`, waiting ones too. Past `pendingMax` (500) waiting, a webhook's new events count as missed; health warns past `lateHours` (24) |
-| Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event one plain line (`LINE_MAX` 300) in the service's body, built just before the request; unsigned; no mentions (brackets replaced, Discord parses none) and no addresses hidden behind link words. The test posts one line |
+| Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event one plain line (`LINE_MAX` 300) in the service's body, built just before the request; unsigned; no mentions (brackets replaced, Discord parses none) and no addresses hidden behind link words. The test posts one line. The address, the channel's key, is sealed (`address`) and shown as its host and last 4 characters; one kept before 0208 is sealed by the daily prune a week on, so a step back still sends |
 
 ## The pages
 
@@ -73,6 +73,7 @@ description or host; an address is kept by its host only, since a path can carry
 | `0022` | `developer_webhooks` (address, events, on, sealed secret and wrapped key, failures, last delivery) and `developer_deliveries` (one event for one webhook: audit row, body, state, attempts, next attempt, last answer) |
 | `0072` | `format` |
 | `0102` | `old_data_key`, `old_secret`, `old_until`, `delivered_seq`, `stopped_seq`, and an index of deliveries by event |
+| `0208` | `address`: a chat address, sealed; `oltrem_meta` `developer.seal_from` |
 
 Block `2600`–`2699`: `KIT-E-2601` the address cannot take webhooks, `2602` ten already, `2603` no
 KEK, `2604` the same webhook just added.

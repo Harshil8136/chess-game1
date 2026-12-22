@@ -160,3 +160,5 @@ The later records of 25 November, and those since (from 10 December):
 | [Look faults, run 6](2026-12-22-visual-run-6.md) | Bulk bar, Needs you, overtime words, headings, plan words; P3230-P3236 |
 | [Stock transfers and counts](2026-12-22-stock-transfers.md) | P3140-P3143 |
 | [Time clock projects](2026-12-22-time-projects.md) | P3150-P3152 |
+| [Browser code safety](2026-12-22-browser-safety.md) | data per sign-in, posts once, typed forms kept; P3150-P3154 |
+| [Client portals](2026-12-22-client-portals.md) | Every client in one place, with alerts; P3670-P3672 |

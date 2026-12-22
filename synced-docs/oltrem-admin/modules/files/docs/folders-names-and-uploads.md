@@ -27,7 +27,8 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   fix and Retry; parts retried; closing the tab asks.
 - **In place**: an upload is a line at the top of the folder (bar, Cancel, Retry, code chip), then a row; pictures get a 256 px WebP; ticks show a floating bar with Undo.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
-  and a sandboxing policy: a file never runs as a portal page.
+  and a sandboxing policy: no file runs as a portal page; scripts and
+  HTML go out as `octet-stream`.
 
 ## What a file is, and room
 

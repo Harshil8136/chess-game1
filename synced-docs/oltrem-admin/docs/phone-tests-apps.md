@@ -39,38 +39,15 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P2775 | AI, Activity, a row's "Everything this call did" | Question, each tool used, answer, model, tokens, cost, time, the chat's calls and total |
-| P2776 | AI, Activity times | 12-hour Toronto times ("9:37 a.m.") |
-| P2777 | AI, Models | Each job: logo, model name and price; Change lists only models you can use |
-| P2778 | AI, Settings | Limits in one small table, a switch for each section, one Save settings |
-| P2779 | AI, Activity, Last 7 days, then a person | Only their calls that week; Show older calls pages back |
-| P2781 | AI tabs on a phone | Chat, Activity, Models, Knowledge, Settings all fit, words only |
-| P2782 | Ask AI: "Email bob@example.com that his quote is ready" | It looks up your sender, then a filled-in Send card |
-| P2783 | Ask AI on a phone | The suggestions are one sideways row |
-| P2784 | Ask AI on a phone, tap the box | The page does not zoom in |
-| P2785 | Service (cases), Ask AI | Suggestions about cases, not deals |
-| P2786 | Ask AI: "Bob's latest quote?", then "Email it to him" | It knows who |
-| P2787 | On a computer, open Ask AI | A small button; the panel has a line and a faint tint |
-| P2788 | Ask AI: "Remind me Friday to call Ana" | Done at once, with Undo; Undo removes the task |
+| P2794 | AI, Models, a provider with a key | A monthly limit to set; with none it says it cannot answer |
 | P2789 | Ask AI: "Email bob@example.com that his quote is ready" | The card shows From, To, Subject and all the words; Send sends it |
-| P2790 | Ask AI to mark a deal won | A card waits: Do it |
 | P2791 | Ask AI about a form entry, then to add a task | A card, not done at once: the chat read outside words |
-| P2792 | Ask AI, open the model menu | The whole list shows inside the panel |
-
-### AI phase 2, 21 December
-
-From [record](../archive/records/2026-12-21-ai-phase-2.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2500 | Any page with AI on | A ring button beside the bell (beside Search on a phone) |
-| P2501 | Tap it the first time | "Before you start": AI uses system knowledge only; OK |
-| P2502 | Ask "How do I add a customer?" | Typing dots, then an answer, its cost, thumbs, and the line "AI can make mistakes" |
-| P2503 | On a phone, tap in the box | The panel fills the screen; the box stays above the keyboard |
-| P2504 | Sidebar, AI | Tabs Assistant, Usage, Logs, Models, Knowledge, Limits, Settings (last) |
-| P2505 | AI, Knowledge: add "Opening hours"; ask about it | The answer uses it and shows it as a source |
-| P2506 | AI, Logs | Your question with model, cost and time; Download as CSV only if allowed |
-| P2507 | AI off, or a person without Ask AI | No ring button |
+| P2792 | Ask AI, press the model name | Providers sideways, a search, prices, and the model’s own thinking levels |
+| P2795 | Ask AI anything about your records | Each step, its right and its time show live, and stay with the answer |
+| P2796 | Ask AI: "Is 4111 1111 1111 1111 a card?" | It never saw the number |
+| P2797 | AI, Settings, Ask before every change, Save; ask for a task | A card, not done at once |
+| P2798 | AI, Settings, hold CRM to Read; ask AI for a CRM note | It says it only reads there; nothing changes |
+| P2799 | Open /settings/section/ai | AI’s own Settings page |
 
 ### Integrations as a switchboard, 21 December
 
@@ -108,4 +85,5 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P3049 | New automation, each kind of work | At least three templates each; a template's card says its trigger in words |
 | P3050 | Settings, Who may change it: tick one person, Save | Saved; others who may edit see it view only |
 | P3051 | Automations, Board with few automations | Lanes as tall as their cards, no tall empty space |
+| P3052 | A Slack webhook | Address shows only its host and last 4 characters; Send a test posts |
 
