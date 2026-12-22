@@ -142,6 +142,7 @@ The later records of 25 November, and those since (from 10 December):
 | [Home round 17 v2](2026-12-21-home-round-17.md) | P2900-P2907 |
 | [System round 25, Status](2026-12-21-system-round-25.md) | Status as a control room; P2952-P2957 |
 | [Servers without sudo](2026-12-21-servers-install-kit.md) | no-sudo install, removal from either end, mode chip; P3041-P3044 |
+| [Servers live link](2026-12-22-servers-live-link.md) | Go agent 2.0, signed live link (SERVER_LINK), pinned updates; P3132-P3134 |
 | [Access round 26](2026-12-21-access-round-26.md) | access map, role head; P2968-P2974 |
 | [Settings v2, round 22](2026-12-21-settings-v2.md) | search in the head row, Billing's two columns, Features sets; P2986-P2997 |
 | [Integrations v2, round 23](2026-12-21-integrations-v2.md) | Connected as a live map, Connect steps; P2999-P3004 |
@@ -155,3 +156,7 @@ The later records of 25 November, and those since (from 10 December):
 | [Look faults, run 2 B](2026-12-21-look-faults-run2-b.md) | Status, Alerts, Scheduled jobs, Browse, Integrations Settings; P3170-P3179 |
 | [Look faults, run 3](2026-12-21-visual-run-3.md) | Reports, plan names, folds, Stock, Users, Home; P3200-P3206 |
 | [Settings tiles, live](2026-12-21-settings-tiles-live.md) | Apps, Health and System tiles say real state; P3207-P3209 |
+| [Look faults, run 5](2026-12-22-visual-run-5.md) | Home, folds, figure strips, Features, settings boxes; P3210-P3217 |
+| [Look faults, run 6](2026-12-22-visual-run-6.md) | Bulk bar, Needs you, overtime words, headings, plan words; P3230-P3236 |
+| [Stock transfers and counts](2026-12-22-stock-transfers.md) | P3140-P3143 |
+| [Time clock projects](2026-12-22-time-projects.md) | P3150-P3152 |

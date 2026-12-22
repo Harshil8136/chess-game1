@@ -106,7 +106,7 @@ seal or open asked without its tenant and row; `1307` a recipient that is not an
 package imports, so an encoding never drifts between writer and reader.
 
 `envelopeOnce(kekOf, noKey?)` (main entry): the envelope made once per isolate from the first
-request's secret and made again after a failure; every store that seals uses it.
+request's secret, again on a new secret or a failure; every sealing store uses it.
 
 ## Tests
 

@@ -39,21 +39,6 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P2760 | Ask AI "Which customers do we have?" | Steps, then an answer with sources |
-| P2761 | Ask AI on a phone | A sheet from below; drag down folds it |
-| P2762 | Ask AI for a contact's phone | Masked, unless contact access is on |
-| P2763 | AI, Activity | Figures, chart by model, calls with steps |
-| P2764 | AI, Models, Writer, Change | Saving changes only that slot |
-| P2765 | Appearance, AI, pick a mark | Button and panel change, no reload |
-| P2766 | AI, Models | Each job says Auto and names the model it runs |
-| P2767 | AI, Do it on a setting | The setting changes, Undo puts it back |
-| P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
-| P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
-| P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
-| P2771 | Ask AI: "Take me to where I approve email" | One line with an Approvals link; no API paths, English only |
-| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0% of today’s allowance" under the box, no stray bar, Send as big as a fingertip |
-| P2773 | Ask AI: a failed answer | "AI could not answer." in plain words, never a raw code |
-| P2774 | AI, Activity | Four figures, Spent this month included |
 | P2775 | AI, Activity, a row's "Everything this call did" | Question, each tool used, answer, model, tokens, cost, time, the chat's calls and total |
 | P2776 | AI, Activity times | 12-hour Toronto times ("9:37 a.m.") |
 | P2777 | AI, Models | Each job: logo, model name and price; Change lists only models you can use |
@@ -66,6 +51,11 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2785 | Service (cases), Ask AI | Suggestions about cases, not deals |
 | P2786 | Ask AI: "Bob's latest quote?", then "Email it to him" | It knows who |
 | P2787 | On a computer, open Ask AI | A small button; the panel has a line and a faint tint |
+| P2788 | Ask AI: "Remind me Friday to call Ana" | Done at once, with Undo; Undo removes the task |
+| P2789 | Ask AI: "Email bob@example.com that his quote is ready" | The card shows From, To, Subject and all the words; Send sends it |
+| P2790 | Ask AI to mark a deal won | A card waits: Do it |
+| P2791 | Ask AI about a form entry, then to add a task | A card, not done at once: the chat read outside words |
+| P2792 | Ask AI, open the model menu | The whole list shows inside the panel |
 
 ### AI phase 2, 21 December
 
@@ -95,21 +85,6 @@ From [record](../archive/records/2026-12-21-ai-phase-2.md):
 | P2946 | Open /connect | You land on Browse; /connect?show=analytics lands on its Analytics chip |
 | P2947 | One service | Head with Test now, Replace key and Disconnect (red, asks first); up to four figures, two a row on a phone |
 
-### Automations as a flow of steps, 20 December
-
-From [record](../archive/records/2026-12-20-automations-flows-b.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2460 | Automations, New, Start blank | The builder: a When card and an Add step |
-| P2461 | Add step, Send an email; fill To | The card shows the address; "Saved" after a moment |
-| P2462 | Add an If; drag a step into Yes | Two branches; on a phone one at a time with tabs |
-| P2463 | Practice run | Steps tick in turn; "Nothing was sent" |
-| P2464 | A step, If this step fails, Run other steps | A red "If it fails" frame under it to add steps in |
-| P2465 | Publish; then change a step | Live, then Live · draft open; Earlier versions has Restore |
-| P2466 | Runs tab | Each run's steps in words; Practice runs tagged |
-| P2467 | An automation switched off after failures | A warning band saying why |
-
 ### Automations: list views, templates, Needs attention, 20 December
 
 From [record](../archive/records/2026-12-20-automations-flows-c.md):
@@ -132,4 +107,5 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P3048 | Automations, Cards | Each card: name, state and trigger on one line, last run beside Copy and Export |
 | P3049 | New automation, each kind of work | At least three templates each; a template's card says its trigger in words |
 | P3050 | Settings, Who may change it: tick one person, Save | Saved; others who may edit see it view only |
+| P3051 | Automations, Board with few automations | Lanes as tall as their cards, no tall empty space |
 

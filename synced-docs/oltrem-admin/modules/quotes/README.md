@@ -64,7 +64,7 @@ Only a draft changes or is sent (one past its last day is changed first); a draf
 
 Business details: `/quotes/business`, for quotes, invoices and packing slips, the setting `quotes.business_details` (no table). `GET`/`PUT /business`; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent` (six colours), `paperLogo` (`hide`). One standard paper (HTML and PDF) serves all three documents.
 
-Discount rules (`quotes.discount_rules`, 20 at most, empty is off): a name, a percent (0.01 to 100) and one condition (subtotal at least, a CRM company, any line quantity at least). The editor adds the highest match as a discount until the person changes it; a saved quote is never held to them, and `GET /quotes/:id` gives `matchedRule`. `matchRule`: core-module.
+Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a percent (0.01-100) and one condition (a minimum subtotal, a CRM company, a minimum line quantity). The editor adds the best match as a discount until changed; saved quotes are never held to them; `GET /quotes/:id` gives `matchedRule` (core-module `matchRule`).
 
 Extras: Canadian tax choices (`TAX_CHOICES`). Own-only search is a union of
 index arms, pinned by `test/scale.test.ts`.
@@ -91,7 +91,7 @@ With the AI add-on built (feature `quotes`, writer slot) **New quote** shows a s
 
 Customers are almost never signed in, so the email carries `Download the PDF: <origin>/hooks/quotes/pdf/<id>.<secret>`. The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`, `link_until`, `0160`) are kept, and the secret is never logged or audited. The public GET streams the PDF as it was sent (the copy kept at `quotes/pdf/...`), compared in constant time, and answers a bare 404 for a wrong token, an ended link or a withdrawn quote. It ends 30 days after the quote's last day; a resend makes a new link and the old one stops. Reminders and follow-ups carry no link. The pipeline rate-limits and logs every call to `/hooks`; answers are `no-store`, `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, as an attachment.
 
-The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows, applies presets and shows live totals and a preview 600 ms after typing stops. Pasted sheet rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept in the browser a week and offered back.
+The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds rows, presets, live totals and a preview (600 ms after typing). Pasted sheet rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept a week (past Save, until saved) and offered back.
 
 ## The routes
 

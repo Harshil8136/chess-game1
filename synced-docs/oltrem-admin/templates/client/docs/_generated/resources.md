@@ -28,11 +28,12 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 | `MAIL_DB` | d1 |
 | `MAIL_PRESENCE` | durable_object |
 | `METRICS` | analytics_engine |
+| `SERVER_LINK` | durable_object |
 
 | What | Names |
 |---|---|
 | Queues | `oltrem-client-events`, `oltrem-client-events-dlq` |
-| Durable Object classes | `MailPresence` |
+| Durable Object classes | `MailPresence`, `ServerLink` |
 | Crons | `* * * * *` |
 | Vars | `CLIENT_ID`, `ENVIRONMENT`, `PUBLIC_HOST` |
 | Secrets (by name) | `ACCESS_AUD`, `KEK`, `KIT_OPS_TOKEN` |

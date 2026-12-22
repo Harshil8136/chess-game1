@@ -58,17 +58,17 @@ A request's rows get what the pipeline noted (a module's own fact wins): `ip`, `
 
 Rows are written for every change, a read refused outside a page's render, a read that handed a
 file over, a read marked `audited` (`audit.read`, PCI DSS 10.2.1.3) and every API key call. Reads and
-a known caller's refusals are held back so a stolen key cannot spend the daily writes (`src/share.ts`):
+a known caller's refusals are held back so a stolen key cannot spend the day's writes (`src/share.ts`):
 the same one is quiet for `SAME_READ_QUIET_MS` (10 minutes), a caller writes `READ_ROWS_A_MINUTE` (10)
 a minute per isolate, outside refusals `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then
-hourly); what waited is counted as `notLoggedBefore`. Changes, downloads, faults and the key door's
-own rows never wait. A module's own row for the request wins (`takeRecorded`).
+hourly); waits count as `notLoggedBefore`. Changes, downloads, faults and the key door's
+rows never wait. A module's own row for the request wins (`takeRecorded`).
 
 ## The public addresses
 
-`createHookAudit` is the app's `onHook`: each hook call is a row by `outside` (system),
-`<module>.received`, with the `HookCall` facts and the handler's notes. At most `HOOK_ROWS_A_MINUTE` (30) a route per isolate, `HOOK_UNKNOWN_A_MINUTE` (5)
-for an address that does not exist; the rest are counted on the next row.
+`createHookAudit` (`onHook`): a hook call is a row by `outside`, `<module>.received`, with the
+`HookCall` facts and notes. At most `HOOK_ROWS_A_MINUTE` (30) a route per isolate, `HOOK_UNKNOWN_A_MINUTE` (5)
+for an unknown address, 1,000 a day, no refused GET; the rest are counted on the next row.
 
 ## Reading and checking
 

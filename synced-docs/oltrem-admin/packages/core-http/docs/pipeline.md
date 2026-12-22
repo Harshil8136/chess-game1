@@ -49,7 +49,7 @@ A hook that throws goes to `report`; the answer stays as it was.
 
 ## Idempotency-Key and a key's pace
 
-With `idempotency`, a key's POST, PATCH or DELETE with `Idempotency-Key` (1 to 255 printable
+With `idempotency`, a key's POST, PUT, PATCH or DELETE with `Idempotency-Key` (1 to 255 printable
 characters) runs once (`src/idempotency.ts`): claimed with method, path and body hash, the answer
 kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` a repeat gets it with
 `Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too

@@ -13,47 +13,25 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-15; the 
 
 Before 19 November, and 25 and 26 November: [the archived list](../archive/phone-tests/phone-tests-system.md); 19 to 24
 November: [the second](../archive/phone-tests/phone-tests-system-2.md); the Scheduled jobs panes and notes
-of 26 November and 1 December, and the Servers rows of 11 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
-of 26 November and 1 December: [the third](../archive/phone-tests/phone-tests-system-3.md);
-servers and checks owed since 11 December, releases, checks and jobs of 21 December: [the fourth](../archive/phone-tests/phone-tests-system-4.md); the Status page: [the fifth](../archive/phone-tests/phone-tests-system-5.md).
+of 26 November and 1 December, and the Servers rows of 11 December: [the third](../archive/phone-tests/phone-tests-system-3.md);
+servers and checks owed since 11 December, releases, checks and jobs of 21 December, Status rows P2341 to
+P2347: [the fourth](../archive/phone-tests/phone-tests-system-4.md); the Status page, the Servers and Claude
+sessions rows of 11 December and System round 25: [the fifth](../archive/phone-tests/phone-tests-system-5.md).
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
 
-From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
+From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
 
 | # | Open | You should see |
 |---|---|---|
-| P3041 | Connect a server; run the Without sudo line | Connected; chip User service or Restarts by cron; a note says what is missing |
-| P3042 | Connect a server; run the sudo line | Chip System service, no note |
-| P3043 | Remove a connected server; wait five minutes | Its agent is gone from the server |
-| P3044 | Run the uninstall line on a server | The server leaves the list; the Audit log says removed on the server |
+| P2950 | Status, with a check the timer has not run lately | Grey "Not run lately", "N not run" on its lane; the title and Copy the report count the same |
 
-From [record](../archive/records/2026-12-21-system-round-25.md): Scheduled jobs.
+From [README](../modules/jobs/README.md#the-pages):
 
 | # | Open | You should see |
 |---|---|---|
-| P2958 | Scheduled jobs | A strip of four cells (Jobs, Last 24 hours, Overdue, Next run): two a row on a phone, an odd last cell across the row |
-| P2959 | Search, then Up next, By part, Problems | Up next is open; By part shows each part's head as its name and a count pill, never "Access2"; Problems shows its count |
-| P2960 | Up next: the tracks | Lanes for the busy parts and Tidy-ups, short marks left of Now, rings to its right; a failed run is red |
-| P2961 | Up next: the list | Overdue first with "2 h late", Next hour counting down each second, Later today; six rows each, the rest under "N more"; one "N off" row with Show; no run cells or chevron on a phone |
-| P2962 | Light and dark, one other palette | Every part readable, no glow or blur, text not tiny, the side column below the list on a phone |
-
-From [record](../archive/records/2026-12-21-system-round-25.md): Alerts.
-
-| # | Open | You should see |
-|---|---|---|
-| P2963 | Alerts, with nobody emailed | An amber band "Nobody is emailed about alerts" and Choose who is emailed, which opens the notification settings; gone once someone is set |
-| P2964 | Alerts: Today | Open, Critical, Warnings, Assigned (two a row on a phone); 24 bars grow in, red over amber, hours to come empty, times in your zone |
-| P2965 | The filter row | One row: Open, Mine, Unassigned, Resolved with counts; the search does not zoom on a phone; Filter holds severity and kind |
-| P2966 | Pick a group, then Resolve all | Same signal and title are one row with ×N; the panel is beside the list on a computer, below it on a phone; Resolve all N asks why, then every alert of the group is resolved |
-| P2967 | Light and dark | Every part readable, no glow or blur, text not tiny |
-| P2999 | Connected, 390 px | Map with your logo (or initials) in the hub; no line crosses it; failed service amber; no sideways scroll |
-| P3000 | Pick a job in the segment | Only its cards stay; the other nodes dim; All brings them back |
-| P3001 | Filter services; the + button | Cards narrow as you type; + opens Browse; Not set up yet only for parts that are on |
-| P3002 | Browse | Filter N services leads the chip row (an icon on a phone); chips scroll inside |
-| P3003 | Connect a service | No "Name on this portal"; Paste and the eye work; Connect saves under the service's name |
-| P3004 | A service page | Test now, Replace key, ⋯ on one row; Disconnect in ⋯ asks first |
+| P2951 | Scheduled jobs, a five-minute job with nothing to do | "in 6 h, or when work comes", never a bare "in 6 h" |
 
 ### Motion kit, part A (round 23)
 
@@ -126,3 +104,28 @@ From [record](../archive/records/2026-12-21-visual-run-3.md):
 | P3204 | Stock, with at least one item | Items, Low and Out of stock as three coloured figures |
 | P3205 | Users | Under the table a key to the coloured marks; dates in words; Roles says "to give" |
 | P3206 | Home, Needs you | Open looks the same on every row; a folded alert reads "Critical, and 3 more like it" |
+
+From [record](../archive/records/2026-12-22-visual-run-5.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3210 | Home | The tiles button fits the screen edge; "Mark as seen" sits on the "What changed" line; Needs you text is whole |
+| P3211 | Home, computer 1280 px wide, Ask AI open | Figure cards two a row; no amount runs into the next card; no period chip is faded at the edge |
+| P3212 | Alerts; Status, the key setup steps | "Notifications and keeping", "The 2 alerts" and "Where exactly" have a small arrow, no black triangle |
+| P3213 | Scheduled jobs | The four figures are two short rows; "Next hour" is a small label over its list |
+| P3214 | Roles, open a role | The six figures are three a row; the area cards are tighter |
+| P3215 | Settings, Features, in light and dark | A colour key under the bar; group names easy to read; the first ready set is "All parts on"; an On switch is filled |
+| P3216 | Billing, Settings | An empty box says "Not set" or what it inherits; the days box is as wide as the others; "Off" is grey |
+| P3217 | Computer, sidebar foot, pointer on your email | The whole address |
+
+From [record](../archive/records/2026-12-22-visual-run-6.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3230 | Tasks, then tick one | No bar above the list; ticking shows one at the foot of the screen with the count and Mark done, and the list does not move |
+| P3231 | Home, Needs you | No "Invalid input" items |
+| P3232 | Settings, Time, Overtime | "No daily limit, over 44 hours a week", no brackets or quotes |
+| P3233 | Forms, Create form; Lists, Create list | The name once, at the top |
+| P3234 | Roles, New role; Reports, Services; Status | Section names are not smaller than the text under them |
+| P3235 | Appearance, with no palette library | The palette's name, no greyed button |
+| P3236 | Settings, System, the report for an AI | "Workers" or "Workers Paid", not "free plan" |

@@ -100,3 +100,14 @@ From [README](../../modules/jobs/README.md#the-pages):
 | # | Open | You should see |
 |---|---|---|
 | P2951 | Scheduled jobs, a five-minute job with nothing to do | "in 6 h, or when work comes", never a bare "in 6 h" |
+
+Moved from the living list on 22 December (Status and Free plan, owed):
+
+| # | Open | You should see |
+|---|---|---|
+| P2341 | Status, 390 px | A band: state, problem, "n of m checks pass", one Check again; no wrapped words |
+| P2342 | Status | A row a lane: "n checks", 30 bars, dot and word, ⋯ |
+| P2343 | Status, a lane with a problem | Open; each check has Fix, none Check again; ⋯ has both |
+| P2345 | Free plan tab | Four cards; a figure like "109K of 5M rows" on one line |
+| P2346 | Free plan, Today | "resets" in your zone; bars grey, amber or red past a line |
+| P2347 | Free plan | A band: the closest budget and when measured |

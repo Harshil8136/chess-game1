@@ -43,7 +43,7 @@ Three capabilities on bit plane 29, read at the invoice's place: `invoices.view`
 and history), `invoices.make` (make, change, send, email again, mark paid, void) and
 `invoices.others.read` (invoices made by others; `joins` view). Without it a person sees only
 invoices they made or prepared, with their own totals, export and picker; another's is not found
-(indexes `0158`). The customer holds none and sees only invoices sent to their own address.
+(indexes `0158`; Home's paid figure, `0207`). The customer holds none and sees only invoices sent to their own address.
 
 ## An invoice
 

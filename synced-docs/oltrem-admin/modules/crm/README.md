@@ -55,8 +55,8 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Email (H1) | With Mail, each kept message (not spam) and inbox reply links to its contacts and their companies (`store.mailKept`) and sets their last contacted day. The Email panel lists the newest 20 (a deal's: its contacts' and company's). Erase forgets them. Email actions open Write when Mail is on |
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
-| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email logged on it answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it, our reply is its first answer; views Open, Mine, Late, No one on it, Waiting on client, Solved (counts: `/overview?of=cases`); a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`); Team counts open cases |
-| Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client company (none is Internal), deal (linked both ways), owner, start and due days; late past its due day while open; its tasks are task activities logged on it, 50 on its Tasks panel (open first); views Open, Mine, Late, Internal, Unassigned, Done; a board by status |
+| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email on it answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it; views Open, Mine, Late, No one on it, Waiting on client, Solved (counts: `/overview?of=cases`); a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`); Team counts open cases |
+| Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client (none: Internal), deal (linked both ways), owner, start and due days; late past due while open; tasks are task activities on it; stages and milestones (`plan`, `PLAN_LIMITS`); views Open, Mine, Late, Internal, Unassigned, Done; a board |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
@@ -130,7 +130,7 @@ fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:i
 `GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
 `GET /pipelines` also gives the buying `roles`.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
-`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task. Closed AI shows its reason.
+`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task; a case's reply box, Draft with AI (`/cases/:id/ai/draft`, never sent). Closed AI shows its reason.
 The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 **Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write. Nothing sends by itself.
@@ -156,7 +156,7 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
 | `0121`, `0122`, `0126`, `0128` | Indexes (linked lines, bin, board lanes, closed deals, calls, due activities); `renews_on` |
 | `0137`, `0138`, `0139` | Fields: `help`, `in_add`, `removed_at`; ten ready-made details; owner indexes (Team, Unassigned, shared leads) |
-| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers, so search, Team, board totals and the pipeline report read a few rows at 100,000 contacts. From 3 letters search matches word starts, each needed |
+| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers: search, Team, board totals and reports read few rows at 100,000 contacts. From 3 letters search matches word starts |
 | `0144` | Activities join `crm_search`; Clients overview indexes. |
 | `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts; Open/Solved indexes lead with a nulled column. |
 | `0146` | `crm_projects`; triggers keep `crm_search` (kind 6) and the counts; open, late (partial), client and deal indexes |
@@ -166,7 +166,7 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0168`, `0169` | `crm_products.breaks`; name and code search indexes; `crm_product_prices` |
 | `0177` | `crm_emails_stale`: sent threads by day, for the follow-up job |
 | `0179` | `crm_cases.thread_id` (support mail) |
-| `0187`, `0188`, `0189` | `crm_fields.look`; open activities by due day; products in `crm_search` (any word) |
+| `0187`-`0189`, `0204` | `crm_fields.look`; activities by due day; products in `crm_search`; `crm_projects.plan` |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs

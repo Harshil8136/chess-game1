@@ -48,10 +48,10 @@ planned; none: a key pair the portal makes on Backups, Download the backup key, 
 
 active; none: 32 random bytes, hex, the brand CDN Worker; created 2026-12-11. Source: archive/records/2026-12-11-brand-system.md.
 
-- May do: none: signs a change of a portal's logo choice; reads need no key
+- May do: none: signs logo choices, uploads and key changes; reads need no key
 - Used by: the brand CDN Worker (repository oltrem-cdn); settings.brand_key
-- Stored in: a Worker secret, a hidden setting
-- Rotation: set both again
+- Stored in: the CDN's KV, a hidden setting
+- Rotation: Rotate, on Branding, CDN
 - Why: Only the Vendor changes logos.
 
 ## CLOUDFLARE_ACCOUNT_ID

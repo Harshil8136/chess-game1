@@ -77,7 +77,7 @@ or invitation); the Vendor is never asked for a second person (`templates/client
 Another system calls `/hooks/api/...` with a key (`src/keys.ts`; core-http's `keys`), made under
 Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 days on if left out, `null` none).
 
-- **What a key is.** A service account (kind `service`) given its role by the grant rules
+- **What a key is.** A service account (kind `service`, ends with its owner) given its role by the grant rules
   (`forKey`; else `KIT-E-2018`): never more than its maker may give, **never Owner**. `okey_` shows
   once; only its SHA-256 is kept (an HMAC, `h2:`, with `KEY_PEPPER`). No device, sign-in row or alert; last use at most hourly; 20 a
   company (`KEYS_MAX`).

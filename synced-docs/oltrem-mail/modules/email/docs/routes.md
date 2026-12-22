@@ -23,7 +23,7 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | Route | Capability | What it does |
 | --- | --- | --- |
 | `GET /messages?status=` | `email.read` | The newest 50 messages: to whom, through which instance, what became of each |
-| `GET /stats` | `email.read` | The last 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way) |
+| `GET /stats` | `email.read` | 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way) |
 | `GET /home` | `email.read` | The Home card: the last 24 hours sent, waiting and failed, through `email_messages_created` (migration `1018`) |
 | `GET /report?days=&to=` | `email.read` | The Reports page's Email tab: sent and failed against the period before, a line a day; delivered, opened, bounced and refused once reports came in; each integration's messages; the most soft-bounced addresses (`email_softbounces`) |
 | `GET /quick-replies` | `email.senders.use` | `{ items: [{ id, name, body, personal }] }`: the letters the person may use, shared and own |
@@ -33,7 +33,7 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `GET /usage/brief` | `email.read` | The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit |
 | `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month, from `email_daily` |
 | `GET /health` | `email.read` | Deliverability (2026-12-11), the page `/email/deliverability`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 UTC days from `email_daily` (about 7 rows for each service, not every message), the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
-| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam: `{ signs, dead, masked, noAlt, advice, score, band, fixes }`; reads nothing stored, sends nothing; the AI action `check_inbox_placement` |
+| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam: `{ signs, dead, masked, noAlt, advice, score, band, fixes }`; reads and sends nothing; AI action `check_inbox_placement` |
 | `POST /score` (message, `kind`, `fromEmail`, `full`) | `email.read` | The inbox-placement score, 0 to 100 (see [Score](#score-and-limits)): `{ score, band, fixes, checks, cap, caps, blocked, notChecked }`. Fast by default (content, links, HTML; no read); `full: true` adds the From domain's stored checks and the 30-day rollup. No provider, no DNS, no write |
 | `GET /ready` | `email.read` | [Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer |
 | `POST /ready/check` | `email.manage` | Each service asked with its key, the From domain checked, then the readiness |
@@ -42,22 +42,23 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `GET /connect` | `email.manage` | Setup's start: `{ from, name, example, providers, domains }` |
 | `POST /connect` | `email.manage` and `providers.manage` (company) | [The simple provider card](senders-and-sending-domains.md#the-simple-provider-card) in one press |
 | `GET /instances/:id/hook` | `email.manage` (company) | The delivery-report address with its token; fresh sign-in (`KIT-E-2004`), audited `email.hook` |
-| `POST /instances/:id/reports` | `email.manage` (company) | Registers that address at the provider by API (Resend, Brevo, Mailjet); audited `email.reports` |
-| `DELETE /instances/:id/reports` | `email.manage` (company) | Takes this instance's address away at the provider; audited `email.reports-remove` |
+| `POST /instances/:id/reports` | `email.manage` (company) | Registers that address by API (Resend, Brevo, Mailjet); audited `email.reports` |
+| `DELETE /instances/:id/reports` | `email.manage` (company) | Removes this instance's address at the provider; audited `email.reports-remove` |
 
 ## Write
 
-All need `email.senders.use`; see [Write](write.md).
+All need `email.senders.use` ([Write](write.md)).
 
 | Route | What it does |
 | --- | --- |
-| `GET /write` | The page's data: usable addresses, `addFrom`, the company clock, Ready to send, templates (fields, message place, `locked`), `code`, `saveTemplate`, `recent`, `files: { maxBytes, max }`; reads start together |
+| `GET /write` | Page data: usable addresses, `addFrom`, company clock, Ready to send, templates (fields, message place, `locked`), `code`, `saveTemplate`, `recent`, `files: { maxBytes, max }`; reads start together |
+| `GET /people?q=` | To's search, 8: recent, colleagues, `customers.view`, `crm.read` contacts |
 | `POST /write` | Send (`senderId`, `to`, `cc`, `bcc`, `subject`, `body`, `draftId`, `later`, `templateId`, `templateVersion`, `fields`, `format`, `thread`) after the Undo wait or at `later`; audited |
-| `POST /written` | Save a draft, new or over `id`, checked as a send |
-| `GET /written?state=` | Own `draft`, `scheduled` or `sent` emails, newest 100, with `delivery` and `undoUntil` |
+| `POST /written` | Save a draft (or over `id`), checked as a send |
+| `GET /written?state=` | Own emails in that state, newest 100, with `delivery` and `undoUntil` |
 | `GET /written/:id` | One, with `delivery` and `files` |
-| `GET /written/:id/preview` | As it will be sent, under a policy that runs nothing |
-| `POST /written/:id/files?name=` | Attach the body as a file: 201 `{ id, name, size, type }`; `KIT-E-1512` kind or size, `KIT-E-1511` not a draft |
+| `GET /written/:id/preview` | As sent, under a policy that runs nothing |
+| `POST /written/:id/files?name=` | Attach the body: 201 `{ id, name, size, type }`; `KIT-E-1512` kind or size, `KIT-E-1511` not a draft |
 | `DELETE /written/:id/files/:fileId` | Take a file off, from the bucket too |
 | `POST /written/:id/undo` | Back to a draft while scheduled or queued (`KIT-E-1511` when too late) |
 | `DELETE /written/:id` | Delete a draft |

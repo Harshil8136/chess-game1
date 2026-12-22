@@ -75,6 +75,7 @@ access is on and held. The answer is a card with its cost; nothing is saved.
 | `0084_files_keep.sql` | `files_items.keep_days`, `files_items.hold`, indexed |
 | `0185_files_room.sql` | `files_room` (room counter), `thumb` |
 | `0194_files_uploads.sql` | `files_uploads` |
+| `0206_files_recent.sql` | indexes for Recent and a place's folders |
 
 ## Settings
 

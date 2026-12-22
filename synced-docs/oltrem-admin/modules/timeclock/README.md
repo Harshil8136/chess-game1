@@ -59,7 +59,7 @@ ten possible managers checked, from compiled access).
 | `GET /entries/:id` | `timeclock.self`, worker or manager | One, with whether the reader may fix it |
 | `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one; the break, billable and client too, kept when left out |
 | `POST /invoice` | `timeclock.manage` at the place | A draft invoice of one client's hours (see Bill hours) |
-| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break, formulas defused, ending with Break minutes, Billable and Client), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
+| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break, formulas defused, ending with Break minutes, Billable, Client and Project), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
 
 Module parts: Needs you (still in after `longHours` 12 hours where the person manages) and the
 privacy answer (every stretch a person worked). Audited, refusals too: `timeclock.in`, `.out`,
@@ -68,7 +68,7 @@ privacy answer (every stretch a person worked). Audited, refusals too: `timecloc
 ## Table and errors
 
 Migration `0035`: `timeclock_entries` (place, person, start, end, note, the fix), with a unique index
-holding one open stretch a person. Migration `0199` adds `break_minutes`, `billable` and `client`; `0201` adds `invoice_id`.
+holding one open stretch a person. Migration `0199` adds `break_minutes`, `billable` and `client`; `0201` adds `invoice_id`; `0205` adds `project_id`.
 
 Block `35xx`: `KIT-E-3501` clocked in already, `3502` not clocked in, `3503` not one's own while
 someone else manages, `3504` the times do not work (ahead of now or overlapping), `3505` a break longer than the stretch,
@@ -89,16 +89,26 @@ setting `timeclock.overtime`, `{ day: 0 to 24, week: 0 to 168 }` hours, default 
 the rule in force. The week page shows Regular, Overtime (coloured when there is some) and
 Billable under each person.
 
-**Bill hours** (`/timeclock`, offered to a manager while the portal has Invoices on) takes `scopeId`,
-`client`, `from` and `to` (92 days at most), `email`, `rate` (an hour) and `dueOn`: each ended,
-billable stretch of that client (any case) not yet billed becomes a line, its hours the quantity, and
-is marked with the draft. Nothing is sent. The client hands in `invoice` and `canInvoice`; a refusal
-from Invoices passes through.
+**Bill hours** (`/timeclock`, with Invoices on, `timeclock.manage` and `invoices.make` at the
+place) takes `scopeId`, `client`, `from`, `to` (92 days at most), `email`, `rate` and `dueOn`; the
+dialog lists clients with hours waiting. Each ended, billable, unbilled stretch of that client (any
+case, accents too) becomes a line of day and times, never who worked. Nothing is sent. Past
+`exported` stretches it is refused. An unfinished press's claim expires after 15 minutes; voiding
+the invoice, a draft too, frees its hours.
 
 Not built: hours against planned [shifts](../shifts/README.md); rounding; paid breaks and break
 rules; location
 at clock-in (it needs a script); a person asking for a fix.
 
+## Projects
+
+The app may offer projects (`projects` option: `(env, session, keep)`, the open ones plus any in
+`keep`). Then clock-in, Add hours and Fix show an optional Project select, a write refuses an id
+that is not open (a fix that says nothing keeps the one there), and the list, the stretch page and
+the CSV name it. `store.projectMinutes(env, session, ids)` answers `{ [id]: { logged, billable } }`
+in minutes of ended stretches, at the places where the person holds `timeclock.manage`, 200 ids at
+most. In a client, `timeProjects` and `projectHours` (src/time-projects.ts) join it to the CRM.
+
 ## Tests
 
-`test/overtime.test.ts` holds the pure calculation and a stretch's extras. `test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in and out once, only where allowed; own and team weeks, team refused to non-managers; Needs you after 12 hours; fixes with a reason; added hours refused when overlapping or for the wrong person or place; the download by place (capability, 62 days, audited); privacy; an Owner's own hours (`self: true`); breaks at clock-out, add and fix, the week's overtime under two rules, and billing a client's hours once. The client template's screens journey clocks the Owner in and out and bills the hours.
+`test/overtime.test.ts` holds the pure calculation and a stretch's extras. `test/timeclock.test.ts`, on the Mexico City clock: the manifest and a week's Monday; clock in and out once, only where allowed; own and team weeks, team refused to non-managers; Needs you after 12 hours; fixes with a reason; added hours refused when overlapping or for the wrong person or place; the download by place (capability, 62 days, audited); privacy; an Owner's own hours (`self: true`); breaks at clock-out, add and fix, the week's overtime under two rules, and billing a client's hours once, and a stretch's project and a project's minutes. The client template's screens journey clocks the Owner in and out and bills the hours.

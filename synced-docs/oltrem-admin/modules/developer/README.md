@@ -35,9 +35,9 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | Sending | Every 5 minutes, `sendPerTick` (10) a run, `together` (5) at once, 10 s each through `outboundFetch`, no redirect. A 2xx delivers; of another answer only 200 characters are read |
 | Retries | `backoffMinutes`: 5, 30, 120, 480, 1440; after the sixth attempt, failed for good. **Try again** sends one now |
 | Switched off | `offAfter` (10) failures for good in a row, audited as the system's `developer.webhook-off`; switching on restarts the count. `stopped_seq` and `delivered_seq` keep where it was |
-| Resend missed events | `POST /webhooks/:id/replay` queues the events after `fromSeq` (default the newest it took) up to where the job read, never one it took or still waits on; `replayMax` (1,000) a press, made by one `INSERT ... SELECT` so the Worker spends no CPU; sent ten a run (1,000 take about eight hours). Switches it on and wakes the job. Offered with the count while it is off or failing |
+| Resend missed events | `POST /webhooks/:id/replay` queues the events after `fromSeq` (default the newest it took) up to where the job read, never one it took or still waits on; `replayMax` (1,000) a press, one `INSERT ... SELECT` (no Worker CPU); sent ten a run. Switches it on and wakes the job. Offered with the count while it is off or failing |
 | Automations | `post(env, tenantId, id, {key, type, text?, data})`: one delivery per connection and key, a chat with the automation's own text; an `automationsOnly` connection takes no audit events |
-| Kept | Deliveries `keptDays` (30), pruned daily by `developer.prune`; a waiting one stays |
+| Kept | Deliveries `keptDays` (30), pruned daily by `developer.prune`, waiting ones too. Past `pendingMax` (500) waiting, a webhook's new events count as missed; health warns past `lateHours` (24) |
 | Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event one plain line (`LINE_MAX` 300) in the service's body, built just before the request; unsigned; no mentions (brackets replaced, Discord parses none) and no addresses hidden behind link words. The test posts one line |
 
 ## The pages

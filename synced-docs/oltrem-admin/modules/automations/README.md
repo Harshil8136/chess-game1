@@ -62,11 +62,11 @@ Values are `{{path | formatter}}` over `event`, `automation`, `company`, `sN`, `
 (`src/expr.ts`, no eval). A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
-A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing checks it (`lint`, and that the publisher holds each action's `capability`, and `ai.assistant.run` for an AI step, `KIT-E-2706`)
+A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing, making one or switching it on checks it (`lint`, and that the person holds each action's `capability`, and `ai.assistant.run` for an AI step, `KIT-E-2706`)
 and writes a version that never changes; Restore makes an old one the draft; a practice run sends
 nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
 `automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
-keyed `<run key>.<step>`. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running; once a day the prune asks the Workflow about 10 runs going over a day, and one it errored, stopped or ended without its end is closed Failed. Five failed runs in a
+keyed `<run key>.<step>`; a rule on the clock is a step too, and after a wait a run switched off or deleted stops. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running; daily the prune asks the Workflow about 10 runs over a day old and closes Failed one that errored, stopped or ended without its end. Five failed runs in a
 row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed to the alerts' recipients). One made before has version 0 and runs its action as before.
 
 ## How it runs

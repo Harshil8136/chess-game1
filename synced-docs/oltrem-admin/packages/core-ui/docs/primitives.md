@@ -28,7 +28,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Dropdown` | `details.ui-drop` with `data-pick`, radios in `ui-menu-pop` | The pick of one for a list too long for chips; posts without a script; `field`, `wide`, `fit`, `submitWith`, `cmd`; under its line on a phone too; an open one lifts the clipping of the boxes round it |
 | `SearchField` | A search `<input>`, magnifier first, submit inside | Its label as the placeholder; `data-filter` for the frame script |
 | `RecordPicker` | A `<select data-picker>`, typed to find by the frame script | `search` from 3 letters; `adds` sends `<name>New`; floats in a dialog; an option's `hue` ("Kind: name") shows initials and a kind chip |
-| `Board`, `BoardCard` | `.ui-lanes` of `.ui-lane`, cards `.ui-deal` | Lanes fill the screen (`--lanes-top`); drag or Move to; phone: chip row, one column; `closed` takes no drops; `/ui/lift.js` lifts the card, tints lanes, opens a slot, flies a miss back |
+| `Board`, `BoardCard` | `.ui-lanes` of `.ui-lane`, cards `.ui-deal` | Lanes fill the screen (`--lanes-top`; `fit`: as tall as the cards); drag or Move to; phone: chip row, one column; `closed` takes no drops; `/ui/lift.js` lifts the card, tints lanes, opens a slot, flies a miss back |
 | `SecretInput` | A text `<input>`, typing hidden (`ui-secret`), `autocomplete="off"` | Not a password box |
 | `FormField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; an alert summary; a grid | `aria-describedby`, `aria-invalid`; summary links fields; `Textarea` `maxLength` gets a counter; short fields share rows |
 | `InfoTip`, `FormField` `info` | A round button (`ui-info`) and a popover note (`ui-info-tip`) | "About {label}"; tap or `interestfor` hover |

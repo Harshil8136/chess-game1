@@ -42,7 +42,7 @@ relay logs the error and up to 200 characters of `error_description`, never the 
 | Flag or case | What it does |
 |---|---|
 | `cimd` (PostHog, Resend, Cloudflare) | A Client ID Metadata Document at `https://<relay>/client/<id>`: the id, the name "Oltrem", the one way back `https://<relay>/back/<id>`, `token_endpoint_auth_method: none`, the scopes under `com.posthog`, kept an hour; nothing set up at PostHog |
-| `relayRenews` (Supabase, the Google apps) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. A refusal (400, 401) is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service is refused |
+| `relayRenews` (Supabase, the Google apps) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. Only `invalid_grant` is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service is refused |
 | `keepsRefresh` (Google Analytics) | Google answers a renewal without a refresh token, so the one given is handed back; for Supabase, which spends it, that is a failure |
 | No `clientSecret` (Airtable) | The code exchanged with the id and PKCE verifier, no Basic header; the verifier made from the seal key, so it is kept nowhere |
 | The sheet (Google) | The portal seals the link's address and title to the relay's key in the state; the relay writes only `=IMPORTDATA("<portal>/hooks/connect/sheet/<32 letters>.csv")` into the new sheet and seals back only its `https://docs.google.com/` address. A state without it is refused before sign-in: no Google token reaches a portal |

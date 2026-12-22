@@ -34,13 +34,13 @@ A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`.
 
 ## Data tools and cards
 
-The model gets the API-keys door's tools (`portal.door`, read only, as the person): `guide`,
-`list_endpoints`, `read`, find and list actions; with `ai.actions.run` also `change` and the change actions, whose call is never run but becomes a Do it card (`propose`). `ai.data_access` (on) with
+The model gets the API-keys door's tools (`portal.door`, as the person): `guide`,
+`list_endpoints`, `read`, find and list actions; with `ai.actions.run` also `change` and the change actions. A change whose route has an `undo` runs at once with an Undo (`ai.act_mode`, core-http `person-act.ts`); any other is a card with why it waits and the right it uses. Once a chat read words from outside (any path core-http's `fromOutside` does not list as staff's), every change waits. `ai.data_access` (on) with
 `ai.data.read` (everyone) adds record tools; off, guides only. Never `ai.modules_off`, `ai`, `mcp`; masked
-unless personal access is on and held. Tools the question names come first, with their section's others. Six calls, 40 KB, 100 rows a turn, fenced;
-`ai_calls.reads`: ids. With `ai.actions.run` a reply may end in `CARDS:` and a JSON list;
-`cards.ts` drops DELETEs, approval answers, protected and off sections. `POST /cards/run` runs a
-card as the person (`via: 'ai'`), practises it, or holds it in Approvals.
+unless personal access is on and held. Tools the question names come first, with their section's others. Eight calls, 40 KB, 100 rows a turn, fenced;
+`ai_calls.reads`: ids. `cards.ts` drops DELETEs, approval answers, set-up, protected and off sections and shows an email whole.
+`ai_acts` holds a row a change: `POST /cards/run` and `/cards/undo` take its id, run the server's own copy once as the person (`via: 'ai'`) or hold it in Approvals; a press with no clear answer is never run again. Undo refuses when someone changed the record since. Neither these nor `/ask` take an API key.
+Each question leaves one trace object in the bucket (`trace.ts`: steps, rights checked, tokens; names and counts, never content).
 
 ## The model list
 
@@ -49,12 +49,12 @@ into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3,
 
 Auto (`src/auto.ts`): an empty slot takes the newest fast (quick, writer) or strong (thinker)
 model of a keyed provider, else Workers AI's first of `PREFERRED_CHAT` (Gemma 4 26B, tested on the portal's own questions). A page's `ai` (`AiPage`) puts its review prompts
-first; a setting changed by Do it answers `undo` and fires `oltrem:ai-changed`.
+first; any change fires `oltrem:ai-changed`, which redraws the page.
 `/ai/activity?call=<id>` (`GET /calls/:id/story`): one call in full. Filters: `?days` (7, 14, 30), `?who` (the answer's `people`), `?before` (its `next`).
 
 ## Personal data
 
-`personal` finds, by address, a person's calls (with their kept text in the bucket), titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, usage rows past 400 days, errors past 90 and instruction versions beyond 20 (200 rows a table a run); 0 days stores no title.
+`personal` finds, by address, a person's calls (with their kept text and question logs in the bucket), changes, titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, a change's Undo past 7 days (its words past one), usage rows past 400 days, errors past 90 and instruction versions beyond 20 (200 rows a table a run); 0 days stores no title.
 
 ## Files
 

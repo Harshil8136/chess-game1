@@ -113,7 +113,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `sidebar` (default), `compact`, `rail` or `focus`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
 | `settings.palettes` | Vendor only: `{ allowed: 'all' or ids, default? }` |
-| `settings.brand_cdn`, `settings.brand_key` | The CDN's address (empty: off) and its signing key, never shown |
+| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 

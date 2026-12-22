@@ -17,7 +17,7 @@ one that saved its switches before it existed, core-config migration `0077`).
 
 | Check | What it does |
 | --- | --- |
-| `data.connections` (lane `data`, `WATCH_EVERY` 1 h) | Calls up to `WATCH_MAX` (5) connections at a time, the rest in turn by the hour (`watchTurn`), each within `WATCH_WAIT_MS` (5 s). Every outcome is kept as a check (only when changed, or daily; never audited), so the page, Home and Status agree. A key that will not open is retried daily, or at once after a change. Any connection not answering fails it with its name and words |
+| `data.connections` (lane `data`, `WATCH_EVERY` 1 h) | Calls up to `WATCH_MAX` (5) connections at a time, the rest in turn by the hour (`watchTurn`), each within `WATCH_WAIT_MS` (5 s). Every outcome is kept as a check (only when changed, or daily; never audited), so the page, Home and Status agree. A key that will not open is retried daily, or at once after a change. One not answering fails it with its name and words |
 | `data.services` (lane `data`, hourly) | Asks each Supabase, Turso and Upstash connection with an access token or API key what needs a look, `SERVICES_MAX` (3) a run (`src/warnings.ts`). **Fails** when the service stopped something: an unhealthy Supabase service (not one starting), read-only mode, Turso's blocked reads or writes, an inactive Upstash database. **Asks for a look** near a limit: a Supabase disk at `DISK_NEAR` (90%), Turso's rows, storage or sync, or Upstash's requests, storage or cost at `NEAR` (80%), or a service that could not be asked. Supabase is asked three things apart (`watch()`: health, read-only, disk) |
 
 Home's Databases line reads the kept checks: "2 of 3" answered, failing, "not checked yet", or
@@ -58,16 +58,16 @@ A pasted `pat…` token is never renewed. Renewals are not audited; the sign-in 
 
 ## Editing
 
-Off until a manager presses **Turn on editing** (`data.manage`, fresh sign-in), kept as the `edits`
-option; a key for another host drops it and the kept changes. The key must then write. Refusals: a
-read-only key (`KIT-E-4107`), a value refused with the database's words (`KIT-E-4108`), else
+Off until a manager turns it on (`data.manage`, fresh sign-in), kept as the `edits`
+option; a key for another host drops it and the kept changes. Supabase writes too; kept changes end at 30 days. The key must then write. Refusals: a
+read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 `KIT-E-4101`.
 
 - **What can change:** Supabase, Neon and Turso tables with a primary key (`<pk/>`, `pg_index`,
   `table_xinfo`); never a view, key columns, computed columns, binary, JSON or lists, values over
   `EDIT_MAX` (10,000 characters) or a Supabase number past 2^53. A form keeps at most 32,000
-  characters in boxes (`withinForm`). Airtable and Upstash are read only.
-- **Types:** for Turso, text in a number column is sent as a number or refused.
+  characters in boxes (`withinForm`). Airtable, Upstash: read only.
+- **Types:** for Turso, text in a number column goes as a number or is refused.
 - **A change:** only differing values are written, by one UPDATE or PATCH matching the key and each
   old value (`IS`, `IS NOT DISTINCT FROM`, `eq.`, `is.`), values as parameters. No match is
   `KIT-E-4105`; the form shows what changed since, so a second press never overwrites unseen.

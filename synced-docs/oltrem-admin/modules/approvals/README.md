@@ -37,9 +37,9 @@ the other); at most `DECIDERS_CHECKED` (10, `@oltrem/iam`) are checked, and with
 request nobody can answer is told so, with a link to invite the right person.
 
 **AI changes** (`aiHolds`): `askForAi` files one as the key at its place;
-Approve sends it at once as the key (`attach`; a refusal or failure is reported, the yes stands); resent with `approval` within `AI_YES_HOURS`,
-unchanged, it shares that Idempotency-Key, so it runs once. An AI app never approves or
-declines: `answer` refuses a key's account.
+Approve sends it at once as the key (`attach`; a failure is reported, the yes stands); resent with `approval` within `AI_YES_HOURS`,
+unchanged, it shares that Idempotency-Key, so it runs once. An AI app never
+decides: `answer` refuses a key's account. Only the key's own ask runs.
 
 **Rules** (`approvals.rules`, set on `/approvals/rules` by someone who decides at the company's top
 place): a type (or any) at or over an amount names one person; the highest amount met wins; the

@@ -191,3 +191,38 @@ From [record](../records/2026-11-26-posthog-week-long-sign-in.md):
 | P1131 | Apps, Slack, with no Slack app on the sign-in service | The paste-a-link steps, no Continue with Slack |
 | P1132 | Apps as the Vendor, at the foot | Optional: one-press sign-in, N of 7 ready, folded; each app not ready has steps |
 | P1150 | Apps as the Vendor, with an app not set up | No warning at the top; that app's card keeps its key box |
+
+### AI redesign, 21 December (moved 22 December)
+
+| # | Open | You should see |
+|---|---|---|
+| P2760 | Ask AI "Which customers do we have?" | Steps, then an answer with sources |
+| P2761 | Ask AI on a phone | A sheet from below; drag down folds it |
+| P2762 | Ask AI for a contact's phone | Masked, unless contact access is on |
+| P2763 | AI, Activity | Figures, chart by model, calls with steps |
+| P2764 | AI, Models, Writer, Change | Saving changes only that slot |
+| P2765 | Appearance, AI, pick a mark | Button and panel change, no reload |
+| P2766 | AI, Models | Each job says Auto and names the model it runs |
+| P2767 | AI, Do it on a setting | The setting changes, Undo puts it back |
+| P2768 | Home, phone bar | The AI mark is centred, as big as search, and moves soon after |
+| P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
+| P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
+| P2771 | Ask AI: "Take me to where I approve email" | One line with an Approvals link; no API paths, English only |
+| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0% of today’s allowance" under the box, no stray bar, Send as big as a fingertip |
+| P2773 | Ask AI: a failed answer | "AI could not answer." in plain words, never a raw code |
+| P2774 | AI, Activity | Four figures, Spent this month included |
+
+### Automations as a flow of steps, 20 December (moved 22 December)
+
+From [record](../records/2026-12-20-automations-flows-b.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P2460 | Automations, New, Start blank | The builder: a When card and an Add step |
+| P2461 | Add step, Send an email; fill To | The card shows the address; "Saved" after a moment |
+| P2462 | Add an If; drag a step into Yes | Two branches; on a phone one at a time with tabs |
+| P2463 | Practice run | Steps tick in turn; "Nothing was sent" |
+| P2464 | A step, If this step fails, Run other steps | A red "If it fails" frame under it to add steps in |
+| P2465 | Publish; then change a step | Live, then Live · draft open; Earlier versions has Restore |
+| P2466 | Runs tab | Each run's steps in words; Practice runs tagged |
+| P2467 | An automation switched off after failures | A warning band saying why |

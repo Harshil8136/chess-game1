@@ -59,6 +59,10 @@ From [record](../archive/records/2026-12-11-sent-story-and-inbox-chips.md):
 | P2760 | Email settings, change two boxes | One Save changes; both kept |
 | P3020 | Inbox, swipe a row left past 40% | Green side says Archive; row folds; Undo |
 | P3021 | Compose, press Send | Busy, then a drawn tick and Sent |
-| P3060 | Deliverability, computer | "‹ Email  Deliverability" title shows; one inbox pane |
-| P3061 | Audience, phone | Group cards one line; no "Until withdrawn" |
-| P3062 | Compose, key refused | Red: service did not accept its key; Send plain |
+| P3060 | Deliverability, computer | Title shows; one inbox pane |
+| P3061 | Audience, phone | Group cards one line |
+| P3062 | Compose, key refused | Red line; Send plain |
+| P3140 | Deliverability, DNS unanswered | No raw reply |
+| P3141 | New quick reply | Asks who only |
+| P3142 | Compose, 2 letters in To | People suggested |
+| P3143 | Audience, computer | Buttons not over folders |

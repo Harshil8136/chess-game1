@@ -17,8 +17,8 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
-| P3045 | Deals board; Cases list, wait a minute | Stage totals whole; amount, then close day; clocks count down |
-| P3041 | Clients, Contacts; Deals list; Cases on a phone | Tabs start "Overview"; names clear of Stage; titles on two lines |
+| P3045 | Deals board; Cases, wait a minute | Totals whole; amount over close day; clocks tick |
+| P3041 | Clients, Contacts; Deals; Cases on a phone | Tabs start "Overview"; names clear of Stage; titles on two lines |
 | P3040 | Deals board, drag a card | Card lifts, lanes tint, a slot opens; a miss flies back |
 | P2741 | Service, Cases | Figures, counted chips, priority edge, clock rings, amber "No one" |
 | P2740 | Sales, Today | Late band, numbers with small lines, your day by the hour, pipeline and case clocks |
@@ -39,19 +39,21 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P2241 | Bin: Remove for good on the second row | The dialog names that record; it alone goes |
 | P2206 | Open a customer, task, invoice or quote on a computer, then on a phone | Computer: facts, activity, next steps in three columns; phone: facts, next steps, activity; no empty column |
 | P2510 | A company, phone, opened with `?view=history` | Activity tab marked, history shown |
-| P2511 | A company with a contact, computer: Related | Contacts count beside Add and the link icon; "Link more"; long names two lines |
+| P2511 | A company with a contact: Related | Count beside Add and the link icon; long names two lines |
 | P2512 | A contact's email; a deal's contact with a role | Email wraps at @ or a dot; "…" on the name's line |
-| P2513 | Overview composer; empty Activity | "Type"; "Add a subject, due date…"; "Log one"; plain bell |
+| P2513 | Overview composer; empty Activity | "Type"; "Log one"; plain bell |
 | P2514 | A case, very long contact name, phone at 360 | Name two lines at most |
-| P2515 | A record with notes this month, under the view tabs | 12 slim bars, newest right, "N logged in 12 weeks"; none when nothing logged |
-| P2516 | A deal, phone at 360: Amount, Stage; the head | Values end in "…" inside their box; Follow a bell; actions on one line |
-| P2517 | A company with coloured choice values, light; empty kinds | Pills read clearly; Add, Invite, Attach on one edge |
-| P2518 | A contact with a company, dark, at 360 | Company once (About); boxes visible; History chips wrap |
-| P2519 | A case, computer, then phone | Conversation, reply box, two clocks, Details; phone one column |
-| P2520 | A project, computer then phone | Small ring beside the facts (one line each on a phone), 8-week plan, tasks by when due |
-| P2521 | A done project; a case with long names | Ring full, "Done" in the head; names on one line, no band |
-| P2780 | A company you made, phone then computer | Your face under About; tap (or hover) fans the faces out and names who follows |
+| P2515 | A record with notes this month | 12 slim bars, newest right; none when nothing logged |
+| P2516 | A deal, phone at 360 | Values end in "…" in their box; Follow a bell; actions on one line |
+| P2517 | A company with coloured choice values; empty kinds | Pills read clearly; Add, Invite, Attach on one edge |
+| P2518 | A contact with a company, dark, 360 | Company once; History chips wrap |
+| P2519 | A case, computer, then phone | Conversation, reply box, clocks, Details; phone one column |
+| P2520 | A project, computer then phone | Ring beside the facts, 8-week plan, tasks by when due |
+| P2521 | A done project | Ring full, "Done" in the head |
+| P2780 | A company you made | Your face under About; tap or hover fans out who follows |
 | P3140 | A case, AI and Mail on: Draft with AI | The reply box fills; "Nothing was sent"; you send it |
 | P3141 | A case with a file attached | The file is a chip in the conversation; tap opens it |
 | P3142 | A project with tasks given to people | Each task ends in its owner's initials |
 | P3132 | Invoice part 1 of a quote with an exempt line | A "tax exempt" line; that part again refused |
+| P3143 | A project: add a stage and a milestone | A bar and a diamond on the plan; Mark done turns them green |
+| P3143 | A project: add a stage and a milestone | A bar and a diamond on the plan; Mark done: green |

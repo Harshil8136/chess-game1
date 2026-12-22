@@ -36,12 +36,11 @@ person's documents (`personal`). Every change is an audit row:
 
 ## Onboarding
 
-The company has one checklist for new staff, up to 30 steps, each with an optional document kind.
-Starting a person at a location copies the steps they do not have yet, so starting twice adds only
-new ones. A step is done when ticked (by the person, or `staffdocs.manage` at the location), or
-while the person has a document of its kind that is not archived or expired (read, never written).
-A step taken off the checklist is archived; a step with the same title keeps its id. Open steps
-wait in Needs you: the person's own, and how many people at your locations are still onboarding.
+One company checklist of up to 30 steps, each ticked by hand or done by a document kind; changes
+apply to people started afterwards. Only a location's people are started, at one location at a time
+(`KIT-E-4901`, block `49xx`). A step is done when ticked (by the person or `staffdocs.manage`), or
+while they have a current document of its kind held there. Removed steps are archived; a step with
+the same title keeps its id. Open steps lead Needs you.
 
 | Route | Needs |
 |---|---|
@@ -50,8 +49,7 @@ wait in Needs you: the person's own, and how many people at your locations are s
 | `POST /onboarding` (`scopeId`, `personId`) | `staffdocs.manage` at the location |
 | `POST /onboarding/:id/done` (`done`) | the person, or `staffdocs.manage` at the location |
 
-Audit rows: `staffdocs.steps`, `.onboard`, `.tick`. The page is the Onboarding tab,
-`/staffdocs?tab=onboarding`.
+Audit rows: `staffdocs.steps`, `.onboard`, `.tick`. Page: `/staffdocs?tab=onboarding`.
 
 ## Pages
 
