@@ -30,7 +30,7 @@ sources: [modules/mail/src/arrival.ts, inbox.ts, module.ts, reader]
 | The list | tabs Primary, Updates and Assigned (to me) with their counts, then a bar: select all, refresh, mailbox and filter. A row (`src/list-rows.tsx`): dot, avatar, who, time, subject and first words on one line, a third for labels, files or the assignee. Times are in the company zone (`tz` in the summary) |
 | Instant filing | `src/reader/list.js`: archive, read, star, snooze, label, mute, done, open and waiting change the rows first and send ONE `POST /api/mail/inbox/mark` a batch (100 at most); a refusal puts them back with a toast; archive and snooze offer Undo. Spam, Updates, sweep and block stay forms. J, K, E and X wait while focus is in a field |
 | Reading | the Worker passes the stored copy along unread (the first 256 KB, all with `whole=1`, always a download); the phone reads it with the reader script, from the hook `GET /hooks/mail/reader/<version>/<file>` (postal-mime, DOMPurify and `src/reader/`, built into `src/generated/reader.ts` by `pnpm docs:build`) into a frame that never runs a script |
-| Replying | `POST .../reply` writes through email's Write from the mailbox's own address, added as a sender the first time at the mailbox's own location so those who may reply there may send from it, with In-Reply-To and References; a reply undone leaves it. `mode` is `reply`, `all` or `forward` (`forwardTo`, 1 to 10 addresses): reply all copies the other To and Cc (not the mailbox's own addresses, 20 at most); `quote` adds the quoted history (`src/quote.ts`, an inbound message's 200-character snippet); a forward carries its own block, no thread headers, no waiting clock and no remind; `later` (`{ day, time }`) schedules it and `draftId` sends a draft's files |
+| Replying | `POST .../reply` writes through email's Write from the mailbox's own address, added as a sender the first time at the mailbox's own location so those who may reply there may send from it, with In-Reply-To and References; a reply undone leaves it. `mode` is `reply`, `all` or `forward` (`forwardTo`, 1 to 10 addresses): reply all copies the other To and Cc (not the mailbox's own addresses, 20 at most); `quote` adds the quoted history whole (`src/quote.ts`); a forward carries its own block, no thread headers, no waiting clock and no remind; `later` (`{ day, time }`) schedules it and `draftId` sends a draft's files |
 | Stars and labels | a star (migration `1016`) for the whole team (`mail_threads.starred`); labels put on by a person or a rule, kept space-separated, lower-case with dashes (`labelName`), each with a colour from core-ui's `LABEL_COLORS` in `mail_labels`; a rename follows onto every conversation and rule, a removal takes it off them all |
 | Room | `GET /api/mail/inbox/usage`: messages, stored bytes and an estimate of the rows, from the mailboxes' running totals (`messages`, `stored_bytes`: added to on arrival, taken from by retention; no message is read), which retention keeps inside the free plan. `GET /api/mail/inbox/room` gives the left pane's Mail storage gauge (`{ storedBytes }`) the same way |
 
@@ -52,7 +52,7 @@ sources: [modules/mail/src/arrival.ts, inbox.ts, module.ts, reader]
 | `POST /api/mail/inbox/unsubscribe` | `mail.inbox.manage` | unsubscribe from a sender's list (`email`), moving its conversations to Updates in the mailboxes the person reads: `done`, or the sender's own `https` or `mailto` way |
 | `GET /api/mail/inbox/mailboxes/:id/team` | `mail.inbox.read` | the people who read the mailbox (`id`, `name`), for Assign and the Board |
 | `GET`, `POST /api/mail/inbox/threads/:id/notes` | `mail.notes.read`; `mail.notes.edit` | internal notes (`note` 1 to 4000 characters, `mentions` ids); the POST answers 201 |
-| `POST /api/mail/inbox/threads/:id/task` | `mail.inbox.read`, and the kit's `tasks.manage` | a task at the mailbox's place (`title`, else the subject; `notes`, `assignee` by email, `dueOn`), a link back in its notes and an internal note here, through `MailAddonDeps.tasks`; `mayTask` on the conversation says whether to offer it |
+| `POST /api/mail/inbox/threads/:id/task` | `mail.inbox.read`, and the kit's `tasks.manage` | a task at the mailbox's place (`title`, else the subject; `notes`, `assignee` by email, else the person; `dueOn`), a link back in its notes and an internal note here, through `MailAddonDeps.tasks`, once: with no `title` again it answers that task (`made: false`; migration `1048`); `mayTask` says whether to offer it |
 | `GET /api/mail/inbox/threads/:id/presence` | `mail.inbox.reply` | the WebSocket upgrade to the conversation's `MailPresence` room; 404 without the `presence` dep, 426 without an upgrade |
 | `POST /api/mail/inbox/threads/:id/reply` | `mail.inbox.reply` | answer the latest message (`body`, `all`, `remind` of 1, 3 or 7 days) |
 | `GET`, `POST /api/mail/inbox/rules`, `DELETE .../rules/:id` | read; manage | the rules and blocked senders; add and remove a rule (`automate`: automations hear of a team mailbox's new conversation as `mail.arrive`) |
@@ -71,9 +71,9 @@ under what is typed, with the sender's name filled in.
 
 ### The contact hook
 
-`MailAddonDeps.contact?: (env, tenantId, email, session) => Promise<Partial<ContactParts>>` (types
-in `@oltrem/email`) gives the panel the newest deal, booking, quote and invoice for an address,
-each only for a module the session may read; a part left out is null, a throw costs the parts only.
+`MailAddonDeps.contact?: (env, tenantId, email, session) => Promise<Partial<ContactParts>>` gives
+the panel the person and their newest deal, booking, quote and invoice, each only if the session may
+read that module, and `add`, where to add a sender the CRM lacks; a throw costs the parts only.
 `MailAddonDeps.people` also feeds the sender check.
 
 ### Working as a team

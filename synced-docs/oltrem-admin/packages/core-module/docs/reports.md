@@ -17,7 +17,9 @@ sources: [packages/core-module/src/module.ts, report.ts, pages.ts]
 `report`: a title, a tab (`money`, `customers`, `work`, `email`, `services`), a capability
 (`company: true` asks it at the root) and `read(period, ctx)`. It adds `GET
 /api/<module>/report?days=&to=YYYY-MM-DD`: `days` 7, 30 or 90 or 1 to 90
-(`REPORT_MAX_DAYS`) ending on `to`; anything else is 422. The answer:
+(`REPORT_MAX_DAYS`) ending on `to`; anything else is 422. `since=`, up to 90 days
+before the period, compares it with the same days counted from there (a month with the month before),
+and `trend.before` then runs to the period's first day. The answer:
 
 - up to 6 figures (`REPORT_FIGURES`), each `now` and `before` (`null` when unknown), with `good:
   'down'`, `currency` (smallest unit) or `unit` (`percent`, `days`, `bytes`);

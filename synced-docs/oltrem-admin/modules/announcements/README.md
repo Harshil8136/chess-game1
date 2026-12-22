@@ -12,53 +12,42 @@ const announcements = createAnnouncements<Env>({ bindings: (env) => ({ db: env.D
 const modules = [iam.module, /* ... */ withPages(announcements.module, announcementsPages)];
 ```
 
-It returns `store` and the manifest and stands on IAM and the audit log. No binding, secret or
-variable. Two capabilities on bit plane 20, read at the notice's place: `announcements.read` (see,
-mark read, confirm) and `announcements.post` (post, remove, see who has read).
+It returns `store` and the manifest and stands on IAM and the audit log; `send` and `outbox` carry the
+reminders. No binding, secret or variable. Two capabilities on bit plane 20, read at the notice's place: `announcements.read` (see,
+mark read, confirm) and `announcements.post` (post, change, remind, remove, see who has read).
 
 ## A notice
 
-Limits are `LIMITS` in `src/announcements.ts`.
+Limits are `LIMITS` in `src/base.ts`: title 200, text 8,000. `shownUntil` is its last day, or none
+until removed. The poster has read it. Words somebody else confirmed cannot change (`KIT-E-0422`):
+the record would lie. A removed notice keeps its reads and is there for the place's posters only.
 
-| Part | What it is |
-|---|---|
-| Title, text | `title` (200); `body` (8,000), shown as written |
-| Shown until | A last day (today or later) on Home and under Current, or none until removed; then Past. Days in UTC |
-| Must be confirmed | Each person's "I have read it", audited `announcements.confirm` |
-
-The poster has read it. A removed notice keeps its reads: gone for all but the place's posters, who
-see it under Removed.
+A reminder goes to who has not read it, by the notice each person chose, and stands first on Home;
+once in 20 hours a notice, five people a go through the outbox.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
-| `/announcements` | Chips Current (with unread count), Past, Removed (posters); **Post an announcement** in a dialog (place as chips when several); notices newest first, each Unread, Read, To confirm or Confirmed |
-| `/announcements/:id` | Place, poster, until when; **Mark as read** or **I have read it**, **Remove it** (confirmed); the text; who has read it and when, for posters |
+| `/announcements`, `/past`, `/removed` | A card a notice, unread first; posters see the readers' faces and **Remind** |
+| `/announcements/write` | Four starts, and Home as people will see it; also the first day's page, and `?change=` |
+| `/announcements/:id` | It whole, and who read it and when |
 
-| Route | Needs | What it does |
-|---|---|---|
-| `GET /posts` (`view`: `VIEWS`) | `announcements.read` | `listed` (100) from `scanned` (500), with when each was read and the unread count |
-| `POST /posts` | `announcements.post` at the place | Posts one |
-| `GET /posts/:id` | `announcements.read` at its place | One; its `readers` (500) for posters |
-| `POST /posts/:id/read` | `announcements.read` at its place | Marks read or confirms, once |
-| `DELETE /posts/:id` | `announcements.post` at its place | Removes it, keeping its reads |
+| Route | What it does |
+|---|---|
+| `GET /posts` (`view`), `GET /posts/:id` | The list with each notice's `seen`; one, with `readers` and `missing` |
+| `POST /posts`, `PATCH /posts/:id` | Posts, changes |
+| `POST /posts/:id/read`, `/remind`, `/restore`, `DELETE /posts/:id` | Reads or confirms once; reminds; puts back; removes |
+| `GET /places` | Where the person may post, and how many read there |
 
-Module parts: Needs you (unread, and to confirm) and search (titles where visible). For automations,
-`store.make(env, tenantId, { title, body, mustConfirm?, shownForDays?, key })` posts at the company
-once per `key` (the id comes from the key), by `system`, shown as posted by an automation; the
-`announceAction` passes the run's key. Audited, refusals too: `announcements.post`, `.read`,
-`.confirm`, `.remove`.
+Home names four unread notices with their button, and counts the rest. Who sees a place's notices is
+`audienceOf` in IAM. For automations, `store.make(env, tenantId, { title, body, mustConfirm?,
+shownForDays?, key })` posts at the company once per `key`, by `system`. Audited, refusals too:
+`announcements.post`, `.change`, `.remind`, `.read`, `.confirm`, `.remove`, `.restore`.
 
-## Tables and errors
+## Tables
 
-Migrations `0028`, `0233` (removal): `announcements_posts` (place, title, text, must confirm, last day, poster) and
-`announcements_reads` (who read which, when). No errors of its own: bad input is `KIT-E-0422`, no
-capability `KIT-E-0403`, not there `KIT-E-0404`.
+`0028`, `0233` (removal), `0254` (kind, last reminder): `announcements_posts`, `announcements_reads`.
 
-Not built: an email to the place on posting (an automation does it); an automation's notice at a
-place other than the company; how many have not read; reminders to confirm; files (a link does it).
-
-## Tests
-
-`test/announcements.test.ts`: the manifest; who may post, input checked, refusals audited; notices newest first with unread counted, Needs you; read once and confirmed, readers shown to posters only; shown until its day; removed ones keep reads, for posters; search. The client's screens test posts, confirms and removes one.
+Not built: an email to everybody on posting (an automation does it); an automation's notice at a
+place other than the company; files (a link does it).

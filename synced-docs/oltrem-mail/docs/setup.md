@@ -189,7 +189,7 @@ how that reader treated the sender before. The portal keeps marketing signs off 
 | A link whose words show one site and go to another | Write says it: filters read it as phishing |
 | Complaints | A campaign pauses itself above 0.1% spam reports, Gmail's target; all pause at 0.3% in 30 days (`campaigns.paused.complaints`), never resumed by themselves |
 | Postmaster data | Bulk mail carries `Feedback-ID: <campaign>:bulk:oltrem`: Postmaster Tools shows spam rate per campaign |
-| Business info without an address | A campaign waits for name, address, contact (CASL) |
+| Business details without an address | A campaign waits for name, address, contact (CASL) |
 
 The client's own part: everyday mail through a provider that does not track (Resend, Postmark, Mailgun); campaigns from their own subdomain (`news.example.com`); everyday mail as a
 letter from a person with a read reply address; DMARC to `p=quarantine` once reports pass;

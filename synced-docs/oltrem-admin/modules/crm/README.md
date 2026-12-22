@@ -100,7 +100,7 @@ follower but the actor through `send` (notification or email, by choice). A note
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
-| `/crm/contacts/import` | **Continue with Google** or a CSV, any headings, to any field (`import-fields.ts`): **Match columns**, **Check**; skipped rows, **Copy**, **Undo**, for a day |
+| `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, headed or not, to any field (`import-fields.ts`): **Match columns**, **Check**; the result names skipped rows (**Copy**); **Undo**, for a day |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
@@ -162,7 +162,7 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0177` | `crm_emails_stale`: sent threads by day, for the follow-up job |
 | `0179` | `crm_cases.thread_id` (support mail) |
 | `0187`-`0189`, `0204`, `0210` | `crm_fields.look`; activities by due day; products in `crm_search`; `crm_projects.plan`; phone tails |
-| `0247`-`0249`, `0264` | The pinned line; `crm_cases.wake_on`; `other_email`; `crm_projects.health` |
+| `0247`-`0249`, `0264`, `0274` | The pinned line; `crm_cases.wake_on`; `other_email`; `crm_projects.health`; suppliers by name |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs

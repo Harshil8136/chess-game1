@@ -1,10 +1,8 @@
 # @oltrem/shifts
 
-Who works when at each place. A planner drafts the week's shifts, each with a person or left open,
-and publishes the week: the place's people see it and everyone on it is emailed their shifts.
-People see their own on the phone and take open ones; a changed or cancelled shift tells the people
-on it; a planner copies the week before in one go. It plans the work; `@oltrem/timeclock` records
-the hours worked.
+Who works when at each place. A planner drafts a week, each shift with a person or left open, and
+publishes it: everyone on it is emailed their shifts. People see their own on the phone and take
+open ones. `@oltrem/timeclock` records the hours worked.
 
 ## Using it
 
@@ -29,6 +27,8 @@ const shifts = createShifts<Env>({
 const modules = [iam.module, /* ... */ withPages(shifts.module, shiftsPages)];
 ```
 
+Optional `away`, `holidays` and `worked` read its neighbours; without them the grid draws less.
+
 It returns `store` and the manifest, stands on IAM, the audit log and the company's clock, and adds
 one table, no binding, secret, variable or setting. Two capabilities on bit plane 27, held at a
 place: `shifts.view` (the published schedule, taking open shifts) and `shifts.plan` (plan, change,
@@ -44,24 +44,25 @@ remove, publish, drafts included). Everyone sees their own published shifts.
 | Given to a person of the company who is on, by address (`KIT-E-3703`), or left open | Nobody is put on a shift they cannot see |
 | An open published shift not yet started is taken once, by someone who sees the place and is free (`KIT-E-3702`) | The first to take it has it, with no clash |
 | Publishing emails each person their week's shifts there, from the queue (without `queue`, in the request, which a large week outgrows); a change emails who works it now and who no longer does; removal emails who worked it | Nobody learns of a change by surprise |
-| **Copy the week before** makes drafts at the same clock times, leaving out one whose person is busy or that exists, in one statement | One tap, across daylight saving; copying twice does nothing |
+| **Copy last week** makes drafts at the same clock times, leaving out one that exists or whose person is busy or off, in one statement | One tap, across daylight saving; copying twice does nothing |
+| Planning over approved time off needs `anyway` (`KIT-E-3704`); why is never shown | A yes, not a slip |
+| Who took a shift may give it back until it starts, by the audit log | An undo, not a swap |
 | A failed email is reported and never undoes the change | The schedule stays right when mail is down |
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
-| `/shifts` | Chips Mine or Schedule; the week before, this, after. For planners **Plan a shift** (addresses offered, the planner first), **Copy the week before** and **Publish the week (n)** in dialogs (publish offers only places with drafts, the most first). Mine: the person's shifts and open ones with **Take it**; Schedule: every shift where they see, drafts marked for planners |
-| `/shifts/:id` | When, how long, where, who or open, draft or not, the note; **Take it**, **Change it**, **Remove it** in dialogs |
-
-Places are chips when there is more than one. A planned shift returns to its week as a draft beside
-Publish; a publish with nothing waiting says "Nothing to publish there"; an address that is nobody
-of the company links to invite them on People.
+| `/shifts` | Planners: a week grid (seven day buttons on a phone), a hue a label, drafts dashed; a free cell reads "9 to 5 shop", empty means their usual; drag with Undo (`/ui/shifts.js`; every change is also a form). Staff: own next shifts and open ones with **Take it**. No shift yet: a first week, drafted from the hours worked, shop hours, two turns or nothing |
+| `/shifts/:id` | One shift; **Take it**, **Give it back**, **Change it**, **Remove it** |
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /shifts` (`view` `VIEWS`, `week`) | everyone | A week (`week` any day in it): `mine` (own and takeable) or `schedule` (`listed` 500), with drafts waiting and `draftPlaces`; past `listed`, `more`, and the page says so |
 | `POST /shifts` | `shifts.plan` at the place | A draft: place, day, two times, an address or none, a label (`label` 100) and note (`note` 500) |
+| `GET /week` (`week`) | everyone | What the page draws |
+| `POST /start` | `shifts.plan` at the place | Drafts a first week |
+| `POST /shifts/:id/untake` | `shifts.view` at its place | Gives a taken shift back |
 | `GET /people` | `shifts.plan` somewhere | The company's people who are on, the reader first, `people` (200) |
 | `GET /shifts/:id` | everyone | To who works it, sees its place once published, or plans it |
 | `POST /shifts/:id`, `/remove` | `shifts.plan` at its place | Change times, person, label, note; remove |
@@ -73,7 +74,7 @@ Module parts: Needs you (drafts and open shifts in the next `ahead` 14 days wher
 the privacy answer (every shift given to a person), and `store.calendar(env, session, from, to)`
 (own published shifts, `calendar` 200, titled `Shift: <label>`, for `@oltrem/connect`'s calendar
 link). Audited, refusals too: `shifts.plan`, `.change`, `.remove`, `.publish` and `.copy` (week and
-count), `.take`.
+count), `.take`, `.untake`, `.start`.
 
 ## Table and errors
 
@@ -81,16 +82,8 @@ Migration `0038`: `shifts_items` (place, person or none, start and end in UTC, l
 published, who planned it and when); `0223` adds the index for a week by start.
 
 Block `37xx`: `KIT-E-3701` busy then, `3702` cannot be taken (taken, a draft, or started), `3703` no
-such person who is on. A bad day or time is `KIT-E-0422`, not there `KIT-E-0404`, not a planner
-there `KIT-E-0403`.
+such person who is on.
 
-Not built: swaps and giving a shift up; a warning when the person is on time off; breaks and planned
-against clocked hours.
-
-## Tests
-
-`test/shifts.test.ts` (drafts, publishing, taking, changes, copying, privacy, the audit, calendar
-items, on the Mexico City clock) and `test/pages.test.ts` (the week, publishing, one change); each
-case is named in its test. The client template's screens journey plans, publishes and copies a week.
+Not built: swaps; breaks and planned against clocked hours.
 
 **Home figures (round 17 v2).** `home:` is `today`: the person's own published shifts that start today, by time, in the Today list.

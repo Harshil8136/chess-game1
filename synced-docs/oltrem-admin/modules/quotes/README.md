@@ -43,7 +43,7 @@ another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined
 
 Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). An answer is one write that checks the quote is still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept (`accepted_name`, `accepted_po`) and printed, and the reference is filled with it only when empty. Each customer open of the page or PDF adds one to `viewed_count` (never staff, nor in the two minutes after sending: mail scanners; `0162`).
 
-Business details: `/quotes/business`, as Quote settings under Billing's Settings tab, for quotes, invoices and packing slips, the setting `quotes.business_details` (no table). `GET`/`PUT /business`; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent` (six colours), `paperLogo` (`hide`). One standard paper (HTML and PDF) serves all three documents.
+Business details: `/quotes/business`, the setting `quotes.business_details` (no table). `GET`/`PUT /business`; `POST /business/sample` draws one from what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent` (six colours), `paperLogo` (`hide`).
 
 Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a percent (0.01-100) and one condition (a minimum subtotal, a CRM company, a minimum line quantity). The editor adds the best match as a discount until changed; saved quotes are never held to them; `GET /quotes/:id` gives `matchedRule` (core-module `matchRule`).
 
@@ -81,7 +81,7 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page, stamped with its state |
 | `GET /quotes/:id/pdf` | `quotes.view` at its place | A PDF: a draft made now, DRAFT across it; a sent quote the copy kept at send (made and kept now if none); `version=` one sent before |
 | `POST /quotes/:id` | `quotes.make` at its place | Changes a draft, as an invoice's; `PATCH` changes only what is given (`discountPercent`, or `discountAmount` on top, `addLines`, `validUntil`, `title`, `note`), on a sent quote's next version (`amend.ts`) |
-| `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft (`message` tops the email; `email: false` only marks it as sent), or emails an open one again under a new key; answers `told` and `waiting` |
+| `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft (`message` tops the email; `email: false` only marks it as sent, `byHand` until one goes), or emails an open one again under a new key; answers `told` and `waiting` |
 | `POST /quotes/preview` | `quotes.view` | Paper and totals for a body, not saved (the live preview) |
 | `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |
 | `POST /quotes/:id/duplicate`, `/withdraw` | `quotes.make` at its place | A new draft with the same lines; withdraws a draft or sent one |
@@ -100,7 +100,7 @@ Questions: `POST /quotes/:id/questions` and `.../:qid/answer` (`quotes.make`, ow
 
 Traveler: where the client passes `traveler` (manufacturing is mounted), `GET /quotes/:id/traveler` makes an accepted quote's PDF (as the PDF's rights): a page for each counted line with its details and steps from the Process detail (`PdfOptions.sheets`), no costs.
 
-CRM sync: `/quotes/new?email=&deal=&company=&contact=` fills the pickers, and a deal its name, first line and email (checked on save). Find a customer also reads `GET /customers/past`, here and in invoices. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
+CRM sync: `/quotes/new?email=&deal=&company=&contact=&product=` fills the pickers, and a deal its name, first line and email (checked on save). Find a customer also reads `GET /customers/past`, here and in invoices. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
 
 Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.revise`, `.unrevise`, `.withdraw`, `.template`, `.question`, `.answer`, and `quotes.accept` or `.decline` (the customers' door; `by: staff` when a person records it).
 

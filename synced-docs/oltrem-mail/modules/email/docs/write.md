@@ -2,7 +2,7 @@
 title: "@oltrem/email: Write, the Email pages and the composer"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-22
 sources: [modules/email/src/write-page.tsx, pages.tsx, folders.tsx, usage-page.tsx, rich-box.tsx, html-text.ts, written.ts]
 ---
 
@@ -13,9 +13,9 @@ sources: [modules/email/src/write-page.tsx, pages.tsx, folders.tsx, usage-page.t
 
 ## Write
 
-Email, Compose (`/email/write`) sends one email a person writes. With no
-address to send from, the page is the setup: connect an email service (Email, Providers), then read
-its addresses (`?intent=discover`, `POST /domains/discover`) or add one. [Ready to
+Email, Compose (`/email/write`) sends one email a person writes. With no address to send from the
+same form still opens and keeps a draft (`SetUpStrip`: one line above it leads to the set-up, or
+reads the service's addresses, `?intent=discover`, or adds one). [Ready to
 send](bulk-mails-pipe.md#ready-to-send) sits in the Send bar: a green check while every check
 passes, words when one needs a look; it opens to every check with Check again (`?intent=recheck`).
 A check that stops all mail is one red line atop the card: its fix and Check again (`ReadyStrip`).
@@ -42,10 +42,9 @@ Email uses core-ui's `MailShell`, `ConversationRow` and
 `ComposeSheet`. The folders sit on the left with Compose on top (on a phone, chips and a round
 Compose button).
 
-- **The pane**, the one menu (`shellPane(api, current)`), four places: the inbox's boxes with Sent and
-  Drafts and scheduled (`/email?box=…`, Inbox first, then Snoozed, Starred, Sent, Drafts and
-  scheduled, Archive, Spam; the rest under More), the labels, a line, then Campaigns,
-  Deliverability and Email settings. Without the Mail add-on `/email` shows Sent. Its foot gauges (**Sending today**, `GET /usage/brief`, and an add-on's) link to Usage and limits.  Built from `mailFolders`, `addMailFolders`,
+- **The pane**, the one menu (`shellPane(api, current)`), five places: Inbox, Sent,
+  Campaigns, Deliverability, Email settings; Drafts and scheduled, the other boxes
+  (`/email?box=…`) and the labels under More. Without the Mail add-on `/email` shows Sent. Its foot gauges (**Sending today**, `GET /usage/brief`, and an add-on's) link to Usage and limits.  Built from `mailFolders`, `addMailFolders`,
   `addMailFolderCounts` , `addMailPane` and
   `paneExtras`.
 - **Pages beside the folders** (`besideFolders`): Deliverability, Campaigns' tabs, and the kit's

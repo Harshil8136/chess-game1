@@ -1,7 +1,6 @@
 # @oltrem/automations
 
-The portal acts on its own, when something happens or on a schedule ("when a website form is
-answered, email the sales team"): one trigger and a flow of steps; every time it acts is a run.
+The portal acts on its own: one trigger and a flow of steps; every time it acts is a run.
 
 ## Using it
 
@@ -49,9 +48,8 @@ Limits are `LIMITS` in `src/automations.ts`.
 | `announce` | Title, What it says, Each person confirms, Shown for days (1–365) | At the company, on Home; the run's key its id. On a schedule, a reminder that comes back |
 | `chat`, `webhook` | Channel or Send to, Message | Through a developer connection that is on (Slack and the like, Zapier, Make, n8n, any URL), once per run key; never filled from data |
 
-`defineAction` fields are `text`, `textarea`, `emails`, `choice` (with options) or `connection`; `run` gets the
-env, company, automation, event, filled values and a run key, returns the run's note, and throws to
-fail.
+`defineAction` fields are `text`, `textarea`, `emails`, `choice` or `connection`; `run` returns the
+run's note, and throws to fail.
 
 ## Flows of steps (2026-12-20)
 
@@ -69,7 +67,7 @@ and writes a version that never changes; Restore makes an old one the draft; a p
 nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
 `automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
 keyed `<run key>.<step>`; a rule on the clock is a step too, and after a wait a run switched off or deleted stops. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running; daily the prune asks the Workflow about 10 runs over a day old and closes Failed one that errored, stopped or ended without its end. Five failed runs in a
-row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed to the alerts' recipients). One made before has version 0 and runs its action as before.
+row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed to the alerts' recipients). One made before is version 0 and runs its one action.
 
 ## How it runs
 
@@ -83,21 +81,21 @@ one on wakes it. Past `perHour` (60) one skipped run says so; the rest of the ho
 
 | Path | Shows |
 |---|---|
-| `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)**; with none yet, the ready-made ones; up to six, more to switch on |
-| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), with the icon of the part each starts from, how often it would have run in 30 days (a box a day), its steps and waits, **Switch it on** (made, published, on) or **Open in the builder**; **Describe it** when AI is on, **Mine**, **Start blank**. Someone who may only look sees the steps and who to ask |
-| `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Try again**, **Open** or **Switch on** |
-| `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, **Who may change it**, 50 runs |
+| `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones; up to six, more to switch on |
+| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press. Someone who may only look sees who to ask |
+| `/automations/attention` | Failed in 7 days, waiting over 30, switched off, each with its next step |
+| `/automations/:id` | The builder, what is missing, who may change it, 50 runs |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | Actions; automations; one with its runs; `timeZone` |
+| `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
-| `GET /starts` | read | Whether the reader may make one and switch it on; for an editor, how often each event happened on each of the last 30 days |
+| `GET /starts` | read | What the reader may do; each event's count on the last 30 days |
 | `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
 | `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it (if `editors` names people: them or a manager); a copy |
 | `POST /automations/:id/test` | test.run | A practice run |
 | `.../publish`, `.../restore/:version` | manage | Publish; restore |
-| `POST /automations` (`name`, `trigger`, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id` (and `editors`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
+| `POST /automations`, `PATCH /automations/:id` (and `editors`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
 | `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run` | Run now; a failed run again under its own key (steps that worked are not redone), or a call again |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
@@ -123,12 +121,10 @@ builds it from one call to the AI add-on's door (feature key `automations`). The
 `job` (`sort` and `extract` use the quick slot and answer JSON, `summarise` and `draft` the writer
 slot), a `prompt`, optional `text` and `schema`; its value for later steps is `{{s1.text}}`,
 `{{s1.data.label}}`, `{{s1.cost}}`. Practice runs call the door with `practice: true`
-(Workers AI, nothing paid). A live run is `automation:<id>` to the door. A refusal (off, at a limit)
-fails the step with the door's words and is not retried. Builder panel (server-rendered forms, plain
-POSTs): Describe it (`POST /ai/describe`, thinker; the draft must pass `lint`, one retry naming the
-problems, never saved; with no `automation`, `start` is its name and what starts it), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
-(`POST /automations/:id/ai/suggest`, thinker, hints). All need `automations.edit`; the flow view
-(`GET /automations/:id/flow`) carries `ai: { ok } | { ok: false, reason }`.
+(Workers AI). A refusal (off, at a limit)
+fails the step with the door's words and is not retried. In the builder: Describe it (`POST /ai/describe`, thinker; the draft must pass `lint`, one retry naming the
+problems, never saved), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
+(`POST /automations/:id/ai/suggest`, thinker, hints). All need `automations.edit`.
 
 ## Tests
 

@@ -1,41 +1,29 @@
 # @oltrem/survey
 
-Customer satisfaction in one tap. Someone asks a customer how it went (a case, a job, an invoice, a
-booking); the customer gets an email with a link, opens it with no sign-in and taps a number from 1
-to 5. The page shows CSAT (the share of 4 and 5 among the answers), the average, how many answered
-of how many were asked, a column for each month on the company's clock, and the latest answers. An
-optional add-on, off on a new portal until the Vendor ticks it on the Parts page.
+Customer satisfaction in one press. A client gets an email with five faces; a face opens a page, no
+sign-in. Survey lists the answers, an unhappy one on top until somebody called or made a task,
+beside the share of happy ones (CSAT: 4 and 5) by month and, from ten answers each, by who did the
+job. Its Ask tab lists the clients whose work just finished. An add-on, off on a new portal.
 
-## Using it
-
-```ts
-const survey = createSurvey<Env>({
-  index: iam.index,
-  bindings: (env) => ({ db: env.DB }),
-  send: async (env, message) => { /* the plain email send, once by message.key */ },
-  timeZone: companyClock,
-});
-const modules = [iam.module, /* ... */ withPages(survey.module, surveyPages)];
-// An automation step "Ask for a rating": actions: [surveyAction(survey)]
-```
-
-It returns `store`, the manifest and `origin(env)`. No binding, secret or variable. Two capabilities on
-bit plane 46, read at the company itself: `survey.read` (see the scores) and `survey.send` (ask).
-The error `KIT-E-4801` (already asked) is the module's block, `48xx`.
+`createSurvey` returns `store`, the manifest and `origin(env)`. Two capabilities on bit plane 46,
+read at the company itself: `survey.read` (see the scores) and `survey.send` (ask).
+Errors are `48xx`: `4801` already asked, `4802` nobody picked can be asked.
 
 ## How it works
 
 | Part | What it is |
 |---|---|
-| Ask | `POST /api/survey/asks` `{ to, about, label, ref? }`: one row in `survey_asks`, then one email with the link `/hooks/survey/<token>`. The row is written first and the email's key is the ask's id, so it is sent once. A send that fails closes the link |
-| Token | 32 random letters and digits; only its SHA-256 hash is kept. The link works 30 days |
-| Twice | The same address asked about the same `ref` (or, with none, the same label) while unanswered within 7 days is refused, `KIT-E-4801` |
-| Page | `GET /hooks/survey/:token`: the label and five one-tap buttons, each a small form, labelled "1 of 5, very unhappy" to "5 of 5, very happy". No script, no cookie, never cached; nothing about the customer |
-| Answer | `POST /hooks/survey/:token` records the score once. An answered, expired or unknown link, a bad score or a body over 4096 characters answers 404 with nothing said |
-| Comment | `POST /hooks/survey/:token/comment` once, 1000 characters at most, within an hour of the answer |
-| Summary | `GET /api/survey/summary?months=12`: CSAT, average, asked and answered by month, the last 30 days and the latest 50 answers |
-| Action | `surveyAction(survey)` is the automation action `survey.ask` (fields To, About, What it is about). It needs the portal's address: the Survey routes keep it in `oltrem_meta` (`survey.origin`, written only when it changes), so the Survey page must have been opened once |
-| Audit | `survey.ask` for each ask and `survey.answer` for each score, with no address |
+| Ask | `POST /api/survey/asks` `{ to, about, label, ref? }`: one row in `survey_asks`, then one email, sent once by the ask's id. A send that fails closes the link. `clients` (the CRM) says whose address it is and who did the job |
+| Finished work | `GET /finished` (`ask.ts`): projects done, cases solved and invoices paid in 14 days, as the person may see, one a client. `POST /finished` asks those picked, 4 a press (9 queries an email) |
+| Ask by itself | The ready-made automations, switched by `/api/automations/ready/:id`. With a `ref` a record is asked about once |
+| Email | `ask-mail.ts`: the logo (`/:token/logo`), the question and the faces as pictures (`/face/:n`). A face adds `?face=`, which only picks it: mail scanners open links, so the page's button answers |
+| Token | 32 random letters and digits, kept as a SHA-256 hash; 30 days |
+| Twice | The same address and `ref` (or label), unanswered within 7 days, is refused |
+| Page | `/hooks/survey/:token`: the company's look and five faces, one form, no script or cookie. The score is kept once; one comment follows within an hour. A used or old link answers 404 |
+| Follow | `POST /answers/:id/follow` `{ how }`: `call`, `task`, or `none` to undo, for a 1 or 2 |
+| Show | `POST /answers/:id/show`: one email asks whether their words may be shown; yes or no, once |
+| One record | `GET /asks?about=case&ref=<id>`: its last ask and answer, and whether to ask; a solved case shows it |
+| Who | Names who did the job only to them and to whoever may see the CRM's team |
+| Action | `surveyAction(survey)` is the automation step `survey.ask`. The portal's address for it is kept in `oltrem_meta` |
 
-Personal data: `survey_asks.to_email` holds the customer's address and `comment` what they wrote.
-Table `survey_asks` comes from `migrations/0200_survey.sql`.
+How people answered never decides who is asked for a public review (review gating is forbidden). Personal data: `to_email`, `client`, `comment`.

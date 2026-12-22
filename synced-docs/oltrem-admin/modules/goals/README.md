@@ -33,4 +33,6 @@ itself: `goals.read` (see goals) and `goals.manage` (add, change, archive, refre
 | Needs you | For people who manage goals: one item for each goal that is behind, after day 10 of the month |
 | Audit | `goals.create`, `goals.edit`, `goals.archive` and `goals.unarchive` |
 
+With no goal yet the page offers up to six figures (`GET /first`; only last month is stored, so older months are read for one figure on request).
+
 Tables `goals`, `goals_figures` and `goals_points` come from `migrations/0198_goals.sql`.

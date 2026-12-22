@@ -23,7 +23,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST :id/use-list` (`listId`, `add`, `part`: a `field` and up to 20 `values`, '' being empty; kept as `listPart` for a copy or the same list again, null for all of it), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
-| `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
+| `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `restDays`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
 | `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after |
 | `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`: who got it, no click, no answer); save a draft's name, subject, preview text, topic (no audit); the A/B test |

@@ -109,11 +109,30 @@ Each kit file's integrity hash is in `kit.json`.
 | `0251_bookings_series.sql` | `@oltrem/bookings` |
 | `0252_expenses_kept.sql` | `@oltrem/expenses` |
 | `0253_expenses_client.sql` | `@oltrem/expenses` |
+| `0254_announcements_kind.sql` | `@oltrem/announcements` |
 | `0255_records_look.sql` | `@oltrem/records` |
 | `0256_users_morning.sql` | `@oltrem/users` |
 | `0257_records_added.sql` | `@oltrem/records` |
 | `0261_access_use.sql` | `@oltrem/core-config` |
+| `0262_survey_answers.sql` | `@oltrem/survey` |
 | `0264_crm_project_health.sql` | `@oltrem/crm` |
+| `0265_fieldjobs.sql` | `@oltrem/fieldjobs` |
+| `0266_timeclock_break.sql` | `@oltrem/timeclock` |
+| `0267_iam_overrides_capability.sql` | `@oltrem/core-config` |
+| `0268_timeoff_half.sql` | `@oltrem/timeoff` |
+| `0269_staffdocs_needed.sql` | `@oltrem/staffdocs` |
+| `0270_receiving_deliveries.sql` | `@oltrem/receiving` |
+| `0271_crm_activities_todo.sql` | `@oltrem/crm` |
+| `0272_receiving_slips.sql` | `@oltrem/receiving` |
+| `0273_survey_ref.sql` | `@oltrem/survey` |
+| `0274_crm_suppliers.sql` | `@oltrem/crm` |
+| `0275_receiving_fast.sql` | `@oltrem/receiving` |
+| `0276_stock_moves_day.sql` | `@oltrem/stock` |
+| `0277_moneyahead.sql` | `@oltrem/moneyahead` |
+| `0278_fieldjobs_repeat.sql` | `@oltrem/fieldjobs` |
+| `0285_stock_list.sql` | `@oltrem/stock` |
+| `0286_tasks_lists.sql` | `@oltrem/tasks` |
+| `0287_approvals_lists.sql` | `@oltrem/approvals` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -139,6 +158,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1045_campaigns_rest.sql` | `@oltrem/campaigns` |
 | `1046_mail_moved.sql` | `@oltrem/mail` |
 | `1047_campaigns_design_subject.sql` | `@oltrem/campaigns` |
+| `1048_mail_task.sql` | `@oltrem/mail` |
 
 | This client's migration |
 |---|

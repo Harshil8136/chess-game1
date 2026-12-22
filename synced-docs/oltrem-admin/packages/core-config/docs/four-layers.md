@@ -94,7 +94,7 @@ through it.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number`, `switch`, `choice`, `list`, `other` with `setOn`) and whether the caller may change it |
+| `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number`, `switch`, `choice`, `list`, `other` with `setOn`) and `canEdit`; `q=` finds by words |
 | `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals |
 | `PUT .../look/:key` (`settings.theme`, `settings.nav_*`) | `look.default.edit`; colours `look.brand.edit`; a lock `look.lock` | the Appearance page's Publish: a lock row (`personal.*` false, `settings.nav_locked`) changes only with `look.lock` |
 | `POST .../brand/apply`, `GET .../brand/selections` | `look.brand.edit` or `brand.kit.manage` | a signed logo choice, audited `brand.apply`; or the choices |

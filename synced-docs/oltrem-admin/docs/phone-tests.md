@@ -52,7 +52,7 @@ split on 2026-11-15 like the Email list.
 
 ### The Files page, 23 November
 
-Owed in [their own list](phone-tests-files.md): the Files page, P447 to P603 (100 rows).
+Owed in [their own list](phone-tests-files.md).
 
 ### The flows fixed on 15 November
 
@@ -60,11 +60,11 @@ Owed together in [their own list](phone-tests-flows.md).
 
 ### The CRM
 
-Owed in [their own list](phone-tests-crm.md), P1391-P1401, P1410-P1416, P1430-P1434, P1460-P1464.
+Owed in [their own list](phone-tests-crm.md).
 
 ### Reports
 
-Owed in [their own list](phone-tests-reports.md), P900-P905, P970-P974, P976-P989, P1000-P1002.
+Owed in [their own list](phone-tests-reports.md), P3316-P3319.
 
 ### The Apps page
 
@@ -72,8 +72,7 @@ Owed in [their own list](phone-tests-apps.md), P376-P385, P468-P474, P512-P514, 
 
 ### Email and Mail
 
-Owed in their own list, [Phone tests owed: Email and Mail](phone-tests-email.md), kept apart so
-each list stays small enough to read whole.
+Owed in [their own list](phone-tests-email.md).
 
 ### The Wiki
 
@@ -82,6 +81,18 @@ Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/ph
 ### Stock and Staff documents
 
 Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-stock.md).
+
+| # | Open | You should see |
+|---|---|---|
+| P3995 | Staff documents | Who has what, two documents a line; press Add, take a photo, Save |
+| P3996 | One of them | Its picture, and the days left on a bar |
+| P3997 | Staff documents, Starting | Somebody new; tick a step, the bar moves |
+| P3998 | Staff documents, Ask | Copy the link, send a photo from it, then Check and Keep it |
+| P3999 | Survey | Ask yourself, press a sad face; Call them, then Put it back; press a face to filter. Ask: mark a project done, ask its client; Ask by itself on and off |
+
+### Field jobs, Time clock, Bill hours and Onboarding
+
+Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-staff.md), P2630-P3065 and P4100-P4123.
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-visual-run-2-home.md):
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-email-pages-workover.md):

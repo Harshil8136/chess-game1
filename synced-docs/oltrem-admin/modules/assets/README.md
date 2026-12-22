@@ -14,22 +14,18 @@ const assets = createAssets<Env>({
     await email.send(env, {
       tenantId: m.tenantId,
       template: ASSET_MESSAGE.id,
-      to: [{ email: m.to }],
-      data: { subject: m.subject, text: m.text },
-      messageKey: m.key,
+      /* to, data and messageKey, from `m` */
     });
   },
 });
 const modules = [iam.module, /* ... */ withPages(assets.module, assetsPages)];
 ```
 
-It returns `store` and the manifest and stands on IAM and the audit log. `send` tells a person of the
-company; `mail` emails any address (without it nobody is asked back); `outbox` holds the news until
-Undo has passed. No binding, secret, variable or setting.
+It stands on IAM and the audit log. `send` tells a person of the company; `mail` emails any address
+(without it nobody is asked back); `outbox` holds the news until Undo has passed.
 
 Two capabilities on bit plane 24, read at the item's place: `assets.view` and `assets.manage` (add,
-edit, hand on, take back, retire). Whoever holds an item sees it and gives it back (`assets.self`,
-every account).
+edit, hand on, take back, retire). Whoever holds an item sees and returns it (`assets.self`).
 
 ## An item
 
@@ -43,7 +39,7 @@ Limits are `LIMITS` in `src/assets.ts`.
 | Moves | `MOVES`: added, given (to whom, `note` 500), returned, retired (why), with who and when; the newest `moves` (50) shown |
 
 Handed only to a person of the company who is on, or the person signed in, the Vendor included
-(`KIT-E-3402`, linking People to invite). Handing it on records returned and given. It changes hands
+(`KIT-E-3402`, linking People to invite). It changes hands
 only from the holder the page showed, so two moves at once give one (`KIT-E-3403`). Retired only when
 nobody holds it.
 
@@ -53,6 +49,7 @@ nobody holds it.
 |---|---|
 | `/assets` | A row a person with their things, whoever left first, then the shelf; press or drag a thing to hand it on; with nothing yet, or `?add=many`, a box read one thing a line (core-ui `readThings`) |
 | `/assets/things`, `/retired`, `/yours` | Everything in a list; what was retired; the reader's own, to give back |
+| `/assets/labels` | A label a thing with a QR code to its page (`?id=` one, `?find=`), 48 a page, to print |
 | `/assets/:id` | Who had it as a line in time, its moves, Edit, Hand on, Take back, Retire |
 
 | Route | Needs | What it does |
@@ -85,6 +82,6 @@ Not built: photos and signatures at hand-over; value and purchase date; reminder
 | File | Covers |
 |---|---|
 | `test/assets.test.ts` | Who may do and see what; one item per tag; moves, undo, the news and the emails; many at once; search; privacy |
-| `test/pages.test.ts` | Who has what; the first day; the line in time; Undo; refusals that link their fix |
+| `test/pages.test.ts` | Who has what; the first day; the line in time; labels; Undo; refusals that link their fix |
 
 The client template's screens journeys walk both.

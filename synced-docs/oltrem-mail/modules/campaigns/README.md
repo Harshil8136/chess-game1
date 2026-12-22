@@ -32,8 +32,8 @@ or one status (`?limits=bars|cards|status`, kept in a cookie).
 
 **Consent and the gate (2026-12-20).** A campaign's people come only from a saved list
 (or a form, below). Only people whose consent record (`email_consent`) allows marketing on the
-send date get it, checked again before each send; the rest are skipped as "no consent for marketing"; a campaign `topic` (1038) also skips who chose other topics. The footer is locked: the business name, mailing address
-and a contact from the portal's `quotes.business_details` setting, then the optional
+send date get it, checked again before each send; the rest are skipped as "no consent for marketing"; a campaign `topic` (1038) also skips who chose other topics. The footer is locked: business name, mailing address
+and a contact from `quotes.business_details` (or Invoices', or `campaigns.business_*`), then the optional
 `campaigns.footer` line, then the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the
 check Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
 carries the link and a `mailto:` (sender's address, subject "unsubscribe"; Mail acts on DMARC pass).

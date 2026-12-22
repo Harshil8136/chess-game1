@@ -39,7 +39,7 @@ a page of the portal.
 
 | Path | Shows |
 |---|---|
-| `/wiki` | Chips All pages, Due for review, Archived; **New page** in a dialog (place; start from Blank, How-to, Policy, Checklist or Meeting notes); a search of titles and text; the pages as a tree, or a table for a search or a view |
+| `/wiki` | Chips All pages, Due for review, Archived; **New page** in a dialog (place; start from Blank, How-to, Policy, Checklist or Meeting notes); a search of titles and text; the pages as a tree, or a table for a search or a view. Empty: ready pages by business kind or `.txt`/`.md` files (`/add`), or for a reader who writes and a way to ask, made a task (`/ask`) |
 | `/wiki/:id` | Its path; the text; Read by, Owner, Review, Changed; the pages inside; **Edit**, **Still right** when due; New page inside; under More, Versions, Move, Review schedule, Archive (confirmed); an archived page's warning band with Restore it |
 | `/wiki/:id/edit` | Title and text, with the version read; a refused save keeps the words |
 | `/wiki/:id/history` | The versions, newest first; one read in full, and **Bring this version back** |
@@ -73,7 +73,5 @@ outside the company; a page read by the AI assistant as knowledge.
 
 ## Tests
 
-`test/wiki.test.ts`: the text reader (blocks, inline parts, unsafe links kept as text); the
-manifest; who may write where, refusals audited; versions, a stale save refused, a version brought
-back; moves that keep the tree sound; review days, Needs you and Still right; archive and restore;
-search where readable.
+`test/wiki.test.ts`: the text reader, the manifest, places, versions, moves, reviews, archive and
+search. `test/first-day.test.ts`: the empty wiki, for a writer and a reader.

@@ -1,23 +1,17 @@
 # @oltrem/stock
 
-What the company keeps on hand: ingredients, supplies, parts, goods. Each item sits at a place whose
+What the company keeps on hand. Each item sits at a place whose
 roles decide who sees and who changes it, with a unit, a SKU and a reorder point. The quantity
-changes only by a move (stock in, stock out, a count or a transfer), and every move is kept, so the history
-always adds up. When an item reaches its reorder point it waits in Needs you for the people who
-restock it. An optional add-on, off on a new portal until the Vendor ticks it on the Parts page.
+changes only by a move (stock in, stock out, a count or a transfer), and every move is kept. When an item reaches its reorder point it waits in Needs you for the people who
+restock it. An add-on, off on a new portal.
 
 ## Using it
 
-```ts
-const stock = createStock<Env>({ index: iam.index, bindings: (env) => ({ db: env.DB }) });
-const modules = [iam.module, /* ... */ withPages(stock.module, stockPages)];
-```
-
-It returns `store` and the manifest and stands on IAM and the audit log. No binding, secret,
-variable or job. Two capabilities on bit plane 43, read at the item's place: `stock.read` (see
+`createStock({ index, bindings })` returns `store` and the manifest. Two capabilities on bit plane 43, read at the item's place: `stock.read` (see
 items and moves, search) and `stock.edit` (add, change, move, archive).
 
-A cut list says so under the table (`more`).
+A cut list says so under the table (`more`). With no item yet, who may add gets a table to type or
+paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once), Products or a CSV.
 
 ## An item
 
@@ -33,7 +27,7 @@ Limits are `LIMITS` in `src/base.ts`.
 
 A move is `in` (adds), `out` (subtracts; refused when it would go below zero, with nothing written)
 or `count` (sets what is on hand). The new quantity and its move row are written in one batch, each
-guarded by the same test, so a change made meanwhile cannot take the quantity below zero. The
+guarded by the same test. The
 starting quantity of a new item is recorded as its first move.
 
 ## Transfers and counts
@@ -54,16 +48,9 @@ counted.
 | `/stock` | A line of numbers (items, low, out of stock); chips All, Low, Archived; a search of names and SKUs; **New item** in a dialog; a table with the item, SKU, on hand, reorder point, location and a Low or Out word |
 | `/stock/:id` | Its facts; a form to record In or Out with a note; **Transfer** and **Count** in dialogs; its recent moves; **Edit**, **Archive** (confirmed); an archived item's warning band with Restore it |
 
-| Route | Needs | What it does |
-|---|---|---|
-| `GET /items` (`view` all, low or archived; `q`) | `stock.read` | `scanned` (1,000) by name, or `found` (100) for a search; with the totals |
-| `POST /items` | `stock.edit` at the place | Adds one, with the quantity on hand now |
-| `GET /items/:id` | `stock.read` at its place | One, with its latest `moves` (50) |
-| `PATCH /items/:id` | `stock.edit` at its place | Name, SKU, unit, reorder point, note; a SKU in use at the location is 409 |
-| `POST /items/:id/move` | `stock.edit` at its place | `kind`, `qty`, `note`; answers `onHand` |
-| `POST /items/:id/transfer` | `stock.edit` at both places | `toScopeId`, `qty`, `note`; answers `toItemId` |
-| `POST /items/:id/count` | `stock.edit` at its place | `counted`, `note`; answers `onHand` |
-| `POST /items/:id/archive` | `stock.edit` at its place | `archived` true or false |
+Routes are under `/api/stock` (`src/module.ts` lists them, `src/types.ts` their shapes): reading needs
+`stock.read`, every write `stock.edit` at the item's place, a transfer at both. The list reads
+`scanned` (1,000) by name, or `found` (100) for a search; an item shows its latest `moves` (50).
 
 Module parts: Needs you (the items at or below their reorder point, for people who change stock at
 their place) and search (names and SKUs where readable). Audited, refusals too: `stock.create`,
@@ -72,11 +59,10 @@ falls to its reorder point, for automations.
 
 ## Tables and errors
 
-Migrations `0196`, `0220`, `0225` and `0232`: `stock_items` (place, name, SKU, unit, on hand and reorder point in thousandths,
-note, made, changed, archived) and `stock_moves` (each move: kind, quantity, what was on hand before and after,
-note, by whom, when, source). A SKU in use is `KIT-E-0409`.
+`stock_items` and `stock_moves` (what was on hand before and after, by whom, from which source), in
+thousandths. A SKU in use is `KIT-E-0409`.
 
-Not built: purchase orders and suppliers; costs and values; barcodes.
+Not built: purchase orders; costs and values; barcodes.
 
 ## From Receiving and Shipping
 
@@ -87,9 +73,3 @@ shipment back. Another unit (pcs and each are one) is reported, not moved.
 A move's source makes it happen once; `intent` keeps the follow in the outbox with the receipt's or
 shipment's own write, so a request cut off after it is made good. A shipment sent before 22 Dec 2026
 gives nothing back when cancelled.
-
-## Tests
-
-`test/stock.test.ts`: items, SKUs, moves with decimals, below zero refused, archive, low list,
-Needs you, search, access, audit, `follow`,
-transfers and counts.
