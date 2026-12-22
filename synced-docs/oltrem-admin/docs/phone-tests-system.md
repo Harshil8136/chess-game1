@@ -36,6 +36,12 @@ From [using it](../modules/backup/docs/using-it.md#testing-a-copy):
 |---|---|---|
 | P4440 | Backups, once a copy exists: Test a copy, choose your key file, Test the copy | "It opened", with its tables and rows; closed, the page says when |
 
+From [README](../modules/github/README.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P4600 | Status, Deployments; press a square | Live since when; that release, how it ended and what is new in it |
+
 From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
 
 | # | Open | You should see |

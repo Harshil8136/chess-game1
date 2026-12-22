@@ -26,7 +26,7 @@ const modules = [iam.module, customers.module, /* ... */ withPages(invoices.modu
 | `bindings().bucket` | The client's `FILES`. A PDF is made each time; with it a sent one is kept (`invoices/pdf/<tenant>/<invoice>/v<version>.pdf`), written on send before the email (a failed write fails it) |
 | `payments` | No card payments |
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
-| The quotes module | The new form starts blank; with it, it offers accepted quotes not billed yet |
+| The quotes module | The new form starts blank; with it, it offers accepted quotes not billed yet, and `quoteStep` lets an automation make the draft of one |
 
 Three capabilities on bit plane 29, read at the invoice's place: `invoices.view` (the invoices, lines
 and history), `invoices.make` (make, change, send, email again, record or undo a payment, void) and
@@ -75,7 +75,7 @@ and its share of the tax; it lowers the balance and the sales tax, and is no mon
 once paid, it leaves an amount to give back, which **Record refund** records (no money moves; Stripe's news joins that row).
 
 **One payment for several** (`src/several.ts`): on the statement, the longest due first, 10 at a
-time, all or none, one receipt.
+time, all or none, one receipt, an `invoices.pay` audited on each.
 
 **A line from another module** (`src/on-draft.ts`, `addToDraft`): on the customer's newest draft at the
 place in the currency, never one that bills a quote, corrects or repeats.

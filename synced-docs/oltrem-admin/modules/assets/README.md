@@ -10,13 +10,7 @@ you and on top of the page, with the email that asks for it.
 ```ts
 const assets = createAssets<Env>({
   bindings: (env) => ({ db: env.DB }),
-  send: async (env, m) => {
-    await email.send(env, {
-      tenantId: m.tenantId,
-      template: ASSET_MESSAGE.id,
-      /* to, data and messageKey, from `m` */
-    });
-  },
+  send: (env, m) => sendMail(env, ASSET_MESSAGE.id, m), // to, subject, text, key
 });
 const modules = [iam.module, /* ... */ withPages(assets.module, assetsPages)];
 ```
@@ -68,8 +62,7 @@ Module parts: search, Needs you, the leaving list and the privacy answer. Audite
 ## Tables and errors
 
 Migration `0034`: `assets_items` (place, name, tag, notes, holder and since, retired) and
-`assets_moves` (item, move, person, who, when, note), a table of their own since each item's page
-reads them and the audit log is not read by item.
+`assets_moves` (item, move, person, who, when, note).
 
 Block `34xx`: `KIT-E-3401` the tag names another item, `3402` not a person of the company who is on,
 `3403` it can no longer change that way. Bad input or retiring without a reason is `KIT-E-0422`, no
@@ -79,9 +72,4 @@ Not built: photos and signatures at hand-over; value and purchase date; reminder
 
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/assets.test.ts` | Who may do and see what; one item per tag; moves, undo, the news and the emails; many at once; search; privacy |
-| `test/pages.test.ts` | Who has what; the first day; the line in time; labels; Undo; refusals that link their fix |
-
-The client template's screens journeys walk both.
+Each file under `test/` opens with what it covers.

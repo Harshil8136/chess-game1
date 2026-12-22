@@ -27,16 +27,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3097 | Press your phone’s Back with Ask AI open | The panel closes, your text stays |
 | P3098 | Ask AI “how are we doing?” | Two sentences, then figures with bars; a press on a bar says its amount |
 | P3099 | Ask AI about one customer | A card with their name, facts and Write, Call, Add a task |
-| P3100 | AI, Models | A line a provider; a dot opens its card |
-| P3101 | Tap a job’s model, pick another | The row shows it; Ask AI uses it |
-| P3102 | AI, Knowledge: Try it “when are you open?” | The answer, and Used on its item |
-| P3103 | To answer, open one, Draft it for me, Save | It leaves the list; AI knows it |
-| P3104 | Open an item, Tidy the text; then Delete, Undo | The text waits for Save; Undo puts it back |
-| P3105 | AI, Settings: tap Tasks, Reads only | It slides over |
-| P3106 | Tap another role | Its own columns |
-| P3107 | AI, Chat: the clock, a past chat | Its answers |
-| P3108 | A role without “Use the AI assistant” | No AI anywhere |
-| P3109 | Activity, What AI can do: a question | Typed, not sent |
 | P3110 | Ask “what can you do” | Questions to tap |
 | P3111 | Ask “move <a deal> to Won” | A card |
 | P3112 | Ask “give <a customer> 10% off” | The quote's new total, Undo |
@@ -54,3 +44,16 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3994 | A step's To or Subject, Insert a value | The record's values by name; the map says "Customer's email" |
 | P3322 | Integrations, Developer, a webhook | What was sent and what it hears; Send a test |
 | P3323 | API keys, Create API key, Access | A line a group with None to Manage |
+| P3325 | Integrations, Connected, a service | Its state; its key box if that is the fault |
+
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-automations-do-the-work.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P4441 | New automation, Make the invoice when a quote is accepted, Switch it on; accept a quote | A draft invoice and a task that links to it |
+| P4442 | New automation, Order a low item once it has a yes; let an item run low | A request in Approvals; after the yes, the order in Receiving |
+| P4443 | A builder, plus, Work | Ask for a yes, Order it again, Open a deal, Move a deal, Bill a quote |
+| P4444 | That automation, Test | "Not done:" on each step, nothing made |
+| P4445 | Add a bill, type a supplier you do not have, Continue | The name still there, with Add |
+| P4446 | Bookings, a booking that repeats | Its first day, "4 times until" the last |
+| P4447 | Chase a supplier who is late on; order two lines at once | One run, "… and 1 more" |

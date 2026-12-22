@@ -65,7 +65,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4013 | Clients book: pick someone's time, switch it on | The real page beside it; changes save at once |
 | P4014 | That page's link, on a phone | Your colours, day tiles, times under them |
 | P4016 | Your own booking: Change it, a taken time, Save | It says who has it; what you typed is still there |
-| P4017 | Book, Repeat: Every week, 4 times, with one of the days taken | The taken day is named; Book the 3 free ones, and Undo takes them all back |
 | P3731 | A contact: Other email, type one; search for it | That contact; mail from it is there |
 | P3732 | A note, on a contact and on a case: Mention, pick one | Their name in it; they hear |
 | P4017 | Book, Repeat: Every week, 4 times, with one of the days taken | The taken day is named; Book the 3 free ones, and Undo takes them back |

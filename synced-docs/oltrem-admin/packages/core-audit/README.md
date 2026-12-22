@@ -64,7 +64,7 @@ for an unknown address; refused ones 1,000 a day, then one an hour, no GET; the 
 ## Reading and checking
 
 `list({ actor, action, target, module, outcome, kind, q, count, since, until, before, limit })` pages
-newest first (`kind`: `people`, `automatic`, `portal`, `outside`, `keys`, `ai`; `q` anywhere, `%` and `_` literal; `count` adds counts
+newest first (`kind`: `people`, `vendor`, `automatic`, `portal`, `outside`, `keys`, `ai`; `q` anywhere, `%` and `_` literal; `count` adds counts
 across every page) with a `before` cursor. `range(since, until, limit)` gives a range oldest first.
 `verify({ from, to })` names the rows whose hash no longer matches: it covers all but the sequence, `kind` and `fold`; details are canonical JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`), at most `FEED.scan` rows. Key and AI reads are counted per minute (`oltrem_audit_reads`); refusals stay rows.
 `actionPatterns(raw, most)` checks what a webhook or an automation listens for (`*`,

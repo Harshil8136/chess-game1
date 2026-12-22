@@ -14,6 +14,7 @@ const automations = createAutomations<Env>({
     announceAction(announcements.store),
     chatAction(connections, chatApps), // Slack, Teams, Discord, Google Chat
     webhookAction(connections, hookApps), // Zapier, Make, n8n, any URL
+    ...approvals.steps, // steps that change a record, offered by their module
     // a client's own: defineAction({ id, title, summary, fields, check?, run })
   ],
   timeZone: async (env) => 'America/Mexico_City', // the company's clock (UTC when left out)
@@ -51,23 +52,40 @@ Limits are `LIMITS` in `src/automations.ts`.
 `defineAction` fields are `text`, `textarea`, `emails`, `choice` or `connection`; `run` returns the
 run's note, and throws to fail.
 
-## Flows of steps (2026-12-20)
+## Flows of steps
 
 A flow (`src/flow.ts`) is a tree of steps: the actions handed in, `if`, `paths`, `loop` (200 items),
 `wait` (a span or a date, business days, quiet hours), `waitfor` (an audited action, with a time to
-give up), `stop`, `note`. `ai` is open only when the portal passes `ai` (see AI step below), AI is on and the `automations` feature switch is on; otherwise the builder shows the reason and publishing names it.
-Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company`, `sN`, `item`, `error`
-(`src/expr.ts`, no eval). `record` is what the event is about (the invoice, its customer's email, what is
-still to pay): the `facts` its module gives, read anew by each step that names it, so a check after a
-wait sees it as it is then; publishing asks for that record's own read permission. A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
-steps, 6 levels, 10 paths, 900 Workflow steps a run.
+give up), `stop`, `note`, and `ai` (below). A step retries, skips, stops or takes an error path.
+`FLOW_LIMITS`: 60 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
-A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing, making one or switching it on checks it (`lint`, and that the person holds each action's `capability`, and `ai.assistant.run` for an AI step, `KIT-E-2706`)
-and writes a version that never changes; Restore makes an old one the draft; a practice run sends
-nothing and skips waits. A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any other starts
-`automations.flow` in the Workflow, where neighbouring quick steps share one step and each action is
-keyed `<run key>.<step>`; a rule on the clock is a step too, and after a wait a run switched off or deleted stops. The tick wakes runs waiting for an audited action, 10 a tick, from its own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed, never Running; daily the prune asks the Workflow about 10 runs over a day old and closes Failed one that errored, stopped or ended without its end. Five failed runs in a
-row switch it off (`pausedReason`) and raise a warning alert (`alerts`, emailed to the alerts' recipients). One made before is version 0 and runs its one action.
+Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company`, `sN`, `item`,
+`error` (`src/expr.ts`, no eval). `record` is what the event is about: the `facts` its module gives,
+read anew by each step that names it. Publishing asks for its own read permission.
+
+A draft is saved whole (64 KB, `ifMatch`). Publishing, making one or switching it on checks it (`lint`,
+and that the person holds each action's `capability`) and writes a version that never changes; Restore
+makes an old one the draft. A practice run sends and changes nothing and skips waits.
+
+A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
+other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, a run
+switched off or deleted stops. The tick wakes runs waiting for an audited action (on its target or one of its `targets`), 10 a tick, from its
+own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed: the daily
+prune closes 10 left behind. Five failed runs in a row switch it off
+(`pausedReason`) and raise an alert. One made before flows is version 0.
+
+## Steps that change a record
+
+A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
+`crm.deal`, `crm.deal-stage`, `invoices.of-quote`. The portal lists them in `actions`; the builder
+draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
+
+- It acts as the person who published the version, with the rights they have at that moment (`actAs`).
+  Without the right, the step fails with their name.
+- Its record's id comes from the run's key, so a step tried again makes no second.
+- The audit row names the automation (`details.automation`); its own changes never set it off. What it
+  wrote is marked `outside`: a form may have filled it, and Ask AI then asks before each change.
+- `waitfor` with `approvals.answer` goes on at a yes or a no; `{{sN.data.answer}}` is `yes` or `no`.
 
 ## How it runs
 
@@ -112,19 +130,16 @@ each run's version and path (`s1:o,s2:b1`).
 Block `2700`–`2799`: `2701` no such action, `2702` not ready to switch on, `2703` `max` (50) reached,
 `2704` no KEK (503), `2705` draft moved, `2706` steps to fix.
 
-Not built: steps that change company data.
+## AI step and helpers
 
-## AI step and helpers (round 16)
-
-`createAutomations({ ai })` takes an `AutomationAi` (`src/ai.ts`); `automationAi({ call, available })`
-builds it from one call to the AI add-on's door (feature key `automations`). The `ai` step has a
-`job` (`sort` and `extract` use the quick slot and answer JSON, `summarise` and `draft` the writer
-slot), a `prompt`, optional `text` and `schema`; its value for later steps is `{{s1.text}}`,
-`{{s1.data.label}}`, `{{s1.cost}}`. Practice runs call the door with `practice: true`
-(Workers AI). A refusal (off, at a limit)
-fails the step with the door's words and is not retried. In the builder: Describe it (`POST /ai/describe`, thinker; the draft must pass `lint`, one retry naming the
-problems, never saved), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
-(`POST /automations/:id/ai/suggest`, thinker, hints). All need `automations.edit`.
+`createAutomations({ ai })` takes `automationAi({ call, available })` (`src/ai.ts`), one call to the AI
+add-on's door. With AI or the `automations` feature off, the builder says why and publishing refuses;
+publishing one needs `ai.assistant.run`. The step has a `job` (`sort` and `extract` answer JSON on the
+quick model; `summarise` and `draft` use the writer), a `prompt`, optional `text` and `schema`, and gives
+`{{s1.text}}`, `{{s1.data.label}}`, `{{s1.cost}}`. A practice run uses Workers AI. A refusal fails the
+step with the door's words, with no retry. In the builder, with `automations.edit`: Describe it
+(`POST /ai/describe`, must pass `lint`, never saved), Explain and Suggest improvements
+(`POST /automations/:id/ai/explain`, `/suggest`).
 
 ## Tests
 

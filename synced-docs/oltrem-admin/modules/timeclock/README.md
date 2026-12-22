@@ -26,10 +26,8 @@ Limits are `LIMITS` in `src/timeclock.ts`. Kept in UTC, shown on the company's c
 
 One open stretch a person, refused by the clock-in statement and a unique index (`KIT-E-3501`);
 clocking out when not in is `KIT-E-3502`. A manager types a day and two times (an end before the
-start is the next day, so under 24 hours; the same time twice is refused); it must have ended and not overlap the person's others
-(`KIT-E-3504`). Nobody adds or fixes their own while someone else manages the place (`KIT-E-3503`);
-an Owner or the Vendor may when nobody else who is on manages it (`self: true` in the audit; at most
-ten possible managers checked, from compiled access).
+start is the next day); it must have ended and not overlap the person's others (`KIT-E-3504`). Nobody adds or fixes their own while someone else manages the place (`KIT-E-3503`);
+an Owner or the Vendor may when nobody else who is on manages it (`self: true` in the audit).
 
 ## Pages and routes
 
@@ -61,24 +59,20 @@ the person manages. The privacy answer holds every stretch a person worked. Erro
 
 ## Breaks, overtime and billable hours
 
-A stretch's `minutes` are the time between its start and end minus `breakMinutes`; a longer break is
-`KIT-E-3505`.
-
-The week's totals per person split into `regular`, `overtime` and `billable` minutes
-(`src/overtime.ts`): in each day, the minutes above the day's cap are overtime; then the week's
-regular minutes above the week's cap become overtime too. A cap of 0 is no limit. The rule is the
+A stretch's `minutes` leave out its break; a longer break is `KIT-E-3505`. The week's totals per
+person split into `regular`, `overtime` and `billable` (`src/overtime.ts`): the minutes above the
+day's cap are overtime, then the regular ones above the week's. A cap of 0 is no limit. The rule is the
 setting `timeclock.overtime`, `{ day: 0 to 24, week: 0 to 168 }` hours (a box each), default `{ day: 0, week: 44 }`
 (Ontario), set by an Owner in Settings, Company.
 
 **Bill hours** (the week, with Invoices on, `timeclock.manage` and `invoices.make` at the
 place) takes `scopeId`, `client`, `from`, `to` (92 days at most), `email`, `rate` and `dueOn`; the
 dialog lists clients with hours waiting. Each ended, billable, unbilled stretch of that client (any
-case, accents too) becomes a line of day and times, never who worked. Nothing is sent. Lines add up to the hours of the total
-minutes. Past `exported` stretches it is refused. An unfinished press's claim expires after 15 minutes; voiding
+case, accents too) becomes a line of day and times, never who worked. Nothing is sent. Past
+`exported` stretches it is refused. An unfinished press's claim expires after 15 minutes; voiding
 the invoice, a draft too, frees its hours.
 
-Not built: hours against planned [shifts](../shifts/README.md); rounding; paid breaks; location
-at clock-in.
+Not built: rounding; paid breaks; location at clock-in.
 
 ## Pay sheet
 

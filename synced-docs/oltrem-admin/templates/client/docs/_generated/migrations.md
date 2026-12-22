@@ -135,6 +135,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `0281_fieldjobs_month_day.sql` | `@oltrem/fieldjobs` |
 | `0282_invoices_repeat_day.sql` | `@oltrem/invoices` |
 | `0283_tasks_month_day.sql` | `@oltrem/tasks` |
+| `0284_jobcosts.sql` | `@oltrem/jobcosts` |
 | `0285_stock_list.sql` | `@oltrem/stock` |
 | `0286_tasks_lists.sql` | `@oltrem/tasks` |
 | `0287_approvals_lists.sql` | `@oltrem/approvals` |

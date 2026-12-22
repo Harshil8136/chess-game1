@@ -39,7 +39,7 @@ Vendor hold all three by their floors. Missing buttons are explained once, in wo
 Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Failing** (not while it
 runs), **On hold**
 (due while a free-plan budget is past its pause line), **Running**, **Overdue** (15 minutes
-past due, `LATE_AFTER_MS`; all late makes **Next tick** read **Stopped**), **Idle**, **Active**.
+past due, an hour for a first run; all late makes **Next tick** read **Stopped**), **Idle**, **Active**.
 `src/words.ts` words every cell, and the tests pin each sentence.
 
 ## The routes

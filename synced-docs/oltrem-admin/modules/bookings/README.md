@@ -93,4 +93,4 @@ Not built: a yes before a booking; reminders.
 
 ## Tests
 
-`test/bookings.test.ts` (Mexico City clock), `test/public.test.ts`, `test/pages.test.ts`, the template's screens test and `packages/screens/test/bookings.test.ts` (the board's script).
+Each file under `test/` opens with what it covers.

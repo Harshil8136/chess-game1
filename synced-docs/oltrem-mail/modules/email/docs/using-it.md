@@ -57,7 +57,7 @@ System layer, an Owner's to change.
 | `email.from_address` | empty | The address messages come from. Empty: the company's everyday sender (Email settings, Addresses); with neither, a message fails as `from: there is no address to send from yet` |
 | `email.from_name` | empty | The name they come from; the client's name while empty |
 | `email.undo_seconds` | 10 | How long a sent email waits so Undo can take it back, 5 to 30 (the `undoSeconds` option) |
-| `email.hourly_limit` | 60 | The people (To, Cc, Bcc) one person may write to in an hour from Write, 1 to 500 (the `hourlyLimit` option); past it `KIT-E-0429` names the limit. Counted from the person's queued and sent `email_written` rows; campaigns are not counted |
+| `email.hourly_limit` | 60 | The people (To, Cc, Bcc) one person may write to in an hour from Write, 1 to 500 (the `hourlyLimit` option); past it `KIT-E-0429` names the limit. Campaigns are not counted |
 | `email.keep_months` | 13 | Months a sent email keeps its recipients' addresses, 3 to 120 (the `keepMonths` option); then `email.anonymise` hashes them (the `hashKey` option) |
 
 ## Templates
@@ -79,7 +79,7 @@ campaign's name and marked bulk. The module's own template is `email.canary`.
 | `send` | Renders, checks it (addresses, header lines, 1 to 50 in To, 50 in all with `cc` and `bcc`, none twice) and queues it through the outbox under its message key, so a key asked twice is queued once |
 | A reply | `thread: { inReplyTo, references }` sets `In-Reply-To` and `References`; each id one `<...>` on one line (`KIT-E-0422`), the newest 20 kept (`THREAD_IDS`) |
 | History | Every message's row is kept (no text): for late spam reports and unsubscribes, stops a second send under a key, and is Sent's delivery line. `email.outbox` removes finished outbox rows after 7 days (`OUTBOX_DONE_DAYS`), 2,000 a run (`OUTBOX_PRUNE_RUN`) |
-| No route ready, or no address to send from | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider is ready. A provider that went away after queuing does the same; a wait for an allowance also ends when a provider is added or changed |
+| No route ready, or no address to send from | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider or an add-on's route is ready (its `ready(env, tenantId)`); one that route does not take asks again in an hour, spending no try. A provider that went away after queuing does the same; a wait for an allowance also ends when a provider is added or changed |
 | Replays | The same job replays 10 outbox rows a run (`REPLAY_ROWS`): released rows, rows the queue refused (again after 1, 5, 30 and 120 minutes) and unconfirmed rows. Five refusals or eight unconfirmed sends (about two days) make a row `dead`, reported |
 | The lease | `deliver` takes one row per key (new, waiting, retrying, or a lapsed two-minute lease); `sent` or `failed` is acknowledged without a send; one held by another delivery is `KIT-E-1502` and comes back |
 | Route order | An add-on's route (Mail's Cloudflare route), then the active instance, then failovers by order. For everyday mail, an instance at its last tenth of an allowance (`src/usage.ts`, no call made) moves behind the others, and one whose provider always tracks (`alwaysTracks`) behind one that can send untracked. Bulk keeps the order. The route that took it is kept (`instance_id`, or `cloudflare`) |
@@ -96,9 +96,9 @@ list is taken off; with no To left, nothing is sent.
 
 `createEmail({ route: () => taker })` takes a `RouteTaker` (`src/addon.ts`): `take(env, tenantId,
 message, { bulk, own })` answers a `SendRoute` (id, label, `send()`, `failure(error)` sorting its
-own answers, `repeatable`) or null. Its optional `records(env, actor, domain, wanted)` writes a
+own answers, `repeatable`) or null. Its optional `ready` says it may send now; `records(env, actor, domain, wanted)` writes a
 sending domain's missing DNS records where it can. Read on every message. `MailAddonDeps`, `MailAddon` and `MailAddonFactory` are
-the wiring types ([kit contract](../../../docs/kit-contract.md)); the add-on's `receive` is the
+the types ([kit contract](../../../docs/kit-contract.md)); the add-on's `receive` is the
 Worker's `email` handler, given `bucket` and `worker`.
 
 `email.write(env, actor, input)` is `POST /write` as a function, with the same checks, Undo and
@@ -106,14 +106,13 @@ Sent; the inbox replies through it.
 
 ## Before sending: pictures without a description
 
-Write and the design check name, like dead links, a picture with no description (`alt`), which
-shows nothing where pictures are blocked. A 1-pixel picture is not counted; the send goes.
+Write and the design check name a picture with no description (`alt`), which shows nothing where
+pictures are blocked; the send goes.
 
 ## What it costs the database
 
-An email to several people reads its sender, routes and journal rows once.
-An instance opened for a send or a slice is kept in the isolate for a minute (`opened.ts`), memory
-only. Health, Usage and the chart read `email_daily` (1031, 1037). `email.files` reads one row to
+An email to several people reads its sender, routes and journal rows once. An instance opened for a
+send is kept in memory for a minute (`opened.ts`). Health, Usage and the chart read `email_daily` (1031, 1037). `email.files` reads one row to
 learn whether a file or link is due; past 350 MB in the database it moves the text of emails
 sent over a year ago to the bucket (`old-bodies.ts`): Sent keeps the row, opening one reads its file.
 

@@ -6,26 +6,8 @@ open ones. `@oltrem/timeclock` records the hours worked.
 
 ## Using it
 
-```ts
-const shifts = createShifts<Env>({
-  bindings: (env) => ({ db: env.DB }),
-  timeZone: async (env) => (await settingsFor(env)).get<string>(TIME_ZONE_SETTING.key), // kept in UTC
-  send: async (env, message) => {
-    await email.send(env, {
-      tenantId: message.tenantId,
-      template: 'shifts.message',
-      to: [{ email: message.to }],
-      data: { subject: message.subject, text: message.text },
-      messageKey: message.key,
-    });
-  },
-  // A published week's messages leave from the queue, one person an event (`shifts.message`).
-  queue: async (env, events) => {
-    await env.EVENTS.sendBatch(events.map((body) => ({ body })));
-  },
-});
-const modules = [iam.module, /* ... */ withPages(shifts.module, shiftsPages)];
-```
+`createShifts({ bindings, timeZone, send, queue })`: the database, the company's clock, the emails,
+and the queue a published week's messages leave from, one person an event (`shifts.message`).
 
 Optional `away`, `holidays` and `worked` read its neighbours; without them the grid draws less.
 `config` reads the setting `shifts.swaps_ask`: a planner says yes to a swap (on when left out).

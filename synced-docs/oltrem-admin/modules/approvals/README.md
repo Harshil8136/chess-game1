@@ -3,7 +3,8 @@
 Someone asks for a yes and someone else gives it or not ("A new laptop for the front desk"). A
 request belongs to a place, whose roles decide who asks and who answers. Nobody answers their own
 (save an Owner or the Vendor alone there); an answer is final and a no says why. Deciders see what
-waits on Home; the asker is emailed the answer. An automation can follow each step.
+waits on Home; the asker is emailed the answer. An automation can follow each step, or ask and wait
+for the answer (`approvals.steps`; the person who published it is the asker).
 
 ## Using it
 
@@ -43,11 +44,9 @@ answer in their place (the row says `inPlaceOf`), so a decider away or gone neve
 `approvals.tell_deciders` (section Settings, off) emails them on a new request; its link opens the
 request with Approve asked (`?open=approval-approve`), so one press answers, and opening it changes
 nothing (mail scanners open links).
-`approvals.reminders` (section Settings, off) runs the daily job `approvals.reminders`: the person a
-rule names, or their stand-in, is emailed once on the day a request is needed, once the day after,
-and once three days after asking when it has no day (all of them, the oldest first, read
-`LIMITS.reminders` at a time; addresses match whatever their capitals; key
-`approvals.remind:<id>:<day>`); one that waits for a reply is skipped.
+`approvals.reminders` (section Settings, off) runs a daily job: the person a rule names, or their
+stand-in, is emailed once on the day a request is needed, once the day after, and once three days
+after asking when it has no day; one that waits for a reply is skipped.
 
 **Asking from a record.** A quote, an invoice and a deal have **Ask for approval** under More:
 `askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask dialog filled in (type
@@ -110,11 +109,6 @@ reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
 ## Tests
 
-| File | Covers |
-|---|---|
-| `test/approvals.test.ts` | Who may ask, answer, withdraw and see; rules, stand-ins, reminders, emails, audit |
-| `test/pages.test.ts` | The list with one beside it; one's own as steps; Settings |
-| `test/know.test.ts` | Good to know, the usual time, the rules as steps |
-| `test/rights.test.ts` | A right asked for and given |
+Each file under `test/` opens with what it covers.
 
 **Home.** `home:` is `waiting` (never one's own). Needs you offers Approve in one press when exactly one waits; Decline opens the page.

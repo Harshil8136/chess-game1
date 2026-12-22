@@ -8,19 +8,8 @@ left. Colleagues see who is off, never why.
 
 ## Using it
 
-```ts
-const timeoff = createTimeOff<Env>({
-  bindings: (env) => ({ db: env.DB }),
-  config: settingsFor, // timeoff.days_per_year
-  timeZone: clock, // the company clock (regionOf, timeZoneFor)
-  send: tell('timeoff', TIMEOFF_MESSAGE.id),
-  shifts, // optional: weeks' shifts seen (`ShiftsRead`), none when Shifts is off
-});
-const modules = [iam.module, /* ... */ withPages(timeoff.module, timeoffPages)];
-```
-
-It returns `store` and the manifest and stands on IAM, the audit log and settings; without `send`
-nobody is emailed.
+`createTimeOff({ bindings, config, timeZone, send, shifts })`: the settings (`timeoff.days_per_year`),
+the company clock, and, each optional, the emails and the weeks' shifts (none while Shifts is off).
 
 Bit plane 22, read at the location: `timeoff.ask` (ask, see who is off) and `timeoff.decide`
 (answer, with kind and note; holidays and working days). Askers see and may withdraw their own
@@ -88,7 +77,6 @@ Block `32xx`: `KIT-E-3201` not one's own while someone else decides, `3202` thos
 asked for, `3203` it can no longer change, `3204` a holiday already. Bad input or a no without a reason is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
-Not built: hours; days by person or
-role, carried over; a shared calendar of who is off.
+Not built: hours; days by person or role, or carried over.
 
-**Home figures (round 17 v2).** `home:` is `off` (people with approved time off from today through six days) and `today` (the person's own day off as a Today row).
+Home: `off`, who has approved time off in the next seven days, and `today`, the person's own.

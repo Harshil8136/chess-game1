@@ -1,13 +1,12 @@
 # @oltrem/iam
 
-Permissions for a client Worker (plan sections 6, 7 and 10): who may do what, where, as data a
-client's Owners manage themselves. So far: the tables, the capability registry the modules fill
-when the Worker starts, the compiler that turns a person's grants into one small map, the check that reads it,
-the sessions that carry the map from one request to the next with the pipeline's hook and
-authorizer, the governance: every write that changes who may do what, each refused unless the
-actor could stand behind it, and the handover: the Vendor creates the one company and invites its
-first Owner, who takes it over, and the routes under `/api/iam`, with one call, `createIam`, that
-builds it all. `right.ts` plans and gives one right asked for in Approvals. `placeStore` is the base of a store whose rows belong to a place.
+Permissions for a client Worker: who may do what, where, as data a client's Owners manage themselves.
+`createIam` builds it all: the tables, the capability registry the modules fill when the Worker
+starts, the compiler from grants to one small map, the check, the sessions that carry it, the
+governed writes (each refused unless the actor could stand behind it), the handover from the Vendor
+to the first Owner, and the routes under `/api/iam`. `right.ts` gives one right asked for in
+Approvals; `placeStore` is the base of a store whose rows belong to a place; `actAs` (`act-as.ts`)
+gives an automation the rights a person has now, and `RecordStep` is a step a module offers it.
 
 ## Contents
 

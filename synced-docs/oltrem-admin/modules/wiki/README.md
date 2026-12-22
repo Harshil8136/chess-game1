@@ -9,11 +9,7 @@ An optional add-on, off on a new portal until the Vendor ticks it on the Parts p
 
 ## Using it
 
-```ts
-const wiki = createWiki<Env>({ index: iam.index, bindings: (env) => ({ db: env.DB }) });
-const modules = [iam.module, /* ... */ withPages(wiki.module, wikiPages)];
-```
-
+`createWiki({ index, bindings })` takes the capability index and the database.
 It returns `store` and the manifest and stands on IAM and the audit log. No binding, secret,
 variable or job. Two capabilities on bit plane 42, read at the page's place: `wiki.read` (read,
 search, history) and `wiki.edit` (write, move, archive, review, bring a version back).

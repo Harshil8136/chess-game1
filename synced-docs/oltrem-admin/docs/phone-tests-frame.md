@@ -12,7 +12,7 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 > from [the main list](phone-tests.md) so each list stays small enough to read whole. They run
 > the way that list says; a passed or failed line is noted there.
 
-Owed from before 2026-11-19, and from 28 November to 5 December (with the 5 December look rows, the list, booking and Email tab rows to 14 December, and the sidebar and menu round of 19 December, P2391 to P2451): [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame.md). Home of round 17, Settings and System of round 22, and P1980 to P2138: [a second one](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame-2.md).
+Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame.md). P1980 to P2138: [a second one](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame-2.md).
 
 ### Home, and every page's head, round 35
 
@@ -58,4 +58,8 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3241 | Settings twice, then Reset a changed one | Reset once |
 | P3242 | A record panel form, press twice fast | One change |
 | P3243 | Type in a pop-up, or a new key unticked: Back | Asked first |
+| P3326 | A contact: More, Move to the bin | Its face, the day it is kept until |
+| P3327 | A server: Review and accept | Parts ticked as read; sign at the foot |
+| P3328 | The bell | Rises from the foot; Today, Yesterday |
+| P3329 | An invoice owed: Record payment | The amount big; + Note opens a box |
 | P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

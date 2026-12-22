@@ -30,9 +30,9 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `RecordPicker` | A `<select data-picker>`, typed to find by the frame script | `search` from 3 letters; `adds` sends `<name>New`; floats in a dialog; an option's `hue` ("Kind: name") shows initials and a kind chip |
 | `Board`, `BoardCard` | `.ui-lanes` of `.ui-lane`, cards `.ui-deal` | Lanes fill the screen (`--lanes-top`; `fit`: as tall as the cards); drag or Move to; phone: chip row, one column; `closed` takes no drops; `/ui/lift.js` lifts the card, tints lanes, opens a slot, flies a miss back |
 | `SecretInput` | A text `<input>`, typing hidden (`ui-secret`), `autocomplete="off"` | Not a password box |
-| `FormField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; an alert summary; a grid | `aria-describedby`, `aria-invalid`; summary links fields; `Textarea` `maxLength` gets a counter; short fields share rows |
+| `FormField`, `AddField`, `FormErrors`, `FieldGrid` | `<label>`, control, hint, error; an alert summary; a grid | `aria-describedby`, `aria-invalid`; summary links fields; `Textarea` `maxLength` gets a counter; short fields share rows; `AddField` is a "+ Note" chip that opens its box; class `ui-amount`: the one number, big |
 | `InfoTip`, `FormField` `info` | A round button (`ui-info`) and a popover note (`ui-info-tip`) | "About {label}"; tap or `interestfor` hover |
-| `Dialog`, `DialogButton`, `DialogClose`, `ConfirmDialog`, `DialogSection` | `<dialog closedby="any">` with `command` attributes | A card in the middle of the screen at every size (36 rem, `wide` 46) that grows in and out; head with icon tile, title, line and close; only the body scrolls; foot with Cancel and `submit`. Never nested. Confirm names the object and consequence, focuses Cancel, may demand a typed word; `filled`: one for many rows, each opener's `data-fill-row` fills it. With `form`: a discard question after an edit; Ctrl/Cmd+Enter submits |
+| `Dialog`, `DialogButton`, `DialogClose`, `ConfirmDialog`, `DialogSection` | `<dialog closedby="any">` with `command` attributes | One plain card in the middle of the screen at every size (30 rem, 36 with `FieldGrid`, `wide` 46) that grows from its button; `about` shows the face or logo it is about, a lone `icon` is not drawn; only the body scrolls. Never nested. Confirm (`about`, `until` a day) focuses Cancel, may demand a typed word; `filled`: one for many rows, each opener's `data-fill-row` fills it. With `form`: a discard question after an edit; Ctrl/Cmd+Enter submits |
 | `CodeChip` | `<button class="kit-code" data-code data-ctx>` | An error code that opens the one error popup; `Notice` takes `code` |
 | `Popover` | The popover API | Dismissed by a tap outside; centred without the script |
 | `PeekHead` | A record panel's `<header>` | One bar: section, "2 of 6", icon tools; the name large under it |
@@ -43,7 +43,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Checklist` | `<ul>` | Each check an icon, its state in words, what was found, and what to do |
 | `Skeleton`, `EmptyState` | `<div aria-hidden>`; `<section>` | No shimmer under reduced motion; one icon, two lines, one action; no border inside a box |
 
-**Page blocks.** `Panel`, `Section` (heading mark and `count`; with `icon`, a block with a coloured edge and its icon in a tile of its `hue`), `Notice` (a quiet `.ui-note`
+**Page blocks.** `Panel`, `Section` (heading mark and `count`; with `icon`, a coloured edge and tile), `Notice` (a quiet `.ui-note`
 callout for a state), `Halted` (a stopped part), `Toasts`, `Stats` (drawn with `Figures`), `ActionRow`, `ProblemNotice`,
 `Loaded`, `Done` and `when`: a page shows an API answer with `Loaded`, a problem with
 `ProblemNotice`, an outcome with `Done`.
@@ -51,7 +51,7 @@ callout for a state), `Halted` (a stopped part), `Toasts`, `Stats` (drawn with `
 **Chips and toasts.** A chip is `.ui-chip` (`CHIP_BASE`, current `CHIP_CURRENT` = `ui-chip-on`): a
 bordered rounded square, 8 px corners, 13 px words, 32/36 px, tinted when current or ticked. Every
 outcome is a toast in `Toasts`, bottom right on a computer, the foot of a phone (a refusal at the
-top): a card with its tone on its edge and a close, long words wrapped; ok and info leave after six seconds unless
+top), scripts' own by `oltremSay` (say.js): a mark or the row's face, one Undo, a ring for the time left; ok and info leave after six seconds unless
 hovered or focused; a refusal or `keep` stays. `ProblemNotice` marks `data-refused`, by which the
 script refills the refused form.
 

@@ -38,34 +38,30 @@ for anyone else, with a notice. Code is read back as composer lines (`composedCo
 
 ## The Email pages
 
-Email uses core-ui's `MailShell`, `ConversationRow` and
-`ComposeSheet`. The folders sit on the left with Compose on top (on a phone, chips and a round
+Folders sit on the left, Compose on top (on a phone, chips and a round
 Compose button).
 
 - **The pane**, the one menu (`shellPane(api, current)`), five places: Inbox, Sent,
   Campaigns, Deliverability, Email settings; Drafts and scheduled, the other boxes
-  (`/email?box=…`) and the labels under More. Without the Mail add-on `/email` shows Sent. Its foot gauges (**Sending today**, `GET /usage/brief`, and an add-on's) link to Usage and limits.  Built from `mailFolders`, `addMailFolders`,
-  `addMailFolderCounts` , `addMailPane` and
-  `paneExtras`.
+  (`/email?box=…`) and the labels under More. Without the Mail add-on `/email` shows Sent. Its foot gauges (**Sending today**, `GET /usage/brief`, and an add-on's) link to Usage and limits.
 - **Pages beside the folders** (`besideFolders`): Deliverability, Campaigns' tabs, and the kit's
   sending log, wired by `createScreens({ frames: { '/email/log': emailFrame } })`.
 - **Routes** (`src/places.ts`): `/email` is the inbox, or Sent without Mail; `/email/t/:id` a
   conversation (a sent one with `?box=sent`); `/email/write` Compose. The old routes answer 301
-  for one release (`moved`): `/email/inbox`, `/email/sent`, `/email/drafts`, `/email/health`,
+  (`moved`): `/email/inbox`, `/email/sent`, `/email/drafts`, `/email/health`,
   `/email/usage`, `/email/connect`, `/email/senders`, `/email/templates`, `/email/lists`.
 - **Drafts and Scheduled**: one page, mail rows, Delete or Take back on the ticked rows.
 - **Sent**: cut into days on the company's clock, filtered (all, opened, on the way, problems)
   with counts; an email opens as a conversation with **Forward**, **Send again** and **What became
-  of it** as a timeline (Written, Handed to the service, then what it reported), each with its time and reason. A problem adds a "What to do" line (a final bounce or spam report puts the address on the do-not-mail list) and a **Send again** button, which only
+  of it** as a timeline with its times and reasons. A problem adds a "What to do" line (a final bounce or spam report puts the address on the do-not-mail list) and a **Send again** button, which only
   opens a new email in Write. 
 - **Usage and limits**, a tab of Deliverability (`/email/deliverability?tab=usage`, `src/usage-page.tsx`), each provider's emails used and left and its reset (`GET /usage`), the add-ons' gauges, and the Cloudflare plan's measured figures (`GET /api/health/budgets`, for readers of System health).
 
 ## What is kept
 
-Each email written is a row of `email_written` (migration `0052`) that only its writer reads,
-through these routes. Its state is `draft`, `scheduled`, `queued` (still takeable back) or `sent`
-(its `email_messages` row says what became of it). Delivery moves `queued` to `sent` in one guarded update, so a taken-back email is dropped unsent and two racing moves cannot both win. When the queue refuses at once, a draft stays a draft with its
-`problem`, and a new email is not kept, since the page still shows what was typed.
+Each email written is a row of `email_written` that only its writer reads. Its state is `draft`, `scheduled`, `queued` (still takeable back) or `sent`
+(its `email_messages` row says what became of it). Delivery moves `queued` to `sent` in one guarded update, so two racing moves cannot both win. When the queue refuses at once, a draft stays a draft with its
+`problem`; a new email is not kept, the page still showing it.
 
 ## Add an invite
 

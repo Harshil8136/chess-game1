@@ -41,3 +41,5 @@ command attributes, button order, cards and table); the theme compiled with Tail
 Email pieces
 (`test/mail.test.tsx`); the charts (`test/charts.test.tsx`: scale, moves and colours, the dashed
 period, five shades, shares, no style attribute).
+
+A page outside the sign-in: `publicDocument`; `setCompany` gives it its look.

@@ -61,9 +61,9 @@ meanwhile; the one it replaces is deleted.
 
 | Path | Shows |
 |---|---|
-| `/expenses` (To answer) | What waits, by person; the open claim's receipt beside it, what to look at first, **Say no** (with why) and **Yes, pay it**, then the next opens; **Yes to the clear ones** in one press. With no claim ever: the kinds and what happens. Who only claims goes to Yours |
+| `/expenses` (To answer) | What waits, by person; the open claim's receipt beside it, what to look at first, **Say no** (with why) and **Yes, pay it**, then the next opens; **Yes to the clear ones** in one press. With no claim ever: the kinds and what happens. Whoever only claims goes to Yours |
 | `/expenses/pay` (To pay) | By person: the total to send, a line for each currency, their claims, one **I paid it**; six months, what it was for, and the downloads |
-| `/expenses/yours` (Yours) | The claim, photo first (camera, file, drop or paste), and one's own with who each waits for. The kind follows the place typed (`KNOWN`, own claims first) |
+| `/expenses/yours` (Yours) | The claim, photo first (camera, file, drop or paste), and one's own with who each waits for. The kind follows the place typed (`KNOWN`, own claims first). A refused receipt keeps the claim and says so |
 | `/expenses/:id` | One claim whole, with what the reader may do |
 
 **Undo.** An answer or a payment is taken back for 25 seconds (`UNDO`, `src/answers.ts`), the page
@@ -72,7 +72,7 @@ email a person. **What to look at first** (`src/checks.ts`), in words, never a s
 the same person, amount and day claimed before; more than three times the person's average for the
 kind, from five approved claims in a year. A batch approves only claims with none.
 `/ui/expenses.js` shows the chosen photo, makes a large or HEIC one a JPEG of 2,000 points at most,
-and builds the month's ZIP in the browser.
+and builds the month's ZIP in the browser, so the Worker only hands over files.
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -83,21 +83,21 @@ and builds the month's ZIP in the browser.
 | `PUT /claims/:id/receipt?name=` | `expenses.self`, claimant while waiting | The body is the file with its type |
 | `GET /claims/:id/receipt` (`inline=1`) | `expenses.self`, claimant or decider | A download or a photo in place (`KIT-E-3304` with none) |
 | `POST /claims/:id/answer`, `/paid` | `expenses.decide` at its place (one's own as above) | Approve, decline with a reason, or mark an approved one paid; answers `at`, for Undo |
-| `POST /claims/:id/invoice` | `expenses.decide` and `billing.capability` at its place | Puts it on the draft for `email`, once, without its tax where the draft charges tax (`KIT-E-3305`) |
-| `POST /approved`, `/paid` | `expenses.decide` | Several at once (`ids`), those in the right state, approve only without a flag; answers what it changed |
-| `POST /undo` | `expenses.decide` | Takes back what they did at `at`, while nobody was told |
-| `POST /claims/:id/ask` | `expenses.decide` | Emails the claimant for the receipt, once a day |
-| `GET /month?month=` | `expenses.decide` | Approved by month (six) and by kind |
+| `POST /claims/:id/invoice` | `expenses.decide` and `billing.capability` at its place | Puts it on the draft for `email`, once (`KIT-E-3305`) |
+| `POST /approved`, `/paid` | `expenses.decide` | Several at once (`ids`): those still in the right state, approve only without a flag; answers what it changed |
+| `POST /undo` | `expenses.decide` | Takes back what the person did at `at`, while nobody was told |
+| `POST /claims/:id/ask` | `expenses.decide` | Emails the claimant for the missing receipt, once a day |
+| `GET /month?month=` | `expenses.decide` | Approved by month, six of them, and by kind |
 | `POST /claims/:id/withdraw` | `expenses.self`, claimant | Withdraws while waiting |
 | `GET /tax?from=&to=` | `expenses.export` | That tax in approved and paid claims, by currency |
-| `GET /export?month=2026-10` (or `2026`, or `from=&to=`; `receipts=1`) | `expenses.export` | Approved and paid claims where the person decides, as CSV, `exported` (5,000); with receipts, as text beside their ids |
+| `GET /export?month=2026-10` (or `2026`; `receipts=1`) | `expenses.export` | Approved and paid claims where the person decides, as CSV (formulas defused), `exported` (5,000); with receipts, as text beside their ids and names |
 
 Module parts: Needs you, Reports under Money, and the privacy answer (every claim a person made). Audited, refusals too: `expenses.claim`, `.receipt`, `.approve`, `.decline`, `.pay`,
 `.undo`, `.ask`, `.withdraw`, `.keep`, `.remove`, `.invoice`, `.export`; an automation can follow `expenses.claim` or `.approve`.
 
 ## Table and errors
 
-`expenses_claims` (`0033`), with `receipt_key` (`0224`), `kept` (`0252`), `client` and `invoice_id` (`0253`), `tax` (`0288`, in the amount).
+`expenses_claims` (`0033`), with `receipt_key` (`0224`), `kept` (`0252`), `client` and `invoice_id` (`0253`), `tax` (`0288`: the sales tax in the amount, or null).
 
 Block `33xx`: `KIT-E-3301` not one's own while someone else decides, `3302` it can no longer change
 that way, `3303` that receipt cannot be kept, `3304` no receipt, `3305` not billable. 
@@ -107,6 +107,6 @@ photo; paying from the portal; receipts in the files' storage check.
 
 ## Tests
 
-`test/`, the screens journey, and `packages/screens/test/expenses.test.ts`, which reads the ZIP back.
+Each file under `test/` opens with what it covers.
 
 **Home figures.** `home:` is `spent`: claims approved or paid in the period, in the main currency, with a chart.

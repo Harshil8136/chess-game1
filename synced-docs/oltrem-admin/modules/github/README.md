@@ -1,9 +1,8 @@
 # @oltrem/github
 
-The client's repository as the portal sees it (plan 4.4): the kit version production runs,
-whether a newer one is published, the last deploy and its outcome, and a check on Status that says
-when production is behind the code; on the Vendor's test portal, every client's portal too. There is
-no GitHub token anywhere (plan 9.2): the deploy workflow reports each run on main into the portal's
+What production runs (plan 4.4): the kit version and build, each release and what it brought, and a
+check on Status that says when production is behind the code; on the Vendor's test portal, every
+client's portal too. There is no GitHub token anywhere (plan 9.2): the deploy workflow reports each run on main into the portal's
 database with `oltrem github report` (`@oltrem/cli`) and its Cloudflare deploy token.
 
 ## Using it
@@ -36,17 +35,22 @@ could not learn is kept as unknown, never guessed; the same attempt again replac
 `npm run deploy` and the fleet write the same row after their health check: the ref is
 `npm run deploy` or `fleet`, with no repository or link.
 
+**What is new**: with a release the fleet keeps the kit's release notes (`.changeset/`) the portal
+had not had, less the sentences that name code, in `oltrem_meta` (`release_notes:<run>`, the last 60
+releases); a portal's first release only marks the notes as had (`release_notes_seen`).
+
 ## Routes
 
 Under `/api/github`, through the IAM module's sessions and check.
 
 | Route | Capability | What it does |
 |---|---|---|
-| `GET /status` | `github.read` | What production runs (the newest run that deployed: its kit version, commit and link), the newest run whatever its outcome, the newest published kit version, and whether it is newer |
-| `GET /runs` | `github.read` | The newest thirty runs |
-| `GET /home` | `github.read` | The Home card: the kit version, and whether the last deploy went live or a newer kit is out |
+| `GET /status` | `github.read` | What production runs (the newest run that deployed), the newest run, the newest published kit version, and whether it is newer |
+| `GET /runs` | `github.read` | The newest runs (30; `limit` up to 120) |
+| `GET /runs/:id` | `github.read` | One run and its `notes` |
+| `GET /home` | `github.read` | The Home card |
 | `GET /clients` | `github.clients.read` | Client portals (`/portals`): every client, the worst first, with why, and each error of the kit once with the portals it was in; Vendor only |
-| `GET /release` | `github.read` | `link`, `auto`, `askedAt` |
+| `GET /release` | `github.read` | `link`, `auto`, `askedAt`, `nextAt` |
 | `POST /release` | `github.release.run` | Release now (fleet.md); Vendor only, audited |
 
 ## Health
@@ -54,7 +58,7 @@ Under `/api/github`, through the IAM module's sessions and check.
 `github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, with the
 run's link (fleet: its build log); **warn** when a newer kit is
 published than production runs, and before any run is reported; **ok** otherwise, with the kit
-version and the commit (or how it was put up). A newer kit says how it arrives: the fleet, or
+version and the commit. A newer kit says how it arrives: the fleet, or
 `pnpm exec oltrem upgrade` and `npm run deploy` in a repository kept out of it.
 
 `github.release` calls the fleet's build every 6 hours (setting `github.auto_release`).
@@ -67,16 +71,14 @@ of a repository.
 
 ## Not here yet
 
-- The docs mirror's status, for a client that keeps a mirror.
-- The newest kit: a run asks the public npm registry for a package the kit does not publish there,
-  so it records unknown ([the codebase review](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-11-20-codebase-review.md)).
+- The docs mirror's status.
+- The newest kit: the public registry does not hold it, so a run records unknown.
 
 ## The table
 
 `github_runs` (migration `0013_github.sql`), as above, with an index on `reported_at`. The
-module's errors are `KIT-E-1701` and `KIT-E-1702`.
+module's errors are `KIT-E-1701` to `KIT-E-1703`.
 
 ## Tests
 
-Inside the Workers runtime against the real migration: the reports and their check
-(`github.test.ts`), Release now, and the clients' page and alerts (`clients.test.ts`).
+`github.test.ts` and `clients.test.ts`, inside the Workers runtime on the real migration.

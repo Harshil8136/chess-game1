@@ -15,6 +15,7 @@ const crm = createCrm<Env>({
   send: tell('crm', CRM_MESSAGE.id), // followers and mentions
   writesLeft: async (env) => rowsLeftToday(env), // null = no limit
   report: (error) => report(error, 'crm'),
+  // crm.steps: an automation opens or moves a deal
 });
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
@@ -87,7 +88,7 @@ Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a 
 
 Following: the maker follows; any reader may. A change, stage move, activity or file reaches each
 follower but the actor through `send` (notification or email, by choice). A note may mention up to
-10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes without the script; Reply on an entry starts with its writer.
+10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes with no script; Reply names its writer.
 
 ## The pages
 
@@ -95,12 +96,12 @@ follower but the actor through `send` (notification or email, by choice). A note
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Overview tab: four tiles, What needs you (`/overview`) |
-| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day and next activity change in the row, `/planned`) or **Board** by status; views, search, **Add** |
+| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day, next activity change in the row) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
-| `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, headed or not, to any field (`import-fields.ts`): **Match columns**, **Check**; the result names skipped rows (**Copy**); **Undo**, for a day |
+| `/crm/contacts/import` | Rights first; one page for a file or pasted rows: columns (`import-sheet.ts`), who is new, here (filled in) or out (**Mend**), then **Import**; or **Google**; **Undo** for a day |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
@@ -114,7 +115,7 @@ the bar sets stage (lost: why), owner, close date, status or lifecycle, up to `B
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
-**Add** asks few fields; **More details** the rest; pasting a signature or address fills empty ones (`/ui/crm-add.js`), a known email, domain or name is named (`GET /same`); type to find records
+**Add** asks few fields; **More details** the rest; text about them fills the rows (`/ui/crm-new.js`), a deal's line too (`crm-deal.js`, `GET /pace`), a known name is named (`GET /same`), a known email filled in (`into`); type to find records
 (`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`data-peek`).
 A record shows what the other parts hold for its people (`related`), a deal and its project by the deal's id too; each Add opens a new quote or invoice for them.
 `store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** for sent and resent when one went, **note** for the rest. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (off by default), with the quote's total as its amount when the currencies match, unless the won stage asks for what it lacks. Both skip below the write floor and never throw.

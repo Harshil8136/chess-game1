@@ -53,7 +53,7 @@ Forgetting an address removes its marks; deleting a list removes the list's.
 | `KIT-E-1508` | `SENDER_NOT_READY` | 422 | the sender was removed, is for the other kind of mail, or its domain does not pass for bulk mail |
 | `KIT-E-1509` | `CHANGED_SINCE` | 409 | a template was saved again after the version the change was made to |
 | `KIT-E-1510` | `BAD_LIST` | 422 | a list's file has no column of email addresses or no one to mail, is over 1 MB, or would make the list longer than 50,000 |
-| `KIT-E-1511` | `TOO_LATE` | 409 | Undo or Take back after the queue handed the email over, or for one not waiting to be sent |
+| `KIT-E-1511` | `TOO_LATE` | 409 | Undo or Take back once a service was asked to send it, or for one not waiting |
 | `KIT-E-1512` | `FILE_REFUSED` | 422 | a file of a kind an email may not carry, whose first bytes are not what its name says, empty, or past ten files or 10 MB together; or no email service here can send files |
 | `KIT-E-1513` | `KEY_REFUSED` | 422 | the provider answered 401 or 403 to the key Connect was given: nothing was set up or changed |
 | `KIT-E-1514` | `BAD_TYPED` | 422 | typed or pasted addresses: none can be mailed, none was typed, over 1 MB, or the list would grow past 50,000 |
