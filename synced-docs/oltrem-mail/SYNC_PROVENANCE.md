@@ -4,7 +4,7 @@ Written by the verify workflow of oltrem-admin from the Oltrem Mail pack it keep
 
 - source_repository: oltrem-mail, through Harshil8136/oltrem-admin vendor/mail/
 - source_commit: 9effec17cd53133986ce65db5f600f52eeec7286
-- kit_commit: ce8c02bb7329fe1ee6f6bab14b7b71f33ff8b799
-- synced_at: 2026-12-21T23:42:36Z
+- kit_commit: 8e512644ae37bf9921e3cf7507a8a60534866954
+- synced_at: 2026-12-22T00:15:07Z
 - files_copied: 80
 - what: every document of oltrem-mail, from vendor/mail/published/

@@ -51,7 +51,7 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2769 | Ask AI, model chip | The menu shows each model on one line with a small tick |
 | P2770 | Ask AI: send an email to yourself | A Send card appears; nothing is sent until you press it |
 | P2771 | Ask AI: "Take me to where I approve email" | One line with an Approvals link; no API paths, English only |
-| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0 of 9,000 today" under the box, no stray bar, Send as big as a fingertip |
+| P2772 | Ask AI on a phone | Model reads "Gemma 4 26B" with a logo, "0% of today’s allowance" under the box, no stray bar, Send as big as a fingertip |
 | P2773 | Ask AI: a failed answer | "AI could not answer." in plain words, never a raw code |
 | P2774 | AI, Activity | Four figures, Spent this month included |
 | P2775 | AI, Activity, a row's "Everything this call did" | Question, each tool used, answer, model, tokens, cost, time, the chat's calls and total |
@@ -62,6 +62,8 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2781 | AI tabs on a phone | Chat, Activity, Models, Knowledge, Settings all fit, words only |
 | P2782 | Ask AI: "Email bob@example.com that his quote is ready" | It looks up your sender, then a Send card with the address filled in |
 | P2783 | Ask AI on a phone | The suggestions are one sideways row |
+| P2784 | Ask AI on a phone, tap the box | The page does not zoom in; text as big as the page's |
+| P2785 | Service (cases), Ask AI | The suggestions ask about cases, not deals |
 
 ### AI phase 2, 21 December
 
