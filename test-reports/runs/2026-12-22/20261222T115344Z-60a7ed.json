@@ -1,0 +1,4347 @@
+{
+  "v": 1,
+  "run": "20261222T115344Z-60a7ed",
+  "image": "localhost/vps-job-code-tests:43",
+  "startedAt": "2026-12-22T11:53:54.990Z",
+  "finishedAt": "2026-12-22T15:07:22.060Z",
+  "seconds": 11607,
+  "verdict": "fail",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "4d6a854bce362d42558590dffbebd0a829d9fd03",
+      "committedAt": "2026-12-22T06:07:32Z",
+      "subject": "Stamp the verified kit",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 415,
+          "plain": "All 16 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 1 s |\n| identifiers | passed | 4 s |\n| risks | passed | 1 s |\n| dupes | passed | 2 s |\n| shape | passed | 5 s |\n| colours | passed | 0 s |\n| deps | passed | 0 s |\n| docs | passed | 1 s |\n| format | passed | 95 s |\n| lint | passed | 75 s |\n| typecheck | passed | 101 s |\n| build | passed | 5 s |\n| manifest | passed | 0 s |\n| size | passed | 59 s |\n| tests | passed | 64 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 927,
+          "plain": "Look at: 6 medium, 63 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 6 medium, 63 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "secret",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "scanners",
+          "title": "Outside scanners",
+          "status": "pass",
+          "seconds": 24,
+          "plain": "Trivy found no package hole, no risky setting in 3 file(s) it read and no licence to check.",
+          "detail": "Trivy found no package hole, no risky setting in 3 file(s) it read and no licence to check.",
+          "findings": []
+        },
+        {
+          "id": "live",
+          "title": "Live attacks and load",
+          "status": "fail",
+          "seconds": 664,
+          "plain": "FAILED: 1 high, 24 medium, 74 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "FAILED: 1 high, 24 medium, 74 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-under-load",
+              "severity": "high",
+              "private": true
+            },
+            {
+              "kind": "slow-under-load",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "web-alert",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "web-alert",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "web-alert",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "web-alert",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "api-contract",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "load": {
+            "requests": 1020,
+            "rps": 12.1,
+            "users": 20,
+            "med": 111,
+            "p90": 1154,
+            "p95": 3090,
+            "p99": 19588,
+            "max": 19644,
+            "serverErrors": 0,
+            "errorRate": 0,
+            "routes": [
+              {
+                "path": "/",
+                "med": 9811,
+                "p95": 19614,
+                "max": 19644,
+                "rows": 1206752
+              },
+              {
+                "path": "/api/approvals/requests",
+                "med": 389,
+                "p95": 1692,
+                "max": 2106,
+                "rows": 13541
+              },
+              {
+                "path": "/api/tasks/tasks",
+                "med": 631,
+                "p95": 1447,
+                "max": 1635,
+                "rows": 77172
+              },
+              {
+                "path": "/api/staffdocs/docs",
+                "med": 279,
+                "p95": 1233,
+                "max": 1237,
+                "rows": 2062
+              },
+              {
+                "path": "/api/timeoff/requests",
+                "med": 78,
+                "p95": 1154,
+                "max": 1231,
+                "rows": 12
+              },
+              {
+                "path": "/api/bookings/resources",
+                "med": 51,
+                "p95": 1084,
+                "max": 1095,
+                "rows": 11
+              },
+              {
+                "path": "/api/iam/me",
+                "med": 60,
+                "p95": 1069,
+                "max": 1185,
+                "rows": 0
+              },
+              {
+                "path": "/api/stock/items",
+                "med": 242,
+                "p95": 487,
+                "max": 1196,
+                "rows": 80006
+              },
+              {
+                "path": "/api/files/places",
+                "med": 85,
+                "p95": 390,
+                "max": 437,
+                "rows": 9
+              },
+              {
+                "path": "/api/forms/forms",
+                "med": 167,
+                "p95": 365,
+                "max": 521,
+                "rows": 42012
+              },
+              {
+                "path": "/api/wiki/pages",
+                "med": 98,
+                "p95": 193,
+                "max": 475,
+                "rows": 6
+              },
+              {
+                "path": "/api/records/lists",
+                "med": 110,
+                "p95": 154,
+                "max": 155,
+                "rows": 7
+              },
+              {
+                "path": "/api/users/people",
+                "med": 85,
+                "p95": 137,
+                "max": 1103,
+                "rows": 1903
+              },
+              {
+                "path": "/api/announcements/posts",
+                "med": 107,
+                "p95": 130,
+                "max": 18947,
+                "rows": 1122
+              },
+              {
+                "path": "/api/customers/people",
+                "med": 57,
+                "p95": 117,
+                "max": 118,
+                "rows": 8403
+              }
+            ]
+          }
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "warn",
+          "seconds": 76,
+          "plain": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "api-outside-service",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 1423,
+          "plain": "491,709 calls with 943 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "491,709 calls with 943 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "warn",
+          "seconds": 70,
+          "plain": "All 31 pages open. To look at: 2 accessibility problem(s), 0 page(s) wider than a phone, 0 error(s) inside pages (each counted once, however many pages show it).",
+          "detail": "31 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 3, computer 3 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nDatabase queries per page, the most first (the free plan allows 50 a request): /audit 5, /notifications 5, /records 1, /providers 1, /settings/home 1, /settings/section/client-portals 1, /health 1, /look 1, / 0, /bookings 0.\n\n| Kind | Problem | Where |\n| --- | --- | --- |\n| a11y | label-content-name-mismatch (serious, 1 place(s)): Elements must have their visible text as part of their accessible name at .ui-side > .ui-side-head > .ui-side-brand[href=\"/\"] | 27 pages (computer /bookings, computer /, computer /crm/clients, …) |\n| a11y | label-content-name-mismatch (serious, 1 place(s)): Elements must have their visible text as part of their accessible name at .ui-side > .ui-side-head > .ui-side-brand.ui-side-fade[href=\"/\"] | computer /providers, computer /audit, computer /settings/home, computer /look |",
+          "findings": [
+            {
+              "kind": "page-a11y",
+              "id": "label-content-name-mismatch (serious, 1 place(s)): Elements must have their visible text as part of their accessible name at .ui-side > .ui-side-head > .ui-side-brand[href=\"/\"]",
+              "where": [
+                "computer /bookings",
+                "computer /",
+                "computer /crm/clients",
+                "computer /crm/cases",
+                "computer /crm/projects",
+                "computer /crm/deals",
+                "computer /receiving",
+                "computer /quotes",
+                "computer /tasks",
+                "computer /expenses",
+                "computer /records",
+                "computer /approvals",
+                "computer /files",
+                "computer /announcements",
+                "computer /assets",
+                "computer /timeoff",
+                "computer /email",
+                "computer /analytics",
+                "computer /ai",
+                "computer /data",
+                "computer /automations",
+                "computer /people",
+                "computer /settings/section/client-portals",
+                "computer /health",
+                "computer /jobs",
+                "computer /access/mine",
+                "computer /notifications"
+              ]
+            },
+            {
+              "kind": "page-a11y",
+              "id": "label-content-name-mismatch (serious, 1 place(s)): Elements must have their visible text as part of their accessible name at .ui-side > .ui-side-head > .ui-side-brand.ui-side-fade[href=\"/\"]",
+              "where": [
+                "computer /providers",
+                "computer /audit",
+                "computer /settings/home",
+                "computer /look"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visual",
+          "title": "Visual check",
+          "status": "warn",
+          "seconds": 183,
+          "plain": "12 pages at two sizes, light and dark: 0 page(s) that did not open, 21 medium and 30 low finding(s) (sideways scroll, cut text, accessibility, small tap targets, machine dates), each counted once.",
+          "detail": "12 pages with local test data, each at 390 and 1440 px in light and dark, pop-ups opened: 75 pictures. Pictures of the pages with a finding and findings.json are in visual/.\n\nTwo parts the capture saw closed in round 9, asked before and after it:\n\n```text\n[code tests] before the capture, as vendor@example.com: GET /automations 200\n[code tests] before the capture, as vendor@example.com: GET /connect 200\n[code tests] before the capture, as vendor@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":2,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":false,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":false,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"description\":\"Emails a person when their a\n[code tests] before the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1797940603\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":null,\"policyVersion\":0,\"vendorAccess\":\"always\",\"owner\":false,\"root\":null,\"parent\":{},\"scopes\":{},\"rank\":{},\"refreshAt\":null,\"compiledAt\":\"2026-12-22T11:54:43.500Z\",\"hash\":\"sha256-7ELYvMXNh7XXhSt+/cBtdKLFn6USJ2d+LPjUo4cFDH4=\"},\"signedInAt\":\"2026-12-22T11:56:43.000Z\",\"fresh\":true,\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0}}\",\"hidden\":[],\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"keys\":true,\"sections\":true}}\n[code tests] before the capture, as owner@example.com: not made yet (the capture makes the business and its Owner)\n[code tests] after the capture, as vendor@example.com: GET /automations 200\n[code tests] after the capture, as vendor@example.com: GET /connect 303\n[code tests] after the capture, as vendor@example.com: GET /api/settings/parts 403 {\"type\":\"/docs/errors/KIT-E-0403\",\"title\":\"Access denied\",\"status\":403,\"detail\":\"settings.parts is needed\",\"code\":\"KIT-E-0403\",\"action\":\"Grant the required permission to the assigned role, or retry with an authorised account.\",\"requestId\":\"adebed2c-a952-47ac-bff5-304ba95dd38e\",\"instance\":\"adebed2c-a952-47ac-bff5-304ba95dd38e\"}\n[code tests] after the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1797940762\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":\"f7d93703-0e80-41e0-8646-3542145b6c06\",\"policyVersion\":2,\"vendorAccess\":\"approval\",\"owner\":false,\"root\":\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\",\"parent\":{\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\":null},\"scopes\":{},\"rank\":{},\"refreshAt\":null,\"compiledAt\":\"2026-12-22T11:59:22.373Z\",\"hash\":\"sha256-/EjRbDxKcwnbayRXWtXZIUAiE+EWCxiQPTToNSt7dks=\"},\"signedInAt\":\"2026-12-22T11:59:22.000Z\",\"fresh\":true,\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0}}\",\"hidden\":[],\"may\":{\"read\":false,\"give\":false,\"roles\":false,\"groups\":false,\"places\":false,\"vendor\":false,\"keys\":false,\"sections\":false}}\n[code tests] after the capture, as owner@example.com: GET /automations 200\n[code tests] after the capture, as owner@example.com: GET /connect 303\n[code tests] after the capture, as owner@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":2,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":true,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":true,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"description\":\"Emails a person when their acc\n[code tests] after the capture, as owner@example.com: GET /api/iam/me 200 {\"principalId\":\"9136d2d2-77c1-4200-a968-eba622b845f1\",\"email\":\"owner@example.com\",\"deviceId\":\"1797940762\",\"access\":{\"v\":1,\"principalId\":\"9136d2d2-77c1-4200-a968-eba622b845f1\",\"kind\":\"person\",\"tenantId\":\"f7d93703-0e80-41e0-8646-3542145b6c06\",\"policyVersion\":2,\"vendorAccess\":\"approval\",\"owner\":true,\"root\":\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\",\"parent\":{\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\":null},\"scopes\":{\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\":{\"allow\":{\"ai\":\"0x3fff\",\"alerts\":\"0x7\",\"analytics\":\"0x3\",\"announcements\":\"0x3\",\"approvals\":\"0x3\",\"assets\":\"0x3\",\"audit\":\"0xf\",\"automations\":\"0x3f\",\"backup\":\"0x3\",\"bookings\":\"0x3\",\"campaigns\":\"0x1f\",\"connect\":\"0x7\",\"crm\":\"0xfff\",\"customers\":\"0xf\",\"data\":\"0x7f\",\"developer\":\"0x3\",\"email\":\"0xfff\",\"expenses\":\"0x7\",\"files\":\"0x3f\",\"forms\":\"0x1f\",\"github\":\"0x1\",\"goals\":\"0x3\",\"health\":\"0x1\",\"iam\":\"0x77f\",\"invoices\":\"0x7\",\"jobs\":\"0x7\",\"look\":\"0xf\",\"menu\":\"0xf\",\"privacy\":\"0x3\",\"providers\":\"0x3\",\"quotes\":\"0xf\",\"receiving\":\"0x7\",\"records\":\"0x3f\",\"settings\":\"0x7\",\"shifts\":\"0x3\",\"shipping\":\"0x3\",\"staffdocs\":\"0x3\",\"stock\":\"0x3\",\"survey\":\"0x3\",\"tasks\":\"0x3\",\"timeclock\":\"0x7\",\"timeoff\":\"0x3\",\"users\":\"0x7\",\"wiki\":\"0x3\"},\"deny\":{}}},\"rank\":{\"4f1da3a7-8850-4e87-ba2e-6f498bfb0ca0\":0},\"refreshAt\":null,\"roles\":[\"Owner\"],\"compiledAt\":\"2026-12-22T11:56:45.140Z\",\"hash\":\"sha256-5Pisf1t4I0HttYz0uw60/hKnV41613ARTWBl3OeYpaI=\"},\"signedInAt\":\"2026-12-22T11:59:22.000Z\",\"fresh\":true,\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0}}\",\"hidden\":[],\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"keys\":true,\"sections\":true}}\n[code tests] parts switched on or off so far in this run (audit settings.parts): 1\n  2026-12-22T11:56:45.190Z owner@example.com ok {\"agent\":\"node\",\"asn\":31898,\"botScore\":1,\"browser\":\"A Node.js program\",\"city\":\"Toronto\",\"colo\":\"YYZ\",\"country\":\"CA\",\"ip\":\"127.0.0.1\",\"network\":\"Oracle Corporation\",\"off\":[],\"print\":\"kXrN3V1eY97B\",\"region\":\"Ontario\",\"session\":\"1797940605\",\"switchedOff\":[],\"switchedOn\":[\"forms\",\"wiki\",\"stock\",\"staffdo\n[code tests] audit rows the capture made, by action, person and outcome: 67\n  12 × crm.contact-create by owner@example.com (ok)\n  6 × crm.deal-create by owner@example.com (ok)\n  6 × tasks.create by owner@example.com (ok)\n  4 × crm.activity-create by owner@example.com (ok)\n  4 × crm.case-create by owner@example.com (ok)\n  4 × crm.company-create by owner@example.com (ok)\n  4 × crm.project-create by owner@example.com (ok)\n  4 × customers.add by owner@example.com (ok)\n  3 × iam.sign-in-moved by owner@example.com (ok)\n  3 × invoices.create by owner@example.com (ok)\n  2 × iam.sign-in by owner@example.com (ok)\n  2 × iam.sign-in by vendor@example.com (ok)\n  2 × invoices.send by owner@example.com (ok)\n  2 × quotes.create by owner@example.com (ok)\n  1 × announcements.post by owner@example.com (ok)\n  1 × audit.read by owner@example.com (ok)\n  1 × crm.pipeline-create by owner@example.com (ok)\n  1 × iam.invite-accept by owner@example.com (ok)\n  1 × iam.tenant-create by vendor@example.com (ok)\n  1 × invoices.pay by owner@example.com (ok)\n  1 × settings.parts by owner@example.com (ok)\n  1 × settings.read-parts by vendor@example.com (refused)\n  1 × tasks.done by owner@example.com (ok)\n```\n\n| Severity | Kind | Where on the page | What | Pages |\n| --- | --- | --- | --- | --- |\n| medium | big-box-little-in-it | section.ui-hm-health \"Check Email services, Deployments, 3 mor\" | 48 characters in 358x90 px | / (390-light) |\n| medium | overlap | a.ui-side-row \"Tasks 3 waiting\" | with summary.ui-side-me \"O Your account: owner@example.com Owner\" | / (390-light dialog portal-menu) |\n| medium | overlap | span.ui-side-fade \"Tasks\" | with summary.ui-side-me \"O Your account: owner@example.com Owner\" | / (390-light dialog portal-menu) |\n| medium | overlap | a.ui-side-row \"Lists\" | with summary.ui-side-me \"O Your account: owner@example.com Owner\" | / (390-light dialog portal-menu) |\n| medium | overlap | span.ui-side-fade \"Lists\" | with summary.ui-side-me \"O Your account: owner@example.com Owner\" | / (390-light dialog portal-menu) |\n| medium | empty-band | aside.ui-xa \"Ask AI Ready Good morning. What can I do\" | 322 px with nothing in it, 208 px down | / (390-light dialog ai-panel) |\n| medium | big-box-little-in-it | section.ui-hm-health \"Check Email services, Deployments, 4 mor\" | 48 characters in 358x90 px | / (390-dark) |\n| medium | text-cut-off | small \"22 Dec\" |  | /audit (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | text-escapes-box | small \"22 Dec\" | 5 px past its box | /audit (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | heading-under-body | h2.ui-aday \"Today\" | 1 under the 16 px body, first 12px | /audit (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | axe:target-size | a[title=\"Refused 2\"] | 1x All touch targets must be 24px large, or leave sufficient space | /audit (390-light, 390-dark) |\n| medium | overlap | input.input.w-full \"\" | with button.inline-flex.items-center \"Cancel\" | /crm/contacts (390-light dialog crm-add-contacts) |\n| medium | overlap | label.text-sm.font-medium \"Company\" | with button.inline-flex.items-center \"Cancel\" | /crm/contacts (390-light dialog crm-add-contacts) |\n| medium | tab-slow | /crm/clients | 711 ms | /crm/contacts (1440-light) |\n| medium | bare-file-input | input.input.w-full \"\" | shown as the browser draws it | /customers (390-light dialog customer-import, 1440-dark) |\n| medium | colourless | main.ui-page \"Files Files Shared Trash More Settings N\" | 1 hue family in the content | /files (390-light, 390-dark) |\n| medium | big-box-little-in-it | dl.ui-fst \"People 1 Active 1 Signed in today 1 Invi\" | 66 characters in 358x129 px | /people (390-light, 390-dark) |\n| medium | big-box-little-in-it | section.ui-amul-card \"Waiting on you Access requests 0 Reviews\" | 55 characters in 358x178 px | /people (390-light, 390-dark, 1440-light, 1440-dark) |\n| medium | colourless | main.ui-page \"Billing : Quotes View Quote settings Bus\" | 1 hue family in the content | /quotes (390-light, 390-dark) |\n| medium | tab-slow | /invoices | 1130 ms | /quotes (1440-light) |\n| medium | big-box-little-in-it | section.ui-sx-card \"Needs you 1 Name your portal Its name an\" | 92 characters in 358x113 px | /settings/home (390-light, 390-dark, 1440-light, 1440-dark) |\n| low | tap-target-under-44 | input.checkbox.checkbox-primary \"\" | 16x16 px | /crm/contacts (390-light, 390-dark), /crm/deals (390-light, 390-dark), /customers (390-light dialog customer-add), /tasks (390-light, 390-dark) |\n| low | tap-target-under-44 | a.ui-hm-pill \"4 open deals\" | 2 under 44 px; first 120x32 | / (390-light, 390-dark) |\n| low | tap-target-under-44 | a.ui-hm-text \"4 open tasks are yours 2 past due, 1 due\" | 1 under 44 px; first 288x44 | / (390-light, 390-dark) |\n| low | tap-target-under-44 | a.ui-hm-pill \"1 team\" | 83x32 px | / (390-light, 390-dark) |\n| low | tap-target-under-44 | input.checkbox.checkbox-sm \"\" | 20x20 px | / (390-light dialog home-tiles) |\n| low | tap-target-small | button.ui-xa-stb \"Ready\" | 2 under 32 px; first 36x18 | / (390-light dialog ai-panel) |\n| low | tap-target-under-44 | button.ui-xa-stb \"Ready\" | 36x18 px | / (390-light dialog ai-panel) |\n| low | tap-target-under-44 | summary \"AI sees only what you can open. Learn mo\" | 352x20 px | / (390-light dialog ai-panel) |\n| low | tap-target-small | a.ui-audbar-s \"Refused 2\" | 2 under 32 px; first 10x44 | /audit (390-light, 390-dark) |\n| low | tap-target-under-44 | input.toggle.toggle-primary \"\" | 3 under 44 px; first 132x36 | /audit (390-light, 390-dark) |\n| low | tap-target-under-44 | a.ui-audbar-s \"Sign-ins 9\" | 2 under 44 px; first 44x44 | /audit (390-light, 390-dark) |\n| low | tap-target-under-44 | a.ui-audbar-s \"Refused 2\" | 10x44 px | /audit (390-light, 390-dark) |\n| low | tap-target-small | a.block.max-w-56 \"grace.lee@example.org\" | 21 under 32 px; first 200x20 | /crm/contacts (390-light, 390-dark) |\n| low | tap-target-under-44 | a.block.max-w-56 \"grace.lee@example.org\" | 200x20 px | /crm/contacts (390-light, 390-dark) |\n| low | tap-target-under-44 | a.block.max-w-56 \"wei.zhang@example.com\" | 200x20 px | /crm/contacts (390-light, 390-dark) |\n| low | tap-target-under-44 | a.block.max-w-56 \"Granite & Oak Builders\" | 149x20 px | /crm/contacts (390-light, 390-dark) |\n| low | tap-target-small | a.inline-flex.items-center \"Amount (CAD) , sort\" | 17 under 32 px; first 95x20 | /crm/deals (390-light, 390-dark) |\n| low | tap-target-under-44 | a.inline-flex.items-center \"Amount (CAD) , sort\" | 95x20 px | /crm/deals (390-light, 390-dark) |\n| low | tap-target-under-44 | a.inline-flex.items-center \"Close date , sort\" | 71x20 px | /crm/deals (390-light, 390-dark) |\n| low | tap-target-small | a.font-medium.text-primary \"In Contacts\" | 4 under 32 px; first 76x17 | /customers (390-light, 390-dark) |\n| low | tap-target-under-44 | a.font-medium.text-primary \"In Contacts\" | 76x17 px | /customers (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"AI\" | 1 under 44 px; first 38x44 | /look (390-light, 390-dark) |\n| low | tap-target-small | a \"Create role\" | 1 under 32 px; first 69x20 | /people (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"Create role\" | 69x20 px | /people (390-light, 390-dark) |\n| low | tap-target-small | a \"Users\" | 23 under 32 px; first 34x18 | /settings/home (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"Users\" | 34x18 px | /settings/home (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"Roles\" | 32x18 px | /settings/home (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"Groups\" | 42x18 px | /settings/home (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"API keys\" | 50x18 px | /settings/home (390-light, 390-dark) |\n| low | tap-target-under-44 | a \"Colours\" | 45x18 px | /settings/home (390-light, 390-dark) |",
+          "findings": [
+            {
+              "kind": "visual-big-box-little-in-it",
+              "severity": "medium",
+              "id": "big-box-little-in-it section.ui-hm-health \"Check Email services, Deployments, 3 mor\"",
+              "what": "big-box-little-in-it section.ui-hm-health \"Check Email services, Deployments, 3 mor\": 48 characters in 358x90 px",
+              "where": [
+                "/ (390-light)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap a.ui-side-row \"Tasks\n3\nwaiting\"",
+              "what": "overlap a.ui-side-row \"Tasks\n3\nwaiting\": with summary.ui-side-me \"O\nYour account:\nowner@example.com\nOwner\"",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap span.ui-side-fade \"Tasks\"",
+              "what": "overlap span.ui-side-fade \"Tasks\": with summary.ui-side-me \"O\nYour account:\nowner@example.com\nOwner\"",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap a.ui-side-row \"Lists\"",
+              "what": "overlap a.ui-side-row \"Lists\": with summary.ui-side-me \"O\nYour account:\nowner@example.com\nOwner\"",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap span.ui-side-fade \"Lists\"",
+              "what": "overlap span.ui-side-fade \"Lists\": with summary.ui-side-me \"O\nYour account:\nowner@example.com\nOwner\"",
+              "where": [
+                "/ (390-light dialog portal-menu)"
+              ]
+            },
+            {
+              "kind": "visual-empty-band",
+              "severity": "medium",
+              "id": "empty-band aside.ui-xa \"Ask AI\nReady\nGood morning.\nWhat can I do\"",
+              "what": "empty-band aside.ui-xa \"Ask AI\nReady\nGood morning.\nWhat can I do\": 322 px with nothing in it, 208 px down",
+              "where": [
+                "/ (390-light dialog ai-panel)"
+              ]
+            },
+            {
+              "kind": "visual-big-box-little-in-it",
+              "severity": "medium",
+              "id": "big-box-little-in-it section.ui-hm-health \"Check Email services, Deployments, 4 mor\"",
+              "what": "big-box-little-in-it section.ui-hm-health \"Check Email services, Deployments, 4 mor\": 48 characters in 358x90 px",
+              "where": [
+                "/ (390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-cut-off",
+              "severity": "medium",
+              "id": "text-cut-off small \"22 Dec\"",
+              "what": "text-cut-off small \"22 Dec\"",
+              "where": [
+                "/audit (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-text-escapes-box",
+              "severity": "medium",
+              "id": "text-escapes-box small \"22 Dec\"",
+              "what": "text-escapes-box small \"22 Dec\": 5 px past its box",
+              "where": [
+                "/audit (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-heading-under-body",
+              "severity": "medium",
+              "id": "heading-under-body h2.ui-aday \"Today\"",
+              "what": "heading-under-body h2.ui-aday \"Today\": 1 under the 16 px body, first 12px",
+              "where": [
+                "/audit (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-axe-target-size",
+              "severity": "medium",
+              "id": "axe:target-size a[title=\"Refused 2\"]",
+              "what": "axe:target-size a[title=\"Refused 2\"]: 1x All touch targets must be 24px large, or leave sufficient space",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap input.input.w-full \"\"",
+              "what": "overlap input.input.w-full \"\": with button.inline-flex.items-center \"Cancel\"",
+              "where": [
+                "/crm/contacts (390-light dialog crm-add-contacts)"
+              ]
+            },
+            {
+              "kind": "visual-overlap",
+              "severity": "medium",
+              "id": "overlap label.text-sm.font-medium \"Company\"",
+              "what": "overlap label.text-sm.font-medium \"Company\": with button.inline-flex.items-center \"Cancel\"",
+              "where": [
+                "/crm/contacts (390-light dialog crm-add-contacts)"
+              ]
+            },
+            {
+              "kind": "visual-tab-slow",
+              "severity": "medium",
+              "id": "tab-slow /crm/clients",
+              "what": "tab-slow /crm/clients: 711 ms",
+              "where": [
+                "/crm/contacts (1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-bare-file-input",
+              "severity": "medium",
+              "id": "bare-file-input input.input.w-full \"\"",
+              "what": "bare-file-input input.input.w-full \"\": shown as the browser draws it",
+              "where": [
+                "/customers (390-light dialog customer-import, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-colourless",
+              "severity": "medium",
+              "id": "colourless main.ui-page \"Files\nFiles\nShared\nTrash\nMore\nSettings\nN\"",
+              "what": "colourless main.ui-page \"Files\nFiles\nShared\nTrash\nMore\nSettings\nN\": 1 hue family in the content",
+              "where": [
+                "/files (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-big-box-little-in-it",
+              "severity": "medium",
+              "id": "big-box-little-in-it dl.ui-fst \"People\n1\nActive\n1\nSigned in today\n1\nInvi\"",
+              "what": "big-box-little-in-it dl.ui-fst \"People\n1\nActive\n1\nSigned in today\n1\nInvi\": 66 characters in 358x129 px",
+              "where": [
+                "/people (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-big-box-little-in-it",
+              "severity": "medium",
+              "id": "big-box-little-in-it section.ui-amul-card \"Waiting on you\nAccess requests\n0\nReviews\"",
+              "what": "big-box-little-in-it section.ui-amul-card \"Waiting on you\nAccess requests\n0\nReviews\": 55 characters in 358x178 px",
+              "where": [
+                "/people (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-colourless",
+              "severity": "medium",
+              "id": "colourless main.ui-page \"Billing\n: Quotes\nView\nQuote settings\nBus\"",
+              "what": "colourless main.ui-page \"Billing\n: Quotes\nView\nQuote settings\nBus\": 1 hue family in the content",
+              "where": [
+                "/quotes (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tab-slow",
+              "severity": "medium",
+              "id": "tab-slow /invoices",
+              "what": "tab-slow /invoices: 1130 ms",
+              "where": [
+                "/quotes (1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-big-box-little-in-it",
+              "severity": "medium",
+              "id": "big-box-little-in-it section.ui-sx-card \"Needs you\n1\nName your portal\nIts name an\"",
+              "what": "big-box-little-in-it section.ui-sx-card \"Needs you\n1\nName your portal\nIts name an\": 92 characters in 358x113 px",
+              "where": [
+                "/settings/home (390-light, 390-dark, 1440-light, 1440-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 input.checkbox.checkbox-primary \"\"",
+              "what": "tap-target-under-44 input.checkbox.checkbox-primary \"\": 16x16 px",
+              "where": [
+                "/crm/contacts (390-light, 390-dark)",
+                "/crm/deals (390-light, 390-dark)",
+                "/customers (390-light dialog customer-add)",
+                "/tasks (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.ui-hm-pill \"4\nopen deals\"",
+              "what": "tap-target-under-44 a.ui-hm-pill \"4\nopen deals\": 2 under 44 px; first 120x32",
+              "where": [
+                "/ (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.ui-hm-text \"4 open tasks are yours\n2 past due, 1 due\"",
+              "what": "tap-target-under-44 a.ui-hm-text \"4 open tasks are yours\n2 past due, 1 due\": 1 under 44 px; first 288x44",
+              "where": [
+                "/ (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.ui-hm-pill \"1\nteam\"",
+              "what": "tap-target-under-44 a.ui-hm-pill \"1\nteam\": 83x32 px",
+              "where": [
+                "/ (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 input.checkbox.checkbox-sm \"\"",
+              "what": "tap-target-under-44 input.checkbox.checkbox-sm \"\": 20x20 px",
+              "where": [
+                "/ (390-light dialog home-tiles)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small button.ui-xa-stb \"Ready\"",
+              "what": "tap-target-small button.ui-xa-stb \"Ready\": 2 under 32 px; first 36x18",
+              "where": [
+                "/ (390-light dialog ai-panel)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 button.ui-xa-stb \"Ready\"",
+              "what": "tap-target-under-44 button.ui-xa-stb \"Ready\": 36x18 px",
+              "where": [
+                "/ (390-light dialog ai-panel)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 summary \"AI sees only what you can open. Learn mo\"",
+              "what": "tap-target-under-44 summary \"AI sees only what you can open. Learn mo\": 352x20 px",
+              "where": [
+                "/ (390-light dialog ai-panel)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.ui-audbar-s \"Refused 2\"",
+              "what": "tap-target-small a.ui-audbar-s \"Refused 2\": 2 under 32 px; first 10x44",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 input.toggle.toggle-primary \"\"",
+              "what": "tap-target-under-44 input.toggle.toggle-primary \"\": 3 under 44 px; first 132x36",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.ui-audbar-s \"Sign-ins 9\"",
+              "what": "tap-target-under-44 a.ui-audbar-s \"Sign-ins 9\": 2 under 44 px; first 44x44",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.ui-audbar-s \"Refused 2\"",
+              "what": "tap-target-under-44 a.ui-audbar-s \"Refused 2\": 10x44 px",
+              "where": [
+                "/audit (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.block.max-w-56 \"grace.lee@example.org\"",
+              "what": "tap-target-small a.block.max-w-56 \"grace.lee@example.org\": 21 under 32 px; first 200x20",
+              "where": [
+                "/crm/contacts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.block.max-w-56 \"grace.lee@example.org\"",
+              "what": "tap-target-under-44 a.block.max-w-56 \"grace.lee@example.org\": 200x20 px",
+              "where": [
+                "/crm/contacts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.block.max-w-56 \"wei.zhang@example.com\"",
+              "what": "tap-target-under-44 a.block.max-w-56 \"wei.zhang@example.com\": 200x20 px",
+              "where": [
+                "/crm/contacts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.block.max-w-56 \"Granite & Oak Builders\"",
+              "what": "tap-target-under-44 a.block.max-w-56 \"Granite & Oak Builders\": 149x20 px",
+              "where": [
+                "/crm/contacts (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.inline-flex.items-center \"Amount (CAD)\n, sort\"",
+              "what": "tap-target-small a.inline-flex.items-center \"Amount (CAD)\n, sort\": 17 under 32 px; first 95x20",
+              "where": [
+                "/crm/deals (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.inline-flex.items-center \"Amount (CAD)\n, sort\"",
+              "what": "tap-target-under-44 a.inline-flex.items-center \"Amount (CAD)\n, sort\": 95x20 px",
+              "where": [
+                "/crm/deals (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.inline-flex.items-center \"Close date\n, sort\"",
+              "what": "tap-target-under-44 a.inline-flex.items-center \"Close date\n, sort\": 71x20 px",
+              "where": [
+                "/crm/deals (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a.font-medium.text-primary \"In Contacts\"",
+              "what": "tap-target-small a.font-medium.text-primary \"In Contacts\": 4 under 32 px; first 76x17",
+              "where": [
+                "/customers (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a.font-medium.text-primary \"In Contacts\"",
+              "what": "tap-target-under-44 a.font-medium.text-primary \"In Contacts\": 76x17 px",
+              "where": [
+                "/customers (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"AI\"",
+              "what": "tap-target-under-44 a \"AI\": 1 under 44 px; first 38x44",
+              "where": [
+                "/look (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Create role\"",
+              "what": "tap-target-small a \"Create role\": 1 under 32 px; first 69x20",
+              "where": [
+                "/people (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"Create role\"",
+              "what": "tap-target-under-44 a \"Create role\": 69x20 px",
+              "where": [
+                "/people (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-small",
+              "severity": "low",
+              "id": "tap-target-small a \"Users\"",
+              "what": "tap-target-small a \"Users\": 23 under 32 px; first 34x18",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"Users\"",
+              "what": "tap-target-under-44 a \"Users\": 34x18 px",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"Roles\"",
+              "what": "tap-target-under-44 a \"Roles\": 32x18 px",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"Groups\"",
+              "what": "tap-target-under-44 a \"Groups\": 42x18 px",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"API keys\"",
+              "what": "tap-target-under-44 a \"API keys\": 50x18 px",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            },
+            {
+              "kind": "visual-tap-target-under-44",
+              "severity": "low",
+              "id": "tap-target-under-44 a \"Colours\"",
+              "what": "tap-target-under-44 a \"Colours\": 45x18 px",
+              "where": [
+                "/settings/home (390-light, 390-dark)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "browser",
+          "title": "Browser security",
+          "status": "pass",
+          "seconds": 70,
+          "plain": "All 31 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "detail": "All 31 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "warn",
+          "seconds": 0,
+          "plain": "Look at: 8 medium, 161 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 8 medium, 161 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "slow-query",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "tables": [
+            "analytics_daily",
+            "analytics_hours",
+            "analytics_people",
+            "announcements_posts",
+            "announcements_reads",
+            "approvals_requests",
+            "assets_items",
+            "assets_moves",
+            "automations",
+            "automations_runs",
+            "automations_versions",
+            "backup_runs",
+            "bookings_items",
+            "bookings_resources",
+            "campaigns",
+            "campaigns_recipients",
+            "connect_links",
+            "crm_activities",
+            "crm_bin",
+            "crm_cases",
+            "crm_companies",
+            "crm_contacts",
+            "crm_deals",
+            "crm_emails",
+            "crm_field_values",
+            "crm_fields",
+            "crm_files",
+            "crm_follows",
+            "crm_links",
+            "crm_owner_counts",
+            "crm_pipelines",
+            "crm_product_prices",
+            "crm_products",
+            "crm_projects",
+            "crm_search",
+            "crm_stages",
+            "crm_timeline",
+            "customers_codes",
+            "customers_people",
+            "customers_services",
+            "customers_sessions",
+            "developer_deliveries",
+            "developer_webhooks",
+            "email_consent",
+            "email_consent_log",
+            "email_daily",
+            "email_domains",
+            "email_donotmail",
+            "email_file_links",
+            "email_files",
+            "email_groups",
+            "email_kind_senders",
+            "email_list_left",
+            "email_list_members",
+            "email_lists",
+            "email_mail_servers",
+            "email_messages",
+            "email_senders",
+            "email_signup_forms",
+            "email_signup_pending",
+            "email_softbounces",
+            "email_template_versions",
+            "email_templates",
+            "email_written",
+            "expenses_claims",
+            "files_access",
+            "files_items",
+            "files_room",
+            "files_shares",
+            "files_stars",
+            "files_uploads",
+            "files_versions",
+            "forms_entries",
+            "forms_forms",
+            "forms_notes",
+            "github_runs",
+            "goals",
+            "goals_figures",
+            "goals_points",
+            "iam_access_requests",
+            "iam_api_keys",
+            "iam_app_tokens",
+            "iam_approvals",
+            "iam_bindings",
+            "iam_capabilities",
+            "iam_group_members",
+            "iam_groups",
+            "iam_idempotency",
+            "iam_invitations",
+            "iam_modules",
+            "iam_overrides",
+            "iam_principals",
+            "iam_review_items",
+            "iam_reviews",
+            "iam_role_caps",
+            "iam_roles",
+            "iam_scopes",
+            "iam_section_offs",
+            "iam_tenants",
+            "invoices_invoices",
+            "invoices_payments",
+            "mail_aliases",
+            "mail_blocked",
+            "mail_cloudflare",
+            "mail_cloudflare_addresses",
+            "mail_forward_domains",
+            "mail_labels",
+            "mail_mailboxes",
+            "mail_messages",
+            "mail_notes",
+            "mail_rules",
+            "mail_search",
+            "mail_senders",
+            "mail_threads",
+            "oltrem_alerts",
+            "oltrem_audit_day",
+            "oltrem_audit_fold",
+            "oltrem_audit_log",
+            "oltrem_audit_reads",
+            "oltrem_audit_seals",
+            "oltrem_budgets",
+            "oltrem_health",
+            "oltrem_jobs",
+            "oltrem_meta",
+            "oltrem_migrations",
+            "oltrem_outbox",
+            "oltrem_settings",
+            "oltrem_settings_history",
+            "privacy_requests",
+            "providers_definitions",
+            "providers_instances",
+            "providers_keys",
+            "quotes_quotes",
+            "receiving_items",
+            "records_fields",
+            "records_items",
+            "records_lists",
+            "records_trash",
+            "server_history",
+            "server_hosts",
+            "server_tasks",
+            "shifts_items",
+            "shipping_shipments",
+            "staff_docs",
+            "staffdocs_onboarding",
+            "staffdocs_steps",
+            "stock_items",
+            "stock_moves",
+            "survey_asks",
+            "tasks_comments",
+            "tasks_items",
+            "timeclock_entries",
+            "timeoff_requests",
+            "users_notifications",
+            "users_notify_choices",
+            "users_profiles",
+            "users_views",
+            "wiki_pages",
+            "wiki_versions"
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "warn",
+          "seconds": 53,
+          "plain": "2 page(s) over Cloudflare's 10 ms limit here (/look 11.8 ms, /audit 10.8 ms).",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /look | 11.8 | 12.2 | ⚠️ over 10 ms |\n| /audit | 10.8 | 9.9 | ⚠️ over 10 ms |\n| /backup | 9.6 | 8.6 | near |\n| / | 8.2 | 7.8 | near |\n| /notifications | 8.1 | 8.3 | near |\n| /github | 7.3 | 7.5 | near |\n| /health | 7.2 | 7.3 | near |\n| /alerts | 7.1 | 8.1 | near |\n| /providers | 6.9 | 8.1 | ✅ |\n| /privacy | 6.5 | 5.9 | ✅ |\n| /invoices | 6.3 | 5.8 | ✅ |\n| /customers | 6.2 | 6.2 | ✅ |\n| /shifts | 6.2 | 5.5 | ✅ |\n| /people | 6.0 | 5.3 | ✅ |\n| /shipping | 6.0 | 5.1 | ✅ |\n| /assets | 6.0 | 5.3 | ✅ |\n| /timeclock | 6.0 | 6.0 | ✅ |\n| /campaigns | 6.0 | 4.8 | ✅ |\n| /data | 6.0 | 5.7 | ✅ |\n| /jobs | 6.0 | 5.7 | ✅ |\n| /email | 5.9 | 5.8 | ✅ |\n| /approvals | 5.9 | 2.5 | ✅ |\n| /announcements | 5.9 | 5.9 | ✅ |\n| /developer | 5.9 | 5.8 | ✅ |\n| /tasks | 5.8 | 5.8 | ✅ |\n| /files | 5.8 | 2.5 | ✅ |\n| /bookings | 5.8 | 6.1 | ✅ |\n| /expenses | 5.7 | 5.7 | ✅ |\n| /quotes | 5.7 | 6.2 | ✅ |\n| /timeoff | 5.7 | 4.1 | ✅ |\n| /analytics | 5.7 | 5.9 | ✅ |\n| /records | 5.6 | 6.1 | ✅ |\n| /receiving | 5.5 | 5.0 | ✅ |\n| /ai | 5.5 | 5.6 | ✅ |\n| /access | 5.2 | 4.2 | ✅ |\n| /automations | 4.2 | 5.7 | ✅ |\n| /settings | 0.3 | 0.5 | ✅ |",
+          "findings": [
+            {
+              "kind": "over-10ms",
+              "severity": "medium",
+              "id": "/look",
+              "what": "/look took 11.8 ms of server time here (Cloudflare's free plan stops at 10 ms)",
+              "where": "/look",
+              "ms": 11.8
+            },
+            {
+              "kind": "over-10ms",
+              "severity": "medium",
+              "id": "/audit",
+              "what": "/audit took 10.8 ms of server time here (Cloudflare's free plan stops at 10 ms)",
+              "where": "/audit",
+              "ms": 10.8
+            }
+          ],
+          "cpu": [
+            {
+              "path": "/look",
+              "ms": 11.8,
+              "median": 12.5
+            },
+            {
+              "path": "/audit",
+              "ms": 10.8,
+              "median": 11.2
+            },
+            {
+              "path": "/backup",
+              "ms": 9.6,
+              "median": 10.3
+            },
+            {
+              "path": "/",
+              "ms": 8.2,
+              "median": 9.2
+            },
+            {
+              "path": "/notifications",
+              "ms": 8.1,
+              "median": 9
+            },
+            {
+              "path": "/github",
+              "ms": 7.3,
+              "median": 8.5
+            },
+            {
+              "path": "/health",
+              "ms": 7.2,
+              "median": 8.5
+            },
+            {
+              "path": "/alerts",
+              "ms": 7.1,
+              "median": 8.1
+            },
+            {
+              "path": "/providers",
+              "ms": 6.9,
+              "median": 8.3
+            },
+            {
+              "path": "/privacy",
+              "ms": 6.5,
+              "median": 6.6
+            },
+            {
+              "path": "/invoices",
+              "ms": 6.3,
+              "median": 6.7
+            },
+            {
+              "path": "/customers",
+              "ms": 6.2,
+              "median": 7.6
+            },
+            {
+              "path": "/shifts",
+              "ms": 6.2,
+              "median": 8
+            },
+            {
+              "path": "/people",
+              "ms": 6,
+              "median": 6.5
+            },
+            {
+              "path": "/shipping",
+              "ms": 6,
+              "median": 6.5
+            },
+            {
+              "path": "/assets",
+              "ms": 6,
+              "median": 6.5
+            },
+            {
+              "path": "/timeclock",
+              "ms": 6,
+              "median": 7.4
+            },
+            {
+              "path": "/campaigns",
+              "ms": 6,
+              "median": 6.4
+            },
+            {
+              "path": "/data",
+              "ms": 6,
+              "median": 6.5
+            },
+            {
+              "path": "/jobs",
+              "ms": 6,
+              "median": 6.7
+            },
+            {
+              "path": "/email",
+              "ms": 5.9,
+              "median": 6.4
+            },
+            {
+              "path": "/approvals",
+              "ms": 5.9,
+              "median": 6.7,
+              "slower": true
+            },
+            {
+              "path": "/announcements",
+              "ms": 5.9,
+              "median": 6.3
+            },
+            {
+              "path": "/developer",
+              "ms": 5.9,
+              "median": 6.3
+            },
+            {
+              "path": "/tasks",
+              "ms": 5.8,
+              "median": 6.5
+            },
+            {
+              "path": "/files",
+              "ms": 5.8,
+              "median": 6.5,
+              "slower": true
+            },
+            {
+              "path": "/bookings",
+              "ms": 5.8,
+              "median": 6.8
+            },
+            {
+              "path": "/expenses",
+              "ms": 5.7,
+              "median": 6.6
+            },
+            {
+              "path": "/quotes",
+              "ms": 5.7,
+              "median": 6.5
+            },
+            {
+              "path": "/timeoff",
+              "ms": 5.7,
+              "median": 6.2,
+              "slower": true
+            },
+            {
+              "path": "/analytics",
+              "ms": 5.7,
+              "median": 6
+            },
+            {
+              "path": "/records",
+              "ms": 5.6,
+              "median": 6.4
+            },
+            {
+              "path": "/receiving",
+              "ms": 5.5,
+              "median": 5.9
+            },
+            {
+              "path": "/ai",
+              "ms": 5.5,
+              "median": 6.2
+            },
+            {
+              "path": "/access",
+              "ms": 5.2,
+              "median": 7
+            },
+            {
+              "path": "/automations",
+              "ms": 4.2,
+              "median": 6.2
+            },
+            {
+              "path": "/settings",
+              "ms": 0.3,
+              "median": 0.6
+            }
+          ],
+          "cpuSummary": {
+            "pages": 37,
+            "over10ms": 2,
+            "slower": 0,
+            "maxMs": 11.8
+          }
+        },
+        {
+          "id": "scale",
+          "title": "Big data and memory",
+          "status": "warn",
+          "seconds": 1057,
+          "plain": "Look at: 1 medium, 7 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 1 medium, 7 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "memory-near-limit",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "over-10ms-big",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "db-size",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "deep-rows-written",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "stress-db-size",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "cpu": [
+            {
+              "path": "/",
+              "ms": 19,
+              "median": 21.2
+            },
+            {
+              "path": "/audit",
+              "ms": 11,
+              "median": 11.3
+            },
+            {
+              "path": "/timeclock",
+              "ms": 10.6,
+              "median": 10.8
+            },
+            {
+              "path": "/notifications",
+              "ms": 9.3,
+              "median": 9.5
+            },
+            {
+              "path": "/look",
+              "ms": 9.2,
+              "median": 9.6
+            },
+            {
+              "path": "/expenses",
+              "ms": 8.7,
+              "median": 9.5
+            },
+            {
+              "path": "/customers",
+              "ms": 8.6,
+              "median": 9.1
+            },
+            {
+              "path": "/approvals",
+              "ms": 8.5,
+              "median": 10.3
+            },
+            {
+              "path": "/people",
+              "ms": 8.2,
+              "median": 8.3
+            },
+            {
+              "path": "/shifts",
+              "ms": 8.1,
+              "median": 10
+            },
+            {
+              "path": "/timeoff",
+              "ms": 8.1,
+              "median": 8.7
+            },
+            {
+              "path": "/staffdocs",
+              "ms": 7.8,
+              "median": 9.2
+            },
+            {
+              "path": "/assets",
+              "ms": 7.5,
+              "median": 8.5
+            },
+            {
+              "path": "/forms",
+              "ms": 7.5,
+              "median": 7.9
+            },
+            {
+              "path": "/automations",
+              "ms": 7.5,
+              "median": 8
+            },
+            {
+              "path": "/records",
+              "ms": 7.4,
+              "median": 8.1
+            },
+            {
+              "path": "/quotes",
+              "ms": 7.3,
+              "median": 7.8
+            },
+            {
+              "path": "/campaigns",
+              "ms": 7.2,
+              "median": 7.9
+            },
+            {
+              "path": "/health",
+              "ms": 7.1,
+              "median": 8
+            },
+            {
+              "path": "/invoices",
+              "ms": 7,
+              "median": 7.8
+            },
+            {
+              "path": "/email",
+              "ms": 6.9,
+              "median": 8.2
+            },
+            {
+              "path": "/bookings",
+              "ms": 6.8,
+              "median": 7.1
+            },
+            {
+              "path": "/ai",
+              "ms": 6.8,
+              "median": 7.3
+            },
+            {
+              "path": "/wiki",
+              "ms": 6.8,
+              "median": 7.2
+            },
+            {
+              "path": "/analytics",
+              "ms": 6.6,
+              "median": 6.8
+            },
+            {
+              "path": "/receiving",
+              "ms": 6.5,
+              "median": 6.7
+            },
+            {
+              "path": "/data",
+              "ms": 6.4,
+              "median": 7
+            },
+            {
+              "path": "/backup",
+              "ms": 6.4,
+              "median": 7
+            },
+            {
+              "path": "/github",
+              "ms": 6.4,
+              "median": 6.5
+            },
+            {
+              "path": "/stock",
+              "ms": 6.3,
+              "median": 7.1
+            },
+            {
+              "path": "/providers",
+              "ms": 6.3,
+              "median": 6.5
+            },
+            {
+              "path": "/survey",
+              "ms": 6.3,
+              "median": 6.4
+            },
+            {
+              "path": "/claude",
+              "ms": 6.1,
+              "median": 6.7
+            },
+            {
+              "path": "/tasks",
+              "ms": 6.1,
+              "median": 6.5
+            },
+            {
+              "path": "/alerts",
+              "ms": 6.1,
+              "median": 6.3
+            },
+            {
+              "path": "/goals",
+              "ms": 6.1,
+              "median": 6.4
+            },
+            {
+              "path": "/announcements",
+              "ms": 6,
+              "median": 6.4
+            },
+            {
+              "path": "/files",
+              "ms": 5.9,
+              "median": 6
+            },
+            {
+              "path": "/servers",
+              "ms": 5.9,
+              "median": 6
+            },
+            {
+              "path": "/shipping",
+              "ms": 5.4,
+              "median": 6.9
+            },
+            {
+              "path": "/jobs",
+              "ms": 5.3,
+              "median": 5.6
+            },
+            {
+              "path": "/developer",
+              "ms": 4.9,
+              "median": 6.8
+            },
+            {
+              "path": "/privacy",
+              "ms": 4,
+              "median": 7.4
+            },
+            {
+              "path": "/settings",
+              "ms": 0.5,
+              "median": 0.5
+            }
+          ],
+          "scaleSummary": {
+            "rowsAdded": 1209694,
+            "sizeBeforeMb": 12,
+            "sizeAfterMb": 890,
+            "tablesGrown": [
+              {
+                "table": "oltrem_audit_log",
+                "before": 5836,
+                "after": 105048
+              },
+              {
+                "table": "forms_entries",
+                "before": 200,
+                "after": 20000
+              },
+              {
+                "table": "analytics_people",
+                "before": 338,
+                "after": 20280
+              },
+              {
+                "table": "tasks_items",
+                "before": 7,
+                "after": 20006
+              },
+              {
+                "table": "announcements_posts",
+                "before": 2,
+                "after": 20000
+              },
+              {
+                "table": "assets_items",
+                "before": 1,
+                "after": 20000
+              },
+              {
+                "table": "customers_people",
+                "before": 5,
+                "after": 20000
+              },
+              {
+                "table": "quotes_quotes",
+                "before": 209,
+                "after": 20064
+              },
+              {
+                "table": "invoices_invoices",
+                "before": 9,
+                "after": 6675
+              },
+              {
+                "table": "connect_links",
+                "before": 1,
+                "after": 20000
+              },
+              {
+                "table": "crm_companies",
+                "before": 6,
+                "after": 25002
+              },
+              {
+                "table": "crm_contacts",
+                "before": 216,
+                "after": 120096
+              }
+            ],
+            "purge": {
+              "records": 1600,
+              "runs": 4,
+              "ok": true
+            },
+            "stress": {
+              "rowsAdded": 4000000,
+              "sizeBeforeMb": 891,
+              "sizeAfterMb": 5142,
+              "pages": 69
+            }
+          },
+          "memory": {
+            "startMb": 39.3,
+            "endMb": 78,
+            "peakMb": 78,
+            "perThousandMb": 0.42,
+            "restedMb": 37.9,
+            "findings": [
+              {
+                "kind": "memory-near-limit",
+                "severity": "medium",
+                "what": "The Worker's memory reached 78 MB, half of Cloudflare's 128 MB an isolate."
+              }
+            ],
+            "requests": 45758
+          }
+        },
+        {
+          "id": "fit",
+          "title": "D1 and Cloudflare fit",
+          "status": "warn",
+          "seconds": 121,
+          "plain": "Look at: 2 medium, 162 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 2 medium, 162 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "d1-unbounded",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "d1-unbounded",
+              "severity": "medium",
+              "private": true
+            },
+            {
+              "kind": "cf-recipe-untested",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "cf-rest-api",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "cf-rest-api",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "cf-rest-api",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "cf-rest-api",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "cf-traces",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-duplicate",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-dependency",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-dependency",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-dependency",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "code-unused-file",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "d1-big-write",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "fk-unindexed",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-prefix",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "index-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "isolate-state",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "tests-not-workerd",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "fail",
+          "seconds": 7307,
+          "plain": "9 test(s) fail every time or nearly: the code or the test is broken.",
+          "detail": "6129 tests, 10 rounds with no internet (only the computer's own addresses), the usual order first, then the files shuffled with a new seed each round, and one round with every file on one worker; shuffled rounds ran two at a time, each in its own copy of the code with 2 workers. A seed reruns that order: `vitest run --sequence.shuffle.files --sequence.seed=<seed>` (7307 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order, beside the one-worker round | 6123 | 9 | 0 | 1082 s |\n| 2 | one worker at a time, beside the usual order | 6123 | 9 | 0 | 1986 s |\n| 3 | shuffled files, seed 946721681, beside another round | 6123 | 9 | 0 | 1174 s |\n| 4 | shuffled files, seed 946729600, beside another round | 6123 | 9 | 0 | 1370 s |\n| 5 | shuffled files, seed 948091370, beside another round | 6123 | 9 | 0 | 1194 s |\n| 6 | shuffled files, seed 948099289, beside another round | 6123 | 9 | 0 | 1194 s |\n| 7 | shuffled files, seed 949285712, beside another round | 6123 | 9 | 0 | 1385 s |\n| 8 | shuffled files, seed 949293631, beside another round | 6123 | 9 | 0 | 1394 s |\n| 9 | shuffled files, seed 950679342, beside another round | 6123 | 9 | 0 | 1183 s |\n| 10 | shuffled files, seed 950687261, beside another round | 6123 | 9 | 0 | 1361 s |\n\n**Fail every round, or nearly every one**\n\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused`: failed 10 of 10 (ran out of time after 5671 ms)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused`: failed 10 of 10 (ran out of time after 5637 ms)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused`: failed 10 of 10 (ran out of time after 5380 ms)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused`: failed 10 of 10 (ran out of time after 5392 ms)\n- `packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner`: failed 10 of 10 (ran out of time after 5559 ms)\n- `packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts`: failed 10 of 10 (ran out of time after 5948 ms)\n- `packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order`: failed 10 of 10 (ran out of time after 5550 ms)\n- `packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte`: failed 10 of 10 (ran out of time after 5963 ms)\n- `packages/cli/test/new-module.test.ts › oltrem new module from the command line: the files written, then ok and exit 0; a bad name exits 1; no name is a usage error`: failed 10 of 10 (ran out of time after 5468 ms)\n\n**What the first failure said**\n\n<details><summary>packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/client-modules.test.ts:47:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/client-modules.test.ts:67:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/client-modules.test.ts:91:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/client-modules.test.ts:107:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/client-modules.test.ts:121:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/docs.test.ts:225:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/new-module.test.ts:97:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/new-module.test.ts:141:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n\n<details><summary>packages/cli/test/new-module.test.ts › oltrem new module from the command line: the files written, then ok and exit 0; a bad name exits 1; no name is a usage error</summary>\n\n```text\nError: STACK_TRACE_ERROR\n    at task (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1784:27)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1817:16)\n    at Object.<anonymous> (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1563:28)\n    at chain (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:599:14)\n    at packages/cli/test/new-module.test.ts:161:3\n    at file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:40\n    at runWithSuite (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:2258:8)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1889:10)\n    at Object.collect (file://node_modules/.pnpm/@vitest+runner@4.1.12/node_modules/@vitest/runner/dist/chunk-artifact.js:1893:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n```\n\n</details>\n**Test times** (median over the rounds): the suite took 1194 s a round, 1197 s in the last run.\n\n| Slowest files | ms | Change |\n| --- | ---: | ---: |\n| `packages/cli/test/docs.test.ts` | 35,077 | +109 ms |\n| `packages/cli/test/client-modules.test.ts` | 34,458 | -2 ms |\n| `templates/client/test/screens.test.ts` | 26,308 | -444 ms |\n| `packages/cli/test/upgrade.test.ts` | 23,569 | -154 ms |\n| `packages/cli/test/new-module.test.ts` | 23,493 | +238 ms |\n| `packages/cli/test/fleet.test.ts` | 8,637 | +16 ms |\n| `templates/client/test/worker.test.ts` | 6,986 | -166 ms |\n| `packages/cli/test/deploy.test.ts` | 6,933 | +211 ms |\n| `modules/crm/test/scale.test.ts` | 6,689 | -127 ms |\n| `packages/cli/test/new-client.test.ts` | 6,487 | +199 ms |\n\n| Slowest tests | ms | Change |\n| --- | ---: | ---: |\n| packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes | 16,689 | +12 ms |\n| packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes | 11,812 | -195 ms |\n| packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails | 11,690 | +92 ms |\n| packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped | 8,642 | +130 ms |\n| templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries | 6,374 | -147 ms |\n| packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts | 5,939 | +8 ms |\n| packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own | 5,904 | -71 ms |\n| packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused | 5,880 | +129 ms |\n| packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order | 5,877 | -99 ms |\n| packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte | 5,833 | new |",
+          "findings": [
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+              "what": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused: ran out of time after 5671 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+              "what": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused: ran out of time after 5637 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused",
+              "what": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused: ran out of time after 5380 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused",
+              "what": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused: ran out of time after 5392 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
+              "what": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner: ran out of time after 5559 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+              "what": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts: ran out of time after 5948 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+              "what": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order: ran out of time after 5550 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+              "what": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte: ran out of time after 5963 ms"
+            },
+            {
+              "kind": "broken-test",
+              "id": "packages/cli/test/new-module.test.ts › oltrem new module from the command line: the files written, then ok and exit 0; a bad name exits 1; no name is a usage error",
+              "what": "packages/cli/test/new-module.test.ts › oltrem new module from the command line: the files written, then ok and exit 0; a bad name exits 1; no name is a usage error: ran out of time after 5468 ms"
+            }
+          ],
+          "roundsSummary": {
+            "tests": 6129,
+            "rounds": 10,
+            "broken": 9,
+            "flaky": 0,
+            "strays": 0,
+            "netLookups": 0,
+            "roundRows": [
+              {
+                "n": 1,
+                "kind": "usual order, beside the one-worker round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1082,
+                "timedOut": false
+              },
+              {
+                "n": 2,
+                "kind": "one worker at a time, beside the usual order",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1986,
+                "timedOut": false
+              },
+              {
+                "n": 3,
+                "kind": "shuffled files, seed 946721681, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1174,
+                "timedOut": false
+              },
+              {
+                "n": 4,
+                "kind": "shuffled files, seed 946729600, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1370,
+                "timedOut": false
+              },
+              {
+                "n": 5,
+                "kind": "shuffled files, seed 948091370, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1194,
+                "timedOut": false
+              },
+              {
+                "n": 6,
+                "kind": "shuffled files, seed 948099289, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1194,
+                "timedOut": false
+              },
+              {
+                "n": 7,
+                "kind": "shuffled files, seed 949285712, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1385,
+                "timedOut": false
+              },
+              {
+                "n": 8,
+                "kind": "shuffled files, seed 949293631, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1394,
+                "timedOut": false
+              },
+              {
+                "n": 9,
+                "kind": "shuffled files, seed 950679342, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1183,
+                "timedOut": false
+              },
+              {
+                "n": 10,
+                "kind": "shuffled files, seed 950687261, beside another round",
+                "passed": 6123,
+                "failed": 9,
+                "errors": 0,
+                "seconds": 1361,
+                "timedOut": false
+              }
+            ]
+          },
+          "ledger": {
+            "rounds": 10,
+            "suiteSeconds": 1194,
+            "wasSuiteSeconds": 1197,
+            "files": [
+              {
+                "file": "packages/cli/test/docs.test.ts",
+                "ms": 35077,
+                "was": 34968
+              },
+              {
+                "file": "packages/cli/test/client-modules.test.ts",
+                "ms": 34458,
+                "was": 34460
+              },
+              {
+                "file": "templates/client/test/screens.test.ts",
+                "ms": 26308,
+                "was": 26752
+              },
+              {
+                "file": "packages/cli/test/upgrade.test.ts",
+                "ms": 23569,
+                "was": 23723
+              },
+              {
+                "file": "packages/cli/test/new-module.test.ts",
+                "ms": 23493,
+                "was": 23255
+              },
+              {
+                "file": "packages/cli/test/fleet.test.ts",
+                "ms": 8637,
+                "was": 8621
+              },
+              {
+                "file": "templates/client/test/worker.test.ts",
+                "ms": 6986,
+                "was": 7152
+              },
+              {
+                "file": "packages/cli/test/deploy.test.ts",
+                "ms": 6933,
+                "was": 6722
+              },
+              {
+                "file": "modules/crm/test/scale.test.ts",
+                "ms": 6689,
+                "was": 6816
+              },
+              {
+                "file": "packages/cli/test/new-client.test.ts",
+                "ms": 6487,
+                "was": 6288
+              }
+            ],
+            "tests": [
+              {
+                "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+                "ms": 16689,
+                "was": 16677
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+                "ms": 11812,
+                "was": 12007
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+                "ms": 11690,
+                "was": 11598
+              },
+              {
+                "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+                "ms": 8642,
+                "was": 8512
+              },
+              {
+                "test": "templates/client/test/worker.test.ts › the client Worker a day of ticks: at most three jobs a tick, each five-minute job on its pace, each tick within its 45 queries",
+                "ms": 6374,
+                "was": 6521
+              },
+              {
+                "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+                "ms": 5939,
+                "was": 5931
+              },
+              {
+                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+                "ms": 5904,
+                "was": 5975
+              },
+              {
+                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+                "ms": 5880,
+                "was": 5751
+              },
+              {
+                "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+                "ms": 5877,
+                "was": 5976
+              },
+              {
+                "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+                "ms": 5833
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "choice": {
+    "once": false,
+    "repos": [
+      "oltrem-admin"
+    ],
+    "kinds": null
+  },
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  },
+  "tools": [
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "from": "image",
+      "note": ""
+    },
+    {
+      "tool": "osv-scanner",
+      "version": "2.8.0",
+      "from": "canary",
+      "note": "checked by the canary run 20261220T050712Z-8ebfcb"
+    },
+    {
+      "tool": "semgrep",
+      "version": "1.189.0",
+      "from": "canary",
+      "note": "checked by the canary run 20261220T050712Z-8ebfcb"
+    },
+    {
+      "tool": "zizmor",
+      "version": "1.33.1",
+      "from": "image",
+      "note": ""
+    }
+  ],
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 17,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 31,
+        "requirements": 345,
+        "inCoveredSections": 152,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
