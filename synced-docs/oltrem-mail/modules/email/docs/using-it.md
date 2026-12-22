@@ -44,12 +44,9 @@ Mount `email.module` beside IAM and providers; `@oltrem/core-http`'s queue handl
 
 ## Checking a list import first
 
-Each way on a list's Add contacts page has **Check first**: it
-posts the same words to `POST /lists/:id/import?preview=1`, which writes nothing and answers how
-many are new, already on the list, on the do-not-email list and skipped, with the first five rows
-(one more read). It also warns, without refusing, of shared inboxes such
-as info@ (emailed, but few replies) and of people at a domain already found to have no mail server
-(they will bounce). **Add them** posts them for real.
+**Check first** on Add contacts posts the same words with `preview=1`
+([routes.md](routes.md) says what it answers) and warns, without refusing, of shared inboxes and of
+people at a domain with no mail server. **Add them** posts them for real.
 
 ## Settings
 
@@ -82,25 +79,25 @@ campaign's name and marked bulk. The module's own template is `email.canary`.
 | `send` | Renders, checks it (addresses, header lines, 1 to 50 in To, 50 in all with `cc` and `bcc`, none twice) and queues it through the outbox under its message key, so a key asked twice is queued once |
 | A reply | `thread: { inReplyTo, references }` sets `In-Reply-To` and `References`; each id one `<...>` on one line (`KIT-E-0422`), the newest 20 kept (`THREAD_IDS`) |
 | History | Every message's row is kept (no text): for late spam reports and unsubscribes, stops a second send under a key, and is Sent's delivery line. `email.outbox` removes finished outbox rows after 7 days (`OUTBOX_DONE_DAYS`), 2,000 a run (`OUTBOX_PRUNE_RUN`) |
-| No route ready | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider is ready. A provider that went away after queuing does the same; a wait for an allowance also ends when a provider is added or changed |
+| No route ready, or no address to send from | The outbox row is held (`outbox.hold`) and the message says `waiting`; `email.release` (every 5 minutes while one is held, else hourly) sends them once a provider is ready. A provider that went away after queuing does the same; a wait for an allowance also ends when a provider is added or changed |
 | Replays | The same job replays 10 outbox rows a run (`REPLAY_ROWS`): released rows, rows the queue refused (again after 1, 5, 30 and 120 minutes) and unconfirmed rows. Five refusals or eight unconfirmed sends (about two days) make a row `dead`, reported |
 | The lease | `deliver` takes one row per key (new, waiting, retrying, or a lapsed two-minute lease); `sent` or `failed` is acknowledged without a send; one held by another delivery is `KIT-E-1502` and comes back |
 | Route order | An add-on's route (Mail's Cloudflare route), then the active instance, then failovers by order. For everyday mail, an instance at its last tenth of an allowance (`src/usage.ts`, no call made) moves behind the others, and one whose provider always tracks (`alwaysTracks`) behind one that can send untracked. Bulk keeps the order. The route that took it is kept (`instance_id`, or `cloudflare`) |
 | Each answer | Sorted in `src/routes.ts`: the message is wrong or the receiver refused (fails now); the route may not carry it, is not set up, is too fast or out of allowance (next route); or no clear answer (a timeout, a broken connection, 500, 502, 504) |
 | No clear answer | It may have been sent: the row is pinned (`pinned_route`) and never sent elsewhere (M-1). A keyed route (`keyed`, or `repeatable`) is retried there only, up to 6 tries (`PINNED_TRIES`); any other (Brevo, Cloudflare) fails at once as **May have been sent**, naming the route. A 503 fails over. The route is written before the call |
-| Taken | Written outside the route's `try`, three tries, so a database failure never reads as a route failure; the last is reported |
+| Taken | Written outside the route's `try`, three tries, so a database failure never reads as a route's |
 | Refused | The next route tries; all refusing for now is `retrying` (`KIT-E-1504`, back to the queue), ending after 30 (`MAX_TRIES`). All refusing the account (401, 403) or the message (4xx) fails at once. A used-up allowance with a known reset waits for it, spending no try |
 | Never sendable | An unknown template, stale data, an address refused as such: `failed`, acknowledged |
 
 The subject and body are never stored; the row keeps the addresses. An address on the do-not-mail
-list is taken off (a copy never moves up to To); with no To left, nothing is sent.
+list is taken off; with no To left, nothing is sent.
 
 ### An add-on's route
 
 `createEmail({ route: () => taker })` takes a `RouteTaker` (`src/addon.ts`): `take(env, tenantId,
 message, { bulk, own })` answers a `SendRoute` (id, label, `send()`, `failure(error)` sorting its
 own answers, `repeatable`) or null. Its optional `records(env, actor, domain, wanted)` writes a
-sending domain's missing DNS records where it can. Read on every message, so a client builds email first. `MailAddonDeps`, `MailAddon` and `MailAddonFactory` are
+sending domain's missing DNS records where it can. Read on every message. `MailAddonDeps`, `MailAddon` and `MailAddonFactory` are
 the wiring types ([kit contract](../../../docs/kit-contract.md)); the add-on's `receive` is the
 Worker's `email` handler, given `bucket` and `worker`.
 
@@ -112,10 +109,11 @@ Sent; the inbox replies through it.
 Write and the design check name, like dead links, a picture with no description (`alt`), which
 shows nothing where pictures are blocked. A 1-pixel picture is not counted; the send goes.
 
-## What it costs the database (phase 3, 2026-12-20)
+## What it costs the database
 
-An email to several people reads its sender, routes and journal rows once, not once for each copy.
+An email to several people reads its sender, routes and journal rows once.
 An instance opened for a send or a slice is kept in the isolate for a minute (`opened.ts`), memory
 only. Health, Usage and the chart read `email_daily` (1031, 1037). `email.files` reads one row to
-learn whether a file or link is due.
+learn whether a file or link is due; past 350 MB in the database it moves the text of emails
+sent over a year ago to the bucket (`old-bodies.ts`): Sent keeps the row, opening one reads its file.
 

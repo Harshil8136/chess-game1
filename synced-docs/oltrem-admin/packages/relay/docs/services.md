@@ -73,7 +73,7 @@ and no redirect.
 
 `src/oidc.ts`: an OpenID Connect provider for each portal's Access door, its team listed by the fleet
 in `RELAY_PORTALS`; Google redirects to `/oidc/back`, GitHub (an OAuth app) to `/oidc/github/back`
-(archive/records/2026-12-10-google-sign-in-bridge.md).
+(oltrem-docs records/2026-12-10-google-sign-in-bridge.md).
 Each answer for a listed team, Google or GitHub (signed in; refused at the provider, by its claims,
 or at the token door) is POSTed after the answer to `https://<host>/hooks/iam/relay-note` for
 `note:<team>:<host>`, signed `x-oltrem-note` = HMAC-SHA256 of `NOTE_PREFIX` + body under the team's

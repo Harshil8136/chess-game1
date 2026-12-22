@@ -46,7 +46,8 @@ keeps the last good copy and reports one event; with none, `ensure` throws (R-10
 A save writes the row, its history row and the version bump in one transaction, rebuilds the
 snapshot, writes KV once and updates the saving instance (a read from D1 that started before it
 and ends after is dropped, never installed over it); `ensureVersion` lets a request carrying a
-newer version catch up from D1.
+newer version catch up from D1. `seeSaves` (`saved.ts`) uses it: the answer to a save carries the
+version in a ten-minute cookie, so the page after it is right from any copy of the Worker.
 
 ## Using it
 
@@ -113,7 +114,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `sidebar` (default), `compact`, `rail` or `focus`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
 | `settings.palettes` | Vendor only: `{ allowed: 'all' or ids, default? }` |
-| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown |
+| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next`, `settings.brand_changed` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown; when a logo last changed, so pages re-read it. A chosen logo wins over `settings.theme` colours and the icon |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 

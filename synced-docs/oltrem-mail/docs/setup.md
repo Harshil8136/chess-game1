@@ -196,12 +196,13 @@ letter from a person with a read reply address; DMARC to `p=quarantine` once rep
 Gmail Postmaster Tools and Yahoo's Sender Hub (free); a few customers replying or moving one email
 to Primary. Why November's tests landed in Promotions: [cause](../archive/records/2026-11-12-promotions-tab-cause.md).
 
-**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?" from one
-`GET /api/email/deliverability` (stored checks, 30 `email_daily` rows, 30 audit rows; no provider, no
-DNS): a score ring from groups A and B, Checks with Fix links, 30-day rates (spam 0.1% target, 0.3%
-limit; bounces 2%), Room to send, a 30-row timeline, tracking and the free Postmaster tools. The
-DMARC helper offers the next record (none, quarantine, reject) only after 30 days of aligned mail,
-not stored yet ("not enough data"); paste-only, as the Cloudflare route only adds records.
+**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?" in four
+tabs from `GET /api/email/deliverability` (stored checks, 30 `email_daily` rows; no provider, no
+DNS): Overview (the score, what to fix, 30-day rates: spam 0.1% target, 0.3% limit; bounces 2%),
+Sending log, Usage and limits, Domains. The DMARC helper offers the next record (none, quarantine,
+reject) only after 30 days of aligned mail, as the reports sent to a mailbox here say
+(`rua=mailto:`, `modules/email/src/dmarc.ts`: totals only, a bucket object a report, 400 days);
+paste-only, as the Cloudflare route only adds records.
 
 ### 6.1 The portal's own notices: Updates, and the one sure way to Primary
 

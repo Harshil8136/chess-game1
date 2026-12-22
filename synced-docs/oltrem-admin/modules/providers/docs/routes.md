@@ -21,13 +21,13 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `GET /definitions` | read | Every definition, the kit's and the client's, with fields and recipe |
 | `GET /definitions/:id` | read | One definition by id |
 | `PUT /definitions/:id`, `DELETE /definitions/:id` | definitions | The client's own or its change to the kit's, checked, as a row; removing the row brings the kit's back (`KIT-E-1406` with no row) |
-| `GET /instances?kind=`, `GET /instances/:id` | read | Instances with status, failover order, config and whether a credential is set (named columns; the sealed key stays in the database); never a data connection, bucket or analytics app |
+| `GET /instances?kind=&elsewhere=1`, `GET /instances/:id` | read | Instances with status, failover order, config and whether a credential is set (named columns; the sealed key stays in the database); never a data connection, bucket or analytics app, but `elsewhere=1` adds which service each uses and whether it answers |
 | `GET /instances/:id/key` | manage | The Key tab's facts: the last four characters (key of 12 or more) and who added it (null if unlogged); tail shown is audited |
 | `POST /instances` | manage | Sets one up from a definition, a label and every listed field; `201` |
 | `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one (a database error stops the save, never dropping it); a suggestion becomes confirmed |
 | `POST /instances/:id/activate`, `/disable` | manage | This one sends (the old active one becomes the first failover); out of the order |
 | `POST /definitions/:id/test` | manage | Fields not yet kept, tried with the provider (round 23: test before keeping): the probe's answer and what it listed; nothing stored, never a key |
-| `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long and its words kept, audited `providers.probe` |
+| `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long, its words and the last 24 results kept, audited `providers.probe` |
 | `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`; never a key. `probe=1` reads nothing |
 | `POST /detect` | manage | A domain's public DNS read for providers it uses; each new one a `suggested` instance with its evidence, audited `providers.detect` |
 | `DELETE /instances/:id` | manage | Removes it and its credential; the active one is refused (`KIT-E-1405`) |

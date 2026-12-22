@@ -3,7 +3,7 @@ title: "Phone tests owed: Users and access"
 status: living
 owner: vendor
 last_verified: 2026-11-22
-sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; archive/records/2026-11-22-email-settings-compose-role-editor.md; the records each line links]
+sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; oltrem-docs records/2026-11-22-email-settings-compose-role-editor.md; the records each line links]
 ---
 
 # Phone tests owed: Users and access
@@ -11,7 +11,7 @@ sources: [docs/phone-tests.md, which held the older lines until 2026-11-14; arch
 > **In plain words.** Phone tests still owed on the Users and access pages. A passed or failed line
 > moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-11-27, and from 7 to 10 December: [the archived list](../archive/phone-tests/phone-tests-users.md).
+Owed from before 2026-11-27, and from 7 to 10 December: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-users.md).
 
 ## Owed
 
@@ -21,7 +21,7 @@ From [screens](../packages/screens/README.md) (2026-12-05, the owner's picks):
 |---|---|---|
 | P1451 | Users, then System's Status | Signed in today, Access requests and Checkup as plain blue links with their icons, no chips |
 
-From [record](../archive/records/2026-12-21-access-round-26.md):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-access-round-26.md):
 
 | ID | Do | Expect |
 |---|---|---|

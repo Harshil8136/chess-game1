@@ -61,7 +61,7 @@ missing sentence fails the build. `lookupError` and `listErrors` return the reso
   "detail": "name: too short",
   "instance": "1f3a…",
   "code": "KIT-E-0422",
-  "action": "Correct the highlighted fields and submit again.",
+  "action": "Correct it and send it again.",
   "errors": [{ "path": "name", "message": "too short" }]
 }
 ```

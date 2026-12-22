@@ -20,12 +20,13 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added, own storage against room |
 | `GET /items` (`scope`, `folder`, `trash=1`) | `files.read` | A folder or the trash, with what the person may do and the trash's days |
 | `GET /items/:id`, `GET /items/:id/content` (`inline=1`) | `files.read` | One item (path, links, move targets); the file, `Range` answered 206. In place: pictures, PDF, sound, video and text, sandboxed |
+| `GET /items/:id/inside` (`at`, `find`, `table=1`), `GET /items/:id/inside/file` (`path`) | `files.read` | What a ZIP holds, one folder or a search at a time, or a CSV's first rows, from the few bytes that say so; one file taken out of a ZIP, 25 MB at most, always a download. Locked or packed another way: `KIT-E-2417` |
 | `GET /items/:id/activity` (`format=csv`) | `files.read`, Manage on the item | Last 30 audit rows of the item or a folder's contents, with `who` and `level`; CSV up to 1,000 |
 | `PUT /items/:id/keep` (`keepDays`, `hold`) | `files.access`, Manage on the item | A folder's keep days; a legal hold |
 | `GET /access`, `POST /bulk/end-access` (100) | `files.access` | The access review; end many, each refused alone when out of reach |
 | `GET /held`, `POST /items/:id/release` | `files.access` | Held files at the person's locations; release one |
 | `GET /shared` | `files.read` | What Manage access gives the person |
-| `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent (`?quick=`), star |
+| `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star |
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |

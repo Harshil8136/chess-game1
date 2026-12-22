@@ -26,7 +26,7 @@ planned; Cloudflare, the client's Cloudflare Access application. Source: plan se
 
 ## AIRTABLE_CLIENT_ID
 
-planned; Airtable, the Vendor's Airtable integration, without a client secret. Source: archive/records/2026-11-22-airtable-sign-in.md.
+planned; Airtable, the Vendor's Airtable integration, without a client secret. Source: oltrem-docs records/2026-11-22-airtable-sign-in.md.
 
 - May do: none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
 - Used by: the connect relay (packages/relay); each portal's signed-in Airtable connections, to renew (modules/data)
@@ -46,7 +46,7 @@ planned; none: a key pair the portal makes on Backups, Download the backup key, 
 
 ## BRAND_WRITE_KEY
 
-active; none: 32 random bytes, hex, the brand CDN Worker; created 2026-12-11. Source: archive/records/2026-12-11-brand-system.md.
+active; none: 32 random bytes, hex, the brand CDN Worker; created 2026-12-11. Source: oltrem-docs records/2026-12-11-brand-system.md.
 
 - May do: none: signs logo choices, uploads and key changes; reads need no key
 - Used by: the brand CDN Worker (repository oltrem-cdn); settings.brand_key
@@ -76,7 +76,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client. 
 
 ## DISCORD_CLIENT_ID
 
-planned; Discord, the Vendor's Discord application. Source: archive/records/2026-11-22-apps-page-and-one-click-connect.md.
+planned; Discord, the Vendor's Discord application. Source: oltrem-docs records/2026-11-22-apps-page-and-one-click-connect.md.
 
 - May do: none: the app's public id; it asks for webhook.incoming only
 - Used by: the connect relay (packages/relay)
@@ -96,7 +96,7 @@ planned; as DISCORD_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 
 ## GITHUB_CLIENT_ID
 
-planned; GitHub, the Vendor's GitHub OAuth app. Source: archive/records/2026-12-10-google-sign-in-bridge.md.
+planned; GitHub, the Vendor's GitHub OAuth app. Source: oltrem-docs records/2026-12-10-google-sign-in-bridge.md.
 
 - May do: none: the public id; asks for user:email
 - Used by: as DISCORD_CLIENT_ID
@@ -178,7 +178,7 @@ planned; as KEK. Source: plan section 9.1.
 
 planned; Cloudflare, the client's own account; account-owned, not a person's. Source: as BACKUP_PUBLIC_KEY.
 
-- May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account)
+- May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account); With Mail: DNS, Email Routing (fleet.md, step 7)
 - Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
 - Stored in: as ACCESS_AUD
 - Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
@@ -306,7 +306,7 @@ planned; as SLACK_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 
 ## SUPABASE_CLIENT_ID
 
-planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth Apps). Source: archive/records/2026-11-22-supabase-one-click.md.
+planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth Apps). Source: oltrem-docs records/2026-11-22-supabase-one-click.md.
 
 - May do: none: the app's public id; the app is registered with projects:read and secrets:read only
 - Used by: as DISCORD_CLIENT_ID

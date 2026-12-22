@@ -34,6 +34,7 @@ export const notes = defineModule({
   errors: NOTES_ERRORS,                // defineErrors('notes', ...)
   secrets: [{ name: 'NOTES_KEY', purpose, create, scopes: [], test, rotate, without }],
   home: { title: 'Notes', capability: 'notes.read', read: async (env) => ({ value: '12', note: '3 today', state: 'ok' }) },
+  facts: FACTS,                        // what automations may read of a record: src/facts.ts
   scheduled: async (controller, env) => {}, // the raw tick, rarely needed
 });
 ```
@@ -97,7 +98,9 @@ the body unread and reads `request` under its own limit, checking the declared l
   under a lease and records the outcome (`everySeconds` parses both). A job that mostly finds
   nothing declares a slower `idle` and answers `'idle'` (`JobAnswer`). `wakeJobs(db, ids)` and
   `wakeJobsStatement` (for a batch) make sleeping jobs due now, here so a module needs no scheduler
-  dependency; the table is `oltrem_jobs`.
+  dependency; the table is `oltrem_jobs`. A job that works an item at a time asks `queriesLeft(env)`
+  before each one after the first and answers `'more'` when it does not fit; `jobPlace(db, id)`
+  keeps where it stopped when its rows do not say.
 - **Flows:** work too long for the tick, with a `schedule` of five UTC cron fields (`isCron`) or
   started by `startFlow`; the client's one Workflow runs it (`createFlows`). Each
   `step.do(name, callback)` retries alone and keeps its result; code outside a step runs again on
@@ -117,8 +120,8 @@ capability and a `read(env, { session, period })` answering `value`, an optional
 reaches `period`. `group` is `'business'` (a tile on Home) or `'health'` (the default, a part of the
 health line). `read` sees who asks, so a card counts only what that person may read. A tile adds
 `series` (days, values, `prev`) and `trend` (use `flow`, `periodOf`, `windowOf`, `bars`,
-`changeNote`); `list: 'today' | 'side'` with `rows` makes a Today or side list (`todayWidget` builds
-one from a store's `calendar`); `facts` feed the day in brief. A `todo` item may carry `action` or
+`changeNote`); `list: 'week' | 'side'` with `rows` feeds This week or a list of the newest (`weekWidget` builds
+the week from a store's `calendar`). A `todo` item may carry `action` or
 up to two `actions` (a label, an `/api/` path, an optional `body` and `capability`): Home draws them
 as buttons, for people who hold the capability. A module with its own `GET /home` is refused
 (`KIT-E-1005`).
@@ -147,6 +150,7 @@ access link both ways. A quote's or invoice's steps reach the CRM's timeline thr
 portal page) and an optional `end(ctx, email)` answering how many it ended. It adds
 `GET /api/<module>/leaving?email=` (at most `LEAVING_ITEMS`, 20, with the total) and, with `end`,
 `POST /api/<module>/leaving/end`. A person's Sessions page lists every part, and "They left" turns
-the account off, then calls each `end`; a part without one is listed to close by hand.
+the account off, then calls each `end`; a part without one is listed to close by hand. A module
+whose rows name the person takes `leftWith` (iam): its rows at the places the reader manages.
 
 **`outboundFetch`** calls a typed-in address: https, a public name, no redirects, time and size caps.

@@ -15,9 +15,13 @@ sources: [modules/campaigns/src/campaigns.ts, pages.tsx, module.ts]
 The run follows Status's `health.cloudflare_plan`. Free: at most `RUN_MAX.free` (50) messages and
 the plan's outside calls less `CALLS_KEPT` (10), stopping before the day's database writes run out
 (`WRITES_PER_EMAIL`, ~10 rows each; unmeasured, `UNMEASURED_RUN` 10 a run; a list past them is refused). Workers Paid: up to 1,000 messages, and writes past the allowance are billed, not refused.
-**Room today** (`GET /room`) shows the daily limit's rest, the writes and
-messages they allow, run size and queue backlog. A run never hands a provider more than
+**Room today** (`GET /room`) shows what is left. A run never hands a provider more than
 its `left`; at none, the campaign waits until the time given, else tomorrow.
+
+**Old campaigns (`filed.ts`, 2026-12-22).** From 70% of the database's size limit, the
+`campaigns.file` job moves the people of campaigns that ended 365 days ago, with their messages' rows, to
+`archive/campaigns_recipients/<id>/`, 500 a file, each read back before its rows go. The page, filters and
+download read the files; the figures are final; unsubscribe links end; reports on those days leave them out.
 
 ## Leaving the list
 
@@ -31,8 +35,7 @@ under the campaign's own secret. Opening it only asks (scanners open links); eac
 | **All campaigns** (main) | Do-not-mail as `unsubscribed`, bulk only; what a mail app's one-click `POST` (RFC 8058) does |
 | **Every email** | `unsubscribed` for every message; never narrowed later |
 
-Each offers **Mail me again**, undoing only the person's own choices (a bounce, spam report or
-manual entry stays). Audited as `campaigns.unsubscribe` with its scope, or `campaigns.resubscribe`.
+Each offers **Mail me again**, undoing only the person's own choices. Audited as `campaigns.unsubscribe` with its scope, or `campaigns.resubscribe`.
 A test's link only says it was a test.
 
 The list is the email module's `email_donotmail`, filled by delivery reports; campaign messages are
@@ -45,7 +48,7 @@ refused one; an unsubscribe or complaint stays (`KIT-E-2505`).
 | --- | --- |
 | `/campaigns` | Stage chips with counts (all, drafts, scheduled, sending, sent, archived) and **Do not mail**; search; **New campaign**; **Duplicate** on each row; **Archive finished** and **Delete blank drafts**, each asking first; **Room today** |
 | `/campaigns?show=suppressed` | The do-not-mail list, searched by address, with **Add addresses** and **Take off** |
-| `/campaigns/:id` | A draft opens the **builder** (six lines, the message beside them); a campaign that has left opens its **results** (People, Message, Mailboxes tabs). `?tab=settings` or `?view=classic` is the long page: chips (stage, place, starter, sender, version, approver); the commands (test, send or ask, back to draft, pause, resume, cancel, delete, archive, **Run now**); an approval with **Yes, send it** and **No, send it back**; the progress and **Run log**, live every 10 s; unclear people and the three decisions; **From**; **Message**; the Gmail tab line and preview; **Pace**; people; **Files**. A refused save keeps what was typed; **Send me a test** says "on its way" only when `/api/email/ready` is ready |
+| `/campaigns/:id` | A draft opens the **builder** (six lines, the message beside them); a campaign that has left opens its **results** (People, Message, Mailboxes tabs). `?tab=settings` or `?view=classic` is the long page: chips (stage, place, starter, sender, version, approver); the commands (test, send or ask, back to draft, pause, resume, cancel, delete, archive, **Run now**); an approval with **Yes, send it** and **No, send it back**; the progress and **Run log**, live every 10 s; unclear people; **From**; **Message**; **Pace**; people; **Files**. **Send me a test** says "on its way" only when `/api/email/ready` is ready |
 | `/campaigns/:id` (sent) | **Mailboxes** tab (Gmail, Microsoft, Yahoo and AOL, Apple, others); **Download people**; ten minutes after the last run with no report back, a notice with **Register delivery reports** (`/email/settings/connect#reports`) |
 | `/campaigns/:id/live` | The progress alone, one row read, swapped in by `data-live` |
 
@@ -56,5 +59,5 @@ refused one; an unsubscribe or complaint stays (`KIT-E-2505`).
   tab: people handed out against the period before, a line a day, open and click shares once opens
   are reported, unsubscribes, and each campaign.
 - **Personal data** (`personal`): each campaign the address was on, with its name, merge fields,
-  state and send time. A campaign's files stay in the bucket behind day-long links and go when the
+  state and send time, old campaigns' too (40 files; the rest are named). A campaign's files stay in the bucket behind day-long links and go when the
   draft is deleted.

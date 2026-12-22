@@ -23,10 +23,10 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST :id/use-list` (`listId`, `add`), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | Adding people, a saved list, taking off waiting people, suggestions `{ items }` |
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
-| `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, and opens and clicks tracked (off unless `true`) |
+| `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
-| `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test |
-| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`); save a draft's name, subject, preview text, topic unaudited; set or clear the A/B test |
+| `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after |
+| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate (`nonClickers`: who got it, no click, no answer); save a draft's name, subject, preview text, topic (no audit); the A/B test |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |
 | `POST :id/start` (`at`), `/unschedule`, `/pause`, `/resume`, `/cancel`, `/decide` (`choice`) | `campaigns.send` | The stages; `start` answers `asked` or `approvedAlone` |

@@ -15,7 +15,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 
 - **Closed to icons.** The arrow closes the sidebar to the rail (1 of 3): `POST /do/side` posts
   `side` and `back` (`oltrem_side` cookie).
-- **Your account**, at the foot: initials, name and role, and a menu (the ellipsis) with My access,
+- **Your account**, at the foot: initials, name and role, and a menu (the ellipsis) with it,
   Appearance (`/look`), the theme as three icons, and Sign out. The theme posts `theme` (light,
   dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
   `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
@@ -55,7 +55,6 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 | Small helpers | `data-copy` copies a value and says "Copied" (aloud too) for two seconds. `data-fill` (a field's id) with `data-value` puts an example in the field. |
 | Lists to filter | `data-filter` hides the `data-filter-item` rows and emptied `data-filter-group`s of the element it names, and shows its `data-filter-empty` line when none match; the control starts `hidden` with `data-enhance`. |
 | Script errors | An uncaught error goes to `/do/browser-error` (message, script, line, page), once per kind, three a page; a kind opens an Alerts warning once in 10 minutes. |
-| Needed by | A box with `data-needed-by` shows its `aria-describedby` element while it is off and one of the named values is on (Features). |
 
 ## The page alone
 

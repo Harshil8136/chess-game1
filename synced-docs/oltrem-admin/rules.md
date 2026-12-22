@@ -126,7 +126,7 @@ template byte for byte.
 the document that owns that fact, in the same commit. One fact has one home; another document
 links to it instead of repeating it. Every document under `docs/` carries front matter (title,
 status, owner, last verified, sources) and is linked from docs/README.md. A big change gets a
-dated record under `archive/records/`, outside docs/ so no agent loads it for a task: at most
+dated record in the oltrem-docs repository, so no agent loads it for a task: at most
 4 KB, from the template in its index (what changed, why, before and after, how it was checked).
 A change without its documentation is not finished.
 

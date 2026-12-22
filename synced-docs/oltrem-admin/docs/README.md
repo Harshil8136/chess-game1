@@ -15,16 +15,15 @@ sources: [this repository]
 
 The kit's six phases are built, with 32 modules on them ([the roadmap](roadmap.md)). What waits is on [the status page](status.md); what comes next, in
 [the roadmap](roadmap.md). Someone new reads [the architecture guide](architecture.md) after ai.md.
-Decided or built proposals are frozen in [archive/proposals](../archive/proposals/README.md); the
-records (dated, frozen) are kept out of this folder so no agent loads them for a task:
-[the records index](../archive/records/README.md).
+The history (dated records, archived phone tests, decided proposals) lives in its own private
+repository, oltrem-docs, so no agent loads it for a task: [the records index](https://github.com/Harshil8136/oltrem-docs/blob/main/records/README.md).
 
 The plan, its research and the owner's decisions live in the first client's documentation, on
 [the public docs mirror](https://github.com/Harshil8136/chess-game1/tree/main/synced-docs/cf-admin/documentation/program/platform-kit);
 its plan document is the authority on the design.
 
 **Published.** On every push to `main`, the verify workflow's `mirror-docs` job runs the
-identifiers gate, then copies this folder, `archive/`, the root `.md` files, every package, module
+identifiers gate, then copies this folder, the root `.md` files, every package, module
 and template README and LICENSE to
 [synced-docs/oltrem-admin](https://github.com/Harshil8136/chess-game1/tree/main/synced-docs/oltrem-admin),
 and Oltrem Mail's documents (`vendor/mail/published/`) to `synced-docs/oltrem-mail`, each with a

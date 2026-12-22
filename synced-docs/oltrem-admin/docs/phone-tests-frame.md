@@ -12,117 +12,43 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 > from [the main list](phone-tests.md) so each list stays small enough to read whole. They run
 > the way that list says; a passed or failed line is noted there.
 
-Owed from before 2026-11-19, and from 28 November to 5 December (and the 5 December look rows, and the list, booking and Email tab rows to 14 December): [the archived list](../archive/phone-tests/phone-tests-frame.md).
+Owed from before 2026-11-19, and from 28 November to 5 December (with the 5 December look rows, the list, booking and Email tab rows to 14 December, and the sidebar and menu round of 19 December, P2391 to P2451): [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame.md). Home of round 17, Settings and System of round 22, and P1980 to P2138: [a second one](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame-2.md).
 
-| P1980 | Any page, light then dark | Tabs in a grey track, the marked one raised; round pills; soft cards |
-| P1981 | Customers or Deals list | **View** by the page title: Show as, Rows, Columns; a pick shows at once and is kept |
-| P2025 | Sidebar: Dark, Light, Bold, Match the page | Each at once |
-| P2101 | Labels under icons: Hide, then Show | Icons only; hover shows the name |
-| P2102 | Hover an area, tap the logo, hover your avatar | Panel fast; logo opens Home; avatar centred |
-| P2032 | Audit log, tap a refused row's chip | A sheet with steps; drag down closes it |
-| P2076 | Audit log, a refused row's chip, as an Owner | A Fix card with Add permission |
-| P2077 | Add permission, Confirm, then Undo | Confirm shows "+ permission"; Undo restores it |
-| P2078 | The same chip without Manage roles | Only a holder may grant it; else Ask for access |
-| P2136 | Home: the search | The top bar's search opens; Home has no second box |
-| P2137 | A list, computer: scroll, point at a row | Search stays; row banded |
-| P2138 | Record, form, Connect | Large head; labels left; big cards |
+### Home, and every page's head, round 35
 
-From the sidebar and menu round (2026-12-19):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-little-data.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P2391 | Appearance: Sidebar, Compact, Rail, Focus | 224, 196, 72 px; Focus opens on Needs you |
-| P2392 | Phone: the menu button; Narrow | 80 % wide; Narrow 72 % |
-| P2393 | Phone: the star by a page's title | Filled; the page joins Starred at once; again removes it, no reload |
-| P2394 | Shift and the star, if you may | Starred for all, locked |
-| P2395 | A task due, an approval waiting | A number beside Work; none when nothing waits |
-| P2396 | [, then G C, G M, G H; ? lists them | Menu folds; pages open; nothing while typing |
-| P2397 | Menu foot: the ... button | Name, role; Appearance, Light, Dark, Device, Sign out; no dots |
-| P2398 | System: Free plan; Integrations: Connected, Browse | Tabs of their page, lit; no tab row inside |
-| P2399 | Hide a section as yourself; lock one as an Owner | Yours hides; the locked stays; a hidden page opens by address |
-| P2401 | Appearance, phone | Preview on top; four tabs; no wrapped words |
-| P2402 | You: pick a palette | 2 across; page and preview change, no reload |
-| P2403 | You: Greys, Colour mode, Sidebar look | Each acts at once |
-| P2404 | You: Menu layout, Phone menu width | Four drawings; shows at once |
-| P2405 | Text and density: Compact, Balanced, Roomy | Rows and words change together |
-| P2406 | Use the portal's choices | Every row goes back |
-| P2407 | A locked row | Fixed; "Set by your company" |
-| P2408 | Without look permissions | No Whole portal tab |
-| P2409 | Whole portal: brand | Previews, hex, pills, Refresh from logo |
-| P2410 | Whole portal: palettes | Search, moods; 2 across, 4 on a computer |
-| P2411 | Change a default | Bar "1 change for everyone"; others see nothing |
-| P2412 | Publish, then Undo | Published; Undo puts it back |
-| P2413 | A Lock box | Needs `look.lock`; row held |
-| P2414 | Menu, For me | Grips move, eye hides, chevron opens |
-| P2415 | A page's ... | Hide, roles, Lock, feature off |
-| P2416 | Menu, Default for everyone | Needs the permission; saves with Undo |
-| P2417 | Menu, Preview | The sidebar as it will draw |
-| P2418 | Menu states | Dot and word each |
-| P2419 | Search "Appearance" | Each row found; no reload |
-| P2428 | Sidebar closed, or Rail | Mark stays over the icons |
-| P2432 | Open alerts | Count on System; opens Alerts |
-| P2433 | Phone menu | Floats, rounded; group number only when folded |
-| P2434 | Appearance: pick Dark sidebar, Rail | Page and preview change; Save, Cancel bar |
-| P2435 | Integrations, then Appearance | Phone bar says Appearance |
-| P2448 | Appearance, Menu | Real icons; pages open; sidebar preview |
-| P2449 | Integrations as a reader | Browse: no Connect, "Ask your administrator" |
-| P2450 | Offline, change a sidebar choice | "Not saved" note; sent with the next change |
-| P2451 | A member without Settings read | No Settings row |
+| P3285 | Home on a new portal | Three steps, one open where it can be done, "Or do something now", This week; no empty lists or zeros |
+| P3286 | Home with a little work | Needs you, what is on this week and what changed; a part with nothing says one line or is not there |
+| P3287 | Any page, computer and phone | Title, what it is, tabs and buttons in one head with no empty band under it |
+| P3288 | Home, Needs you, your account opened in a new browser | One row: It was me, Not me; a request to approve says who asked and how much |
+| P3289 | Files, tick files, Download | One ZIP; its count is right |
 
-### Home, round 17 v2
+### Tasks by day, and narrow windows, round 38
 
-| P2900 | Home on a phone, a portal with invoices or deals | Date, greeting, one sentence, up to three count pills; the first tile is within the first screen |
-| P2901 | Press a period chip: Today, 7 days, This month, Quarter | The tiles, chart and note follow it; 7 days is the plain `/` |
-| P2902 | Tap another tile | Its days are drawn in the chart, this period against last |
-| P2903 | The pencil on the tiles, pick up to four, Save | The picked tiles come first; a fifth is refused |
-| P2904 | A row in Needs you with buttons | One or two buttons under it, 44 px tall; a button you may not use is absent |
-| P2905 | Today and the side list | Your day by time; new clients or files beside it, nothing empty |
-| P2906 | The health line | "All parts running", or the warning band "N parts need a look" with Status |
-| P2907 | A brand-new portal | "Welcome to your portal", the big setup card with three steps and the kind of business, the health line; no tiles |
-
-### Settings home and System usage, round 22
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-tasks-by-day.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P2920 | Settings, type "quiet" in the find box, Enter | Matching settings with their section; one opens its section, scrolls to the row and flashes it |
-| P2921 | Save any setting, then Settings | "Changed lately" shows it as "name · section · you, when"; a portal with no change shows no row |
-| P2922 | The area tiles | Each title opens its area; Features says "N of M on" with a meter; a part that is off has no tile |
-| P2923 | "Each section's own settings" | Two columns on a phone, three on a computer: "N changed" or "Oltrem defaults" |
-| P2924 | Quick switches: flip one; Recently changed | On or Off word follows the switch and it saves; the list shows who and when |
-| P2925 | A phone, or a window under 1100 px | Needs you, Quick switches and Recently changed sit under the tiles; the personal tile reads "Your view" |
-| P2926 | System | Tabs Status, Usage, Alerts, Backups, Settings; the word "free" nowhere on Usage |
-| P2927 | Usage, Cloudflare account; as an Owner flip the plan switch | Off by default; counts with bars follow the plan; a member sees the switch greyed |
-| P2928 | Any long page, scroll to the bottom | The sidebar still fills the screen to the bottom |
-| P2930 | Billing Settings: press Reset on a changed row | The value goes back to its default and the row loses its bar; no sideways scroll |
-| P2932 | Features | "N of M on" with a meter by group; All, On and Off chips; every row has an icon, one line and On or Off beside its switch; Off rows are tinted |
-| P2933 | Features, turn a part off | Its group count, the meter and the total follow; "Off also turns off" names the parts that depend on it |
-
-### Settings v2, round 22
-
-| # | Open | You should see |
-|---|---|---|
-| P2986 | Settings on a phone | The search is a dashed, tinted box on its own line under the title (sliders mark, no magnifier); its example changes every 3 seconds |
-| P2987 | Settings on a computer, press / | The search, up to 380 px beside the bell, takes focus and its outline turns solid; the sidebar's Search (Ctrl K) still looks different |
-| P2988 | Settings, "Changed lately" on a phone | One row of chips that scrolls sideways inside itself; the page does not move |
-| P2989 | A portal with AI switched on, then off | The violet AI tile with Models, Usage and Limits shows only while AI is on |
-| P2990 | Billing, Settings tab | Settings and, beside them on a computer, the sample invoice; no list of sections on the left; groups with an icon, "N settings · N changed" and Reset N |
-| P2991 | Billing Settings, the bar while scrolling | A segment names each group and follows you; Find a Billing setting; Changed only N opens the changed ones; the ⋯ menu offers Reset the N changed |
-| P2992 | A changed row | Under its control: "Oltrem default: value · Reset"; Reset puts the default back |
-| P2993 | A row's ⋯ menu | Reset to the Oltrem default with its value, See its history (who and when, in the row), Copy a link, Show its key |
-| P2994 | Billing Settings on a phone | The segment scrolls on its own line; the control sits under the label; menus stay on screen |
-| P2995 | Features | The ready sets wrap in the summary card, "On now" first; each shows its difference |
-| P2996 | Press a ready set | A diff of what goes off and what comes on opens in the card; nothing changes until Use this set; Keep mine closes it |
-| P2997 | Features, switch a part with extras off | Its wire turns grey, its extras dim, say "needs <part> on" and cannot be switched; AI sits in its own violet group |
-| P2998 | Settings, then Features | The Features tile and the Features page give the same "N of M on" |
+| P3301 | Tasks | Days on top with their counts; one line a task under Late, Today, Tomorrow and on |
+| P3302 | Tasks, type "Count the stock Friday every week" | Chips say Friday, Me, Every week; Add puts it under its day, with Undo |
+| P3303 | Tasks, the round tick, then Undo | Done, "The next one is due" when it repeats; Undo puts it back and takes the next one away |
+| P3304 | Tasks, a task's day; Move to today | Other days to pick; every late one moves; both with Undo |
+| P3305 | A task | A sheet over the list: day, person, repeat, state, steps, comments; Close returns to the list |
+| P3306 | Tasks with nothing due today | What you finished in 14 days, what is next, tasks nobody has with Take it |
+| P3307 | Any page, phone turned sideways or a half-width window | The page's name, Ask AI and the bell are there beside the menu |
+| P3308 | Tasks, Team | A face a person with their count; a face shows their days; the arrows give it or move it, with Undo |
 
 ### Browser code safety (2026-12-22)
 
-From [record](../archive/records/2026-12-22-browser-safety.md):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-browser-safety.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P3150 | Another person signs in on your phone, Search | None of your recent pages |
-| P3151 | Settings twice, then Reset a changed one | Reset once |
-| P3152 | A record panel form, press twice fast | One change |
-| P3153 | Type in a pop-up, or a new key unticked: Back | Asked first |
-| P3154 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |
+| P3240 | Another person signs in on your phone, Search | None of your recent pages |
+| P3241 | Settings twice, then Reset a changed one | Reset once |
+| P3242 | A record panel form, press twice fast | One change |
+| P3243 | Type in a pop-up, or a new key unticked: Back | Asked first |
+| P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

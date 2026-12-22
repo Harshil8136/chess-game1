@@ -32,7 +32,7 @@ Create `201`, change or end `204`, read `200`.
 
 | Routes | Capability | What they do |
 |---|---|---|
-| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may` (`read`, `give`, `roles`, `groups`, `places`, `vendor`); my sign-ins; end one (`iam.device-end`) |
+| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may` (`read`, `give`, `roles`, `groups`, `places`, `vendor`), `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
 | `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `/cdn-cgi/access/logout` (`ACCESS_SIGN_OUT`) |
 | `POST /me/sign-out-everywhere` | `iam.self` | Ends every sign-in of mine (`iam.sign-out-everywhere`), then the same 303 |
 | `POST /me/sign-ins/report` | `iam.self` | Ends all my sign-ins, hands `reported` a `SignInReport` in the same audited step (`iam.sign-in-reported`), then the 303; the client template raises a critical alert (`signInReportAlert`) |
@@ -47,7 +47,7 @@ Create `201`, change or end `204`, read `200`.
 | `GET /capabilities?roleId=&scopeId=` | `iam.read` | Per permission `mine` and `denied`; `/roles` adds `mine`, `lacking` |
 | `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `POST /overrides/many`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions; `/many` a whole Save in one batch, all or none |
 | `GET /reviews/:id/export` | `iam.reviews.export` | A review as CSV (audited; `?probe=1`) |
-| `GET`, `PUT /sections` | `iam.read`, `iam.sections.manage` | Sections off for a role, group or person (`through`: from their groups, roles; no `subjectId`: all of a kind, `bySubject`); never your own ([record](../../../archive/records/2026-12-07-sections-off.md)) |
+| `GET`, `PUT /sections` | `iam.read`, `iam.sections.manage` | Sections off for a role, group or person (`through`: from their groups, roles; no `subjectId`: all of a kind, `bySubject`); never your own ([record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-07-sections-off.md)) |
 | `/keys` (list, make, read, change, delete), `/keys/:id/roll`, `/stop-old`, `/access`, `/pause`, `/resume`, `/remove`, `POST /keys/pause`, `/keys/bulk` (an end day for 6 at most), `GET /sign-in/ask`, `POST /sign-in/allow` | `iam.keys.manage` | API keys, AI sign-in ([care-on-the-tick](care-on-the-tick.md#api-keys)); `/remove` deactivates |
 | `POST /invitations`, `/invitations/many`, `/invitations/:id/again`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one (token once) or 50 in one batch (`made`, `refused`); `send` emails the first `INVITE_MAIL_MANY`; again; withdraw |
 | `POST /requests/:id/decision`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/keep-rest`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request; open (one open review a location), decide, keep every undecided grant and close a review |
@@ -60,9 +60,9 @@ Create `201`, change or end `204`, read `200`.
 | `POST /tenant` | `iam.vendor.manage` | The Vendor creates the company and invites its first Owner |
 | `GET`, `POST /vendors`, `PUT /vendors/:id/active` | `iam.vendor.manage` | Vendor accounts: list, add, switch (never your own or the last) |
 | `GET /setup-people` | `iam.bindings.manage` | People named at setup with no account or invitation (`owner`, `staff`, `team`) |
-| `POST /invitations/accept`, `POST /invitations/mine` | any identity | Take the grant (with the link's token, or the newest for the signed-in address); read the newest waiting invitation, never its token |
+| `POST /invitations/accept`, `/mine`, `/ask-again` | any identity | Take the grant (with the link's token, or the newest for the signed-in address); read the newest waiting or run-out one, never its token; ask its sender (else the Owners) for another, told once a day |
 
-**Exceptions.** The last two are `access: 'identity'`: no session or capability, since the person
+**Exceptions.** The last three are `access: 'identity'`: no session or capability, since the person
 has no account; the body is validated and same-origin applies. Accepting without a token is safe
 because Access proved the address (`KIT-E-2016`); nothing waiting is `KIT-E-2015`. The incident and
 window routes name `iam.self`: the handover decides by the mode.

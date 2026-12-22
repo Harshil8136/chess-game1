@@ -61,8 +61,7 @@ it, so content starts in the top fifth.
 
 **Classes the screens wear.** `main.ui-page` carries its group's `data-hue` (a soft wash, picked
 chips, table heads, hovers). Search: `ui-go`, `ui-go-head`, `ui-go-row`. Home: `ui-recent`,
-`ui-welcome`, `ui-dials` > `ui-dial` with `ui-dial-ring` (`ui-ring`, `ui-ring-fill`),
-`ui-home-grid`, `ui-home-col`, `ui-home-row`, `ui-glance` > `ui-glance-row`, `ui-head-bell`. Lists:
+`ui-home-grid`, `ui-home-col`, `ui-glance` > `ui-glance-row`, `ui-head-bell`. Lists:
 `ui-rlist` > `ui-rrow` (`-name`, `-perms`, `-held`, `-go`), `ui-mlist` > `ui-mrow` (`-name`,
 `-text`, `-needs`, `-box`, `ui-mrow-warn`), `ui-spec` (`-group`, `-head`, `-row`,
 `-needs`), `ui-presets`, `ui-role-top`, `ui-role-note`, `ui-role-tools`. Cards: `ui-tgrid` (16.5

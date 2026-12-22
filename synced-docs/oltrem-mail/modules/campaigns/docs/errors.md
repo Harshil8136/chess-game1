@@ -24,7 +24,6 @@ sources: [modules/campaigns/src/errors.ts, modules/campaigns/test]
 
 - The unsubscribe page is English only.
 - Opens and clicks are first times, not counts.
-- No segments: a file or a saved list.
 - The mailbox provider is read from the domain alone (a Google-hosted company domain counts as
   other).
 - A sent campaign's files are never removed after a time.
@@ -32,14 +31,6 @@ sources: [modules/campaigns/src/errors.ts, modules/campaigns/test]
 
 ## Tests
 
-In the Workers runtime beside IAM, the email module stood in for (a scripted bulk pipe, saved
-templates and lists) over real tables. `campaigns.test.ts` covers the list and merge fields, the
-escaped HTML and one-click headers, place access, what blocks a start, the sender, tests, runs
-within limits under keys written first, the stages, the unsubscribe scopes and forged links, the
-warm-up, figures, the audit, approvals (including alone), unclear people, settling a dead run,
-provider stops, pace and hours, people added and taken off mid-run, back to draft, room today, plan
-limits, versions, files for everyone and each person, the watch and its pause, the summary, results
-by provider, the download, and the health checks, and rows read. `steps.test.ts` holds a draft's
-four steps; `add-people`, `from-list`, `page-answers`, `tab-notice` and `unheard` hold the page's
-Add people, Send email from a list, answers after a press, the Gmail tab line and the no-reports
-notice. The client template's screens test runs a campaign end to end on the pages.
+In the Workers runtime beside IAM, on real tables, the email module stood in for by a scripted bulk
+pipe. `campaigns.test.ts` covers the engine; the other files name what they hold in their first
+lines. The client template's screens test runs a campaign end to end on the pages.

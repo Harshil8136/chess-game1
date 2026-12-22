@@ -50,4 +50,4 @@ for has a service agreement with the licensor; that agreement, not this licence,
 
 ## Where it is recorded
 
-The decision and its history are in [the licence change record](../archive/records/2026-10-20-licence-change.md).
+The decision and its history are in [the licence change record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-10-20-licence-change.md).

@@ -39,14 +39,14 @@ record's `name` and its `changes` (`changesOf`, from `@oltrem/core-audit`). A ro
 | Rule | What it means | Refused with |
 |---|---|---|
 | You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position, and by one who manages roles and outranks it wherever it is given; the Owner role is the Vendor's to edit and is never deleted. Refusals name permission and place. | `KIT-E-2007` |
-| Never for yourself | Nobody changes their own grants, overrides or groups; they request access. | `KIT-E-2008` |
+| Never for yourself | Nobody changes their own grants, overrides or groups; they request access. Keeping one's own role in a review changes nothing, so it is allowed. | `KIT-E-2008` |
 | Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), another Owner's approval of the exact change when one is in force (the Vendor and a lone Owner never wait), every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on others, someone above all their roles. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
 | No role twice at one place | A role already held there the same way, in force. | `KIT-E-2010` |
 | Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0 (default) none. A given end is at most a year away; `expiresAt: null` is none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
 | A second person for Owners, if wanted | `iam.owner_second_person` (the Vendor's, off by default): when on, making or ending an Owner needs another holder's approval of the exact change (hashed) within the hour, spent once. Modules use the same approvals for their `secondPerson` capabilities (`requestApproval`, `decideApproval`, `useApproval`). The Vendor is never asked. | `KIT-E-2011`, `KIT-E-2012` |
 | The last Owner stays | Only active people with an open-ended Owner grant at the root count, via groups too. The last is never ended (but by the Vendor before handover), its group never removed or emptied. | `KIT-E-2009` |
 | Requests | A person asks for a role at a scope with a reason; it waits a week; whoever could grant it decides, granting in their name. The requester may withdraw. | |
-| Reviews | `openReview` lists every grant under a scope, due in two weeks, each marked keep or remove by someone above it; `closeReview` refuses while one is undecided, then ends the removed. An Owner is never removed in a review. | `KIT-E-2013` |
+| Reviews | `openReview` lists every grant under a scope, due in two weeks, each marked keep or remove by someone above it; `closeReview` refuses while one is undecided, then ends the removed. An Owner is never removed in a review; one's own role may be kept, not removed, and the audit row says `own`, so a company with one Owner can finish. `GET /reviews/:id` (`review-read.ts`) names each subject, an API key by its name, and marks `yours`, `mayKeep`, `mayRemove`. | `KIT-E-2013` |
 | Groups and scopes | A member joins or leaves, and a group is removed, only by the hand of someone who could make each of its grants. The tree is the Owners' (`iam.scopes.manage`): four levels, the root stays, nothing with grants in its past is deleted. | `KIT-E-2010` |
 
 `KIT-E-2010` ("That cannot be done") also covers an unknown role, scope or person, a date out of
@@ -96,8 +96,9 @@ invites Owners.
 **How the Vendor may enter** (`setVendorAccess`, an Owner's with `iam.tenant.manage`): `always`;
 `approval`, refused until an Owner opens a 1 to 12 hour window with a reason (`openVendorWindow`,
 `closeVendorWindow`); or `incident_only`, where the Vendor declares the incident and opens the
-window itself, audited under its kind. The compiler reads the window, so the map is rebuilt when it
-ends. A new company is stored `always` while the Vendor sets it up and becomes `approval` at the handover (2026-12-15); every Owner is told when a window opens or the mode changes.
+window itself, audited. It may under `approval` too while no Owner is active (`ownerless`), to invite
+one. The map is rebuilt when a window ends. A new company is stored `always` until the handover, then
+`approval`; every Owner is told when a window opens or the mode changes.
 
 The Owner role keeps a minimum (`OWNER_MINIMUM`, the module's capabilities below the Vendor's
 floor), and every capability new to the registry joins every Owner role at deploy, so a new

@@ -40,7 +40,8 @@ A push builds nothing (step 4's watch path), to save build minutes:
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
    `CLIENT_ID` `<worker>`.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
-   `npm run deploy`; for an older portal, its running Worker's `PUBLIC_HOST` and Mail binding.
+   `npm run deploy`; for an older portal, its running Worker's `PUBLIC_HOST` and Mail binding. The
+   Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched. Clients get only a kit `pnpm verify` passed (`verified.json`, from
    `scripts/stamp-verified.mjs`), once a test portal has run it 30 min and answers; a new portal
@@ -55,8 +56,9 @@ A push builds nothing (step 4's watch path), to save build minutes:
    add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
    the database is never stepped back. Each write leaves an Audit log row
    (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls to
-   `/hooks/` in 10 s, a client's own rule kept), gives the portal's key Zone WAF Edit for
-   `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`).
+   `/hooks/` in 10 s, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
+   `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`); with Mail ticked,
+   also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). Two relays turn the build red.

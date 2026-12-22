@@ -28,8 +28,7 @@ const app = createApp<Env>({
 });
 ```
 
-`createUsers` returns the `people` functions and the module, on IAM's sessions, authorizer and
-audit wrapper. `users.self` is held by every account.
+`users.self` is held by every account.
 
 ## Capabilities
 
@@ -50,12 +49,11 @@ kind and state, paged; grants are IAM's (`GET /api/iam/people/:id`). A row carri
 Every rule, in order: never yourself (`KIT-E-2008`); never an Owner (`KIT-E-2102`); only a person
 whose every allow grant, direct or through a group, is below your standing at that scope
 (`KIT-E-2007`); an account already in that state is nothing to change (`KIT-E-2101`). The Vendor
-stands above everyone but an Owner. A reason is kept when given. Successes and refusals are
-audited.
+stands above everyone but an Owner. A reason is kept when given.
 
 | Action | What it does | Audited |
 |---|---|---|
-| Deactivate, reactivate | Off ends its sessions (`KIT-E-2005` next request) and the API keys they look after (`apiKeys`, said first); keeps grants, groups, history | `users.deactivate`, `users.reactivate` |
+| Deactivate, reactivate | Off ends its sessions (`KIT-E-2005` next request) and the API keys they look after (`apiKeys`, said first); keeps the rest | `users.deactivate`, `users.reactivate` |
 | Block | With `until` (up to `BLOCK_MAX_DAYS`, 366) writes `iam_principals.blocked_until` and ends every session (the door says `KIT-E-2017` and the time); without a time, switches the account off | `users.block` |
 | Unblock | Lifts either kind (`KIT-E-2101` when none); ended sign-ins stay ended | `users.unblock` |
 | Sessions | See another's remembered sign-ins (`moved`: where else it was used), end one, or all ("Sign out everywhere"); never your own here; an Owner or the Vendor ends anyone's | `users.session-end`, `users.sign-out` |
@@ -76,17 +74,19 @@ For `users.manage` at the company:
 | `GET /sign-ins` | The audit log's sign-ins (90 days), `SIGN_INS_PAGE` (50) a page by `before`; `outcome`, `q` |
 | `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and of 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, cells through `csvCell`; audited `users.export`, `users.export-sign-ins` |
 
-The downloads take personal data out: the audit row names who took one, who then answers for the file.
-
 ## Notifications
 
 What a module tells a person lands in their Notifications, by email, or both (`NOTIFY_CHANNELS`:
-`both`, `portal`, `email`, `off`; both until chosen). The template routes staff messages through
-`notifications.deliver(db, notice)`: one read finds the people and their choices, one batch keeps
-the rows, and it answers the addresses to email (a customer's is emailed as
-before; never a key's `.invalid` account). A row keeps the subject, up to `NOTIFICATION_TEXT_MAX` (2,000) characters and the last
+`both`, `portal`, `email`, `off`; both until chosen). Through
+`notifications.deliver(db, notice)`: one read, one batch, and it answers
+the addresses to email (never a key's `.invalid` account). A row keeps the subject, up to `NOTIFICATION_TEXT_MAX` (2,000) characters and the last
 portal path in the text (never another site), else the module's first page; one event key per
-person. `createUsers({ notifies })` names the modules listed for choosing. Pages of
+person. `createUsers({ notifies })` names the modules listed for choosing (`always`: never off).
+With `zone` on the notice and `createUsers({ mail })`, an email may wait (`heldUntil`): the quiet
+hours or 8 a.m. for one a day, on the person's clock, never for `always` or `now` (approvals);
+`users.morning-emails` sends what waited, less what was read since, as one.
+An item's `kind` is its key's first part; `createUsers({ states })` gives a kind its `about`: the
+id and how it stands now, so it is answered in its row. Pages of
 `NOTIFICATIONS_PAGE` (30) by a cursor; the bell counts to `UNREAD_CAP` plus one (100) in one indexed
 read; `users.notifications-prune` removes rows past `NOTIFICATION_DAYS` (90). Personal: not audited.
 
@@ -116,7 +116,8 @@ Under `/api/users`.
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |
 | `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | Mark one (another's is 404) or all read |
 | `GET`, `PUT /me/notifications/choices` | `users.self` | How each module tells me; another module or channel is 422 |
+| `GET`, `PUT /me/notifications/times` | `users.self` | When my emails wait: `quiet`, `daily`, `zone` |
 
-Module parts: Home's Users card (active and deactivated) and Get started's "Invite a second person"
+Module parts: Home's Users card (active and deactivated) and Get started's "Invite your team"
 (done once a second person is active or an in-date invitation waits; the handover's invitation does
 not count).

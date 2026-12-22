@@ -3,7 +3,7 @@ title: "Phone tests owed"
 status: living
 owner: vendor
 last_verified: 2026-11-03
-sources: [the records under archive/records/ from 2026-10-21 to 2026-11-03, their "not verified" lines; the verification log]
+sources: [the records under oltrem-docs records/ from 2026-10-21 to 2026-11-03, their "not verified" lines; the verification log]
 ---
 
 # Phone tests owed
@@ -13,7 +13,7 @@ sources: [the records under archive/records/ from 2026-10-21 to 2026-11-03, thei
 > [its list](phone-tests-email.md), Users in [theirs](phone-tests-users.md), System in
 > [theirs](phone-tests-system.md)).
 
-Owed from before 2026-11-19: [the archived list](../archive/phone-tests/phone-tests.md).
+Owed from before 2026-11-19: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests.md).
 
 **How to run them.** On one portal, open each page on the phone (light and dark if you can). A
 line passes when you see what it says, with nothing cut off, overlapping or scrolling the whole
@@ -36,6 +36,16 @@ Owed in their own list, [Phone tests owed: Users and access](phone-tests-users.m
 
 Owed in their own list, [Phone tests owed: Backups and System status](phone-tests-system.md),
 split on 2026-11-15 like the Email list.
+
+### Lists, 22 December
+
+| # | Open | You should see |
+|---|---|---|
+| P4020 | Lists | A tile a list: its icon, its last three records, who changed it; an empty one offers Add the first |
+| P4021 | A list: press a cell, change it, press Undo | The cell is the box itself; "was saved" with Undo, never over that row |
+| P4022 | The same list: Add, then type its first column | One new row on top; saved by itself once what is needed is there |
+| P4023 | A list with a choice: Board; move a card (on a phone, its arrows) | A column a choice; the card moves and says so |
+| P4024 | Create list: paste rows from a spreadsheet | The list drawn beside the box with a kind on each column; "Create list with N rows" |
 
 ### The Files page, 23 November
 
@@ -64,77 +74,43 @@ each list stays small enough to read whole.
 
 ### The Wiki
 
-Owed in [their own list](../archive/phone-tests/phone-tests-wiki.md), P2560-P2567.
+Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-wiki.md), P2560-P2567.
 
 ### Stock and Staff documents
 
-Owed in [their own list](../archive/phone-tests/phone-tests-stock.md).
+Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-stock.md).
 
-### Time clock: bill hours
-
-From [record](../archive/records/2026-12-21-timeclock-invoice.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2630 | Time clock as a manager, Bill hours: a client with billable hours, an email, 100 an hour, dates | A draft invoice, one line a stretch, the total; nothing sent |
-| P2631 | The same again | A refusal, "Nothing to bill" |
-| P2632 | A billed stretch | "On invoice: open it"; no Fix the times |
-| P2633 | Parts, Invoices off, then Time clock | No Bill hours |
-
-### Staff documents: onboarding
-
-From [record](../archive/records/2026-12-21-onboarding.md):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-visual-run-2-home.md):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-email-pages-workover.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P3060 | Staff documents, Onboarding, Edit checklist: two steps, one done by ID, Save | "The checklist is saved." |
-| P3061 | Start onboarding: a location and a person | The person with a bar, 0/2, and both steps |
-| P3062 | Done beside a step | 1/2; the step leaves the list |
-| P3063 | Add that person an ID document | The ID step is done; "All done" |
-| P3064 | As that person, Onboarding | Your checklist; "Done: " and the document |
-| P3065 | Needs you, with a step still open | One line about onboarding, to this tab |
-From [record](../archive/records/2026-12-21-visual-run-2-home.md):
+| P3262 | A form that is refused | The reason once; in a dialog, inside it only |
+| P3263 | Users, Invite | Location beside Access ends, never folded |
+
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-every-page-sweep.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P3140 | Home | No title band: the date, a big greeting, counts with a coloured number, then tiles |
-| P3141 | Home on a phone | No Today / 7 days chips; one button to change tiles beside the greeting |
-| P3142 | Home | The chart in a card headed like "Sales in the last 7 days" with its sum |
-| P3143 | Home, Needs you and Today | Each row has its part's icon; Today's items say no "hours ago" |
-| P3144 | Home, set up | One card: the meter, the kind of business and Start |
-| P3145 | Settings | People and access first; "Name it" on Needs you; short words under each switch |
-| P3146 | Settings, Features | "Ready sets" with "Yours · N of M on"; search before All, On, Off |
-| P3147 | Billing, Settings, Follow-up emails | Off, 3 days, 3 and 7, 7 and 14; links read "Open ..." |
-| P3148 | Email, Sent with nothing sent | A short box: icon and words on one row, the link under them |
+| P3273 | Settings, Region | Country, currency, time zone and language picked from lists |
+| P3274 | Users and Access, Roles, Groups | Create sits in the page's head and opens a dialog |
+| P3275 | Any list on a phone | Bell and Ask AI one size, search full width |
+| P3276 | Customers, Quotes, Invoices | Each address on one line |
+| P3277 | Backups | No commands and no cron lines |
+| P3278 | Features: switch one off, open Time off, press Search | Search opens and lists pages |
 
-From [record](../archive/records/2026-12-21-settings-tiles-live.md):
+From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-settings-tiles-live.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P3207 | Settings, Health and safety tile | "N of M checks OK" or "N checks need a look", then the newest backup's age |
 | P3208 | Settings, System tile | The number of jobs (or "Jobs need a look") and how long ago the last release was |
 | P3209 | Settings, Apps and connections tile | "N connected"; a service that refuses its key or does not answer is named, in the attention colour |
+| P4010 | Features, Add-ons, as the Vendor, on a portal without Mail | Oltrem Mail, unticked; saved, "Added at the next update" |
 | P3211 | Integrations | Bot check: Turnstile, two keys; a wrong secret is refused |
 | P3212 | /account/sign-in, bot check on | Turnstile above the button; no tick, refused |
 | P3213 | A form's Bot check field; a booking page | Turnstile shows; no tick, refused |
 | P3214 | A user with an API key, Deactivate | Says how many keys stop, links to API keys |
-
-From [record](../archive/records/2026-12-22-stock-transfers.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3140 | Stock, an item, Count; enter what is there | On hand changes; a Counted move with the difference |
-| P3141 | Count the same number again | A "Checked" move at 0 and today under Counted |
-| P3142 | Transfer some to another location | Both items change; "To" and "From" moves |
-| P3143 | Transfer more than is on hand | "only N on hand"; nothing moves |
-
-From [record](../archive/records/2026-12-22-time-projects.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3150 | CRM on, one open project: Time clock, pick it, Clock in | "since HH:MM, on" the project |
-| P3151 | Clock out, open the stretch | The project beside the person and location |
-| P3152 | Settings, CRM and the parts that need it off, Time clock | No Project field and no project names |
 
 ## Passed
 

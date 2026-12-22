@@ -21,6 +21,10 @@ const shifts = createShifts<Env>({
       messageKey: message.key,
     });
   },
+  // A published week's messages leave from the queue, one person an event (`shifts.message`).
+  queue: async (env, events) => {
+    await env.EVENTS.sendBatch(events.map((body) => ({ body })));
+  },
 });
 const modules = [iam.module, /* ... */ withPages(shifts.module, shiftsPages)];
 ```
@@ -39,7 +43,7 @@ remove, publish, drafts included). Everyone sees their own published shifts.
 | One shift at a time a person, checked in the statement that writes it (`KIT-E-3701`) | Two planners cannot double-book someone |
 | Given to a person of the company who is on, by address (`KIT-E-3703`), or left open | Nobody is put on a shift they cannot see |
 | An open published shift not yet started is taken once, by someone who sees the place and is free (`KIT-E-3702`) | The first to take it has it, with no clash |
-| Publishing emails each person their week's shifts there; a change emails who works it now and who no longer does; removal emails who worked it | Nobody learns of a change by surprise |
+| Publishing emails each person their week's shifts there, from the queue (without `queue`, in the request, which a large week outgrows); a change emails who works it now and who no longer does; removal emails who worked it | Nobody learns of a change by surprise |
 | **Copy the week before** makes drafts at the same clock times, leaving out one whose person is busy or that exists, in one statement | One tap, across daylight saving; copying twice does nothing |
 | A failed email is reported and never undoes the change | The schedule stays right when mail is down |
 
@@ -56,7 +60,7 @@ of the company links to invite them on People.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /shifts` (`view` `VIEWS`, `week`) | everyone | A week (`week` any day in it): `mine` (own and takeable) or `schedule` (`listed` 500), with drafts waiting and `draftPlaces` |
+| `GET /shifts` (`view` `VIEWS`, `week`) | everyone | A week (`week` any day in it): `mine` (own and takeable) or `schedule` (`listed` 500), with drafts waiting and `draftPlaces`; past `listed`, `more`, and the page says so |
 | `POST /shifts` | `shifts.plan` at the place | A draft: place, day, two times, an address or none, a label (`label` 100) and note (`note` 500) |
 | `GET /people` | `shifts.plan` somewhere | The company's people who are on, the reader first, `people` (200) |
 | `GET /shifts/:id` | everyone | To who works it, sees its place once published, or plans it |
@@ -74,7 +78,7 @@ count), `.take`.
 ## Table and errors
 
 Migration `0038`: `shifts_items` (place, person or none, start and end in UTC, label, note,
-published, who planned it and when).
+published, who planned it and when); `0223` adds the index for a week by start.
 
 Block `37xx`: `KIT-E-3701` busy then, `3702` cannot be taken (taken, a draft, or started), `3703` no
 such person who is on. A bad day or time is `KIT-E-0422`, not there `KIT-E-0404`, not a planner

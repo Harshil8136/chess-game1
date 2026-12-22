@@ -41,8 +41,9 @@ key in the list unwraps. The procedure: set `KEK` to `<new> <old>`, rewrap every
 (`needsRewrap` finds them), then set `KEK` to `<new>`. A data key wrapped by a key the Worker no
 longer has is refused with `KIT-E-1303`, which names the key's id; putting the old key back
 beside the current one recovers it. The steps a person follows, with the command that makes a
-key, are the `KEK` key recipe of `@oltrem/providers`; it says to keep the key, since Cloudflare
-never shows a secret back and a rotation needs the old one.
+key, are the `KEK` key recipe of `@oltrem/providers`; keep the key, since Cloudflare never shows a
+secret back and a rotation needs the old one. A rotation wraps the same data key again: if a master
+key and a copy of the database may both have been seen, change the services' own keys too.
 
 ## What the caller owes
 

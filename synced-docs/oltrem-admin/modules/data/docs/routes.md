@@ -37,6 +37,7 @@ too (`data.read-connections-tables`, `-rows`, `-row`), never with what was searc
 | `POST :id/columns` | `data.manage` | `{table, columns: {name: show, hide or mask}}`; key columns refused |
 | `GET`, `POST :id/questions` | `data.questions.run` | Saved questions; `{name, sql}` saves, `{name, remove: true}` removes; 20 a database; audited `data.question-saved` or `-removed` |
 | `POST :id/ask` | `data.questions.run` | `{sql, as?}` → `{columns, rows, more, left?}`, 100 rows and 60 columns; audited `data.question` |
+| `POST :id/write` | `data.questions.run` and `ai.assistant.run` | `{sentence}` → `{sql}`: AI writes it from table and column names, never a row; not run. Only with the AI add-on |
 | `GET :id/changes?after=`, `GET :id/changes/:change` | `data.read` | The next 10 kept changes; one with before and after and whether undoable |
 | `POST :id/changes/:change/undo` | `data.edit` | Once → `{undone, id, kept, marked}` |
 | `GET :id/usage` | `data.insights.read` | `{supabase}`, `{neon}`, `{turso}` or `{upstash}`; others `KIT-E-0422` |

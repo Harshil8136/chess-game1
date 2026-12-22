@@ -62,7 +62,8 @@ The screens render a page by calling the API inside its request (Home: about 25)
 exposes `INNER_CALL` (`Symbol.for('oltrem.core-http.inner-call')`), an `InnerCall(outer,
 request)` the screens' `api` uses. It reuses the outer identity and parts off, makes a
 fresh request id, and skips headers and the same-origin check (its answer stays in the Worker);
-part off, session hook, capability, schema, handler and `onChange` run as on their own request.
+part off, session hook (`edge`: the browser's request, however deep the call), capability, schema,
+handler and `onChange` run as on their own request.
 It falls back to the whole pipeline with no identity, before startup ends, to another origin, or
 outside `/api/`.
 

@@ -85,7 +85,8 @@ yet (no `ai_meter` or `mail_store`), is skipped with no error, and `verified` sa
 A file is copied as it is (already in the bucket) to `backups/files/<key>~<etag>`, so a changed file
 is a new copy. Only what is not copied whole yet is copied; each read pins the etag and each copy is
 checked by size and checksum (by size for a multipart upload, counted). A file changed mid-run is
-left for later. Nothing under `backups/` or the data module's `data/changes/` (`NOT_COPIED`) is
+left for later. Nothing under `backups/` or the data module's `data/changes/` and
+`data/counts/` (`NOT_COPIED`) is
 copied. File copies share the lock (35 days) and lifecycle (90 days) and take room in the same
 bucket, which is why files start unticked.
 
@@ -117,6 +118,8 @@ Under `/api/backup`.
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |
 | `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
+| `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days, and with `day` and `time` (company clock) `plan`: what it would undo |
+| `POST /restore` | `backup.restore.run`, a fresh sign-in | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now, for `wrangler d1 time-travel restore` |
 
 Home's card (a module part) says how long ago the newest copy started and how it ended, or a quiet
@@ -128,13 +131,30 @@ report "Backed up": copies made and failed, drills passed, days since one.
 | Check (lane `backup`) | OK | Warn | Fail |
 |---|---|---|---|
 | `backup.fresh` | Newest copy within `FRESH_HOURS` (26) | To `STALE_HOURS` (50), no copy yet, or fresh after a failure | Past 50 hours, or no copy and the last run failed |
-| `backup.drill` | A passed drill within `DRILL_DAYS` (35) | None yet, or older | The last failed |
+| `backup.drill` | The last drill passed, or none was run (said) | Never | The last failed |
 
 `backup.fresh` carries the fix Back up now (`POST /api/backup/runs`): its alert offers it on Home's
 Needs you.
 
 The daily `backup.prune` removes run records past `RUNS_KEPT_DAYS` (365), keeping running ones and
 the newest of each kind and outcome. Copies go after 90 days by the bucket's rule.
+
+## Restoring the portal
+
+An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`). The first press
+only says what it would undo: changes, people, those to access. The second, after a typed word:
+
+1. reads what must survive it: the client's `restore.rules.keep` tables (sent mail, who
+   unsubscribed), at most `KEEP_MAX` rows each, and the audit entries since, kept as a file under
+   `logs/restores/`;
+2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
+3. puts the kept rows back, stops what was waiting to go (`rules.hold`), and runs SQLite's check.
+
+A failure takes back whatever had moved, so it ends whole or not at all. The bookmarks before are
+kept in `oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from
+seven days ago or the portal's last migration, whichever is later: older tables would not fit the
+running portal. Files are not touched. Older than that, or with the database gone, the encrypted
+copy is the way back, by the drill's steps.
 
 ## The restore drill
 

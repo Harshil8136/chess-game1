@@ -1,8 +1,7 @@
 # @oltrem/bookings
 
-Rooms, vehicles and equipment at the company's places, booked by the hour ("The van, all of
-Friday"). A resource belongs to a place, whose roles decide who books it and who adds and removes
-it. Times are typed and shown on the company's clock, kept in UTC, and never booked twice at once.
+Rooms, vehicles and equipment at the company's places, booked by the hour. A resource belongs to a
+place, whose roles decide who books it and who adds and removes it. Times are typed and shown on the company's clock, kept in UTC, and never booked twice at once.
 
 ## Using it
 
@@ -11,9 +10,8 @@ const bookings = createBookings<Env>({ bindings: (env) => ({ db: env.DB }), conf
 const modules = [iam.module, /* ... */ withPages(bookings.module, bookingsPages)];
 ```
 
-It returns `store` and the manifest, on IAM, the audit log and settings; no binding, secret or
-variable. Two capabilities on bit plane 21, read at the resource's place: `bookings.book`
-(see, book, cancel one's own) and `bookings.manage` (add and remove resources, cancel anyone's).
+Two capabilities on bit plane 21, read at the resource's place: `bookings.book`
+(see, book, move and cancel one's own) and `bookings.manage` (add, change and remove resources, cancel anyone's).
 
 | Setting | Default | What it is |
 |---|---|---|
@@ -21,18 +19,19 @@ variable. Two capabilities on bit plane 21, read at the resource's place: `booki
 
 ## A booking
 
-Limits are `LIMITS` in `src/bookings.ts`.
+Limits are `LIMITS` in `src/base.ts`.
 
 | Part | What it is |
 |---|---|
-| What | A resource: `name` (100), `notes` (1,000) |
+| What | A resource: `name` (100), `notes` (1,000), `kind` (0250: `room`, `vehicle`, `tool`, `time`; older ones by their name). several added at once by their names too, changed under **Name and kind**. `time` is a person's own: its page is on at once, Monday to Friday 9 to 5, for whoever added it |
+| Broken or away | `away_until` (0250): refused before it (`3109`), on the public page too; who has it booked then is emailed once |
 | When | A time on the company's clock, 15 minutes to `minutes` (1,440) in steps of 15 (pages offer `LENGTHS`), up to `ahead` (365) days. A skipped time lands an hour later, a repeated one takes the first |
 | What for, who | `title` (120); the booker, seen by anyone who may book there |
 
 A booking is written only when no other of the resource covers its time, in the same statement
 (`KIT-E-3101`), and not when `busy` names a reason (the booker's synced Google Calendar, `3103`).
 `meet` (0123) keeps a Google Meet tick, offered when `meetTick` says so. Bookings are cancelled,
-never deleted; a resource is removed only with nothing booked from now on (`3102`), its past kept.
+never deleted; an own cancel is taken back within ten minutes, a client's never (they were told), nor is a client's moved; a resource is removed only with nothing booked from now on (`3102`), its past kept.
 
 ## The public booking page
 
@@ -40,7 +39,7 @@ A public resource's link needs no sign-in: plain HTML, no script or cookie, neve
 
 | Hook | What it does |
 |---|---|
-| `GET /:key` | Open times by day (14 days with any), company clock; `?at=` a time's form, `?from=` later |
+| `GET /:key` | Open days as tiles (14 days on), one day's times (`?day=`) in the company's colours; `?at=` a time's form, `?from=` later |
 | `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`) |
 | `GET`, `POST /cancel/:id/:token` | Asks, then cancels once before it begins; token kept as SHA-256, compared in constant time; any wrong link 404 (`3107`) |
 
@@ -51,40 +50,46 @@ Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_m
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
 (30, 90 at most), `host_id` (`booked_by`, told). Guest bookings keep `guest_*`, `cancel_hash`.
 
-After a booking (out of the wait, failures reported): `send` mails guest (cancel link) and host;
+After a booking (out of the wait, failures reported): `send` mails the guest (cancel link) when
+`canSend` says an email can go; else the page itself gives the link to keep. `tell` notifies the host, by their own choices;
 `onBooked` calls CRM `fromBooking` (contact source `booking`, a note, a task "Prepare for <name>:
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
-Google busy times; a staff cancel mails the guest.
+Google busy times; a staff cancel mails the guest, or says to tell them. Never saved, a page is
+ready to switch on: the thing's name, Monday to Friday 9 to 5, whoever opens it as host.
 
-**Home figures.** `home:` is `booked` (today's bookings in the company's zone, "N this month") and `today` (the person's own bookings by time); own only without Others.
+**Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
-| `/bookings` | **Add a room or item** (a dialog); the week's count and the next booking; own bookings to come, or **Today** at the places you manage (`?today=1`); resources by place; the clock as "Toronto time" |
-| `/bookings/:id` | The week's days and **Another day** on one row; the day as a time line, a free hour opens **Book it**; **Remove it** under More; a booking's x cancels it; **Public booking page** for managers. A refusal redraws the day |
+| `/bookings` (`?day=`) | The day board: 14 days with how full each is, a line a resource, now, what is still to come. A press on an empty hour books it, a drag books longer; an own booking is dragged elsewhere, or changed in its box (words, thing, time); a refusal keeps what was typed; arrows and Enter do both (`/ui/bookings.js`, `data-bk-board`). Undo after each. Empty: four kinds, or several names at once |
+| `/bookings/:id` (`?day=`) | Its week (three days on a phone), hours by person that month, **Good to know**, **Broken or away**; name and kind, and remove, under More |
+| `/bookings/clients` (`?thing=`) | **Clients book**: the switch, the link, hours as bars, three choices saved at once with Undo, the rest under More; the real page beside them |
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /resources` | `bookings.book` | Resources by place and own bookings to come, `mine` (50) |
-| `POST /resources`, `DELETE /resources/:id` | `bookings.manage` at the place | Add; remove once nothing is to come |
-| `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (`day` 100), the week's days, how far ahead and the last day allowed |
+| `POST /resources`, `PUT`, `DELETE /resources/:id` | `bookings.manage` at the place | Add (`also`: 19 more names); name, kind, notes, `away` (a day, `always`, empty); remove once nothing is to come |
+| `GET /board` (`day`), `GET /resources/:id/week` | `bookings.book` | What the two pages draw, minutes on each day's clock |
+| `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, with a new `title` if given (a title alone needs no free time); takes a cancel back |
+| `GET /public` | `bookings.manage` | The Clients book menu |
+| `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (100), its week, the last day allowed |
 | `POST /bookings` | `bookings.book` at the place | Books a day, from a time, for minutes |
 | `DELETE /bookings/:id` | `bookings.book`, booker or manager | Cancels one not ended |
 | `GET`, `PUT /resources/:id/public`, `POST .../public/key` | `bookings.manage` | The public page's settings; save (on needs title, hours, host); a new key |
 
 Also search, Reports under Work (made, hours, cancelled, busiest) and `store.calendar` (own
-bookings, 200, for `@oltrem/connect`). Audited, refusals too: `bookings.add`, `.remove`, `.book`, `.cancel`, `.public`, `.public-key`.
+bookings, 200, for `@oltrem/connect`). Audited, refusals too: `bookings.add`, `.change`, `.remove`, `.book`, `.move`, `.cancel`, `.restore`, `.public`, `.public-key`.
 
 ## Tables and errors
 
-Migrations `0029` and `0176` (above): `bookings_resources` (place, name, notes, who added, removed) and `bookings_items`
+Migrations `0029`, `0176` and `0250` (above): `bookings_resources` (place, name, notes, who added, removed) and `bookings_items`
 (resource, what for, from and to in UTC, booker, canceller). Block `31xx`: `KIT-E-3101` already
-booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above; `3108` not ready to switch on). Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
+booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above; `3108` not ready to switch on), `3109` broken or away. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: weekly repeats; a yes before a booking; a week view across resources; reminders.
+Not built: weekly repeats; a yes before a booking; reminders.
 
 ## Tests
 
-`test/bookings.test.ts` (Mexico City clock), `test/public.test.ts` (open times, booking, limits, cancel tokens, every refusal), `test/pages.test.ts` and the template's screens test.
+`test/bookings.test.ts` (Mexico City clock), `test/public.test.ts`, `test/pages.test.ts`, the template's screens test and `packages/screens/test/bookings.test.ts` (the board's script).

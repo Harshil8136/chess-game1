@@ -27,4 +27,5 @@ In the Workers runtime, every service answered from a script.
 | `detect.test.ts` | Each service told from a paste, with refusals saying what to paste |
 | `overview.test.ts` | A Supabase project at a glance: the verdict, worst first |
 | `module.test.ts` | The routes beside IAM and providers: permissions, connecting, rows, Check now's cooldown, key rules, renames, removal |
+| `counts.test.ts`, `glance.test.ts` | Counting per service, what is new, numbers kept; who sees questions and closed tables, how often a press counts, the daily run, a key for another host |
 | `pages.test.ts` | Every page against the API's answers, a reader's view, failures staying on their page |

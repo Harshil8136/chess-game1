@@ -70,7 +70,7 @@ of a repository.
 
 - The docs mirror's status, for a client that keeps a mirror.
 - The newest kit: a run asks the public npm registry for a package the kit does not publish there,
-  so it records unknown ([the codebase review](../../archive/records/2026-11-20-codebase-review.md)).
+  so it records unknown ([the codebase review](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-11-20-codebase-review.md)).
 
 ## The table
 

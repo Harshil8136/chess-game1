@@ -1,9 +1,8 @@
 # @oltrem/crm
 
-The CRM: companies, contacts and deals, and the activities logged on them (notes, calls, meetings,
-emails, tasks), linked to each other. Deals move through the stages of a pipeline, each with its
-chance of winning, so an amount is also shown weighted; a deal in an open stage longer than the
-stage allows is stalled. Any object takes custom fields.
+The CRM: companies, contacts, deals, cases and projects, and the activities logged on them (notes,
+calls with their result and minutes, meetings, emails, tasks). A deal's stage gives its chance of
+winning; longer in it than the stage allows is stalled. Any object takes custom fields.
 
 ## Using it
 
@@ -20,7 +19,7 @@ const crm = createCrm<Env>({
 const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
 ```
 
-It returns `store` and the manifest, stands on IAM and the audit log, adds settings
+It stands on IAM and the audit log and adds settings
 `crm.currency`, `crm.form_answers`, `crm.lead_owner` (a person or `team`, on `/crm/leads`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
@@ -30,8 +29,8 @@ It returns `store` and the manifest, stands on IAM and the audit log, adds setti
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
 and, in `deal` mode, a deal, in `case` mode a case (channel form, medium) instead of the task; each
-only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever reads it
-with the fewest open leads, not anyone off today. The audit actor is the system.
+only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever edits it
+with the fewest open leads, not anyone off today.
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
 pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
@@ -53,24 +52,23 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
 | Company | Name, domain (cleaned), industry, phone, city, country, owner |
 | Contact | Name, email (one a contact), phone, job title, lifecycle stage (`LIFECYCLES`), company, owner; a company whose domain matches the address is linked (never free mail) |
 | Email (H1) | With Mail, each kept message (not spam) and inbox reply links to its contacts and their companies (`store.mailKept`) and sets their last contacted day. The Email panel lists the newest 20 (a deal's: its contacts' and company's). Erase forgets them. Email actions open Write when Mail is on |
-| Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, days in stage, stalled |
-| Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records |
-| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email on it answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); more mail reopens it; views Open, Mine, Late, No one on it, Waiting on client, Solved (counts: `/overview?of=cases`); a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`); Team counts open cases |
-| Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client (none: Internal), deal (linked both ways), owner, start and due days; late past due while open; tasks are task activities on it; stages and milestones (`plan`, `PLAN_LIMITS`); views Open, Mine, Late, Internal, Unassigned, Done; a board |
+| Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, stalled; days in each stage |
+| Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records; a task may repeat (`repeat.ts`: done, the next is made) |
+| Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email on it answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); the client's next mail opens it again, and an answer to a case with no thread joins it (`case-open.ts`); its emails show in it whole, read from Mail, and a reply stays in their conversation (`case-mail.tsx`); snoozed until a day (`wake_on`) it is under Waiting, not Open; quick replies are Email's; the client's other cases beside it, one merged in as a duplicate (`client-cases.ts`); views and counts: `/overview?of=cases`; a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`) |
+| Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client (none: Internal), deal (linked both ways), owner, start and due days; late past due while open; tasks are task activities; stages, milestones, quoted hours (`plan`); hours logged; `/copy` starts another, its plan and tasks moved; a board |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
 with an optional label; `Primary` is the company a contact or deal belongs to, kept equal to its
 `companyId`. A contact on a deal has a buying role (`crm.buying_roles`) as the label.
 Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
-`BIN_DAYS` (30) the daily `crm.purge` job erases it (50 a run; none while writes are low; an
-empty bin sleeps a week); its files are not served meanwhile. A company with over 500 records is refused (`4308`). Put back, links
-return where the other end remains; a taken address is refused (`4305`). Removed for good, its
-timeline, files, followers and notes only on it go too. The privacy answer finds the bin.
+`BIN_DAYS` (30) the daily `crm.purge` job erases it; its files are not served meanwhile. Over 500
+linked records are refused (`4308`). Put back, links return where the other end remains; a taken
+address is refused (`4305`). Removed for good, its timeline, files, followers and notes only on it
+go too. The privacy answer finds the bin. Merging (`merge.ts`: contacts, companies, cases) moves
+what points at a duplicate and bins it; Put back undoes it.
 
-The standard details (`DETAILS` in `src/types.ts`, migration 0119) add status (`STATUSES`),
-source, address, LinkedIn, language and more; size, type, revenue, tax ID and payment terms on
-companies; birthday on contacts; priority, billing and competitor on deals.
+The standard details are `DETAILS` in `src/types.ts` (0119), the statuses `STATUSES`.
 Last contacted and next activity are kept from activities. A won deal makes
 its company and contacts clients. Views: `VIEWS_OF`; Renewing soon is 60 days or missed.
 
@@ -80,60 +78,57 @@ form; removed, it waits 30 days (**Put back**), then `crm.purge` drops its value
 
 ## Timeline, files, followers and mentions
 
-Each company, contact and deal keeps a timeline, newest first, 20 a page: made, changed, stage
-moves, links, activities, files. `GET .../timeline?only=` narrows it (`activity`, `notes`,
-`activities`, `deals`, `system`); a line an API key made carries the key's name as `byName`.
+Each record keeps a timeline, newest first, 20 a page. `GET .../timeline?only=` narrows it (`activity`, `notes`,
+`activities`, `deals`, `system`), `&find=` searches it; an API key's line has its name as `byName`.
+One activity a record may be pinned to its top (`PUT /timeline/:id/pin`, `pin.ts`). What a page
+reads beside its row, a likely duplicate among it: `extras.ts`.
 
 Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a picture opens in place.
 
 Following: the maker follows; any reader may. A change, stage move, activity or file reaches each
 follower but the actor through `send` (notification or email, by choice). A note may mention up to
-10 readers (`GET /people`).
+10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes without the script.
 
 ## The pages
 
 | Path | Shows |
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
-| `/crm/clients` | Overview tab: four tiles, What needs you (`/overview`, one batch of 3 statements) |
+| `/crm/clients` | Overview tab: four tiles, What needs you (`/overview`) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | A mark before the name (letters or an icon); the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (composer, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
+| `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief of the long texts, tasks, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
-| `/crm/team` | Each person: leads, clients, open deals, open and late activities, off today |
+| `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
-| `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, any headings: **Match columns**, **Check**, then 50 rows a call with a bar; the result names skipped rows (**Copy**) |
+| `/crm/contacts/import` | Rights first; **Continue with Google** or a CSV, any headings, to any field (`import-fields.ts`): **Match columns**, **Check**; the result names skipped rows (**Copy**) |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
-| `/crm/fields` | Custom fields (drag or Up/Down: `PUT /fields/order`; **Change** with its look: section, colours, bands, old after, 0187; **Remove**), built-in ones, removed ones (**Put back**); buttons only for `crm.manage` |
+| `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
-`/crm/bin` lists the bin (name, kind, the day it goes for good) with **Put back** and, for the
-Owner, **Remove for good**. **Download CSV** (`crm.export`): the narrowed list, in pages of 1,000.
+`/crm/bin`: what comes back with each, its days left, **Put back** and, for the
+Owner, **Remove for good** and Empty. **Download CSV** (`crm.export`): that list, 1,000 a page.
 Counts stop at 1,001 (`COUNT_CAP`).
 
 Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
 field kind has its conditions (`OPS_FOR`), dates in the portal's zone. **Columns** (`?cols=`) and ticks:
-the bar sets stage (lost asks why), owner, close date, status or lifecycle, up to `BULK` (50);
+the bar sets stage (lost: why), owner, close date, status or lifecycle, up to `BULK` (50);
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
-**Add** asks a few fields; **More details** has the rest; pasting a signature or address fills empty ones (`/ui/crm-add.js`), and an email or domain already here is named (`GET /same`); records to link are typed to find
-(`RecordPicker`). A list asked with `count=0` skips its total. A record opened from a list opens in a panel (`data-peek`).
-The sidebar has two rows under Customers: **Clients** (an overview, Contacts, Companies, Portal
-access, Privacy requests) and **Sales** (Deals, Today, Reports, Quotes, Invoices). A contact or
-company shows what the other parts hold for its people (`related`), and a deal by its own id too (`?deal=`); each Add opens a new quote or invoice for them.
-`store.docEvent` writes a quote's or invoice's step (sent, resent, accepted, declined, withdrawn, paid, void) as one done activity (deal, else contact, company or address): **email** for sent and resent, **note** for the rest. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (the quotes setting is off by default), with the quote's total as its amount when the currencies match, unless the won stage asks for what it lacks. Both skip below the write floor and never throw.
-Home: CRM steps in Get started (`onboarding`, `crm.manage`; leads need `formsOn`); figures `deals`, `clients`.
+**Add** asks few fields; **More details** the rest; pasting a signature or address fills empty ones (`/ui/crm-add.js`), a known email, domain or name is named (`GET /same`); type to find records
+(`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`data-peek`).
+A record shows what the other parts hold for its people (`related`), a deal and its project by the deal's id too; each Add opens a new quote or invoice for them.
+`store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** for sent and resent when one went, **note** for the rest. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (off by default), with the quote's total as its amount when the currencies match, unless the won stage asks for what it lacks. Both skip below the write floor and never throw.
 
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import` needs `crm.import.edit`.
 `GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
-`GET /pipelines` also gives the buying `roles`.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
-`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it; a next step is only a proposed task; a case's reply box, Draft with AI (`/cases/:id/ai/draft`, never sent). Closed AI shows its reason.
+`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it, a next step only proposed; a case's reply box, Draft with AI (`/cases/:id/ai/draft`, never sent).
 The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
-**Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write. Nothing sends by itself.
+**Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write.
 
 Products (0152), what quote and invoice lines are taken from: the Products page (`/crm/products`,
 Sales tabs) and `GET /products` (`crm.read`; `after`, `limit`, `archived=1`, `q` starts a name or
@@ -154,10 +149,10 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0114` | `crm_pipelines`, `crm_stages`, `crm_companies`, `crm_contacts`, `crm_deals`, `crm_activities`, `crm_links`, `crm_fields`, `crm_field_values` |
 | `0115` | `crm_timeline`, `crm_files`, `crm_follows` |
 | `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
-| `0121`, `0122`, `0126`, `0128` | Indexes (linked lines, bin, board lanes, closed deals, calls, due activities); `renews_on` |
+| `0121`, `0122`, `0126`, `0128` | Indexes (lines, bin, board, closed deals, calls, due); `renews_on` |
 | `0137`, `0138`, `0139` | Fields: `help`, `in_add`, `removed_at`; ten ready-made details; owner indexes (Team, Unassigned, shared leads) |
-| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers: search, Team, board totals and reports read few rows at 100,000 contacts. From 3 letters search matches word starts |
-| `0144` | Activities join `crm_search`; Clients overview indexes. |
+| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers: search, Team, board totals and reports read few rows at 100,000 contacts. From 3 letters, by word starts |
+| `0144` | Activities join `crm_search`; Clients indexes |
 | `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts; Open/Solved indexes lead with a nulled column. |
 | `0146` | `crm_projects`; triggers keep `crm_search` (kind 6) and the counts; open, late (partial), client and deal indexes |
 | `0147` | Mine, Unassigned: one (owner, updated) range; Overdue: one partial next-activity range. One or two letters search the newest 2,000 (`SHORT_SCAN`) |
@@ -166,14 +161,15 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0168`, `0169` | `crm_products.breaks`; name and code search indexes; `crm_product_prices` |
 | `0177` | `crm_emails_stale`: sent threads by day, for the follow-up job |
 | `0179` | `crm_cases.thread_id` (support mail) |
-| `0187`-`0189`, `0204` | `crm_fields.look`; activities by due day; products in `crm_search`; `crm_projects.plan` |
+| `0187`-`0189`, `0204`, `0210` | `crm_fields.look`; activities by due day; products in `crm_search`; `crm_projects.plan`; phone tails |
+| `0247` to `0249` | The pinned line; `crm_cases.wake_on`; a contact's `other_email` |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
-Not built yet: pages for a stage's required fields and a lost reason on one move (the API takes them); record access; duplicates; automatic sequences by choice.
+Not built: pages for a stage's required fields and a lost reason on one move (the API takes them); record access; automatic sequences by choice.
 
 ## Tests
 
-`test/crm.test.ts` (manifest, records, rights), `views`, `team`, `emails`, `scale` (rows at 100,000 contacts), `reporting`, `safety`, `products`, `timeline`, and the pages on the real API; the template's screens test holds each list, a record and the fields page to 10 queries.
+`test/crm.test.ts` (manifest, records, rights), `scale` (rows at 100,000 contacts), one a subject, and the pages on the real API; the template's screens test holds each list, a record and the fields page to 10 queries.

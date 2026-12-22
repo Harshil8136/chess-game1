@@ -39,9 +39,9 @@ starting quantity of a new item is recorded as its first move.
 ## Transfers and counts
 
 A **transfer** takes some of an item to another location, into its item there with the same SKU
-(else, with no SKU, the same name; case does not matter), or a new one with the same name, SKU,
-unit and reorder point. It needs `stock.edit` at both, writes an out and an in move ("To …",
-"From …") in one batch, and refuses more than is on hand or a match that is archived.
+(else, with no SKU, the same name; case does not matter), or a new one with the same name, SKU and
+unit (no reorder point). It needs `stock.edit` at both, writes an out and an in move (read as Transferred
+to or from) in one batch, and refuses more than is on hand or a match that is archived.
 
 A **count** sets what is on hand to what was found, keeping what was there before, so the move
 shows the difference; a count that matches is kept as "Checked". The item shows the day it was last
@@ -67,22 +67,26 @@ counted.
 
 Module parts: Needs you (the items at or below their reorder point, for people who change stock at
 their place) and search (names and SKUs where readable). Audited, refusals too: `stock.create`,
-`.edit`, `.move`, `.transfer`, `.count`, `.archive`, `.unarchive`.
+`.edit`, `.move`, `.transfer`, `.count`, `.archive`, `.unarchive`; `stock.low` once when an item
+falls to its reorder point, for automations.
 
 ## Tables and errors
 
-Migrations `0196` and `0203`: `stock_items` (place, name, SKU, unit, on hand and reorder point in thousandths,
+Migrations `0196`, `0220`, `0225` and `0232`: `stock_items` (place, name, SKU, unit, on hand and reorder point in thousandths,
 note, made, changed, archived) and `stock_moves` (each move: kind, quantity, what was on hand before and after,
-note, by whom, when). No errors of its own: bad input is `KIT-E-0422`, a SKU in use `KIT-E-0409`, no
-capability `KIT-E-0403`, not there `KIT-E-0404`.
+note, by whom, when, source). A SKU in use is `KIT-E-0409`.
 
 Not built: purchase orders and suppliers; costs and values; barcodes.
 
 ## From Receiving and Shipping
 
-`follow` (wired by the client's `stock-links.ts`, only while Stock is on): goods received go in, goods
-shipped go out, to the item at that place whose SKU, else name, matches; never below zero, a
-shortfall noted on the move; no match changes nothing.
+`follow` (client's `stock-links.ts`, only while Stock is on) moves the item at that place whose SKU,
+else name, is the part: receipts in while usable (held or failed goods come out), shipments out
+(never below zero; what ran short shows on the item and in Needs you until counted), a cancelled
+shipment back. Another unit (pcs and each are one) is reported, not moved.
+A move's source makes it happen once; `intent` keeps the follow in the outbox with the receipt's or
+shipment's own write, so a request cut off after it is made good. A shipment sent before 22 Dec 2026
+gives nothing back when cancelled.
 
 ## Tests
 

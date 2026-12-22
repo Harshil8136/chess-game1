@@ -39,7 +39,9 @@ Limits are `LIMITS` in `src/privacy.ts`.
    found.
 3. **Check who asks** (`verification` 500): until written down the copy is refused (`KIT-E-2801`);
    checked after a search, the search runs again.
-4. **Download a copy**: one JSON file, not cached, each download audited.
+4. **Open their copy**: one page to read, print or save as a PDF (`copy-page.ts`: plain labels, days in
+   words, no ids); **Data file** is the same as JSON. Neither is cached, each is audited. Until the check
+   is written down, **Check who is asking** leads to it instead.
 5. **Correct or delete** in the module that holds the data, by its link and rules; nothing is deleted
    from here. For a delete, the page says plainly that no module erases a person's rows yet, what
    can be stopped (a quote withdrawn, a customer switched off, an unpublished shift removed) and what
@@ -56,8 +58,8 @@ audit log. Each package's README says what it answers.
 | Path | Shows |
 |---|---|
 | `/privacy` | Chips Open, Closed; how many past due; **Log a request** in a dialog; open requests by due day, in words, on the portal's clock |
-| `/privacy/:id` | State; **Find their data**, **Download a copy** (once checked), **Close it**; the identity check or its form; where their data is; what they were told |
-| `/privacy/:id/copy` | The copy as a file |
+| `/privacy/:id` | State; **Find their data**, **Open their copy** and **Data file** (once checked), **Close it**; the identity check or its form; where their data is; what they were told |
+| `/privacy/:id/copy` | The data file |
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -65,7 +67,7 @@ audit log. Each package's README says what it answers.
 | `POST /requests` | `privacy.manage` | Logs one |
 | `GET /requests/:id` | `privacy.read` | One |
 | `POST /requests/:id/verify`, `/find`, `/close` | `privacy.manage` | Record the identity check; search; close |
-| `GET /requests/:id/copy` | `privacy.manage` | The copy, once checked |
+| `GET /requests/:id/copy` | `privacy.manage` | The copy, once checked: JSON, or `?as=page` to read |
 
 Module part: Needs you (due within `soonDays` 7 or past due). Health: `privacy.due` warns while one is
 past due, with how many and since when.

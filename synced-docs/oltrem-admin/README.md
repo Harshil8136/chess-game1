@@ -24,7 +24,6 @@ an AI agent can work in it safely. This repository is the kit itself.
 | `templates/` | `client`, what a client's repository is, and `module`, the start of a new module |
 | `vendor/mail/` | Oltrem Mail, packed from its own repository |
 | [`docs/`](./docs/README.md) | where things stand, the architecture, the reference pages and the phone tests |
-| [`archive/`](./archive/records/README.md) | dated records of each change, and decided proposals |
 | `scripts/` | the gates of `pnpm verify`, the installer and the start page |
 | `config/` | the registries and budgets the gates read, and the shared TypeScript and test settings |
 | `start/` | the double-click start files |

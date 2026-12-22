@@ -55,11 +55,11 @@ All need `email.senders.use` ([Write](write.md)).
 | `GET /people?q=` | To's search, 8: recent, colleagues, `customers.view`, `crm.read` contacts |
 | `POST /write` | Send (`senderId`, `to`, `cc`, `bcc`, `subject`, `body`, `draftId`, `later`, `templateId`, `templateVersion`, `fields`, `format`, `thread`) after the Undo wait or at `later`; audited |
 | `POST /written` | Save a draft (or over `id`), checked as a send |
-| `GET /written?state=` | Own emails in that state, newest 100, with `delivery` and `undoUntil` |
+| `GET /written?state=` | Own emails in that state, the last 100, with `delivery` and `undoUntil` |
 | `GET /written/:id` | One, with `delivery` and `files` |
 | `GET /written/:id/preview` | As sent, under a policy that runs nothing |
 | `POST /written/:id/files?name=` | Attach the body: 201 `{ id, name, size, type }`; `KIT-E-1512` kind or size, `KIT-E-1511` not a draft |
-| `DELETE /written/:id/files/:fileId` | Take a file off, from the bucket too |
+| `DELETE /written/:id/files/:fileId` | Take a file off |
 | `POST /written/:id/undo` | Back to a draft while scheduled or queued (`KIT-E-1511` when too late) |
 | `DELETE /written/:id` | Delete a draft |
 
@@ -113,7 +113,8 @@ All need `email.senders.use` ([Write](write.md)).
 | `GET /lists/:id?q=&after=` | `email.lists.read` | Counts, last import's reason, 50 people |
 | `PATCH /lists/:id` | `email.lists.write` | Name or description |
 | `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain found to take no mail) |
-| `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED` |
+| `POST /lists/:id/people` (`from`, `stage`, `consent`, `note`, `preview`) | `email.lists.write` | Add CRM contacts (needs `crm.read`) or Customers people (`customers.view`), all or one stage, 5,000 at most, through the client's `listSources`; people marked not to be contacted stay out (`leftOut`) |
+| `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED`; `sources`: where else they may add from |
 | `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
 | `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |
 | `DELETE /lists/:id` | `email.lists.write` | Delete it and its people |
@@ -122,7 +123,7 @@ All need `email.senders.use` ([Write](write.md)).
 
 ## Score and limits
 
-`src/score/` (pure, shared by Compose, designs and campaigns): A authentication 30, B reputation 25, C content 20, D links 15, E HTML 10. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50, an unsafe link 25 (these block Send to all), complaints at 0.3% 45, a test domain 30, a merge tag left 60. A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, Web Risk and SpamCheck are off with monthly caps.
+`src/score/` (pure, shared by Compose, designs and campaigns): A authentication 30, B reputation 25, C content 20, D links 15, E HTML 10. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50, an unsafe link 25 (these block Send to all), complaints at 0.3% 45, a test domain 30, a merge tag left 60, a new design's starting words or link 40 (blocks too). A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, Web Risk and SpamCheck are off with monthly caps.
 
 `src/limits/`: `catalog.ts` is each provider's free and paid plan; `roomRow` the tightest window; `fit` never lets a send pass the room; `mayAsk` allows a provider read every 10 minutes at most, only while an Email page is open, never in a send. `LimitsMeter` is the one meter, `LimitsLine` the builder's Send line.
 

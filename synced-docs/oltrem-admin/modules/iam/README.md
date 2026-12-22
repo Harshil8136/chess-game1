@@ -6,9 +6,8 @@ when the Worker starts, the compiler that turns a person's grants into one small
 the sessions that carry the map from one request to the next with the pipeline's hook and
 authorizer, the governance: every write that changes who may do what, each refused unless the
 actor could stand behind it, and the handover: the Vendor creates the one company and invites its
-first Owner, who takes it over, and the routes: the JSON side of all of it under `/api/iam`, with
-one call, `createIam`, that builds the sessions, the governance, the handover and the module the
-pipeline mounts. `placeStore` is the base of a store whose rows belong to a place.
+first Owner, who takes it over, and the routes under `/api/iam`, with one call, `createIam`, that
+builds it all. `right.ts` plans and gives one right asked for in Approvals. `placeStore` is the base of a store whose rows belong to a place.
 
 ## Contents
 

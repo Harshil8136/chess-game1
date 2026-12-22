@@ -27,7 +27,7 @@ itself: `goals.read` (see goals) and `goals.manage` (add, change, archive, refre
 | Part | What it is |
 |---|---|
 | Figures | `goals_figures` holds the latest value of every figure each module reports; the New goal dialog lists them |
-| Refresh | The job `goals.refresh` (every 6 hours) and `POST /api/goals/refresh` read `figures` once, upsert the figures in one batch, write today's point for each live goal and drop points older than 400 days. A page view never reads `figures` |
+| Refresh | `POST /api/goals/refresh` reads every report once; the job `goals.refresh` (every 6 hours) reads only the modules live goals use, nothing when there is no goal, and every report once a day. Both upsert the figures in one batch, write today's point for each live goal and drop points older than 400 days. A page view never reads `figures` |
 | Pace | `value / day of month * days in month` for money, counts and bytes; a share or a number of days is read as it is |
 | State | Behind: pace under 90% of a target to reach, or over 110% of one to stay under (`good = 'down'`). Ahead: at or past it. Otherwise on track |
 | Needs you | For people who manage goals: one item for each goal that is behind, after day 10 of the month |

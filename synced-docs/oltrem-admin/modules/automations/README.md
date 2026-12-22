@@ -34,7 +34,7 @@ Limits are `LIMITS` in `src/automations.ts`.
 
 | Part | What it is |
 |---|---|
-| When something happens | Audited actions that went through, chips by plain names; `events` (20): `forms.answer`, `files.*`, `*`. One optional condition: a value equals a text, any case |
+| When something happens | Audited actions that went through, chips by plain names (`src/events.ts`; only parts this portal has); `events` (20): `forms.answer`, `files.*`, `*`. One optional condition: a value equals a text, any case |
 | On a schedule | Hourly, daily or weekly on the company's clock; a skipped time runs an hour later, a repeated one once; a time missed while down runs once |
 | Another app calls it | `/hooks/automations/<token>` (hashed, sealed under the KEK), an optional Standard Webhooks, Stripe, GitHub or Shopify signature; the body (64 KB) is `details`; once per sender id; 202 |
 | Then (version 0) | One action; text may name `{{target}}`, `{{actor}}`, `{{at}}`, `{{type}}`, `{{automation}}`, `{{details.<name>}}` |
@@ -57,9 +57,11 @@ fail.
 
 A flow (`src/flow.ts`) is a tree of steps: the actions handed in, `if`, `paths`, `loop` (200 items),
 `wait` (a span or a date, business days, quiet hours), `waitfor` (an audited action, with a time to
-give up), `stop`, `note`; the portal-change kinds show as coming soon and block publishing. `ai` is open only when the portal passes `ai` (see AI step below), AI is on and the `automations` feature switch is on; otherwise the builder shows the reason and publishing names it.
-Values are `{{path | formatter}}` over `event`, `automation`, `company`, `sN`, `item`, `error`
-(`src/expr.ts`, no eval). A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
+give up), `stop`, `note`. `ai` is open only when the portal passes `ai` (see AI step below), AI is on and the `automations` feature switch is on; otherwise the builder shows the reason and publishing names it.
+Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company`, `sN`, `item`, `error`
+(`src/expr.ts`, no eval). `record` is what the event is about (the invoice, its customer's email, what is
+still to pay): the `facts` its module gives, read anew by each step that names it, so a check after a
+wait sees it as it is then; publishing asks for that record's own read permission. A step retries, skips, stops or takes an error path. `FLOW_LIMITS`: 60
 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
 A draft is saved whole (64 KB, `ifMatch`, `KIT-E-2705`); publishing, making one or switching it on checks it (`lint`, and that the person holds each action's `capability`, and `ai.assistant.run` for an AI step, `KIT-E-2706`)
@@ -81,8 +83,8 @@ one on wakes it. Past `perHour` (60) one skipped run says so; the rest of the ho
 
 | Path | Shows |
 |---|---|
-| `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)** |
-| `/automations/new` | 16 templates, at least three for each kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
+| `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)**; with none yet, the ready-made ones; up to six, more to switch on |
+| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), with the icon of the part each starts from, how often it would have run in 30 days (a box a day), its steps and waits, **Switch it on** (made, published, on) or **Open in the builder**; **Describe it** when AI is on, **Mine**, **Start blank**. Someone who may only look sees the steps and who to ask |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Try again**, **Open** or **Switch on** |
 | `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, **Who may change it**, 50 runs |
 
@@ -90,6 +92,7 @@ one on wakes it. Past `perHour` (60) one skipped run says so; the rest of the ho
 |---|---|---|
 | `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | Actions; automations; one with its runs; `timeZone` |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
+| `GET /starts` | read | Whether the reader may make one and switch it on; for an editor, how often each event happened on each of the last 30 days |
 | `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
 | `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it (if `editors` names people: them or a manager); a copy |
 | `POST /automations/:id/test` | test.run | A practice run |
@@ -123,7 +126,7 @@ slot), a `prompt`, optional `text` and `schema`; its value for later steps is `{
 (Workers AI, nothing paid). A live run is `automation:<id>` to the door. A refusal (off, at a limit)
 fails the step with the door's words and is not retried. Builder panel (server-rendered forms, plain
 POSTs): Describe it (`POST /ai/describe`, thinker; the draft must pass `lint`, one retry naming the
-problems, never saved), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
+problems, never saved; with no `automation`, `start` is its name and what starts it), Explain (`POST /automations/:id/ai/explain`, writer), Suggest improvements
 (`POST /automations/:id/ai/suggest`, thinker, hints). All need `automations.edit`; the flow view
 (`GET /automations/:id/flow`) carries `ai: { ok } | { ok: false, reason }`.
 

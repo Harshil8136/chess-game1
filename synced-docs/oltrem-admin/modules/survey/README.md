@@ -34,7 +34,7 @@ The error `KIT-E-4801` (already asked) is the module's block, `48xx`.
 | Answer | `POST /hooks/survey/:token` records the score once. An answered, expired or unknown link, a bad score or a body over 4096 characters answers 404 with nothing said |
 | Comment | `POST /hooks/survey/:token/comment` once, 1000 characters at most, within an hour of the answer |
 | Summary | `GET /api/survey/summary?months=12`: CSAT, average, asked and answered by month, the last 30 days and the latest 50 answers |
-| Action | `surveyAction(survey)` is the automation action `survey.ask` (fields To, About, What it is about; To may be `{{details.email}}`). It needs the portal's address: the Survey routes keep it in `oltrem_meta` (`survey.origin`, written only when it changes), so the Survey page must have been opened once |
+| Action | `surveyAction(survey)` is the automation action `survey.ask` (fields To, About, What it is about). It needs the portal's address: the Survey routes keep it in `oltrem_meta` (`survey.origin`, written only when it changes), so the Survey page must have been opened once |
 | Audit | `survey.ask` for each ask and `survey.answer` for each score, with no address |
 
 Personal data: `survey_asks.to_email` holds the customer's address and `comment` what they wrote.

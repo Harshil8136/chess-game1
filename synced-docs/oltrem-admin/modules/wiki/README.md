@@ -40,13 +40,13 @@ a page of the portal.
 | Path | Shows |
 |---|---|
 | `/wiki` | Chips All pages, Due for review, Archived; **New page** in a dialog (place; start from Blank, How-to, Policy, Checklist or Meeting notes); a search of titles and text; the pages as a tree, or a table for a search or a view |
-| `/wiki/:id` | Its path; the text; Read by, Owner, Review, Changed; the pages inside; **Edit**, **Still right** when due; New page inside, History, Move, Review schedule, Archive (confirmed); an archived page's warning band with Restore it |
+| `/wiki/:id` | Its path; the text; Read by, Owner, Review, Changed; the pages inside; **Edit**, **Still right** when due; New page inside; under More, Versions, Move, Review schedule, Archive (confirmed); an archived page's warning band with Restore it |
 | `/wiki/:id/edit` | Title and text, with the version read; a refused save keeps the words |
 | `/wiki/:id/history` | The versions, newest first; one read in full, and **Bring this version back** |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /pages` (`view` all, review or archived; `q`) | `wiki.read` | `scanned` (1,000) newest first, or `found` (100) for a search; the due count |
+| `GET /pages` (`view` all, review or archived; `q`) | `wiki.read` | `scanned` (1,000) newest first at the places the person may read, or `found` (100) for a search; the due count, and `more` |
 | `POST /pages` | `wiki.edit` at the place | Writes one, as version 1 |
 | `GET /pages/:id` | `wiki.read` at its place | One, with path (`depth` 20), children and its `[[links]]` |
 | `PATCH /pages/:id` | `wiki.edit` at its place | Saves over the version read |

@@ -45,7 +45,7 @@ token itself; Matomo's goes in a POST body).
 
 | Part | What it says |
 | --- | --- |
-| Transport | Ten email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Two use the SMTP client (Sender's relay on 587, any server) |
+| Transport | Ten email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Two use the SMTP client (Sender's relay on 587, any server; 30 s to hand over, then 60 s) |
 | Copies | Every HTTP definition but Sender's sends `cc` and `bcc` in its own field (`{{message.cc}}`, `{{message.ccList}}`); SMTP writes `Cc` and never `Bcc` |
 | Auth | `bearer`, `basic`, `api-key-header`, `sigv4`, `smtp-plain`, `none` |
 | Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced (Brevo's `xsmtpsib-` SMTP key as the API key, `xkeysib-` as the SMTP password); `optional` ones (the webhook keys) may be left out; `pattern` (a regular expression and the problem) matched whole, on at most `PATTERN_VALUE_MAX` (500) characters, before any call |

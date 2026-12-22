@@ -64,7 +64,7 @@ with nothing. Either flag calls `signedIn` with a `SignInEvent` (with `timeZoneO
 `createIam` turns into the sign-in alert ([care-on-the-tick](care-on-the-tick.md#care-on-the-tick)).
 
 **A sign-in used elsewhere.** Each request of a known sign-in is compared with where it was made
-(`movedTo`): another country, or another browser by name (`deviceName`), is kept in `moved` (at
+(`movedTo`; an inner call is placed by the browser's request, `edge`): another country, or another browser by name (`deviceName`), is kept in `moved` (at
 most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved`, and passed to `signInMoved`. `createIam` always
 emails the person (`signInMovedAlert`), and the client template raises an alert
 (`report.sign-in-moved.<person>.<device>.<country>`, `signInMovedReport`): critical for another

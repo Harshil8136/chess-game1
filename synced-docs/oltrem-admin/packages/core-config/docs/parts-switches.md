@@ -59,7 +59,7 @@ should start off everywhere also needs a migration adding it to saved lists.
 
 The set goes to `createApp`, `createWorker`, the scheduler, flows, health and IAM as `off`. A part's data is never touched, so switching back restores everything. The kind
 (`settings.business`, `BUSINESS_SETTING`) is saved only with the parts; while parts are on, a Get
-started step "Set up for your business" (`/start`) is done once a kind is picked or the modules
+started step "Set up your business" (`/start`) is done once a kind is picked or the modules
 were ever saved.
 
 ## Storage

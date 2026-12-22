@@ -2,8 +2,8 @@
 title: "@oltrem/data: the timed checks, the services, Airtable sign-in, editing, hidden columns"
 status: living
 owner: vendor
-last_verified: 2026-11-26
-sources: [modules/data/src/module.ts, warnings.ts, brands.ts, changes.ts, dialects/]
+last_verified: 2026-12-22
+sources: [modules/data/src/module.ts, watch.ts, counts.ts, glance.ts, warnings.ts, brands.ts, changes.ts, dialects/]
 ---
 
 # @oltrem/data: the timed checks, the services, Airtable sign-in, editing, hidden columns
@@ -22,6 +22,18 @@ one that saved its switches before it existed, core-config migration `0077`).
 
 Home's Databases line reads the kept checks: "2 of 3" answered, failing, "not checked yet", or
 None and Off. Without Database checks it shows the checks people made.
+
+## The counts
+
+`counts.ts` keeps each database's tables and rows as one file, `data/counts/<company>/<id>.json`, with
+a reading a day for eight days: never a value, and never read by opening the page. A database is
+counted when it is connected, when its key changes, on **Check now** (someone who only reads: once in
+`READER_MS`, 15 minutes) and by `data.connections`, one database an hour, each once a day. That run
+also asks up to `ASKED_MAX` (8) kept questions and keeps seven answers as numbers only (one cell, never
+what looks like a phone number), audited `data.questions-asked`. Postgres counts tables under 8 MB
+and estimates the rest; Turso stops at 10,000 rows; Supabase without its token counts eight tables;
+Airtable has no count. A table the key may not read is named to managers only. A key for another
+host forgets the counts and answers; removing the database deletes them. Backups leave them out.
 
 ## The services
 
@@ -65,14 +77,14 @@ read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 
 - **What can change:** Supabase, Neon and Turso tables with a primary key (`<pk/>`, `pg_index`,
   `table_xinfo`); never a view, key columns, computed columns, binary, JSON or lists, values over
-  `EDIT_MAX` (10,000 characters) or a Supabase number past 2^53. A form keeps at most 32,000
-  characters in boxes (`withinForm`). Airtable, Upstash: read only.
+  `EDIT_MAX` (10,000 characters). A form keeps at most 32,000 characters in boxes (`withinForm`).
+  Airtable, Upstash: read only. Supabase numbers past 2^53 are kept to the digit (`exact.ts`).
 - **Types:** for Turso, text in a number column goes as a number or is refused.
 - **A change:** only differing values are written, by one UPDATE or PATCH matching the key and each
   old value (`IS`, `IS NOT DISTINCT FROM`, `eq.`, `is.`), values as parameters. No match is
   `KIT-E-4105`; the form shows what changed since.
-- **A delete** (an Owner's) keeps the row first (unless clearly refused); cascades are not put back,
-  and the confirm says so.
+- **The copy comes first**, for a change and a delete, and stays unless the write is clearly refused:
+  one that lost its answer (`UNCLEAR`) can be undone. A delete (an Owner's) puts no cascade back.
 - **Undo:** once each, never past a new database, while the values are still what it made (else
   `KIT-E-4105`); a delete is put back (Neon with `OVERRIDING SYSTEM VALUE`); an undo is listed as a change.
 - **Kept** in the bucket at `data/changes/<company>/<connection>/<id>.json` (key, values before and
@@ -87,5 +99,5 @@ read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 For people without `data.hidden.read`, a manager sets each column Shown, Masked or Hidden, kept as
 the `columns` option. A hidden column is left out everywhere; a masked one shows `••••` and its last
 four characters when eight or more long. Neither is searched, sorted or sent back by a form; a key
-column cannot be hidden. Questions in SQL read every column, so give `data.questions.run` only to
+column cannot be hidden. For Redis a rule holds for every pattern of keys (`ruleFor`). Questions in SQL read every column, so give `data.questions.run` only to
 those who may see them. Kept through a new key for the same host.

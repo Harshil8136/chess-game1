@@ -52,7 +52,7 @@ hands it to `reportError` under `waitUntil`.
 | `sent` | Handed to email, which sends it or holds it until a provider is ready |
 | `held` | A warning in the quiet hours, sent by the job when they end (never, if resolved first) |
 | `failed` | Email refused it; the job tries again |
-| `none` | Nobody in `alerts.recipients`: only listed |
+| `none` | Nobody in `alerts.recipients`, or email is not set up yet (`send` answers false): only listed |
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
 one message out of quiet hours (a failed send fails the run); it sleeps otherwise (`'idle'`, 6 h),

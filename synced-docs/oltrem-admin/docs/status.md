@@ -3,15 +3,15 @@ title: "Where things stand: what still waits"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [this repository; archive/records/2026-11-26-status-history.md]
+sources: [this repository; oltrem-docs records/2026-11-26-status-history.md]
 ---
 
 # Where things stand: what still waits
 
 > **In plain words.** The kit's six phases are built, and the modules and screens of
 > [the roadmap](roadmap.md) are built on them. This page lists only what is not done, and on whom
-> it waits. How each part was built is in [the records](../archive/records/README.md); the full
-> table as it stood on 26 November is [frozen there](../archive/records/2026-11-26-status-history.md).
+> it waits. How each part was built is in [the records](https://github.com/Harshil8136/oltrem-docs/blob/main/records/README.md); the full
+> table as it stood on 26 November is [frozen there](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-11-26-status-history.md).
 
 | Phase | What waits | On whom |
 |---|---|---|

@@ -2,8 +2,8 @@
 title: "Phone tests owed: Connected data"
 status: living
 owner: vendor
-last_verified: 2026-11-23
-sources: [archive/records/2026-11-23-connected-data-edits.md; archive/records/2026-11-22-supabase-one-click.md; archive/records/2026-11-22-database-checks-and-rename.md; archive/records/2026-11-22-airtable-sign-in.md; modules/data/README.md; the records each line links]
+sources: [oltrem-docs records/2026-11-23-connected-data-edits.md; oltrem-docs records/2026-11-22-supabase-one-click.md; oltrem-docs records/2026-11-22-database-checks-and-rename.md; oltrem-docs records/2026-11-22-airtable-sign-in.md; modules/data/README.md; the records each line links]
+last_verified: 2026-12-22
 ---
 
 # Phone tests owed: Connected data
@@ -14,72 +14,15 @@ sources: [archive/records/2026-11-23-connected-data-edits.md; archive/records/20
 
 ## Owed
 
-Older rows (22 and 23 November, the Ask and Editing rows, and a Supabase project beyond its tables): [archive](../archive/phone-tests/phone-tests-data.md).
+Older rows (22 November to 11 December): [archive](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md).
 
-From [README](../modules/data/docs/pages.md#connecting-and-the-tables):
-
-| # | Open | You should see |
-|---|---|---|
-| P573 | Home and a signed-in Airtable database whose sign-in ended | Home says signed out, sign in again; the database says Signed out, with Sign in with Airtable again |
-| P670 | On a computer, open a Supabase table with IDs, emails and times | Rows on one line; IDs as 8 characters with copy, times as 29 Apr 2026 16:49, Yes/No as dots; first column stays put sideways |
-| P671 | Press an ID's copy button and paste it somewhere | The whole ID |
-| P672 | As an Owner, open Hide or mask columns under a table's rows | A compact grid, each column's name and a Shown, Masked, Hidden switch on one line |
-| P761 | A database on the phone | One row of buttons (Ask in SQL, Rename, Change key, Remove database), one line of figures, the tables with tiles (blue table, violet view), then Editing and Recent changes |
-| P762 | Open a Supabase database's Health on the phone and swipe sideways | The page does not move sideways; the request chart fits the screen |
-| P817 | A Supabase database (with its token), computer then phone; Usage tab | Table cards grouped by schema with rows, size, columns, RLS dot; figures: Healthy, size, row security, Postgres version; 9+ tables get Find a table; Usage: plan and compute in one line; a meter card each for Database, Disk, File storage, Monthly active users, Edge Functions; limits below; a link for egress |
-| P818 | Open a Supabase database without an access token | The cards still show with their column counts, and one line says to add an access token with Change key |
-| P830 | Open a table of a connected database | Commands first (All tables, Hide or mask columns if you manage it), search, one line of rows, columns and order; Next page has an arrow |
-| P831 | As a manager, press Hide or mask columns; press Use in Files on a bucket's card | A pop-up with each column and its Shown, Masked, Hidden choice; Save columns closes it and says it saved; Files opens its storage form with Supabase Storage picked and the project, region and bucket filled in; only the keys are left to paste |
-| P832 | A row with editing on, phone, light and dark | Back and Delete row on top; a card per column; yes-or-no as two chips; locked shows a lock and why; Save and Discard stay at the bottom |
-| P833 | A Supabase database (access token), Storage | One line: buckets, how many public, files, space; a card per bucket, amber public, green private, with files, size and limits |
-| P835 | Functions, then Advisors | A card per function (Running, version, Sign-in needed or Open to anyone) opening Supabase; Advisors: Security then Speed, coloured by how serious, with How to fix |
-| P836 | Press Logs on the phone, light and dark | Under the search, the errors, warnings and information among the lines shown; errors are red only when there are some |
-| P837 | A Supabase database, Settings tab | Services Healthy (green) or not (red); Sign-in settings, other ways in as tags; Security (SSL, who may connect); extensions with versions |
-| P838 | The same Settings tab with a sign-in made before Auth Read was given to the Supabase app | The parts it can read still show, and one line names the part it may not read |
-| P891 | Open an Airtable database | Each base's heading ends with your access there (such as Editor); each table's card shows its description, its fields and its views as tags |
-| P892 | Open an Airtable table, then press one of its views in the row of chips | The records that view shows, in its order ("As in the view"); search and Next page keep the view; All records goes back |
-
-From [README](../modules/data/docs/a-supabase-project-beyond-its-tables.md#a-databases-usage):
+From [pages](../modules/data/docs/pages.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P757 | A Neon database, Change key: the connection string and a project-scoped Neon API key, Save, Usage | Compute time, storage and data written this period, the compute's state and size, each branch's size |
-| P758 | On a Turso database's page, Change key: paste a Turso API token (turso auth api-tokens mint) and leave the token empty, Save, then press Usage | Rows read and written this month, storage, the group and region |
-| P759 | Press Usage on a Neon or Turso database without an API key | One notice saying to add the key with Change key, nothing else broken |
-| P820 | The same Usage tab on the phone, light and dark | The cards stack one under another, nothing runs off the screen sideways, the meters fill each card |
-| P839 | Open a Neon database with its API key and press Usage | The branches are cards, the main one green with Main, its size and its state as a dot and a word |
-| P840 | Open a Turso database with its API token and press Usage | Under this month, The account's allowance: rows read, rows written, storage, databases, each with a meter and what is left where limited |
-| P886 | Upstash Redis database, Change key: account email and a read-only API key (Console, Account, Management API), token empty, Save | Saved; a Usage tab beside Tables |
-| P887 | Press Usage on that Upstash database | Today's commands, reads, writes, keys, connections, hit rate; month requests and storage with meters; plan, region, Console link |
-| P888 | Press Usage on an Upstash database without the email or the key, on the phone, light and dark | One notice saying to add the account email and a read-only API key with Change key |
-
-From [README](../modules/data/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P889 | Database checks on, a database with its key; Status an hour later | Under Data: the database's name and "nothing needs a look" |
-| P890 | The same, for a database past 80% of its plan | Status names the database and figure; Home's Status counts it |
-
-From [screens README](../packages/screens/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P893 | A Supabase database with its token (or Neon with its key), Backups | Under Runs, its own backups: copies kept, newest, point-in-time recovery (Neon: how far back); the card opens it |
-| P894 | The same page as someone who may not see a database's insights, on the phone, light and dark | No such section; the rest of Backups as before |
-
-From [Data](../modules/data/README.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P897 | A Supabase database, Overview tab | Five tabs; a verdict on top; Needs you with each problem, why and a link to fix it; figures; Look closer cards |
-| P898 | From the Overview open Health, then Settings, on the phone, light and dark | Overview stays marked in the tabs; the page opens as before; no tab row scrolls off the screen |
-| P899 | Supabase Storage, no bucket: New bucket (private), Upload files, pick two | Bucket made; Uploaded, both files listed; New folder makes a folder that opens |
-| P906 | A file: Open, Download, Share link, Rename, Delete; then Delete bucket | Images preview; signed links; each change says done; back to the list |
-| P907 | On a Supabase database's Functions tab, open a function, then pick Last hour and 7 days; on its Users tab press Invite someone and send one to an address of yours | Running, Calls, Failed, Typical time, Slowest, a chart of calls (or No calls), details with secrets' names only; "Invited", the invite email arrives from Supabase, the new user is in the list |
-| P908 | On that page press Run, leave the body empty and press Run, on the phone | It comes back with Answered and the status and time at the top, and what the function said under it; a reader sees no Run |
-| P909 | Supabase Overview, Advisors: a card with Fix it, open The fix, in SQL, Fix it | The SQL shows; the confirm says what changes; Fixed, and the finding goes within minutes |
-| P917 | Open the same Advisors page as someone who only reads Data, on the phone | The SQL shows on each card that has a fix, but no Fix it |
-| P919 | Open that user, then Send password reset, Block, Let back in and Delete user, on the phone | Each asks first and comes back saying it was done; after Delete user the list opens without them |
-| P922 | A Supabase database's Settings, phone and full width, light and dark | Panes with icon and count; a row a setting; tables first, then At a glance, Editing, Look closer |
-| P1145 | As a manager of Data, open a Supabase database's Storage tab and press Use for Files | Files opens on Join a bucket of your own, with Supabase Storage and this project already picked |
-| P1086 | Data, Connect a database, Supabase, light and dark | One button in Supabase's green with its logo, "Continue with Supabase"; no key box until "Use a key instead" |
+| P4200 | Data, Connect: paste a Neon, Supabase, Turso, Airtable or Upstash address | Its logo lights up while the others fade, "This is Neon"; Connect brings you to its card with its tables counted |
+| P4201 | The same box, press a logo first | Where its key is found, a button to that service, Step by step |
+| P4202 | Data, on the phone, light and dark | A card per database: answer time, how full, four tables and their rows; the tabs and Connect on one row |
+| P4203 | Change a key to a wrong one, then open Data | That card red, "the key was refused", and one button, Give the new key |
+| P4204 | Keep two questions, switch Database checks on (Parts), look the next day | Each question as a figure with its bars; "+N this week" on tables that grew |
+| P4205 | Ask about your data, one plain sentence, the arrow | The question in SQL, not run until you press Run |

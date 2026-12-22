@@ -86,8 +86,8 @@ Two failures in a row open a problem (`@oltrem/core-health`). Sending never wait
 ## Personal data
 
 After the keep period (`email.keep_months`, 13) `email.anonymise` (hourly while more wait, or
-monthly; 500 rows read a run, from the `email.anonymise_mark` setting on) replaces the addresses in a finished message's `recipients`, `last_error` and
-`reason` with `hmac:<32 hex>`, an HMAC-SHA-256 of the lower-case address under the key the client
+monthly; 500 rows a run, from the mark in the file `mail/state/anonymise.json` on) replaces the
+addresses in a finished message's `recipients`, `last_error` and `reason` with `hmac:<32 hex>`, an HMAC-SHA-256 of the lower-case address under the key the client
 already gives the providers (`hashKey` option, no new secret). Without that key it keeps every
 address. A message not mailed for the do-not-mail list says how many people and why, never who, and
 a mailbox's `problem` holds no outside sender's address. `email_written` (Sent's text)

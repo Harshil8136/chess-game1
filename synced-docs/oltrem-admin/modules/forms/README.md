@@ -35,7 +35,7 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts
 | Each value | Needed ones present (a needed box ticked); number, date, email, phone, one of the choices, text within its length (`KIT-E-2301`) |
 | The trap | `TRAP` (`_hp`), never filled by a person: a robot is thanked and nothing kept |
 | The bot check | A `bot_check` field, one connected: no pass, `403`, nothing kept |
-| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) for the form, then `429` (`KIT-E-2305`). The sender is a one-way digest; the address is not kept |
+| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) answers or `dailyText` (5 million characters) for the form, one answer at most `answer` (40,000), then `429` (`KIT-E-2305`). The sender is a one-way digest; the address is not kept |
 | The answer | A browser gets a small page (thanks, or what to fix; dark on a dark device) or the form's page after sending; a script asking for JSON gets `{ "ok": true }` or the problem, from any website |
 
 The people a form names (`notify`, 5 addresses) are emailed a link to the inbox, never what was
@@ -48,7 +48,7 @@ sent, once per form in `notifyMinutes` (15).
 (`files` 5 an answer) go through the `files` option to the portal's Files, at the form's place in
 Website forms / the form's name, judged and checked as any upload; the answer keeps each file's id,
 name and size, and why any was not kept, and is kept either way. Without `files` a file field
-takes nothing and is never needed. Removing an answer leaves its files in Files. A field's id comes from its name (`Your
+takes nothing and is never needed. Removing an answer can move them to Files' Trash. A field's id comes from its name (`Your
 name` is `your_name`). `fields` (20) a form, `forms` (50) a company (`KIT-E-2302`); names unique
 (`KIT-E-2303`). A removed field stops being asked; old answers keep every value with the name the
 sender saw.
@@ -63,6 +63,15 @@ sender saw.
 | Read and unread | Unread for the team until first opened: bold, with its `unread` count from one grouped read. Marked once shown (`data-seen`), so a prefetch marks nothing; **Mark unread** puts it back. Not audited |
 | First reply | `first_reply_at`: the first emailed reply from the answer's page, or Mail's sent reply to its address within 30 days (`store.mailReplied`). Shown as "Replied after ..." or "Not replied yet" |
 | Download | `GET /forms/:id/export` (`forms.export`): CSV of up to `export` (5,000), oldest first, formulas defused; a cut file is named `-first-5000` |
+
+## The screens
+
+`/forms` with no form yet, and `/forms/new`, are one page (round 35, 2026-12-22): six ready forms
+(`READY`, packages/screens `forms-start.tsx`), each drawn as a visitor sees it, its name typed and
+its fields ticked in place, then **Create the form** and its code with **Copy**. Fewer than four
+forms: three more are offered under the list. One answer's page (`forms-answer.tsx`) has what they
+sent and the replies on the left, its status, who has it, **Make a quote** and **Add a task** (parts
+on, rights held) on the right.
 
 ## The routes
 

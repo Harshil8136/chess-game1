@@ -4,7 +4,7 @@ People ask for days off (vacation, sick leave, personal time) and someone else s
 request belongs to a place, whose roles decide who asks and who answers. Nobody answers their own
 while someone else decides there; an answer is final and a no says why. Nobody has two requests on
 one day. With vacation days a year set, each person and the deciders see what was taken, asked and
-left. Colleagues see who is off in the next two weeks, never why.
+left. Colleagues see who is off soon, never why.
 
 ## Using it
 
@@ -27,12 +27,11 @@ const modules = [iam.module, /* ... */ withPages(timeoff.module, timeoffPages)];
 ```
 
 It returns `store` and the manifest and stands on IAM, the audit log and settings; without `send`
-nobody is emailed. No binding, secret or variable.
+nobody is emailed.
 
-Two capabilities on bit plane 22, read at the request's place: `timeoff.ask` (ask, see who is off)
-and `timeoff.decide` (see requests with kind and note, approve or decline). The asker always sees
-and may withdraw their own (`timeoff.self`, every account); anyone else cannot open one. The kind,
-note and reason are shown only to the asker and the deciders.
+Bit plane 22, read at the location: `timeoff.ask` (ask, see who is off) and `timeoff.decide`
+(answer, with kind and note; holidays and working days). Askers see and may withdraw their own
+(`timeoff.self`); only they and deciders see kind, note and reason.
 
 **One's own request.** An Owner or the Vendor answers their own when no other person who is on may
 decide at its place, so a company of one is never stuck; at most ten possible deciders are checked
@@ -46,49 +45,55 @@ Limits are `LIMITS` in `src/timeoff.ts`.
 | Part | What it is |
 |---|---|
 | Kind | `KINDS`: vacation, sick, personal, other; only vacation counts against the days a year |
-| Days | First and last, both counted, `span` (366) at most; working days are Monday to Friday between |
+| Days | First and last, `span` (366) at most; counted when read; 0 refused, bar weekends |
 | Note | `note` (1,000), for the deciders |
 | State | `STATES`: waiting, approved or declined once, withdrawn |
 | The answer | Who, when, a reason (always for a no, `reason` 1,000) |
 
 A day already waiting or approved is refused in the statement that writes the row (`KIT-E-3202`);
 only a waiting request is answered, so two answers give one (`KIT-E-3203`). Withdrawn while waiting,
-or once approved until its first day. Days count in UTC; one asked for today has begun.
+or once approved until its first day, on the company's clock.
 
-| Setting | Default | What it does |
-|---|---|---|
-| `timeoff.days_per_year` | `0` | Vacation working days a calendar year; `0` counts none. A request across New Year counts in each year; one past the days left is not refused, the count shows below zero in red |
+`timeoff.days_per_year` (`0`, none counted): vacation working days a calendar year. A request across
+New Year counts in each; one past the days left is not refused, the count shows below zero in red.
+
+## Holidays and working days
+
+A holiday counts at its location and beneath. A person works Monday to Friday until a decider with
+them at a location sets their days, from a day on. Lists (`src/holiday-lists.ts`): Canada (Ontario),
+United States and Mexico federal; no weekend day is moved, Mexico's election days are left out.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
-| `/timeoff` | Chips For you (waiting on the person's answer, with count), Yours, Who is off (next `window` 14 days where they ask or decide); **Ask for time off** in a dialog (place and kind as chips); this year's vacation when counted; the requests. Days already asked for are refused with a link to that request |
-| `/timeoff/:id` | State, place, asker, days; the asker's vacation that year; **Approve**, **Decline** (with reason), **Withdraw it** (confirmed); note and history |
+| `/timeoff` | Chips For you, Yours, Who is off (next `window` 14 days, with holidays), Holidays (a year's; add, fill, remove, working days); **Ask for time off**; this year's vacation |
+| `/timeoff/:id` | One request; **Approve**, **Decline**, **Withdraw it** |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /requests` (`view` `VIEWS`: mine, waiting, off) | `timeoff.self` | `listed` (100) from `scanned` (500), with places, counts, this year's vacation and who is off; by default waiting for a decider, else their own |
+| `GET /requests` (`view`: `VIEWS`) | `timeoff.self` | `listed` (100) from `scanned` (500); waiting for a decider, else their own |
 | `POST /requests` | `timeoff.ask` at the place | Asks |
 | `GET /requests/:id` | `timeoff.self`, asker or decider | One, with the asker's vacation and what the reader may do |
 | `POST /requests/:id/answer` | `timeoff.decide` at its place (one's own as above) | Approve or decline, a no with its reason; the asker emailed unless their own |
 | `POST /requests/:id/withdraw` | `timeoff.self`, asker | While waiting, or approved until it begins |
+| `GET /holidays?year=` | `timeoff.self` | Those where they ask or decide |
+| `POST /holidays`, `/fill`, `/:id/remove` | `timeoff.decide` there | Add, fill a list, remove |
+| `GET`, `POST /weeks` | `timeoff.decide` | Working days (bit 0 Sunday) |
 
-Module parts: Needs you (waiting requests and the soonest day), the privacy answer (every request a
-person made), and `store.calendar(env, session, from, to)` (own approved days, `calendar` 200,
-all-day items titled `Time off: <kind>`, for `@oltrem/connect`) and `store.away(env, tenantId, day)` (who is off that day, for the CRM's shared leads). Audited, refusals too:
-`timeoff.ask`, `.approve`, `.decline`, `.withdraw`; an automation can follow them.
+Also: Needs you, the privacy answer, `store.calendar` (own approved days and holidays, for
+`@oltrem/connect`), `store.away` (CRM's shared leads) and `store.daysOff` (pay sheets). Changes are
+audited, refusals too.
 
-## Table and errors
+## Tables and errors
 
-Migration `0032`: `timeoff_requests` (place, asker, kind, first and last day, working days, note,
-state, the answer).
+`timeoff_requests` (migration `0032`); `timeoff_holidays` and `timeoff_weeks` (`0234`).
 
 Block `32xx`: `KIT-E-3201` not one's own while someone else decides, `3202` those days are already
-asked for, `3203` it can no longer change. Bad input or a no without a reason is `KIT-E-0422`, no
+asked for, `3203` it can no longer change, `3204` a holiday already. Bad input or a no without a reason is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
-Not built: public holidays and each person's working days; half days and hours; days by person or
+Not built: half days and hours; days by person or
 role, carried over; a shared calendar of who is off.
 
 ## Tests
@@ -96,7 +101,8 @@ role, carried over; a shared calendar of who is off.
 | File | Covers |
 |---|---|
 | `test/timeoff.test.ts` | The manifest; who may ask, days and kind checked, never twice a day, refusals audited; what waits for each decider (never their own); who is off; answered once, a no with reason, the email; withdrawn until it begins; privacy; an Owner's own with nobody else deciding (`self: true`, no email); calendar items |
-| `test/days.test.ts` | Real dates only, Monday to Friday whatever the week's start, split by year |
+| `test/days.test.ts` | Real dates; own days and holidays counted |
+| `test/holidays.test.ts` | Lists, permissions, inheritance, dated weeks, pay sheet |
 
 The client template's screens test asks for time off as the Owner and withdraws it.
 

@@ -3,7 +3,7 @@ title: "Roadmap: what the kit sells, what is built, what comes next"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [the plan sections 4.4 and 18; modules/*/README.md; archive/proposals/2026-11-28-positioning.md]
+sources: [the plan sections 4.4 and 18; modules/*/README.md; oltrem-docs proposals/2026-11-28-positioning.md]
 ---
 
 # Roadmap
@@ -17,7 +17,7 @@ A small business owner who is not technical, with a website and five to ten paid
 pitch: stop checking ten dashboards; Oltrem watches your website, email, backups and staff
 access, tells you what needs you, and fixes most of it in one press, in your own account. Work
 goes to what crosses services, never to copies of a provider's dashboard
-([the positioning, with every feature kept, cut or improved](../archive/proposals/2026-11-28-positioning.md)).
+([the positioning, with every feature kept, cut or improved](https://github.com/Harshil8136/oltrem-docs/blob/main/proposals/2026-11-28-positioning.md)).
 
 Next, ranked by what makes someone pay:
 

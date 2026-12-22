@@ -26,7 +26,7 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | A test | To the signed-in person, as the first person gets it, subject `[Test]` |
 | Approval | Over `campaigns.approval_over` (1,000; 0 for none) it is asked for, with an alert; another approver says yes (it starts) or no with a note; a change withdraws the ask. When nobody else may approve (up to `PEOPLE_CHECKED` 50 checked; not the Vendor), an Owner or the Vendor with `campaigns.approve` approves alone, audited `approvedAlone` |
 | Pace | Messages a run (1 to 1,000), a daily cap, sending hours and days in the client's `timeZone`; empty uses the settings; **Track opens and clicks**, off by default (2026-12-11); changeable while running |
-| Start | Now, or in 1, 3, 12, 24 or 48 hours (90 days by API). It needs the gate (`gate.ts`): subject, message, people, filled fields, business details, one person with consent, a passing sender; what is missing is named. **Back to draft** undoes a later start before anyone is sent to |
+| Start | Now, or in 1, 3, 12, 24 or 48 hours (90 days by API). It needs the gate (`gate.ts`): subject, message, people, filled fields, none of a new design's starting words or its sample link, business details, one person with consent, a passing sender; what is missing is named. **Back to draft** undoes a later start before anyone is sent to |
 
 ## Sending it
 

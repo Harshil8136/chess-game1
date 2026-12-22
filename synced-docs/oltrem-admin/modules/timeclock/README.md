@@ -35,6 +35,7 @@ Limits are `LIMITS` in `src/timeclock.ts`.
 | Break, billable, client | `breakMinutes` (taken out of the hours), `billable`, `client` (120) |
 | Invoice | The draft it was billed on; then it is not fixed (`KIT-E-3508`) |
 | Fix | Who added or fixed it, when, why (`reason` 500) |
+| Exported | When a payroll download last held it (`exported_at`, ended ones only); one fixed after that shows "Changed after export" until downloaded again. Fixing stays open |
 
 One open stretch a person, refused by the clock-in statement and a unique index (`KIT-E-3501`);
 clocking out when not in is `KIT-E-3502`. A manager types a day and two times (an end before the
@@ -52,23 +53,23 @@ ten possible managers checked, from compiled access).
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /entries` (`view` `VIEWS`: mine, team; `week`) | `timeclock.self`; team needs `timeclock.manage` somewhere | The week from Monday, `listed` (500), totals by person, places, the open stretch |
+| `GET /entries` (`view` `VIEWS`: mine, team; `week`) | `timeclock.self`; team needs `timeclock.manage` somewhere | The week from Monday, `listed` (500; past it `more`, and the page says the totals count only those shown), totals by person, places, the open stretch |
 | `POST /in`, `POST /out` | `timeclock.clock` at the place; `timeclock.self` | Clock in or out, with a note; out also takes `breakMinutes` |
 | `POST /entries` | `timeclock.manage` at the place (one's own as above) | Adds a stretch for a person who is on, with why, and `breakMinutes`, `billable`, `client` |
 | `GET /people` | `timeclock.manage` somewhere | People who are on, the reader first, `people` (200) |
 | `GET /entries/:id` | `timeclock.self`, worker or manager | One, with whether the reader may fix it |
 | `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one; the break, billable and client too, kept when left out |
 | `POST /invoice` | `timeclock.manage` at the place | A draft invoice of one client's hours (see Bill hours) |
-| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break, formulas defused, ending with Break minutes, Billable, Client and Project), `exportDays` (62) and `exported` (5,000), named `-first-5000` past it |
+| `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break, formulas defused, ending with Break minutes, Billable, Client, Project and Changed after export), `exportDays` (62); refused past `exported` (5,000) entries. Marks the ended stretches it holds |
 
-Module parts: Needs you (still in after `longHours` 12 hours where the person manages) and the
+Module parts: Needs you ("N entries of hours changed after export", and still in after `longHours` 12 hours where the person manages) and the
 privacy answer (every stretch a person worked). Audited, refusals too: `timeclock.in`, `.out`,
 `.add`, `.fix`, `.export` (days and rows); an automation can follow them.
 
 ## Table and errors
 
 Migration `0035`: `timeclock_entries` (place, person, start, end, note, the fix), with a unique index
-holding one open stretch a person. Migration `0199` adds `break_minutes`, `billable` and `client`; `0201` adds `invoice_id`; `0205` adds `project_id`.
+holding one open stretch a person. Migration `0199` adds `break_minutes`, `billable` and `client`; `0201` adds `invoice_id`; `0221` adds `project_id`; `0222` the index for a week by start; `0231` `exported_at` and the billing indexes.
 
 Block `35xx`: `KIT-E-3501` clocked in already, `3502` not clocked in, `3503` not one's own while
 someone else manages, `3504` the times do not work (ahead of now or overlapping), `3505` a break longer than the stretch,
@@ -92,13 +93,19 @@ Billable under each person.
 **Bill hours** (`/timeclock`, with Invoices on, `timeclock.manage` and `invoices.make` at the
 place) takes `scopeId`, `client`, `from`, `to` (92 days at most), `email`, `rate` and `dueOn`; the
 dialog lists clients with hours waiting. Each ended, billable, unbilled stretch of that client (any
-case, accents too) becomes a line of day and times, never who worked. Nothing is sent. Past
+case, accents too) becomes a line of day and times, never who worked. Nothing is sent. Lines are rounded on the running total, so they add up to the hours of the total
+minutes (three of 20 minutes bill 1.00). Past
 `exported` stretches it is refused. An unfinished press's claim expires after 15 minutes; voiding
 the invoice, a draft too, frees its hours.
 
 Not built: hours against planned [shifts](../shifts/README.md); rounding; paid breaks and break
 rules; location
 at clock-in (it needs a script); a person asking for a fix.
+
+## Pay sheet
+
+`/timeclock?tab=pay`: hours and days off per person, 31 days at most. `GET /paysheet`, and
+`/paysheet/export` (CSV). Days off come from the `daysOff` option.
 
 ## Projects
 

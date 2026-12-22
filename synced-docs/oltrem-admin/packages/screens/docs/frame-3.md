@@ -26,7 +26,6 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 | `data-upload` | Each file chosen goes straight to that address as the body, with its `name` and the fields named in `data-upload-with` on the address, then opens `data-upload-done`; a refusal shows on the input. Mail's files over 10 MB, up to 95 MB. |
 | `data-drop-file` | Takes a file dropped on its form (outlined while over) or pasted with no words, as a choice would. |
 | `data-file-peek` | Shows the chosen CSV before sending: name, size, rows (`data-rows`, `{n}`), headings (`data-cols`, `{list}`), and one warning: `data-no-email`, `data-big` (over `data-max` bytes) or `data-unread`. Reads the first 51 rows by cell, counts the rest by line. |
-| `data-csv` | Reads a CSV of any size in the browser; past 30 columns keeps the address, name, files and `data-csv-need` columns first. Sends parts of about 600,000 characters, each with its heading, the first to `data-csv` (with `total`) and the rest to `data-csv-more`, with `data-csv-with` fields; progress in `data-csv-progress`; then opens `data-csv-done` with `added`. Campaigns' list upload. |
 
 ## The composer
 
