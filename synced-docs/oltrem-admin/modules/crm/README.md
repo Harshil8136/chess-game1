@@ -87,7 +87,7 @@ Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a 
 
 Following: the maker follows; any reader may. A change, stage move, activity or file reaches each
 follower but the actor through `send` (notification or email, by choice). A note may mention up to
-10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes without the script.
+10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes without the script; Reply on an entry starts with its writer.
 
 ## The pages
 
@@ -95,7 +95,7 @@ follower but the actor through `send` (notification or email, by choice). A note
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Overview tab: four tiles, What needs you (`/overview`) |
-| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; the total by the views) or **Board** by status; views, search, **Add** |
+| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day and next activity change in the row, `/planned`) or **Board** by status; views, search, **Add** |
 | `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |

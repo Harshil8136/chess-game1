@@ -30,6 +30,12 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3751 | The same as someone who is no Owner | No Restore section |
 | P3752 | Your own portal: add a task, restore to before it, then Undo | The task is gone and every check passed; after Undo it is back |
 
+From [using it](../modules/backup/docs/using-it.md#testing-a-copy):
+
+| # | Open | You should see |
+|---|---|---|
+| P4440 | Backups, once a copy exists: Test a copy, choose your key file, Test the copy | "It opened", with its tables and rows; closed, the page says when |
+
 From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
 
 | # | Open | You should see |
@@ -43,9 +49,10 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3296 | A 2.3 server, Security | What needs action first; who can sign in, with key names |
 | P3297 | There, Automatic security updates: Switch on | Asks, says Working, then On |
 | P3298 | Add a key to an account; look again within 15 minutes | "New key" under Changes to access |
-| P4206 | A server on the phone, each view | All five names fit, right under the head; warnings on Overview; its state amber when something is wrong; offline, apps read "Was running" |
-| P4207 | A server that is offline; Settings on a live one | Its last figures in grey with their age, one band; Settings starts with one empty website and Add more |
-| P4208 | A server whose agent needs an update: Update the agent, accept, run the line there | The page waits, then opens the same server with its history, now live |
+| P4206 | A server on the phone, each view | All five names fit under the head; warnings on Overview; offline, apps read "Was running" |
+| P4207 | An offline server; Settings on a live one | Last figures in grey with their age; one empty website and Add more |
+| P4208 | An offline server or an old agent: Connect again or Update the agent, run the line there | The page waits, then opens the same server with its history |
+| P4209 | A server, Overview, Time online | Its share of 30 days, a bar a day, when it was offline |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-servers-disk-and-certificates.md):
 
@@ -54,27 +61,17 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3299 | A 2.4 server, Overview, Disk: Look | Within three minutes, the largest folders and files |
 | P3300 | A server with certbot: Renew certificates | Working, then renewed or "Nothing was due" |
 
-From [README](../modules/jobs/README.md#the-pages):
-
-| # | Open | You should see |
-|---|---|---|
-| P2951 | Scheduled jobs, a five-minute job with nothing to do | "in 6 h, or when work comes", never a bare "in 6 h" |
-
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-visual-run-6.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P3231 | Home, Needs you | No "Invalid input" items |
 | P3232 | Settings, Time, Overtime | Hours a day and Hours a week, a box each; Save keeps both |
-| P3233 | Forms, Create form; Lists, Create list | The name once, at the top |
 | P3283 | Website forms with none made; press Ask for a visit, untick Address, Create the form | The preview changes at each press; the code opens with Copy the code |
 | P3284 | An answer | What they sent, New, Open, Done, Take it, Make a quote, Add a task; Send the reply or Keep it as a note |
-| P3234 | Roles, New role; Reports, Services; Status | Section names are not smaller than the text under them |
-| P3235 | Appearance, with no palette library | The palette's name, no greyed button |
-| P3236 | Settings, System, the report for an AI | "Workers" or "Workers Paid", not "free plan" |
-| P3670 | Settings, Client portals (your own portal, after a release run) | Every client on one line, the worst first with why; tap one for its checks and limits; tap a red or amber figure at the top for only those |
+| P3670 | Settings, Client portals, after a release run | Every client, the worst first with why; tap one for its checks and limits, or a red or amber figure at the top for only those |
 | P3671 | Client portals, a client, Open its Status | That client's own Status page in a new tab |
 | P3672 | Client portals, Settings, switch off, then on | The page says it is off; back on, the list returns |
+| P3673 | Client portals, the bottom | Errors in the last 7 days, each once with its portals; tap a portal for its Alerts |
 | P3690 | Audit log, tap anywhere on a person's line of the map, then an hour over it | Only that person's entries, at times in that hour; the hour is underlined |
 | P3691 | Audit log, a setting's change, Put back | The old value is back, with an entry of its own |
 | P3760 | Sign in as a Viewer, open Users, then your own name | The account opens, no refusal; the sidebar says Viewer |

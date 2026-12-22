@@ -130,9 +130,15 @@ Each kit file's integrity hash is in `kit.json`.
 | `0276_stock_moves_day.sql` | `@oltrem/stock` |
 | `0277_moneyahead.sql` | `@oltrem/moneyahead` |
 | `0278_fieldjobs_repeat.sql` | `@oltrem/fieldjobs` |
+| `0279_checklists.sql` | `@oltrem/checklists` |
+| `0280_shifts_swaps.sql` | `@oltrem/shifts` |
+| `0281_fieldjobs_month_day.sql` | `@oltrem/fieldjobs` |
+| `0282_invoices_repeat_day.sql` | `@oltrem/invoices` |
+| `0283_tasks_month_day.sql` | `@oltrem/tasks` |
 | `0285_stock_list.sql` | `@oltrem/stock` |
 | `0286_tasks_lists.sql` | `@oltrem/tasks` |
 | `0287_approvals_lists.sql` | `@oltrem/approvals` |
+| `0288_expenses_tax.sql` | `@oltrem/expenses` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -159,6 +165,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1046_mail_moved.sql` | `@oltrem/mail` |
 | `1047_campaigns_design_subject.sql` | `@oltrem/campaigns` |
 | `1048_mail_task.sql` | `@oltrem/mail` |
+| `1049_campaigns_design_subject_all.sql` | `@oltrem/campaigns` |
 
 | This client's migration |
 |---|

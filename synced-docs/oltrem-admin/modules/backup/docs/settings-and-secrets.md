@@ -26,7 +26,7 @@ The two settings exist only once the account and the database do: `oltrem backup
 once after the first deploy, writes them, puts a bucket lock on `backups/` (no copy can be
 deleted or overwritten for 35 days) and a lifecycle rule that deletes a copy 90 days after it
 was written (`@oltrem/cli`'s README). The two secrets' key recipes are on the module's
-manifest, so they appear on the client's generated Key recipes page. Opening a copy needs the free `age` tool and the private key:
+manifest, so they appear on the client's generated Key recipes page. Test a copy, on the Backups page, says whether one opens. To read what is in it takes the free `age` tool and the private key:
 
 ```sh
 npx wrangler r2 object get <bucket>/backups/d1/<copy>.sql.age --remote --file copy.sql.age
@@ -65,10 +65,6 @@ A public key that is not an `age1` recipient is `KIT-E-1307` (`@oltrem/core-cryp
 
 ## Tests
 
-`test/backup.test.ts`, inside the Workers runtime on the real migrations, Cloudflare's API and the
-signed address scripted and the Workflow a stand-in: a backup by hand audited, exported, polled,
-encrypted (equal to the age format's own output) and streamed; a dump without its length; a
-replayed instance; the capabilities; one export at a time; each refusal without the token or
-address; the bookmark; both checks' thresholds; the parts and the refusal of none; files in steps,
-never twice, again once changed; a copy reading back wrong; a second copy outside Cloudflare; an
-FTS5 database exported in the SQLite tool's format.
+`test/backup.test.ts`, inside the Workers runtime on the real migrations, with Cloudflare's API and
+the signed address scripted and the Workflow a stand-in. The browser's side of Test a copy is in
+`packages/screens/test/backup-open.test.ts`, on copies the kit's own age writer locked.

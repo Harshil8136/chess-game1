@@ -36,3 +36,4 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3270 | Audience, Import | Three numbered steps, then counts |
 | P3271 | Email settings, Mailboxes | The mailboxes first; each row's menu opens a dialog |
 | P3272 | Deliverability | Four tabs: health, domains, services, log |
+| P3324 | Campaigns, a list, Add contacts | From your contacts first; Check first names who |

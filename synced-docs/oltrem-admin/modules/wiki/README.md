@@ -37,25 +37,14 @@ a page of the portal.
 
 ## Pages and routes
 
-| Path | Shows |
-|---|---|
-| `/wiki` | Chips All pages, Due for review, Archived; **New page** in a dialog (place; start from Blank, How-to, Policy, Checklist or Meeting notes); a search of titles and text; the pages as a tree, or a table for a search or a view. Empty: ready pages by business kind or `.txt`/`.md` files (`/add`), or for a reader who writes and a way to ask, made a task (`/ask`) |
-| `/wiki/:id` | Its path; the text; Read by, Owner, Review, Changed; the pages inside; **Edit**, **Still right** when due; New page inside; under More, Versions, Move, Review schedule, Archive (confirmed); an archived page's warning band with Restore it |
-| `/wiki/:id/edit` | Title and text, with the version read; a refused save keeps the words |
-| `/wiki/:id/history` | The versions, newest first; one read in full, and **Bring this version back** |
+`/wiki` shows the tree, or a table for a search, **Due for review** or **Archived**. Empty, it offers
+ready pages by business kind or `.txt`/`.md` files (`/add`), and a reader a way to ask for a page,
+made a task (`/ask`). A page opens to its text, versions and review; a refused save keeps the words.
 
-| Route | Needs | What it does |
-|---|---|---|
-| `GET /pages` (`view` all, review or archived; `q`) | `wiki.read` | `scanned` (1,000) newest first at the places the person may read, or `found` (100) for a search; the due count, and `more` |
-| `POST /pages` | `wiki.edit` at the place | Writes one, as version 1 |
-| `GET /pages/:id` | `wiki.read` at its place | One, with path (`depth` 20), children and its `[[links]]` |
-| `PATCH /pages/:id` | `wiki.edit` at its place | Saves over the version read |
-| `POST /pages/:id/move` | `wiki.edit` at both | Inside a page at the same place, never its own; or the top |
-| `POST /pages/:id/schedule` | `wiki.edit` at its place | Review days; `own` makes the person the owner |
-| `POST /pages/:id/reviewed` | `wiki.edit` at its place | Still right: the next day counts from now |
-| `POST /pages/:id/archive` | `wiki.edit` at its place | `archived` true or false |
-| `GET /pages/:id/versions`, `/versions/:version` | `wiki.read` at its place | The history (`versions` 100), one version |
-| `POST /pages/:id/versions/:version/restore` | `wiki.edit` at its place | That version back as the newest |
+Routes are under `/api/wiki` (`src/module.ts` says what each does and needs): reading needs
+`wiki.read`, every write `wiki.edit` at the page's place, a move at both. A list reads `scanned`
+(1,000) newest first, or `found` (100) for a search. A page goes inside one at the same place, never
+inside itself.
 
 Module parts: Needs you (the person's own pages past their day; one press says it is still right)
 and search (titles and text where readable). Audited, refusals too: `wiki.create`, `.save`,
@@ -70,8 +59,3 @@ No errors of its own: bad input is `KIT-E-0422`, a stale save `KIT-E-0409`, no c
 
 Not built: pictures and files inside a page (a link to Files does it); a page open to people
 outside the company; a page read by the AI assistant as knowledge.
-
-## Tests
-
-`test/wiki.test.ts`: the text reader, the manifest, places, versions, moves, reviews, archive and
-search. `test/first-day.test.ts`: the empty wiki, for a writer and a reader.

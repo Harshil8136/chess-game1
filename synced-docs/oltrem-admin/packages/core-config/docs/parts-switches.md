@@ -2,7 +2,7 @@
 title: "@oltrem/core-config: the parts switches, storage, tests"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-22
 sources: [packages/core-config/src/parts.ts, module.ts, migrations]
 ---
 
@@ -30,8 +30,9 @@ sign-in to read or save) changes it.
 **Optional extras.** A part may list `features` the portal works without, each with the jobs and
 checks it stops, kept in the same list by its id (no new setting; nothing they wrote is deleted;
 `featuresOff` gives what they stop). Those marked `startsOff` are off on a new portal
-(`EXTRAS_OFF_AT_FIRST` is the setting's default); a saved list keeps what it saved, so an extra that
-should start off everywhere also needs a migration adding it to saved lists.
+(`EXTRAS_OFF_AT_FIRST` is the setting's default). An add-on or extra made after a list was saved is
+off there too: a newer id counts as on only when the list says `on-<id>` (`offNow` reads,
+`offToStore` writes).
 
 | Extra | Stops | Starts |
 |---|---|---|
@@ -73,9 +74,6 @@ The files it replaced (0067 to 0125) moved saved lists of modules; a new portal 
 ## Tests
 
 Inside the Workers runtime with the migrations applied: precedence and locks, refusals, the no-I/O
-hot path, stale-then-refresh, KV and D1 failures, read-your-writes (`test/config.test.ts`,
-`layers.test.ts`, `client.test.ts`, `define.test.ts`); the two routes as the pipeline calls them
-(`test/module.test.ts`); the clock across daylight saving, a year end and a leap day
-(`test/clock.test.ts`); the kinds
-against the catalogue, saving a kind with its audit row and Get started step, and the free edit
-refused (`test/parts.test.ts`).
+hot path, KV and D1 failures (`test/config.test.ts`, `layers.test.ts`, `client.test.ts`,
+`define.test.ts`); the routes (`test/module.test.ts`); the clock (`test/clock.test.ts`); the parts,
+the kinds and the saved list (`test/parts.test.ts`).

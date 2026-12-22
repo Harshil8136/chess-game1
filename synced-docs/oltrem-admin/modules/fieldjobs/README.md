@@ -11,7 +11,7 @@ capabilities, on bit plane 47, are read at the job's place. Its error block is `
 | Who | A manager does all; the person given a job does it on site and finishes it |
 | State | planned, doing, done, cancelled: conditional writes, so two presses are one |
 | Time | A day and start on the company's clock, kept in UTC, or none yet. Overlaps are said, never refused |
-| Repeats | Finishing or cancelling a visit plans the next, once, counted from its day; cancelling may stop them |
+| Repeats | Finishing or cancelling a visit plans the next, once, counted from its day (the 31st comes back after a short month); cancelling may stop them |
 | Sign | A name, with a drawing kept as path data. A change of lines or report clears it |
 | Photos | JPEG, PNG or WebP, 10 MB, 30 a job, in the bucket under `fieldjobs/` |
 | Invoice | A finished job with lines and a client email makes one draft; voiding it frees the job |

@@ -101,7 +101,7 @@ With the AI add-on built (feature `tasks`, writer slot) **Break it down** propos
 
 Migrations `0026` (`tasks_items`: place, title, notes, assignee, due day, state, maker, doer, the
 automation run's key) and `0030` (`tasks_comments`: task, writer and their address then, text,
-when) and `0178` (board, steps, repeat), `0208` (Home's done figure by when). Done, a repeating task makes its next one (same fields, steps open, due a period on, month ends clamped), once: its id comes from the task it follows, so two presses, or done, opened again and done, make no second one. Block `29xx`: `KIT-E-2901` cannot be given to that person; bad input is `KIT-E-0422`, no
+when) and `0178` (board, steps, repeat), `0208` (Home's done figure by when). Done, a repeating task makes its next one (same fields, steps open, due a period on; the 31st returns after a short month, `0283`), once: its id comes from the task it follows, so two presses, or done, opened again and done, make no second one. Block `29xx`: `KIT-E-2901` cannot be given to that person; bad input is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
 Not built: files on a task; a task given to a group.

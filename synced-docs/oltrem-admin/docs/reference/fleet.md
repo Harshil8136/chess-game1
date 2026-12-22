@@ -70,8 +70,8 @@ A push builds nothing (step 4's watch path), to save build minutes:
    `Fleet: <worker> did not update`, closed when a run leaves it current.
 
 11. **Reads every portal for Client portals** (`fleet-view.ts`): one read-only query each, five at once,
-   60 s in all: version, release, checks, email, last backup, use of the limits, 30 days. Counts and
-   states only, never a client's data, kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`). The first run switches `github.client_watch` on there; an off stays off.
+   60 s in all: version, release, checks, email, last backup, limits, 30 days, paused jobs, open
+   sign-in alerts and 7 days of the kit's own errors (title and code, never the message). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`). The first run switches `github.client_watch` on there; an off stays off.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 

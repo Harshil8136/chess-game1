@@ -14,7 +14,7 @@ Connect a server makes a one-hour, single-use `curl` line for `/hooks/server/ins
 (a system service) or without (a user service when linger is on, else a loop crontab restarts with
 no tasks; no system services, packages or system logs). The agent
 (POSIX sh) joins at `/hooks/server/join`, then posts `key=value` lines to `/hooks/server/check-in`.
-A server still on an older sh agent gets a new line for the same row (`movable` in `src/release.ts`): name, history and settings stay. Codes and tokens are kept as SHA-256 only. The server row is written on a change of state, result or version, else every 15 minutes with a history point; 20 minutes without a write is Offline. An idle agent is told `every 300` unless a task moves or the Servers page was read in the last 5 minutes. The agent and
+A server offline or on an older sh agent gets a new line for the same row (`rejoins` in `src/release.ts`): name, history and settings stay. Codes and tokens are kept as SHA-256 only. The server row is written on a change of state, result or version, else every 15 minutes with a history point; 20 minutes without a write is Offline. Time online comes from the audit log (`readOnline`), to about 15 minutes. An idle agent is told `every 300` unless a task moves or the Servers page was read in the last 5 minutes. The agent and
 the portal both refuse the ways in, the network, firewalls, tunnels, systemd's own and the agent itself
 (`DENIED` in `src/agent.ts`), the agent under every name systemd knows a unit by.
 

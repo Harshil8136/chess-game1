@@ -30,14 +30,7 @@ const backup = createBackup<Env>({
   secrets: (env) => ({ opsToken: env.KIT_OPS_TOKEN, publicKey: env.BACKUP_PUBLIC_KEY }),
   // Where POST /key keeps the public half it makes; without it the route is not offered.
   keyStore: { put: (env, publicKey) => saveBackupKey(env, publicKey) },
-  // What a run copies when it was not told: the two settings below, read by the client.
-  choice: async (env) => {
-    const config = await settingsFor(env);
-    return [
-      ...(config.get<boolean>('backup.copy_database') ? (['database'] as const) : []),
-      ...(config.get<boolean>('backup.copy_files') ? (['files'] as const) : []),
-    ];
-  },
+  choice: backupChoice, // what a run copies when not told: the template reads the two settings
 });
 
 // The Workflow class hands every instance to the flows of the mounted modules.
@@ -119,7 +112,8 @@ Under `/api/backup`.
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /runs` | `backup.read` | The newest sixty: when, who, outcome, copy and size, parts, step, check, a failure's fix |
-| `GET /runs/:id/copy` | `backup.restore.run` at the company | One night's copy, locked; audited `backup.download` |
+| `GET /runs/:id/copy` | `backup.restore.run` at the company | One night's copy, locked (`?part=ai` or `mail`: that database's); audited `backup.download` |
+| `POST /runs/:id/tested` | `backup.restore.run` at the company | What Test a copy found: `{ copies: [{ part, opened, bytes, tables, rows }] }`, kept as a `drill` run, audited `backup.tested`. Not for an AI assistant |
 | `GET /target` | `backup.run`, the Vendor | This portal's account and database, found with its Cloudflare key |
 | `GET /status` | `backup.read` | `ready` and what is missing, nightly on and its schedule, `choice`, the run now |
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
@@ -127,7 +121,7 @@ Under `/api/backup`.
 | `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
 | `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days, and with `day` and `time` (company clock) `plan`: what it would undo |
 | `POST /restore` | `backup.restore.run`, a fresh sign-in | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
-| `GET /time-travel` | `backup.read` | The bookmark now, for `wrangler d1 time-travel restore` |
+| `GET /time-travel` | `backup.read` | The bookmark now |
 
 Home's card (a module part) says how long ago the newest copy started and how it ended, or a quiet
 Off while the nightly backup is off. `GET /report` (`backup.read`) gives Reports and the monthly
@@ -159,13 +153,14 @@ only says what it would undo: changes, people, those to access. The second, afte
 
 A failure takes back whatever had moved, so it ends whole or not at all. The bookmarks before are
 kept in `oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from
-seven days ago or the portal's last migration, whichever is later: older tables would not fit the
-running portal. Files are not touched. Older than that, or with the database gone, the encrypted
-copy is the way back, by the drill's steps.
+seven days ago, the last migration (older tables would not fit) or email's move into its own
+database (the kept rows would be left there), whichever is later. Files are not touched. Older
+than that, or with the database gone, the encrypted copy is the way back, by the drill's steps.
 
-## The restore drill
+## Testing a copy
 
-Monthly, the vendor runs `oltrem backup drill --key <file>` from a signed-in wrangler: it downloads
-the newest copy, opens it with age and the private key, loads it into a scratch database, finds
-every table and row, deletes the scratch database and opened copy, and records a `drill` row. The
-key never leaves the vendor's machine; the client's database is only read.
+**Test a copy**, on the Backups page, opens the newest copies in the browser with the key file,
+which never leaves it (`/ui/backup-open.js`): every piece is checked, tables and rows are counted.
+
+`oltrem backup drill --key <file>`, from a signed-in wrangler, also loads them into a scratch
+database, finds every table and row there and deletes it. Both record a `drill` row.

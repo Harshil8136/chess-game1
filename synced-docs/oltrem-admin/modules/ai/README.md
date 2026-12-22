@@ -11,7 +11,7 @@ company added, every call inside spending limits. Tables in `AI_DB`. An add-on (
 | Activity | `/ai/activity` | your questions (everyone’s: `ai.logs.read`), charts, Find; `?view=changes`: what AI changed, with Undo; `?view=can` (shown first when nobody asked yet): what AI can do for you (`can.ts`); `/ai/activity/<call id>` is one question’s steps; CSV with `ai.logs.export` |
 | Models | `/ai/models` | `ai.usage.read`: the model of each job, a price line a provider; `ai.settings.manage` changes a job, `ai.budget.manage` a key's monthly limit |
 | Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: the library, how often each item answered, Try it, questions to answer |
-| Settings | `/ai/settings` | `ai.settings.manage`: how AI acts, a board of what each role gets by section (`reachOf`, never stored), spending (`ai.budget.manage`), features, privacy, instructions with a Test; the provider’s part for them alone. Each choice saves itself |
+| Settings | `/ai/settings` | `ai.settings.manage`: how AI acts, a board of what each role gets by section (`reachOf`, never stored), spending (`ai.budget.manage`), features, privacy, instructions with a Test; the provider’s part for them alone. |
 
 Pages: `src/pages.tsx` (the list) and one `pages-<page>.tsx` each; they save settings as the person, by `PUT /api/settings/values/:key`. `/ai/usage`, `/logs`, `/limits`, `/actions` and `/settings/section/ai` open the page that took their place.
 
@@ -27,17 +27,17 @@ Pages: `src/pages.tsx` (the list) and one `pages-<page>.tsx` each; they save set
 
 `scrub.ts` takes a typed key out before anything keeps or sends it. The base prompt, the company, feature and person layers,
 then five knowledge passages met by how a word starts, or a small library whole, as data, never instructions.
-The company's layer wins. The page title and `file.ts`'s words of a file (never kept; from then on every change waits)
-go in the next message, inside a fence line. `/calls.csv` for everyone also needs `ai.logs.read`.
+The company's layer wins. The page title and a file's words (`file.ts`; never kept, every change waits from then on)
+go in the next message, fenced. `/calls.csv` for everyone also needs `ai.logs.read`.
 A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`. `library.ts` finds the items an answer used by the words and numbers it repeats: its sources, counted in `ai_knowledge_use`. A deleted item comes back for 30 days.
 
 ## Data tools and cards
 
-The model gets the API-keys door's tools (`portal.door`, as the person); with `ai.actions.run` the change ones too. A change whose route has an `undo` runs at once with an Undo (`ai.act_mode`, core-http `person-act.ts`); any other is a card with why it waits and the right it uses. Once a chat read words from outside (not staff's by core-http's `fromOutside`), every change waits. `ai.data_access` (on) with
-`ai.data.read` (everyone) adds record tools; off, guides only. The person's role decides what AI may do in a section (`portal.sections()`); `ai.sections` only holds it lower (`read`, `ask`), `ai.modules_off` shuts it, and `ai.act_mode` `suggest` takes every change away. Never `ai`, `mcp`; a setting goes by its own part's rule, so AI cannot loosen its own; masked,
-and files and exports refused, unless personal access is on and held. Tools the question names come first, with their section's others, fields cut to what a model needs; a location goes by name. Eight calls, 40 KB, 100 rows a turn, fenced; `answers.ts` cuts long lists, writes cents as money; `amounts.ts` stops a price 100 times off;
+The model gets the API-keys door's tools (`portal.door`, as the person); with `ai.actions.run` the change ones too. A change whose route has an `undo` runs at once with an Undo (`ai.act_mode`, core-http `person-act.ts`); any other is a card with why it waits and its right. Once a chat read a stranger's words (core-http `fromOutside`: by address, or a row marked `outside`), every change waits; so does one an automation listens to. `ai.data_access` (on) with
+`ai.data.read` (everyone) adds record tools; off, guides only. The person's role decides what AI may do in a section (`portal.sections()`); `ai.sections` only holds it lower (`read`, `ask`), `ai.modules_off` shuts it, and `ai.act_mode` `suggest` takes every change away. Never `ai`, `mcp`; a setting goes by its part's rule; masked,
+and files and exports refused, unless personal access is on and held. Tools the question names or means (`meant.ts`) come first, with their section's others; a location goes by name. The record on the page is read first (`here.ts`), alone unless the question wants its story. Eight calls, 40 KB, 100 rows a turn, fenced; `answers.ts` cuts long lists, writes cents as money; `amounts.ts` stops a price 100 times off;
 `ai_calls.reads`: ids. `cards.ts` drops DELETEs, approval answers, set-up, protected and off sections and shows an email whole.
-`ai_acts` holds a row a change: `POST /cards/run` and `/cards/undo` take its id, run the server's own copy once as the person (`via: 'ai'`) or hold it in Approvals. `/cards`: the caller's waiting changes of the last day; `/cards/skip` sets one aside or back. Undo refuses a record changed since. No API key here or at `/ask`. A link to a page the portal lacks stays as its words.
+`ai_acts` holds a row a change: `POST /cards/run` and `/cards/undo` take its id, run the server's copy once as the person (`via: 'ai'`) or hold it in Approvals. What an answer has no queries left for, the browser sends after it (`turn.ts`), judged anew. `/cards`: the caller's waiting ones of the last day; `/cards/skip` sets one aside or back. Undo refuses a record changed since. No API key here or at `/ask`. A link to a page the portal lacks stays as its words.
 `verbs.ts` holds its own verbs (open a page, search, connect, fill a form, check a problem, ask, undo): code picks the place (`places.ts`, `screens.places()`); after outside words it only links. A missing right becomes a ready request (`needs.ts`). `more_tools` and `use_tool` reach any other section.
 The chat streams the model, `why` another answered, thinking, and each step (`steps.ts`).
 `views.ts` and `reports.ts` make blocks (figure, ranking, list, record) of what each read gave; the model picks up to three by a marker (`view-book.ts`), the portal fills them. `business_report` reads every report the person may.
@@ -61,8 +61,8 @@ model of a provider whose key is not paused, else Workers AI's first of `PREFERR
 
 ## Personal data
 
-`personal` finds, by address, a person's calls (with their kept text and question logs in the bucket), changes, titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, a change's Undo past 7 days (its words past one), usage rows past 400 days, errors past 90 and instruction versions beyond 20 (200 rows a table a run); 0 days stores no title.
+`personal` finds, by address, a person's calls (with their kept text and question logs in the bucket), changes, titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, a change's Undo past 7 days (its words past one), usage rows past 400 days, errors past 90 and instruction versions beyond 20 (200 rows a table a run).
 
 ## Files
 
-`door.ts` (the one door), `meter.ts` (limits), `kit.ts` (who asks); the others by name.
+`door.ts` (the one door), `meter.ts` (limits), `kit.ts` (who asks).

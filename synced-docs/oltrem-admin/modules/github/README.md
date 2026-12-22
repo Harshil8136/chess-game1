@@ -34,8 +34,7 @@ One row per run attempt in `github_runs`: the repository, the commit, the branch
 newest published, the link to the run, and when it was reported. A version the run
 could not learn is kept as unknown, never guessed; the same attempt again replaces its row.
 `npm run deploy` and the fleet write the same row after their health check: the ref is
-`npm run deploy` or `fleet`, the repository and link are empty, the commit is the repository's
-(empty for the fleet), and the registry is not asked.
+`npm run deploy` or `fleet`, with no repository or link.
 
 ## Routes
 
@@ -44,16 +43,16 @@ Under `/api/github`, through the IAM module's sessions and check.
 | Route | Capability | What it does |
 |---|---|---|
 | `GET /status` | `github.read` | What production runs (the newest run that deployed: its kit version, commit and link), the newest run whatever its outcome, the newest published kit version, and whether it is newer |
-| `GET /runs` | `github.read` | The newest thirty runs, with their outcome and link |
-| `GET /home` | `github.read` | The Home card: the kit version production runs, and whether the last deploy went live or a newer kit is out |
-| `GET /clients` | `github.clients.read` | Client portals (`/portals`): every client, the worst first, with why; Vendor only |
+| `GET /runs` | `github.read` | The newest thirty runs |
+| `GET /home` | `github.read` | The Home card: the kit version, and whether the last deploy went live or a newer kit is out |
+| `GET /clients` | `github.clients.read` | Client portals (`/portals`): every client, the worst first, with why, and each error of the kit once with the portals it was in; Vendor only |
 | `GET /release` | `github.read` | `link`, `auto`, `askedAt` |
 | `POST /release` | `github.release.run` | Release now (fleet.md); Vendor only, audited |
 
 ## Health
 
-`github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, since
-production may be behind, with the run's link (fleet: its build log); **warn** when a newer kit is
+`github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, with the
+run's link (fleet: its build log); **warn** when a newer kit is
 published than production runs, and before any run is reported; **ok** otherwise, with the kit
 version and the commit (or how it was put up). A newer kit says how it arrives: the fleet, or
 `pnpm exec oltrem upgrade` and `npm run deploy` in a repository kept out of it.
@@ -63,7 +62,7 @@ version and the commit (or how it was put up). A newer kit says how it arrives: 
 `github.clients` runs while `github.client_watch` is on, which the fleet does in the Vendor's test
 portal: every 15 minutes it asks 20 clients' `/healthz` whether they answer (down after two misses; one
 behind a sign-in page is not judged) and raises each problem once: no answer or email not sending (critical),
-a failed update (warning). An alert closes when its problem ends. Email and updates are as the last fleet run read them. The daily job `github.prune` removes reports older than a year (`RUNS_KEPT_DAYS`), never the newest
+a failed update (warning). An alert closes when its problem ends. Email and updates are as of the last fleet run. The daily job `github.prune` removes reports older than a year (`RUNS_KEPT_DAYS`), never the newest
 of a repository.
 
 ## Not here yet

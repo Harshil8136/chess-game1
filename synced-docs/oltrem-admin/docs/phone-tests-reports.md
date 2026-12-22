@@ -21,3 +21,5 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 | P3317 | Reports: the arrow beside the month | November against October, whole months |
 | P3318 | Reports, Money: press a month's bars | Who paid and what it went on in that month; "You are owed" opens the statement, nothing is sent |
 | P3319 | Reports, Portal use | A square a day for each person; "See every action" opens the full view |
+| P3320 | Goals | A card a goal with its bar, today's mark and what is still needed; figures without a goal below |
+| P3321 | A goal | Month by month beside the target; Edit asks reach or stay under |

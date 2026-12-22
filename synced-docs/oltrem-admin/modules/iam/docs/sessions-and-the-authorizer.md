@@ -71,7 +71,7 @@ hour, and keeps two days; `seenSpans` reads them for Signed in.
 most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved`, and passed to `signInMoved`. `createIam` always
 emails the person (`signInMovedAlert`), and the client template raises an alert
 (`report.sign-in-moved.<person>.<device>.<country>`, `signInMovedReport`): critical for another
-browser, a warning for another country alone; resolved by hand.
+browser, a warning for another country alone; it says so when no email could go.
 
 **Refused sign-ins.** A sign-in turned away writes an `iam.sign-in` row, outcome `refused`, target
 empty, `{reason, country, ip, asn, network, idp}`: `reason` is `no account`, `deactivated`,

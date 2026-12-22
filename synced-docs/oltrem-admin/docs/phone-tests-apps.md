@@ -52,3 +52,5 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3992 | New automation, Describe it (AI on) | A draft with its trigger and steps |
 | P3993 | An automation, Settings | Its own trigger's chips; the rest under More that can start it |
 | P3994 | A step's To or Subject, Insert a value | The record's values by name; the map says "Customer's email" |
+| P3322 | Integrations, Developer, a webhook | What was sent and what it hears; Send a test |
+| P3323 | API keys, Create API key, Access | A line a group with None to Manage |
