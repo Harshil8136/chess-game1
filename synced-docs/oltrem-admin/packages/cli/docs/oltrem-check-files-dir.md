@@ -118,7 +118,7 @@ command against production.
 | `apply waiting migrations` | As `migrations apply`, without a deploy | none |
 | `replace a Worker secret` | Sets one of `secrets.required` from the repository secret of the same name, on standard input; the owner adds that secret first and deletes it after | the name |
 | `step back the code` | `wrangler rollback` to the version given or the one before | a version, or none |
-| `restore the database` | Time Travel to a bookmark or time (RFC 3339 or epoch seconds); prints the bookmark that undoes it | the point |
+| `restore the database` | Time Travel to a bookmark or time (RFC 3339 or epoch seconds); prints the bookmark that undoes it | the point; `MAIL_DB:` or `AI_DB:` first for those |
 
 The last two need the owner's yes and `--confirm` repeating the operation's name. Exit `0` done,
 `1` a problem, `3` refused before it ran.

@@ -146,6 +146,27 @@ From [record](../archive/records/2026-12-21-onboarding.md):
 | P3063 | Add that person an ID document | The ID step is done; "All done" |
 | P3064 | As that person, Onboarding | Your checklist; "Done: " and the document |
 | P3065 | Needs you, with a step still open | One line about onboarding, to this tab |
+From [record](../archive/records/2026-12-21-visual-run-2-home.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3140 | Home | No title band: the date, a big greeting, counts with a coloured number, then tiles |
+| P3141 | Home on a phone | No Today / 7 days chips; one button to change tiles beside the greeting |
+| P3142 | Home | The chart in a card headed like "Sales in the last 7 days" with its sum |
+| P3143 | Home, Needs you and Today | Each row has its part's icon; Today's items say no "hours ago" |
+| P3144 | Home, set up | One card: the meter, the kind of business and Start |
+| P3145 | Settings | People and access first; "Name it" on Needs you; short words under each switch |
+| P3146 | Settings, Features | "Ready sets" with "Yours · N of M on"; search before All, On, Off |
+| P3147 | Billing, Settings, Follow-up emails | Off, 3 days, 3 and 7, 7 and 14; links read "Open ..." |
+| P3148 | Email, Sent with nothing sent | A short box: icon and words on one row, the link under them |
+
+From [record](../archive/records/2026-12-21-settings-tiles-live.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3207 | Settings, Health and safety tile | "N of M checks OK" or "N checks need a look", then the newest backup's age |
+| P3208 | Settings, System tile | The number of jobs (or "Jobs need a look") and how long ago the last release was |
+| P3209 | Settings, Apps and connections tile | "N connected"; a service that refuses its key or does not answer is named, in the attention colour |
 
 ## Passed
 

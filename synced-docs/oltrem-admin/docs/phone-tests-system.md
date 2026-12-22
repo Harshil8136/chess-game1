@@ -15,7 +15,7 @@ Before 19 November, and 25 and 26 November: [the archived list](../archive/phone
 November: [the second](../archive/phone-tests/phone-tests-system-2.md); the Scheduled jobs panes and notes
 of 26 November and 1 December, and the Servers rows of 11 December: [the third](../archive/phone-tests/phone-tests-system-3.md).
 of 26 November and 1 December: [the third](../archive/phone-tests/phone-tests-system-3.md);
-servers and checks owed since 11 December, releases, checks and jobs of 21 December: [the fourth](../archive/phone-tests/phone-tests-system-4.md).
+servers and checks owed since 11 December, releases, checks and jobs of 21 December: [the fourth](../archive/phone-tests/phone-tests-system-4.md); the Status page: [the fifth](../archive/phone-tests/phone-tests-system-5.md).
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
@@ -24,82 +24,10 @@ From [record](../archive/records/2026-12-11-servers-and-claude-sessions.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P1900 | Servers, Connect a server; run the line on a server | One line to copy; Waiting, then Connected with CPU, memory, disk |
-| P1901 | Stop the agent for four minutes | A red Offline since band |
-| P1902 | Choose services; Restart one; try SSH | Queued, then Done; SSH is refused |
-| P1903 | Claude, New session; Stop; Remove | Working or Idle; each asks first |
-| P1904 | Open /servers without access | "Contact your administrator" |
 | P3041 | Connect a server; run the Without sudo line | Connected; chip User service or Restarts by cron; a note says what is missing |
 | P3042 | Connect a server; run the sudo line | Chip System service, no note |
 | P3043 | Remove a connected server; wait five minutes | Its agent is gone from the server |
 | P3044 | Run the uninstall line on a server | The server leaves the list; the Audit log says removed on the server |
-| P2020 | Settings, Company: type EUR, es-MX | The sample invoice changes with each key (beside the form on a computer, below it on a phone) |
-| P2341 | Status, 390 px | A band: state, problem, "n of m checks pass", one Check again; no wrapped words |
-| P2342 | Status | A row a lane: "n checks", 30 bars, dot and word, ⋯ |
-| P2343 | Status, a lane with a problem | Open; each check has Fix, none Check again; ⋯ has both |
-| P2345 | Free plan tab | Four cards; a figure like "109K of 5M rows" on one line |
-| P2346 | Free plan, Today | "resets" in your zone; bars grey, amber or red past a line |
-| P2347 | Free plan | A band: the closest budget and when measured |
-| P2024 | Servers, Alerts | No new "A page failed in a browser" |
-| P2056 | Audit log, 360 px; a bad link | Folded row opens its rows; a tap opens a sheet; Download if allowed; `/audit?module=Nope`: log, no error |
-| P2301 | Scheduled jobs, 390 px | Plain figures; one card by part; a row: title, pace, 24 marks, next run; nothing wraps by word |
-| P2302 | Search, filter, More | The list narrows; Pause all and Resume all ask first, not red |
-| P2303 | Tap a job, or open /jobs/<id> | A sheet at /jobs?job=...; Back closes; Esc closes; no coloured top border |
-| P2304 | In the sheet | Run now, Run soon, Pause, More work without a reload; four insights; last 20 runs |
-| P2361 | Features, 390 px; switch a part off, Undo | One card, "n of m on", no chips; off at once; Undo returns it |
-| P2362 | Two switches in a second; Customers off, Cancel, confirm | One Audit row; dialog lists what stops |
-| P2363 | Search "zzz"; an off part | "No feature matches"; its extras greyed |
-| P2364 | Status fix button | "Open Features" |
-| P2321 | Integrations, Connected | Map with your logo at the hub, cards by job; a card opens the service |
-| P2322 | A refused key | Amber "Sign in again", not green |
-| P2323 | Browse | Search, kinds; elsewhere kinds link; no Stripe |
-| P2324 | Browse, no free mark | Initials on brand colour |
-| P2325 | A connection, 390 px | Name line, full sub line, state row; no one-word lines |
-| P2326 | Band, light and dark | Text readable |
-| P2327 | Overview | Plain figure row, no coloured borders |
-| P2328 | Key tab | Added, who, last four, last check; no open form |
-| P2329 | Replace key | One dialog; key checked on save |
-| P2330 | Remove | Dialog names the key; red "Remove <name>" |
-| P2331 | The one that sends | No Remove; says why |
-| P2332 | Domain, Reports tabs | Only where the service has them |
-| P2333 | Test tab | Result under the form |
-| P2334 | Make it send, Take out | Plain buttons |
-| P2335 | Tabs on a phone | No sideways page scroll |
-| P2336 | Dark mode | Band, tabs readable |
-| P2337 | Browse, Find from domain | Found services under Connected |
-| P2381 | Dark mode | Graphite |
-| P2382 | A client's mark | Initials only |
-| P2383 | PNG mark upload | Colours follow it |
-| P2384 | Palettes tab | 2 across |
-| P2385 | A card's line | Ratios, no wrap |
-| P2386 | A stepped palette | One line says so |
-| P2387 | Allowed, list | Ticked saved |
-| P2388 | Allowed, all | Saved |
-| P2389 | Status colours | Readable |
-| P3017 | Features, Scheduled jobs, Alerts, System status, Browse's filter; Settings at 390 | Amber "Off" and "Overdue" read clearly; info buttons, job and alert tabs and links press easily; "See every setting" sits by its heading |
-
-From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
-
-| # | Open | You should see |
-|---|---|---|
-| P2950 | Status, with a check the timer has not run lately | Grey "Not run lately", "N not run" on its lane; the title and Copy the report count the same |
-
-From [README](../modules/jobs/README.md#the-pages):
-
-| # | Open | You should see |
-|---|---|---|
-| P2951 | Scheduled jobs, a five-minute job with nothing to do | "in 6 h, or when work comes", never a bare "in 6 h" |
-
-From [record](../archive/records/2026-12-21-system-round-25.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P2952 | Status, with no Cloudflare key | One amber band: a title, then three numbered steps side by side, one link each; stacked on a phone |
-| P2953 | Status | A ring that draws in, its number the passes, a pulsing dot in the title; the title, ring and Copy the report agree |
-| P2954 | Status, with a check the timer has not run lately | One violet card "One cause behind most of this", "+N checks", Open Scheduled jobs; none when nothing is stale |
-| P2955 | Status: Every check, the last 30 days | All lanes closed but the worst; press one: it opens smoothly to a line per check, a small button each |
-| P2956 | A lane's ⋯ menu, on a problem | Turn off X is there, not under the check |
-| P2957 | Status on a phone, light and dark | Cells on a second row, no times, legend wraps, nothing cut off; with reduced motion nothing moves |
 
 From [record](../archive/records/2026-12-21-system-round-25.md): Scheduled jobs.
 
@@ -170,3 +98,31 @@ From [record](../archive/records/2026-12-21-look-faults-run1-b.md):
 | P3129 | Phone 360: a role's page | The JSON tab is whole; the figure says Owner only; group headings are plain |
 | P3130 | The same page, light and dark | The level segments and the picked one have clear edges |
 | P3131 | Phone: Appearance | The small preview shows whole lines only, nothing over the Readable badge |
+
+From [record](../archive/records/2026-12-21-look-faults-run2-b.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3170 | Status with a job overdue | The cause card names the job; its lane is first and says Needs a look |
+| P3171 | Status, then Usage | The requests chart is on Usage, not under the checks |
+| P3172 | Alerts, pick a group | One count on the row and on Resolve all; What to do is said; the alerts are folded |
+| P3173 | Alerts, the search field | The filter is an icon inside it |
+| P3174 | Scheduled jobs | The four figures, then the search; Flows is folded at the foot |
+| P3175 | Jobs, the 24 hour tracks | No two lanes share a colour |
+| P3176 | Integrations, Browse | Sending email and Storing files with their tiles; R2 and Workers AI say Built in |
+| P3177 | Browse, Suggested | Up to four, under "From the parts you switched on" |
+| P3178 | Integrations, Settings | The Email domain checks switch is here, not over Connected or Browse |
+| P3179 | Alerts, "Notifications and keeping" | Opens to who is emailed, quiet hours and how long alerts are kept |
+| P3180 | Alerts, open an alert | Each latest time has what was seen on its own line under it; Home's "What kind of business" card sits whole inside the setup card; Browse headings line up with their cards |
+
+From [record](../archive/records/2026-12-21-visual-run-3.md):
+
+| # | Open | You should see |
+|---|---|---|
+| P3200 | Reports | Five tabs at most, the last one More; pressing More shows the other views in a row under the tabs |
+| P3201 | Reports, The days as a table; Time clock, Add a note | A plain button with a small arrow, no black triangle; it opens in place |
+| P3202 | Settings, System, Cloudflare plan | Workers and Workers Paid (never "Free"), each with Cloudflare's mark |
+| P3203 | Lists | The word Lists once, in the title; one figure, Records |
+| P3204 | Stock, with at least one item | Items, Low and Out of stock as three coloured figures |
+| P3205 | Users | Under the table a key to the coloured marks; dates in words; Roles says "to give" |
+| P3206 | Home, Needs you | Open looks the same on every row; a folded alert reads "Critical, and 3 more like it" |

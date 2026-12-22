@@ -151,3 +151,7 @@ The later records of 25 November, and those since (from 10 December):
 | [Look faults, run 1 B](2026-12-21-look-faults-run1-b.md) | Files, Integrations, Home, role page, Appearance; P3120-P3131 |
 | [Time clock billing](2026-12-21-timeclock-invoice.md) | Bill hours to a draft; P2630-P2633 |
 | [Onboarding checklist](2026-12-21-onboarding.md) | Staff documents, new-hire steps; P3060-P3065 |
+| [Home and Settings, run 2](2026-12-21-visual-run-2-home.md) | Home, Settings hub, Billing, Features to the designs; short empty state; P3140-P3148 |
+| [Look faults, run 2 B](2026-12-21-look-faults-run2-b.md) | Status, Alerts, Scheduled jobs, Browse, Integrations Settings; P3170-P3179 |
+| [Look faults, run 3](2026-12-21-visual-run-3.md) | Reports, plan names, folds, Stock, Users, Home; P3200-P3206 |
+| [Settings tiles, live](2026-12-21-settings-tiles-live.md) | Apps, Health and System tiles say real state; P3207-P3209 |

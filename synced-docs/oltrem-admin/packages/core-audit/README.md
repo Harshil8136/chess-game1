@@ -107,7 +107,7 @@ Home's card: the last day's rows and the seal (none while `sealing` is false).
 | Job | Pace | What it does |
 |---|---|---|
 | `audit.count` | 15 minutes, idle 3 hours | Adds new rows (200 a run, after the seq in `oltrem_meta`; the page says how far in `countedTo`) to `oltrem_audit_day` by UTC day and `classOf` class; always on |
-| `audit.seal` | Hourly, idle daily | Closes each finished UTC day after the last seal, at most `SEAL_DAYS_A_RUN` (7) a run (a backfill takes a few): the previous seal's hash and each row's, in order (`chainHash`); an empty day too. Into `oltrem_audit_seals` (migration `0016`) and `logs/audit/<day>.json` |
+| `audit.seal` | Hourly, idle daily | Closes each finished UTC day after the last seal, at most `SEAL_DAYS_A_RUN` (7) a run (a backfill takes a few): the previous seal's hash and each row's, in order (`chainHash`); an empty day too. A day ends at the last row written before midnight, by `seq`, as the recheck reads. Into `oltrem_audit_seals` (migration `0016`) and `logs/audit/<day>.json` |
 | `audit.recheck` | 15 minutes, idle 6 hours | Rechecks the newest `RECHECK_SEALS` (7) not checked since midnight; a changed, removed or added row or a differing copy marks it broken. At most `RECHECK_ROWS` (200) rows a run; a larger seal is checked whole by the database, then in parts from `logs/audit/recheck.json` |
 | `audit.archive` | Hourly, idle daily | Keeps `KEEP_DAYS` (90) in D1: older rows go, `ARCHIVE_ROWS` (1,000) a run and one UTC day at a time, to `logs/audit/rows/<day>/<first seq>.json` (`ARCHIVE_PREFIX`) before removal; its folds and day counts go too |
 

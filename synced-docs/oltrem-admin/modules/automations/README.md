@@ -84,17 +84,17 @@ one on wakes it. Past `perHour` (60) a run is skipped. Each run is a row of `aut
 | `/automations` | Views Cards, Table, Board; Show, Find; state, step map, trigger, last run, **Copy**, **Export**, **Import**, **New**, **Needs attention (n)** |
 | `/automations/new` | 16 templates, at least three for each kind of work (`src/templates.ts`), **Mine** to copy, **Describe it** (soon), **Start blank** |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off: **Try again**, **Open** or **Switch on** |
-| `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, 50 runs |
+| `/automations/:id` | State, trigger, what is missing; **Run now**, on or off, **Delete**, **Webhook URL**, the form, **Who may change it**, 50 runs |
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | Actions; automations; one with its runs; `timeZone` |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
 | `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
-| `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it; a copy |
+| `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it (if `editors` names people: them or a manager); a copy |
 | `POST /automations/:id/test` | test.run | A practice run |
 | `.../publish`, `.../restore/:version` | manage | Publish; restore |
-| `POST /automations` (`name`, `trigger`, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id`, `DELETE /automations/:id`, `POST /automations/:id/address` | `automations.manage` | Make, change, delete, a new webhook URL |
+| `POST /automations` (`name`, `trigger`, `events`, `schedule` or `verify`, `condition`, `action`, `input`, `on`), `PATCH /automations/:id` (and `editors`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
 | `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run` | Run now; a failed run again under its own key (steps that worked are not redone), or a call again |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 

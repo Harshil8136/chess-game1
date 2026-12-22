@@ -17,6 +17,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 
 | # | Open | You should see |
 |---|---|---|
+| P3045 | Deals board; Cases list, wait a minute | Stage totals whole; amount, then close day; clocks count down |
 | P3041 | Clients, Contacts; Deals list; Cases on a phone | Tabs start "Overview"; names clear of Stage; titles on two lines |
 | P3040 | Deals board, drag a card | Card lifts, lanes tint, a slot opens; a miss flies back |
 | P2741 | Service, Cases | Figures, counted chips, priority edge, clock rings, amber "No one" |
@@ -50,3 +51,7 @@ From records ([views](../archive/records/2026-12-05-crm-views-board.md), [record
 | P2520 | A project, computer then phone | Small ring beside the facts (one line each on a phone), 8-week plan, tasks by when due |
 | P2521 | A done project; a case with long names | Ring full, "Done" in the head; names on one line, no band |
 | P2780 | A company you made, phone then computer | Your face under About; tap (or hover) fans the faces out and names who follows |
+| P3140 | A case, AI and Mail on: Draft with AI | The reply box fills; "Nothing was sent"; you send it |
+| P3141 | A case with a file attached | The file is a chip in the conversation; tap opens it |
+| P3142 | A project with tasks given to people | Each task ends in its owner's initials |
+| P3132 | Invoice part 1 of a quote with an exempt line | A "tax exempt" line; that part again refused |

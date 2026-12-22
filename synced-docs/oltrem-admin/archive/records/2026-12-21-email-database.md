@@ -33,9 +33,17 @@ for a few minutes (incoming mail is retried by the sender). After 90 s it emptie
 tables, copies each in steps, checks the rows and switches to `own`; a copy that does not check
 out goes back to `moving` and runs again the next night. The search index cannot be copied (D1
 refuses writes to FTS tables' own tables), so Mail's `rebuildSearch` remakes it after the switch.
-The main database keeps its rows until phase 5.
-**Left.** The deploy marking existing portals `moving` (after the test portal), restores of AI_DB
-and MAIL_DB, phase 4 archive shards, phase 5 drops the old copies.
+A table a trigger fills (`email_daily`) copies last and is replaced, so it ends as main has it. Each state change is compare-and-set and MAIL_DB is emptied only while paused, so a late run never puts a moved portal back.
+The main database keeps its rows until phase 5. **Restores:** the drill also loads the run's
+AI_DB and MAIL_DB copies; `restore the database` takes `AI_DB:` or `MAIL_DB:` before its point.
+**Archives (phase 4):** no extra D1 shards. The portal's room guard (`health.archive`) already
+moves old rows to the bucket from 70% of a database; Status's size meter is now the fullest of DB,
+AI_DB and MAIL_DB, so email nearing it shows first. No email table declares `archive` yet: that,
+and the guard reading MAIL_DB, are built when a MAIL_DB passes 200 MB (the largest whole database, email included, is 15 MB).
+**Left.** The deploy marking existing portals `moving` (after the test portal), phase 5 drops the
+old copies; a mailbox too big to copy inside the pause would retry
+nightly (none is near it).
 **Checked.** Tests: mail-store (switch, companies, late company, failure), mail-move (dry run,
-pages, check, the whole move, write pause), CLI sync and new-portal mark, backup setup and copy; not
+pages, check, the whole move, daily figures, write pause), drill and restore of the extra
+databases, CLI sync and new-portal mark, backup setup and copy; not
 checked: a live move.

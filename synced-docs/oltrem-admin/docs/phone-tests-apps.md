@@ -60,10 +60,12 @@ From [record](../archive/records/2026-12-21-ai-redesign.md):
 | P2778 | AI, Settings | Limits in one small table, a switch for each section, one Save settings |
 | P2779 | AI, Activity, Last 7 days, then a person | Only their calls that week; Show older calls pages back |
 | P2781 | AI tabs on a phone | Chat, Activity, Models, Knowledge, Settings all fit, words only |
-| P2782 | Ask AI: "Email bob@example.com that his quote is ready" | It looks up your sender, then a Send card with the address filled in |
+| P2782 | Ask AI: "Email bob@example.com that his quote is ready" | It looks up your sender, then a filled-in Send card |
 | P2783 | Ask AI on a phone | The suggestions are one sideways row |
-| P2784 | Ask AI on a phone, tap the box | The page does not zoom in; text as big as the page's |
-| P2785 | Service (cases), Ask AI | The suggestions ask about cases, not deals |
+| P2784 | Ask AI on a phone, tap the box | The page does not zoom in |
+| P2785 | Service (cases), Ask AI | Suggestions about cases, not deals |
+| P2786 | Ask AI: "Bob's latest quote?", then "Email it to him" | It knows who |
+| P2787 | On a computer, open Ask AI | A small button; the panel has a line and a faint tint |
 
 ### AI phase 2, 21 December
 
@@ -129,4 +131,5 @@ From [record](../archive/records/2026-12-20-automations-flows-c.md):
 | P3047 | The builder of a short automation | The map is as tall as its steps, not the whole screen |
 | P3048 | Automations, Cards | Each card: name, state and trigger on one line, last run beside Copy and Export |
 | P3049 | New automation, each kind of work | At least three templates each; a template's card says its trigger in words |
+| P3050 | Settings, Who may change it: tick one person, Save | Saved; others who may edit see it view only |
 

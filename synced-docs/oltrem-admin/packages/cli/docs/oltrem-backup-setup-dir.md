@@ -44,7 +44,8 @@ newest copy restores, without touching the client's database.
    **check** every table has exactly its rows.
 6. **Clean up** whatever happened: the scratch database and the opened copy; one that cannot be
    deleted is named with its command.
-7. **Record** a `drill` row in `backup_runs`, read by the backup page and the `backup.drill` check.
+7. **The run's AI and email copies** (keys in `verified`), each in its own scratch.
+8. **Record** a `drill` row in `backup_runs`, read by the backup page and the `backup.drill` check.
 
 Exit `0` passed and recorded, `1` failed or not cleaned up or recorded, `3` no key, no `age`, not
 one D1 and one R2.
