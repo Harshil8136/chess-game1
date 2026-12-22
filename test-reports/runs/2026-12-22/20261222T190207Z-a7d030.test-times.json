@@ -1,0 +1,112 @@
+{
+  "run": "20261222T190207Z-a7d030",
+  "startedAt": "2026-12-22T19:02:17.474Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "ddd0c4b2afbfd6e2f87776f659c6d28160a84410",
+      "ledger": {
+        "rounds": 6,
+        "suiteSeconds": 1819,
+        "wasSuiteSeconds": 1194,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 42628,
+            "was": 34458
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 41985,
+            "was": 35077
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 38904
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 30456,
+            "was": 26308
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 28953,
+            "was": 23569
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 27246,
+            "was": 23493
+          },
+          {
+            "file": "packages/screens/test/motion.test.ts",
+            "ms": 23234
+          },
+          {
+            "file": "packages/screens/test/ai-way.test.ts",
+            "ms": 20260
+          },
+          {
+            "file": "packages/screens/test/ai-show.test.ts",
+            "ms": 13916
+          },
+          {
+            "file": "packages/cli/test/fleet-view.test.ts",
+            "ms": 12669
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 20485,
+            "was": 16689
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 14552,
+            "was": 11812
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 14284,
+            "was": 11690
+          },
+          {
+            "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
+            "ms": 11615
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 10430,
+            "was": 8642
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
+            "ms": 7368,
+            "was": 5939
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 7223,
+            "was": 5904
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 7187,
+            "was": 5880
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
+            "ms": 7124
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 7010,
+            "was": 5877
+          }
+        ]
+      }
+    }
+  ]
+}
