@@ -53,7 +53,7 @@ Calls on a client's key go by the binding's `gateway().run` (a plain fetch gets 
 `ai.limits.keys[<key id>]`: a key's own monthly limit (0 pauses it); without one, the portal's.
 Auto (`src/auto.ts`): an empty slot takes the newest fast (quick, writer) or strong (thinker)
 model of a provider whose key is not paused, else Workers AI's first of `PREFERRED_CHAT` (Gemma 4 26B).
-`/ai/activity/<id>` (`GET /calls/:id/story`, any call of the question): each step, the rights checked, changes, the chat; words only for who asked or `ai.logs.export`. Activity counts a question once (`ai_calls.q`; `ask`: its first 120 characters, if text is kept) and reads `ai_acts` for what came of it. Filters: `?days` (7, 14, 30), `?who`, `?outcome`, `?find`, `?before` (the answer's `next`).
+`/ai/activity/<id>`, any call: its whole chat (`GET /calls/:id/chat`), each question's steps and rights read when unfolded (`/calls/:id/story`); words only for who asked or `ai.logs.export`. Activity lists chats and counts a question once (`ai_calls.q`; `ask`: its first 120 characters, if text is kept) and reads `ai_acts` for what came of it. Filters: `?days` (7, 14, 30), `?who`, `?outcome`, `?find`, `?before` (the answer's `next`).
 
 ## Limits
 

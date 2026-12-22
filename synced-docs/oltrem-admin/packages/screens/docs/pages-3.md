@@ -25,9 +25,9 @@ sources: [packages/screens/src/access.tsx, pages.tsx, backups.tsx, checkup.tsx, 
 | `/providers/:id` | State, key (never shown), last check, last failure, actions, Ready to send, the provider's steps folded; the test and fields to paste again; a new key (`POST /providers/:id/key`) is probed at once | `/api/providers/instances/:id`, `/probe` |
 | `/email?state=` | Delivery log: 14-day figures, latest messages (whom, subject, outcome; Retrying with "Last try: …"), state chips with counts, a 14-day chart with its table; **Campaigns today** for campaign readers; **Provider allowance** per provider beside the portal's own counts | `/api/email/messages`, `stats`, `usage`, `/api/campaigns/room`, `/api/campaigns/campaigns?status=sending` |
 | `/backup` | The nights as bars, the picked one's steps, Bring back; Tonight's switches; where copies go; whether one opens; Your databases' own backups (`backups.tsx`, `backup-nights.tsx`, sheet `bu`) | `/api/backup/status`, `runs`, `/api/data/backups` |
-| `/github` | Kit version, a newer release, deploys from GitHub, a computer and the fleet | `/api/github/status`, `runs` |
+| `/github` | What runs, each release and its notes | `/api/github/status`, `runs` |
 | `/health` | A band in the worst state's colour; one row per check, worst first, problems open (what to do, fix page, Check again, Turn off); a check unseen 30 minutes warns; budgets; a narrow Cloudflare key's steps | `/api/health/checks`, `budgets` |
-| `/health/checkup` | Checkup, for Integrations readers: counts, Check every connection now, failing ones first (last words, a retiring API's day, what fixed itself) | `/api/providers/checkup` |
+| `/health/checkup` | Connections, for Integrations readers: failing ones as cards with their key field, the others by answer time | `/api/providers/checkup` |
 
 **The access map** (round 26, `src/access-map.tsx`; its rules are the lazy sheet `/ui/am.css`). A
 person's Overview (`PersonAccessMap`, from the access check) and a role's Permissions (`RoleMap`,

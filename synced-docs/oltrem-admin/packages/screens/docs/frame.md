@@ -28,9 +28,12 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   page's `[data-peek-body]` in `[data-peek-slot]`, its `[data-peek-title]` in `[data-peek-name]`,
   and points `[data-peek-full]` (Open as a page) at it. Links under the same path and forms stay
   in the panel; any other link closes it; after a change the list's live block is fetched again.
-  The panel is `ui-drawer ui-peek` (42 rem, full screen on a phone). The open row is marked
-  (`data-peeked`); `data-peek-step` buttons and the keys K and J step through the list. Without
-  the script every link opens the record's page. Used by Scheduled jobs.
+  The panel (core-ui `PeekPanel`, `ui-on-top`) lies on top of the page, never dimmed or narrowed;
+  another row changes it in place. One marker glides to the open row (`data-peeked`); the arrow
+  keys, K and J step. `scope="/audit"` takes `/audit?entry=7`, named in the address while open;
+  `--h` in the body's `style` colours the top line. Its requests carry `x-oltrem-peek: 1`, so a
+  page may answer with a small body of its own (the CRM's `peek.tsx`); `data-peek-out` leaves.
+  Without the script links open pages.
 - **Drag to move** (frame script): an element `data-drag="<form id>"` dropped on a
   `[data-drop="<value>"]` puts that value in the form's `[data-drop-into]` input and sends it.
   Without a mouse or the script, the page's own buttons do the same. Used by the CRM's deal board.

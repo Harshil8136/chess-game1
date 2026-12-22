@@ -62,4 +62,5 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3327 | A server: Review and accept | Parts ticked as read; sign at the foot |
 | P3328 | The bell | Rises from the foot; Today, Yesterday |
 | P3329 | An invoice owed: Record payment | The amount big; + Note opens a box |
+| P3330 | Clients, Contacts: press a name, then another | The panel rises, no dimming; it changes in place; its grip makes it tall |
 | P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

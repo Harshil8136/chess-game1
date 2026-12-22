@@ -36,7 +36,7 @@ invoices they made or prepared; another's is not found (indexes `0158`). The cus
 ## An invoice
 
 Limits are `LIMITS` in `src/invoices.ts`. The paper and PDF are the standard paper of Business details (`/quotes/business`), fed by the `business` and `billTo` options; its default terms set a new invoice's due date.
-Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes invoices company-wide; `GET /business/own` is 404 with Quotes on.
+Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes invoices company-wide; `GET /business/own` is 404 with Quotes on. The texts are the Papers page's (`texts`, `0291`), here at `/invoices/papers`.
 
 | Part | What it is |
 |---|---|

@@ -42,9 +42,9 @@ password fields, never put back into a page.
 | Save one setting (a list one item a line); reset to default; one value for settings sharing a name (`/settings/same/:name`, stopping at the first refusal) | `PUT /api/settings/values/:key` | `?done=setting-saved`, `setting-reset`, `settings-same` |
 | Switch beside the work (`/do/switch`, the Vendor and Owners): extras atop a part's first page (`data-autosave`), Turn off beside a Status warning, Hide on Get started; only the Features page's own parts and extras | `GET`, `PUT /api/settings/parts` for those ids | Back with `?done=switched` or `switched-on` |
 | Back up now (`/do/backup/run`), a switch of Tonight (`/do/backup/copies`) | `POST /api/backup/runs { parts }`; `PUT` settings | `/backup?done=…` |
-| Check every connection now (`/do/checkup/run`): the six checked longest ago, three at a time, each through its own part's check | `GET /api/providers/checkup`, then each part's probe or check route | `/health/checkup?done=checkup-done`, `checkup-more`, `checkup-none` |
+| Check all (`/do/checkup/run`), six a press from `at`; one (`only`); Save and check (`/do/checkup/key/:id`) | Each part's own check and credential routes | `/health/checkup?done=` |
 | A Get started step (`/do/get-started`) | The module's steps read again, then only that step's `action.path` (POST) | `/?done=step-started` |
-| Look up a domain | `POST /api/providers/detect` | What was found |
+| Look up a domain | `POST /api/providers/detect` | The finding |
 | Connect a provider: name and fields; the key checked at once; a working email key sends when none does, its addresses read and reports registered | `POST /api/providers/instances`, `.../probe`; email: `.../activate`, `POST /api/email/domains/discover`, `/api/email/instances/:id/reports` | Write with `?done=connected`; `connected-refused`; other kinds `checked` |
 | Check again (`/providers/ready`); check the key; send a test | `POST /api/email/ready/check`; `.../probe`; `POST /api/email/canary` | `?done=rechecked`, `checked`, `tested` |
 | Make it send (held mail released, `POST /api/email/release`), take out of use, remove; paste the key again | `.../activate`, `.../disable`, `DELETE`; `.../credential` | `?done=sends`, `taken-out`, `removed`, `key-saved` |

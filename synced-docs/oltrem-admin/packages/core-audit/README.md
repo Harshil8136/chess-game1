@@ -64,7 +64,7 @@ for an unknown address; refused ones 1,000 a day, then one an hour, no GET; the 
 ## Reading and checking
 
 `list({ actor, action, target, module, outcome, kind, q, count, since, until, before, limit })` pages
-newest first (`kind`: `people`, `vendor`, `automatic`, `portal`, `outside`, `keys`, `ai`; `q` anywhere, `%` and `_` literal; `count` adds counts
+newest first (`kind`: `people`, `vendor`, `automatic`, `portal`, `outside`, `keys`, `ai`; `q` anywhere, literal; `count` adds counts
 across every page) with a `before` cursor. `range(since, until, limit)` gives a range oldest first.
 `verify({ from, to })` names the rows whose hash no longer matches: it covers all but the sequence, `kind` and `fold`; details are canonical JSON. `changesAfter(db, { after, modules })`: changes after a seq (AI `what_changed`), at most `FEED.scan` rows. Key and AI reads are counted per minute (`oltrem_audit_reads`); refusals stay rows.
 `actionPatterns(raw, most)` checks what a webhook or an automation listens for (`*`,
@@ -89,7 +89,7 @@ const audit = createAuditModule<Env>({
 |---|---|---|
 | `GET /entries` | `audit.read` at the company | Each reading is a row. 50 newest first, narrowed by `outcome`, `module`, `actor`, `target` (indexed), `action`, `since`, `until`, `kind`, `ip`, `asn`, `key`, `session`, `signal` (`downloads`, `flagged`, `probes`, `sensitive`, `signins`: `SIGN_IN_ACTIONS`), `q` (100 characters); `count=1` adds `counts`, `signals`, `days` (by `offset`, over `countSince`) and `reads`; `before` pages; `errors`, `byStatus` name codes. `group=1` (unfiltered) folds repeats: `items` mix rows and `{type:'group', key, day, n, cadence, spark, sample}`, with `counts`, `days` per class from `oltrem_audit_day` and `countedTo`; `range` 24h to 90d (7d); `fold=<key>&day=` lists a line's rows. A page: 2 queries, about 45 rows |
 | `GET /map?since=&until=&step=` | `audit.read` at the company | Counts by actor, class and `step` minutes: 8 `lanes`, then `more`; folds by their hour |
-| `GET /entry?seq=` | `audit.read` at the company | One row, the same sign-in's around it, the browser's days |
+| `GET /entry?seq=` | `audit.read` at the company | One row, the sign-in's around it, `browser`'s days, `day` (their entries a minute), `record`'s others, `proof` |
 | `GET /mine`, `/section?module=`, each `/entry` | `audit.self` | The same: one's own rows; a managed section's |
 | `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes since `at` (`SINCE_DAYS` 7 back at most), by action, the first `SINCE_KINDS` (6) with counts and the total; one grouped read; extra `audit.since`, off at first |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |

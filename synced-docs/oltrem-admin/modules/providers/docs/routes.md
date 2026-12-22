@@ -28,7 +28,7 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `POST /instances/:id/activate`, `/disable` | manage | This one sends (the old active one becomes the first failover); out of the order |
 | `POST /definitions/:id/test` | manage | Fields not yet kept, tried with the provider (round 23: test before keeping): the probe's answer and what it listed; nothing stored, never a key |
 | `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long, its words and the last 24 results kept, audited `providers.probe` |
-| `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`; never a key. `probe=1` reads nothing |
+| `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`, `noKey`; a failing one's `mend` fields; never a key. `probe=1` reads nothing |
 | `POST /detect` | manage | A domain's public DNS read for providers it uses; each new one a `suggested` instance with its evidence, audited `providers.detect` |
 | `DELETE /instances/:id` | manage | Removes it and its credential; the active one is refused (`KIT-E-1405`) |
 | `POST /keys/rewrap` | manage | After the KEK changed: every tenant's data key wrapped again |

@@ -35,7 +35,7 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Dialog`, `DialogButton`, `DialogClose`, `ConfirmDialog`, `DialogSection` | `<dialog closedby="any">` with `command` attributes | One plain card in the middle of the screen at every size (30 rem, 36 with `FieldGrid`, `wide` 46) that grows from its button; `about` shows the face or logo it is about, a lone `icon` is not drawn; only the body scrolls. Never nested. Confirm (`about`, `until` a day) focuses Cancel, may demand a typed word; `filled`: one for many rows, each opener's `data-fill-row` fills it. With `form`: a discard question after an edit; Ctrl/Cmd+Enter submits |
 | `CodeChip` | `<button class="kit-code" data-code data-ctx>` | An error code that opens the one error popup; `Notice` takes `code` |
 | `Popover` | The popover API | Dismissed by a tap outside; centred without the script |
-| `PeekHead` | A record panel's `<header>` | One bar: section, "2 of 6", icon tools; the name large under it |
+| `PeekPanel` | The panel a record opens in, on top of its list | Arrows, Open, Close; mark and name; `wide` 440 px |
 | `Tabs`, `Pagination` | `<nav>` of links | Tabs in a grey track (`ui-tabs`), the marked one raised, never bold, with `icon` and `count`; arrow keys; `rel="prev"`/`"next"`, ends disabled |
 | `Table` | `<table>` from 640 px, cards under it | A card: one title, three data points, one status; numbers right in tabular figures; the empty state one line (`ui-table-empty`); with `select`, a 44 px tick per row for a `BulkBar`; with `opens`, the whole row or card opens its title link and ends in a chevron |
 | `BulkBar` | A `<form>` to the screens' `/do/bulk` | Counts the ticks and waits for one; a destructive action asks and is red; posts without the script |

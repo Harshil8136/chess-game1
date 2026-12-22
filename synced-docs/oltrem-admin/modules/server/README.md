@@ -11,8 +11,9 @@ Capabilities, all Vendor floor (granted per person, never by a role): `server.re
 `server.inspect`, `server.logs`, `server.power` (Terminal, Files, end a process, restart; fresh sign-in).
 
 Connect a server makes a one-hour, single-use `curl` line for `/hooks/server/install.sh`, with sudo
-(a system service) or without (a user service when linger is on, else a loop crontab restarts with
-no tasks; no system services, packages or system logs). The agent
+(a system service; the Terminal and Files as root, or `--limited` without them) or without (a user service when linger is on, else a loop crontab restarts with
+no tasks; no system services, packages or system logs). `src/connect-ways.tsx` gives the same line as
+a script for a cloud's start-up box or its Run command, with `--accept-terms`. The agent
 (POSIX sh) joins at `/hooks/server/join`, then posts `key=value` lines to `/hooks/server/check-in`.
 A server offline or on an older sh agent gets a new line for the same row (`rejoins` in `src/release.ts`): name, history and settings stay. Codes and tokens are kept as SHA-256 only. The server row is written on a change of state, result or version, else every 15 minutes with a history point; 20 minutes without a write is Offline. Time online comes from the audit log (`readOnline`), to about 15 minutes. An idle agent is told `every 300` unless a task moves or the Servers page was read in the last 5 minutes. The agent and
 the portal both refuse the ways in, the network, firewalls, tunnels, systemd's own and the agent itself
@@ -41,11 +42,16 @@ limit is switched on, alerted without names; keys that can no longer be read are
 Agent 2.4: `disk.folders` answers the largest folders and files, for `server.operate` alone (names in
 people's homes); `src/disk-parts.ts` reads it. `certs.renew` runs certbot, where certbot has any.
 
-Terminal and Files are switched on only at the server, `oltrem-agent power on <user>`; the portal can
-only switch them off. They run as that user. A window closes after 15 idle minutes, after an hour, and
+Terminal and Files: the install line, or `oltrem-agent power on <user>` at the server, writes
+`GRANT='full'`; only then can the portal switch them on (`server.admin`, a person, audited). Without it
+the portal can only switch them off, and `power off` at the server takes the grant away. They run as
+that user (agent 2.5: or as another account the portal names, never above it). A window closes after 15 idle minutes, after an hour, and
 within three minutes of its person's sign-out or lost right. Who opened it, how long, and each file
 read or changed is audited; what is typed or shown never is. A program detached in the Terminal
 (`nohup`, `setsid`) goes on, as over SSH.
+
+Place (agent 2.5): the cloud, region, zone and machine type, read from the machine's own files and its
+cloud's metadata address; with none, whose network the link comes from (`src/place.ts`).
 
 Pages `/servers`, `/servers/connect`, `/servers/terms`, `/servers/:id` (`?tab=`, `?app=`,
 `/terminal`, `/files`), `/claude`; jobs `server.expire`, `server.watch` and `server.prune`; tables

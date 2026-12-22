@@ -32,21 +32,22 @@ or one status (`?limits=bars|cards|status`, kept in a cookie).
 
 **Consent and the gate (2026-12-20).** A campaign's people come only from a saved list
 (or a form, below). Only people whose consent record (`email_consent`) allows marketing on the
-send date get it, checked again before each send; the rest are skipped as "no consent for marketing"; a campaign `topic` (1038) also skips who chose other topics. The footer is locked: business name, mailing address
-and a contact from `quotes.business_details` (or Invoices', or `campaigns.business_*`), then the optional
-`campaigns.footer` line, then the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the
+send date get it, checked again before each send (else "no consent for marketing"); a campaign `topic` (1038) also skips who chose other topics. The footer is locked: business name, mailing address
+and a contact from `quotes.business_details` (or Invoices', or `campaigns.business_*`), the optional
+`campaigns.footer` line and the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the
 check Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
 carries the link and a `mailto:` (sender's address, subject "unsubscribe"; Mail acts on DMARC pass).
 
 **Welcome emails (2026-12-22, `welcome.ts`).** `welcome: { form, days }` (`PATCH /campaigns/:id`) on a
 draft without a list: once started it goes to each person who confirms on that sign-up form (`''`:
-any), 0 to 60 days after, until paused or cancelled; the ordinary run does the rest. Who signed up
+any), 0 to 60 days after, until paused or cancelled. Who signed up
 before its start, or came due over a week ago, gets none. No approval is asked.
 
 **Emails on a date (2026-12-22, `dated.ts`).** `onDate: { list, field, days, yearly }` sends to each
 person of a list once, up to 90 days before (negative) or after the date in that field, between 9:00 and
 20:00 company time; `yearly` ignores the year. Dates read year first; others count as `unread`. Its
 start counts the list again and asks for a yes by everyone with a date; past that number, or without
-its list or field, it pauses. Three days late, it is not sent.
+its list or field, it pauses. Three days late, it is not sent. The To line
+(`who-parts.tsx`) offers all three: list, sign-ups, date.
 
-**The list, the builder and the results (2026-12-21).** A slim list; a draft opens in a builder (autosave, Duplicate, A/B subject test); a sent one shows its results. Steps: [a campaign step by step](docs/a-campaign-step-by-step.md).
+**The list, the builder and the results (2026-12-21).** A slim list; a draft opens in a builder (autosave, Duplicate, A/B subject test); a sent one shows its results. Steps: [here](docs/a-campaign-step-by-step.md).

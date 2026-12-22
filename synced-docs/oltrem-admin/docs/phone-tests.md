@@ -88,7 +88,7 @@ Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/ph
 | P3996 | One of them | Its picture, and the days left on a bar |
 | P3997 | Staff documents, Starting | Somebody new; tick a step, the bar moves |
 | P3998 | Staff documents, Ask | Copy the link, send a photo from it, then Check and Keep it |
-| P3999 | Survey | Ask yourself, press a sad face; Call them, then Put it back; press a face to filter. Ask: mark a project done, ask its client; Ask by itself on and off |
+| P3999 | Survey | Ask yourself, press a sad face and a word; Call them, then Put it back; press a face to filter. Ask: mark a project done, ask its client; Ask by itself on and off |
 
 ### Field jobs, Time clock, Bill hours and Onboarding
 
@@ -110,7 +110,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3275 | Any list on a phone | Bell and Ask AI one size, search full width |
 | P3276 | Customers, Quotes, Invoices | Each address on one line |
 | P3278 | Features: switch one off, open Time off, press Search | Search opens and lists pages |
-| P4300 | Backups: a red night, then a switch | Why it stopped; the switch saves at once |
+| P4300 | Backups: a red night; a switch, a logo | Why it stopped; each saves at once |
 | P4301 | Users, Access requests: Give, Undo | Given with an end, then taken back |
 | P4303 | Developer: Webhook, an address, Send a test, Save | The test result, then its card |
 | P4305 | Groups: a face, take out, Undo | Out at once, then back |

@@ -38,12 +38,14 @@ another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined
 | Document | An invoice's fields |
 | Currency | `quotes.currency` (empty: the portal's) at the draft; kept |
 | Last day | Today to `validDays` (365) ahead; after it, Expired |
-| Note | Terms, what is included, how to pay (2,000) |
+| Note | What is included (2,000) |
 | State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |
 
-Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). An answer is one write that checks the quote is still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept (`accepted_name`, `accepted_po`) and printed, and the reference is filled with it only when empty. Each customer open of the page or PDF adds one to `viewed_count` (never staff, nor in the two minutes after sending: mail scanners; `0162`).
+Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). One write checks the quote is still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept and printed, and the reference is filled with it only when empty. Each customer open adds one to `viewed_count` (not staff, nor the two minutes after sending: mail scanners).
 
-Business details: `/quotes/business`, the setting `quotes.business_details` (no table). `GET`/`PUT /business`; `POST /business/sample` draws one from what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, note, footer, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent` (six colours, or `brand`), `paperLogo` (`hide`).
+Business details: `/quotes/business`, the setting `quotes.business_details`. `POST /business/sample` draws what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent`, `paperLogo` (`hide`).
+
+Papers: `/quotes/papers`, the setting `quotes.papers` (core-module `paper-texts.ts`): each paper's name, the texts above and below its lines, in order, and the papers each is on. Until a list is saved it is read from the older terms, note and footer settings. A document keeps its own words in `texts` (`0290`) and, once sent, all it went with.
 
 Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a percent (0.01-100) and one condition (a minimum subtotal, a CRM company, a minimum line quantity). The editor adds the best match as a discount until changed; saved quotes are never held to them; `GET /quotes/:id` gives `matchedRule` (core-module `matchRule`).
 
@@ -57,7 +59,7 @@ Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a per
 | `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft**, or **Send**, which saves and asks on the quote |
 | `/quotes/:id` | Head: client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, the questions to answer; beside it, once accepted, **From quote to paid** (`jobOf`: each step missing says **Make it**), What happened, and what it costs and leaves with `quotes.costs.edit` |
 | `/quotes/:id/change` | The editor, for a draft |
-| `/quotes/settings` | What a new quote starts with: line details, tax, terms, purchase terms, valid days, Follow-up emails, Discount rules |
+| `/quotes/settings` | What a new quote starts with: line details, tax, valid days, Follow-up emails, Discount rules |
 
 The account page lists "Your quotes" with **Accept the quote** and **Decline** while open; once sent and not withdrawn the title opens the printable page, beside **Download PDF**.
 

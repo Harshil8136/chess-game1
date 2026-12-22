@@ -41,6 +41,7 @@ From [README](../modules/github/README.md):
 | # | Open | You should see |
 |---|---|---|
 | P4600 | Status, Deployments; press a square | Live since when; that release, how it ended and what is new in it |
+| P4601 | Status, Connections; Check all | Failing ones first with a key box; every one asked |
 
 From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
 
@@ -78,8 +79,14 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3671 | Client portals, a client, Open its Status | That client's own Status page in a new tab |
 | P3672 | Client portals, Settings, switch off, then on | The page says it is off; back on, the list returns |
 | P3673 | Client portals, the bottom | Errors in the last 7 days, each once with its portals; tap a portal for its Alerts |
-| P3690 | Audit log, tap anywhere on a person's line of the map, then an hour over it | Only that person's entries, at times in that hour; the hour is underlined |
+| P3690 | Audit log, tap anywhere on a person's line of the map, then an hour over it | Only that person's entries in that hour, underlined |
 | P3691 | Audit log, a setting's change, Put back | The old value is back, with an entry of its own |
+| P3692 | Audit log, press an entry; then the arrows at the top, a dot on the day's line, Copy for support | It opens over the list in the colour of what it was, the list where you left it; each press shows another entry; the copy pastes every fact |
 | P3760 | Sign in as a Viewer, open Users, then your own name | The account opens, no refusal; the sidebar says Viewer |
 | P3761 | Users and access, Requests, Start; Keep the ones in use, Keep on your own row, Finish | Unused roles first; your row offers Keep alone; an API key by its name; one Owner can finish |
 | P3762 | A privacy request for a copy: before I know them, then after it, press Open their copy | First no copy, only the check; then a page with plain labels to print or save as a PDF, and Data file beside it |
+| P4620 | On a phone: Settings, Set up your business; pick a kind, press See it | One column, both buttons at the foot; the portal rises with that kind's menu |
+| P3760 | Sign in as a Viewer, open Users, then your own name | It opens; the sidebar says Viewer |
+| P3761 | Users and access, Requests, Start; Keep the ones in use, Keep on your own row, Finish | Unused roles first; your row offers Keep alone; one Owner can finish |
+| P3762 | A privacy request for a copy: Open their copy, before and after I know them | First only the check; then a page to print or save as a PDF, and Data file beside it |
+| P4620 | Settings, Set up your business; pick a kind, See it | One column, buttons at the foot; the portal with that kind's menu |

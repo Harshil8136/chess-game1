@@ -140,6 +140,10 @@ Each kit file's integrity hash is in `kit.json`.
 | `0286_tasks_lists.sql` | `@oltrem/tasks` |
 | `0287_approvals_lists.sql` | `@oltrem/approvals` |
 | `0288_expenses_tax.sql` | `@oltrem/expenses` |
+| `0289_fieldjobs_board.sql` | `@oltrem/fieldjobs` |
+| `0290_quotes_texts.sql` | `@oltrem/quotes` |
+| `0291_invoices_texts.sql` | `@oltrem/invoices` |
+| `0292_shipping_texts.sql` | `@oltrem/shipping` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

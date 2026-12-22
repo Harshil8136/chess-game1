@@ -47,7 +47,8 @@ drop in (`ui-unfold`), buttons press to 97%. None runs under reduced motion.
 
 **Motion kit** (`/ui/motion.css` and `/ui/motion.js`, linked in every page's head by `page-head.ts`, so
 no page names them; rules are `ui-m-*` or `html.ui-m-on`, at rest nothing changes, all under
-`no-preference`). `window.oltremMotion`: `sent`, `collapse`, `toast`, `draw`, `roll`. **To Sent**: a
+`no-preference`). `window.oltremMotion`: `sent`, `collapse`, `draw`, `roll`, `turn`. **Parts**: with
+`data-glide` and `--vt:<name>` on what a change moves, only that glides. **To Sent**: a
 submit button `class="ui-m-send"` holding `<SentLabel done="Sent">words</SentLabel>` (`.ui-m-a`,
 `.ui-m-b`); a normal form post shows busy, then done on the page's new ok notice, back after 3 s; a
 fetch calls `sent(btn, 'busy' | 'done' | '')`. **Delete collapse**: `data-m-collapse="li"` on a form
