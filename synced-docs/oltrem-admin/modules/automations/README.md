@@ -70,7 +70,7 @@ An alert an automation raised starts none (`alerts.raise`), so two cannot set ea
 ## Steps that change a record
 
 A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
-`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`. The portal lists them in `actions`; the builder
+`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`, `data.add-row`. The portal lists them in `actions`; the builder
 draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
 
 - It acts as the person who published the version, with the rights they have at that moment (`actAs`).
@@ -95,7 +95,7 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 |---|---|
 | `GET /ready?use=&with=` | The ready-made ones a connected service can do (`templates-apps.ts`), each switched on through that connection by `POST /ready/:id` as an automation of its own |
 | `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones |
-| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press; one that writes to you asks the address there. |
+| `/automations/new` | **Sets** by what they do (`src/sets.ts`): read, tick, switch on together; or one by kind of work (`src/templates.ts`), with its runs in 30 days had it been on; one that writes to you asks the address |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off, each with its next step |
 | `/automations/:id` | The builder, what is missing, who may change it, 50 runs; the webhook URL for a manager |
 

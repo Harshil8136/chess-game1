@@ -12,22 +12,21 @@ sources: [modules/connect/src/pages.tsx, brands.ts, module.ts, links.ts]
 
 ## The page
 
-Every Connect is a pop-up on `/connect`, never a page of its own. The find box hides the cards that
-do not match and offers Any other app if none does. Connected lists what fails first, then what
-waits, then what works; a tile's name opens its side panel.
+Every Connect is a pop-up on `/connect`. Connected lists what fails first, then what waits, then
+what works.
 
 | Path | Shows |
 |---|---|
-| `/connect` | The find box, the kinds with counts, Connected, the cards by kind, "Any other app" |
+| `/connect` | The find box, the kinds, Connected, the cards by kind, "Any other app" |
 | `?show=chat` | Four chat cards: "Continue with Slack" when one-click is set, else the steps and the link; "Connect and send a test" |
-| `?show=calendar` | Google, Apple, Outlook, "Another calendar app"; once made, the button that adds it and the link to copy |
-| `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link"; the `=IMPORTDATA("…")` cell or the Excel steps |
+| `?show=calendar` | Google, Apple, Outlook, "Another calendar app" |
+| `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link" |
 | `?show=automate` | Zapier, Make, n8n, "Any other app" |
 | `?show=data` | The data services (kind `data`), each a pop-up posted to `/data/connect/<id>` ("Continue with Supabase" or Airtable first where the relay is set), or its connection's page; "Any other database" posted to `/data/connect`. |
-| `?show=analytics` | The seven analytics apps, greyed without `connect.analytics.manage`, absent where the part is not mounted |
+| `?show=analytics` | The seven analytics apps, greyed without `connect.analytics.manage` |
 | `/connect/analytics/new/<app>` | What the pop-up posts to, also a page: steps, name and fields; PostHog and Google start with "Continue with <app>". A refused key reopens the pop-up with what was typed, never the key |
 | `/connect/analytics/<id>` | What it reads, the last check, the last 7 days; Change the key, Check now, Open in <app>, Disconnect, Full view on Reports; a sign-in app adds Reconnect |
-| `/connect/links` | Everyone's links for `connect.links.manage`: the 200 most recently used, whose, health, Delete (asked first); linked as "Links your team made" |
+| `/connect/links` | Everyone's links for `connect.links.manage`: the 200 most recently used, whose, health, Delete |
 | `/connect/back` | One-click's way back: to the row made, the new sheet, or why nothing was made; for Supabase "Pick a Supabase project" or "Connect <project>?", for Airtable "Connect Airtable?"; `?confirm=1&p=<app>` lists the analytics sites to connect |
 
 ## The logos

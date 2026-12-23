@@ -83,14 +83,18 @@ read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 - **A change:** only differing values are written, by one UPDATE or PATCH matching the key and each
   old value (`IS`, `IS NOT DISTINCT FROM`, `eq.`, `is.`), values as parameters. No match is
   `KIT-E-4105`; the form shows what changed since.
-- **The copy comes first**, for a change and a delete, and stays unless the write is clearly refused:
-  one that lost its answer (`UNCLEAR`) can be undone. A delete (an Owner's) puts no cascade back.
+- **A new row:** one INSERT of what was filled in, its key too where the database does not number it.
+- **The copy comes first** and stays unless the write is clearly refused: one that lost its answer
+  (`UNCLEAR`) can be undone, except an added row, whose key is not known. A delete puts no cascade back.
 - **Undo:** once each, never past a new database, while the values are still what it made (else
-  `KIT-E-4105`); a delete is put back (Neon with `OVERRIDING SYSTEM VALUE`); an undo is listed as a change.
+  `KIT-E-4105`); a delete is put back (Neon with
+  `OVERRIDING SYSTEM VALUE`), an added row taken away while it is as it was added.
 - **Kept** in the bucket at `data/changes/<company>/<connection>/<id>.json` (key, values before and
   after, who, when) for `KEEP_DAYS` (30), pruned on listing and hourly, and on removal or a host
   move; left out of backups (`NOT_COPIED`) and of privacy searches.
-- **Audit:** `data.row-change`, `data.row-delete`, `data.row-undo` with the table, a number or UUID
+- **Automations:** `data.add-row`, once a run, one `column: value` a line; a value's own line breaks
+  stay in its column (`lines` on the field).
+- **Audit:** `data.row-add`, `-change`, `-delete`, `-undo` with the table, a number or UUID
   key (else key column names), the change id and changed columns, never values; a refusal by code
   and title only.
 

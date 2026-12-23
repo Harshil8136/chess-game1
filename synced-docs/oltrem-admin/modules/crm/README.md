@@ -11,20 +11,19 @@ const crm = createCrm<Env>({
   index: iam.index,
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // crm.currency
-  bucket: (env) => env.FILES, // a record's files, under crm/
+  bucket: (env) => env.FILES, // under crm/
   send: tell('crm', CRM_MESSAGE.id), // followers and mentions
   writesLeft: async (env) => rowsLeftToday(env), // null = no limit
-  report: (error) => report(error, 'crm'),
-  // crm.steps: an automation opens or moves a deal
+  report,
 });
-const modules = [iam.module, /* ... */ withPages(crm.module, crmPages)];
+const modules = [iam.module, withPages(crm.module, crmPages)];
 ```
 
 It stands on IAM and the audit log and adds settings
 `crm.currency`, `crm.form_answers`, `crm.lead_owner` (a person or `team`, on `/crm/leads`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
-`crm.purge`, `crm.follow_ups` and `crm.arrivals`; no secret or variable. No `bucket`: files refused; no
+`crm.purge`, `crm.follow_ups`, `crm.arrivals`, `crm.calls` and `crm.texts`; no secret or variable. No `bucket`: files refused; no
 `send`: nobody told; `mailOn` makes Email actions Write links.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
@@ -33,9 +32,11 @@ email it adds or finds the contact and company, a new one with its source and **
 and, in `deal` mode, a deal, in `case` mode a case instead of the task; each only when none is open,
 owned by the lead owner if they read the CRM; with `team`, whoever has the fewest open leads.
 
-Every 15 minutes `crm.arrivals` does the same for who booked, answered or bought at a connected
-service (kind `incoming`), whatever `crm.form_answers` says: a booking's task moves and closes with
-it, a buyer is a client. `crm_arrivals` (`0321`) keeps each item's id, so none comes in twice.
+Every 15 minutes `crm.arrivals` does so for who booked, answered or bought at a service (`incoming`),
+whatever `crm.form_answers` says: a booking's task follows, a buyer is a client.
+`crm.calls` logs phone calls (`calls`) on whose number it is, a task for one missed until
+you spoke; `crm.texts` the texts they send (`replies`), a task to answer. `crm_arrivals` keeps each
+id: none twice.
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record
 and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
@@ -93,7 +94,7 @@ Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a 
 
 Following: the maker follows; any reader may. A change, activity or file reaches each follower
 but the actor through `send`. A note may mention up to
-10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes with no script; Reply names its writer.
+10 who may open it (`GET /people`): "@" lists them (`data-mention`), or boxes with no script; Reply names its writer.
 
 ## The pages
 

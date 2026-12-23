@@ -19,6 +19,7 @@ Errors are `48xx`: `4801` already asked, `4802` nobody picked can be asked.
 | Email | `ask-mail.ts`: a letter (core-module `Letter`): the work, the question, the faces as pictures (`/face/:n`). A face only picks (`?face=`): mail scanners open links, so the page's button answers |
 | Token | 32 random letters and digits, kept as a SHA-256 hash; 30 days |
 | Twice | The same address and `ref` (or label), unanswered within 7 days, is refused |
+| Public reviews | The addresses in the setting `survey.review_pages` (three at most, set on the Ask tab) are offered on the last pages to everyone who answers. `/:token/review/:n` counts the first press in `review_at` and goes on (0324) |
 | Page | `/hooks/survey/:token` (`client-page.ts`): the work, a first name, five faces; no script or cookie. The score is kept once; words to press or type follow within the hour, and a second press goes on from there. A used or old link answers 404 |
 | Follow | `POST /answers/:id/follow` `{ how }`: `call`, `task`, or `none` to undo, for a 1 or 2 |
 | Show | `POST /answers/:id/show`: one email asks whether their words may be shown; yes or no, once |
@@ -26,4 +27,4 @@ Errors are `48xx`: `4801` already asked, `4802` nobody picked can be asked.
 | Who | Names who did the job only to them and to whoever may see the CRM's team |
 | Action | `surveyAction(survey)` is the automation step `survey.ask`. The portal's address for it is kept in `oltrem_meta` |
 
-How people answered never decides who is asked for a public review (review gating is forbidden). Personal data: `to_email`, `client`, `comment`.
+How people answered never decides who is offered a public review (review gating is forbidden). Personal data: `to_email`, `client`, `comment`.

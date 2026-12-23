@@ -18,12 +18,10 @@ const connect = createConnect<Env>({
   bindings: (env) => ({ db: env.DB }),
   kek: (env) => env.KEK, // seals the one-click trip
   relay: async (env) => (await settingsFor(env)).get<string>(RELAY_SETTING.key),
-  calendars: [{ id: 'bookings', label: 'Bookings', entries: (env, s, from, to) => bookings.store.calendar(env, s, from, to) }],
-  sheets: [{ id: 'records', label: 'Lists', choices: /* … */, csv: /* … */ }],
+  calendars, sheets, drives, papers, // what each part offers: `outgoing.ts` of the client template
   registry: providers.registry, // mounts website analytics
   off: partsOff,
 });
-const modules = [iam.module, /* ... */ withPages(connect.module, connectPages)];
 ```
 
 A switched-off module's source offers and opens nothing. One-click uses the KEK and the setting
@@ -35,17 +33,16 @@ A switched-off module's source offers and opens nothing. One-click uses the KEK 
 | Capability | Lets them |
 |---|---|
 | `connect.self` (every account) | See, make (calendar) and delete their own links |
-| `connect.share` (operate, bit plane 31) | Make a spreadsheet link; it hands a whole list out, so an Owner can withhold it, and taken away the person's sheet links open nothing |
+| `connect.share` (operate, bit plane 31) | Make a spreadsheet link; taken away, the person's sheet links open nothing |
 | `connect.analytics.manage` (admin, company) | Connect, check, re-key and remove the website analytics apps |
 | `connect.links.manage` (admin, company) | See everyone's links on `/connect/links` and delete any (audited `connect.end` with whose it was) |
 
-A chat alert or automation needs `developer.manage`, checked by the Developer module; without it,
-or with Developer off, those tabs say who can help.
+A chat alert or automation needs `developer.manage`, checked by the Developer module.
 
 ## A link
 
 A link reads as its person, with the access they hold when an app reads it. Its secret is 24
-random bytes in the address, shown once; the table keeps its SHA-256. One calendar link per
+random bytes, shown once; the table keeps its SHA-256. One calendar link per
 calendar app (`calendar:google-calendar`, `calendar:apple-calendar`, `calendar:outlook`, or
 `calendar`); a new one replaces only that app's.
 
@@ -63,8 +60,7 @@ may no longer see, it opens nothing.
 | `reads`, `readWindow` | 60 reads in 10 minutes in one isolate, then `KIT-E-0429` for the rest, before D1 is asked (each refusal logged) |
 | `everyone` | 200 links on Everyone's links |
 
-The invoices sheet holds the newest 500 at the person's places; the page says anyone with the link
-reads them.
+The invoices sheet holds the newest 500 at the person's places.
 
 ## One-click sign-in
 
@@ -83,6 +79,14 @@ posts `what` (`files:<id>`) and `back` to `/connect/google-drive/save`; a sealed
 cookie saves at once, else the trip first. It lands in a `<company> portal` folder, back
 `?drive=saved`, `failed`, `signin`, `toolarge` or `busy` (20 an hour a person, counted in audited
 `connect.drive-start` rows).
+
+**A folder for each customer** (relay `google-drive-folders`: `drive.file`, kept) is the company's
+connection `google-drive`, made with `providers.manage`. The job `connect.drive-folders` (hourly)
+puts the PDF of each quote and invoice sent, and of each signed quote, in
+`<company> customers / <customer>`: `PAPERS_A_RUN` (4) a run, the last 60 days first, each
+version once (`providers_work`; the first days Drive itself is asked too). `papers` of
+`createConnect` names the sources. It finds its folders by a mark, not a name, so a person may
+rename or move them, and changes or deletes nothing. Paused, it saves nothing.
 
 ### Two-way Google Calendar
 

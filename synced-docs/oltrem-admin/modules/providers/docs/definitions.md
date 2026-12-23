@@ -28,6 +28,7 @@ One file a kind in `src/definitions/`, which names every service it holds.
 | `accounting` | A copy of each invoice and payment, for invoices too | In `transport.books` ([`books-schema.ts`](../src/books-schema.ts)) |
 | `tracking` | Where each parcel is, for Shipping | In `transport.track` ([`track-schema.ts`](../src/track-schema.ts)) |
 | `incoming` | Who booked, answered or bought elsewhere, for the CRM | In `transport.arrive` ([`arrive-schema.ts`](../src/arrive-schema.ts)); only read |
+| `signing` | A quote signed online | In `transport.sign` ([`sign-schema.ts`](../src/sign-schema.ts)): how a paper is sent, read, kept and called off; `place: line` signs on our line, `own` on the service's page |
 
 Each is written from the provider's public reference; nothing is guessed, a fingerprint least of all.
 

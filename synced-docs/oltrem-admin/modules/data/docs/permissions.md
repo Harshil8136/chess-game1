@@ -18,7 +18,7 @@ Bit plane 32 ([architecture](../../../docs/architecture.md) lists every plane):
 |---|---|---|
 | `data.read` | Manage | See the connected databases, read their tables and rows, check a connection now |
 | `data.manage` | Manage | Connect a database, change its key or remove it, turn editing on or off; asks for a fresh sign-in, like an email service's key |
-| `data.edit` | Manage | Change a row where editing is on, and undo a change (a deleted row put back included) |
+| `data.edit` | Manage | Add or change a row where editing is on, and undo (a deleted row put back, an added one taken away) |
 | `data.delete` | Manage, Owner floor | Delete a row where editing is on; only through the Owner role, with a fresh sign-in |
 | `data.hidden.read` | Manage | See the columns a manager hid or masked ([Hidden and masked columns](timed-check-and-home.md#hidden-and-masked-columns)) |
 | `data.questions.run` | Manage | Ask a Neon, Turso or Supabase database a question in SQL that only reads ([Questions in SQL](a-supabase-project-beyond-its-tables.md#questions-in-sql)); it reads any table and column the key may read |

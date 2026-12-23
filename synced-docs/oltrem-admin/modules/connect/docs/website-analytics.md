@@ -68,8 +68,8 @@ Analytics, Fathom) carry no `zone`. Each part opens the app's own report where i
 | Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Visits apart from visitors, events, channels, speed |
 
 An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API: fresh for `WEB_CACHE_SECONDS` (10
-minutes), kept `WEB_KEEP_SECONDS` (a day). Past its ten minutes, a caller with `waitUntil` gets it at
-once while a new one is read behind it; when the app does not answer, the copy comes with `kept` (why).
+minutes), kept `WEB_KEEP_SECONDS` (a day). Past its ten minutes it
+comes at once while a new one is read behind it; with no answer, the copy comes with `kept` (why).
 `connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone` and
 `waitUntil`; the module adds each app's `calls`) answers at most `WEB_MAX` (4) connections.
 `connect.webApps(env, tenantId)` lists them, with logos (`mark`);
@@ -86,15 +86,15 @@ or `events` (each event in these days and the days before, `EVENTS_MAX` 100), tw
 100 events and counts by action and host) or `workers` (`workersQuery`; needs the account ID and Account Analytics Read), 30 days at most; `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. `LISTS_OF` says
-which lists each kind keeps. All answer null for an id that is not one of the company's apps. The
-routes mount only with `registry`.
+which lists each kind keeps. The routes mount only with
+`registry`.
 
 | Route (`/api/connect`) | |
 |---|---|
 | `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check; a sign-in's fields never listed |
 | `POST /analytics` | Connect one (`definitionId`, `fields`, `label`), then a first check; the same site twice is `KIT-E-0422`; typed tokens, or a key for a sign-in-only app, are refused |
 | `GET /analytics/:id` | Its open fields and its last check |
-| `GET /analytics/:id/report?days=` | Its report (7 by default); a kept one answers at once past its ten minutes |
+| `GET /analytics/:id/report?days=` | Its report (7 by default) |
 | `POST /analytics/:id/credential` | A new key or field (left out keeps what is saved), checked at once; a signed-in connection's site changes only with a key |
 | `POST /analytics/:id/check` | The last day; again within 30 s, the last answer |
 | `POST /analytics/:id/steps` | PostHog's funnel: two to five `steps`, or none to remove it; another app or one step is `KIT-E-0422` |
@@ -117,7 +117,7 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 `/renew/<id>`, which adds the secret.
 
 **Cloudflare** signs in to Cloudflare's own MCP server (`mcp.cloudflare.com`) with
-the relay's `/client/cloudflare`, so no app is registered or made public. Its token opens that
+the relay's `/client/cloudflare`. Its token opens that
 server, not the API: every question goes through the server's `execute` tool as one
 `cloudflare.request({method, path, query, body})` the portal builds from data, never typed text
 (`src/mcp.ts`). The sites are each account's Web Analytics sites (up to 4 accounts); the reader

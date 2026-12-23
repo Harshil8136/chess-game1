@@ -93,10 +93,13 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `POST /quotes/:id/duplicate`, `/withdraw` | `quotes.make` at its place | A new draft with the same lines; withdraws a draft or sent one |
 | `POST /quotes/:id/revise`, `/unrevise` | `quotes.make` at its place | Opens a sent or declined quote as a draft of its next version, or drops that draft. Until it is sent the customer's link gives the version before, kept whole in `revised` (`0236`) |
 | `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (to accept, 100), `po` (60), `picked` (indexes of the optional lines taken; the rest are left out) |
+| `POST /quotes/:id/sign`, `/unsign`; `GET /signer` | `quotes.make` at its place, `sign` `ai: ask` | Sends a sent quote, in date, to sign online (`name`, 100; `message`, 1,000), or calls it off; `/signer` names the connected service or null |
 
 Module parts: search, related (by email, `deal=`, `company=` or `contact=`), Needs you (accepted in the last week, an emailed yes), Reports under Money (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
 
 Letters (`src/emails.ts`): beside `text`, a customer's message carries `letter` (core-module `letter.ts`), which the email module draws. **Accept this quote** opens a reply already written; Mail's `replied` hook hands the reply to `mailReplied` (`src/heard.ts`), which keeps a proven yes to the version that is out in `heard` (`0303`). The quote then shows it with **Mark it accepted**; nothing changes before that press.
+
+Signed online (`src/signing.ts`, `0323`): the service an Owner connected under Integrations (`signing`) emails the customer. The request is written before it is asked, so two presses send one; with no clear answer it is `asking`, and never sent again by itself. Job `quotes.signing` (15 min, 5 a run; asks less often as days pass) reads each: signed, the quote is accepted, also past its last day, and the signed copy is its PDF; turned down, run out or undelivered, it waits in Needs you. Revised or answered here, it is called off there.
 
 Follow-ups (off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (`0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`; the editor's row and company tick need `quotes.make`. Job `quotes.follow-ups` emails a sent, valid quote's customer once per rule day, 100 a run, until they say yes.
 
@@ -119,7 +122,7 @@ Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.revise`
 | `0041` | `quotes_quotes`: one row a quote, lines as JSON, total, dates; the number unique in the company |
 | `0150` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version` |
 
-Block `38xx`: `KIT-E-3801` the quote can no longer change that way.
+Block `38xx`: `KIT-E-3801` the quote can no longer change that way. `KIT-E-3804` the signing service did not take it, or none is connected.
 
 ## Tests
 
