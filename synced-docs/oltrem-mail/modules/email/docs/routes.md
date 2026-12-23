@@ -132,7 +132,7 @@ All need `email.senders.use` ([Write](write.md)).
 
 | Route | Capability | What |
 |---|---|---|
-| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with kept counts (at most 1,000; counted only on a press), and 50 people from `email_consent` by chip (all, may, ends, dnm), group or address start |
+| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with counts (at most 1,000; saved only on a press), and 50 people from `email_consent` by chip (all, may, ends, dnm), group or address start |
 | `POST /audience/counts` | `email.lists.read` | Count the groups again |
 | `POST /audience/groups` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic) and `topic` |
 | `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |

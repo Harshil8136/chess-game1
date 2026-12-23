@@ -15,24 +15,12 @@ Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the ch
 
 ### AI redesign, 21 and 22 December
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-ai-redesign.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P4693 | Ask AI “make a quote” for a name two clients share | A card with both names; press one, then a day; it goes on by itself |
-| P4694 | Ask AI “remind everyone who is late” | One list to tick with the sum; only the ticked go, after your press |
-| P4695 | Ask AI “write down how we open the shop”, press a line, then ask for a change | The paper opens; new lines are marked; versions 1 and 2; Save to Files makes a Word file |
-| P4696 | Ask AI “remember that I start at 7” | One line with Undo, and all it remembers one press away |
-| P4697 | Ask AI “write me a small web page in HTML” | The code is in a box with its language; Copy says Copied; the page scrolls, not the box’s words |
-
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-automations-do-the-work.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P4701 | Pick a paid model at **Max** thinking with most of your day's AI limit used, and ask something | The model you picked answers, thinking a level less; the note names the limit, what is used and why. Ask "why?": the same reason |
 | P4702 | New quote, Ask AI: "quote Harbour Studio 3 oak tables and delivery at 60" | The customer with their address, two lines and the total stand in the page; a price nobody gave comes from the price list; Undo clears it |
-| P4698 | Compose, Ask AI: "write an email that we open Monday at 9" | Subject and message stand in the page; the bar has Undo; nothing was sent |
-| P4699 | Then: "change Monday to Tuesday"; then "make it look amazing" | One word changed, with Undo; then the email has a design, seen in the chat |
 | P4700 | Add a contact, Ask AI: "this is Sam Bell, 555 0100, at Harbour Studio" | The fields fill, the company picked from yours; Save is still yours |
 
 ### More services, 23 December
@@ -44,6 +32,10 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4762 | New automation, Add a task to a board | Your board's lists to pick from; the run's line opens the task |
 | P4763 | Add a service, type “remind customers”, then “xero” | What each service does; a button that asks for the missing one |
 | P4764 | Connect one with a wrong key, then the right one; Start | What failed; then what was found, and the automation on |
-| P4703 | Open a customer's email or a form's answer, Ask AI, **Draft a quote from this** | A draft with what they asked for, prices from your price list; what has no price is named |
-| P4704 | **Website forms**, switch on **Prepare the answer to every new enquiry**, then send the form asking for a price | A task with a reply and a draft quote; nothing is sent |
-| P4705 | Log a call with notes on a contact, press **Plan the follow-up** | Tasks with days to tick and an email that opens in Write; Undo takes the tasks back |
+| P4703 | Open a customer's email or a form's answer, Ask AI, **Draft a quote from this** | A draft with your prices; what has none is named |
+| P4704 | **Website forms**, switch on **Prepare the answer to every new enquiry**, then send the form | A task with a reply and a draft quote; nothing is sent |
+| P4705 | Log a call with notes on a contact, press **Plan the follow-up** | Tasks to tick and an email that opens in Write; Undo works |
+| P4706 | New expense, Take a photo of a receipt (AI on) | The boxes fill in, marked; Undo empties them; your own words stay |
+| P4707 | Home, Ask AI: "make a designed email to sam@example.com: we open Monday" | Compose opens with it, unsent; Undo works |
+| P4708 | Ask AI, paperclip, a photo of a label, ask about it | The answer uses what is in it |
+| P4709 | New email, the Ask AI logo beside the cross, "write that we open Monday" | The words are put in, with Undo |

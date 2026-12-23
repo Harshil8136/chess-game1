@@ -25,3 +25,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4772 | On a phone pull a row right, left and far left: Tasks; the bell; Approvals; a website form’s answers | Done, Tomorrow, Pick a day; Read, Later; the yes still asks; Answered, Take it. Undo |
 | P4773 | On a phone: plus, Take a photo. On a computer: drop a file on a row, then beside the list | New expense, A client or Files; on the row it is that record’s, with Undo |
 | P4774 | A new portal: Contacts, Cases, Projects | The add form on the page; three steps become the plan |
+| P3346 | Website forms: a form, Put it online: press each website, Copy, Send a test from here, scan the QR code, send the form with an empty field | Its own three steps; “Your test arrived”; the form’s page says what is missing under the field, then thanks |
+| P3347 | Settings, Features: switch Stock off, open /stock, press Switch on Stock; then open /invoicing | What Stock gives you, then its page; “Nothing at this address” with Invoices beside it |
+| P3348 | New field job, new item in Receiving, Create API key, Invite, Time off | The needed boxes come first; the rest is one folded line; Time off gives a row only to who is off. |

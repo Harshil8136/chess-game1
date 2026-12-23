@@ -35,7 +35,8 @@ a timed one with `starts` and `ends` as ISO times, an all-day one with both as d
 from, to)` that answers the person's own items, each one they may still see; `@oltrem/connect`
 reads them into the person's calendar link. The manifest's `calendar` (`{ capability, read }`) puts
 it on the company's Calendar page: `GET /api/<module>/calendar?from=&to=`, eight days at most, for
-everybody the reader may see, each a `TeamEntry` (`who`, `client`, `href`, and `as: 'hours' | 'off'`).
+everybody the reader may see, each a `TeamEntry` (`who`, `client`, `href`, `as: 'hours' | 'off'`,
+and `moves` for one the reader may move there).
 
 ## Pages to print
 

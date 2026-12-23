@@ -28,12 +28,10 @@ const app = createApp<Env>({
 });
 ```
 
-`createProviders` returns the `registry` and the module manifest. It stands on the IAM module:
-the same sessions and authorizer, the same audit wrapper. `kek` reads the `KEK` secret from the
-request's env; the envelope is built from it once per isolate, on the first request that needs
-it, so a Worker without the secret answers `KIT-E-1301` only when a credential is stored or read.
-The manifest carries the secret's key recipe, `KEK_RECIPE`. A Worker that mounts the module lists
-`KEK` in `secrets.required` (`oltrem doctor`, CF-SEC-02).
+`createProviders` returns the `registry` and the module manifest, on the IAM module's sessions,
+authorizer and audit. The envelope is built from the `KEK` secret on the first request that needs it:
+without the secret, `KIT-E-1301` only when a credential is stored or read. A Worker that mounts the
+module lists `KEK` in `secrets.required` (`oltrem doctor`, CF-SEC-02); its recipe is `KEK_RECIPE`.
 
 `tell(env, tenantId, note)` passes a wish for a missing service on (`tellKeepers` of `@oltrem/iam`);
 without it nobody is told.

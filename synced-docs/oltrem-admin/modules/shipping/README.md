@@ -7,6 +7,8 @@ link comes from the number (`src/carriers.ts`).
 The slip uses Business details (`business` option) and the Papers page's texts (`0292`), no prices, and says what is to come. Its email links a private PDF (`GET /hooks/shipping/pdf/:token`).
 A line may carry a lot (`POST /shipments/:id/lots`). `GET /shipments/:id/certificate` (PDF) is a
 certificate of conformance; settings `shipping.certificate_statement`, `shipping.certificate_signer`.
-With Stock on, shipping moves it (Stock README).
+With Stock on, shipping moves it (Stock README). Home's `toship` counts what is ready.
 
-**Home figures (round 17 v2).** `home:` is `toship` (shipments ready to go out, at the places the person may view).
+**Parcels follow themselves.** `shipping.follow` (`src/follow.ts`, `0320`) asks the connected
+tracking service about each shipped one with a number, for 60 days at most: the last scan shows on
+its page, one that arrived is marked delivered (nobody is emailed), a stuck one is in Needs you.

@@ -24,15 +24,18 @@ It stands on IAM and the audit log and adds settings
 `crm.currency`, `crm.form_answers`, `crm.lead_owner` (a person or `team`, on `/crm/leads`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
-`crm.purge` and `crm.follow_ups`; no secret or variable. No `bucket`: files refused; no
+`crm.purge`, `crm.follow_ups` and `crm.arrivals`; no secret or variable. No `bucket`: files refused; no
 `send`: nobody told; `mailOn` makes Email actions Write links.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
 email it adds or finds the contact and company, a new one with its source and **Source detail**
-(`came_from`, `0317`: the ad, search engine or site that brought them), notes the answer, adds a "Reply to" task due now
-and, in `deal` mode, a deal, in `case` mode a case (channel form, medium) instead of the task; each
-only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever edits it
-with the fewest open leads, not anyone off today.
+(`came_from`: the ad, search engine or site), notes the answer, adds a "Reply to" task due now
+and, in `deal` mode, a deal, in `case` mode a case instead of the task; each only when none is open,
+owned by the lead owner if they read the CRM; with `team`, whoever has the fewest open leads.
+
+Every 15 minutes `crm.arrivals` does the same for who booked, answered or bought at a connected
+service (kind `incoming`), whatever `crm.form_answers` says: a booking's task moves and closes with
+it, a buyer is a client. `crm_arrivals` (`0321`) keeps each item's id, so none comes in twice.
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record
 and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put

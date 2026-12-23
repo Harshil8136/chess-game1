@@ -3,7 +3,7 @@
 Written by the verify workflow of the source repository on every push to its main branch; do not edit.
 
 - source_repository: Harshil8136/oltrem-admin
-- source_commit: 6f5a8d8442d13c8c5a0c6d1745a6668a57304087
-- synced_at: 2026-12-23T10:35:29Z
-- files_copied: 160
+- source_commit: b9ffa14bb50fe63f15fab926504c53ef935bf98a
+- synced_at: 2026-12-23T11:47:42Z
+- files_copied: 161
 - what: docs/, every .md file at the repository root, packages/*/README.md, modules/*/README.md, templates/*/README.md with the pages of each in docs/ beside it, LICENSE

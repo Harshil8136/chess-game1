@@ -24,12 +24,15 @@ One file a kind in `src/definitions/`, which names every service it holds.
 | `ai` | For [`@oltrem/ai`](../../ai/README.md) | A key spends nothing until its month limit is set in `ai.limits` |
 | `sms`, `tasks`, `people` | [One piece of work at a time](work.md): a text, a task on a board, a person on a list or in a CRM | 27 services, all in `transport.work` |
 | `botcheck` | Turnstile, checked by `createBotCheck` | False on any doubt |
-| `payments` | Stripe, Square, PayPal, Razorpay, Mercado Pago and Clip, for [`@oltrem/invoices`](../../invoices/README.md) | All but Stripe in `transport.pay` ([`pay-schema.ts`](../src/pay-schema.ts)): how a page is made, read and closed, and where it may be |
+| `payments` | A page to pay on, for [`@oltrem/invoices`](../../invoices/docs/services.md) | All but Stripe in `transport.pay` ([`pay-schema.ts`](../src/pay-schema.ts)) |
+| `accounting` | A copy of each invoice and payment, for invoices too | In `transport.books` ([`books-schema.ts`](../src/books-schema.ts)) |
+| `tracking` | Where each parcel is, for Shipping | In `transport.track` ([`track-schema.ts`](../src/track-schema.ts)) |
+| `incoming` | Who booked, answered or bought elsewhere, for the CRM | In `transport.arrive` ([`arrive-schema.ts`](../src/arrive-schema.ts)); only read |
 
 Each is written from the provider's public reference; nothing is guessed, a fingerprint least of all.
 
-The routes, held by whoever runs email, never make, list or touch a `data`, `analytics`, `storage` or
-`payments` connection (404), so `providers.manage` cannot replace a client's database or bucket. Data
+The routes, held by whoever runs email, never make, list or touch a `data`, `analytics`, `storage`,
+`payments` or `accounting` connection (404), so `providers.manage` cannot replace a client's database or bucket. Data
 guides ask for the smallest key. `SIGN_IN_FIELDS` names the secret fields a sign-in fills, never typed
 in a form and refused when posted. Resend signs in too: its fields marked `signIn` are left off every
 form, its `token` stands in for the key, and `open` renews it when it ends within a minute.
@@ -38,23 +41,21 @@ form, its `token` stands in for the key, and `open` renews it when it ends withi
 
 | Part | What it says |
 | --- | --- |
-| Transport | Most email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Four use the SMTP client (Sender's relay on 587, Fastmail, Zoho Mail, any server; 30 s to hand over, then 60 s) |
+| Transport | Most email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Four use the SMTP client |
 | Copies | Every HTTP definition but Sender's sends `cc` and `bcc` in its own field (`{{message.cc}}`, `{{message.ccList}}`); SMTP writes `Cc` and never `Bcc` |
 | Auth | `bearer`, `basic`, `api-key-header`, `sigv4`, `smtp-plain`, `none` |
-| `about`, `countries` | What it does in a few everyday words, which the search reads (`definitions/about.ts`); `countries` only for one that works nowhere else |
-| Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced (Brevo's `xsmtpsib-` SMTP key as the API key, `xkeysib-` as the SMTP password); `optional` ones (the webhook keys) may be left out; `pattern` (a regular expression and the problem) matched whole, on at most `PATTERN_VALUE_MAX` (500) characters, before any call |
-| Recipe | Where to make the key, its scopes, test and rotation, what stops without it, and a `guide` (`src/definitions/guides.ts`): the dashboard steps for the key, the domain and reports, each linked and dated, with the provider's own guide |
-| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic` (Brevo's Apple proxy opens); a `severity` path reads for-good from the report (Resend `bounce.type`, SES `bounceType`, and so on); `eventsPath` where events sit in an object (Mailtrap) |
+| `about`, `countries` | A few everyday words the search reads (`definitions/about.ts`); `countries` only for one that works nowhere else |
+| Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced; `optional` ones (the webhook keys) may be left out; `pattern` matched whole before any call, on at most `PATTERN_VALUE_MAX` (500) characters |
+| Recipe | Where to make the key, its scopes, test and rotation, what stops without it, and a `guide` (`src/definitions/guides.ts`): the dashboard steps, linked and dated |
+| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic`; a `severity` path reads for-good from the report; `eventsPath` where events sit in an object (Mailtrap) |
 | `domains` | `create`, `read`, `verify` (method, path, body with `{{domain.name}}`, `{{domain.id}}`), `idPath`, the verified path and values, and the records' paths and found values. Resend and Brevo |
 | `identities` | Up to three lists of what the account may send from (`itemsPath`, `namePath` with `*@domain`, `okPath` and `ok`, the display name), `needs`, and `auth: false` with `headers` for a second key. Resend, Brevo, SendGrid, Postmark, Mailgun, SES, Mailjet, SMTP2GO |
 | `status` | The provider's status page (`https://` host, `/api/v2/status.json`) for System status's Service status: Resend, Brevo, Mailgun, Mailjet, SMTP2GO |
 | `identityField`, `allowance` | The one address a sign-in sends from, and a `day` limit the portal counts itself. Gmail |
 | `batch`, `usage`, `testInbox`, `probe.ready`, `alwaysTracks` | See [the adapters](routes.md#the-adapters) |
 
-A data, analytics or storage definition must put a `pattern` on its `host` field and every field
-its address is built from (a database address ends in `.turso.io`, `.neon.tech`, `.supabase.co`,
-`.upstash.io`; Neon's string starts `postgresql://`), so a key is never sent elsewhere; the host is
-also pinned in the seal.
+A definition whose address is built from a field must put a `pattern` on it, so a key is never sent
+elsewhere; the host is also pinned in the seal.
 
 ## Providers with limits
 
@@ -70,9 +71,9 @@ also pinned in the seal.
 
 ## The contract
 
-`defineProvider` checks a definition where it is written, `definitionProblems` lists what is
-wrong with its path, and a client's definition through the route is checked alike. The kit's own
-are frozen by `kitProvider` unchecked; `test/definitions.test.ts` checks them. It refuses: a misshapen id or field name, a non-`https` base URL, a port other than 465 or 587, SMTP
+`defineProvider` checks a definition where it is written, and a client's through the route alike;
+`definitionProblems` lists what is wrong, with its path. `test/definitions.test.ts` checks the kit's own. It
+refuses: a misshapen id or field name, a non-`https` base URL, a port other than 465 or 587, SMTP
 with an HTTP auth scheme, `api-key-header` without its header, `sigv4` without its service, a
 repeated field, a `data` block on another kind (or none on `data`), a bad or slow `pattern`, a data,
 analytics or storage address field without one, an unknown event, a signature without its key field,

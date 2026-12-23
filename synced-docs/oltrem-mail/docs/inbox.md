@@ -72,27 +72,26 @@ is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the 
 - **Images:** remote ones are blocked by the policy and by DOMPurify. **Show images** has the
   portal sign the https ones (`POST /api/mail/inbox/images`, 40 at most) and the reader points each
   at `/hooks/mail/img?u=...&s=...`: a signed address only (no open proxy; 7 days), https on a named host and
-  the usual port, three redirects at most, a PNG, JPEG, GIF, WebP or AVIF of 5 MB at most, a day in the Cache API; 60 fetches a minute an isolate, then 429. A picture two pixels wide or high or less is a tracking pixel, never
-  proxied. Inline `cid:` pictures show from the parsed message, never as SVG.
+  the usual port, three redirects at most, a PNG, JPEG, GIF, WebP or AVIF of 5 MB at most, a day in the Cache API; 60 fetches a minute an isolate, then 429. A picture of two pixels or less is never proxied. Inline `cid:` pictures show from the parsed message, never as SVG.
 - **Height:** the frame posts its height to the page, which believes only the frame it made and
   clamps it; a frame opens at its last known height (localStorage, 200 messages). Images and tables get `max-width: 100%`.
 - **Trust:** SPF, DKIM and DMARC only from Cloudflare's own `Authentication-Results`, and only
-  when it sits above every `Received` header (else the result is unknown); a link whose words show
-  one address and whose target is another is marked.
+  when it sits above every `Received` header (else the result is unknown).
 
 ## 4b. The reading pane
 
 "2 of 5" with Newer and Older link to the list's neighbours. The **sender check**
-(`src/sender-check.ts`), one line above the newest message, is red for a failed DMARC or a portal
-or company name on a foreign address, amber for a first email, green for Verified; a link whose
-words are another host's address gets a red line. Dark mode keeps a message without a background on
+(`src/sender-check.ts`), one line above the newest message, is red for a failed DMARC, a portal
+or company name on a foreign address, or a domain that only looks like the company's or like one
+this mailbox wrote to lately; amber for a first or an unproven one; green for Verified. A
+link whose words are another host's address gets a red line. Dark mode keeps a message without a background on
 the portal's colours and one with a background on a light card. Quoted text folds behind
-**•••**. Show images is remembered per sender in this browser. Print is the browser's.
+**•••**. Show images is kept per sender in this browser.
 
 ## 5. Threads
 
 - Arriving mail is filed by `References` and `In-Reply-To` (the last 20 ids), else by subject
-  (Re: and Fwd: off) and correspondent within 30 days (`SUBJECT_DAYS`).
+  (Re: and Fwd: off) and correspondent within 30 days (`SUBJECT_DAYS`), if DMARC, or SPF for the From, passed.
 - Replies carry both headers on every route: References are the answered message's References and
   its Message-ID, so the customer's answer names an id the portal holds.
 - Some routes refuse a Message-ID we set, so the portal sets one only where the route allows and

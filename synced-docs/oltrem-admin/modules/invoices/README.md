@@ -59,14 +59,14 @@ with a payment is never voided.
 | `invoices.reminders`, `_later` | off | The reminder emails below |
 | `invoices.issuer` | empty | Extra lines under the business name, a fallback; 500 characters |
 
-**Reminders** (`src/reminders.ts`). By hand: **Remind** shows the words first, then emails
-them with how to pay and a link (each email also carries a `letter`, as a quote's). By job, while on: 3 days before the due date and the day after, and
+**Reminders** (`src/reminders.ts`). By hand: **Remind** shows the words, then emails them with how to
+pay and a link (and a `letter`, as a quote's). By job, while on: 3 days before the due date and the day after, and
 with `_later` 7, 14 and 30 days late; 10 a run, hourly while more wait, up to 3 days behind. Never
 within 3 days of the last (`reminded_at`, `0229`), nor right after sending.
 
-**Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered by the
-invoice and its place among the payments; Record payment emails one unless unticked. A statement is
-made when asked: open invoices, ages, 90 days of payments, only what the person sees.
+**Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered by its place
+on the invoice; Record payment emails one unless unticked. A statement is made when asked: open
+invoices, ages, 90 days of payments, only what the person sees.
 
 **Putting a sent invoice right** (`src/credits.ts`, `copies.ts`, `0237`). **Correct**, while
 nothing is paid: a draft copy says which one it replaces; sent, it voids that one and takes its repeat and
@@ -82,10 +82,9 @@ place in the currency, never one that bills a quote, corrects or repeats.
 
 **Repeating invoices** (migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
 `repeat_send`, `repeat_day` (`0282`: the 31st returns after a short month), and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
-and moves `repeat_next` on in one batch, guarded on the date it read, so a rerun makes none; a
-missed run makes one copy. Past `repeat_until`, or voided, it stops. With
-`send` the copy goes through Send; one that cannot stays a draft and the run reports it to Health.
-Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
+and moves `repeat_next` on in one batch, guarded on the date it read; a missed run makes one copy. Past
+`repeat_until`, or voided, it stops. With `send` the copy goes through Send; one that cannot stays a
+draft, reported to Health.
 
 **Home figures.** `home:` is `due` (owed in the largest currency, "N late") and `sales` (the period's payments by day received, less refunds).
 
@@ -101,7 +100,7 @@ Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 | `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `?email=` the customer |
 | `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, closed and read only once opened (a draft is open); beside it What happened: what is still to make (`jobOf`), then the last lines |
 
-The account page lists "Your invoices", how to pay while owed; the title opens the printable page, **Download PDF** the file.
+The account page lists "Your invoices" and how to pay; the title opens the printable page, **Download PDF** the file.
 
 ## The private PDF link
 
@@ -112,32 +111,9 @@ streams the PDF as it was sent (`?credit=N`: that credit note), compared in cons
 wrong token, an ended link or a void invoice. It ends after 180 days; a resend ends every
 link before it; reminders and receipts add their own (`link_more`). Never cached, indexed or passed on.
 
-## Online payments
+## Online payments and accounting
 
-`/invoices/payments`, under Billing's Settings tab, for an Owner (`invoices.make` and Owner or Vendor): the
-service customers pay with, one at a time, and every one that can be (`PAYMENTS_DEFINITIONS`). Each opens
-Integrations' own connect page, which posts here; the key is tried first, a refused one is not kept, and a
-new one takes the old one's place. With a test key only an invoice to an address that signs in here can be
-paid (`src/test-card.ts`), as test cards are public.
-
-While connected, each invoice and reminder emailed has **Pay online** (`src/pay-link.ts`: the PDF link's
-token at `/pay/`, no sign-in, never given to the service), as has each invoice owed on `/account`. It
-opens the service's page for the balance due; pressed again, the same page. Paid another way or voided, open
-pages close (`src/open-pages.ts`). More than is due is kept and shown to refund.
-
-**Stripe** (`src/stripe.ts`) has its own code: a restricted key, the portal's own webhook made with it
-(`HEARD_EVENTS`) and its secret sealed beside the key. A call counts with the connection's token, Stripe's
-signature (five minutes) and a paid checkout of this company, once.
-
-**Every other service** is a description (the `pay` block of its definition). Its pages are kept
-(`src/pay-pages.ts`, `0308`) and nothing a call says is believed: the customer's return, the service's call
-and the hourly job `invoices.pages` each only have the page read again there. Its refunds and disputes are not
-heard: a refund is recorded by hand. A page of Mercado Pago or Clip is read daily for 7 days after it closed (`late`),
-as cash and transfers arrive late. PayPal's and Clip's pages cannot be closed early; PayPal takes the money only
-while the invoice still owes it.
-
-From Stripe also (`src/card-trouble.ts`), once each, audited and in Alerts: a bank payment that failed, a dispute
-with its day to answer by, its end (a lost one is a row below 0). A refund that overtakes its payment is answered 409: Stripe sends it again.
+See [services.md](docs/services.md).
 
 ## The routes
 
@@ -160,7 +136,9 @@ with its day to answer by, its end (a lost one is a row below 0). A refund that 
 | `GET /invoices/:id/payments/:payment/receipt` | `invoices.view` at its place | The receipt, never of an undone payment |
 | `POST /preview` | `invoices.make` at the place | The paper from what is typed so far, saving nothing |
 | `POST /invoices/:id/repeat`, `/repeat/stop` | `invoices.make` at its place | Makes it repeat: `every`, `next` (today or later), `until` (optional), `send`; not a void one. Stops it |
-| `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Online payments: the service and the ones offered, never the key; connect with `service` and its `fields` (left out, Stripe with `key`); disconnect, `removed` when nothing is left there |
+| `GET`, `POST`, `DELETE /accounting` | `invoices.make`, an Owner | The accounting service, what waits and what was copied; connect with `service` and `fields`; disconnect |
+| `POST /accounting/settings`, `/accounting/answer` | The same | The first day (`from`) and account (`place`); `again` or `settled` for one item, or all refused |
+| `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Online payments: the service and the ones offered; connect with `service` and `fields` (Stripe: `key`); disconnect, `removed` when nothing is left there |
 | `GET /hooks/invoices/pay/:token` | the link's token | The service's page for what is due (303), or a line on why not; `done-<page>` reads that page again |
 | `POST /hooks/invoices/paid/:page` | nothing | Has a page read again at its service; 429 within 3 seconds |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A payment, refund, failure or dispute, above |

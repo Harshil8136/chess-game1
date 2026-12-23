@@ -84,7 +84,7 @@ by booking that day, by staff (with Undo), and with the day. It needs the portal
 | `GET /resources` | `bookings.book` | Resources by place and own bookings to come, `mine` (50) |
 | `POST /resources`, `PUT`, `DELETE /resources/:id` | `bookings.manage` at the place | Add (`also`: 19 more names); name, kind, notes, `away` (a day, `always`, empty); remove once nothing is to come |
 | `GET /board` (`day`), `GET /resources/:id/week` | `bookings.book` | What the two pages draw, minutes on each day's clock |
-| `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, with a new `title` if given (a title alone needs no free time); takes a cancel back |
+| `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, or its `title` alone; a client's only by `POST .../letter`, which emails them what `GET .../letter` says; takes a cancel back |
 | `GET /public` | `bookings.manage` | Clients book |
 | `GET /public/page` | `bookings.book` | A page that takes bookings now, to send: title, path |
 | `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (100), its week, the last day allowed |

@@ -31,26 +31,20 @@ password fields, never put back into a page.
 | Move a role up or down (`/access/roles/:id/move/up\|down`): into the gap past its neighbour, else a swap; never above the Owner | `PATCH /api/iam/roles/:id` with `position` | `?done=role-moved` |
 | Import a role policy (`/access/roles/:id/import`, `/access/roles/import`): Version `oltrem-2026-11`, Allow rules at `loc:*` of names, old ids, `*`, `area.*` or `*.verb`, saved as today's list; Deny, other Resources, Conditions, unknowns and the Owner's or Vendor's own refused with what to do | `parseRolePolicy`, `GET /api/iam/capabilities`, then `PATCH` or `POST /api/iam/roles` | `?done=role-imported` or `role-made`; "The policy was not imported" with every reason |
 | Add, rename or remove a location | `POST /api/iam/scopes`, `PATCH`, `DELETE` | `?done=place-added` |
-| Turn on a role; ask for access, withdraw a request | `POST /api/iam/me/grants/:id/activate`; `POST`, `DELETE /api/iam/me/requests` | Its key |
-| Approve or refuse a request or approval | `POST /api/iam/requests/:id/decision`, `/api/iam/approvals/:id/decision` | Its key |
-| Start a review, keep or remove a grant, close it | `POST /api/iam/reviews`, `.../items/:binding`, `.../close` | Its key |
-| Make, rename or remove a group; add members (a typed address looked up first), take one out; give the group a role, change it, end it | `POST`, `PATCH`, `DELETE /api/iam/groups`; `GET /api/iam/people?q=`, `POST .../members`, `DELETE .../members/:principalId`; `POST`, `DELETE /api/iam/bindings` | Its key |
-| The Vendor's access mode, open or close a window; add a Vendor account, switch one off or on | `PUT /api/iam/tenant/vendor-access`, `POST`, `DELETE .../vendor-window`; `POST /api/iam/vendors`, `PUT .../:id/active` | Its key |
-| Records: create, save or remove a list; add, save or remove a record; add, change, move or remove a column; bring in rows; download | `/api/records/lists`, `.../items`, `.../fields`, `.../move`, `.../import`, `GET .../export` | `?done=` with a key of `RECORDS_DONE` (`records.tsx`) |
-| Forms: make, save, new address, remove; fields; take, release, mark, note, reply, remove an answer | `/api/forms/forms`, `.../key`, `.../fields`, `.../move`, `.../entries/:entry`, `.../notes` | Its key |
 | Save the Settings page: `value:<key>` beside `was:<key>`, only changed rows, each alone; refusals named with how many saved (`settingsRefusal`); the colour tiles join as `settings.look` and clear one's own look cookie | `PUT /api/settings/values/:key` per row | `?done=settings-saved` or `settings-unchanged` |
 | Save one setting (a list one item a line); reset to default; one value for settings sharing a name (`/settings/same/:name`, stopping at the first refusal) | `PUT /api/settings/values/:key` | Its key |
 | Switch beside the work (`/do/switch`, the Vendor and Owners): extras atop a part's first page (`data-autosave`), Turn off beside a Status warning, Hide on Get started; only the Features page's own parts and extras | `GET`, `PUT /api/settings/parts` for those ids | Back with `?done=switched` or `switched-on` |
 | Back up now (`/do/backup/run`), a switch of Tonight (`/do/backup/copies`) | `POST /api/backup/runs { parts }`; `PUT` settings | `/backup?done=…` |
 | Check all (`/do/checkup/run`), six a press from `at`; one (`only`); Save and check (`/do/checkup/key/:id`) | Each part's own check and credential routes | `/health/checkup?done=` |
 | A Get started step (`/do/get-started`) | The module's steps read again, then only that step's `action.path` (POST) | `/?done=step-started` |
-| Look up a domain | `POST /api/providers/detect` | The finding |
 | Connect a provider: name and fields; the key checked at once; a working email key sends when none does, its addresses read and reports registered | `POST /api/providers/instances`, `.../probe`; email: `.../activate`, `POST /api/email/domains/discover`, `/api/email/instances/:id/reports` | Write with `?done=connected`; `connected-refused`; other kinds `checked` |
-| Check again (`/providers/ready`); check the key; send a test | `POST /api/email/ready/check`; `.../probe`; `POST /api/email/canary` | Its key |
 | Make it send (held mail released, `POST /api/email/release`), take out of use, remove; paste the key again | `.../activate`, `.../disable`, `DELETE`; `.../credential` | Its key |
 | Alerts: assign to me; resolve with a reason (words needed for Other) | `POST /api/alerts/items/:id/acknowledge`, `.../resolve` | `?done=acknowledged`, `alert-resolved` |
 | Audit export: two dates (7 days default), fetched by the browser | `GET /api/audit/export?since=&until=` | The CSV |
 | Theme (`POST /do/theme`, `theme` and `back`) | The `oltrem_theme` cookie (cleared for system) | `back` when a portal path, else Home |
 | Sign out (account menu, `data-reload`) | Behind Access `SIGN_OUT`, `POST /api/iam/me/sign-out`, then `/cdn-cgi/access/logout`; locally `/local/sign-out` | Out of the portal |
+
+The rest (requests, approvals, reviews, groups, the Vendor's access, lists, website forms) call the API
+route of the same name and come back with its key.
 
 Every page sits in [the frame](frame.md#the-frame).
