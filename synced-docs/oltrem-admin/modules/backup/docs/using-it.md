@@ -144,10 +144,10 @@ the newest of each kind and outcome. Copies go after 90 days by the bucket's rul
 An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`). The first press
 only says what it would undo: changes, people, those to access. The second, after a typed word:
 
-1. reads what must survive it: `restore.rules.keep` (sent mail, who unsubscribed, connected
-   services) and `rules.ended` (blocked people, stopped or renewed keys, links and sign-ins, how
+1. reads what must survive it: `restore.rules.keep` (papers a client has, payments, sent mail,
+   who unsubscribed, connected services) and `rules.ended` (blocked people, stopped or renewed keys, links and sign-ins, how
    the Vendor may enter; what works by itself and is off or gone today comes back off; an answered
-   deletion request opens again), at most `KEEP_MAX` rows each, and the audit entries since, as a
+   deletion request opens again; hours billed and days to repeat stay), at most `KEEP_MAX` rows each, and the audit entries since, as a
    file under `logs/restores/`;
 2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
 3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends again what had ended,

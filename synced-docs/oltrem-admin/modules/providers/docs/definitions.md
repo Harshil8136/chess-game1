@@ -2,7 +2,7 @@
 title: "@oltrem/providers: the definitions"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-23
 sources: [modules/providers/src/definition.ts, definitions/, registry.ts]
 ---
 
@@ -24,7 +24,7 @@ One file a kind in `src/definitions/`, which names every service it holds.
 | `ai` | For [`@oltrem/ai`](../../ai/README.md) | A key spends nothing until its month limit is set in `ai.limits` |
 | `sms`, `tasks`, `people` | [One piece of work at a time](work.md): a text, a task on a board, a person on a list or in a CRM | 27 services, all in `transport.work` |
 | `botcheck` | Turnstile, checked by `createBotCheck` | False on any doubt |
-| `payments` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) | One restricted key; the portal fills the webhook's secret and id |
+| `payments` | Stripe, Square, PayPal, Razorpay, Mercado Pago and Clip, for [`@oltrem/invoices`](../../invoices/README.md) | All but Stripe in `transport.pay` ([`pay-schema.ts`](../src/pay-schema.ts)): how a page is made, read and closed, and where it may be |
 
 Each is written from the provider's public reference; nothing is guessed, a fingerprint least of all.
 
@@ -38,7 +38,7 @@ form, its `token` stands in for the key, and `open` renews it when it ends withi
 
 | Part | What it says |
 | --- | --- |
-| Transport | Ten email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Two use the SMTP client (Sender's relay on 587, any server; 30 s to hand over, then 60 s) |
+| Transport | Most email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Four use the SMTP client (Sender's relay on 587, Fastmail, Zoho Mail, any server; 30 s to hand over, then 60 s) |
 | Copies | Every HTTP definition but Sender's sends `cc` and `bcc` in its own field (`{{message.cc}}`, `{{message.ccList}}`); SMTP writes `Cc` and never `Bcc` |
 | Auth | `bearer`, `basic`, `api-key-header`, `sigv4`, `smtp-plain`, `none` |
 | `about`, `countries` | What it does in a few everyday words, which the search reads (`definitions/about.ts`); `countries` only for one that works nowhere else |
@@ -64,6 +64,8 @@ also pinned in the seal.
 | Mailjet | The `MessageUUID` kept; unsigned reports matched by `Message_GUID`; no allowance |
 | Mailtrap | No probe (the canary is the test); no allowance; its identities need an account number no field holds |
 | Gmail | Sign-in only; base64url MIME (`body: 'mime'`); empty-send probe; from `who`; 500 a day |
+| Maileroo | No probe: a sending key reads nothing; a failed report is for good |
+| Zoho CPaaS | A `host` field names the account's data centre; no probe, no delivered report; `send.noBulk` refuses newsletters, as its rules do |
 | SMTP2GO | A 200 counts only while `data.failed` is 0 (`send.acceptedWhen`); unsigned reports by `email_id`; the month's cycle as allowance |
 
 ## The contract

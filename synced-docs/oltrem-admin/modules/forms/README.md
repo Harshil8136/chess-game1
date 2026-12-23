@@ -13,7 +13,7 @@ const modules = [iam.module, forms.module /* , ... */];
 
 It returns `store` and the manifest; it stands on IAM. `send` is the email module's, with the plain
 `forms.message` template; without it no reply goes by email and nobody is told of new answers. `onAnswer(env, answer)` is called after each public answer is saved
-(`tenantId`, `formId`, `formName`, `entryId`, `at`, `answers`), out of the sender's wait, errors to
+(`tenantId`, `formId`, `formName`, `entryId`, `at`, `answers`, `came`), out of the sender's wait, errors to
 `report`; the portal joins forms to other parts there (the client template feeds the CRM).
 
 Four capabilities on bit plane 11, read at the form's place (an IAM scope; a role there or above
@@ -71,7 +71,7 @@ sender saw.
 (`forms-maker.tsx`, `/ui/form-maker.js`) is the form as its own editor: written and arranged in
 place, a typed question's kind guessed from its words, each change saved at once and never over
 somebody else's (`seen`). `/forms/:id/online` has the code. One answer's page (`forms-answer.tsx`):
-what they sent and the replies, its status, who has it, **Make a quote**, **Add a task**.
+what they sent and the replies, its status, who has it, **Make a quote**, **Add a task**. The list has the switch of the ready-made automation `enquiry-draft` (`forms-self.tsx`); with it on, leave `crm.form_answers` off `quote`, or each enquiry gets two drafts.
 
 ## The routes
 
@@ -81,7 +81,7 @@ what they sent and the replies, its status, who has it, **Make a quote**, **Add 
 | `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, words or page after sending, who is told (`seen`: refused when changed since, `KIT-E-2306`); remove with answers; new address |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
 | `PUT /forms/:id/fields` | `forms.design` | The whole list, in order; a field sent with its `id` keeps it. Answers `ids`, `updatedAt` |
-| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form (with `botcheck`, the site key), its answers with counts, one with its notes, the CSV |
+| `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form (with `botcheck`, the site key), its answers with counts and `waiting`, one with its notes, the CSV; `usually`: the middle of the last 30 replies' minutes |
 | `POST /forms/:id/entries/:entry/read` | `forms.read` | `{ read: true }` (or no body) or `false`; 204 |
 | `PATCH /forms/:id/entries/:entry`, `POST …/notes` | `forms.handle` | Mark, take or let go; a note, or an email reply |
 | `DELETE /forms/:id/entries/:entry` | `forms.remove` | Removes it with its notes |
@@ -108,6 +108,7 @@ automations hear of it.
 | `0071` | `forms_entries.read_at`, every answer already in marked read, and the index `forms_entries_unread` |
 | `0175` | `forms_entries.first_reply_at`, backfilled from reply notes; index `forms_entries_replied` |
 | `0314` | `forms_forms.after_send`: the words after sending |
+| `0316` | The index `forms_entries_waiting`: `view=waiting`, new or open with no reply |
 
 Block `2300`–`2399`: `KIT-E-2301` a value does not fit, `2302` the limit of forms or fields, `2303`
 the name is taken, `2304` no email to answer, `2305` too many answers, `2306` changed by someone else. Not visible is `KIT-E-0404`,

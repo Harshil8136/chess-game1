@@ -23,7 +23,7 @@ waits, then what works; a tile's name opens its side panel.
 | `?show=calendar` | Google, Apple, Outlook, "Another calendar app"; once made, the button that adds it and the link to copy |
 | `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link"; the `=IMPORTDATA("…")` cell or the Excel steps |
 | `?show=automate` | Zapier, Make, n8n, "Any other app" |
-| `?show=data` | The data services (kind `data`), each a pop-up posted to `/data/connect/<id>` ("Continue with Supabase" or Airtable first where the relay is set), or its connection's page; "Any other database" posted to `/data/connect`. A refused key answers with the data part's page and what was typed |
+| `?show=data` | The data services (kind `data`), each a pop-up posted to `/data/connect/<id>` ("Continue with Supabase" or Airtable first where the relay is set), or its connection's page; "Any other database" posted to `/data/connect`. |
 | `?show=analytics` | The seven analytics apps, greyed without `connect.analytics.manage`, absent where the part is not mounted |
 | `/connect/analytics/new/<app>` | What the pop-up posts to, also a page: steps, name and fields; PostHog and Google start with "Continue with <app>". A refused key reopens the pop-up with what was typed, never the key |
 | `/connect/analytics/<id>` | What it reads, the last check, the last 7 days; Change the key, Check now, Open in <app>, Disconnect, Full view on Reports; a sign-in app adds Reconnect |
@@ -34,7 +34,7 @@ waits, then what works; a tile's name opens its side panel.
 
 The real logos in their own colours, drawn by core-ui's `ServiceLogo` from its one list of services
 (`service-logo.tsx`; files in `packages/screens/logos/`, each with its source in `brand-marks.json`).
-A new service needs its file, that row and its line in the list.
+A new service needs its file and both lines.
 
 ## Logging, tables, personal data, errors
 
@@ -49,10 +49,3 @@ A new service needs its file, that row and its line in the list.
 - **Personal data** (`personal`): each link's kind, name, made and last read.
 - **Errors.** None of its own: a kind or source the person may not make is `KIT-E-0422`, a sheet
   without `connect.share` `KIT-E-0403`, another's link `KIT-E-0404`, too many reads `KIT-E-0429`.
-
-## Not built yet
-
-- Sign in for Plausible, Umami, Cloudflare, Matomo and Fathom (none offers it to an app).
-- One-click for Teams, Google Chat, Excel, Zapier and Make.
-- Calendar items beyond bookings, shifts, time off and tasks.
-- Naming a Google Sheet's account before its link is written.

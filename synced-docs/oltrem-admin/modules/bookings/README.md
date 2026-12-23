@@ -41,7 +41,7 @@ A public resource's link needs no sign-in: plain HTML, no script or cookie, neve
 | Hook | What it does |
 |---|---|
 | `GET /:key` | A week from the first day with a time left: each day open (how many), full or closed; `?day=` its times, `?at=` a time's form |
-| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`); leads to the booking's own link |
+| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`, `from` (what brought them, carried by the page's links); a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`); leads to the booking's own link |
 | `GET /cancel/:id/:token` | The booking's own link: `?done=` after booking or moving, `?file=ics`, `?pick=1` the page again to move it, else change or cancel; token kept as SHA-256; wrong or begun 404 (`3107`) |
 | `POST /cancel/:id/:token` | With `at` moves it under the same guard, 5 times at most; without, cancels once |
 
@@ -52,7 +52,7 @@ Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_m
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
 (30, 90 at most), `host_id` (`booked_by`, told). Guest bookings keep `guest_*`, `cancel_hash`.
 
-After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, tomorrow, cancelled; samples in `src/views.ts`) when
+After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, tomorrow, opened, cancelled; samples in `src/views.ts`) when
 `canSend` allows; else the page gives the link to keep. `tell` notifies the host, by their own choices;
 `onBooked` calls CRM `fromBooking` (contact source `booking`, a note, a task "Prepare for <name>:
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
@@ -62,6 +62,12 @@ is ready to switch on: Monday to Friday 9 to 5, whoever opens it as host.
 **The reminder** (`src/remind.ts`, 0310), off until **Reminder the day before** is on under Features: from
 9 to 19 the day before, each client who booked before today gets one letter for each start
 (`reminded_for`), with a link of its own; its hash joins `remind_hashes`, so older links go on working.
+
+**The waiting list** (`src/waiting.ts`, 0312), off for each page until **Waiting list on full days** is chosen: a full
+day takes a name and an address (`/:key/wait`; the limits of a booking, 200 a page), and the asking has a page that
+ends it (`/wait/:id/:token`). While somebody waits, a job looks every 15 minutes, 9 to 19, at up to 8 of the days:
+the first in line is emailed the open times (`opened`), the next two hours later. Nothing is held. It also ends
+by booking that day, by staff (with Undo), and with the day. It needs the portal's own address (`PUBLIC_HOST`).
 
 **Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.
 
@@ -80,6 +86,7 @@ is ready to switch on: Monday to Friday 9 to 5, whoever opens it as host.
 | `GET /board` (`day`), `GET /resources/:id/week` | `bookings.book` | What the two pages draw, minutes on each day's clock |
 | `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, with a new `title` if given (a title alone needs no free time); takes a cancel back |
 | `GET /public` | `bookings.manage` | Clients book |
+| `GET /public/page` | `bookings.book` | A page that takes bookings now, to send: title, path |
 | `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (100), its week, the last day allowed |
 | `POST /bookings` | `bookings.book` at the place | Books a day, from a time, for minutes |
 | `DELETE /bookings/:id`, `DELETE .../series` | `bookings.book`, booker or manager | Cancels one not ended; with `series` the later ones of it too, and `restore` brings back what went together |

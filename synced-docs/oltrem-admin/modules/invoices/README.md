@@ -24,9 +24,9 @@ const modules = [iam.module, customers.module, /* ... */ withPages(invoices.modu
 | `send` | Nobody is emailed; a sent invoice still waits on the account page. A `waiting` status (no email service yet) is said with a link to Email settings |
 | `isCustomer` | Emails keep their account line |
 | `bindings().bucket` | The client's `FILES`. A PDF is made each time; with it a sent one is kept (`invoices/pdf/<tenant>/<invoice>/v<version>.pdf`), written on send before the email (a failed write fails it) |
-| `payments` | No card payments |
+| `payments` | No online payments |
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
-| The quotes module | The new form starts blank; with it, it offers accepted quotes not billed yet, and `quoteStep` lets an automation make the draft of one |
+| The quotes module | The new form starts blank; with it, it offers accepted quotes not billed yet, and `quoteSteps` lets an automation make the draft of one, or bill and email the first part (`POST /of-quote/deposit`), due in `DEPOSIT_DAYS` and never twice |
 
 Three capabilities on bit plane 29, read at the invoice's place: `invoices.view` (the invoices, lines
 and history), `invoices.make` (make, change, send, email again, record or undo a payment, void) and
@@ -112,25 +112,31 @@ streams the PDF as it was sent (`?credit=N`: that credit note), compared in cons
 wrong token, an ended link or a void invoice. It ends after 180 days; a resend ends every
 link before it; reminders and receipts add their own (`link_more`). Never cached, indexed or passed on.
 
-## Card payments
+## Online payments
 
-`/invoices/payments`, under Billing's Settings tab, for an Owner (`invoices.make` and Owner or Vendor), shows the steps of the
-kit's Stripe definition (`@oltrem/providers`) and one field: a restricted key
-(`rk_`; others are refused) with Checkout Sessions and Webhook Endpoints set to
-Write. On Connect the portal makes its own webhook at Stripe (`HEARD_EVENTS`, to
-`/hooks/invoices/stripe/<connection>/<token>`; an older one gains newer events at its next card payment) and
-seals its signing secret and id beside the key; a refused key is not kept; a
-second Connect replaces the first. A test key (`rk_test_`) shows Test mode, and
-Stripe's public test card then pays only an invoice to an address that signs in here (`src/test-card.ts`). Disconnect removes the
-webhook, then the key.
+`/invoices/payments`, under Billing's Settings tab, for an Owner (`invoices.make` and Owner or Vendor): the
+service customers pay with, one at a time, and every one that can be (`PAYMENTS_DEFINITIONS`). Each opens
+Integrations' own connect page, which posts here; the key is tried first, a refused one is not kept, and a
+new one takes the old one's place. With a test key only an invoice to an address that signs in here can be
+paid (`src/test-card.ts`), as test cards are public.
 
-While connected, each invoice and reminder emailed has **Pay by card** (`src/pay-link.ts`: the PDF link's
-token at `/pay/`, no sign-in, never given to Stripe), as has each invoice owed on `/account`. It
-makes a Stripe checkout page for the balance due, carrying the invoice and company; nothing is stored. Pressed again within the hour: the same page. Paid another way or voided, its open pages close (`src/open-pages.ts`). Checked: the connection's token, the signature
-(five minutes), a paid checkout of this company. Recorded once by its Stripe id; the customer is
-thanked. More than is due is kept and shown to refund. A voided invoice is refused and reported.
+While connected, each invoice and reminder emailed has **Pay online** (`src/pay-link.ts`: the PDF link's
+token at `/pay/`, no sign-in, never given to the service), as has each invoice owed on `/account`. It
+opens the service's page for the balance due; pressed again, the same page. Paid another way or voided, open
+pages close (`src/open-pages.ts`). More than is due is kept and shown to refund.
 
-Then (`src/card-trouble.ts`), once each, audited and in Alerts: a bank payment that failed, a dispute
+**Stripe** (`src/stripe.ts`) has its own code: a restricted key, the portal's own webhook made with it
+(`HEARD_EVENTS`) and its secret sealed beside the key. A call counts with the connection's token, Stripe's
+signature (five minutes) and a paid checkout of this company, once.
+
+**Every other service** is a description (the `pay` block of its definition). Its pages are kept
+(`src/pay-pages.ts`, `0308`) and nothing a call says is believed: the customer's return, the service's call
+and the hourly job `invoices.pages` each only have the page read again there. Its refunds and disputes are not
+heard: a refund is recorded by hand. A page of Mercado Pago or Clip is read daily for 7 days after it closed (`late`),
+as cash and transfers arrive late. PayPal's and Clip's pages cannot be closed early; PayPal takes the money only
+while the invoice still owes it.
+
+From Stripe also (`src/card-trouble.ts`), once each, audited and in Alerts: a bank payment that failed, a dispute
 with its day to answer by, its end (a lost one is a row below 0). A refund that overtakes its payment is answered 409: Stripe sends it again.
 
 ## The routes
@@ -154,8 +160,9 @@ with its day to answer by, its end (a lost one is a row below 0). A refund that 
 | `GET /invoices/:id/payments/:payment/receipt` | `invoices.view` at its place | The receipt, never of an undone payment |
 | `POST /preview` | `invoices.make` at the place | The paper from what is typed so far, saving nothing |
 | `POST /invoices/:id/repeat`, `/repeat/stop` | `invoices.make` at its place | Makes it repeat: `every`, `next` (today or later), `until` (optional), `send`; not a void one. Stops it |
-| `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
-| `GET /hooks/invoices/pay/:token` | the link's token | Stripe's page for what is due (303), or a line on why not |
+| `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Online payments: the service and the ones offered, never the key; connect with `service` and its `fields` (left out, Stripe with `key`); disconnect, `removed` when nothing is left there |
+| `GET /hooks/invoices/pay/:token` | the link's token | The service's page for what is due (303), or a line on why not; `done-<page>` reads that page again |
+| `POST /hooks/invoices/paid/:page` | nothing | Has a page read again at its service; 429 within 3 seconds |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A payment, refund, failure or dispute, above |
 
 Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you

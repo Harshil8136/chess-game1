@@ -63,8 +63,8 @@ may no longer see, it opens nothing.
 | `reads`, `readWindow` | 60 reads in 10 minutes in one isolate, then `KIT-E-0429` for the rest, before D1 is asked (each refusal logged) |
 | `everyone` | 200 links on Everyone's links |
 
-The invoices sheet holds customers' addresses and totals, the newest 500 at the person's places;
-the page says anyone with the link reads them.
+The invoices sheet holds the newest 500 at the person's places; the page says anyone with the link
+reads them.
 
 ## One-click sign-in
 
@@ -101,17 +101,16 @@ An item with a `page` links back to it. `POST /google-calendar/events` and the a
 
 | Safeguard | How |
 |---|---|
-| No secret in a portal | App ids and secrets are relay Worker secrets; it stores nothing and answers only GET |
+| No secret in a portal | App ids and secrets are the relay's; it stores nothing, answers only GET |
 | Only known portals | The relay returns only to an origin in `RELAY_PORTALS`, else no redirect |
-| Only that trip | The answer is sealed (ECDH P-256, HKDF-SHA-256, AES-256-GCM) to a key made for the trip, service and nonce as additional data; the private half stays in the browser under the KEK |
-| Only from the relay | The portal reads the relay's public key from `/key` and refuses any other seal; unreadable, nothing opens |
-| Only this person, now | The trip names person and company; refused after `TRIP_MINUTES` (10), or for another person, nonce or service; the cookie is cleared on every way back |
+| Only that trip | The answer is sealed (ECDH P-256, HKDF-SHA-256, AES-256-GCM) to the trip's own key, service and nonce with it; the private half stays in the browser under the KEK |
+| Only from the relay | The relay's public key from `/key`; any other seal, or none, opens nothing |
+| Only this person, now | Refused after `TRIP_MINUTES` (10), or for another person, company, nonce or service; every way back clears the cookie |
 | Checked three times | The relay keeps only named fields with their prefix (`https://hooks.slack.com/services/`, `https://discord.com/api/webhooks/`); the portal checks again, then Developer |
 | Same permissions | A chat needs `developer.manage`, a sheet `connect.share`; made as the person |
-| No Google token in a portal | The portal picks the link's secret first and sends its address sealed to the relay, which creates the sheet and returns only its address; the link is written only then |
-| Never a dead end | One step only for an app the relay names at `/ready`; the rest get the other way |
-| Setup checklist | At the foot of Apps the Vendor sees each app Ready, or its steps |
-| Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone and the person returns there with it |
+| No Google token in a portal | The portal sends the link's address sealed; the relay creates the sheet and returns only its address; the link is written only then |
+| Never a dead end | One step only for an app the relay names at `/ready`; else the other way |
+| Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone |
 | Every trip said | `connect.oneclick-finish` in the audit log: `ok` with `account` (Google's verified email, Slack's workspace, PostHog's organizations), or `failed`/`refused` with the step that stopped it (`why`) |
 
 
@@ -121,9 +120,9 @@ An item with a `page` links back to it. `POST /google-calendar/events` and the a
 company once the relay is set; starting it without that is refused before the trip. The answer is
 never saved on the way back: it is held sealed under the KEK in a second 10-minute cookie
 (`oltrem_connect_trip_held`, HttpOnly, Path=/connect), and the page asks "Connect <project>?".
-Only **Connect** (a form post, `POST /api/connect/oneclick/held` with `use`) opens it, while the
-person still holds `data.manage`, and saves it through the data part's `POST /api/data/connections`
-(fresh sign-in as always), so a way back someone else hands over cannot connect their database.
+Only **Connect** (`POST /api/connect/oneclick/held` with `use`) opens it, while the person still
+holds `data.manage`, and saves it through `POST /api/data/connections` (fresh sign-in), so a way
+back someone else hands over cannot connect their database.
 Afterwards the cookie keeps only `made.<id>`, so Back or a second press opens that connection
 ("already connected", also on `KIT-E-4104`). **Cancel** clears it.
 

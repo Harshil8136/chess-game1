@@ -85,12 +85,16 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4721 | Automations, New: Send an enquiry to who looks after the client; Open in the builder | Look up a client, then the email; its values are offered in the steps after it |
 | P4740 | Integrations: a Slack, Discord, Teams or Google Chat webhook, Send a test | A small card with your company's name and a button that opens the page |
 | P4742 | Google Calendar connected: automation, Then, Add to Google Calendar, Test | The event is in your "portal" calendar in Google, once |
-| P4741 | Stripe connected: send yourself an invoice, press Pay by card in the email | Stripe's page for what is due, no sign-in; left, "Nothing was paid"; paid, "This invoice is paid" |
+| P4741 | Integrations, Add a service, Get paid online: connect Stripe, Square or another, then send yourself an invoice, press Pay online in the email | The service’s page for what is due, no sign-in; left, "Nothing was paid"; paid, "This invoice is paid" |
 | P4743 | Integrations | What comes in and what goes out, each with its count or last use; one that stopped is amber, first, with Fix. On a computer, lines to the parts it feeds; point at one row to see only its own |
 | P4722 | Calendar, under Home | The day per person; Day: by the hour; a chip hides its kind |
 | P4744 | Integrations, press a text or board service an automation uses | Its automations with switches that save at once, how the text looks, what the service sees; key and checks folded at the foot |
 | P4745 | Billing, open an invoice paid by card or one an automation texted about | One line under its name: the service's logo and what it did, with the day; nothing there on any other invoice |
 | P4723 | Features: Reminder the day before, on (Bookings, Field jobs); then What customers see | Both reminders and the job report, as clients get them |
+| P4746 | Mark a quote paid in parts accepted, tick Email them the first invoice | The customer gets it with Pay online (when connected); the quote says it is on its way |
+| P4747 | Reports, Money | **What brought them**: the month's money by ad, search engine, site or referral. A client's **Source detail** says it too, and can be changed |
+| P4725 | Bookings, Clients book: No waiting list, Keep one; then its link, a day that says Full | A name and an email take you on the list; you show under the hours, with Remove |
+| P4726 | Bookings, Clients book, More, on a phone | The hours are one line; open, every time fits |
 
 ## Passed
 

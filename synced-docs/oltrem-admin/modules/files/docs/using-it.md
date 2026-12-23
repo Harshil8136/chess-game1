@@ -69,7 +69,8 @@ a hidden item it would reveal that the item exists.
 
 Each location keeps new files in the portal's bucket (`FILES`, 10 GB free, shared with backups) or
 the company's own S3-compatible bucket: Amazon S3, R2 in another account, Backblaze B2, Wasabi,
-DigitalOcean Spaces, Supabase Storage (projects joined under Data offered by name), or any endpoint.
+DigitalOcean Spaces, Supabase Storage (projects joined under Data offered by name), Scaleway,
+OVHcloud, Hetzner, Vultr, Akamai, IDrive e2, Tigris, Storj, or any endpoint.
 **Files, Storage** (`/files?show=storage`; changes are an Owner's): pick the service in a sideways
 row, follow its steps, paste bucket, region and key. The key is a storage connection of
 [`@oltrem/providers`](../../providers/README.md), sealed and sent only to its saved address.

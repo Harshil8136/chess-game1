@@ -37,7 +37,7 @@ another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined
 | Lines | As an [invoice's](../invoices/README.md) |
 | Document | An invoice's fields |
 | Currency | `quotes.currency` (empty: the portal's) at the draft; kept |
-| Last day | Today to `validDays` (365) ahead; after it, Expired |
+| Last day | Today to `validDays` (365) ahead, left out: as `/quotes/settings` says; after it, Expired |
 | Note | What is included (2,000) |
 | State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |
 
@@ -68,6 +68,8 @@ The account page lists "Your quotes" with **Accept the quote** and **Decline** w
 ## Draft with AI
 
 With the AI add-on built (feature `quotes`, writer slot) **New quote** has **Draft with AI**. `POST /ai/draft` (`quotes.make` and `ai.assistant.run` at the company; `GET /ai/state`) makes a **draft** through the store's `create` as the person: never sent, 30 days valid. Money is only what the sentence states (else 0, "Price to fill"); products only from the list the person can see; no cost is set.
+
+Automations' step `quotes.draft` (`src/step.ts`) drafts from an AI list or `3 x Oak table` lines, priced by the CRM's list; what has no price it names.
 
 ## The private PDF link
 

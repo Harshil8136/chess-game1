@@ -28,7 +28,8 @@ It stands on IAM and the audit log and adds settings
 `send`: nobody told; `mailOn` makes Email actions Write links.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
-email it adds or finds the contact and company, notes the answer, adds a "Reply to" task due now
+email it adds or finds the contact and company, a new one with its source and **Source detail**
+(`came_from`, `0317`: the ad, search engine or site that brought them), notes the answer, adds a "Reply to" task due now
 and, in `deal` mode, a deal, in `case` mode a case (channel form, medium) instead of the task; each
 only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever edits it
 with the fewest open leads, not anyone off today.
@@ -87,8 +88,8 @@ reads beside its row, a likely duplicate among it: `extras.ts`.
 
 Files (`FILE_TYPES`, 10 MB, 50 a record) sit under `crm/<company>/<id>`; only a picture opens in place.
 
-Following: the maker follows; any reader may. A change, stage move, activity or file reaches each
-follower but the actor through `send` (notification or email, by choice). A note may mention up to
+Following: the maker follows; any reader may. A change, activity or file reaches each follower
+but the actor through `send`. A note may mention up to
 10 readers (`GET /people`): "@" lists them (`data-mention`), or boxes with no script; Reply names its writer.
 
 ## The pages
@@ -97,10 +98,10 @@ follower but the actor through `send` (notification or email, by choice). A note
 |---|---|
 | `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Overview tab: tiles, all jobs, What needs you (`/overview`) |
-| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day, next activity change in the row) or **Board** by status; views, search, **Add** |
+| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day, next activity change in the row) or **Board** by status; views, search, **Add** (an empty list: its form on the page, `first-form.tsx`) |
 | `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
-| `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |
+| `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names it; nobody's leads, deals, cases shared among `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
 | `/crm/contacts/import` | Rights first; one page for a file or pasted rows: columns (`import-sheet.ts`), who is new, here (filled in) or out (**Mend**), then **Import**; or **Google**; **Undo** for a day |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
@@ -119,15 +120,15 @@ left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 **Add** asks few fields; **More details** the rest; text about them fills the rows (`/ui/crm-new.js`), a deal's line too (`crm-deal.js`, `GET /pace`), a known name is named (`GET /same`), a known email filled in (`into`); type to find records
 (`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`data-peek`).
 A record shows what the other parts hold for its people (`related`), a deal and its project by the deal's id too; each Add opens a new quote or invoice for them.
-`store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** for sent and resent when one went, **note** for the rest. `store.dealWon` moves a deal to its pipeline's won stage when a customer accepts a quote (off by default), with the quote's total as its amount when the currencies match, unless the won stage asks for what it lacks. Both skip below the write floor and never throw.
+`store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** when one went, else **note**. `store.dealWon` (off by default) wins a deal when a customer accepts its quote, the total as its amount in the same currency, unless the won stage asks for more. Both skip below the write floor and never throw.
 
 ## The routes
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import`, `GET /last-import`: `crm.import.edit`.
-`GET /feed/:object` (`crm.export`), the Power BI and Excel feed: flat rows of deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (the `Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
+`GET /feed/:object` (`crm.export`), for Power BI and Excel: deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (`Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
-`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline as that person sees it, a next step only proposed; a case's reply box, Draft with AI (`/cases/:id/ai/draft`, never sent).
+`createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline that person sees, only proposed; Plan the follow-up (`/ai/follow-up`, `call-plan.ts`, for `crm.edit`) reads the newest call, meeting or note into tasks to tick, added through `/follow-ups`, and an email that opens in Write; a case's reply box, Draft with AI (`/cases/:id/ai/draft`, never sent).
 The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.
 
 **Draft follow-ups** (`crm.follow_up_days`, off): daily, `crm.follow_ups` (50 a run) gives a contact whose newest thread is ours, N to N+14 days old, a task "Follow up: <subject>" with `crm.follow_up_text` and `data.follow_up`; **Send follow-up** opens Write.
@@ -135,10 +136,10 @@ The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_ac
 Products (0152), what quote and invoice lines are taken from: `/crm/products`, one opened in the side
 panel, with what it sold this year (accepted quotes and invoices no quote led to: `GET /products/sold` of each). `GET /products` (`crm.read`; `after`, `limit`, `archived=1`, `q` starts a name or
 code, or a word of them), `GET /products/:id`; `POST /products`, `PATCH /products/:id`, `/archive`,
-`/restore` and `POST /products/list` (a pasted list, 200; `check` only says) need `crm.manage`. Name, code (unique when not empty), description, unit, price, 20
+`/restore` and `POST /products/list` (pasted; `check` only says) need `crm.manage`. Name, code (unique), description, unit, price, 20
 details. The price and `breaks` (0168: 10 of `{from >= 2, price}`, up in quantity, down in price) are `null` without `crm.money.read`, set only with `crm.money.edit`. Archived,
-never removed. Client prices (0169) replace both for that company, same rights:
-`GET /products/:id/prices`, `PUT`/`DELETE /products/:id/prices/:companyId`, `GET /products/prices?company=`.
+never removed. Client prices (0169) replace both for that company:
+`GET /products/:id/prices`, `PUT`/`DELETE /products/:id/prices/:companyId`, `GET /products/prices?company=`; `GET /price-list`: lines priced by name.
 
 Module parts: search, and the privacy answer (contacts by email). Every change is audited with
 ids and field keys only, never values (`crm.<object>-create`, `crm.link`, `crm.erase`...). A stage move keeps the stages by id and
@@ -148,15 +149,12 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 
 | Migration | Adds |
 |---|---|
-| `0114` | `crm_pipelines`, `crm_stages`, `crm_companies`, `crm_contacts`, `crm_deals`, `crm_activities`, `crm_links`, `crm_fields`, `crm_field_values` |
-| `0115` | `crm_timeline`, `crm_files`, `crm_follows` |
-| `0118` | `crm_bin`; foreign-key-first indexes; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
+| `0114`, `0115` | The first twelve tables, from `crm_pipelines` to `crm_follows` |
+| `0118` | `crm_bin`; `crm_stages.required`, `crm_deals.lost_reason`; a partial index of activity lines |
 | `0121`, `0122`, `0126`, `0128` | Indexes (lines, bin, board, closed deals, calls, due); `renews_on` |
 | `0137`, `0138`, `0139` | Fields: `help`, `in_add`, `removed_at`; ten ready-made details; owner indexes (Team, Unassigned, shared leads) |
-| `0140` | `crm_search` (full-text, no content) and `crm_owner_counts`, kept by triggers: search, Team, board totals and reports read few rows at 100,000 contacts. From 3 letters, by word starts |
-| `0144` | Activities join `crm_search`; Clients indexes |
-| `0145` | `crm_cases`; triggers keep `due_at`, `crm_search` (kind 5) and the counts; Open/Solved indexes lead with a nulled column. |
-| `0146` | `crm_projects`; triggers keep `crm_search` (kind 6) and the counts; open, late (partial), client and deal indexes |
+| `0140`, `0144` | `crm_search` (full-text, no content; from 3 letters, by word starts) and `crm_owner_counts`, kept by triggers: few rows read at 100,000 contacts; Clients indexes |
+| `0145`, `0146` | `crm_cases` (triggers keep `due_at`) and `crm_projects`, both in `crm_search` (kinds 5, 6) and the counts |
 | `0147` | Mine, Unassigned: one (owner, updated) range; Overdue: one partial next-activity range. One or two letters search the newest 2,000 (`SHORT_SCAN`) |
 | `0148` | `crm_emails`, the Email panel's rows (H1): no message copy, one index |
 | `0152` | `crm_products`: unique code when not empty |
@@ -170,7 +168,7 @@ Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
 more first, `4307` too few database writes left today, `4308` too much linked to remove.
 
-Not built: pages for a stage's required fields and a lost reason on one move (the API takes them); record access; automatic sequences by choice.
+Not built: a page for a stage's required fields and lost reason on one move; record access.
 
 ## Tests
 

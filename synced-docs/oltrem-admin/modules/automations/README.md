@@ -70,7 +70,7 @@ An alert an automation raised starts none (`alerts.raise`), so two cannot set ea
 ## Steps that change a record
 
 A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
-`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`. The portal lists them in `actions`; the builder
+`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`. The portal lists them in `actions`; the builder
 draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
 
 - It acts as the person who published the version, with the rights they have at that moment (`actAs`).

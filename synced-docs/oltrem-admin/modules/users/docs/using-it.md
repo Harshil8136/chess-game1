@@ -116,7 +116,7 @@ Under `/api/users`.
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |
-| `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | Mark one (another's is 404) or all read |
+| `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | Mark one read, new again (`read: false`) or put off (`later`, a week at most); or all read |
 | `GET`, `PUT /me/notifications/choices` | `users.self` | How each module tells me; another module or channel is 422 |
 | `GET`, `PUT /me/notifications/times` | `users.self` | When my emails wait: `quiet`, `daily`, `zone` |
 

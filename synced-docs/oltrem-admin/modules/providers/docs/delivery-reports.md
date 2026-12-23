@@ -27,8 +27,8 @@ recipients and none named: the recipient is null, never the first.
 | `ecdsa-public-key` | SendGrid | ECDSA P-256 over timestamp and body, a DER signature | config `webhookPublicKey` |
 | `sns` | Amazon SES | RSA over the documented fields, the certificate fetched from an `sns.*.amazonaws.com` address and cached, the topic equal to the instance's | config `topicArn` |
 | `shared-secret` | Postmark | the password of the basic auth on the webhook's address, compared in constant time | secret `webhookSecret` |
-| `hmac-body` | Mailtrap | HMAC-SHA256 of the body alone, hex, in the header the definition names (`signatureHeader`); no time, so a copy sent again verifies | secret `webhookSecret` |
-| `none` | Brevo, Mailjet, SMTP2GO | nothing: the token in the hook's address is the only guard | none |
+| `hmac-body` | Mailtrap, Maileroo | HMAC-SHA256 of the body alone, hex, in the header the definition names (`signatureHeader`); no time, so a copy sent again verifies | secret `webhookSecret` |
+| `none` | Brevo, Mailjet, SMTP2GO, Zoho CPaaS | nothing: the token in the hook's address is the only guard | none |
 
 A signed timestamp more than five minutes off is refused (SNS's `Timestamp` too), as `KIT-E-1409`
 naming the check. An SNS subscription is answered only at an AWS confirmation address. The public

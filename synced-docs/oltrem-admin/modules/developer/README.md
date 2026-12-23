@@ -44,7 +44,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 
 | Path | Shows |
 |---|---|
-| `/developer` | Chips: Webhooks, API reference, API keys. A card a webhook: its events, last thirty deliveries, switch, **Send again**. **Webhook** takes an address, sends a test, then asks what it hears |
+| `/developer` | Chips: Webhooks, API reference. A row a webhook: its events, last thirty deliveries, the switch; a stopped one first, with **Fix**. **Webhook** takes an address, sends a test, then asks what it hears |
 | `/developer?show=reference` | A note leading to API keys, then each module folded: routes (method, path, summary, capability), hooks, jobs, checks, error codes |
 | `/developer/webhooks/:id` | Its card; the signing key once; **Send a test**, **Edit**, **New signing key**, **Resend missed**, **Remove**; the newest 50 deliveries (`src/deliveries.ts`), a late one with **Try now**; what it hears, as ticks |
 

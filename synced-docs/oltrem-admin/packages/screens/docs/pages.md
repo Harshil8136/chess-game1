@@ -35,8 +35,7 @@ sources: [packages/screens/src/screens.tsx, start.tsx, look-page.tsx, looks.ts, 
 | `/records/:id/settings` | The list's name and who can see it; Remove an empty list | `/api/records/lists` |
 | `/forms` | None yet: six ready forms, each drawn as you press it, fields to untick, Create the form. Then the visible forms, how each is doing and whether it is open | `/api/forms/forms` |
 | `/forms/new?start=` | Name, location, a ready form (`forms-start.tsx`) | `/api/forms/forms` |
-| `/forms/:id?view=&mine=&q=&page=` | The inbox: status chips with counts (to do, new, open, done, all, Unread), unread in bold, the person's own, search, paged; Try, design, download | `/api/forms/forms/:id`, `entries` |
-| `/forms/:id/entries/:entry` | One answer (`forms-answer.tsx`): what they sent; New, Open, Done; Take it; reply by email or keep a note; Make a quote, Add a task; Remove; read for the team on view (`data-seen`) | `.../entries/:entry`, `.../read` |
+| `/forms/:id?view=&mine=&q=&page=`, `/forms/:id/entries/:entry` | The answers (`forms-answer.tsx`, `forms-about.tsx`): the list (To answer, Answered, All; Unread, own, search) beside the person: words, facts, quote, visit, task, client, reply (10 s to undo), notes | `/api/forms/forms/:id`, `entries`, `.../read` |
 | `/forms/:id/design` | The form as its own editor (`forms-maker.tsx`), saved as it is changed; its settings; Remove | `/api/forms/forms/:id`, `/fields` |
 | `/forms/:id/online` | The website code, a new address | `/api/forms/forms/:id` |
 | `/forms/:id/try` | The form as a website shows it | `/hooks/forms/:key` |

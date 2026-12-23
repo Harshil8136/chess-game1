@@ -37,13 +37,12 @@ stuck or repeated tap folded into the tap it marks. A funnel step is
 a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote, so
 it is safe in the question), kept on the connection as the providers option `steps` and counted
 with `windowFunnel` (each step within a day of the one before). A question it does not answer is named in
-`missing`. A key's check asks the figures alone. The hours are on the company's clock when the
-runtime knows it (`clockOf`), else UTC.
+`missing`. A key's check asks the figures alone.
 
 **Cloudflare's domain** (`src/edge.ts`): beside a site tag, or alone, a Cloudflare
 connection reads its website's domain (`zone`, else the token's only domain, found with
 `GET /zones`; a token made for Web Analytics alone is left quiet). `edge` holds every request
-Cloudflare answered, people and bots alike: requests, data, cache share, threats, HTTPS, distinct
+it answered, people and bots alike: requests, data, cache share, threats, HTTPS, distinct
 visitors against the window before, each day (`httpRequests1dGroups`, a year kept), status codes,
 countries, content types, HTTP and TLS versions; over 30 days at most (`httpRequestsAdaptiveGroups`),
 subdomains, pages, cache answers and failed pages. Its security (`edgeSecurityQuery`): what each
@@ -69,10 +68,8 @@ Analytics, Fathom) carry no `zone`. Each part opens the app's own report where i
 | Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Visits apart from visitors, events, channels, speed |
 
 An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API: fresh for `WEB_CACHE_SECONDS` (10
-minutes), kept `WEB_KEEP_SECONDS` (a day) as the fallback. Past its ten minutes, a caller that
-hands in `waitUntil` gets it at once while a new one is read behind it; when the app does not
-answer, the copy is answered with `kept` (why). A refusal with no copy is said in plain words,
-with its page as the fix when a key fixes it.
+minutes), kept `WEB_KEEP_SECONDS` (a day). Past its ten minutes, a caller with `waitUntil` gets it at
+once while a new one is read behind it; when the app does not answer, the copy comes with `kept` (why).
 `connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone` and
 `waitUntil`; the module adds each app's `calls`) answers at most `WEB_MAX` (4) connections.
 `connect.webApps(env, tenantId)` lists them, with logos (`mark`);
@@ -96,17 +93,16 @@ routes mount only with `registry`.
 |---|---|
 | `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check; a sign-in's fields never listed |
 | `POST /analytics` | Connect one (`definitionId`, `fields`, `label`), then a first check; the same site twice is `KIT-E-0422`; typed tokens, or a key for a sign-in-only app, are refused |
-| `GET /analytics/:id` | Its fields that are no secret and its last check |
+| `GET /analytics/:id` | Its open fields and its last check |
 | `GET /analytics/:id/report?days=` | Its report (7 by default); a kept one answers at once past its ten minutes |
 | `POST /analytics/:id/credential` | A new key or field (left out keeps what is saved), checked at once; a signed-in connection's site changes only with a key |
 | `POST /analytics/:id/check` | The last day; again within 30 s, the last answer |
 | `POST /analytics/:id/steps` | PostHog's funnel: two to five `steps`, or none to remove it; another app or one step is `KIT-E-0422` |
-| `DELETE /analytics/:id` | The connection and its sealed key; the app is not touched |
+| `DELETE /analytics/:id` | The connection and its sealed key |
 | `POST /analytics/signin` | After signing in: `held` and `site`; saves (new, again, or that site's), checks, answers `{id, again, check}` |
 
 `GET /links` also answers `analytics` in the same D1 batch. Home's Needs you lists failing connections for
-`connect.analytics.manage`. The registry audits `providers.create`, `.probe`, `.credential`,
-`.remove`.
+`connect.analytics.manage`.
 
 **Google Search Console** signs in only (relay entry `google-search-console`): the
 person picks a site from `GET /webmasters/v3/sites`, kept as `site`. Its Search Analytics queries
@@ -117,8 +113,8 @@ its three-letter codes. No key.
 
 Through the same relay (entries `posthog`, `google-analytics`, `cloudflare`), the key in its own
 window ("Use a key instead"). PostHog needs no app registered (its client id is the relay's
-`/client/posthog`), so the portal renews itself; Google reuses the Vendor's app with offline
-access, renewed through the relay's `/renew/<id>`, which adds the secret.
+`/client/posthog`), so the portal renews itself; Google's is renewed through the relay's
+`/renew/<id>`, which adds the secret.
 
 **Cloudflare** signs in to Cloudflare's own MCP server (`mcp.cloudflare.com`) with
 the relay's `/client/cloudflare`, so no app is registered or made public. Its token opens that
@@ -129,14 +125,12 @@ asks the same GraphQL and `/zones` through it, renewed at `mcp.cloudflare.com/to
 
 1. **Continue with <app>** posts `/connect/start`; the person allows access (read, and for
    Cloudflare optional setting changes).
-2. **The sites.** The portal checks the tokens (a lifetime past a day, such as the 7 days PostHog
-   gives an app like this one, is kept as a day and renewed then), then reads PostHog in the
+2. **The sites.** The portal checks the tokens (a lifetime past a day is kept as a day), then reads PostHog in the
    region that issued the token (`region`, else US then EU; only a 401 tries the other) by what the
    person allowed, as PostHog's scoping requires: chosen projects each by its own address
    (`/api/projects/<id>/`, a list is refused for them), a whole organization by its list
    (`/api/organizations/<id>/projects/`), everything by `/api/projects/`; or Google's GA4
-   properties (`accountSummaries`): at most `SITES_MAX` (12), names cut to 48. How a trip ended
-   (`?trip=`) is said once: the frame drops it from the address, so a reload never repeats it.
+   properties (`accountSummaries`): at most `SITES_MAX` (12).
 3. **Pick one.** Tokens and sites wait in a sealed 10-minute row (`HELD_ROW`); Connect posts
    `/analytics/signin`, which opens it on the server, so no token reaches the page.
 4. **Saved** as a new connection, the one signed in again, or that site's, its tokens replacing a
@@ -148,7 +142,7 @@ sign in again. Press Reconnect on the connection." A pasted key drops the tokens
 
 **The check** (`connect.analytics-check`, every 3 hours, "Check the analytics apps" on Scheduled
 jobs): up to `DAILY_AT_ONCE` (3) connections unchecked for 20 hours, oldest first, one at a time. A
-change of state is logged once; otherwise only the check's time is written.
+change of state is logged once.
 
 **Words.** Buttons say "Continue with <app>" and "Reconnect", never "Sign in with": Safe Browsing
 flagged a portal as phishing for a logo beside sign-in words and a key box. No page shows both

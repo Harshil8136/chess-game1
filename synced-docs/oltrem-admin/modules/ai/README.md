@@ -1,7 +1,7 @@
 # @oltrem/ai
 
 The portal's own AI: Workers AI by default, another provider with a key the
-company added, every call inside spending limits. Tables in `AI_DB`. An add-on (part `ai`, on from the start), in the sidebar group **AI**.
+company added, every call inside spending limits. Tables in `AI_DB`. An add-on (part `ai`, on from the start).
 
 ## Pages (one set of tabs, its own Settings last)
 
@@ -13,12 +13,10 @@ company added, every call inside spending limits. Tables in `AI_DB`. An add-on (
 | Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: the library, how often each item answered, Try it, questions to answer |
 | Settings | `/ai/settings` | `ai.settings.manage`: how AI acts, what each role gets by section (`reachOf`), spending (`ai.budget.manage`), features, privacy, instructions with a Test |
 
-Pages save settings as the person, by `PUT /api/settings/values/:key`.
-
 ## Routes under `/api/ai`
 
 Write a route with `routesOf(kit)` (`kit.ts`), a query with `` sql(db)`…` `` and several at once with `trip` (`sql.ts`), a panel button with `ai-kit.js`.
-Each route's `summary` says what it does. What those leave out: `POST /ask` answers `call`, `conv`, `cost`, `model` and `sources`, the header `x-ai-used` (0 to 100), and NDJSON with `accept: application/x-ndjson`; `POST /file` gives a file's words for `files` of `/ask`; `GET /reach?parts` sorts what AI may do by part; `GET /convs?find=` searches, `/convs/:id` gives the last six exchanges.
+Beside each route's `summary`: `POST /ask` answers `call`, `conv`, `cost`, `model` and `sources`, the header `x-ai-used` (0 to 100), and NDJSON with `accept: application/x-ndjson`; `POST /file` gives a file's words for `files` of `/ask`; `GET /reach?parts` sorts what AI may do by part; `GET /convs?find=` searches, `/convs/:id` gives the last six exchanges.
 
 ## Asking
 
@@ -26,8 +24,8 @@ Each route's `summary` says what it does. What those leave out: `POST /ask` answ
 then five knowledge passages, or a small library whole, as data.
 The company's layer wins. The page title and a file's words (`file.ts`; never kept, every change waits from then on)
 go in the next message, fenced. `/calls.csv` for everyone also needs `ai.logs.read`.
-`leaks.ts` runs a call written as words; `check.ts` looks at every answer last. A real wrong answer goes in the template's `ai-said.test.ts` first.
-A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`. `library.ts` finds an answer's sources by the words and numbers it repeats (`ai_knowledge_use`). A deleted item can come back for 30 days.
+`leaks.ts` runs a call written as words; `check.ts` looks at every answer last. A wrong answer goes in `ai-said.test.ts` first.
+A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`. `library.ts` finds an answer's sources by the words and numbers it repeats (`ai_knowledge_use`).
 
 ## Data tools and cards
 
@@ -39,7 +37,7 @@ The model gets the API-keys door's tools (`portal.door`, as the person); with `a
 `verbs.ts` holds its own verbs: code picks the place (`places.ts`); after outside words it only links. A missing right becomes a ready request (`needs.ts`); `who-may.ts`: who opens a page. `more_tools`, `use_tool`: any other section.
 `pieces.ts` and `piece-*.ts`: only `ask_person` and `remember` are tools of the model; code picks the rest from the calls made. Three or more changes of one kind are a list to tick, others a plan; two or three records of a kind stand side by side; a list with an export has Download. No piece runs a change by itself.
 The browser keeps the chat and its reads sealed (`/ui/keep.js`, `GET /api/iam/me/keep`): sign-out, the sign-in's end and 12 hours wipe them; a copy decides no right. A deleted chat can show till then.
-`open-form.ts`: the form open on the page goes with each question (`/ui/ai-form.js`; never a secret, nor a field that saves as it changes), and `fill_form` writes into it: whole fields or a few words, never pressing Save or Send. Words typed since stay the person's. `mail-design.ts`: an email's design as Mail's blocks, which `/ui/ai-mail.js` puts on the draft. `doc-lines.ts`: a quote's or invoice's lines as one field, a row a line; the editor (`/ui/doc-editor.js`, `oltremFields`) keeps what a line already holds, finds the customer and fills a missing price from the price list.
+`open-form.ts`: the form open on the page goes with each question (`/ui/ai-form.js`; never a secret, nor a field that saves as it changes), and `fill_form` writes into it: whole fields or a few words, never pressing Save or Send. Words typed since stay the person's. `mail-design.ts`: an email's design as Mail's blocks, which `/ui/ai-mail.js` puts on the draft. `doc-lines.ts`: a quote's or invoice's lines as one field, a row a line; the editor (`/ui/doc-editor.js`, `oltremFields`) keeps what a line already holds, finds the customer and fills a missing price from the price list. `price-fill.ts` does the same for a draft AI makes itself: a price neither the person nor a record gave is the list's (`GET /api/crm/price-list`), else 0 and said. `here.ts` reads an email or a form's entry on the page whole.
 `views.ts` and `reports.ts` make blocks (figure, ranking, list, record) of each read; the model picks up to three by a marker (`view-book.ts`). `business_report` reads the reports.
 `trace.ts`: one trace a question in the bucket, never its content.
 

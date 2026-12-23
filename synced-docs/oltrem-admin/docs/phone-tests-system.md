@@ -36,8 +36,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P4690 | Databases: Copy backups to the portal, then Back up all now; Download a copy | "Copies in the portal" lists each database within a minute; the file opens with `pg_restore -l` |
-| P4645 | Servers, a server, Settings, AI apps: let a key in, Look and act; ask that app to restart a container | Approvals names the container and the server; your yes runs it once |
 | P4766 | Status, Usage, Storage | A meter each for Main, Email and AI database, all of 500 MB |
 | P4735 | Alerts, an open one; then the same line on Home's Needs you | What happened, what to do, a button to the page it is done on; a failed check also has Check again |
 | P4790 | Servers, a server, Security: Add account with your key; Change, Lock, then Unlock it | It signs in over SSH with the key; not while locked |
