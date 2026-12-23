@@ -126,7 +126,7 @@ See [services.md](docs/services.md).
 | `GET /money/owed`, `/received`, `/tax`, each with `/csv`; `/sales/csv` | `invoices.view` | The money pages' figures (`src/ledger.ts`, `0228`); `from`, `to` are days, this month when left out. `sales`: each invoice and credit note with its taxes (`src/sales.ts`) |
 | `GET /invoices/:id/pdf` | `invoices.view` at its place | A PDF (`paperPdf`): a draft made now, DRAFT across it; a sent invoice the copy kept at send, as sent |
 | `GET /invoices/:id/paper` | `invoices.view` at its place | The printable page: no script or image, not cached; a draft is marked |
-| `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears |
+| `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears. `PATCH` changes a part, as a quote's, with `dueOn` (`amend.ts`) |
 | `POST /invoices/:id/send`, `/resend`, `/remind`, `/pay` | `invoices.make` at its place | Sends a draft (`message`, `email: false` as quotes), emails a sent one again, reminds (`message`), records a payment (`amount` left out: the whole balance; `receipt`; `part` when some stays due); each answers `told` and `waiting` |
 | `POST /invoices/:id/payments/:payment/undo` | `invoices.make` at its place | Undoes a payment, with `reason` |
 | `POST /invoices/:id/credit`, `/refund`, `/correct` | `invoices.make` at its place | The steps above: `amount`, `reason`, `tell`; `amount`, `method`, `receivedOn`, `reference`, `note`; correct answers the draft's `id` |

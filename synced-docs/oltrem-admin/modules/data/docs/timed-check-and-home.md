@@ -93,7 +93,8 @@ read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
   after, who, when) for `KEEP_DAYS` (30), pruned on listing and hourly, and on removal or a host
   move; left out of backups (`NOT_COPIED`) and of privacy searches.
 - **Automations:** `data.add-row`, once a run, one `column: value` a line; a value's own line breaks
-  stay in its column (`lines` on the field).
+  stay in its column (`lines` on the field). `data.change-row` finds one row by `column: value`
+  (none or several: refused) and changes what differs, as the row's page does.
 - **Audit:** `data.row-add`, `-change`, `-delete`, `-undo` with the table, a number or UUID
   key (else key column names), the change id and changed columns, never values; a refusal by code
   and title only.

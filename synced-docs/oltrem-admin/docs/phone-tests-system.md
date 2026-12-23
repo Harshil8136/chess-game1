@@ -21,16 +21,3 @@ and look faults run 1 of 21 December: [the fifth](https://github.com/Harshil8136
 The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed
-
-From [using it](../modules/backup/docs/using-it.md#testing-a-copy):
-
-From [README](../modules/github/README.md):
-
-From [README](../packages/core-health/docs/declaring-a-check.md#running-the-checks):
-
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-visual-run-6.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P4790 | Servers, a server, Security: Add account with your key; Change, Lock, then Unlock it | It signs in over SSH with the key; not while locked |
-| P4791 | Same page, Ports: Open a port, then Close it | The list and what a browser reaches agree; closing the last SSH rule is refused |

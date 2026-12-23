@@ -17,13 +17,14 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   `side` and `back` (`oltrem_side` cookie).
 - **Your account**, at the foot: initials, name and role, and a menu (the ellipsis) with it,
   Appearance (`/look`), the theme as three icons, and Sign out. The theme posts `theme` (light,
-  dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
-  `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
-  cross-site form; with the script the colours spread from the button as a circle (450 ms).
-- **On a phone**, (`phone-nav.tsx`) a top bar: Back inside a section, the page's name, the
-  buttons of a page with no tabs (`actOf`), Ask AI, the bell, the account. Along the foot `ui-gb`: Home, Tasks (else the first page), Add (six of
-  the nav's `actions`), Search, Menu (every page, two to a row). It leaves on the way down and
-  while typing; `--foot` is its height for what floats. `data-bar` heads drop icon and line.
+  dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie, `data-theme`).
+- **Around the page.** `moves.js` puts the page's colour in the `theme-color` tags and the
+  `oltrem_bar` cookie, which `/site.webmanifest` answers: Android paints an installed app's
+  gesture strip so.
+- **On a phone**, (`phone-nav.tsx`) a top bar: Menu, Back inside a section, the page's name, the
+  buttons of a page with no tabs (`actOf`), Search, Ask AI, bell. Menu slides in the sidebar
+  itself (`aside#portal-menu`), whole whatever `data-nav` says; Add beside its
+  search (six `actions`); `prefs.drawer` is its width. No bar along the foot.
 - **One sidebar, everywhere.** No second pane, no phone section menu. A page's own menu (Email's
   folders, `MailShell`) is drawn in the page: `Frame` renders the body inside core-ui's `SideMenu`
   context, where `MailShell` leaves its folders (`SideMenuData`), then the head, then `PageMenu`

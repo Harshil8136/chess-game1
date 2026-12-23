@@ -67,11 +67,11 @@ is ready to switch on: Monday to Friday 9 to 5, whoever opens it as host.
 day takes a name and an address (`/:key/wait`; a booking's limits, 200 a page), with a page that
 ends it (`/wait/:id/:token`). While somebody waits, a job looks every 15 minutes, 9 to 19, at up to 8 of the days:
 the first in line is emailed the open times (`opened`), the next two hours later. Nothing is held. It also ends
-by booking that day, by staff (with Undo), and with the day. It needs the portal's own address (`PUBLIC_HOST`).
+by booking that day, by staff (with Undo), and with the day. Joining starts automations (`bookings.wait`). It needs the portal's own address (`PUBLIC_HOST`).
 
-**A deposit** (`src/deposit.ts`, 0325), off while a page's **Deposit** is empty: the client pays it by card through
-Stripe. The time is held 40 minutes (`held_until`), staff see **Waiting for payment**, nobody is mailed. Paid: a booking,
-and an invoice of the same id, paid, with no tax. Not paid: `bookings.holds` lets it go; paid too late, it is booked
+**A deposit** (`src/deposit.ts`, 0325), off while a page's **Deposit** is empty: the client pays it online, by
+the service the company connected. The time is held 40 minutes (`held_until`), staff see **Waiting for payment**, nobody is mailed. Paid: a booking,
+and an invoice of the same id, paid, with no tax. Not paid: `bookings.holds` asks that service once more, then lets it go; paid too late, it is booked
 again while free, else the host is told to give the money back. No refund is made by itself, at a cancel either.
 
 **Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.

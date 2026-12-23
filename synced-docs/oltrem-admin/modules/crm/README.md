@@ -108,7 +108,7 @@ but the actor through `send`. A note may mention up to
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names it; nobody's leads, deals, cases shared among `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
-| `/crm/contacts/import` | Rights first; one page for a file or pasted rows: columns (`import-sheet.ts`), who is new, here (filled in) or out (**Mend**), then **Import**; or **Google**; **Undo** for a day |
+| `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Google**; **Undo**, a day |
 | `/crm/:object/new` | What a related panel's **+ Add** opens: company filled in, linked back |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 

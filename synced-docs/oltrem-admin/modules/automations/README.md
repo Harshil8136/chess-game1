@@ -71,7 +71,7 @@ An alert an automation raised starts none (`alerts.raise`), so two cannot set ea
 ## Steps that change a record
 
 A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
-`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`, `data.add-row`. The portal lists them in `actions`; the builder
+`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`, `data.add-row`, `data.change-row`. The portal lists them in `actions`; the builder
 draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
 
 - It acts as the person who published the version, with the rights they have at that moment (`actAs`).
@@ -102,7 +102,7 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs |
+| `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs (`?about=1`: what each was about, for who may read it) |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
 | `GET /using?connection=` | read | The automations with a step through one connection, and what that step is given |
 | `GET /starts` | read | What the reader may do; each event's count on the last 30 days |

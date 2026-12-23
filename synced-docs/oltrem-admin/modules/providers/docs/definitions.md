@@ -22,7 +22,7 @@ One file a kind in `src/definitions/`, which names every service it holds.
 | `analytics` | Read by [`@oltrem/connect`](../../connect/README.md) for `web-report` | Search Console is sign-in only |
 | `storage` | S3 with `sigv4` for [`@oltrem/files`](../../files/README.md) | Any S3 service fits |
 | `ai` | For [`@oltrem/ai`](../../ai/README.md) | A key spends nothing until its month limit is set in `ai.limits` |
-| `sms`, `tasks`, `people` | [One piece of work at a time](work.md): a text, a task on a board, a person on a list or in a CRM | 27 services, all in `transport.work` |
+| `sms`, `tasks`, `people` | [One piece of work at a time](work.md): a text, a task on a board, a person on a list or in a CRM | 28 services, all in `transport.work`; `transport.pull` ([`pull-schema.ts`](../src/pull-schema.ts)) reads the people of eight into Contacts, as it does the customers of Stripe, Square, Razorpay, WooCommerce and BigCommerce and the contacts in Resend and Brevo |
 | `botcheck` | Turnstile, checked by `createBotCheck` | False on any doubt |
 | `payments` | A page to pay on, for [`@oltrem/invoices`](../../invoices/docs/services.md) | All but Stripe in `transport.pay` ([`pay-schema.ts`](../src/pay-schema.ts)) |
 | `accounting` | A copy of each invoice and payment, for invoices too | In `transport.books` ([`books-schema.ts`](../src/books-schema.ts)) |
@@ -48,7 +48,7 @@ form, its `token` stands in for the key, and `open` renews it when it ends withi
 | `about`, `countries` | A few everyday words the search reads (`definitions/about.ts`); `countries` only for one that works nowhere else |
 | Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced; `optional` ones (the webhook keys) may be left out; `pattern` matched whole before any call, on at most `PATTERN_VALUE_MAX` (500) characters |
 | Recipe | Where to make the key, its scopes, test and rotation, what stops without it, and a `guide` (`src/definitions/guides.ts`): the dashboard steps, linked and dated |
-| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic`; a `severity` path reads for-good from the report; `eventsPath` where events sit in an object (Mailtrap) |
+| Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. A path may be a list, the first that holds something read. An entry may say `permanent`, `automatic` or `unless` (reports of it to pass over); a `severity` path reads for-good from the report; `eventsPath` where events sit in an object (Mailtrap) |
 | `domains` | `create`, `read`, `verify` (method, path, body with `{{domain.name}}`, `{{domain.id}}`), `idPath`, the verified path and values, and the records' paths and found values. Resend and Brevo |
 | `identities` | Up to three lists of what the account may send from (`itemsPath`, `namePath` with `*@domain`, `okPath` and `ok`, the display name), `needs`, and `auth: false` with `headers` for a second key. Resend, Brevo, SendGrid, Postmark, Mailgun, SES, Mailjet, SMTP2GO |
 | `status` | The provider's status page (`https://` host, `/api/v2/status.json`) for System status's Service status: Resend, Brevo, Mailgun, Mailjet, SMTP2GO |

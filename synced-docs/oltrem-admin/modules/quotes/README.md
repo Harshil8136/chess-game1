@@ -86,7 +86,7 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `GET /quotes/:id` | `quotes.view` at its place | One, with whether the reader makes quotes there |
 | `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page, stamped with its state |
 | `GET /quotes/:id/pdf` | `quotes.view` at its place | A PDF: a draft made now, DRAFT across it; a sent quote the copy kept at send (made and kept now if none); `version=` one sent before |
-| `POST /quotes/:id` | `quotes.make` at its place | Changes a draft, as an invoice's; `PATCH` changes only what is given (`discountPercent`, or `discountAmount` on top, `addLines`, `validUntil`, `title`, `note`), on a sent quote's next version (`amend.ts`) |
+| `POST /quotes/:id` | `quotes.make` at its place | Changes a draft, as an invoice's; `PATCH` changes only what is given (`discountPercent`, or `discountAmount` on top, `addLines`, `editLines` by a line's text, `validUntil`, `title`, `note`), on a sent quote's next version (`amend.ts`) |
 | `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft (`message` tops the email; `email: false` only marks it as sent, `byHand` until one goes), or emails an open one again under a new key; answers `told` and `waiting` |
 | `POST /quotes/preview` | `quotes.view` | Paper and totals for a body, not saved (the live preview) |
 | `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |

@@ -98,14 +98,16 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4755 | Add a service, Log calls with clients: connect one, call from a client’s number, let it ring out | Within 20 minutes it is on their page with a task to call back, done once you spoke |
 | P4725 | Bookings, Clients book: No waiting list, Keep one; then its link, a day that says Full | A name and an email take you on the list; you show under the hours, with Remove. **More**: the hours in one line |
 | P4728 | Automations, New, Follow up quotes: tick two, Switch on 2, then Undo | Both Live under it; after Undo back in the list, ticked |
-| P4729 | Automations, New, Start blank: A customer is added; add Send an email, then press 3 to fix | A list of what is missing; a press opens the step; + Email fills To |
+| P4729 | Automations, New, Start blank: A customer is added; add Send an email, then press 3 to fix | What is missing, each opening its step; + Email fills To. Add If: State, is, active: all picked from lists |
+| P4730 | The same automation: Test, then its Runs | It says whom it was tried on by name; each run says whom it was about, a link you can open |
 | P4751 | Integrations, Add a service, Keep the books: connect one, send an invoice | Within the hour it is there with its customer, once; paid here, its payment too |
 | P4752 | Integrations, Add a service, Follow your parcels: connect one, mark a shipment shipped with a real number | Within the hour its page says the last scan; once there, it is Delivered by itself |
 | P4753 | Integrations, Add a service, Bring in bookings, forms and orders: connect one, then book, answer or buy there | Within 15 minutes the person is in Contacts with it; a booking has a task too |
 | P4728 | Automations, New, Follow up quotes: read each, tick two, switch on | Both are Live under it, with Undo |
 | P4790 | Connect Twilio, Bird or Quo, then text its number from a client’s phone | Within 15 minutes the text is on their page, with one task to answer |
 | P4791 | On a client’s page, More, Texts (or Text back under their text): write one, Send; then text Stop from their phone and send again | It arrives and stands in the conversation; after Stop the box is gone and says why |
-| P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
+| P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe or Square connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
+| P4794 | Automations, a new one, step Change a row in a table: a database with editing on, a table, Which row `email: …` and What changes `status: Paid`; run it | That one row says Paid, with a link to it on the run; Data, Changes undoes it. An address two rows have changes none and says so |
 
 ## Passed
 
