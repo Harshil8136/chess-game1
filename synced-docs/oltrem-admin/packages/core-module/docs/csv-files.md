@@ -33,7 +33,9 @@ dashes and 60 characters. Pages take them from `@oltrem/core-module/csv`, which 
 a timed one with `starts` and `ends` as ISO times, an all-day one with both as days (`YYYY-MM-DD`,
 `ends` the last day). A module that keeps dated work gives its store a `calendar(env, session,
 from, to)` that answers the person's own items, each one they may still see; `@oltrem/connect`
-reads them into the person's calendar link (bookings, shifts, time off and tasks today).
+reads them into the person's calendar link. The manifest's `calendar` (`{ capability, read }`) puts
+it on the company's Calendar page: `GET /api/<module>/calendar?from=&to=`, eight days at most, for
+everybody the reader may see, each a `TeamEntry` (`who`, `client`, `href`, and `as: 'hours' | 'off'`).
 
 ## Pages to print
 

@@ -57,7 +57,8 @@ only** (no download through the portal; a screenshot still can) and may end on a
 sees all; else None on the item or above hides; else a restricted folder above not listing them
 hides; else the highest of their roles and the entries on the way. Entries widen only within the
 route gates (View from another place still needs `files.read` somewhere). A place with no entries
-costs two small reads a request. Ended entries go after a month; a purged item's entries go with it.
+costs two small reads a request. Who may not see all of a folder neither trashes nor deletes it, and
+nothing is restored out of a restricted folder still in the trash. Ended entries go after a month.
 
 **Access review** (`files.access`): every entry at the person's locations, soonest to end first,
 then no end (500); **Ends within 14 days** and **Ended** filter; **End access** ends the ticked in

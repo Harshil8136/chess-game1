@@ -108,10 +108,11 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
 - **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day
   (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
   guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
+- A key stops with its owner: switched off for good, blocked for as long (`key-lookup.ts`).
 - **Guards** (`0120`, `guard` JSON): `askFirst` refuses any change but an approved
   run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
-  `daily`; `aiMoney` (money shown to AI apps, else hidden by field and in sentences),
+  `daily`; `aiMoney` (money shown to AI apps, else left out by the CRM and hidden by field and in sentences),
   `hideApi` (direct calls hidden too). A key
   tightens guards, never loosens them; gives at least its own `STRICT`. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
   Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` (`iam.tidy`)

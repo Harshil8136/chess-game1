@@ -20,8 +20,8 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
   `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
   cross-site form; with the script the colours spread from the button as a circle (450 ms).
-- **On a phone**, (`phone-nav.tsx`) a top bar: Back inside a section, the page's name, Ask AI,
-  the bell, the account. Along the foot `ui-gb`: Home, Tasks (else the first page), Add (six of
+- **On a phone**, (`phone-nav.tsx`) a top bar: Back inside a section, the page's name, the
+  buttons of a page with no tabs (`actOf`), Ask AI, the bell, the account. Along the foot `ui-gb`: Home, Tasks (else the first page), Add (six of
   the nav's `actions`), Search, Menu (every page, two to a row). It leaves on the way down and
   while typing; `--foot` is its height for what floats. `data-bar` heads drop icon and line.
 - **One sidebar, everywhere.** No second pane, no phone section menu. A page's own menu (Email's

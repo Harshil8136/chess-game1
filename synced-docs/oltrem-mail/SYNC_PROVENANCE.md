@@ -3,8 +3,8 @@
 Written by the verify workflow of oltrem-admin from the Oltrem Mail pack it keeps; do not edit.
 
 - source_repository: oltrem-mail, through Harshil8136/oltrem-admin vendor/mail/
-- source_commit: db95210370263fc79cd77811e9763502df8f5664
-- kit_commit: c6f3900ca8439abd613631c811faf7b2fd59baa2
-- synced_at: 2026-12-23T07:15:48Z
-- files_copied: 82
+- source_commit: b304b3d93da0919b1b94cc814f3c11f54ac2dee1
+- kit_commit: 41cfed4f99498e02cd71249edfd99e85a9075091
+- synced_at: 2026-12-23T09:31:20Z
+- files_copied: 83
 - what: every document of oltrem-mail, from vendor/mail/published/

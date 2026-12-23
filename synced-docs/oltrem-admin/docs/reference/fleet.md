@@ -31,6 +31,23 @@ save build minutes:
 - The Vendor setting **Release every 6 hours** pauses the clock. A push of 20+ commits, or of
   none, still builds.
 
+## Take back a release (2026-12-23)
+
+**Take back** on the test portal's Deployments page (the Vendor only, within 7 days; the same right
+as Release now) marks `fleet_back_asked`, with the release the page named, and calls the hook. That
+run releases nothing (`fleet-back.ts`): each portal on the test portal's build goes back to the
+version from before that build first came (its `release_points`), in seconds; the others stay. It
+reads `/healthz`, writes `fleet.back` in the audit log and lists the older build on Deployments,
+which then offers the release before. Selected twice for one release, it goes back once.
+
+- **No data changes**: migrations only add, so the version before runs on the newer database.
+  Restoring data is Backups' work.
+- **The kit is held** (`fleet_back_kit`) from every portal until main has another, or Release now.
+- **What stops it**: Cloudflare refuses a version from before a change of Durable Object classes, and
+  the approval check stops a build whose newest commit is not approved. Both are said; the fix is a
+  new release.
+- **Test portal unreachable**: Cloudflare, Workers, `<worker>`, Deployments, Roll back does one portal.
+
 ## What one run does
 
 0. **Order**: test portals, clients by last try (release or `fleet_failed_at`), then up to 2 new portals (none while
@@ -76,8 +93,7 @@ save build minutes:
    `Fleet: <worker> did not update`, closed when a run leaves it current.
 
 11. **Reads every portal for Client portals** (`fleet-view.ts`): one read-only query each, five at once,
-   60 s in all: version, release, checks, email, last backup, limits, 30 days, paused jobs, open
-   sign-in alerts and 7 days of the kit's own errors (title and code, never the message). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`). The first run switches `github.client_watch` on there; an off stays off.
+   60 s in all: counts, states and dates, and 7 days of the kit's own errors (title and code, never the message). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `github.client_watch` on there; an off stays off.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 

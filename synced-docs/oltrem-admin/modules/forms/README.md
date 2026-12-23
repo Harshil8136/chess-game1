@@ -66,20 +66,21 @@ sender saw.
 
 ## The screens
 
-`/forms` with no form yet, and `/forms/new`, are one page (round 35, 2026-12-22): six ready forms
-(`READY`, packages/screens `forms-start.tsx`), each drawn as a visitor sees it, its name typed and
-its fields ticked in place, then **Create the form** and its code with **Copy**. Fewer than four
-forms: three more are offered under the list. One answer's page (`forms-answer.tsx`) has what they
-sent and the replies on the left, its status, who has it, **Make a quote** and **Add a task** (parts
-on, rights held) on the right.
+`/forms` with no form yet, and `/forms/new`: six ready forms (`READY`, packages/screens
+`forms-start.tsx`), each drawn as a visitor sees it, its fields ticked in place. `/forms/:id/design`
+(`forms-maker.tsx`, `/ui/form-maker.js`) is the form as its own editor: written and arranged in
+place, a typed question's kind guessed from its words, each change saved at once and never over
+somebody else's (`seen`). `/forms/:id/online` has the code. One answer's page (`forms-answer.tsx`):
+what they sent and the replies, its status, who has it, **Make a quote**, **Add a task**.
 
 ## The routes
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /forms` | `forms.read` | The visible forms with new and total answers, the places where one may be made, and `reply` (newest 2,000 of 30 days: `answers`, `replied`, `medianMinutes`, `withinHour` %, `waiting`), one line above the list |
-| `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, page after sending, who is told; remove with answers; new address |
+| `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, words or page after sending, who is told (`seen`: refused when changed since, `KIT-E-2306`); remove with answers; new address |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
+| `PUT /forms/:id/fields` | `forms.design` | The whole list, in order; a field sent with its `id` keeps it. Answers `ids`, `updatedAt` |
 | `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form (with `botcheck`, the site key), its answers with counts, one with its notes, the CSV |
 | `POST /forms/:id/entries/:entry/read` | `forms.read` | `{ read: true }` (or no body) or `false`; 204 |
 | `PATCH /forms/:id/entries/:entry`, `POST …/notes` | `forms.handle` | Mark, take or let go; a note, or an email reply |
@@ -94,7 +95,7 @@ state (Received, Being handled, Done) and staff's email replies, never the answe
 card: it would count forms a person's places do not show.
 
 Audited with ids only, refusals too: `forms.form-create`, `-update`, `-remove`, `forms.key-renew`,
-`forms.field-add`, `-remove`, `-move`, `forms.entry-update`, `-note`, `-remove`. An arriving
+`forms.field-add`, `-remove`, `-move`, `forms.fields-set`, `forms.entry-update`, `-note`, `-remove`. An arriving
 answer is the system's `forms.answer` (answer, form, place, nothing written), so webhooks and
 automations hear of it.
 
@@ -106,9 +107,10 @@ automations hear of it.
 | `0039` | An index on the reply address in lower case, for the account page |
 | `0071` | `forms_entries.read_at`, every answer already in marked read, and the index `forms_entries_unread` |
 | `0175` | `forms_entries.first_reply_at`, backfilled from reply notes; index `forms_entries_replied` |
+| `0314` | `forms_forms.after_send`: the words after sending |
 
 Block `2300`–`2399`: `KIT-E-2301` a value does not fit, `2302` the limit of forms or fields, `2303`
-the name is taken, `2304` no email to answer, `2305` too many answers. Not visible is `KIT-E-0404`,
+the name is taken, `2304` no email to answer, `2305` too many answers, `2306` changed by someone else. Not visible is `KIT-E-0404`,
 not allowed at the place `KIT-E-0403`.
 
 ## Tests

@@ -52,12 +52,16 @@ Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_m
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
 (30, 90 at most), `host_id` (`booked_by`, told). Guest bookings keep `guest_*`, `cancel_hash`.
 
-After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, cancelled) when
+After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, tomorrow, cancelled; samples in `src/views.ts`) when
 `canSend` allows; else the page gives the link to keep. `tell` notifies the host, by their own choices;
 `onBooked` calls CRM `fromBooking` (contact source `booking`, a note, a task "Prepare for <name>:
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
 Google busy times; a staff cancel mails the guest, or says to tell them. A page never saved
 is ready to switch on: Monday to Friday 9 to 5, whoever opens it as host.
+
+**The reminder** (`src/remind.ts`, 0310), off until **Reminder the day before** is on under Features: from
+9 to 19 the day before, each client who booked before today gets one letter for each start
+(`reminded_for`), with a link of its own; its hash joins `remind_hashes`, so older links go on working.
 
 **Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.
 

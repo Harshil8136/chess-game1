@@ -32,7 +32,8 @@ const app = createApp<Env>({
 the same sessions and authorizer, the same audit wrapper. `kek` reads the `KEK` secret from the
 request's env; the envelope is built from it once per isolate, on the first request that needs
 it, so a Worker without the secret answers `KIT-E-1301` only when a credential is stored or read.
-The manifest carries the secret's key recipe, `KEK_RECIPE`: how to make the key with one Node
-command and keep it, how to test it, the rotation through `POST /keys/rewrap`, and what stops
-without it. A Worker that mounts the module therefore lists `KEK` in `secrets.required`
-(`oltrem doctor`, CF-SEC-02), and its generated Key recipes page shows the recipe.
+The manifest carries the secret's key recipe, `KEK_RECIPE`. A Worker that mounts the module lists
+`KEK` in `secrets.required` (`oltrem doctor`, CF-SEC-02).
+
+`tell(env, tenantId, note)` passes a wish for a missing service on (`tellKeepers` of `@oltrem/iam`);
+without it nobody is told.

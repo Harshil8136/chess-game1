@@ -33,16 +33,17 @@ and, in `deal` mode, a deal, in `case` mode a case (channel form, medium) instea
 only when none is open, owned by the lead owner if they read the CRM; with `team`, whoever edits it
 with the fewest open leads, not anyone off today.
 
-Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record,
-pipeline and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
+Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record
+and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
 back), `crm.manage` (pipelines, stages, custom fields, products), `crm.money.read` (see deal amounts
 and totals), `crm.money.edit` (change them), `crm.owner.edit` (reassign), `crm.bin.delete` (remove
 from the bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner
 sets its window).
 `crm.others.read` (`joins` read) is deals owned by others: without it lists, board, search, a
 record's links, Today, Team, the bin and files show only deals they own, another's is not found, and
-the deal tiles, reports and feed are refused; other objects are not narrowed. Without `crm.money.read` every amount the CRM
-answers is null (timeline, CSV, custom money fields) and no list sorts or filters by one.
+the deal tiles, reports and feed are refused. Activities on those deals alone, and their names on
+cases and projects, are hidden. Without `crm.money.read` every amount is null (timeline, CSV, custom
+money fields), and no list sorts or filters by one. A key without money: the same, but writes.
 
 ## The objects
 
@@ -94,10 +95,10 @@ follower but the actor through `send` (notification or email, by choice). A note
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table** (quiet empty cells; a next step's site), **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
+| `/crm/deals` | Deal tiles (`/deal-figures`: open pipeline, won this quarter, win rate, average size and days; money right; 5 minutes). **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
 | `/crm/clients` | Overview tab: tiles, all jobs, What needs you (`/overview`) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; status, owner, day, next activity change in the row) or **Board** by status; views, search, **Add** |
-| `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=` notes, activities, deals, system), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** (a follow-up plan) |
+| `/crm/:object/:id` | A mark before the name; the facts strip; three columns: About (coloured groups, empties folded), the middle's **Overview** (pinned entry, composer with **Follow up**, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (count pills, unlink under "…", Portal access **Invite**); phone and panel `?tab=` with counts; **Follow**, **Call**, **Email**, **Add a deal**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names what waits; nobody's leads, deals and cases shared among those who hold `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |

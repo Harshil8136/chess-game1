@@ -73,43 +73,24 @@ Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/ph
 
 Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-stock.md).
 
-| # | Open | You should see |
-|---|---|---|
-| P3995 | Staff documents | Who has what, two documents a line; press Add, take a photo, Save |
-| P3996 | One of them | Its picture, and the days left on a bar |
-| P3997 | Staff documents, Starting | Somebody new; tick a step, the bar moves |
-| P3998 | Staff documents, Ask | Copy the link, send a photo from it, then Check and Keep it |
-| P3999 | Survey | Ask yourself, press a sad face and a word; Call them, then Put it back; press a face to filter. Ask: mark a project done, ask its client; Ask by itself on and off |
-
 ### Field jobs, Time clock, Bill hours and Onboarding
 
 Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-staff.md), P2630-P3065 and P4100-P4123.
-
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-every-page-sweep.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3273 | Settings, Region | Country, currency, time zone and language picked from lists |
-| P4300 | Backups: a red night; a switch, a logo | Why it stopped; each saves at once |
-| P4301 | Users, Access requests: Give, Undo | Given with an end, then taken back |
-| P4303 | Developer: Webhook, an address, Send a test, Save | The test result, then its card |
-| P4305 | Groups: a face, take out, Undo | Out at once, then back |
-| P4306 | Locations: press one, Add | Its detail opens; Add goes inside |
-| P4307 | Users, Signed in today: Ask on an amber line | Says they were asked |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-settings-tiles-live.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P3207 | Settings, Health and safety tile | "N of M checks OK" or "N checks need a look", then the newest backup's age |
-| P3208 | Settings, System tile | The number of jobs (or "Jobs need a look") and how long ago the last release was |
-| P3209 | Settings, Apps and connections tile | "N connected"; a service that refuses its key or does not answer is named, in the attention colour |
-| P4010 | Features, Add-ons, as the Vendor, on a portal without Mail | Oltrem Mail, unticked; saved, "Added at the next update" |
-| P3211 | Integrations | Bot check: Turnstile, two keys; a wrong secret is refused |
-| P3212 | /account/sign-in, bot check on | Turnstile above the button; no tick, refused |
-| P3213 | A form's Bot check field; a booking page | Turnstile shows; no tick, refused |
 | P4720 | A booking page's link: pick a time, book, then Change or cancel | The day, Add to calendar; a new time or its end, a letter each |
-| P3214 | A user with an API key, Deactivate | Says how many keys stop, links to API keys |
+| P4721 | Automations, New: Send an enquiry to who looks after the client; Open in the builder | Look up a client, then the email; its values are offered in the steps after it |
+| P4740 | Integrations: a Slack, Discord, Teams or Google Chat webhook, Send a test | A small card with your company's name and a button that opens the page |
+| P4742 | Google Calendar connected: automation, Then, Add to Google Calendar, Test | The event is in your "portal" calendar in Google, once |
+| P4741 | Stripe connected: send yourself an invoice, press Pay by card in the email | Stripe's page for what is due, no sign-in; left, "Nothing was paid"; paid, "This invoice is paid" |
+| P4743 | Integrations | What comes in and what goes out, each with its count or last use; one that stopped is amber, first, with Fix. On a computer, lines to the parts it feeds; point at one row to see only its own |
+| P4722 | Calendar, under Home | The day per person; Day: by the hour; a chip hides its kind |
+| P4744 | Integrations, press a text or board service an automation uses | Its automations with switches that save at once, how the text looks, what the service sees; key and checks folded at the foot |
+| P4745 | Billing, open an invoice paid by card or one an automation texted about | One line under its name: the service's logo and what it did, with the day; nothing there on any other invoice |
+| P4723 | Features: Reminder the day before, on (Bookings, Field jobs); then What customers see | Both reminders and the job report, as clients get them |
 
 ## Passed
 

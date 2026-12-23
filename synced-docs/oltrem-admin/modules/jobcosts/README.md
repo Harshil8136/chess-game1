@@ -13,4 +13,7 @@ hour of a person costs is pay data with its own, `jobcosts.rates`.
 | Hour costs | The first counts for all hours, a change from its month on |
 | Privacy request | What an hour of the person costs, and hours typed for them |
 
+The list ([kept.tsx](src/kept.tsx)) counts the cents kept over the finished jobs that have an invoice
+and costs; the rest are named, not counted. Its three orders are in the address (`by=`).
+
 Routes are under `/api/jobcosts`, their shapes in `src/types.ts`; the sums are in `src/sums.ts`.

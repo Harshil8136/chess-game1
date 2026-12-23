@@ -155,7 +155,14 @@ Each kit file's integrity hash is in `kit.json`.
 | `0301_find_jobs.sql` | `@oltrem/fieldjobs` |
 | `0302_shipping_arrives.sql` | `@oltrem/shipping` |
 | `0303_quotes_heard.sql` | `@oltrem/quotes` |
+| `0304_fieldjobs_report.sql` | `@oltrem/fieldjobs` |
 | `0305_crm_linked_events.sql` | `@oltrem/crm` |
+| `0306_providers_work.sql` | `@oltrem/core-config` |
+| `0309_providers_work_held.sql` | `@oltrem/core-config` |
+| `0310_bookings_remind.sql` | `@oltrem/bookings` |
+| `0311_fieldjobs_remind.sql` | `@oltrem/fieldjobs` |
+| `0313_providers_work_record.sql` | `@oltrem/core-config` |
+| `0314_forms_after.sql` | `@oltrem/forms` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

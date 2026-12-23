@@ -15,10 +15,4 @@ Owed from before 2026-11-27, and from 7 to 10 December: [the archived list](http
 
 ## Owed
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-access-round-26.md):
-
-| ID | Do | Expect |
-|---|---|---|
-| P4462 | Vendor access: press 1 hour, no reason | The cursor goes to Why |
-| P4463 | Write why, press 1 hour, then Shut it now | Open, then shut; the visit is listed |
-| P2985 | Phone: a case or a project | Back link above the name, not over it; the star on the name's line, buttons under it |
+Nothing now.

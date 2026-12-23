@@ -51,7 +51,7 @@ in a PDF's compressed parts pass unseen.
 years; up to 3,650 days by API, `KEEP_DAYS_MAX`), and a folder or file can carry a legal hold with
 a reason (`PUT /items/:id/keep`, audited `files.keep`). What a rule or hold covers cannot be
 trashed, deleted or moved (`KIT-E-2413`, saying why and until when); renaming works, and no version
-is pruned under a hold.
+is pruned meanwhile.
 
 **Versions, Starred, Recent.** **Upload a new version** keeps the name, place and links; the new
 content is judged as an upload and stored under its own key (`files_items.content_key`), the old

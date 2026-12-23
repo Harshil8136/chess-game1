@@ -24,12 +24,12 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
    `FixedLengthStream` (R2 needs the length); the other keeps the first 128 KB (`PARSE_BYTES`) for
    postal-mime and is cancelled. A larger message is marked `has_unparsed_attachments`.
 3. A blocked sender is dropped and counted; rules and the spam threshold apply; a Message-ID seen
-   before is kept once. One `db.batch()` writes the message, its thread and its search words.
+   before is kept once. One batch writes the message, thread and search words.
 4. Kept whole or not at all: a failed batch takes the stored copy back and rethrows, so the sender's
    server tries again (or the forwarding address takes it).
 5. `kept` (MailAddonDeps), when handed one, is told the plain facts of each message kept
    and reply sent: ids, direction, the other side's addresses (20 at most), subject, time.
-   Never a body, spam or failed DMARC; a failure is only reported.
+   A scheduled reply is told when it leaves. Never a body, spam or failed DMARC.
 6. A rule may start automations (`mail.arrive`; `starts.ts`): a team mailbox's new conversation from
    a proven sender, once an email, 50 a sender and 200 in all a day; never a machine's mail within
    an hour of ours to its domain. The audit entry names the rule and mailbox, not the sender.
@@ -100,8 +100,9 @@ the portal's colours and one with a background on a light card. Quoted text fold
 - No plus addresses (`sales+t4k9@`): Email Routing passes them on only with subaddressing on, so
   answers would bounce, and stored ids already thread them. An arriving `+tag` is taken off to find
   the mailbox.
-- A conversation shows its latest 200 messages. The same reply pressed again within ten minutes
-  sends nothing more.
+- A conversation shows its latest 200 messages. A reply that could not go stays with its reason and opens it again
+  (`followWritten`). The same reply pressed again within ten minutes
+  sends nothing.
 
 ## 6. Mailboxes
 

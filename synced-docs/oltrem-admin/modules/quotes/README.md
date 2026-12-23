@@ -59,7 +59,7 @@ Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a per
 |---|---|
 | `/quotes` | **New quote**; Drafts, Waiting, Accepted, Declined with counts and sums, each a filter, and from 5 answers how many say yes; rows grouped by next step, one button each. `?email=` shows one customer's |
 | `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft**, or **Send**, which saves and asks on the quote |
-| `/quotes/:id` | Head: client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, the questions to answer; beside it, once accepted, **From quote to paid** (`jobOf`: each step missing says **Make it**), What happened, and what it costs and leaves with `quotes.costs.edit` |
+| `/quotes/:id` | Head: client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, closed and read only once opened (a draft is open), the questions to answer, what it costs and leaves with `quotes.costs.edit`; beside it What happened: each step still to come says **Make it** (`jobOf`), then the last lines |
 | `/quotes/:id/change` | The editor, for a draft |
 | `/quotes/settings` | What a new quote starts with: line details, tax, valid days, Follow-up emails, Discount rules |
 

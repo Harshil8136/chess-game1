@@ -17,8 +17,8 @@ report against the instance's definition and returns `{ deliveryId, payload, sub
 `deliveryEvents(definition, payload)` turns it into the kit's events (`kind`, the provider's event
 name, message id, recipient, ISO time, reason; `permanent` for a bounce or refusal only, null when
 not said; `automatic` for a machine's open or click) and lists unmapped event names as `ignored`.
-The body is the raw text: a signature covers the bytes as they came. Where a report names only the
-message's recipients, the recipient is null when there are several: the first is not assumed.
+The body is the raw text: a signature covers the bytes as they came. Several
+recipients and none named: the recipient is null, never the first.
 
 | Scheme | Provider | What is checked | Key field |
 |---|---|---|---|
@@ -30,19 +30,18 @@ message's recipients, the recipient is null when there are several: the first is
 | `hmac-body` | Mailtrap | HMAC-SHA256 of the body alone, hex, in the header the definition names (`signatureHeader`); no time, so a copy sent again verifies | secret `webhookSecret` |
 | `none` | Brevo, Mailjet, SMTP2GO | nothing: the token in the hook's address is the only guard | none |
 
-A signed timestamp more than five minutes off is refused (SNS's `Timestamp` too). An SNS
-subscription is answered only at an AWS confirmation address. A refusal is `KIT-E-1409` naming the
-check. The public address, `/hooks/email/<instance>/<token>`, is the email module's; its token is
-sealed with the credential (below).
+A signed timestamp more than five minutes off is refused (SNS's `Timestamp` too), as `KIT-E-1409`
+naming the check. An SNS subscription is answered only at an AWS confirmation address. The public
+address, `/hooks/email/<instance>/<token>`, is the email module's.
 
 ## Detection
 
 `detect(domain, definitions, resolve)` asks DNS over HTTPS (Cloudflare's resolver) for TXT, MX and
 one TXT per DKIM selector named (CNAMEs seen on the way), then matches fingerprints. **Strong**
 evidence names the provider (an SPF include of its domain, a DKIM CNAME to its suffix, an MX host,
-its verification record); **weak** only shows a DKIM key at a common selector. A look-alike include
+its verification record); **weak** only shows a DKIM key at a common selector. A look-alike
 (`notmailgun.org`) is no match. `POST /detect` writes one `suggested` instance per new provider,
-"(found in DNS)", no credential, evidence in `detectedBy`; it never sends until a person pastes its
+evidence in `detectedBy`; it never sends until a person pastes its
 key and activates it. `providers.refingerprint` rereads detected domains daily (`now`, `evidence`,
 `checkedAt`, `drift` when less is seen), and `providers.dns` (lane `email`) warns on drift. The extra `providers.domains` (off at first, daily,
 lane `email`) reads at most 10 detected domains, three at a time: one `v=spf1` TXT and a `v=DMARC1`
@@ -104,6 +103,7 @@ kind, status, order). `0051` adds `usage`.
 | `KIT-E-1409` | A report failed its check |
 | `KIT-E-1410` | The provider refused a domain call |
 | `KIT-E-1411` | A stored key's definition now names another host |
+| `KIT-E-1412` | A [text, task or person](work.md) was refused, or gave no clear answer |
 
 ## Not built yet
 
@@ -113,9 +113,5 @@ campaigns one call a message.
 ## Tests
 
 In the Workers runtime beside IAM. `definitions.test.ts`: every kit definition passes the contract.
-`providers.test.ts`: sealed credentials never in a response; fields checked; activation, failover,
-`pick`; client definitions by the Vendor only; host pinning; audit rows; rewrap after a KEK change;
-the probe. `adapters.test.ts`: the template engine, request shapes, SigV4 against AWS's vector, the
-SMTP client refusing to sign in without TLS. `webhooks.test.ts`: signatures made outside the kit,
-tampering, old timestamps, wrong keys. `detection.test.ts`: evidence, look-alikes, drift.
-`mail-dns.test.ts`: SPF and DMARC, the limits. `domains.test.ts`: the domain client.
+`adapters.test.ts` checks SigV4 against AWS's vector, `webhooks.test.ts` signatures made outside the
+kit. The other files are named after what they test.

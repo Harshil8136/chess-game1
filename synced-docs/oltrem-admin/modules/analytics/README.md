@@ -59,11 +59,12 @@ is untouched; removing the cursors and rows rebuilds the counts.
 An extra (`analytics.summary`) that starts off (migration `0074_parts_summary_off.sql` for saved
 lists). The daily job counts the last full week (Monday to Sunday, UTC) against the week before and
 emails each Owner (active, top role at the company, directly or by group, not blocked, `summaryTo` 5
-at most) "Last week at" the company: `summary` sections' figures, a line per `SUMMARY_LINES` work
-done either week, people's changes (not the portal's own), people who used it, the money,
-the steps from visit to payment, each website app's last 7 days, and how to switch it off. Sections
-are read in-process once, as the first Owner, after their route's check; a failing one is
-reported, left out. It sends from Monday 01:00 UTC on the first run that finds the week unsent
+at most) "Last week at" the company, as a letter (`summary.ts`) and as plain lines: what waits now
+(the `todo` of each part in `SUMMARY_WAITS`: invoices overdue, quotes, bills, claims, time off, approvals, a bank
+short, automations that stopped), what customers paid as the one big figure, the other money, the
+steps from visit to payment, each website app's last 7 days, a line per `SUMMARY_LINES` work done
+either week, people's changes and the people (the letter leaves out the steps and these two). All is read in-process once, as the first Owner,
+after its route's check; a part that fails is reported and left out. It sends from Monday 01:00 UTC on the first run that finds the week unsent
 (`analytics.summary_week`), keyed by week and Owner; a week with nothing sends nothing, and a
 failed send fails the job and is made up the next day.
 
@@ -71,7 +72,7 @@ failed send fails the job and is made up the next day.
 
 An extra (`analytics.monthly`) that starts off (migration `0125_parts_monthly_off.sql` for saved
 lists): the Monday summary's code for the last calendar month (UTC) against the month before,
-"Last month at" the company, from the 1st at 01:00 UTC: same Owners, `send` and lines, sections
+"Last month at" the company, from the 1st at 01:00 UTC: same Owners, `send` and lines, without what waits, sections
 read for the month's days against the calendar month before (the website: its last 30). Beside the alerts' "Watched
 for you" it carries `backup`'s "Backed up" (copies made and failed, restore drills passed, days
 since one passed) and `iam`'s "Who has access" (people who can sign in, added and switched off, API
@@ -109,7 +110,7 @@ clock. Whose work narrows actions, not people figures.
 | `GET /firsts`; `GET /use` (`month`) | `analytics.read`, company-wide | the first day counted and the firsts worth saying; the month of Portal use |
 | `GET /activity` (`days` 1 to 90, default 30; `to` in the last year; `who`; `area` or `action`) | `analytics.read` | `range` with `to`, the marks, an unusual last day, both periods' totals and days, areas (`trended` 8) with moves and daily counts, the `top` (10) actions, the `problems` (6) refused or failed most, people (`busiest` 8), the week of hours, the named work, how far the counts reach and rows waiting; with `area` or `action` all narrowed (`focus`), and `log` (10 rows) for `audit.read` |
 | `GET /web` (`days`) | `analytics.read` | `wired`, each app's report, `failed` |
-| `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`mark`), `failed`; no figures read |
+| `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`logo`, its provider id), `failed`; no figures read |
 | `GET /web/:id` (`days`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); 404 for any other id |
 | `GET /web/:id/live` | `analytics.read` | That app's right now (PostHog): visitors in 5 minutes, pages in 30, views a minute; 404 otherwise |
 | `GET /web/:id/recordings` (`days`, `show`, `visit`) | `analytics.read` | That app's recordings (PostHog): 50 visits narrowed by `show`, and `visit`'s steps; a `show` it does not know or an id of another shape is 422; 404 for another app |

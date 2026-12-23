@@ -33,7 +33,7 @@ header) or the local door gets in; anything else is `wrongAudience`. Read per re
 Worker file loads in Node; an empty tag refuses everyone (`KIT-E-0401`).
 
 **The record.** Access keeps its own cookie; the kit sets none. Each request reads one KV record,
-`sess:<email>` (`SESSION_PREFIX`): the compiled map, its expiry (a day after compiling) and the
+`sess:<email>` (`SESSION_PREFIX`): the compiled map with the locations' names (for `locationsOf`), its expiry (a day after compiling), the
 sign-ins and `prefs` (the person's choices and saved views, so pages read none from D1; `GET /me?holds=` answers which routes' checks pass). It recompiles and writes once when the record is missing, a day old, past `refreshAt` (a
 grant started or ended), or the tenant's policy version moved (checked at most every
 `recheckSeconds`, 300, per person; at once if behind the isolate's). No active account is `KIT-E-2005`. Nothing writes per request

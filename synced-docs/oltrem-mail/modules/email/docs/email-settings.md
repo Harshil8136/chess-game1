@@ -51,3 +51,15 @@ addSettingsSection('mailboxes', async (api) => ({ rows: [{ name, hint, state, wo
 and whether the person may manage, or `null` to add nothing. Mailboxes and Rules are drawn only
 when something is contributed to them. Each source costs the requests it makes, only while the page
 is open: the mail add-on's two sections share one read of the mailboxes and one of the rules.
+
+## What customers see
+
+The kit's page `/settings/customers-see` lists the letters and pages customers get. The client file
+names them in the option `views` (`CustomerView`): each module draws its own with invented data, by
+the code that makes the real one, and only parts that are on are listed. A letter carries its `id`
+(`invoices.sent`), the customer's `first` name, and `written` when a person wrote its `say`.
+
+The company's own words are one setting, `email.letter_words`: by letter, a greeting (`title`), `say`
+and a last line (`end`), 300 characters each, `{first name}` the one blank. `compose` puts them in
+the drawn letter and in its plain copy (`letter-words.ts`), where they are escaped like the rest. An
+empty line is left out; an empty greeting is the standard one.

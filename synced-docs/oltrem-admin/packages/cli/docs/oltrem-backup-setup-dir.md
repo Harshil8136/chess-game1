@@ -37,8 +37,10 @@ newest copy restores, without touching the client's database.
 2. **Open:** `wrangler r2 object get` into a private temporary folder, `age -d`; each size must
    match the run's record.
 3. **Prepare:** an SQLite-format copy (from a database with a search index) drops its
-   transaction, schema writes and the index's own tables, and makes each virtual table again,
-   empty, from its `CREATE VIRTUAL TABLE` line. A D1-format copy loads as it is.
+   transaction, schema writes and the index's own tables, and makes each virtual table again
+   from its `CREATE VIRTUAL TABLE` line: filled when it indexes a table of the copy, else empty
+   until the part that owns it fills it. Every table is made before any row, and a row over D1's
+   100,000 bytes a statement goes in parts. A D1-format copy without such a row loads as it is.
 4. **Read:** the tables and row counts; the migrations table and `backup_runs` must be there.
 5. **Load** into `<database>-drill-<date>-<time>` (`wrangler d1 create`, `d1 execute --file`) and
    **check** every table has exactly its rows.
@@ -46,6 +48,11 @@ newest copy restores, without touching the client's database.
    deleted is named with its command.
 7. **The run's AI and email copies** (keys in `verified`), each in its own scratch.
 8. **Record** a `drill` row in `backup_runs`, read by the backup page and the `backup.drill` check.
+
+**A lost database:** `--into <database>=<copy>` loads that copy of the files bucket
+(`backups/d1/...`, `d1-ai`, `d1-mail`) into a new database, checks it and leaves it; a name that is
+taken is refused. Named as the portal's own (`<worker>-db`), the fleet's next release finds it.
+Tried 2026-12-23 on local D1: all three databases, 226 awkwardly filled tables, came back the same.
 
 Exit `0` passed and recorded, `1` failed or not cleaned up or recorded, `3` no key, no `age`, not
 one D1 and one R2.

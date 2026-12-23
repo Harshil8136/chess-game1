@@ -16,5 +16,6 @@ This README is split by section, so each part can be read whole.
 |---|---|
 | [using-it](docs/using-it.md) | Using it |
 | [definitions](docs/definitions.md) | What the kit ships; what a definition holds; providers with limits; the contract |
+| [work](docs/work.md) | Texts, tasks and people: work as data, never twice |
 | [routes](docs/routes.md) | Routes; renewing a sign-in; the adapters |
 | [delivery-reports](docs/delivery-reports.md) | Delivery reports; detection; status and failover; the checks; credentials; tables and errors; tests |

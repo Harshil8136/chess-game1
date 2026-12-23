@@ -99,7 +99,7 @@ Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 | `/invoices/statement?email=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
 | `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). The last two take any days; each has a CSV. **For the accountant**: a period's CSVs, these and those of bills and expenses, as one ZIP the browser makes (`/ui/books.js`) |
 | `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `?email=` the customer |
-| `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More; the paper; beside it **From quote to paid** (`jobOf`), What happened |
+| `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, closed and read only once opened (a draft is open); beside it What happened: what is still to make (`jobOf`), then the last lines |
 
 The account page lists "Your invoices", how to pay while owed; the title opens the printable page, **Download PDF** the file.
 
@@ -118,18 +118,20 @@ link before it; reminders and receipts add their own (`link_more`). Never cached
 kit's Stripe definition (`@oltrem/providers`) and one field: a restricted key
 (`rk_`; others are refused) with Checkout Sessions and Webhook Endpoints set to
 Write. On Connect the portal makes its own webhook at Stripe (`HEARD_EVENTS`, to
-`/hooks/invoices/stripe/<connection>/<token>`; an older one gains refunds at its next card payment) and
+`/hooks/invoices/stripe/<connection>/<token>`; an older one gains newer events at its next card payment) and
 seals its signing secret and id beside the key; a refused key is not kept; a
 second Connect replaces the first. A test key (`rk_test_`) shows Test mode, and
 Stripe's public test card then pays only an invoice to an address that signs in here (`src/test-card.ts`). Disconnect removes the
 webhook, then the key.
 
-While connected, each invoice the customer owes shows **Pay by card** on `/account`, which
-makes a Stripe checkout page for the balance due in Stripe's units (`toStripe`), carrying the invoice and company; nothing is
-stored. Pressed again within the hour: the same page. The call is checked: the connection's token, its signature
-(five minutes), a paid checkout of this company. One batch then records it once by its Stripe
-id; the customer is thanked. More than is due (the page was open while a payment was typed) is
-kept and shown to refund. A voided invoice is refused, audited and reported.
+While connected, each invoice and reminder emailed has **Pay by card** (`src/pay-link.ts`: the PDF link's
+token at `/pay/`, no sign-in, never given to Stripe), as has each invoice owed on `/account`. It
+makes a Stripe checkout page for the balance due, carrying the invoice and company; nothing is stored. Pressed again within the hour: the same page. Paid another way or voided, its open pages close (`src/open-pages.ts`). Checked: the connection's token, the signature
+(five minutes), a paid checkout of this company. Recorded once by its Stripe id; the customer is
+thanked. More than is due is kept and shown to refund. A voided invoice is refused and reported.
+
+Then (`src/card-trouble.ts`), once each, audited and in Alerts: a bank payment that failed, a dispute
+with its day to answer by, its end (a lost one is a row below 0). A refund that overtakes its payment is answered 409: Stripe sends it again.
 
 ## The routes
 
@@ -153,7 +155,8 @@ kept and shown to refund. A voided invoice is refused, audited and reported.
 | `POST /preview` | `invoices.make` at the place | The paper from what is typed so far, saving nothing |
 | `POST /invoices/:id/repeat`, `/repeat/stop` | `invoices.make` at its place | Makes it repeat: `every`, `next` (today or later), `until` (optional), `send`; not a void one. Stops it |
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
-| `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A card payment or refund, above |
+| `GET /hooks/invoices/pay/:token` | the link's token | Stripe's page for what is due (303), or a line on why not |
+| `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A payment, refund, failure or dispute, above |
 
 Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you
 (overdue, at places the person makes invoices), Reports under Money, and the privacy answer (each

@@ -49,7 +49,6 @@ not do yet. Started or later:
 | `data` | Started: Turso, Neon, Supabase, Airtable and Upstash read and, where turned on, edited with Undo; questions in SQL; a Supabase project's sections; usage. Next: an approval before a change, and links to AWS, Google Cloud, Azure and Snowflake |
 | `customers` | Next: customers who sign themselves up, when a client wants it |
 | `site`, `cms`, `seo`, visitor analytics | Later (plan 4.4) |
-| SMS, WhatsApp | Later |
 | `server` | Built, off at first; the Vendor's first run on a live server is owed |
 | `postgres` | Later, optional |
 | Code risks | The `risks` gate is built. Next: a test that tries every `:id` route with another company's session; the 96 older swallowed errors held by `config/risk-baseline.json`, worked down a file at a time |

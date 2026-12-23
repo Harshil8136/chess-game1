@@ -16,6 +16,8 @@ capabilities, on bit plane 47, are read at the job's place. Its error block is `
 | Sign | A name, with a drawing kept as path data. A change of lines or report clears it |
 | Photos | JPEG, PNG or WebP, 10 MB, 30 a job, in the bucket under `fieldjobs/`; one of a step ticks it |
 | Invoice | A finished job with lines and a client email makes one draft; voiding it frees it. On the story line it is the Visit (`story.ts`) |
+| Report | The visit as a PDF for the client: steps, parts without prices, up to 12 photos, the signature (`report-doc.ts`). A person sends it, with a link that works 14 days at `/hooks/fieldjobs/report/:token`; sending again makes a new one and ends the old. The file is kept beside the photos and leaves with them |
+| Reminder | Off until **Reminder the day before** is on under Features (`fieldjobs.remind`, `src/remind.ts`): from 9 to 19 the day before, one email to the client's address with when, where and who comes; a reply goes to who planned it. A visit moved to another day gets its own (`reminded_for`, 0311). Both letters are in `src/letters.ts`, with their samples |
 | Personal data | The client's name, email, phone, address, photos and signature; a privacy request finds them by email |
 
 Routes: `/api/fieldjobs`; shapes: `src/types.ts`.

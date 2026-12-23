@@ -2,8 +2,8 @@
 
 Platform alerts: a problem the portal finds, raised once by its key and emailed to the people the
 settings name. Raised again while open, it counts up and is not emailed again. Warnings go together
-at 8 AM (`alerts.warnings`); a critical one goes at once. The check or code that raised it resolves
-it; a manager may resolve any open one (a check still failing opens it again on its next run).
+at 8 AM (`alerts.warnings`); a critical one goes at once. What raised it resolves it;
+a manager may resolve any open one (a check still failing opens it again).
 
 ## Using it
 
@@ -15,19 +15,28 @@ const alerts = createAlerts<Env>({
     /* hand { to, subject, text, key } to email; a throw keeps the alert for the next try */
   },
 });
-await alerts.raise(env, { key: 'health.backup.fresh', source: 'backup', severity: 'warning', title: 'No fresh backup' });
+await alerts.raise(env, {
+  key: 'health.backup.fresh', source: 'backup', severity: 'warning', title: 'No fresh backup',
+  detail: 'The newest backup is 3 days old.',
+  todo: 'Open Backups and press Back up now.',
+  page: { label: 'Open Backups', href: '/backups' },
+});
 await alerts.resolve(env, 'health.backup.fresh');
 ```
 
-Mount `alerts.module` beside IAM; it does not depend on email. The client template sends through
-`@oltrem/email` with the plain `alerts.notice` template, and raises a warning for each System health
-problem (a check failed twice in a row), resolved when it passes. Every email ends with the Alerts page's address (`address`, else `PUBLIC_HOST`) and `mainInbox`.
+Mount `alerts.module` beside IAM. The client template sends through `@oltrem/email`
+(`alerts.notice`) and raises a warning for each System health problem (a check failed twice in a
+row), resolved when it passes. Every email ends with the Alerts page's address and `mainInbox`.
+
+`detail` says what happened, `todo` what a person does, `page` where, and `fix` is a button that
+posts one of the portal's own `/api/` routes. The page and
+Needs you show all four, the email all but the button. The client template keeps the words for each System health check in `src/check-advice.ts`; a test fails
+for a check with none.
 
 ## Server errors
 
-`alerts.reportError(env, { error, area, ref })` keeps a server error as a warning, so none is lost
-to Workers Logs' sampling; it never throws (a failure goes to the module's `report`, and the next
-occurrence writes both).
+`alerts.reportError(env, { error, area, ref })` keeps a server error as a warning; it never throws
+(a failure goes to the module's `report`, and the next occurrence writes both).
 
 | Part | What it does |
 |---|---|
@@ -35,12 +44,9 @@ occurrence writes both).
 | Title | A kit error's definition title, else "An unexpected error", then the area in brackets |
 | Detail | The message with its code, a kit error's action as "What to do", the reference, last seen, 15 lines of stack (`DETAIL_MAX` 2,000) |
 | Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, `ERROR_KEYS_MAX` 200 keys), the occurrences between added to the next |
-| Ending | The release job resolves one not seen for a day (`ERROR_QUIET_MS`); `resolveErrors(env, area)` closes every open error of exactly that area at once |
+| Ending | The release job resolves one not seen for a day, and other kinds that need nobody after `QUIET_AFTER` days; `resolveErrors(env, area)` closes every open error of exactly that area at once |
 
 A server error whose `status` is 400 to 499 is the caller's fault, not the portal's: `reportError` raises nothing for it (`clientFault`).
-
-The client template's `report`, which every module and the pipeline call, prints the error and
-hands it to `reportError` under `waitUntil`.
 
 ## The email and the job
 

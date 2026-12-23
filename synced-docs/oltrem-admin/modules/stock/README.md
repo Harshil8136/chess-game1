@@ -45,12 +45,14 @@ counted.
 
 | Path | Shows |
 |---|---|
-| `/stock` | A line of numbers (items, low, out of stock); chips All, Low, Archived; a search of names and SKUs; **New item** in a dialog; a table with the item, SKU, on hand, reorder point, location and a Low or Out word |
+| `/stock` | What to order (`order.ts`: six weeks of the last eight weeks' use less what is on hand, never under the mark; under 21 days known, twice the mark) to change, copy, print or email, saving nothing; each item's level, use by week, last day and **Change**; tabs Low, Moves, Archived; a search; **New item** |
+| `/stock?view=count` | **Count**: a location's items one at a time with large keys (`stock.js`), kept in the browser until the end lists what differs and saves it (`POST /counts`, 200 at once); what moved meanwhile is asked for again |
 | `/stock/:id` | Its facts; a form to record In or Out with a note; **Transfer** and **Count** in dialogs; its recent moves; **Edit**, **Archive** (confirmed); an archived item's warning band with Restore it |
 
 Routes are under `/api/stock` (`src/module.ts` lists them, `src/types.ts` their shapes): reading needs
 `stock.read`, every write `stock.edit` at the item's place, a transfer at both. The list reads
-`scanned` (1,000) by name, or `found` (100) for a search; an item shows its latest `moves` (50).
+`scanned` (1,000) by name, or `found` (100) for a search; an item shows its latest `moves` (50),
+and use is read from the newest `used` (2,000).
 
 Module parts: Needs you (the items at or below their reorder point, for people who change stock at
 their place) and search (names and SKUs where readable). Audited, refusals too: `stock.create`,

@@ -50,6 +50,14 @@ shows them first. `list` answers only what this person can act on, by the same r
 checks. Count what is many ("3 requests to decide"). An item may carry an `action` (a label and an API path from `/api/`): Home
 shows its button and `/do/needs-you` POSTs `{}` only to a fix the module still offers.
 
+## What is connected
+
+`flow`: a capability held at the company and `read(ctx)` answering `FlowRow`s: a connection, its side
+(`in`, `out`), the modules it feeds or reads, its page, how often today, why it stopped, what left.
+It adds `GET /api/<module>/flow`, at most 500 rows (`FLOW_ROWS`). Integrations (`/providers`) asks
+every module that has one and joins the rows of one connection by id. Count only what the module
+writes anyway: with no count, leave `today` out and give `last`.
+
 ## Get started
 
 `onboarding`: a capability and `steps(ctx)`, each a title, optional note, page and `done` read from
@@ -59,6 +67,12 @@ apply). It adds `GET /api/<module>/onboarding`, at most 5 steps (`ONBOARDING_STE
 "Get started: n of m done" above Needs you until all are done; `settings.get-started` switches it
 off. The kit's steps come from `providers`, `users`, `iam` (the people named at setup sign in),
 `backup` and `alerts`.
+
+## What customers see
+
+`views`: each email and page the module gives customers (`CustomerView`), made with invented data by
+what makes the real one. A letter's `id` finds the company's own words, so its `title`, `say` and
+`end` hold no fact.
 
 ## Bulk actions
 

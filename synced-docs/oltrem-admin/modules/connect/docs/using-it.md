@@ -26,11 +26,8 @@ const connect = createConnect<Env>({
 const modules = [iam.module, /* ... */ withPages(connect.module, connectPages)];
 ```
 
-The template wires four calendar sources (bookings, shifts, time off, tasks), three sheets (lists
-and forms through `exportCsv`, invoices through `store.csv()`) and three drives (files, invoices,
-quotes). A switched-off module's source offers and opens nothing. No binding, secret or variable is
-added: one-click uses the KEK and the setting `connect.relay`; empty, the cards offer the pasted
-link only. Routes sit under `/api/connect`; apps read `/hooks/connect/calendar/<secret>.ics` and
+A switched-off module's source offers and opens nothing. One-click uses the KEK and the setting
+`connect.relay`; empty, the cards offer the pasted link only. Routes sit under `/api/connect`; apps read `/hooks/connect/calendar/<secret>.ics` and
 `/hooks/connect/sheet/<secret>.csv`.
 
 ## Who may do what
@@ -97,27 +94,10 @@ needs `connect.self`. The portal makes `<company> portal` in the person's accoun
 another account removes and revokes; ended by Google: `calendar:google-sync:ended`.
 `/google-calendar`: `GET`, `POST` (sync), `PUT` (choices), `DELETE`.
 The card's choices, sealed with the tokens (`SyncSettings`, audited `connect.calendar-settings`):
-sources left out, busy check on or off, reminders (Google's, none, 10 or 60 min), and Meet links
-(`off`, `ticked`: bookings with `meet`, `all`: every entry with a `meet` field; never shifts).
-
-```mermaid
-sequenceDiagram
-  participant P as Browser
-  participant W as Portal (behind Access)
-  participant R as Relay
-  participant S as Slack, Discord or Google
-  P->>W: Continue with Slack (form post)
-  W-->>P: 303 to the relay, trip cookie (10 min, sealed under the KEK)
-  P->>R: /start/slack?state (portal, one-time public key, nonce, expiry)
-  R-->>P: 302 to the approval page (portal must be in RELAY_PORTALS)
-  P->>S: Allow
-  S-->>P: 302 to the relay with a code
-  R->>S: exchanges the code (Google: creates the sheet)
-  R-->>P: 302 to /connect/back, the named fields sealed to the one-time key
-  P->>W: /connect/back with the trip cookie
-  W->>R: /key (the relay's public seal key)
-  W-->>P: 303 to the alert (test sent) or the new sheet; cookie cleared
-```
+sources left out, busy check, reminders (Google's, none, 10 or 60 min), Meet links (`off`,
+`ticked`: bookings with `meet`, `all`: every entry with a `meet` field; never shifts).
+An item with a `page` links back to it. `POST /google-calendar/events` and the automation step
+`calendarStep` add an event of the person's own; `GET /google-calendar/free` answers free times.
 
 | Safeguard | How |
 |---|---|
@@ -134,8 +114,6 @@ sequenceDiagram
 | Back to an automation | A Slack or Discord trip may carry `then`, a path under `/automations` only: the channel is saved for automations alone and the person returns there with it |
 | Every trip said | `connect.oneclick-finish` in the audit log: `ok` with `account` (Google's verified email, Slack's workspace, PostHog's organizations), or `failed`/`refused` with the step that stopped it (`why`) |
 
-Teams, Google Chat, Zapier and Make stay on the pasted link (verification, a kept refresh token or
-store listing would be needed).
 
 ### Supabase and Airtable, for the data part
 

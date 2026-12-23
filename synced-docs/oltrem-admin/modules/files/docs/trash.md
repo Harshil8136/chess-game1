@@ -40,7 +40,7 @@ Files**. A kept file is not offered Move or the trash. A missing file offers Bac
 ## Search
 
 The portal's search (`GET /api/files/search?q=`, `files.read`) finds files and folders by name,
-folders first, in the places the person's roles reach, never in the trash or inside a file.
+folders first, in the places the person's roles reach, never in the trash (nor in a trashed folder, as in Recent and Starred) or inside a file.
 
 ## The list and its panel (round 35, 2026-12-22)
 

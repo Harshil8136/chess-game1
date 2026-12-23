@@ -123,8 +123,8 @@ Under `/api/backup`.
 | `POST /restore` | `backup.restore.run`, a fresh sign-in | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now |
 
-Home's card (a module part) says how long ago the newest copy started and how it ended, or a quiet
-Off while the nightly backup is off. `GET /report` (`backup.read`) gives Reports and the monthly
+Home's card says how long ago the newest copy started and how it ended, or a quiet Off while the
+nightly backup is off. `GET /report` (`backup.read`) gives Reports and the monthly
 report "Backed up": copies made and failed, drills passed, days since one.
 
 ## Health
@@ -134,8 +134,7 @@ report "Backed up": copies made and failed, drills passed, days since one.
 | `backup.fresh` | Newest copy within `FRESH_HOURS` (26) | To `STALE_HOURS` (50), no copy yet, or fresh after a failure | Past 50 hours, or no copy and the last run failed |
 | `backup.drill` | The last drill passed, or none was run (said) | Never | The last failed |
 
-`backup.fresh` carries the fix Back up now (`POST /api/backup/runs`): its alert offers it on Home's
-Needs you.
+`backup.fresh` carries the fix Back up now (`POST /api/backup/runs`), offered in Needs you.
 
 The daily `backup.prune` removes run records past `RUNS_KEPT_DAYS` (365), keeping running ones and
 the newest of each kind and outcome. Copies go after 90 days by the bucket's rule.
@@ -145,23 +144,24 @@ the newest of each kind and outcome. Copies go after 90 days by the bucket's rul
 An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`). The first press
 only says what it would undo: changes, people, those to access. The second, after a typed word:
 
-1. reads what must survive it: the client's `restore.rules.keep` tables (sent mail, who
-   unsubscribed) and `rules.ended` (blocked people, stopped keys, links and sign-ins), at most
-   `KEEP_MAX` rows each, and the audit entries since, kept as a file under `logs/restores/`;
+1. reads what must survive it: `restore.rules.keep` (sent mail, who unsubscribed, connected
+   services) and `rules.ended` (blocked people, stopped or renewed keys, links and sign-ins, how
+   the Vendor may enter; what works by itself and is off or gone today comes back off; an answered
+   deletion request opens again), at most `KEEP_MAX` rows each, and the audit entries since, as a
+   file under `logs/restores/`;
 2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
 3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends again what had ended,
    and runs SQLite's check.
 
-A failure takes back whatever had moved, so it ends whole or not at all. The bookmarks before are
-kept in `oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from
-seven days ago, the last migration (older tables would not fit) or email's move into its own
-database (the kept rows would be left there), whichever is later. Files are not touched. Older
-than that, or with the database gone, the encrypted copy is the way back, by the drill's steps.
+A failure takes back whatever had moved: it ends whole or not at all. The bookmarks before stand in
+`oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from
+seven days ago, the last migration or email's move into its own database, whichever is later.
+Files are not touched. For older days: the encrypted copy, by the drill's steps.
 
 ## Testing a copy
 
 **Test a copy**, on the Backups page, opens the newest copies in the browser with the key file,
-which never leaves it (`/ui/backup-open.js`): every piece is checked, tables and rows are counted.
+which never leaves it (`/ui/backup-open.js`), checks each piece and counts tables and rows.
 
 `oltrem backup drill --key <file>`, from a signed-in wrangler, also loads them into a scratch
 database, finds every table and row there and deletes it. Both record a `drill` row.

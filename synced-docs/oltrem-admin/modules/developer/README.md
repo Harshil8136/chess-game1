@@ -38,7 +38,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | Resend missed events | `POST /webhooks/:id/replay` queues the events after `fromSeq` (default the newest it took) up to where the job read, never one it took or still waits on; `replayMax` (1,000) a press, one `INSERT ... SELECT` (no Worker CPU); sent ten a run. Switches it on and wakes the job. Offered with the count while it is off or failing |
 | Automations | `post(env, tenantId, id, {key, type, text?, data})`: one delivery per connection and key, a chat with the automation's own text; an `automationsOnly` connection takes no audit events |
 | Kept | Deliveries `keptDays` (30), pruned daily by `developer.prune`, waiting ones too. Past `pendingMax` (500) waiting, a webhook's new events count as missed; health warns past `lateHours` (24) |
-| Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event one plain line (`LINE_MAX` 300) in the service's body, built just before the request; unsigned; no mentions (brackets replaced, Discord parses none) and no addresses hidden behind link words. The test posts one line. The address, the channel's key, is sealed (`address`) and shown as its host and last 4 characters; one kept before 0208 is sealed by the daily prune a week on, so a step back still sends |
+| Chat alerts | `format` (`WEBHOOK_FORMATS`) `slack`, `teams`, `discord` or `google-chat` instead of `standard`: only the service's own address (and changed only to the same service's); each event a card (`chat-card.ts`: action, name, actor, listed `details`, a link from `origin` and the modules' `facts`), built just before the request; an automation's text stays, a closing https link becoming its link; unsigned; no mentions, no hidden addresses. The address, the channel's key, is sealed (`address`) and shown as its host and last 4 characters; one kept before 0208 is sealed by the daily prune a week on, so a step back still sends |
 
 ## The pages
 
@@ -56,6 +56,7 @@ Limits are `WEBHOOKS` in `src/webhooks.ts`.
 | `POST /webhooks` (`url`, `events`, `description`, `format`), `PATCH /webhooks/:id` (those and `on`), `DELETE /webhooks/:id` | `developer.manage` | Add, change, remove |
 | `POST /webhooks/:id/rotate` (`overlapHours`), `/test`, `/replay` (`fromSeq`; `{queued, fromSeq}`), `POST /deliveries/:id/retry` | `developer.manage` | Rotate, test, resend, retry |
 | `GET /board`, `POST /webhooks/:id/resend` | `developer.read`, `developer.manage` | Each webhook with its last 30 deliveries; send again those that did not arrive, oldest first, 5 a press |
+| `GET /flow` | `developer.read`, at the company | Each webhook that is on or failing, for Integrations: sent today, from which parts, why it stopped (`src/flow.ts`) |
 | `GET /reference` | `developer.read` | The API as the modules declare it; `?schemas=all` or `?schemas=iam,files` adds route bodies as JSON Schema, once per isolate |
 
 Module parts: Reports' Services section (deliveries through and failed, share on the first try,

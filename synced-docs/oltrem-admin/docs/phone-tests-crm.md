@@ -19,21 +19,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3735 | Accept a quote, open its deal | Mark the deal won; Undo |
-| P3840 | A deal; a client with one job, several; Clients | One line, Asked to Paid: who is waited for, next press; a stop opens; paid early stays Paid |
-| P3841 | A deal, Company; Link a record; a new case; Log a call | Newest records first; letters narrow them |
-| P3842 | Paste "Ana Lee, buyer at Elm Dental, wants desks" as a new contact | Job, company; rest a note |
-| P3711, P3753 | A project: press a task's circle, date or person; add "Fit the counters Friday"; Mark done; Finish them | Saved; due Friday; done, Undo |
-| P3754 | Plan a call for tomorrow, open Home | In This week; in your calendar app, no client name |
-| P3756 | A contact who prefers WhatsApp; More, Save to my phone; Do not contact | WhatsApp opens; the phone adds them; a band, no button to reach them |
-| P3755 | A case of a client with a deal | Their other work beside the talk |
-| P3757 | A client: a person's "…"; a project: Health, At risk | Call or Email; what is open, won, owed; in History |
-| P3758 | Note, Attach; its "…", Change; half a note, leave; Employees "about 50" | One entry; Undo; kept; refused, text kept |
-| P3759 | A deal: More, Add a follow-up plan; mark it won | Four tasks, Undo; Finish them |
-| P3736 | On a deal, log a call With its person | It is in their history; Last contacted is today |
-| P3737 | Compare from May be here twice | The fuller one stays; Client wins over New |
-| P3738 | A deal: log a Call for tomorrow at 7 PM; then log the call | Planned at 7 PM; the tick closes it |
-| P3739 | Import a CSV with owner, notes, birthday and a field of yours | Each column matched, the note kept; dates that read two ways are asked; Undo |
-| P3740 | Open an old link to a contact that was merged | The one that was kept |
 | P4632 | Contacts, press a person, then another row | A panel over the list: tick the next step, Undo; the second person takes its place |
-| P4690 | Contacts, the settings icon, Possible duplicates; Compare, Merge them | Back on the list, one fewer, with Undo |
+| P4740 | Contacts: press a phone icon, call, come back | It asks how it went; one press logs it |
+| P4770 | Contacts or Invoices: hold a row; on a computer rest on a name, right-click | A card and what the row can do; a letter does it |
+| P4771 | Contacts on a phone: pull a finger down over the tick boxes | The rows are chosen; the bar at the foot has every change, X lets go |

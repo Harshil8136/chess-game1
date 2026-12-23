@@ -14,12 +14,3 @@ sources: [oltrem-docs records/2026-11-23-files-explorer.md; modules/files/README
 ## Owed
 
 Owed from 23 and 24 November: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md).
-
-From [module README](../modules/files/docs/trash.md#round-24-the-details-panel-2026-12-21):
-
-| # | Open | You should see |
-|---|---|---|
-| P3279 | A ZIP's own page, then a folder in it, then Find a file | How many files and how big; the folder opens in place; the search names each find's folder |
-| P3280 | The download arrow beside a file in the ZIP | Only that file is saved |
-| P3281 | A CSV's own page | A table: the first line as headings, "first 200 rows" when there are more |
-| P3282 | Activity, then Versions on that page | "You opened it 9 times" on one line a day; the current version first, Upload a new version |

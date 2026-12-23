@@ -50,7 +50,7 @@ System layer, an Owner's to change.
 | --- | --- | --- |
 | `email.from_address` | empty | The address messages come from. Empty: the company's everyday sender (Email settings, Addresses); with neither, a message fails as `from: there is no address to send from yet` |
 | `email.from_name` | empty | The name they come from; the client's name while empty |
-| `email.designed` | on | The portal's own notices (a template with no HTML) in the company's look (`company-look.ts`); never bulk mail or an automatic reply |
+| `email.designed` | on | The portal's own notices (a template with no HTML) in the company's look (`company-look.ts`), a `letter` drawn from its parts (`letter.ts`); never bulk mail or an automatic reply |
 | `email.company_signature` | on | An address with no signature signs as the company (`companySignature`) |
 | `email.undo_seconds` | 10 | How long a sent email waits so Undo can take it back, 5 to 30 (the `undoSeconds` option) |
 | `email.hourly_limit` | 60 | The people (To, Cc, Bcc) one person may write to in an hour from Write, 1 to 500 (the `hourlyLimit` option); past it `KIT-E-0429` names the limit. Campaigns are not counted |
@@ -63,10 +63,9 @@ A template is code: an id `<module>.<name>`, a summary, a data schema (checked f
 (a bulk message's `List-Unsubscribe`). The `html` tag escapes every value that is not itself
 `html`, so typed text never becomes markup.
 
-Each message is tagged with its template. All but bulk
-mail goes with `tracking: false`; providers that can (Postmark, SendGrid, Mailgun, Mailjet) are
-asked not to track opens and clicks, which Gmail reads as marketing. Bulk mail carries the
-campaign's name. 
+Each message is tagged with its template, bulk mail with the campaign's name. All but bulk mail goes
+with `tracking: false`: providers that can are asked not to track opens and clicks, which Gmail
+reads as marketing.
 
 ## Sending, the lease and failover
 

@@ -14,10 +14,6 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-26; the reco
 
 Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame.md). P1980 to P2138: [a second one](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-frame-2.md).
 
-### Home, and every page's head, round 35
-
-### Tasks by day, and narrow windows, round 38
-
 ### Browser code safety (2026-12-22)
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-browser-safety.md):
@@ -25,7 +21,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | # | Open | You should see |
 |---|---|---|
 | P4691 | An accepted quote of two halves: Make the 50% invoice | The purchase order in Reference; both halves add up to the quote |
-| P4692 | Set INV- as the invoice prefix; open a client with invoices, then search INV-15 | Every place says INV-15, not Invoice 15 |
 | P4693 | Send a quote to yourself; in the email press Accept this quote, then send the reply that opens | The email shows the total and its last day. The quote says you said yes: Mark it accepted |
-| P4694 | Send an invoice, a reminder and a receipt to yourself | Each leads with the amount and its day; late is red; how to pay is a small table |
+| P4694 | Send yourself an invoice, a reminder, a receipt; see Settings, What customers see | Amount and day first, late in red; every email is listed there with invented names |
 | P4695 | Mark a shipment shipped with Arrives on filled in | The email shows the day as a calendar tile and Follow the parcel |
+| P4724 | Open a sent invoice, a quote and a shipment; press The invoice | A short page: what is left, its day, one main button, four lines of What happened; the paper unfolds when pressed |

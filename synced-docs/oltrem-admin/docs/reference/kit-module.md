@@ -60,8 +60,9 @@ Rules the gates hold the module to:
 - A page is one invocation, and the Free plan allows 50 database queries in one (a `batch` counts
   as one). Home calls every module's `todo` and `home` on each view. Reads started in the same turn go as one
   batch, the same read once (core-http's `groupReads`), but reads awaited one after another cost
-  one query each: start reads together, and ask one statement for a figure and its `todo`.
-  The template's screens test fails when Home makes more than 40 or another page more than 10.
+  one query each: start reads together, ask one statement for a figure and its `todo`, and give
+  `locationsOf` the `session.access`: it then asks nothing.
+  The template's screens test fails when Home makes more than 15 or another page more than 8.
 - D1 bills the rows a query looks at: `config/page-rows.json` limits each page's on a company's data
   (`templates/client/test/page-rows.test.ts`); a limit only goes down.
 - The Worker code never imports `src/pages.tsx`, and the pages never import `src/module.ts`.

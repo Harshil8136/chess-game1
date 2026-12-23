@@ -137,5 +137,8 @@ All need `email.senders.use` ([Write](write.md)).
 | `POST /audience/groups` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic) and `topic` |
 | `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
 | `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |
+| `GET /views` | `email.manage` | The letters and pages customers get: each letter's standard words and the company's own |
+| `GET /views/:id/preview` | `email.manage` | One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one |
+| `POST /views/:id/test` | `email.manage` | The letter to oneself now, `Sample:` before its subject; audited as `email.sample` |
 
 Public hooks under `/hooks/email`: `/f/:formId` (dropped: a filled hidden field, a post under 2 s or with no time; 5 sign-ups per address hash and 30 per company an hour, one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page, HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey` and wear the company's look (`mailPage`; unsubscribe too). `/line/<colour>-<colour>.gif` and `/logo/<file>` are the look's moving line and uploaded icon, cached for good. Optional `contacts(env, tenantId, q, limit)` lists people for "No consent" rows.

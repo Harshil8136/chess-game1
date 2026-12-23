@@ -81,3 +81,4 @@ Detail (routes, tables, numbers) goes in the document that owns it, not here. Ad
 | [Compliance core](2026-12-20-compliance-core.md) | consent records and their end rules, unsubscribe stops marketing only, mailto: unsubscribe, locked business footer, the gate, campaign CSV path closed |
 | [Every Email and Campaigns page redrawn](2026-12-22-email-pages-workover.md) | what each page looked like before and after, the lists' own address, the four Deliverability tabs |
 | [Old campaigns filed](2026-12-22-old-campaigns-filed.md) | when a finished campaign's people move to file storage, and what still reads them |
+| [Built otherwise](2026-11-02-built-otherwise.md) | where the build differs from the letter of the plan's revisions, and why |

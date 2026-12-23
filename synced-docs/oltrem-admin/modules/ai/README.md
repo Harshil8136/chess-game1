@@ -36,10 +36,11 @@ The model gets the API-keys door's tools (`portal.door`, as the person); with `a
 `ai_calls.reads`: ids. `cards.ts` drops DELETEs, approval answers, set-up, protected and off sections and shows an email whole, its files by name; `whole.ts` lists any other change field by field, ids by name, addresses and switches first.
 `build.ts`, `routes-flow.ts`: an automation from their words. Its card has the Automations module draft it, takes the missing answers and practises it, and one press switches it on (without `automations.manage` through Approvals; after a stranger's words it stays a draft). `mend` puts another value in the step that broke and replays the runs that failed.
 `ai_acts` holds a row a change: `POST /cards/run` and `/cards/undo` take its id, run the server's copy once as the person (`via: 'ai'`) or hold it in Approvals. What it has no queries left for, the browser sends after it (`turn.ts`), judged anew. `/cards`: the caller's waiting ones of the last day; `/cards/skip` sets one aside or back. Undo refuses a record changed since. No API key here or at `/ask`.
-`verbs.ts` holds its own verbs: code picks the place (`places.ts`); after outside words it only links. A missing right becomes a ready request (`needs.ts`); `who-may.ts`: who opens a page. `more_tools` and `use_tool` reach any other section.
-`pieces.ts` and `piece-*.ts`: only `ask_person` and `remember` are tools of the model; code picks the rest from the calls made. Three or more changes of one kind are a list to tick, others a plan; a document stands between marks in the answer; two or three records of a kind stand side by side; a list with an export has Download. A piece never runs a change by itself: each goes through its own row above.
-The browser keeps the chat and its reads sealed (`/ui/keep.js`, `GET /api/iam/me/keep`): sign-out, the sign-in's end and 12 hours wipe them; a copy never decides a right. So a deleted chat can show for 12 hours more.
-`views.ts` and `reports.ts` make blocks (figure, ranking, list, record) of each read; the model picks up to three by a marker (`view-book.ts`). `business_report` reads every report the person may.
+`verbs.ts` holds its own verbs: code picks the place (`places.ts`); after outside words it only links. A missing right becomes a ready request (`needs.ts`); `who-may.ts`: who opens a page. `more_tools`, `use_tool`: any other section.
+`pieces.ts` and `piece-*.ts`: only `ask_person` and `remember` are tools of the model; code picks the rest from the calls made. Three or more changes of one kind are a list to tick, others a plan; two or three records of a kind stand side by side; a list with an export has Download. No piece runs a change by itself.
+The browser keeps the chat and its reads sealed (`/ui/keep.js`, `GET /api/iam/me/keep`): sign-out, the sign-in's end and 12 hours wipe them; a copy decides no right. A deleted chat can show till then.
+`open-form.ts`: the form open on the page goes with each question (`/ui/ai-form.js`; never a secret, nor a field that saves as it changes), and `fill_form` writes into it: whole fields or a few words, never pressing Save or Send. Words typed since stay the person's. `mail-design.ts`: an email's design as Mail's blocks, which `/ui/ai-mail.js` puts on the draft. `doc-lines.ts`: a quote's or invoice's lines as one field, a row a line; the editor (`/ui/doc-editor.js`, `oltremFields`) keeps what a line already holds, finds the customer and fills a missing price from the price list.
+`views.ts` and `reports.ts` make blocks (figure, ranking, list, record) of each read; the model picks up to three by a marker (`view-book.ts`). `business_report` reads the reports.
 `trace.ts`: one trace a question in the bucket, never its content.
 
 ## The model list
@@ -55,7 +56,7 @@ Auto (`src/auto.ts`): an empty slot takes the newest fast or strong model of a p
 
 ## Limits
 
-`ai.limits`: money and counts a day and a month, for the portal, a person, a feature and a key; `freeShare` is the most of the daily built-in allowance one person may use (percent). `ai.month_ceiling`, the platform provider's, caps the portal's month. `ai.dlp` takes card and ID numbers out before a call (`scrub.ts`: the check digit decides, phones and amounts stay).
+A paid call that does not fit in what is left thinks a level less before the built-in model answers in its place (`door.ts` `easier`). `ai.limits`: money and counts a day and a month, for the portal, a person, a feature and a key; `freeShare` is the most of the daily built-in allowance one person may use (percent). `ai.month_ceiling`, the platform provider's, caps the portal's month. `ai.dlp` takes card and ID numbers out before a call (`scrub.ts`: the check digit decides, phones and amounts stay).
 
 ## Personal data
 

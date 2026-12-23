@@ -20,12 +20,10 @@ const modules = [iam.module, /* ... */ withPages(automations.module, automations
 ```
 
 It reaches email, alerts, tasks and announcements only through the actions handed in. `bindings` may hand in `jobs` (the one Workflow). Bit plane 15, at the company:
-`automations.read`, `.manage` (publish, switch; fresh sign-in), and split from it (2026-12-20)
+`automations.read`, `.manage` (publish, switch; fresh sign-in), and split from it
 `.edit`, `.test.run`, `.run` (fresh sign-in), `.runs.read`.
 
 ## An automation
-
-Limits are `LIMITS` in `src/automations.ts`.
 
 | Part | What it is |
 |---|---|
@@ -43,9 +41,6 @@ Limits are `LIMITS` in `src/automations.ts`.
 | `task` | What, Assigned to, Due in days (0–365), Notes | To someone who may see tasks at the company, told by email |
 | `announce` | Title, What it says, Each person confirms, Shown for days (1–365) | On everyone's Home |
 | `chat`, `webhook` | Channel or Send to, Message | Through a developer connection that is on ; never filled from data |
-
-`defineAction` fields are `text`, `textarea`, `emails`, `choice` or `connection`; `run` returns the
-run's note, and throws to fail.
 
 ## Flows of steps
 
@@ -67,7 +62,7 @@ makes an old one the draft. A practice run sends and changes nothing and skips w
 A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
 other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, a run
 switched off or deleted stops. The tick wakes runs waiting for an audited action (on its target or one of its `targets`), 10 a tick, from its
-own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed: the daily
+own place (`automations.wake`, held at a failed send), while any run is under way, also of a version published over. Run by hand, one goes on though it is off. A run that cannot finish ends Failed: the daily
 prune closes 10 left behind. Five failed runs in a row switch it off
 (`pausedReason`) and raise an alert. One made before flows is version 0.
 An alert an automation raised starts none (`alerts.raise`), so two cannot set each other off.
@@ -75,7 +70,7 @@ An alert an automation raised starts none (`alerts.raise`), so two cannot set ea
 ## Steps that change a record
 
 A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
-`crm.deal`, `crm.deal-stage`, `invoices.of-quote`. The portal lists them in `actions`; the builder
+`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`. The portal lists them in `actions`; the builder
 draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
 
 - It acts as the person who published the version, with the rights they have at that moment (`actAs`).
@@ -98,8 +93,9 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 
 | Path | Shows |
 |---|---|
-| `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones; up to six, more to switch on |
-| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press; one that writes to you asks the address there. Someone who may only look sees who to ask |
+| `GET /ready?use=&with=` | The ready-made ones a connected service can do (`templates-apps.ts`), each switched on through that connection by `POST /ready/:id` as an automation of its own |
+| `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones |
+| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press; one that writes to you asks the address there. |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off, each with its next step |
 | `/automations/:id` | The builder, what is missing, who may change it, 50 runs; the webhook URL for a manager |
 
@@ -107,6 +103,7 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 |---|---|---|
 | `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
+| `GET /using?connection=` | read | The automations with a step through one connection, and what that step is given |
 | `GET /starts` | read | What the reader may do; each event's count on the last 30 days |
 | `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
 | `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A new draft; save it (if `editors` names people: them or a manager); a copy |
@@ -115,7 +112,7 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 | `POST /automations/:id/test` | test.run | A practice run |
 | `.../publish`, `.../restore/:version` | manage | Publish (`ifMatch`, the draft time as opened, refuses one saved since); restore |
 | `POST /automations`, `PATCH /automations/:id` (and `editors`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
-| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run`, and what each step needs | Run now; a failed run again under its own key (steps that worked are not redone), or a call again |
+| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run`, and what each step needs | Run now; a failed run again under the first one's key (steps that worked are not redone), or a call again |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
 Audited:
@@ -124,12 +121,10 @@ Audited:
 
 ## Tables and errors
 
-`0023`: `automations` and `automations_runs`. `0110`: the webhook URL and signature, sealed; a
-run's sender id and what came in (16 KB, gone with the run). `0192`: drafts, `automations_versions`,
-each run's version and path (`s1:o,s2:b1`).
+`automations` (the webhook URL and signature sealed), `automations_versions`, and `automations_runs`:
+each run's version, path (`s1:o,s2:b1`), sender id and what came in (16 KB, gone with the run).
 
-Block `2700`–`2799`: `2701` no such action, `2702` not ready to switch on, `2703` `max` (50) reached,
-`2704` no KEK (503), `2705` draft moved, `2706` steps to fix.
+Errors `2700`–`2799`, in `src/errors.ts`.
 
 ## AI step and helpers
 
@@ -148,8 +143,4 @@ Ask AI's card and connected AI apps build one in three calls; the first two save
 - `POST /plan/check` looks at any flow, with no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.
 - `POST /built` checks again and refuses while anything is missing. `on: 'ask'` files `automations.publish` in Approvals (`asked.ts`): a yes publishes the draft that was read, with the rights of who says it; one changed since is refused.
 
-An address, link or channel that `said`, `answers` and the records do not hold is taken out and asked for (`settle.ts`): code decides, not AI. An answer goes by its question's id: `s2.to`, `s3.for`, `s5.b1.0`, `s2.text.link`, `start.schedule` (`day 08:30`).
-
-## Tests
-
-Each file under `test/` opens with what it covers.
+An address, link or channel that `said`, `answers` and the records do not hold is taken out and asked for (`settle.ts`): code decides, not AI. So is a first check nobody asked for (`narrows.ts`: `s1.only`, `every` takes it out). An answer goes by its question's id: `s2.to`, `s3.for`, `s5.b1.0`, `s2.text.link`, `start.schedule` (`day 08:30`).

@@ -16,7 +16,7 @@ Errors are `48xx`: `4801` already asked, `4802` nobody picked can be asked.
 | Ask | `POST /api/survey/asks` `{ to, about, label, ref? }`: one row in `survey_asks`, then one email, sent once by the ask's id. A send that fails closes the link. `clients` (the CRM) says whose address it is and who did the job |
 | Finished work | `GET /finished` (`ask.ts`): projects done, cases solved and invoices paid in 14 days, as the person may see, one a client. `POST /finished` asks those picked, 4 a press (9 queries an email) |
 | Ask by itself | The ready-made automations, switched by `/api/automations/ready/:id`. With a `ref` a record is asked about once |
-| Email | `ask-mail.ts`: the logo (`/:token/logo`), the work, the question, the faces as pictures (`/face/:n`). A face only picks (`?face=`): mail scanners open links, so the page's button answers |
+| Email | `ask-mail.ts`: a letter (core-module `Letter`): the work, the question, the faces as pictures (`/face/:n`). A face only picks (`?face=`): mail scanners open links, so the page's button answers |
 | Token | 32 random letters and digits, kept as a SHA-256 hash; 30 days |
 | Twice | The same address and `ref` (or label), unanswered within 7 days, is refused |
 | Page | `/hooks/survey/:token` (`client-page.ts`): the work, a first name, five faces; no script or cookie. The score is kept once; words to press or type follow within the hour, and a second press goes on from there. A used or old link answers 404 |

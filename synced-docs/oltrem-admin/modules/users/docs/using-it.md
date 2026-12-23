@@ -54,7 +54,7 @@ stands above everyone but an Owner. A reason is kept when given.
 | Action | What it does | Audited |
 |---|---|---|
 | Deactivate, reactivate | Off ends its sessions (`KIT-E-2005` next request) and the API keys they look after (`apiKeys`, said first); keeps the rest | `users.deactivate`, `users.reactivate` |
-| Block | With `until` (up to `BLOCK_MAX_DAYS`, 366) writes `iam_principals.blocked_until` and ends every session (the door says `KIT-E-2017` and the time); without a time, switches the account off | `users.block` |
+| Block | With `until` (up to `BLOCK_MAX_DAYS`, 366) writes `iam_principals.blocked_until` and ends every session (the door says `KIT-E-2017` and the time); without a time, switches the account off; meanwhile no notice is emailed to them | `users.block` |
 | Unblock | Lifts either kind (`KIT-E-2101` when none); ended sign-ins stay ended | `users.unblock` |
 | Sessions | See another's remembered sign-ins (`moved`: where else it was used), end one, or all ("Sign out everywhere"); never your own here; an Owner or the Vendor ends anyone's | `users.session-end`, `users.sign-out` |
 | A session's end time | `endsAt` up to `SESSION_END_MAX_DAYS` (30), `null` clears | `users.session-change` |

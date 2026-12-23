@@ -12,34 +12,27 @@ sources: [modules/providers/src/definition.ts, definitions/, registry.ts]
 
 ## What the kit ships
 
-| Kind | File | Definitions |
+One file a kind in `src/definitions/`, which names every service it holds.
+
+| Kind | What its services do | What to know |
 | --- | --- | --- |
-| `email` | `src/definitions/email.ts` | 12: Resend, Brevo, Postmark, SendGrid, Mailgun, Amazon SES, Sender (API and SMTP relay), Mailjet, Mailtrap, SMTP2GO, any SMTP server |
-| `forwarding` | `src/definitions/forwarding.ts` | ImprovMX (basic auth, user `api`): its aliases and logs; nothing is sent through it, so no send, reports or fingerprint |
-| `data` | `src/definitions/data.ts` | 5, read by [`@oltrem/data`](../../data/README.md) in their `data` block's dialect: Turso (`libsql`), Neon (`neon`), Supabase (`postgrest`), Airtable (`airtable`), Upstash Redis (`upstash-redis`) |
-| `analytics` | `src/definitions/analytics.ts` | 8, read by [`@oltrem/connect`](../../connect/README.md) for `web-report`: PostHog, Plausible, Umami, Cloudflare Web Analytics, Google Analytics 4, Google Search Console (sign-in only, no key), Matomo, Fathom |
-| `storage` | `src/definitions/storage.ts` | 7, S3 with `sigv4` for [`@oltrem/files`](../../files/README.md): Amazon S3, Cloudflare R2 elsewhere, Backblaze B2, Wasabi, DigitalOcean Spaces, Supabase Storage, any S3 service |
-| `ai` | `src/definitions/ai.ts` | 9, for [`@oltrem/ai`](../../ai/README.md): Anthropic, OpenAI (optional organization and project), Google Gemini, xAI, Mistral, Groq, DeepSeek, OpenRouter, Workers AI on another Cloudflare account (its account id). The check lists one model (OpenRouter reads its key); a probe may send fixed `headers` (Anthropic's version). A key spends nothing until its month limit is set in `ai.limits` |
-| `botcheck` | `src/definitions/botcheck.ts` | Cloudflare Turnstile, checked by `createBotCheck` (`src/botcheck.ts`), false on any doubt; key tried at save; page and address checked |
-| `payments` | `src/definitions/payments.ts` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) card payments: one restricted key; the webhook's secret and id are filled by the portal, never typed |
+| `email` | Send the portal's mail | HTTP or SMTP; delivery reports for most |
+| `forwarding` | ImprovMX: aliases and logs | Nothing is sent through it |
+| `data` | Read by [`@oltrem/data`](../../data/README.md) | A `data` block names the dialect |
+| `analytics` | Read by [`@oltrem/connect`](../../connect/README.md) for `web-report` | Search Console is sign-in only |
+| `storage` | S3 with `sigv4` for [`@oltrem/files`](../../files/README.md) | Any S3 service fits |
+| `ai` | For [`@oltrem/ai`](../../ai/README.md) | A key spends nothing until its month limit is set in `ai.limits` |
+| `sms`, `tasks`, `people` | [One piece of work at a time](work.md): a text, a task on a board, a person on a list or in a CRM | 27 services, all in `transport.work` |
+| `botcheck` | Turnstile, checked by `createBotCheck` | False on any doubt |
+| `payments` | Stripe, for [`@oltrem/invoices`](../../invoices/README.md) | One restricted key; the portal fills the webhook's secret and id |
 
-Each definition is written from the provider's public reference; nothing is guessed. A
-fingerprint (SPF includes, DKIM selectors, CNAME suffix, verification TXT prefix) is written only
-where research confirmed it.
+Each is written from the provider's public reference; nothing is guessed, a fingerprint least of all.
 
-The routes below, held by whoever runs email, never make, list or touch a `data`, `analytics`,
-`storage` or `payments` connection (setting one up is an unknown definition; an instance route is 404), so
-`providers.manage` cannot replace a client's database, bucket or analytics app. Data guides ask
-for the smallest key (read-only where offered; Supabase's secret key passes row level security,
-said in its recipe). Supabase also takes an access token, Neon and Turso an `api` key, for usage. PostHog's, Google Analytics' and Cloudflare Web Analytics' key is optional (Cloudflare's
-named `key`; an older connection keeps it as `token`), and Google Search Console
-has none: `SIGN_IN_FIELDS` names the secret fields a sign-in fills, never typed in a form and
-refused when posted. Resend signs in too: its fields marked `signIn` (token, refresh, expires,
-client) are left off every form, a sign-in's `token` stands in for its key in the auth and in the
-required-field check, and `open` renews the token with the public client id when it ends within a
-minute (`SIGN_IN_TOKEN` in the registry; a refresh Resend refuses says sign in again, unless
-another request just renewed it). Google's and Matomo's auth is `none` (the reader sends Google's
-token itself; Matomo's goes in a POST body).
+The routes, held by whoever runs email, never make, list or touch a `data`, `analytics`, `storage` or
+`payments` connection (404), so `providers.manage` cannot replace a client's database or bucket. Data
+guides ask for the smallest key. `SIGN_IN_FIELDS` names the secret fields a sign-in fills, never typed
+in a form and refused when posted. Resend signs in too: its fields marked `signIn` are left off every
+form, its `token` stands in for the key, and `open` renews it when it ends within a minute.
 
 ## What a definition holds
 
@@ -48,6 +41,7 @@ token itself; Matomo's goes in a POST body).
 | Transport | Ten email definitions use the HTTP template engine: a base URL, a send template with `{{secret.x}}`, `{{config.x}}` and `{{message.x}}` (a `$each`/`$as` pair maps a list), a JSON or form body, where the id is read. Two use the SMTP client (Sender's relay on 587, any server; 30 s to hand over, then 60 s) |
 | Copies | Every HTTP definition but Sender's sends `cc` and `bcc` in its own field (`{{message.cc}}`, `{{message.ccList}}`); SMTP writes `Cc` and never `Bcc` |
 | Auth | `bearer`, `basic`, `api-key-header`, `sigv4`, `smtp-plain`, `none` |
+| `about`, `countries` | What it does in a few everyday words, which the search reads (`definitions/about.ts`); `countries` only for one that works nowhere else |
 | Fields | What a person pastes and which are secret; `wrong` refuses values surely misplaced (Brevo's `xsmtpsib-` SMTP key as the API key, `xkeysib-` as the SMTP password); `optional` ones (the webhook keys) may be left out; `pattern` (a regular expression and the problem) matched whole, on at most `PATTERN_VALUE_MAX` (500) characters, before any call |
 | Recipe | Where to make the key, its scopes, test and rotation, what stops without it, and a `guide` (`src/definitions/guides.ts`): the dashboard steps for the key, the domain and reports, each linked and dated, with the provider's own guide |
 | Webhooks | The signature scheme and the paths of event type, id, recipient, time and reason, with the map to the kit's nine kinds. An entry may say `permanent` or `automatic` (Brevo's Apple proxy opens); a `severity` path reads for-good from the report (Resend `bounce.type`, SES `bounceType`, and so on); `eventsPath` where events sit in an object (Mailtrap) |
@@ -66,13 +60,11 @@ also pinned in the seal.
 
 | | What differs |
 | --- | --- |
-| Sender | One recipient a message (`oneRecipient`): more, or a copy, is refused before any call (`KIT-E-1408`) and fails over, or uses the relay. Reply-To goes among headers (`{{message.headersWithReplyTo}}`). No published webhook signature, allowance or domain API: it sends, is probed and counted, and its domain is set up in its dashboard |
-| Mailjet | `POST /v3.1/send`, the `MessageUUID` kept; the key pair as basic auth; probe lists senders; unsigned reports matched by `Message_GUID`; no allowance |
-| Mailtrap | `POST /api/send` on `send.api.mailtrap.io` with a `User-Agent`; a bearer token; no probe (the canary is the test); `hmac-body` reports in `events`; no allowance; its identities need an account number no field holds |
+| Sender | One recipient a message (`oneRecipient`): more, or a copy, is refused before any call and fails over, or uses the relay. No published webhook signature, allowance or domain API |
+| Mailjet | The `MessageUUID` kept; unsigned reports matched by `Message_GUID`; no allowance |
+| Mailtrap | No probe (the canary is the test); no allowance; its identities need an account number no field holds |
 | Gmail | Sign-in only; base64url MIME (`body: 'mime'`); empty-send probe; from `who`; 500 a day |
-| SMTP2GO | `POST /v3/email/send`, Reply-To in `custom_headers`; a 200 counts only while `data.failed` is 0 (`send.acceptedWhen`); `X-Smtp2go-Api-Key`; unsigned reports by `email_id`; the month's cycle as allowance |
-
-Mailjet, Mailtrap and SMTP2GO have no `batch` or `domains` block yet.
+| SMTP2GO | A 200 counts only while `data.failed` is 0 (`send.acceptedWhen`); unsigned reports by `email_id`; the month's cycle as allowance |
 
 ## The contract
 
