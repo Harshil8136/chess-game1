@@ -20,11 +20,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3285 | Home on a new portal | Three steps, one open where it can be done, "Or do something now", This week; no empty lists or zeros |
-| P3286 | Home with a little work | Needs you, what is on this week and what changed; a part with nothing says one line or is not there |
-| P3287 | Any page, computer and phone | Title, what it is, tabs and buttons in one head with no empty band under it |
 | P3288 | Home, Needs you, your account opened in a new browser | One row: It was me, Not me; a request to approve says who asked and how much |
-| P3289 | Files, tick files, Download | One ZIP; its count is right |
 
 ### Tasks by day, and narrow windows, round 38
 
@@ -32,14 +28,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3301 | Tasks; Days at the right | A ring of today, Now, This week, Later folded; Days: by day |
-| P3302 | Tasks, type "Count the stock Friday every week" | Chips say Friday, Me, Every week; Add puts it under its day, with Undo |
-| P3303 | Tasks, the round tick, then Undo | Done, "The next one is due" when it repeats; Undo puts it back and takes the next one away |
-| P3304 | Tasks, a red day; a grey one | Moves to today; other days to pick; both with Undo |
-| P3305 | A task | A sheet over the list: day, person, repeat, state, steps, comments; Close returns to the list |
-| P3306 | Tasks with nothing due today | What is next, tasks nobody has with Take it |
-| P3307 | Any page, phone turned sideways or a half-width window | The page's name, Ask AI and the bell are there beside the menu |
-| P3308 | Tasks, Team | A face a person with their count; a face shows their days; the arrows give it or move it, with Undo |
 | P3309 | Approvals with a few waiting, computer: Approve, then Undo; Decline, a reason | A tick, the next one opens, Undo in the corner brings it back; without Undo it is under Answered |
 | P3310 | Approvals, press one | It takes the list's place: amount, why, is it usual, Approve at the foot; Requests goes back |
 | P3311 | Ask for approval: "Laptop 1480 by friday" | The amount and the day fill in; it says who it goes to |
@@ -66,4 +54,5 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3331 | The bar along the foot: Home, Tasks, +, Search, Menu | It leaves as you read down, is back on the way up; + offers six things |
 | P3332 | Menu, press a page; a computer: press a group, then a star | Every page, two to a row; one group open; the page joins Your pages, with Undo |
 | P3333 | Open a client from its panel, go back; tick a task, Undo | The panel grows into the page, closes into its row; the task folds away, opens again |
+| P3334 | Menu, take every page off Your pages, open another page | The list stays empty, on the computer too |
 | P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

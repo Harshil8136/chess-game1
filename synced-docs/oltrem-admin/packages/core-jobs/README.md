@@ -84,7 +84,7 @@ export class KitJobs extends WorkflowEntrypoint<Env> {
 
 | Start | What runs |
 |---|---|
-| `flows.startDue(env.JOBS, now, off?)` from the tick | A schedule due in the `DUE_WINDOW_MINUTES` (5) up to now, UTC: one instance per schedule and minute, named after both so a second tick starts none, running each flow on that cron in module order (the free plan refuses `schedules` on the binding); none when every flow is off. Given `off` as a function, it is asked only once a schedule is due |
+| `flows.startDue(env.JOBS, now, off?)` from the tick | A schedule due in the `DUE_WINDOW_MINUTES` (5) up to now, UTC (at each half hour, the last one missed within the hour): one instance per schedule and minute, named after both so a second tick starts none, running each flow on that cron in module order (the free plan refuses `schedules` on the binding); none when every flow is off. Given `off` as a function, it is asked only once a schedule is due |
 | `startFlow(env.JOBS, kind, params, id?)` | That one flow with its params; given `id`, Workflows refuses a second start under it |
 | `sendFlowEvent(env.JOBS, id, type, payload)` | Wakes the instance waiting in `step.waitForEvent` for `type`; one sent early is kept for it |
 | Nothing matches | Reported with the schedule or kind |

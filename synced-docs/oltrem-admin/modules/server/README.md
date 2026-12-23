@@ -19,15 +19,13 @@ A server offline or on an older sh agent gets a new line for the same row (`rejo
 the portal both refuse the ways in, the network, firewalls, tunnels, systemd's own and the agent itself
 (`DENIED` in `src/agent.ts`), the agent under every name systemd knows a unit by.
 
-Removing from the portal keeps the token's hash, so the agent's next check-in is answered
-`uninstall` and it deletes itself; `uninstall` on the server posts `/hooks/server/leave` first.
-An agent already there runs again when a new line cannot join (not one kept by crontab).
+Removed in the portal, the agent's next check-in is answered `uninstall` and it deletes itself;
+`uninstall` on the server posts `/hooks/server/leave` first.
 
-Terms: a server is connected, and acted on, only once a person with `server.admin` (never a key) has
-accepted the Server Access Terms in the portal and the installer got its own yes. The text and its
-version are `src/terms-text.ts` alone: a new version is a new entry there and is asked for again;
-`server_terms` keeps who accepted which version, where and the text's hash. `/hooks/server/terms`
-shows them without a sign-in.
+Terms: a server is connected, and acted on, only once a person with `server.admin` accepted the Server
+Access Terms in the portal and the installer got its own yes. Text and version are `src/terms-text.ts`
+alone: a new version is a new entry there and is asked for again; `server_terms` keeps who accepted
+which, where and the text's hash. `/hooks/server/terms` shows them.
 
 Found (agent 2.2): containers, services, open ports, websites and the scripts in
 `/etc/oltrem-agent/scripts`; the page's apps and buttons follow from it (`src/catalogue.ts` knows
@@ -36,8 +34,8 @@ each app). A task is one kind about one thing the server itself reported, never 
 Security (agent 2.3): SSH settings, firewall, automatic updates, the accounts with a shell, their
 keys by name and fingerprint, and the week's SSH sign-ins. The last word is one value on the server's
 row, personal data (names, addresses) shown with `server.inspect` alone and gone with the row.
-`src/checks.ts` judges it. A new account, administrator or key is listed for 30 days and, when its
-limit is switched on, alerted without names; keys that can no longer be read are told too.
+`src/checks.ts` judges it. A new account, administrator or key is listed for 30 days and, when
+switched on, alerted without names.
 
 Agent 2.4: `disk.folders` answers the largest folders and files, for `server.operate` alone (names in
 people's homes); `src/disk-parts.ts` reads it. `certs.renew` runs certbot, where certbot has any.
@@ -51,12 +49,16 @@ theirs. The account limits the Terminal and Files alone: tasks run as the agent.
 person has open. The Vendor's people and the Owners are told (`tellKeepers`) of wider access, of the tools
 switched on, and of root from a browser new to that person; alerts and the audit log still name every server.
 
+AI apps (`src/ai-keys.ts`): the Vendor lets one API key in, server by server, to look (`view`) or also ask
+for everyday tasks (`operate`), kept in `server_access`; `createKeyFloor` gives its account the matching
+rights. Each task waits under Approvals (`held.words`) for someone who may run it there (`held.may`); a
+direct call is refused. A key never opens logs, accounts, live views, the Terminal or Files.
+
 Terminal and Files: the install line, or `oltrem-agent power on <user>` at the server, writes
 `GRANT='full'`; only then can the portal switch them on (`server.admin`, a person, audited). Without it
 the portal can only switch them off, and `power off` at the server takes the grant away. They run as
 that user (agent 2.5: or as another account the portal names, never above it).
-A window closes after 15 idle minutes, after an hour, and within three minutes of its person's sign-out or
-lost right. Who opened it, how long, and each file
+A window closes after 15 idle minutes, an hour, or its person's sign-out. Who opened it and each file
 read or changed is audited; what is typed or shown never is. A program detached in the Terminal
 (`nohup`, `setsid`) goes on, as over SSH.
 Each file step walks its path one folder at a time and holds it open (`agent/reach.go`, agent 2.5.2): a link

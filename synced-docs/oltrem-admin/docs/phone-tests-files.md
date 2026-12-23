@@ -19,8 +19,6 @@ From [module README](../modules/files/docs/trash.md#round-24-the-details-panel-2
 
 | # | Open | You should see |
 |---|---|---|
-| P3015 | Files at 390; press Starred, the order, the view button | Each press is easy to hit; one view button, for the other view |
-| P2914 | Press an error code chip | Coloured mark, title, what happened; Technical details; Close |
 | P3279 | A ZIP's own page, then a folder in it, then Find a file | How many files and how big; the folder opens in place; the search names each find's folder |
 | P3280 | The download arrow beside a file in the ZIP | Only that file is saved |
 | P3281 | A CSV's own page | A table: the first line as headings, "first 200 rows" when there are more |

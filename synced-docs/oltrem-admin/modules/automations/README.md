@@ -70,6 +70,7 @@ switched off or deleted stops. The tick wakes runs waiting for an audited action
 own place (`automations.wake`, held at a failed send). A run that cannot finish ends Failed: the daily
 prune closes 10 left behind. Five failed runs in a row switch it off
 (`pausedReason`) and raise an alert. One made before flows is version 0.
+An alert an automation raised starts none (`alerts.raise`), so two cannot set each other off.
 
 ## Steps that change a record
 
@@ -143,7 +144,7 @@ step, with no retry. In the builder: `POST /ai/describe` (drafted as `/plan` is,
 
 Ask AI's card and connected AI apps build one in three calls; the first two save nothing.
 
-- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`).
+- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`). No start fits: also what the log holds (`recorded.ts`), then it asks.
 - `POST /plan/check` looks at any flow, with no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.
 - `POST /built` checks again and refuses while anything is missing. `on: 'ask'` files `automations.publish` in Approvals (`asked.ts`): a yes publishes the draft that was read, with the rights of who says it; one changed since is refused.
 

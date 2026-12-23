@@ -2,7 +2,7 @@
 title: "The fleet: every 6 hours the kit's changes reach every client's portal"
 status: living
 owner: vendor
-last_verified: 2026-12-22
+last_verified: 2026-12-23
 sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-release.ts; packages/cli/src/fleet-relay.ts; packages/cli/src/fleet-install.ts; packages/cli/src/choices.ts; packages/cli/src/release.ts; Cloudflare Workers Builds documentation, read 2026-11-11; the owner's choices of 2026-11-11, 2026-12-04, 2026-12-05 and 2026-12-21; Workers Builds limits, read 2026-12-05; build watch paths and deploy hooks, read 2026-12-21; modules/github/src/github.ts]
 ---
 
@@ -19,7 +19,8 @@ minutes (3,000 a month, 20 a build); a portal takes one to two.
 
 ## When it runs (2026-12-21)
 
-A push builds nothing (step 4's watch path), to save build minutes:
+Only a push that changes `verified.json`, a merge train's stamp, builds (step 4's watch paths), to
+save build minutes:
 
 - **Every 6 hours** the test portal's job `github.release` calls the deploy hook
   (`OLTREM_FLEET_HOOK`, kept in its `fleet_hook` by every run). A run
@@ -44,7 +45,8 @@ A push builds nothing (step 4's watch path), to save build minutes:
    Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched. Clients get only a kit `pnpm verify` passed (`verified.json`, from
-   `scripts/stamp-verified.mjs`), once a test portal has run it 30 min and answers; a new portal
+   `scripts/stamp-verified.mjs`), once a test portal has run it 30 min, answers and met no new
+   server error on it (its open `error.` alerts; resolving one there ends the wait); a new portal
    too. The run then brings `github.release` forward, so waiting clients go about 35 min later;
    three such runs in a row (`fleet_waits`) are red. Release now skips the wait, not the verify.
 4. **Once a day for clients** (the owner's pick): a client released less than 20 hours ago says `waiting` and when it is due (`fleet_released_at`). Test portals get every run; Release now releases every client, in waves (step 0).
@@ -108,7 +110,7 @@ The keys live only in Cloudflare's build secrets.
 4. **Connect the kit once**: Workers and Pages, Create, Import a repository, the kit, project
    `oltrem-fleet`:
    - Branch `main`, root `/`; build `test -n "$RELEASE_GATE" && node -e "$RELEASE_GATE" && pnpm install --frozen-lockfile && npm run build`; deploy `npm run oltrem -- fleet`;
-     build watch paths: include only `.no-push-builds` (no such file), so no push builds.
+     build watch paths: include only `.no-push-builds` (no such file) and `verified.json`.
    - `OLTREM_FLEET_UPDATE_TOKEN` and `OLTREM_FLEET_INSTALL_TOKEN` (secrets, the two keys); `OLTREM_FLEET_FIRST` (required: the test portal, `worker@account id`,
      commas for several; the id keeps another account from passing for it); `OLTREM_FLEET_NEW` (optional: the accounts to install); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's

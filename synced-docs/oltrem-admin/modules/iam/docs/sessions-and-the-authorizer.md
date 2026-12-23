@@ -45,8 +45,9 @@ policy version.
 
 **Devices.** A device is one Access sign-in, keyed by its `iat`. Its first request adds it (one
 write; the 10 latest kept, `DEVICE_LIMIT`). `revokeDevice` ends one (`KIT-E-2006` until a new
-sign-in), `revokeAll` ends all (`sessions_ended_at`, stored record or not), `setDeviceEnd` sets an end (30
-days at most). An ended sign-in's record is kept a day. A record KV had no writes left for stays
+sign-in), `revokeAll` ends all (`sessions_ended_at`), `setDeviceEnd` sets an end (30 days at most).
+The database keeps each end first (`sign_ins_ended`, 31 days), so a record lost, or written back
+by a request under way, lets none in again. An ended sign-in's record is kept a day. A record KV had no writes left for stays
 in memory (`session-memory.ts`).
 
 **Blocks.** An account with `blocked_until` ahead or `is_active = 0` is `KIT-E-2017` with the time.

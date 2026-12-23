@@ -18,7 +18,7 @@ stateDiagram-v2
   held --> pending: release(type)
   pending --> sent: the queue accepted it
   pending --> pending: send failed, backoff 1m, 5m, 30m, 2h, 12h
-  pending --> dead: fifth failure
+  pending --> dead: seventh failure, after 26 hours
   sent --> done: complete(key), from the consumer
   sent --> sent: an hour without a confirmation, replay sends again, each time one step later
   sent --> dead: eight sends and no confirmation
@@ -49,7 +49,7 @@ createWorker({ ..., onHandled: (event) => outbox.complete(event.idempotencyKey) 
 
 Consumers are idempotent by the envelope's key, so a replay that overlaps a live send, or a
 confirmation that did not land, costs one duplicate delivery. A consumer quicker
-than the sent mark keeps its `done`: the mark never overwrites it. A row goes dead after five
+than the sent mark keeps its `done`: the mark never overwrites it. A row goes dead after seven
 failed sends, or after eight sends no consumer confirmed; the job that replays reports it, and a
 person looks at it. Its table is `oltrem_outbox`, migration `0002`.
 
