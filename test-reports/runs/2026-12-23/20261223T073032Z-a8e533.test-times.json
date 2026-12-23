@@ -1,0 +1,114 @@
+{
+  "run": "20261223T073032Z-a8e533",
+  "startedAt": "2026-12-23T07:30:43.615Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "c6f3900ca8439abd613631c811faf7b2fd59baa2",
+      "ledger": {
+        "rounds": 6,
+        "suiteSeconds": 1849,
+        "wasSuiteSeconds": 1819,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 51604,
+            "was": 42628
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 49552,
+            "was": 41985
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 46780,
+            "was": 38904
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 40319
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 36504,
+            "was": 30456
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 35339,
+            "was": 28953
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 34014,
+            "was": 27246
+          },
+          {
+            "file": "packages/screens/test/ai-way.test.ts",
+            "ms": 28128,
+            "was": 20260
+          },
+          {
+            "file": "packages/screens/test/find.test.ts",
+            "ms": 25735
+          },
+          {
+            "file": "packages/screens/test/motion.test.ts",
+            "ms": 25493,
+            "was": 23234
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 24352,
+            "was": 20485
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 17568,
+            "was": 14552
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 17285,
+            "was": 14284
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 12340,
+            "was": 10430
+          },
+          {
+            "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
+            "ms": 11213,
+            "was": 11615
+          },
+          {
+            "test": "packages/screens/test/ai-flow.test.ts › a request becomes an automation: asked, practised, switched on (1280 px)",
+            "ms": 9499
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
+            "ms": 8865
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+            "ms": 8563
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 8552,
+            "was": 7010
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 8525,
+            "was": 7223
+          }
+        ]
+      }
+    }
+  ]
+}
