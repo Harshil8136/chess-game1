@@ -32,16 +32,16 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3301 | Tasks | Days on top with their counts; one line a task under Late, Today, Tomorrow and on |
+| P3301 | Tasks; Days at the right | A ring of today, Now, This week, Later folded; Days: by day |
 | P3302 | Tasks, type "Count the stock Friday every week" | Chips say Friday, Me, Every week; Add puts it under its day, with Undo |
 | P3303 | Tasks, the round tick, then Undo | Done, "The next one is due" when it repeats; Undo puts it back and takes the next one away |
-| P3304 | Tasks, a task's day; Move to today | Other days to pick; every late one moves; both with Undo |
+| P3304 | Tasks, a red day; a grey one | Moves to today; other days to pick; both with Undo |
 | P3305 | A task | A sheet over the list: day, person, repeat, state, steps, comments; Close returns to the list |
-| P3306 | Tasks with nothing due today | What you finished in 14 days, what is next, tasks nobody has with Take it |
+| P3306 | Tasks with nothing due today | What is next, tasks nobody has with Take it |
 | P3307 | Any page, phone turned sideways or a half-width window | The page's name, Ask AI and the bell are there beside the menu |
 | P3308 | Tasks, Team | A face a person with their count; a face shows their days; the arrows give it or move it, with Undo |
-| P3309 | Approvals with a few waiting, computer | The first is open beside the list; Approve, Yes: the next one opens |
-| P3310 | Approvals, press one | A sheet: amount, why, Good to know, Approve; Close returns to the list |
+| P3309 | Approvals with a few waiting, computer: Approve, then Undo; Decline, a reason | A tick, the next one opens, Undo in the corner brings it back; without Undo it is under Answered |
+| P3310 | Approvals, press one | It takes the list's place: amount, why, is it usual, Approve at the foot; Requests goes back |
 | P3311 | Ask for approval: "Laptop 1480 by friday" | The amount and the day fill in; it says who it goes to |
 | P3312 | Approvals, From you | Each as three steps; a question is answered on the row; a no has Ask again |
 | P3313 | Approvals, Settings: press a step | A person to pick, saved at once with Undo; an amount to try marks its step |
@@ -60,7 +60,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3243 | Type in a pop-up, or a new key unticked: Back | Asked first |
 | P3326 | A contact: More, Move to the bin | Its face, the day it is kept until |
 | P3327 | A server: Review and accept | Parts ticked as read; sign at the foot |
-| P3328 | The bell | Rises from the foot; Today, Yesterday |
+| P3328 | The bell: the tick; the cross | Answered on the row, Undo at the foot; asks why |
 | P3329 | An invoice owed: Record payment | The amount big; + Note opens a box |
 | P3330 | Clients, Contacts: press a name, then another | The panel rises, no dimming; it changes in place; its grip makes it tall |
 | P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

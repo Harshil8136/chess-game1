@@ -45,7 +45,7 @@ Each question leaves one trace in the bucket (`trace.ts`: steps, rights, tokens;
 
 ## The model list
 
-Daily `ai.models.refresh`: https CDN price file (100 KB; an unknown `schema` or half gone changes nothing) + providers' lists (no redirects)
+Every 6 h (no key: daily) `ai.models.refresh`: https CDN price file (100 KB; an unknown `schema` or half gone changes nothing) + providers' lists (no redirects)
 into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3, then a total). `mailAi(door, caller)`: Mail's hook.
 
 Each model carries the thinking levels it takes (`effort`, `efforts.ts`): data from the CDN file; one a model does not take moves to the nearest. `pick.ts` is the list people choose from. `adapters.ts` and its `adapter-*` files speak to each provider.

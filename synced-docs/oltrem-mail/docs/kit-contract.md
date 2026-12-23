@@ -71,6 +71,7 @@ addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 | `notify`, `presence` | optional, team inbox: `notify(env, tenantId, principalId, { title, href })` tells a person a note mentioned them, a conversation is theirs or a reply is late; `presence(env)` is the namespace of the `MailPresence` Durable Object (`MAIL_PRESENCE`, SQLite-backed, class exported by the Worker entry), else no "is replying" |
 | `tasks` | optional: `may(env, session, scopeId)` and `add(env, actor, task, origin)`, the kit's Tasks module (its rights, telling and audit), for a task made of a conversation; without it none is offered |
 | `automations` | optional: `(env)`, whether automations are on, for a rule |
+| `look` | `@oltrem/email`, optional: `(env)`, the company's name, logo, colours and contacts (`EmailLook`); without it notices stay plain |
 | `local` | optional: true only on the builder's computer (the kit hands `(env) => !env.ACCESS_AUD`, so a deployed portal is never local); a mailbox is then made without Email Routing, so mail tried there reaches the inbox; forwarding asks Cloudflare nothing (each domain is "on this computer", everyone an alias names counts as confirmed, nothing moves); and Send a test is offered on Forwarding and Mailboxes |
 
 The client's Worker hands every arriving message to the add-on, and refuses mail when there is

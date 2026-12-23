@@ -28,6 +28,8 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3098 | Ask AI “how are we doing?” | Two sentences, then figures with bars; a press on a bar says its amount |
 | P3099 | Ask AI about one customer | A card with their name, facts and Write, Call, Add a task |
 | P4010 | AI, Activity: press a chat, a column, then another row | The whole chat beside the list (a sheet on a phone); the column opens its question; Undo works there |
+| P4011 | Ask AI: send a question, then press Stop | The logo before “Thinking” moves; a light runs round Stop; the answer ends |
+| P4012 | Ask AI: the model name, then Gemini | Helium is first, with Neon, Argon and Carbon |
 | P3110 | Ask “what can you do” | Questions to tap |
 | P3111 | Ask “move <a deal> to Won” | A card |
 | P3112 | Ask “give <a customer> 10% off” | The quote's new total, Undo |

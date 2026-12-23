@@ -3,8 +3,8 @@
 Linux servers run from the portal by a small agent that calls out over HTTPS (no tunnel, open port
 or SSH): live state, start, stop or restart of chosen services, and Claude Code Remote Control
 sessions, switched off (`src/switch.ts`, `KIT-E-4604`) until they can run with an API key alone, on
-the owner's yes. The portal never holds a Claude login. Off at first. Plane 37, errors `4601` to `4606`,
-migrations `0173`, `0203`, `0240` to `0242`. Wire it with `createServer({ index, bindings, link, alerts })`.
+the owner's yes. The portal never holds a Claude login. Off at first. Plane 37, errors `4601` to `4607`,
+migrations `0173`, `0203`, `0240` to `0242`, `0293`. Wire it with `createServer({ index, bindings, link, alerts })`.
 
 Capabilities, all Vendor floor (granted per person, never by a role): `server.read`,
 `server.operate`, `server.claude`, `server.admin` (connect, rename, remove; fresh sign-in),
@@ -42,20 +42,42 @@ limit is switched on, alerted without names; keys that can no longer be read are
 Agent 2.4: `disk.folders` answers the largest folders and files, for `server.operate` alone (names in
 people's homes); `src/disk-parts.ts` reads it. `certs.renew` runs certbot, where certbot has any.
 
+Who may open a server (`src/access.ts`, `server_access`): `all` who hold the rights, or `chosen` people,
+each `view`, `operate` or `full`, as one account and until a time; with nobody chosen the Vendor alone. A
+level only takes away. Every way in by an id goes through `hostOf` with the level it needs, and a server
+that is not the person's answers 404; `test/access.test.ts` walks every route. Only the Vendor changes the
+mode or gives an account that equals root; nobody changes their own row or gives an account that is not
+theirs. The account limits the Terminal and Files alone: tasks run as the agent. A change closes what the
+person has open. The Vendor's people and the Owners are told (`tellKeepers`) of wider access, of the tools
+switched on, and of root from a browser new to that person; alerts and the audit log still name every server.
+
 Terminal and Files: the install line, or `oltrem-agent power on <user>` at the server, writes
 `GRANT='full'`; only then can the portal switch them on (`server.admin`, a person, audited). Without it
 the portal can only switch them off, and `power off` at the server takes the grant away. They run as
-that user (agent 2.5: or as another account the portal names, never above it). A window closes after 15 idle minutes, after an hour, and
-within three minutes of its person's sign-out or lost right. Who opened it, how long, and each file
+that user (agent 2.5: or as another account the portal names, never above it).
+A window closes after 15 idle minutes, after an hour, and within three minutes of its person's sign-out or
+lost right. Who opened it, how long, and each file
 read or changed is audited; what is typed or shown never is. A program detached in the Terminal
 (`nohup`, `setsid`) goes on, as over SSH.
+Each file step walks its path one folder at a time and holds it open (`agent/reach.go`, agent 2.5.2): a link
+on the way is followed only when the system or that user made it, so nobody's folder leads a save elsewhere.
+
+One server's writes to the database have a budget of their own (`LINK.burst`, `refillMs` in `src/link.ts`):
+sixty at once, then one a minute. Past it a frame is answered and not kept, and a new link is refused.
+
+Databases (agent 2.5.1, `src/databases-page.tsx`): a third window beside the Terminal and Files, under the
+same switch and `server.power`. The agent asks each engine itself, as `postgres` over its socket or `root` in
+MySQL, on the server and in containers; names go in as checked values, never as typed SQL. A new password is
+made on the server, reaches only the window that asked, and is in no row, log or audit entry. Backups
+(`db.backup`, `db.nightly`) stay on the server in `/var/backups/oltrem`, one a day for seven days.
+`stack.install` takes only the names in `STACK`, from the system's packages.
 
 Place (agent 2.5): the cloud, region, zone and machine type, read from the machine's own files and its
 cloud's metadata address; with none, whose network the link comes from (`src/place.ts`).
 
 Pages `/servers`, `/servers/connect`, `/servers/terms`, `/servers/:id` (`?tab=`, `?app=`,
 `/terminal`, `/files`), `/claude`; jobs `server.expire`, `server.watch` and `server.prune`; tables
-`server_hosts`, `server_history`, `server_tasks`, `server_terms`.
+`server_hosts`, `server_history`, `server_tasks`, `server_terms`, `server_access`.
 
 Live view (agent 2.1): `GET /hosts/:id/live?streams=` is a same-origin WebSocket into the server's
 `ServerLink`, which tells the agent to `watch` only while a browser does: `server.inspect` for what

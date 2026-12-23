@@ -42,9 +42,9 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 - **Notifications**: a bell at the right of the head and in the phone's bar, with the unread
   figure (to "99+"). One indexed read a page; none without users.
   The bell opens a panel (`notify-panel`; X, Escape or a tap outside close it) filled from
-  `/notifications`; without the script it opens that page: All or Unread, Mark all read, each row
-  through `/notifications/:id` (marks it read, opens its page), thirty a page, then "How you are
-  told": In the portal and By email per module.
+  `/notifications`; without the script it opens that page. What waits comes first, then by day.
+  A kind in `ANSWERS` is answered on its row; one in `WORDS` (a no, a reply) takes words under it.
+  `/notifications/:id` marks it read and opens its page, so its links are `data-no-prefetch`.
 - **Keep portal emails in your main inbox** (`#primary` on `/notifications`, while email names a
   domain): a Gmail filter, Add to contacts (one vCard) and Send me a test, then steps for a
   computer, a phone and Outlook. Built in `src/primary.ts` from `GET /api/email/primary`; the

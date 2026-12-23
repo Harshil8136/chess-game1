@@ -36,7 +36,7 @@ A push builds nothing (step 4's watch path), to save build minutes:
    a test portal fails). Nothing starts after 12 min, a portal gets 5; a throw stops one portal only.
    No `OLTREM_FLEET_FIRST`: nothing updates and the run goes red. Release now goes in waves:
    the test portals (else the first 10%), a check, then 25% at a time, a check between. A failed
-   one stops the run and holds the rest; clients out of time keep it and start the next run.
+   test portal, or two clients, hold the rest; clients out of time keep it and start the next run.
 1. **Finds the portals**: in every account the key opens, a database `<worker>-db` whose Worker has
    `CLIENT_ID` `<worker>`.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
@@ -61,9 +61,9 @@ A push builds nothing (step 4's watch path), to save build minutes:
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
-   are rewritten when the portal list changes (`relay_mark`). Two relays turn the build red.
+   are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.
    A verified kit with new relay code deploys it first (`relay_kit`), reads `/ready`, and steps back if a service is lost.
-9. **Links the brand CDN** alike: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
+9. **Links the brand CDN** alike, same account: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
 10. **Says how it went**: the accounts reached, then a line per portal (`updated`, `unchanged`,
    `late`, `off`, `held`, `failed`) with its steps. Red when a portal failed or was held, a door or Vendor
    could not be set, none was found, or a client the last run reached is gone (`fleet_known`), or a fleet key ends within 7 days (said from 30); a failure is a Deployments row and, with the GitHub token, an issue
@@ -106,13 +106,18 @@ The keys live only in Cloudflare's build secrets.
    - wrangler never sees `OLTREM_FLEET_*`, only one account's key.
 4. **Connect the kit once**: Workers and Pages, Create, Import a repository, the kit, project
    `oltrem-fleet`:
-   - Branch `main`, root `/`; build `npm run build`; deploy `npm run oltrem -- fleet`;
+   - Branch `main`, root `/`; build `test -n "$RELEASE_GATE" && node -e "$RELEASE_GATE" && pnpm install --frozen-lockfile && npm run build`; deploy `npm run oltrem -- fleet`;
      build watch paths: include only `.no-push-builds` (no such file), so no push builds.
    - `OLTREM_FLEET_UPDATE_TOKEN` and `OLTREM_FLEET_INSTALL_TOKEN` (secrets, the two keys); `OLTREM_FLEET_FIRST` (required: the test portal, `worker@account id`,
      commas for several; the id keeps another account from passing for it); `OLTREM_FLEET_NEW` (optional: the accounts to install); optional `OLTREM_FLEET_GITHUB_TOKEN` (fine-grained, Issues read and write on the
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
      email, set on every portal, else copied from one; more addresses after commas are named there as
      Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook on `main`, called by the test portal).
+   - **The approval check** (2026-12-22): GitHub access alone must not reach the keys, so nothing of the
+     repository runs before it. `SKIP_DEPENDENCY_INSTALL` = `1`; `RELEASE_GATE` is a short script, kept
+     only there: it stops the build unless `git rev-parse HEAD^{tree}` is in `release_approved`
+     (`oltrem_meta` of the test portal's database, commas between, the last five). Whoever pushes writes
+     it there first, with the Vendor's Cloudflare account; `not approved: <tree>` in the log names a missing one.
 5. **Try it**: the test portal's Deployments, Release now (or Cloudflare's Retry); the log lists every portal. `npm run oltrem -- fleet --check` changes nothing.
 
 **The update key** deploys Workers and changes their databases, storage and queues only; **the install key** adds zone rules, Access apps and account keys (never members, billing or DNS). Rotation is in the [token registry](tokens.md).

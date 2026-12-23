@@ -1,10 +1,9 @@
 # @oltrem/alerts
 
 Platform alerts: a problem the portal finds, raised once by its key and emailed to the people the
-settings name. Raised again while open, it counts up and is not emailed again. In the quiet hours a
-warning is held and sent with the others when they end; a critical one goes at once. The check or
-code that raised it resolves it; a manager may resolve any open one by hand (a check still failing
-opens it again on its next run, emailed unless muted).
+settings name. Raised again while open, it counts up and is not emailed again. Warnings go together
+at 8 AM (`alerts.warnings`); a critical one goes at once. The check or code that raised it resolves
+it; a manager may resolve any open one (a check still failing opens it again on its next run).
 
 ## Using it
 
@@ -22,9 +21,7 @@ await alerts.resolve(env, 'health.backup.fresh');
 
 Mount `alerts.module` beside IAM; it does not depend on email. The client template sends through
 `@oltrem/email` with the plain `alerts.notice` template, and raises a warning for each System health
-problem (a check failed twice in a row), resolved when it passes. Every email opens "Hello,", names
-each alert with severity, detail and open time, and ends with the Alerts page's address (`address`,
-else `PUBLIC_HOST`) and `mainInbox`.
+problem (a check failed twice in a row), resolved when it passes. Every email ends with the Alerts page's address (`address`, else `PUBLIC_HOST`) and `mainInbox`.
 
 ## Server errors
 
@@ -49,13 +46,13 @@ hands it to `reportError` under `waitUntil`.
 
 | `notified` | Means |
 |---|---|
-| `sent` | Handed to email, which sends it or holds it until a provider is ready |
-| `held` | A warning in the quiet hours, sent by the job when they end (never, if resolved first) |
+| `sent` | Handed to email, or everyone was emailed of it already (`told`) |
+| `held` | For the 8 AM email or the end of the quiet hours; never sent if resolved first. Warnings (source `iam` waits for quiet hours only), and a critical one emailed under 3 hours ago (`FLAPS_MS`) |
 | `failed` | Email refused it; the job tries again |
 | `none` | Nobody in `alerts.recipients`, or email is not set up yet (`send` answers false): only listed |
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
-one message out of quiet hours (a failed send fails the run); it sleeps otherwise (`'idle'`, 6 h),
+one message, by the day once 8 AM (`alerts.time_zone`) has passed since the first opened; it sleeps otherwise (`'idle'`, 6 h),
 woken in the write that leaves one waiting (`wakeJobsStatement`). It deletes resolved alerts after 90 days
 (`KEEP_RESOLVED_MS`). Waiting and resolved alerts are read through partial indexes.
 
@@ -89,8 +86,9 @@ System settings an Owner changes on Settings, at once:
 | Key | Default | What it holds |
 |---|---|---|
 | `alerts.recipients` | empty | Addresses, comma separated; while empty `oltrem deploy` writes the Vendor's (and a real Owner's), never changing a written list |
-| `alerts.quiet_hours` | empty | `22-07`, may pass midnight; empty or the same hour twice is none |
-| `alerts.time_zone` | empty | Quiet hours' zone; empty, the portal's |
+| `alerts.warnings` | `daily` | `daily`, one email at 8 AM; `now`, each as it comes |
+| `alerts.quiet_hours` | empty | `22-07`, may pass midnight; empty is none |
+| `alerts.time_zone` | empty | Their zone; empty, the portal's |
 
 Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`, `alerts.delete`
 (every Owner role has it; any role can).
@@ -127,4 +125,4 @@ Not built: routes other than email; an alert emailed again while it stays open; 
 
 ## Tests
 
-`test/alerts.test.ts`: quiet hours; the manifest; raised once, counted, resolved by key; held and critical in quiet hours, released after; refused emails retried; bad settings refused; the routes and acknowledge, audited; Get started; error fingerprints, one write a minute, errors resolved after a day or by area; resolve by hand, release, note, mute, delete, bulk; paging, `emailing`, the 90-day delete; the email's links; `reportError` never throwing.
+`test/alerts.test.ts`: all of the above, over the real settings reader and database.

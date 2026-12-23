@@ -41,21 +41,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4032 | A claim without a receipt | "No receipt yet" and a button to ask |
 | P4033 | To pay: I paid it on a person with two claims | Both gone, one email |
 | P4034 | To pay, Download, with the receipts (computer) | A ZIP: the spreadsheet and the photos |
-| P4420 | Equipment: type `Phone, me` and `Shop key 5`, Add them | You with the phone, the key on the shelf; Undo |
-| P4421 | Press the key, pick a person | They have it; Undo puts it back |
-| P4422 | Press it, See its history | Who had it |
-| P4423 | Announcements, Write, New rule: type your own words | Home beside them says the same |
-| P4424 | The same notice, from somebody else's Home: I have read it | Their face on the card in colour |
-| P4425 | Remind | Who has not read it; once a day |
-| P4426 | Receiving, Order: a part for today; It is here, one less, Take in what came | "1 missing"; it is under Arrived; Undo puts it back |
-| P4427 | The same with Not right, Broken | It stands under Needs a look and Not right |
-| P4428 | A late order: Ask where it is | The email is written, not sent |
-| P4429 | Receiving, Order: `40 oak boards, Lakeside, Friday`, then `2 pipes, tomorrow`; Add them | Both from Lakeside, each on its day; Undo |
-| P4430 | Check in fewer than ordered | The rest is under No day yet |
-| P4431 | Equipment, Things, Labels: scan one, Print | Its page; only labels print |
-| P4432 | Receiving, check one in with Photo of the slip | It shows by the count, then under Slip on each item |
-| P4433 | Receiving, Bills, Add a bill: type a new supplier, add it | Its bill opens |
-| P4434 | Receiving: press a part's name, Mark as received, fewer than ordered | The rest is under No day yet |
 | P3735 | Accept a quote, then open its deal | Mark it won; Undo; Start the project |
 | P3711, P3753 | A project: press a task's circle, date or person; add "Fit the counters Friday"; Mark done; Finish them | Saved; due Friday; done, Undo |
 | P3754 | Plan a call for tomorrow, open Home | In This week; in your calendar app, no client name |

@@ -19,7 +19,7 @@ until it is done, "Setup: N of 6 done" with the steps that are left.
 | Domains and addresses | `#domains` | The sending domains with their state, and the settings `email.from_address`, `email.from_name`, `email.undo_seconds`, each with its own Save |
 | Mailboxes and forwarding | `#mailboxes` | Only when the mail add-on is in the Worker: each mailbox with its address, who reads it, its copy and auto-reply; a forwarding copy to Gmail warns that Gmail may refuse forwarded spam |
 | Rules and blocking | `#rules` | Only with the mail add-on: the rules, the blocked senders and the labels rules put on; editing stays on the mailboxes page |
-| Quick replies and signatures | `#replies` | Links to Templates and to each address's signature |
+| Quick replies and signatures | `#replies` | The look, company signature, Templates, signatures |
 | Campaign defaults | `#campaigns` | Every setting of the campaigns module, from the kit's settings list |
 | AI helpers | `#ai` | Each helper a switch, off and disabled, "Coming soon", with the caps (50 calls a day for the portal, 10 for each person). Nothing is saved and nothing runs |
 

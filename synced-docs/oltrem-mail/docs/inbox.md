@@ -27,9 +27,9 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
    before is kept once. One `db.batch()` writes the message, its thread and its search words.
 4. Kept whole or not at all: a failed batch takes the stored copy back and rethrows, so the sender's
    server tries again (or the forwarding address takes it).
-5. `kept` (MailAddonDeps), when the portal hands one, is told the plain facts of each message kept
+5. `kept` (MailAddonDeps), when handed one, is told the plain facts of each message kept
    and reply sent: ids, direction, the other side's addresses (20 at most), subject, time.
-   Never a body or spam; a failure is only reported.
+   Never a body, spam or failed DMARC; a failure is only reported.
 6. A rule may start automations (`mail.arrive`; `starts.ts`): a team mailbox's new conversation from
    a proven sender, once an email, 50 a sender and 200 in all a day; never a machine's mail within
    an hour of ours to its domain. The audit entry names the rule and mailbox, not the sender.
@@ -45,7 +45,7 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
 
 Bodies stay out of D1: they would fill it within a year. Retention (`mail.inbox.keep_days`)
 and the health check (past 250 MB of rows or 8 GB of copies) keep both inside the free plan; past 450 MB of rows or 9.5 GB of copies new mail
-is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the owner's choice). A flood that nearly uses the day's writes waits in `mail/held/` (no mailbox by then: `mail/unclaimed/`).
+is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the owner's choice). A flood that nearly uses the day's writes waits in `mail/held/` (no mailbox by then, or unreadable: `mail/unclaimed/`).
 
 ## 3. Reading a message
 
@@ -118,10 +118,10 @@ does not keep; it goes ten minutes after the rule is made, and a bounced test ne
 address on the do-not-mail list). People keep their address when their name changes. When a
 person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
 kept in the leavers' mailbox; arrival checks the list before any forward to them. A person's mailbox is private: its owner reads and answers it without
-a grant, and nobody else does, whatever their inbox rights, until the person leaves; then those who
-manage mailboxes there may read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox instead of refused; a
-mailbox may copy each message to a verified address. Once a day the job reads the zone's rules and
-makes missing ones again, and turns the catch-all on only while that mailbox is chosen.
+a grant, and nobody else reads it, sends from it or copies it elsewhere, until the person leaves; then those who
+manage mailboxes there read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox, not refused; a
+team mailbox may copy each message to a verified address. Daily the job makes the zone's missing
+rules again, and turns the catch-all on only while that mailbox is chosen.
 A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare must verify it first (a link by email), and until it is pressed the mail is kept here and a warning names them. A person, or whoever manages the mailbox, may choose the portal's inbox or both, per mailbox; the setting only decides it for people added later.
 
 ## 7. Working as a team

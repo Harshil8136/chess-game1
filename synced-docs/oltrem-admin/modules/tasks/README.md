@@ -58,12 +58,12 @@ still see it, never to its writer.
 
 | Path | Shows |
 |---|---|
-| `/tasks` | **Mine**: the days on top with what each holds (`?day=`), one line to type a task ("Count the stock Friday Mo"; core-ui's `readLine`, chips show what was read), then one line a task under its day group. The tick, the day and **Move to today** (every late one) save at once, with Undo. `?task=` opens the task beside the list. Nothing due: 14 days of finished work, tasks nobody has |
+| `/tasks` | **Mine**: a ring of today, a line to type a task ("Count the stock Friday Mo"; core-ui's `readLine`), then **Now** (late, today) and **This week**, Later folded; or **Days** (`?show=`, kept for the person): each day's count (`?day=`) and its tasks. A row's tile is a look by its words (`kinds.tsx`). The tick and the day save at once, with Undo; a late day moves to today. `?task=` opens the task on top. Nothing due: 14 days finished, tasks nobody has |
 | `/tasks?view=open` | **Team**: people by days at one place. Drop a card on a person or a day, or press it, with Undo; time off is hatched and asked about |
 | `?view=open&layout=list`, `?view=done` | One row a task; with two or more ticked, a bar: **Mark done**, **Remove** (confirmed) |
 | `/tasks?layout=board` | To do, In progress, Done (newest 10). Drag or **Move to**; into Done is done, out of it reopens |
 | `/tasks?layout=calendar&month=2026-12` | A month grid by due day, "+N more" past 3; a list on a phone |
-| `/tasks/:id` | The panel beside the list, alone: day, person, repeat and state picked in place; notes; **Steps**; comments; who made and did it. **Mark done** or **Open it again**; under More, change its title or notes, or remove it |
+| `/tasks/:id` | The panel of the list, alone: day, person, repeat and state picked in place; notes; **Steps**; comments; who made and did it. **Mark done** or **Open it again**; under More, change its title or notes, or remove it |
 
 | Route | Needs | What it does |
 |---|---|---|

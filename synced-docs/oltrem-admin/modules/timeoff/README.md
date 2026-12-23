@@ -32,7 +32,7 @@ Limits are `LIMITS` in `src/timeoff.ts`.
 | The answer | Who, when, a reason (always for a no, `reason` 1,000); its giver takes it back within `undo` minutes, unless the days were asked for again |
 
 A day already waiting or approved is refused in the statement that writes the row (`KIT-E-3202`);
-only a waiting request is answered (`KIT-E-3203`). Withdrawn while waiting,
+only a waiting request is answered (`KIT-E-3205`, with who answered first). Withdrawn while waiting,
 or once approved until its first day, on the company's clock.
 
 `timeoff.days_per_year` (`0`, no yearly number): vacation working days a calendar year. A request across
@@ -73,7 +73,7 @@ audited, refusals too.
 `timeoff_requests` (`0000`; `half`, `0268`); `timeoff_holidays`, `timeoff_weeks` (`0234`).
 
 Block `32xx`: `KIT-E-3201` not one's own while someone else decides, `3202` those days are already
-asked for, `3203` it can no longer change, `3204` a holiday already. Bad input or a no without a reason is `KIT-E-0422`, no
+asked for, `3203` it can no longer change, `3204` a holiday already, `3205` somebody answered first. Bad input or a no without a reason is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
 Not built: hours; days by person or role, or carried over.

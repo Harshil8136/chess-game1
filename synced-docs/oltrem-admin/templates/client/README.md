@@ -9,11 +9,11 @@ person needs is in [ai.md](./ai.md).
 | Who this client is | `oltrem.config.ts` |
 | What the Worker may have | `oltrem.manifest.json`, checked against `wrangler.jsonc` and the code on every verify |
 | Who may sign in | The IAM module: the Vendor, then the people the company invites; anyone else past the door reads "No account here". `ACCESS_AUD` names the Access application |
-| Who messages come from | `email.from_address` and `email.from_name` (in `oltrem.config.ts` settings, or an Owner's Settings page); providers are connected on Integrations |
+| Who messages come from | `email.from_address` and `email.from_name` (in `oltrem.config.ts` settings, or an Owner's Settings page); providers are connected on Integrations. Their look: `mail-look.ts` |
 | Oltrem Mail | Also sends through Cloudflare and keeps mail sent to the portal's mailboxes (the Worker's `email` handler hands each to Mail, kept in the bucket under `mail/inbox/`); the CRM links each kept message and inbox reply to its contacts (Mail's `kept` hook); without it the portal sends through its providers and refuses every address. In when `src/mail.ts` wires it, written only by `pnpm exec oltrem mail add` or `mail remove --confirm remove`; `mail status` says where it stands |
 | Which add-ons it is built with | The Vendor's ticks on Settings, Modules, Add-ons; each release writes them into `src/addons.ts` and the Worker carries only those |
 | What runs on its own | The tick every minute, at most three jobs a run, and the one Workflow, `KitJobs` on `JOBS`, which the tick starts for the nightly backup; Mail's `MAIL_PRESENCE` object (the "is replying" warning) |
-| Who hears of a problem | A lasting Status problem is an alert to `alerts.recipients`, held in `alerts.quiet_hours` |
+| Who hears of a problem | A lasting Status problem is an alert to `alerts.recipients`: critical at once, warnings at 8 AM (`alerts.warnings`) |
 | This client's own modules | `modules/`, made by `oltrem new module`, listed in `src/modules.ts`; `oltrem check modules` keeps each within its walls and its migrations adding only |
 | The kit's files | The two workflows, `src/index.ts`, the kit's tests and configuration, `ai.md`: never edited here (`oltrem check files`) |
 | The kit itself | `kit/`: one packed file per package, named in `package.json` (`file:./kit/...`), so `pnpm install` needs no token; replaced only by `oltrem upgrade --from`. A new client repository comes from `oltrem new client` ([the tool's README](../../packages/cli/README.md)) |

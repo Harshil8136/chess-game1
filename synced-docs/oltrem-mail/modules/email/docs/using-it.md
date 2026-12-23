@@ -42,12 +42,6 @@ await email.send(env, {
 Mount `email.module` beside IAM and providers; `@oltrem/core-http`'s queue handler calls its
 `onEvent` for `email.send`.
 
-## Checking a list import first
-
-**Check first** on Add contacts posts the same words with `preview=1`
-([routes.md](routes.md) says what it answers) and warns, without refusing, of shared inboxes and of
-people at a domain with no mail server. **Add them** posts them for real.
-
 ## Settings
 
 System layer, an Owner's to change.
@@ -56,6 +50,8 @@ System layer, an Owner's to change.
 | --- | --- | --- |
 | `email.from_address` | empty | The address messages come from. Empty: the company's everyday sender (Email settings, Addresses); with neither, a message fails as `from: there is no address to send from yet` |
 | `email.from_name` | empty | The name they come from; the client's name while empty |
+| `email.designed` | on | The portal's own notices (a template with no HTML) in the company's look (`company-look.ts`); never bulk mail or an automatic reply |
+| `email.company_signature` | on | An address with no signature signs as the company (`companySignature`) |
 | `email.undo_seconds` | 10 | How long a sent email waits so Undo can take it back, 5 to 30 (the `undoSeconds` option) |
 | `email.hourly_limit` | 60 | The people (To, Cc, Bcc) one person may write to in an hour from Write, 1 to 500 (the `hourlyLimit` option); past it `KIT-E-0429` names the limit. Campaigns are not counted |
 | `email.keep_months` | 13 | Months a sent email keeps its recipients' addresses, 3 to 120 (the `keepMonths` option); then `email.anonymise` hashes them (the `hashKey` option) |
@@ -67,10 +63,10 @@ A template is code: an id `<module>.<name>`, a summary, a data schema (checked f
 (a bulk message's `List-Unsubscribe`). The `html` tag escapes every value that is not itself
 `html`, so typed text never becomes markup.
 
-Each message is tagged with its template (`bookings-confirmed`). All but bulk
+Each message is tagged with its template. All but bulk
 mail goes with `tracking: false`; providers that can (Postmark, SendGrid, Mailgun, Mailjet) are
-asked not to track opens and clicks, which Gmail reads as marketing. Bulk mail is tagged with the
-campaign's name and marked bulk. The module's own template is `email.canary`.
+asked not to track opens and clicks, which Gmail reads as marketing. Bulk mail carries the
+campaign's name. 
 
 ## Sending, the lease and failover
 
@@ -104,15 +100,9 @@ Worker's `email` handler, given `bucket` and `worker`.
 `email.write(env, actor, input)` is `POST /write` as a function, with the same checks, Undo and
 Sent; the inbox replies through it.
 
-## Before sending: pictures without a description
-
-Write and the design check name a picture with no description (`alt`), which shows nothing where
-pictures are blocked; the send goes.
-
 ## What it costs the database
 
-An email to several people reads its sender, routes and journal rows once. An instance opened for a
-send is kept in memory for a minute (`opened.ts`). Health, Usage and the chart read `email_daily` (1031, 1037). `email.files` reads one row to
+An instance opened for a send is kept in memory for a minute (`opened.ts`). Health, Usage and the chart read `email_daily` (1031, 1037). `email.files` reads one row to
 learn whether a file or link is due; past 350 MB in the database it moves the text of emails
 sent over a year ago to the bucket (`old-bodies.ts`): Sent keeps the row, opening one reads its file.
 
