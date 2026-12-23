@@ -55,7 +55,7 @@ Create `201`, change or end `204`, read `200`.
 | `GET`, `POST /fix`, `POST /fix/undo` | `iam.self`, then `iam.roles.manage` | The error popup's Fix card: plan, add one permission, undo; never the Owner role or a floor permission |
 | `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below your standing, with capabilities you hold where it is given; `DELETE` deactivates |
 | `POST`, `PATCH`, `DELETE /groups…`, `POST /groups/:id/members`, `DELETE /groups/:id/members/:principalId` | `iam.groups.manage` | Groups and members, never yourself; `DELETE` deactivates |
-| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent (`KIT-E-2010`); `POST /scopes/:id/move-people` moves its roles elsewhere |
+| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent, and one that holds work stays (`KIT-E-2010`); `POST /scopes/:id/move-people` moves its roles elsewhere |
 | `PUT /tenant/vendor-access`, `POST /tenant/vendor-window` | `iam.tenant.manage` | How the Vendor may enter; an Owner's window |
 | `POST /tenant/incident`, `DELETE /tenant/vendor-window` | `iam.self` | The Vendor declares an incident; the Vendor or an Owner closes a window |
 | `POST /tenant` | `iam.vendor.manage` | The Vendor creates the company and invites its first Owner |

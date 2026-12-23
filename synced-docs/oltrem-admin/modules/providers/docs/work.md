@@ -53,7 +53,10 @@ input nobody described.
 
 By hand it is Try it on the service's page (`POST /instances/:id/do`); an automation has three steps,
 `providers.text`, `providers.task` and `providers.person`, run as whoever published it, who must still
-hold `providers.manage`.
+hold `providers.manage`. A client's own page of texts (`/crm/contacts/:id/texts`, `crm.edit`) goes
+through the same desk. Around any text to a phone the CRM is asked (`texts`, `TextDesk`): it refuses a
+number marked Do not contact, or whose last word of it was Stop, until they text Start or that entry
+is removed, and once the text went it puts it on that client's timeline, whoever sent it.
 
 ## Tried against
 

@@ -11,19 +11,19 @@ const crm = createCrm<Env>({
   index: iam.index,
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // crm.currency
-  bucket: (env) => env.FILES, // under crm/
-  send: tell('crm', CRM_MESSAGE.id), // followers and mentions
-  writesLeft: async (env) => rowsLeftToday(env), // null = no limit
+  bucket: (env) => env.FILES,
+  send: tell('crm', CRM_MESSAGE.id),
+  writesLeft: async (env) => rowsLeftToday(env),
   report,
 });
 const modules = [iam.module, withPages(crm.module, crmPages)];
 ```
 
-It stands on IAM and the audit log and adds settings
+On IAM and the audit log; settings
 `crm.currency`, `crm.form_answers`, `crm.lead_owner` (a person or `team`, on `/crm/leads`),
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
-`crm.purge`, `crm.follow_ups`, `crm.arrivals`, `crm.calls` and `crm.texts`; no secret or variable. No `bucket`: files refused; no
+`crm.purge`, `crm.follow_ups` and three below; no secret or variable. No `bucket`: files refused; no
 `send`: nobody told; `mailOn` makes Email actions Write links.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
@@ -32,14 +32,15 @@ email it adds or finds the contact and company, a new one with its source and **
 and, in `deal` mode, a deal, in `case` mode a case instead of the task; each only when none is open,
 owned by the lead owner if they read the CRM; with `team`, whoever has the fewest open leads.
 
-Every 15 minutes `crm.arrivals` does so for who booked, answered or bought at a service (`incoming`),
+`crm.arrivals` does so for who booked, answered or bought at a service,
 whatever `crm.form_answers` says: a booking's task follows, a buyer is a client.
-`crm.calls` logs phone calls (`calls`) on whose number it is, a task for one missed until
-you spoke; `crm.texts` the texts they send (`replies`), a task to answer. `crm_arrivals` keeps each
-id: none twice.
+`crm.calls` logs calls on whose number it is, a task for one missed until you spoke;
+`crm.texts` their texts (`replies`), a task to answer: each such task starts automations. A text
+sent to them is logged too. `crm_arrivals`: none twice; a number nobody has waits 90 days on
+`/crm/callers` (`callers.ts`), its Stop for good.
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record
-and field), `crm.edit` (add, change, link, unlink, log), `crm.delete` (move to the bin, put
+and field), `crm.edit` (add, change, link, log, text), `crm.delete` (move to the bin, put
 back), `crm.manage` (pipelines, stages, custom fields, products), `crm.money.read` (see deal amounts
 and totals), `crm.money.edit` (change them), `crm.owner.edit` (reassign), `crm.bin.delete` (remove
 from the bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner

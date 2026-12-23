@@ -125,7 +125,7 @@ identity goes to sign-in, an API call gets 401. Access's record, when present, w
 
 | Handler | What it does |
 |---|---|
-| `fetch` | The pipeline, reads grouped: reads, and a `batch` of only reads, wait one turn and go as one D1 `batch`, the same read once (`groupReads`, `src/reads.ts`). `raw()` and writes go straight; a write (or a mixed batch) first sends the reads held, so a read never sees a later write; after a failure each call runs alone. Deployed, the template wraps it in `readNearest` (`src/replicas.ts`): GETs read a near replica |
+| `fetch` | The pipeline, reads grouped: reads, and a `batch` of only reads, wait one turn and go as one D1 `batch`, the same read once (`groupReads`, `src/reads.ts`). `raw()` and writes go straight; a write (or a mixed batch) first sends the reads held; after a failure each call runs alone. Calls a page sends side by side (`sendAll`) hold their writes too (`besideEnv`). Deployed, the template wraps it in `readNearest` (`src/replicas.ts`): GETs read a near replica |
 | `scheduled` | The `tick` (`@oltrem/core-jobs`), then each module's `scheduled`; one error reported, the rest still run. Parts are read if a module has a `scheduled` |
 | `queue` | Each envelope dispatched on `type`, then `onHandled` (outbox marks it done), ack; a throw or unknown type retries after `retryDelay` (30 s doubling, an hour at most), five tries span ~15 minutes, then the dead-letter queue |
 
@@ -142,4 +142,4 @@ hook: `test/app.test.ts` (the pipeline, hooks, shed, limiter, metrics),
 `test/worker.test.ts` (the handlers and retries), `test/parts.test.ts` (parts off), and
 `test/inner.test.ts` (the inner call: one pass, same refusals, told to `onChange`, the fallbacks).
 `test/replicas.test.ts` (sessions); `groupReads` is tested in the client template's
-`test/worker.test.ts`.
+`test/worker.test.ts` and `side-by-side.test.ts`.

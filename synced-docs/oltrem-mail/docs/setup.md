@@ -79,7 +79,7 @@ never the raw `EmailMessage`; the binding is `"send_email": [{ "name": "EMAIL" }
 ## 3. Delivery reports, registered by themselves
 
 The Sent timeline, the do-not-mail list and the bulk self-pause (0.1% complaints, 5% bounces) need
-provider reports, so once a domain checks out the portal registers for delivered, bounced,
+provider reports, so once a domain checks out it registers for delivered, bounced,
 complained and opened:
 
 | Provider | Registered by | A report checked by |
@@ -87,14 +87,14 @@ complained and opened:
 | Resend | its webhook API, which returns a signing secret | the signature (Standard Webhooks) |
 | Brevo | its webhook API, transactional events | the long random token in the address |
 | Mailjet | its event callback API, one call per event | the token in the address |
+| Postmark | its webhook API, each stream | the token as its password, sealed first |
+| SMTP2GO | its webhook API; key with Webhooks | the token, as a bearer header too |
 | The others | the kit's guided manual step | the kit's six signature schemes |
 
-- **The address** is `/hooks/email/<provider instance>/<token>` (`/hooks/` sits before sign-in,
-  `/api/` behind it). One per instance.
+- **The address** is `/hooks/email/<provider instance>/<token>`, one per instance.
 - **The secret** is sealed under the kit's KEK, not a Worker secret, so it has no registry row (R-05).
-- **Limits:** Resend's webhook API needs a full-access key (else the manual step); Mailjet has no
-  "delivered", its "sent" means accepted; "opened" overcounts (Apple Mail opens for privacy), so it
-  carries a note and decides nothing.
+- **Limits:** Resend's webhook API needs a full-access key (else the manual step); Mailjet's
+  "sent" means accepted; "opened" overcounts (Apple Mail), so it decides nothing.
 - **Removing a provider** removes its webhook (audited).
 
 ## 4. A backup provider, and the SPF limit

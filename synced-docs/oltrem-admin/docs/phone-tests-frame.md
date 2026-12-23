@@ -16,8 +16,3 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 
 ### Browser code safety (2026-12-22)
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-browser-safety.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P4724 | Open a sent invoice, a quote and a shipment; press The invoice | A short page: what is left, its day, one main button, four lines of What happened; the paper unfolds when pressed |

@@ -48,7 +48,7 @@ Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes
 | Due date | Today to `dueDays` (365) ahead |
 | How to pay | `note` (2,000) until paid |
 | State | `STATES`: draft, sent (Unpaid), paid, void |
-| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due; an emptied one is refused), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: all paid is paid, less stays sent, shown as Partially paid with Balance due. Undo needs a reason, and it is owed again. A Stripe refund is a row below 0; the state stays |
+| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: less than all stays sent, shown as Partially paid. Undo needs a reason. A booking's deposit makes its invoice once paid (`src/deposits.ts`). A Stripe refund is a row below 0; the state stays |
 
 Only a draft changes or is sent (one past its day is changed first); only a sent one is paid; one
 with a payment is never voided.

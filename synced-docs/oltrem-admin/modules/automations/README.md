@@ -41,6 +41,7 @@ It reaches email, alerts, tasks and announcements only through the actions hande
 | `task` | What, Assigned to, Due in days (0–365), Notes | To someone who may see tasks at the company, told by email |
 | `announce` | Title, What it says, Each person confirms, Shown for days (1–365) | On everyone's Home |
 | `chat`, `webhook` | Channel or Send to, Message | Through a developer connection that is on ; never filled from data |
+| `web.read` | Web address, Which part | Reads data from a public https address, no key sent; values only after its `?`; a Test reads it too |
 
 ## Flows of steps
 
@@ -50,7 +51,7 @@ give up), `stop`, `note`, and `ai` (below). A step retries, skips, stops or take
 `FLOW_LIMITS`: 60 steps, 6 levels, 10 paths, 900 Workflow steps a run.
 
 Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company`, `sN`, `item`,
-`error` (`src/expr.ts`, no eval). `record` is what the event is about: the `facts` its module gives,
+`error` (`src/expr.ts`, no eval); the builder shows each by name, `[Customer’s name, first word]`. `record` is what the event is about: the `facts` its module gives,
 read anew by each step that names it. Publishing asks for its own read permission,
 and so do an event's details past its name and place, or a webhook step (`audit.read` where no part covers
 the event). `*`, and a recorded action no part covers and no list offers, ask it always.

@@ -58,7 +58,7 @@ provider.
 | HTTP templates | URL, headers and body rendered against `secret`, `config` and `message` (and `bulk`), signed; the message id by `messageIdPath` or `messageIdHeader`. An empty placeholder removes its key; a missing value in a URL or header is `KIT-E-1403`. In a form body a key ending `*` spreads an object |
 | Headers | Every sending definition names the message's own headers (unsubscribe pair, `In-Reply-To`, `References`), at most 15; a test refuses one that forgets |
 | Provider features | `tag`; `alwaysTracks: true` (Brevo, Sender); `bulk: true` uses the bulk way, refused while a `send.bulkNeeds` field is empty or the service has a `send.noBulk` reason (`KIT-E-1408`) |
-| Attachments | 10 files, `https`. Fetched by Brevo, Resend, Sender, SMTP2GO; others get bytes from `read` (5 MB; Gmail and SMTP 2 MB); unread: nothing sent. Else `KIT-E-1408`. |
+| Attachments | 10 files, `https`. Fetched by Brevo, Resend, Sender, SMTP2GO; others get bytes from `read` (3 MB; Gmail and SMTP 1 MB); unread: nothing sent. Else `KIT-E-1408`. |
 | Auth | `bearer`, `basic`, `api-key-header`, `none`, and `sigv4` (WebCrypto, checked against AWS's vector); `oauth2-client-credentials` refused by name (`KIT-E-1408`) |
 | SMTP | TCP: 465 TLS, 587 STARTTLS before any credential, AUTH PLAIN or LOGIN, MIME written here; port 25 refused |
 | The message | Checked once: well-formed addresses, no line break in a header, 50 recipients, no forbidden header (`From`, `Bcc`) |

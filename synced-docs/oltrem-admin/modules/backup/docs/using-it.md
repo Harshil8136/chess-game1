@@ -144,17 +144,20 @@ the newest of each kind and outcome. Copies go after 90 days by the bucket's rul
 An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`). The first press
 only says what it would undo: changes, people, those to access. The second, after a typed word:
 
-1. reads what must survive it: `restore.rules.keep` (papers a client has, payments, sent mail,
-   who unsubscribed, connected services) and `rules.ended` (blocked people, stopped or renewed keys, links and sign-ins, how
-   the Vendor may enter; what works by itself and is off or gone today comes back off; an answered
-   deletion request opens again; hours billed and days to repeat stay), at most `KEEP_MAX` rows each, and the audit entries since, as a
-   file under `logs/restores/`;
+1. reads in one batch what must survive it: `restore.rules.keep`
+   (papers a client has, payments, form and survey answers, sent mail and campaigns, who
+   unsubscribed, services)
+   and `rules.ended` (blocked people, stopped or renewed keys, links and sign-ins, how the Vendor
+   may enter; what is off or gone today comes back off; an answered deletion request opens again;
+   hours billed and days to repeat stay), at most `KEEP_MAX` rows each, and the audit entries since,
+   in `logs/restores/`;
 2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
 3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends again what had ended,
    and runs SQLite's check.
 
 A failure takes back whatever had moved: it ends whole or not at all. The bookmarks before stand in
-`oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from
+`oltrem_meta` `last_restore` from before anything moves, so one cut off halfway has its Undo too,
+for seven days. The moment is open from
 seven days ago, the last migration or email's move into its own database, whichever is later.
 Files are not touched. For older days: the encrypted copy, by the drill's steps.
 

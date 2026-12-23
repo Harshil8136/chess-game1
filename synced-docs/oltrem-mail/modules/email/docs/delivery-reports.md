@@ -16,12 +16,12 @@ Each email instance has a public address, `POST /hooks/email/<instance>/<token>`
 the client's Access door. The token is made when the key is first pasted, sealed with it and kept
 across new keys. A report is checked in this order (2026-12-20): the SHA-256 of the token against the one kept in the
 instance's plain config (`_hook_sha256`), before the credential is read or decrypted; then the
-credential is opened and the token compared in constant time (a hook made before has no hash yet:
-it takes this path once and keeps the hash, which a new key clears and the next report puts back);
+credential is opened and the token compared in constant time (one with no hash
+yet, as after a new key, keeps it then);
 then the provider's signature (`@oltrem/providers`). Brevo, Mailjet and SMTP2GO sign nothing: when
 the request carries an `Authorization` header, basic (the password) or bearer, it must hold the
-token too; Mailjet is registered with `portal:<token>@` in the address and Brevo with its webhook
-`auth` bearer token, and an address with neither keeps working. Brevo's published sending ranges
+token too (they are registered so); an address with neither keeps working. Postmark's password is its
+signature: the token, or one typed at both ends. Brevo's published sending ranges
 are not checked: the codebase holds no list. Mailtrap signs only the body, so a caught report
 verifies for ever: an `event_id` seen in the last 24 hours is dropped (the last 1,000, per isolate;
 no KV, which mail never writes, M-3), so the replay of a bounce is not a second record. An SNS

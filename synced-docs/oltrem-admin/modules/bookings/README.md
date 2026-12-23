@@ -41,7 +41,7 @@ A public resource's link needs no sign-in: plain HTML, no script or cookie, neve
 | Hook | What it does |
 |---|---|
 | `GET /:key` | A week from the first day with a time left: each day open (how many), full or closed; `?day=` its times, `?at=` a time's form |
-| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`, `from` (what brought them, carried by the page's links); a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`); leads to the booking's own link |
+| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`, `from` (what brought them, carried by the page's links); a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 5 an address and 50 in all a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`); leads to the booking's own link |
 | `GET /cancel/:id/:token` | The booking's own link: `?done=` after booking or moving, `?file=ics`, `?pick=1` the page again to move it, else change or cancel; token kept as SHA-256; wrong or begun 404 (`3107`) |
 | `POST /cancel/:id/:token` | With `at` moves it under the same guard, 5 times at most; without, cancels once |
 
@@ -63,11 +63,16 @@ is ready to switch on: Monday to Friday 9 to 5, whoever opens it as host.
 9 to 19 the day before, each client who booked before today gets one letter for each start
 (`reminded_for`), with a link of its own; its hash joins `remind_hashes`, so older links go on working.
 
-**The waiting list** (`src/waiting.ts`, 0312), off for each page until **Waiting list on full days** is chosen: a full
-day takes a name and an address (`/:key/wait`; the limits of a booking, 200 a page), and the asking has a page that
+**The waiting list** (`src/waiting.ts`, 0312), off for a page until **Waiting list on full days** is chosen: a full
+day takes a name and an address (`/:key/wait`; a booking's limits, 200 a page), with a page that
 ends it (`/wait/:id/:token`). While somebody waits, a job looks every 15 minutes, 9 to 19, at up to 8 of the days:
 the first in line is emailed the open times (`opened`), the next two hours later. Nothing is held. It also ends
 by booking that day, by staff (with Undo), and with the day. It needs the portal's own address (`PUBLIC_HOST`).
+
+**A deposit** (`src/deposit.ts`, 0325), off while a page's **Deposit** is empty: the client pays it by card through
+Stripe. The time is held 40 minutes (`held_until`), staff see **Waiting for payment**, nobody is mailed. Paid: a booking,
+and an invoice of the same id, paid, with no tax. Not paid: `bookings.holds` lets it go; paid too late, it is booked
+again while free, else the host is told to give the money back. No refund is made by itself, at a cancel either.
 
 **Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.
 
@@ -84,7 +89,7 @@ by booking that day, by staff (with Undo), and with the day. It needs the portal
 | `GET /resources` | `bookings.book` | Resources by place and own bookings to come, `mine` (50) |
 | `POST /resources`, `PUT`, `DELETE /resources/:id` | `bookings.manage` at the place | Add (`also`: 19 more names); name, kind, notes, `away` (a day, `always`, empty); remove once nothing is to come |
 | `GET /board` (`day`), `GET /resources/:id/week` | `bookings.book` | What the two pages draw, minutes on each day's clock |
-| `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, or its `title` alone; a client's only by `POST .../letter`, which emails them what `GET .../letter` says; takes a cancel back |
+| `GET`, `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, or its `title` alone; a client's only by `POST .../letter`, which emails them what `GET .../letter` says; takes a cancel back |
 | `GET /public` | `bookings.manage` | Clients book |
 | `GET /public/page` | `bookings.book` | A page that takes bookings now, to send: title, path |
 | `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (100), its week, the last day allowed |

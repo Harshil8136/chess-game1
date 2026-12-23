@@ -67,9 +67,9 @@ characters) or failure count changed, plus one row `STAMPS_ID` (`~checked`, neve
 when each check last ran, with its failures; a run reads it, the open problems and the checks it takes. A pass or warning resets the count. On the second failure `onOpen(row, env)` is called once; on the next pass `onClose(row, env)`; a hook's failure
 goes to `report(error, checkId)` and the run goes on.
 
-`POST /checks/:id/run` (Check again) runs one check now through the job's own path, so two
+`POST /checks/:id/run` (Check again) runs one check as the job does, so two
 failures open its problem and a pass closes it; a check run in the last `CHECK_AGAIN_MS` (60 s) is
-answered, not run (`ran: false`), and that minute is the lease: of two presses at once one runs. Unknown or switched-off ids are 404; `mayRun(ctx)` narrows it (the template: `alerts.manage`). `problemOf(row, how)` words the
+answered, not run (`ran: false`), and that minute is the lease: of two presses at once one runs. `POST /checks/run` with a `lane` runs all of its checks in one go. Unknown or switched-off ids are 404; `mayRun(ctx)` narrows it (the template: `alerts.manage`). `problemOf(row, how)` words the
 alert: title is lane and first sentence of the message; `how` gives its fix (else Check again), what to do and the page (else Status).
 
 `run(env, ctx)` runs every check at once and returns the ids by status, opened and closed.
@@ -82,9 +82,8 @@ or listed, and an open problem of theirs, or of an undeclared check, is closed t
 Given `statusPages` (`pages(env)`, and `fetch` for tests), the check `health.status-pages` (lane
 `services`, `STATUS_PAGES_EVERY`, 30m) reads each page's `<page>/api/v2/status.json` side by side,
 `STATUS_PAGE_MS` (3 s) each, at that address only, 16 KB at most. The template names Cloudflare's
-page and those of the sending email services whose definition names one (`status`). Only a major or
-critical outage warns, its service first; a minor problem is OK in the page's words; a page that
-does not answer or answers another shape is said and stays OK, so it never opens an alert. Outside
+page and those of the email services with a `status`. Only a major or critical outage warns; a
+minor problem is OK in the page's words; a page that does not answer is said and stays OK. Outside
 words are kept plain, 80 characters. It is an extra that starts off; off, no page is asked.
 
 ## Database changes applied

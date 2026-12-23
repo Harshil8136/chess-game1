@@ -42,7 +42,7 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `GET /connect` | `email.manage` | Setup's start: `{ from, name, example, providers, domains }` |
 | `POST /connect` | `email.manage` and `providers.manage` (company) | [The simple provider card](senders-and-sending-domains.md#the-simple-provider-card) in one press |
 | `GET /instances/:id/hook` | `email.manage` (company) | The delivery-report address with its token; fresh sign-in (`KIT-E-2004`), audited `email.hook` |
-| `POST /instances/:id/reports` | `email.manage` (company) | Registers that address by API (Resend, Brevo, Mailjet); audited `email.reports` |
+| `POST /instances/:id/reports` | `email.manage` (company) | Registers that address by API (docs/setup.md, section 3); audited `email.reports` |
 | `DELETE /instances/:id/reports` | `email.manage` (company) | Removes this instance's address at the provider; audited `email.reports-remove` |
 
 ## Write

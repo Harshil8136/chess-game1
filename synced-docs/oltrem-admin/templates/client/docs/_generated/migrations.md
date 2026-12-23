@@ -176,6 +176,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0322_fieldjobs_asked.sql` | `@oltrem/fieldjobs` |
 | `0323_quotes_signing.sql` | `@oltrem/quotes` |
 | `0324_survey_reviews.sql` | `@oltrem/survey` |
+| `0325_bookings_deposit.sql` | `@oltrem/bookings` |
+| `0326_crm_callers.sql` | `@oltrem/crm` |
+| `0327_plans_visit_job.sql` | `@oltrem/plans` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

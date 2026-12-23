@@ -15,8 +15,8 @@ sources: [modules/email/src/reports.ts, email/, pages.tsx, replies.ts, senders.t
 
 `POST /instances/:id/reports` registers `/hooks/email/<id>/<token>` at the provider for the events
 its definition reads (`src/reports.ts`): Resend's webhooks (the signing secret sealed on the
-instance), Brevo's transactional webhooks, Mailjet's event callbacks, one per event, leaving an
-event another address gets alone; again changes nothing that is right. `DELETE` takes away only
+instance), Brevo's, Postmark's (each stream; its password sealed first), SMTP2GO's, and Mailjet's
+event callbacks, leaving an event another address gets alone; again changes nothing that is right. `DELETE` takes away only
 this instance's addresses. Other providers answer that it is set up by hand, the address shown on
 Email services. These, the hook address, `/release` and `/canary` need `email.manage` at the company
 itself (`company`), since they act on every place's mail.

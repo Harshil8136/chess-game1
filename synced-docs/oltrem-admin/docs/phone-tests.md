@@ -93,20 +93,19 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4723 | Features: Reminder the day before, on (Bookings, Field jobs); then What customers see | Both reminders and the job report, as clients get them |
 | P4746 | Mark a quote paid in parts accepted, tick Email them the first invoice | The customer gets it with Pay online (when connected); the quote says so |
 | P4747 | Reports, Money | **What brought them**: the month's money by ad, search engine, site or referral. A client's **Source detail** says it too, and can be changed |
-| P4725 | Bookings, Clients book: No waiting list, Keep one; then its link, a day that says Full | A name and an email take you on the list; you show under the hours, with Remove |
-| P4726 | Bookings, Clients book, More, on a phone | The hours are one line; open, every time fits |
 | P4748 | Add a service, Keep a folder for each customer, Google Drive, Continue with Google; send a quote | Within the hour its PDF is in that customer's folder, and the quote says Saved to Drive |
-| P4751 | Add a service, Keep the books: connect one, send an invoice | Within the hour it is there with its customer, once; paid here, its payment too |
-| P4752 | Add a service, Follow your parcels: connect one, mark a shipment shipped with a real number | Within the hour its last scan; once there, it is Delivered |
-| P4753 | Add a service, Bring in bookings, forms and orders: connect one, then book, answer or buy there | Within 15 minutes the person is in Contacts with it; a booking has a task |
 | P4754 | Add a service, Get quotes signed online: connect one, then on a quote press Send to sign with your own address | The service emails it; signed, the quote is Accepted within 15 minutes, its PDF the signed one |
 | P4755 | Add a service, Log calls with clients: connect one, call from a client’s number, let it ring out | Within 20 minutes it is on their page with a task to call back, done once you spoke |
 | P4725 | Bookings, Clients book: No waiting list, Keep one; then its link, a day that says Full | A name and an email take you on the list; you show under the hours, with Remove. **More**: the hours in one line |
-| P4728 | Automations, New, Follow up quotes: read each, tick two, switch on | Both are Live under it, with Undo |
+| P4728 | Automations, New, Follow up quotes: tick two, Switch on 2, then Undo | Both Live under it; after Undo back in the list, ticked |
+| P4729 | Automations, New, Start blank: A customer is added; add Send an email, then press 3 to fix | A list of what is missing; a press opens the step; + Email fills To |
 | P4751 | Integrations, Add a service, Keep the books: connect one, send an invoice | Within the hour it is there with its customer, once; paid here, its payment too |
 | P4752 | Integrations, Add a service, Follow your parcels: connect one, mark a shipment shipped with a real number | Within the hour its page says the last scan; once there, it is Delivered by itself |
 | P4753 | Integrations, Add a service, Bring in bookings, forms and orders: connect one, then book, answer or buy there | Within 15 minutes the person is in Contacts with it; a booking has a task too |
+| P4728 | Automations, New, Follow up quotes: read each, tick two, switch on | Both are Live under it, with Undo |
 | P4790 | Connect Twilio, Bird or Quo, then text its number from a client’s phone | Within 15 minutes the text is on their page, with one task to answer |
+| P4791 | On a client’s page, More, Texts (or Text back under their text): write one, Send; then text Stop from their phone and send again | It arrives and stands in the conversation; after Stop the box is gone and says why |
+| P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
 
 ## Passed
 
@@ -115,3 +114,5 @@ None yet. A line moves here with the date it passed and the phone it was run on.
 ## Failed, to fix
 
 None yet.
+| P4792 | Automations, New, Text back when a call is missed (with a text and a phone service connected): switch on, then ring from a client’s phone and let it ring out | Within 20 minutes that phone gets the text, once, and it stands with their texts |
+| P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |

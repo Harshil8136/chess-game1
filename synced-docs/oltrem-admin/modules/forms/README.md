@@ -43,7 +43,7 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts
 
 The people a form names (`notify`, 5 addresses) are emailed a link to the inbox, never what was
 sent, once per form in `notifyMinutes` (15). With `copy` on (off at first) the sender gets their own
-words back: one a day to an address, never when a link was typed, never a file.
+words back: one a day to an address, never when a link or a phone number was typed, never a file.
 
 ## Fields
 
