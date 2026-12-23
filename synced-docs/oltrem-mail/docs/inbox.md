@@ -80,7 +80,8 @@ is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the 
 
 ## 4b. The reading pane
 
-"2 of 5" with Newer and Older link to the list's neighbours. The **sender check**
+Messages before the newest fold behind a count. The **client card** (`client-card.tsx`), a second
+request, shows each module's own `related` answer. The **sender check**
 (`src/sender-check.ts`), one line above the newest message, is red for a failed DMARC, a portal
 or company name on a foreign address, or a domain that only looks like the company's or like one
 this mailbox wrote to lately; amber for a first or an unproven one; green for Verified. A
@@ -90,15 +91,14 @@ the portal's colours and one with a background on a light card. Quoted text fold
 
 ## 5. Threads
 
-- Arriving mail is filed by `References` and `In-Reply-To` (the last 20 ids), else by subject
+- Arriving mail is filed by `References` and `In-Reply-To` (20 ids), else by subject
   (Re: and Fwd: off) and correspondent within 30 days (`SUBJECT_DAYS`), if DMARC, or SPF for the From, passed.
 - Replies carry both headers on every route: References are the answered message's References and
   its Message-ID, so the customer's answer names an id the portal holds.
 - Some routes refuse a Message-ID, so the portal sets one only where allowed and stores the id
   the route returns.
-- No plus addresses (`sales+t4k9@`): Email Routing passes them on only with subaddressing on, so
-  answers would bounce, and stored ids already thread them. An arriving `+tag` is taken off to find
-  the mailbox.
+- No plus addresses: without subaddressing on, Email Routing bounces them. An arriving `+tag` is
+  taken off to find the mailbox.
 - A conversation shows its latest 200 messages. A reply that could not go stays, with its reason
   (`followWritten`). The same reply within ten minutes sends nothing.
 

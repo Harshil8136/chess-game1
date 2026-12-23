@@ -23,9 +23,9 @@ Limits are `LIMITS` in `src/base.ts`.
 
 | Part | What it is |
 |---|---|
-| What | A resource: `name` (100), `notes` (1,000), `kind` (0250: `room`, `vehicle`, `tool`, `time`; older ones by their name). changed under **Name and kind**. `time` is a person's own: its page is on at once, Monday to Friday 9 to 5, for whoever added it |
-| Broken or away | `away_until` (0250): refused before it (`3109`), on the public page too; who has it booked then is emailed once |
-| Repeats | Each day until Friday or each week, 2 to 26 times: bookings that share `series` (0251). Taken days are named first, nothing booked (`3110`); then `skipTaken` books the free ones |
+| What | A resource: `name` (100), `notes` (1,000), `kind` (`room`, `vehicle`, `tool`, `time`), changed under **Name and kind**. `time` is a person's own: its page is on at once, Monday to Friday 9 to 5, for whoever added it |
+| Broken or away | `away_until`: refused before it (`3109`), on the public page too; who has it booked then is emailed once |
+| Repeats | Each day until Friday or each week, 2 to 26 times, sharing `series`. Taken days are named first, nothing booked (`3110`); then `skipTaken` books the free ones |
 | When | A time on the company's clock, 15 minutes to `minutes` (1,440) in steps of 15 (pages offer `LENGTHS`), up to `ahead` (365) days. A skipped time lands an hour later, a repeated one takes the first |
 | What for, who | `title` (120); the booker, seen by anyone who may book there |
 
@@ -80,8 +80,9 @@ again while free, else the host is told to give the money back. No refund is mad
 
 | Path | Shows |
 |---|---|
-| `/bookings` (`?day=`) | The day board: 14 days with how full each is, a line a resource, now, what is still to come. A press on an empty hour books it, a drag books longer; an own booking is dragged, or changed in its box; a refusal keeps what was typed; arrows and Enter do both (`/ui/bookings.js`, `data-bk-board`). Undo after each. Empty: four kinds, or several names at once |
-| `/bookings/:id` (`?day=`) | Its week (three days on a phone), hours by person that month, **Good to know**, **Broken or away**; the rest under More |
+| `/bookings` (`?day=`) | The day board: 14 days with how full each is, a line for each resource booked that day, now; the free ones are buttons (`?lines=1`: all lines). A press on an empty hour books it, a drag books longer; an own booking is dragged, or changed in its box; a refusal keeps what was typed; arrows and Enter do both (`/ui/bookings.js`, `data-bk-board`). Undo after each. Empty: four kinds, or several names at once |
+| `/bookings/coming` | **Coming up**: what is still to come today, and one's own after that |
+| `/bookings/:id` (`?day=`) | Its week, hours by person that month, **Good to know**, **Broken or away**; the rest under More |
 | `/bookings/clients` (`?thing=`) | **Clients book**: the switch, the link, hours as bars, three choices saved at once with Undo, the rest under More; the real page beside them |
 
 | Route | Needs | What it does |

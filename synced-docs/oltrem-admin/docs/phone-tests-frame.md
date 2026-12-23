@@ -17,3 +17,4 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 ### Browser code safety (2026-12-22)
 | P3349 | On a phone: Menu, open a group, press a page; Menu, + | No bar along the foot. The sidebar slides in and leaves as the page opens |
 | P3350 | The installed app in dark, then on its side | The strip at the foot matches the page; nothing under the notch |
+| P3351 | Type three words in New task, close the tab, open Home | "Left unfinished"; press it: the words are back |

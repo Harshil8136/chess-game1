@@ -65,7 +65,7 @@ presses, each a link, counted by the server. `?view=holidays`; `/timeoff/:id`.
 | `GET`, `POST /weeks` | `timeoff.decide` | Working days (bit 0 Sunday) |
 
 Also: Needs you, the privacy answer, `store.calendar` (own approved days and holidays, for
-`@oltrem/connect`), `store.away` (CRM's shared leads) and `store.daysOff` (pay sheets). Changes are
+`@oltrem/connect`), `store.away` (CRM's shared leads), `store.daysOff` (pay sheets) and `store.daysOut` (a project's plan). Changes are
 audited, refusals too.
 
 ## Tables and errors

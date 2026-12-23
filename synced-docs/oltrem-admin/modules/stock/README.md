@@ -11,7 +11,7 @@ restock it. An add-on, off on a new portal.
 items and moves, search) and `stock.edit` (add, change, move, archive).
 
 A cut list says so under the table (`more`). With no item yet, who may add gets a table to type or
-paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once), Products or a CSV.
+paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once), Products or a CSV. `GET`/`PATCH /cells`: on hand by SKU, for a grid elsewhere.
 
 ## An item
 

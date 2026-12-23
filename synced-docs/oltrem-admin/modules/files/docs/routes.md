@@ -29,6 +29,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star |
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
+| `GET`/`POST /items/:id/remarks` (`x`, `y`, `said`, `line`), `POST /remarks/:id/answers`, `PUT /remarks/:id` (`done`), `DELETE /remarks/:id` | `files.read`; `files.write`, Change on the file | Remarks on a picture; the author takes back one nobody answered |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
 | `GET /stores` | `files.access` | Storage connections (bucket, check, files, bytes), S3 services, each location's choice |
 | `POST /stores`, `/stores/:id/check`, `/stores/:id/key`, `DELETE /stores/:id` | `files.access` at the company, Owner | Join, check, new key, remove an unused one |
@@ -78,6 +79,7 @@ access is on and held. The answer is a card with its cost; nothing is saved.
 | `0194_files_uploads.sql` | `files_uploads` |
 | `0206_files_recent.sql` | indexes for Recent and a place's folders |
 | `0299_files_share_note.sql` | `files_shares.note` |
+| `0329_files_remarks.sql` | `files_remarks`; a `version` number on `files_items` and `files_versions` |
 
 ## Settings
 

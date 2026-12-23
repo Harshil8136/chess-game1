@@ -2,7 +2,7 @@
 title: "@oltrem/files: uploads, safety, limits, links, file requests, customer shares"
 status: living
 owner: vendor
-last_verified: 2026-12-09
+last_verified: 2026-12-23
 sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
 ---
 
@@ -19,13 +19,13 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
 - **Upload.** `POST /uploads` takes the file as the body, its type from the content type and its
   name, place and folder from the query. A known length streams to the bucket; otherwise it is
   read up to the limit `files.max_upload_mb` (25, at most 5120). Content is stored at `files/<id>`
-  before the row; if the row then fails, the content is deleted, so neither is ever left alone.
+  before the row, and deleted if the row fails.
 - **In parts**. Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
 - **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's
   fix and Retry; parts retried; closing the tab asks.
-- **In place**: an upload is a line at the top of the folder (bar, Cancel, Retry, code chip), then a row; pictures get a 256 px WebP; ticks show a floating bar with Undo.
+- **In place**: an upload is a line at the top of the folder (bar, Cancel, Retry, code chip), then a row; pictures get a 256 px WebP.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
   and a sandboxing policy: no file runs as a portal page; scripts and
   HTML go out as `octet-stream`.
@@ -40,7 +40,7 @@ and CSV are judged by name.
 **Held for review** (`src/safety.ts`): a program; a zip or Office file with a program, macros
 (`vbaProject.bin`) or a password; a PDF naming JavaScript, a launch action, an embedded file or
 rich media. Only small parts are read (a zip's directory up to 512 KB, a PDF's first and last 64
-KB), so it costs a millisecond or two; an unreadable part holds too. A held file shows "Held for
+KB), an unreadable part holds too. A held file shows "Held for
 review" and cannot be downloaded, previewed, copied or shared (`KIT-E-2412`) until someone with
 Manage access releases it (`POST /items/:id/release`, audited `files.release`) or it is trashed.
 **Held for review** under More (`/files?show=held`, `GET /held`) lists them for the locations a
@@ -54,11 +54,18 @@ trashed, deleted or moved (`KIT-E-2413`, saying why and until when); renaming wo
 is pruned meanwhile.
 
 **Versions, Starred, Recent.** **Upload a new version** keeps the name, place and links; the new
-content is judged as an upload and stored under its own key (`files_items.content_key`), the old
-becoming a version (`files_versions`). The newest 10 are kept (`VERSIONS_KEPT`). **Restore** swaps
-back. Both need Change and are audited (`files.version`, `files.version-restore`); versions count
-toward room. **Download** on a version: `GET /items/:id/content?version=<id>`. **Star** is per
+content is judged as an upload under its own key (`files_items.content_key`), the old one becoming a
+version (`files_versions`; the newest 10 kept, `VERSIONS_KEPT`). **Restore** brings one back as a new
+number: from 3 back to 2 is version 4. Both need Change, are audited and count toward room. **Download** on a version: `GET /items/:id/content?version=<id>`. **Star** is per
 person (`files_stars`); **Recent** lists the 50 latest-changed files the person may see.
+
+**Remarks** (`src/remarks.ts`, `src/pages-draw.tsx`, `/ui/draw.js`). On a picture's page, **Remark** pins
+words on a place and **Draw** a line round it: `files_remarks`, numbered per file inside the insert, the
+place in hundredths of a percent, the line at most 200 points, 500 a file. Whoever may open the file
+reads them; Change leaves, answers and closes them. One stays on its version and shows on newer ones
+with "From version 2". Whoever put the version up hears of a remark, its author and those who answered
+of an answer, its author of Done, never the one who acts: active people who may open the file now
+(`src/hears.ts`), 12 at most, 4 by email. Audited without the words.
 
 **Limits** (`/files?show=limits`, for whoever holds `files.access`; set by an Owner), kept in
 `files.room_rules` in MB, 0 for none:
@@ -71,8 +78,7 @@ person (`files_stars`); **Recent** lists the 50 latest-changed files the person 
 | One person at most | `files.person_room_max_mb` caps every person's and role's limit |
 | Warning | `files.room_warn_percent` (80) turns a bar amber, and Home's Needs you names a room past it: the person's own (to the trash), all files' for `files.limits.manage` (to Limits) |
 
-Uploads are refused before storing when the length is known, removed after when not. Each sum is
-read only when its limit is set. A **People** card lists each person's share used. Changes are
+Uploads past a limit are refused before storing when the length is known, removed after when not. A **People** card lists each person's share used. Changes are
 audited `files.room-set` (`files.limits.manage`). Files, Storage shows core-health's Cloudflare use.
 
 ## Links that end
@@ -89,11 +95,9 @@ customer's share opens nothing (**Stopped**).
 
 - **Passcode** (4 to 64 characters): kept as a SHA-256 with the link's id, compared in constant
   time, on a never-cached, never-indexed page that does not name the file. A wrong one shows the page again (`403`); the 10th
-  over the link's life locks it (`410`, audited `files.share-locked`). Guesses at once do no better
-  than ten in turn.
+  over the link's life locks it (`410`, audited `files.share-locked`).
 - **Emailed** (`to`) as it is made, from the company's sending address: who, the name, the note and link, saying
-  a passcode is needed but never what. `sent` says whether it went; the address is in the audit
-  row.
+  a passcode is needed but never what. The address is in the audit row.
 
 ## File requests
 
@@ -101,18 +105,15 @@ A link on a folder through which people outside send files in, without signing i
 folder's page by someone who may share and add there: 1 to 30 days, how many files (20, at most
 100), an optional passcode and address; shown once (`files_shares` with `request`). It opens at
 `/hooks/files/r/<token>`: the folder's name, files left, largest size, a name field, up to ten files
-at once. Each holds its place first, is judged as an upload, counts toward the location's room,
-keeps its name (numbered on a clash) and shows "name (file request)"; audited
+at once. Each holds its place first, is judged as an upload, counts toward the location's room
+and shows "name (file request)"; audited
 `files.request-upload`. It ends at its day, when full, by hand, after ten wrong passcodes, or when
-the folder is trashed (`410`). A sending is read only within the largest upload. The maker is
+the folder is trashed (`410`). The maker is
 emailed once per sending; a failed email never fails it.
 
-A website form's file field (`@oltrem/forms`, 2026-12-21) sends its files the same way, through
-`drive.takeFormFiles`: at the form's place in Website forms / the form's name (folders made when
-missing, a slash in the name kept out), each judged, counted and numbered as above, shown as
-"address (website form)" and audited `files.form-upload`; one refused is named on the answer.
-A form adds at most 100 MB a day (`FORM_DAY_BYTES`, `KIT-E-2416`); a refusal is audited
-`files.form-full`, so a flood of answers cannot fill the storage.
+A website form's file field (`@oltrem/forms`) sends its files the same way (`drive.takeFormFiles`), to
+Website forms / the form's name, shown as "address (website form)", audited `files.form-upload`. A form
+adds at most 100 MB a day (`FORM_DAY_BYTES`, `KIT-E-2416`, audited `files.form-full`).
 
 ## Shared with a customer
 
@@ -120,8 +121,6 @@ With `@oltrem/customers`, a person who may share can share a file with a custome
 days, 90 days or a year. No link: the customer downloads it signed in, under "Files shared with
 you" (the newest 20), through `/account/open/files/<share>`, audited `files.share-download` by
 `customers.door` without the address. It ends by hand ("Stop sharing"), at its day, or when the
-file or a folder above is trashed (back if restored in time). "Email them that it is there" goes
-through the `send` option (queued by the client template); without it the share stands and the
-page says nobody was emailed. The page first checks the address against `GET
+file or a folder above is trashed (back if restored in time). The page first checks the address against `GET
 /api/customers/people` as the person and refuses one not there; the share route itself does not
 check it.

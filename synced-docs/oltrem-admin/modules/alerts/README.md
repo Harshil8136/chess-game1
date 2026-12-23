@@ -30,8 +30,9 @@ row), resolved when it passes. Every email ends with the Alerts page's address a
 
 `detail` says what happened, `todo` what a person does, `page` where, and `fix` is a button that
 posts one of the portal's own `/api/` routes. The page and
-Needs you show all four, the email all but the button. The client template keeps the words for each System health check in `src/check-advice.ts`; a test fails
-for a check with none.
+Needs you show all four, the email all but the button. For each System health check the client
+template keeps the cause in plain words (the title, on Status too; the raw answer stays in the
+detail) and what to do in `src/check-advice.ts`; a test fails for a check with none.
 
 ## Server errors
 
@@ -64,23 +65,18 @@ woken with the new row and in the write that leaves one waiting. It deletes reso
 
 ## The Alerts page
 
-`packages/screens/src/alerts.tsx` and `alerts-inbox.tsx` (round 25, an incident inbox): a warning
-band when nobody is emailed (**Choose who is emailed**), a Today card (Open, Critical, Warnings,
-Assigned and 24 hour bars by severity, in the viewer's zone), one row of segments (Open, Mine,
-Unassigned, Resolved, with counts), search, and a Filter menu (severity, kind). Alerts of one part,
-kind and title fold into a group (×N); the picked group (`?g=`) fills a side panel, sticky on a
-computer and below the list on a phone. **Resolve all N** and Assign to me post the group's ids
-(at most 100) to `POST /bulk`: one query, the same `alerts.manage` check as one alert. Each alert
-of the group keeps its own row below, opened in place (UTC only in the technical details).
+One short list (round 65): `packages/screens/src/alerts.tsx` (the address, the views),
+`alerts-inbox.tsx` (the list) and `alerts-panel.tsx` (one alert). Alerts with one cause are one row:
+`causesOf` folds them by the part they are about (`partOf`; an error in a job or the queue counts for
+the part it ran for, sign-ins together), critical first, then the newest.
 
 | Part | What it does |
 |---|---|
-| Segments | View (Open, Mine, Unassigned, Resolved; `?show=critical` and `all` still read) and, in Filter, severity and kind (Checks, Errors, Account access); a search over title, detail, section, key, assignee and note |
-| A row opened | Observed activity, Recommended response (for account access, what to do if it was them or not), the facts in one band, technical details folded (fingerprint with Copy, id, source, UTC times), an internal note |
-| Actions (`alerts.manage`) | Assign to me or Unassign; Resolve incident, which asks why (`RESOLUTIONS`: Legitimate activity verified, Unauthorized activity contained, False positive, Duplicate, Problem fixed, Other with 200 characters), kept as `resolution`; Mute emails 1, 7 or 30 days or Unmute; Copy alert details |
-| Ticked rows | A bar with the count and Clear selection: assign, resolve (Other for one alert only) or delete together |
-| Delete (`alerts.delete`) | A resolved alert, through the kit's confirm dialog |
-| The row above | Recipients, quiet hours, kept time and zone, **Edit notification settings** (recipients only for managers) |
+| The top row | Open, Mine and Resolved with counts, the last 24 hours as bars, a search over title, detail, section, key, assignee and note. `?show=untaken`, `critical`, `all`, `?kind=` and `?sev=` still read; a line says what is left out, with **Show all** |
+| Nobody is emailed | A line with **Choose who** (Settings, Alerts, which holds recipients, quiet hours and zone) |
+| A cause of several | Opens in place (`?in=`); at its foot **I’m on it** and **Resolve all N** (or Delete all N of resolved ones), at most 100 ids to `POST /bulk` |
+| An alert (`?g=`) | A panel on top: what to do, what was seen, who is on it; its press (`fix`), its page, **I’m on it** or **Let it go**, and Resolve for a sign-in |
+| More, in the panel | Note, mute (1, 7 or 30 days), emailed or not, times, fingerprint, Copy the details, Resolve with its reason (`RESOLUTIONS`, kept as `resolution`), Delete of a resolved one (`alerts.delete`) |
 
 A mute belongs to the key: a new alert under it is listed, not emailed, and a waiting one is
 dropped; Unmute ends it for the key.

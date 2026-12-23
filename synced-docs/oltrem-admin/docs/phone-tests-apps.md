@@ -20,6 +20,7 @@ Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the ch
 | P4715 | On a contact, ask "change the phone to 604 555 0142" | Changed, with Undo |
 | P4716 | On a draft invoice, ask "twelve chairs, and delivery for 40" | The lines changed, with Undo |
 | P4717 | On a field job, ask "move it to Friday at 2" | Moved, with Undo |
+| P4718 | On Users, ask "press Invite for me" | Invite is marked for you |
 
 ### More services, 23 December
 
