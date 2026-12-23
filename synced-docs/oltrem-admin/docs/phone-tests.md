@@ -118,3 +118,5 @@ None yet. A line moves here with the date it passed and the phone it was run on.
 None yet.
 | P4792 | Automations, New, Text back when a call is missed (with a text and a phone service connected): switch on, then ring from a client’s phone and let it ring out | Within 20 minutes that phone gets the text, once, and it stands with their texts |
 | P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
+| P4800 | Servers, a server, Terminal; then Files | Each asks which account first; root says Full control; the audit log names the account |
+| P4801 | Same server: Databases, press one, Look inside, a table | 50 rows at a time, passwords as [masked]; Overview shows Capacity |

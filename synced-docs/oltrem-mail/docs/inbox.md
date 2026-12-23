@@ -94,14 +94,13 @@ the portal's colours and one with a background on a light card. Quoted text fold
   (Re: and Fwd: off) and correspondent within 30 days (`SUBJECT_DAYS`), if DMARC, or SPF for the From, passed.
 - Replies carry both headers on every route: References are the answered message's References and
   its Message-ID, so the customer's answer names an id the portal holds.
-- Some routes refuse a Message-ID we set, so the portal sets one only where the route allows and
-  stores the id the route returns.
+- Some routes refuse a Message-ID, so the portal sets one only where allowed and stores the id
+  the route returns.
 - No plus addresses (`sales+t4k9@`): Email Routing passes them on only with subaddressing on, so
   answers would bounce, and stored ids already thread them. An arriving `+tag` is taken off to find
   the mailbox.
-- A conversation shows its latest 200 messages. A reply that could not go stays with its reason and opens it again
-  (`followWritten`). The same reply pressed again within ten minutes
-  sends nothing.
+- A conversation shows its latest 200 messages. A reply that could not go stays, with its reason
+  (`followWritten`). The same reply within ten minutes sends nothing.
 
 ## 6. Mailboxes
 
