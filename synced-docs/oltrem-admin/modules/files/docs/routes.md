@@ -30,6 +30,8 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
 | `GET`/`POST /items/:id/remarks` (`x`, `y`, `said`, `line`), `POST /remarks/:id/answers`, `PUT /remarks/:id` (`done`), `DELETE /remarks/:id` | `files.read`; `files.write`, Change on the file | Remarks on a picture; the author takes back one nobody answered |
+| `GET`/`POST /items/:id/asks` (`name`, `email`, `words`, `send`), `POST /asks/:id/remind`, `GET /asks/:id/page` | `files.read`; `files.share`, Edit on the file | A client's yes; the link is shown once; the page as they see it |
+| `GET /jobs`, `GET /items/:id/job`; `PUT /jobs` (`ids`, `job` as `deals:id`) | `files.read`; `files.write` | Files by job; put up to 30 on a job, empty takes them off |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
 | `GET /stores` | `files.access` | Storage connections (bucket, check, files, bytes), S3 services, each location's choice |
 | `POST /stores`, `/stores/:id/check`, `/stores/:id/key`, `DELETE /stores/:id` | `files.access` at the company, Owner | Join, check, new key, remove an unused one |
@@ -43,11 +45,11 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`, `note`); `email`: a customer share (≤ 365, `tell`); `request`: a file request; end one |
 | `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many at once |
 
-Hooks: `GET /hooks/files/s/:token` is a link's page, `POST` sends the file (`passcode`, `look=1`); `/hooks/files/r/:token` takes a file request's files.
+Hooks: `GET /hooks/files/s/:token` is a link's page, `POST` sends the file (`passcode`, `look=1`); on a link asking for a yes, `answer=yes` (`name`) or `change` (`said`, `x`, `y`), its picture at `/picture`. `/hooks/files/r/:token` takes a file request's files.
 
 **Audit.** Every change, with names and sizes, never content: `files.folder-create`, `-upload`,
 `-copy`, `-update`, `-access-grant`, `-access-remove`, `-restrict`, `-trash`, `-restore`,
-`-purge`, `-share`, `-share-revoke`, `-release`, `-version`, `-version-restore`; the system's
+`-purge`, `-share`, `-share-revoke`, `-release`, `-version`, `-version-restore`, `-job`; the system's
 `files.share-download`, `-share-look`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
 Staff downloads and previews too, except picture previews and later video parts.
 
@@ -80,6 +82,8 @@ access is on and held. The answer is a card with its cost; nothing is saved.
 | `0206_files_recent.sql` | indexes for Recent and a place's folders |
 | `0299_files_share_note.sql` | `files_shares.note` |
 | `0329_files_remarks.sql` | `files_remarks`; a `version` number on `files_items` and `files_versions` |
+| `0330_files_asks.sql` | `files_asks`; `files_remarks.ask_id` |
+| `0331_files_job.sql` | `files_items.job` |
 
 ## Settings
 

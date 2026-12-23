@@ -74,7 +74,7 @@ A task made from an email keeps `source_key` `outside:…`: its words are a stra
 | `GET /people` | `tasks.manage` somewhere | `me` first, then people who are on, `people` (200) |
 | `GET /tasks/:id` | `tasks.read` at its place | One, with what the person may do |
 | `PATCH /tasks/:id` | `tasks.manage` at its place | Title, notes, due day, assignee, repeat |
-| `POST /tasks/:id/done` | `tasks.read`, and manages it or is its assignee (a step: its task's) | Done, or open again; a repeating task makes its next one in the same batch and answers its day (`next`); `undo: true` with `done: false` takes that one back while nobody touched it |
+| `POST /tasks/:id/done` | `tasks.read`, and manages it or is its assignee (a step: its task's) | Done, or open again; a repeating task makes its next one in the same batch and answers its day (`next`); done by another already: `by`; `undo: true` with `done: false` takes that one back while nobody touched it |
 | `POST /days` (`days`: `id`, `dueOn`) | `tasks.manage` at every one's place | Moves up to `listed` tasks to a day each, all or none |
 | `GET /clear` | `tasks.read` | What the person finished on each of 14 days; up to 3 open tasks nobody has where they manage |
 | `GET /board` (`view`, `place`) | `tasks.read` | The columns, and whether each card may be moved |

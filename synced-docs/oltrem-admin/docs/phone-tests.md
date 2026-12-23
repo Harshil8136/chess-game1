@@ -88,7 +88,8 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4741 | Add a service, Get paid online: connect one, send yourself an invoice, press Pay online in the email | The service’s page for what is due, no sign-in; left, "Nothing was paid"; paid, "This invoice is paid" |
 | P4743 | Integrations | What comes in and goes out, with its count or last use; one that stopped is amber, first, with Fix. On a computer, lines to what it feeds |
 | P4727 | Calendar: add “2 p.m. call Priya”; press a job, then a free time; My day | It is on its day, or moved with Undo |
-| P4732 | Calendar, Show on a wall, a private link, Make the link; open it where nobody is signed in; Switch off | Names and times only, no client; within 2 minutes of Switch off, “This screen is off” |
+| P4732 | Calendar, Show on a wall, a private link, Make the link; open it where nobody is signed in; Switch off | Names and times only, no client; within 5 minutes of Switch off, “This screen is off” |
+| P4733 | The plus, From a message; paste an email with a name, a number, work and a day; Make all 3; Undo all | The words found are marked; contact, job and an answer to read, nothing sent; all taken back |
 | P4744 | Integrations, press a text or board service an automation uses | Its automations with switches that save at once, how the text looks, what the service sees; key and checks folded |
 | P4745 | Billing, open an invoice paid by card or one an automation texted about | One line under its name: the service's logo and what it did, with the day |
 | P4723 | Features: Reminder the day before, on (Bookings, Field jobs); then What customers see | Both reminders and the job report, as clients get them |
@@ -121,8 +122,10 @@ None yet. A line moves here with the date it passed and the phone it was run on.
 None yet.
 | P4792 | Automations, New, Text back when a call is missed (with a text and a phone service connected): switch on, then ring from a client’s phone and let it ring out | Within 20 minutes that phone gets the text, once, and it stands with their texts |
 | P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
-| P4800 | Servers, a server, Terminal; then Files | Each asks which account first; root says Full control; the audit log names the account |
+| P4800 | Servers, a server, Terminal; then Files | Each asks which account first |
 | P4801 | Same server: Databases, press one, Look inside, a table | 50 rows at a time, passwords as [masked] |
+| P4817 | Same server: Settings, a person’s Terminal off, Undo | Their open Terminal closes; Undo gives the right back |
+| P4812 | Same server: Terminal, root | It asks what for, for the audit log. Two pasted lines are shown first |
 | P4811 | Same server, Overview: press CPU, press it again; drag over a graph | It opens and closes; one line reads all graphs |
 | P4810 | Same server: Terminal, Recorded Terminals, Read | Unchanged: what the Terminal showed |
 | P4830 | System, Alerts: press a row with several alerts, one of them, then Back | One row for each cause; the alert opens from below with What to do and one button; Back leaves the row open |

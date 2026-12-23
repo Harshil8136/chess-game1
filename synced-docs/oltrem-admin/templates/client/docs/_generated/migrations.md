@@ -181,7 +181,14 @@ Each kit file's integrity hash is in `kit.json`.
 | `0327_plans_visit_job.sql` | `@oltrem/plans` |
 | `0328_wiki_asks.sql` | `@oltrem/wiki` |
 | `0329_files_remarks.sql` | `@oltrem/files` |
+| `0330_files_asks.sql` | `@oltrem/files` |
+| `0331_files_job.sql` | `@oltrem/files` |
 | `0332_crm_product_cost.sql` | `@oltrem/crm` |
+| `0333_wiki_notes.sql` | `@oltrem/wiki` |
+| `0334_wiki_reads.sql` | `@oltrem/wiki` |
+| `0335_crm_here.sql` | `@oltrem/crm` |
+| `0336_server_root_rule.sql` | `@oltrem/server` |
+| `0337_server_rights.sql` | `@oltrem/server` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

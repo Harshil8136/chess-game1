@@ -143,7 +143,7 @@ See [services.md](docs/services.md).
 | `POST /hooks/invoices/paid/:page` | nothing | Has a page read again at its service; 429 within 3 seconds |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A payment, refund, failure or dispute, above |
 
-Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you
+Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; `each=1` as Quotes; sums by email only), asked (their payment), Needs you
 (overdue, at places the person makes invoices), Reports under Money, and the privacy answer (each
 invoice to a person). `store.csv(env, session)` gives the viewable invoices, newest 500, for
 the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).

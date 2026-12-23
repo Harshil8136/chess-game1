@@ -18,8 +18,8 @@ An offline server or an older sh agent gets a new line for its same row (`rejoin
 
 Removed in the portal, the agent deletes itself; `uninstall` posts `/hooks/server/leave`.
 
-Terms: a server is connected, and acted on, only once a person with `server.admin` accepted the Server
-Access Terms in the portal and the installer got its own yes. A new version, in `src/terms-text.ts`, is asked for again; `server_terms` keeps who accepted
+Terms: a server is connected only once a person with `server.admin` accepted the Server
+Access Terms and the installer got its own yes. A new version, in `src/terms-text.ts`, is asked for again; `server_terms` keeps who accepted
 which, where and its hash. `/hooks/server/terms` shows them.
 
 Found (agent 2.2): containers, services, open ports, websites and the scripts in
@@ -33,13 +33,14 @@ if switched on, alerted without names.
 
 Changing who gets in (agent 2.7, `src/doors.ts`): accounts (add with a key, administrator, lock, remove),
 keys, SSH's password and root settings, and firewall rules (ufw, firewalld or iptables; nftables is only
-read). Each is a power task of a person with full access and `server.doors`, as an administrator there (checked twice). Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary. The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files (`90-oltrem-<uid>`, `00-oltrem.conf`) and puts back what did not take, or a firewall change after which it cannot reach the portal (2.9). A removed account's home stays.
+read). Each is a power task of a person with `server.doors`, as an administrator there (checked twice). Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary. The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files (`90-oltrem-<uid>`, `00-oltrem.conf`) and puts back what did not take, or a firewall change after which it cannot reach the portal (2.9). A removed account's home stays.
 
 `disk.folders` answers the largest folders and files (`server.operate`).
 
 Who may open a server (`src/access.ts`, `server_access`): `all` who hold the rights, or `chosen` people,
-each `view`, `operate` or `full`, as one account and until a time; with nobody chosen the Vendor alone. A
-level only takes away. Every way in goes through `hostOf`; a server not theirs answers 404 (`test/access.test.ts`). Only the Vendor changes the mode or gives an account equal to root; nobody changes their own row or gives an account not theirs. The account limits the Terminal and Files alone. A change closes what they have open. `tellKeepers` tells the Vendor's people and the Owners of wider access, the tools
+each with a list of rights (`src/rights.ts`: logs, operate, files, terminal, databases, doors, root, admin;
+an old row's level stands for its list), as one account and until a time; with nobody chosen the Vendor
+alone. The list only takes away from the role. Every way in names the right it needs to `hostOf`; a server not theirs answers 404. Only the Vendor changes this or gives an account equal to root; nobody changes their own row or gives an account not theirs. The account limits the Terminal and Files alone. A change closes what they have open. `tellKeepers` tells the Vendor's people and the Owners of wider access, the tools
 switched on, and root from a new browser.
 
 AI apps (`src/ai-keys.ts`): the Vendor lets one API key in, server by server, to look (`view`) or also ask
@@ -49,9 +50,9 @@ direct call is refused. A key never opens logs, accounts, live views, the Termin
 
 Terminal and Files: the install line, or `oltrem-agent power on <user>` at the server, writes
 `GRANT='full'`; then the portal can switch them on (`server.admin`, a person, audited); `power off`
-there ends it. The person picks the account (`src/as-choice.tsx`), never one above that user; root is never opened unasked.
-A window closes after 15 idle minutes, an hour or a sign-out. Who opened it and each file read or changed is audited. Agent 2.8 keeps what a Terminal showed (never what was typed unseen) in `/var/log/oltrem/terminal` and every step in `actions.log` there, for root alone, 30 days. Agent 2.9 sends each record's SHA-256 (`server.terminal-recorded`); `server.root` reads it on the Terminal page, which says when it no longer fits (`src/records-pane.tsx`).
-Each file step walks its path one folder at a time (`agent/reach.go`): a link is followed only when the system or that user made it.
+there ends it. The person picks the account (`src/as-choice.tsx`), never one above that user; root opens with a reason kept in the audit log, or by the Vendor's choice (`server_hosts.root_rule`) without one or for nobody. A missing right is asked for there (`src/ask-right.tsx`).
+A window closes after 5, 15 or 30 idle minutes, an hour or a sign-out. Opening and each file read or changed is audited. Agent 2.8 keeps what a Terminal showed (never unseen typing) in `/var/log/oltrem/terminal` and each step in `actions.log` there, for root alone, 30 days. Agent 2.9 sends each record's SHA-256 (`server.terminal-recorded`); `server.root` reads it on the Terminal page, which says when it no longer fits (`src/records-pane.tsx`).
+Each file step walks its path folder by folder (`agent/reach.go`): a link is followed only if the system or that user made it.
 
 Cut connection (`cut` in `src/power.ts`): windows close and the server's key is refused until a new
 line; a server that calls from another provider's network is told of (`server.network`).
@@ -62,9 +63,9 @@ same switch and `server.database`. The agent asks each engine itself, on the ser
 (`db.backup`, `db.nightly`) stay on the server in `/var/backups/oltrem`, one a day for seven days.
 `stack.install` takes only the names in `STACK`, from the system's packages.
 
-Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until a person with full access
-switches it on, sends each database's newest backup to `POST /hooks/server/copy` in 64 MiB parts, signed
-and checked by sha256; one cut off goes on where it was. They lie in the portal's bucket at `server/copies/`, not encrypted by the portal; limits in `LIMITS.copies`. Only full access downloads or deletes one, never an AI app. A removed server's copies go after 30 days.
+Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until
+switched on, sends each database's newest backup to `POST /hooks/server/copy` in 64 MiB parts, signed
+and checked by sha256; one cut off goes on where it was. They lie in the portal's bucket at `server/copies/`, not encrypted by the portal; limits in `LIMITS.copies`. The databases right downloads or deletes one, never an AI app. A removed server's copies go after 30 days.
 
 Place (`src/place.ts`): the cloud, region, zone and machine type, from the machine's own files and its
 cloud's metadata address, else whose network the link comes from.

@@ -67,7 +67,8 @@ chips, table heads, hovers). Search: `ui-gs` (`/ui/find.css`). Home: `ui-recent`
 `-needs`), `ui-presets`, `ui-role-top`, `ui-role-note`, `ui-role-tools`. Cards: `ui-tgrid` (16.5
 rem columns), `ui-tcard` (`-title`, `-go`, `-sub`, `-foot`, `-link`) with its tile, `ui-tag`,
 `ui-scard` (`-head`), `ui-parts` (a chip row there is one segmented control), `ui-settings-cols`
-(from 84 rem), `ui-footbar` (a save bar at the foot), `ui-steps` (numbered steps on a line).
+(from 84 rem), `ui-footbar` (a save bar at the foot). A form of four parts or more is `FormParts`, `FormPart` and
+`PartsBar`: closed rows that say what they hold, one open at a time, one Save (`/ui/longform.js`). Also, `ui-steps`.
 Logos: `ui-logo` (40 px, white in light, clear in dark; `inkOf(colour)` for a mark too dark there)
 and `ui-brand` (the Apps tile, the mark in `--ui-on-brand` on `--brand`). A sidebar group's
 heading folds it (`data-fold`, `data-folded`).

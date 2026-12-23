@@ -17,4 +17,6 @@ Older rows (to 22 December): [archive](https://github.com/Harshil8136/oltrem-doc
 
 | # | Do this | What should happen |
 |---|---|---|
-| P3843 | On a phone, a project with tasks: One after another. Press a step, + on Takes, Close | Every step after it moves, dashes show where it was. Put it back, or Keep this plan |
+| P3843 | A project with tasks: One after another. Press a step, + on Takes, Close | Steps after it move, dashes show where it was. Put it back, or Keep this plan |
+| P3844 | Mark it done. Projects, Add a project, Start from an earlier one, press it | Each step as planned and as it went. Untick one: the last day moves |
+| P3845 | Open one client on two devices as two people. Change the same field on both | Each sees the other is here. The second save asks which one stays |

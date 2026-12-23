@@ -43,7 +43,7 @@ another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined
 
 Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). One write checks the quote is still sent, theirs, in date and in the version they were shown. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept and printed, and the reference is filled with it only when empty. Each customer open adds one to `viewed_count` (not staff, nor the two minutes after sending: mail scanners).
 
-Business details: `/quotes/business`, the setting `quotes.business_details`. `POST /business/sample` draws what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent`, `paperLogo` (`hide`).
+Business details: `/quotes/business`, the setting `quotes.business_details`. `POST /business/sample` draws what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It also holds the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`) and the layout: `paperStyle`, `paperAccent`, `paperLogo` (`hide`).
 
 Papers: `/quotes/papers`, the setting `quotes.papers` (core-module `paper-texts.ts`): each paper's name, the texts above and below its lines, in order, and the papers each is on. Until a list is saved it is read from the older terms, note and footer settings. A document keeps its own words in `texts` (`0290`) and, once sent, all it went with.
 
@@ -90,12 +90,12 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `POST /quotes/:id/send`, `/resend` | `quotes.make` at its place | Sends a draft (`message` tops the email; `email: false` only marks it as sent, `byHand` until one goes), or emails an open one again under a new key; answers `told` and `waiting` |
 | `POST /quotes/preview` | `quotes.view` | Paper and totals for a body, not saved (the live preview) |
 | `GET`, `PUT /quotes/settings` | `quotes.view`; `quotes.make` company-wide | What a new quote starts with |
-| `POST /quotes/:id/duplicate`, `/withdraw` | `quotes.make` at its place | A new draft with the same lines; withdraws a draft or sent one |
-| `POST /quotes/:id/revise`, `/unrevise` | `quotes.make` at its place | Opens a sent or declined quote as a draft of its next version, or drops that draft. Until it is sent the customer's link gives the version before, kept whole in `revised` (`0236`) |
-| `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (to accept, 100), `po` (60), `picked` (indexes of the optional lines taken; the rest are left out) |
+| `POST /quotes/:id/duplicate`, `/withdraw` | `quotes.make` at its place | A copy as a new draft; withdraws a draft or sent one |
+| `POST /quotes/:id/revise`, `/unrevise` | `quotes.make` at its place | Opens a sent or declined quote as a draft of its next version, or drops that draft. Until it is sent the customer's link gives the one before, kept in `revised` (`0236`) |
+| `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (to accept, 100), `po` (60), `picked` (indexes of the optional lines taken) |
 | `POST /quotes/:id/sign`, `/unsign`; `GET /signer` | `quotes.make` at its place, `sign` `ai: ask` | Sends a sent quote, in date, to sign online (`name`, 100; `message`, 1,000), or calls it off; `/signer` names the connected service or null |
 
-Module parts: search, related (by email, `deal=`, `company=` or `contact=`), Needs you (accepted in the last week, an emailed yes), Reports under Money (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
+Module parts: search, related (by email, `deal=`, `company=` or `contact=`; `each=1`: the open one of each of 50 addresses), asked (emailed questions), Needs you (accepted lately, an emailed yes), Reports (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
 
 Letters (`src/emails.ts`): beside `text`, a customer's message carries `letter` (core-module `letter.ts`), which the email module draws. **Accept this quote** opens a reply already written; Mail's `replied` hook hands the reply to `mailReplied` (`src/heard.ts`), which keeps a proven yes to the version that is out (told by the mail key, else the subject’s `v2`) in `heard` (`0303`). The quote then shows it with **Mark it accepted**; nothing changes before that press.
 

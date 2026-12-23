@@ -13,7 +13,6 @@ sources: [packages/core-ui/src/index.ts, cx.ts, test]
 ## Using it
 
 ```ts
-// a client's global stylesheet
 @import '@oltrem/core-ui/theme.css';
 ```
 
@@ -27,7 +26,7 @@ import { Button, ChipRow, FormField, Input } from '@oltrem/core-ui';
 <Button type="submit" variant="primary" size="form">Save</Button>
 ```
 
-Every word is the caller's; the primitives carry no text. `cn()` (also `cx`) joins class names
+Every word is the caller's. `cn()` (also `cx`) joins class names
 with `clsx`. There is no class merger (tailwind-merge cost 8.4 KB and about 18 ms of CPU on a first
 page), so a caller never passes a class that fights a primitive's; looks are `cva` tables such as
 `buttonVariants({ variant, size })`. New screens follow `.claude/skills/ui-design-system` and

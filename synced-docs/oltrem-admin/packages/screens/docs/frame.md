@@ -15,7 +15,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 
 | Part | What it does | Where |
 |---|---|---|
-| Toolbar | The search, one row of loose chips, then a Filters button for every row marked `fold` (ChipRow) and the saved views, counting those `on`; open from the start while one is. A state chip shows its `tone` as a dot, a thing chip its `hue`. | `foldFilters` in `client/frame.js` |
+| Toolbar | The search, one row of loose chips, then a Filters button for the rows marked `fold` (ChipRow) and the saved views, open while one is `on`. A state chip shows its `tone` as a dot, a thing chip its `hue`. | `foldFilters` in `client/frame.js` |
 | A module switched off | Gone for that request: no sidebar entry, tab, Home card, Needs you or search hit; its pages answer 404. In the browser the page says which part is off; the Vendor and Owners get Switch on (`POST /do/switch`). | `partsOff` from `@oltrem/core-http`, `PartOff` |
 | A section closed to a person | Held in nothing or switched off (`/me` `hidden`): no sidebar entry, search hit or pin; its pages say so (403). | `closedTo` |
 | Reads go together | A page learns who is signed in, then starts the bell's count, the tabs the person may open, the saved views and its own reads at once. | `probe`, `beside` in `src/screens.tsx` |
@@ -35,13 +35,12 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   page may answer with a small body of its own (the CRM's `peek.tsx`); `data-peek-out` leaves.
 - **Drag to move** (frame script): an element `data-drag="<form id>"` dropped on a
   `[data-drop="<value>"]` puts that value in the form's `[data-drop-into]` input and sends it.
-  Without a mouse or the script, the page's own buttons do the same. Used by the CRM's deal board.
+  The page's own buttons do the same.
 - **A time that counts down** (frame script): `data-count-to="<ISO time>"` is rewritten each
-  second ("in 4 min 12 s", "Due now"); `data-count="tick"` rolls on each minute. Used by Scheduled jobs.
+  second ("in 4 min 12 s", "Due now"); `data-count="tick"` rolls on each minute.
 - **Notifications**: a bell at the right of the head and in the phone's bar, with the unread
   figure (to "99+"). One indexed read a page; none without users.
-  The bell opens a panel (`notify-panel`; X, Escape or a tap outside close it) filled from
-  `/notifications`. What waits comes first, then by day.
+  The bell opens a panel (`notify-panel`) filled from `/notifications`. What waits comes first, then by day.
   A kind in `ANSWERS` is answered on its row; one in `WORDS` (a no, a reply) takes words under it.
   `/notifications/:id` marks it read and opens its page, so its links are `data-no-prefetch`.
 - **Keep portal emails in your main inbox** (`#primary` on `/notifications`, while email names a
@@ -49,8 +48,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   computer, a phone and Outlook. Built in `src/primary.ts` from `GET /api/email/primary`; the
   routes are in [pages](pages.md). One more read; none without email.
 - **Bulk actions** (a module that declares `bulk`): a tick on each row and one for the page, and
-  `BulkBar` with the module's actions, held until a row is ticked; a destructive action asks in a
-  dialog. Posts to `/do/bulk`, which calls `POST /api/<module>/bulk/<action>` once and returns with
+  `BulkBar` with the module's actions; a destructive one asks first. Posts to `/do/bulk`, which calls `POST /api/<module>/bulk/<action>` once and returns with
   `?bulk=<module>.<action>.<done>.<refused>`; the list reports both counts.
 - **The menu**, from 768 px, is the sidebar (224 px), compact (196), the rail (72, panel 236) or
   focus (the portal's default, `settings.nav_layout`). Past 14 pages (`side-nav.tsx`) it is Home,
@@ -62,9 +60,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   keys. A star fills Your pages (`prefs.stars`, 40; `settings.pinned`); until the first, the six opened most (a day's usual six on day one); `resolveMenu` lays `settings.menu` and `prefs.menu` over the pages; `/ui/side.js` holds the keys. The sidebar, tinted with the portal's colour (`--ui-side`): an arrow that
   closes it, the mark, Search, Home, the groups and who is signed in; rows 36 px (44 px on touch).
   Search (or `Ctrl K`, `⌘K`, "/") opens `dialog#go-palette`, which `/ui/find.js` fills. Rules, not
-  AI, read the words (`src/find-read.ts`): "new quote for Bluebird" opens it for them, "call Amelia
-  Friday 2 pm" makes a task and "clock in" clocks in at once, with Undo; "Bluebird quotes" lists
-  theirs. Then what matches in `template[data-go]` (`GoList`: a page's `actions` and `theirs`), in
+  AI, read the words (`src/find-read.ts`): "call Amelia Friday 2 pm" makes a task, with Undo. Then what matches in `template[data-go]` (`GoList`: a page's `actions` and `theirs`), in
   `/search?as=json`, and Ask AI. `>` is orders only, `#` records only.
 - **Undo after a save** (`just-saved.ts`): what an Undo puts back rides in the address, so the button
   is drawn only at the address this browser's own save led to (a hash in the `oltrem_saved` cookie,
@@ -73,7 +69,6 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 - **Groups**, in order: Customers (rose), Work (green), Team (amber), Email (cyan), Admin
   (violet). A module joins its group at its `before`; an unknown group sits before Admin
   (`groupRank` in `src/layout.tsx`). A group's colour (`hueOf`) tints its heading, dot and icons.
-  Open, the sidebar and the phone's panel are 17 rem (less 56 px on a narrow screen).
 - **Tabs.** Sections naming the same `tabs` (`PageNav.tabs`) fold into one sidebar entry, leading
   to the first tab (`tabSet`, `sideEntries` in `src/layout.tsx`). The tabs sit under the head
   (`PageHead`): on a set's pages the heading is the set's name and the marked tab names the page; a

@@ -44,26 +44,26 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 | Behaviour | How |
 |---|---|
 | How a trip ended | A page shows `?trip=` once: on a load or a swap the script drops it from the address (`replaceState`), so a reload or Back never repeats it. |
-| A refused form | Keeps the address it was sent from. On a refusal (`data-refused`) the script refills the form by field name (hidden, file and password fields as drawn), reopens its dialog and shows the reason at its top. |
-| A sign-in that ended | `/ui/hold.js` wraps `fetch`: a change met by a 401 asks for the sign-in, waits and goes again; with no answer it never does (it may have arrived). Words typed in a post form are kept a week, sealed with `/me/keep`'s `hold` key, under "Left unfinished" (`ui-hd`) on Home and their kind of page. Sign-out empties it. |
+| A refused form | Keeps the address it was sent from. On a refusal (`data-refused`) the script refills it by field name (not hidden, file or password), reopens its dialog and puts the reason at its top. |
+| A sign-in that ended | `/ui/hold.js` wraps `fetch`: a change met by a 401 asks for the sign-in and goes again; with no answer never (it may have arrived). Words typed in a post form are kept a week, sealed with `/me/keep`'s `hold` key, under "Left unfinished" (`ui-hd`). Sign-out empties it. |
+| No connection | `data-hold="New task"` on a form or its button: with no answer it is kept, sealed (`/ui/wait.js`, 20 MB, a week), and goes by itself under its first id; other forms say why. Never on mail, money, approvals, rights or a delete. A redirect with `already=Maya` says who was first. |
 | Motion | The moves (`/ui/moves.js`, `ui-mv`), 280 to 400 ms, bars and head still: a row or its panel (`ui-peek`) grows into its record and closes back; a tab passes its way; other pages rise 10 px; a row a form took off folds, Undo opens it. The marked tab, segment or section carries `.ui-mark`, which glides. None under reduced motion. |
 | Focus and scroll | Focus moves to the new heading or to a form's errors. A change back to the same page keeps its scroll and brings its outcome into view. A link to `#section` is the browser's own. |
-| Fetch ahead | The page under the pointer is fetched a moment ahead. A `data-preload` part (Email's folders) has its links fetched when idle, 16 at most; `data-preload-skip` opts out; nothing while hidden or on data saver. |
-| Pages kept in memory | Each opened page is kept in the tab's memory for 15 minutes, 40 at most, never on disk. A kept page shows at once; older than a minute it is fetched again and swapped in unless the person has tapped, typed or opened a dialog. Any change sent (a POST, a module's own `fetch` other than `/do/side` and `/do/theme`) or a failure forgets them all. |
+| Fetch ahead | The page under the pointer is fetched a moment ahead. `data-preload` (Email's folders) fetches its links when idle, 16 at most; `data-preload-skip` opts out; nothing on data saver. |
+| Pages kept in memory | Each opened page stays in the tab's memory for 15 minutes, 40 at most, never on disk. It shows at once; past a minute it is fetched again and swapped in unless the person has tapped, typed or opened a dialog. Any change sent (but `/do/side`, `/do/theme`) or a failure forgets them all. |
 | Marked once shown | `data-seen` naming an `/api/…/read` address sends it an empty JSON POST once the page is shown, never when only fetched ahead or kept. |
 | Loading | The loading orb (`oltremOrb`) in a round chip at the top, and in a form's button while it sends; after 150 ms the page dims (`data-loading`). One still frame under reduced motion. |
-| A change shown at once | A form or button with `data-optimistic` changes its row (`data-optimistic-row`) or the ticked rows before sending: `hide`, `set:<name>`, `unset:<name>`, `toggle:<name>` (with `aria-pressed` and `data-optimistic-label`). No answer puts every row back and says so. |
-| Small helpers | `data-copy` copies a value and says "Copied". `data-fill` (a field's id) with `data-value` puts an example in the field. |
+| A change shown at once | A form or button with `data-optimistic` changes its row (`data-optimistic-row`) or the ticked rows before sending: `hide`, `set:<name>`, `unset:<name>`, `toggle:<name>` (with `aria-pressed` and `data-optimistic-label`). No answer puts them back and says so. |
+| Small helpers | `data-copy` copies a value. `data-fill` (a field's id) puts its `data-value` there. |
 | Lists to filter | `data-filter` hides the `data-filter-item` rows and emptied `data-filter-group`s of the element it names, and shows its `data-filter-empty` line when none match; the control starts `hidden` with `data-enhance`. |
-| Script errors | An uncaught error goes to `/do/browser-error` (message, script, line, page), once per kind, three a page; a kind opens an Alerts warning once in 10 minutes. |
+| Script errors | An uncaught error goes to `/do/browser-error`, once per kind, three a page; a kind opens an Alerts warning once in 10 minutes. |
 
 ## The page alone
 
 Each page carries a key of its frame (`data-frame`: name and icon, the person, the sidebar's rows,
 the unread count, a page's own menu). The script sends it as `x-ui-frame`; when the new page's key
 matches, the answer is only `<div class="ui-frame" data-here="…"><main>…</main></div>`, 40 to 80
-percent smaller and 1 to 2.5 ms less CPU; `data-here` names the sidebar row to mark. A page whose
-key differs opens whole.
+percent smaller; `data-here` names the sidebar row to mark. Else it opens whole.
 
 ## Live blocks
 

@@ -72,6 +72,7 @@ The screens' actions (colour, theme, sidebar, saved views, bulk, Get started) si
 behind the door on every portal; only public files sit under `/ui/`, which answers GET alone
 (`test/paths.test.ts`).
 
-An address that answers nothing, opened in a browser (a `GET` accepting HTML, outside `/api/`), is
-the **Not found** page in the frame with a way home, still with status 404. A page's own 404 is
-kept, and `/api/` keeps its problem answer.
+A page that cannot open (`WayOn`, `ui-way`, `/ui/lost.js`), each with its status: an address that
+answers nothing offers what One search finds by its words and the last two pages; a closed section
+asks for the role that opens it with the least else; a failure is asked again by itself. `/api/`
+keeps its problem answer.

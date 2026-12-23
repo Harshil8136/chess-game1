@@ -1,8 +1,8 @@
 # @oltrem/crm
 
 The CRM: companies, contacts, deals, cases and projects, and the activities logged on them (notes,
-calls with their result and minutes, meetings, emails, tasks). A deal's stage gives its chance of
-winning; longer in it than the stage allows is stalled. Any object takes custom fields.
+calls, meetings, emails, tasks). A deal's stage gives its chance of winning; longer in it than the
+stage allows is stalled. Any object takes custom fields.
 
 ## Using it
 
@@ -13,7 +13,6 @@ const crm = createCrm<Env>({
   config: settingsFor, // crm.currency
   bucket: (env) => env.FILES,
   send: tell('crm', CRM_MESSAGE.id),
-  writesLeft: async (env) => rowsLeftToday(env),
   report,
 });
 const modules = [iam.module, withPages(crm.module, crmPages)];
@@ -24,23 +23,23 @@ On IAM and the audit log; settings
 `crm.case_hours` (`CASE_HOURS`), `crm.case_targets` (`CASE_PACE`: standard, half, double),
 `crm.case_mailboxes` (none), `crm.buying_roles`, `crm.follow_up_days` (off, 2 to 14) and `crm.follow_up_text`, and jobs
 `crm.purge`, `crm.follow_ups` and three below; no secret or variable. No `bucket`: files refused; no
-`send`: nobody told; `mailOn` makes Email actions Write links.
+`send`: nobody told.
 
 `store.fromAnswer(env, answer)` takes a website form answer (the template joins forms to it): by
-email it adds or finds the contact and company, a new one with its source and **Source detail**
-(`came_from`: the ad, search engine or site), notes the answer, adds a "Reply to" task due now
+email it adds or finds the contact and company, a new one with its source, notes the answer, adds a
+"Reply to" task due now
 and, in `deal` mode, a deal, in `case` mode a case instead of the task; each only when none is open,
 owned by the lead owner if they read the CRM; with `team`, whoever has the fewest open leads.
 
-`crm.arrivals` does so for who booked, answered or bought at a service,
-whatever `crm.form_answers` says: a booking's task follows, a buyer is a client.
+`crm.arrivals` does so for who booked, answered or bought at a service: a booking's task follows, a
+buyer is a client.
 `crm.calls` logs calls on whose number it is, a task for one missed until you spoke;
 `crm.texts` their texts (`replies`), a task to answer: each such task starts automations. A text
 sent to them is logged too. `crm_arrivals`: none twice; a number nobody has waits 90 days on
 `/crm/callers` (`callers.ts`), its Stop for good.
 
 Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (every list, record
-and field), `crm.edit` (add, change, link, log, text), `crm.delete` (move to the bin, put
+and field), `crm.edit` (add, change, log, text), `crm.delete` (move to the bin, put
 back), `crm.manage` (pipelines, stages, custom fields, products), `crm.money.read` (see deal amounts
 and totals), `crm.money.edit` (change them), `crm.owner.edit` (reassign), `crm.bin.delete` (remove
 from the bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner
@@ -109,7 +108,7 @@ but the actor through `send`. A note may mention up to
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names it; nobody's leads, deals, cases shared among `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
 | `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Undo**, a day |
-| `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back |
+| `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back; a project also from a finished one's steps (`project-like.tsx`) |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
 `/crm/bin` (`?q=`, `?kind=`): what goes this week first; tick, **Put back** (Undo) or **Delete now**.
@@ -163,11 +162,12 @@ the days in the old one. Undo reads a bulk change's timeline lines.
 | `0177` | `crm_emails_stale`: sent threads by day, for the follow-up job |
 | `0179` | `crm_cases.thread_id` (support mail) |
 | `0187`-`0189`, `0204`, `0210` | `crm_fields.look`; activities by due day; products in `crm_search`; `crm_projects.plan`; phone tails |
-| `0247`-`0249`, `0264`, `0274` | The pinned line; `crm_cases.wake_on`; `other_email`; `crm_projects.health`; suppliers by name |
+| `0247`-`0249`, `0264`, `0274`, `0335` | The pinned line; `crm_cases.wake_on`; `other_email`; `crm_projects.health`; suppliers by name; `crm_here` (who has a record open) |
 
 Block `43xx`: `KIT-E-4301` a value that does not fit, `4302` no such pipeline or stage, `4303`
 still in use, `4304` a limit reached, `4305` taken (an email or a key), `4306` a stage needs
-more first, `4307` too few database writes left today, `4308` too much linked to remove.
+more first, `4307` too few database writes left today, `4308` too much linked to remove,
+`4309` changed since it was read.
 
 Not built: a page for a stage's required fields and lost reason on one move; record access.
 

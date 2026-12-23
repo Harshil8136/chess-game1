@@ -71,13 +71,12 @@ backup still runs.
 
 **CPU is judged by what Cloudflare does with it.** A quiet portal's slowest requests are a fresh
 copy's first ones (Home 56 ms cold, 8 ms warm), and Cloudflare stops only a Worker that runs over
-consistently. So the median is held to 10 ms, stopped requests warn ("Cloudflare stopped 3
-requests today for going over a limit (CPU time or memory)") and the 95th percentile is shown with
-a note (`COLD_START_NOTE`).
+consistently. So the median is held to 10 ms, stopped requests warn and the 95th percentile is
+shown with a note (`COLD_START_NOTE`).
 
 | Part | What it does |
 |---|---|
-| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1 (the fullest database, each kept for the Usage tab); the rest in one GraphQL call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: Account Analytics Read |
+| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1 (the fullest database, each kept for the Usage tab); the rest in one GraphQL call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: Account Analytics Read. Once a day it also keeps the days that ended in `oltrem_meta` `usage_days` (`usage-days.ts`, 62 days) |
 | `health.budgets` (lane `budget`) | Fails at 90%, warns from the warning line or a missing or stale figure; a figure counts only on its UTC day. Within `NEW_PERIOD_GRACE_MS` (75 minutes) of midnight a budget measured late the day before is only noted |
 | `health.archive` | With `archive.bucket`: from `ARCHIVE_AT` (70%) of the size limit of the database a table is in (`archive.db`), moves at most `ARCHIVE_ROWS` (500) of the oldest declared rows past their `keepDays` into `archive/<table>/<group>/<first key>.json`, file first, read back and compared, then deletes those keys. Waits while today's writes are past half; hourly while rows move, else daily |
 | `pause` | For the scheduler, as above |
@@ -91,7 +90,7 @@ a note (`COLD_START_NOTE`).
 The month from the 1st at 00:00 UTC against what the plan includes; use beyond is billed, so these
 warn from 70% and fail from 90% without pausing, except the size. A row keeps its period (`day` as
 `YYYY-MM-DD` or `YYYY-MM`), so after a plan change the other plan's figures count for nothing until
-the next measure. CPU time is billed monthly and not in the analytics call, so it is not measured.
+the next measure. CPU time is not measured here.
 
 | Budget | Included a month | Pauses |
 |---|---|---|
@@ -118,4 +117,4 @@ The template writes one point per request to the Analytics Engine dataset `oltre
   failed) and the latest `KEY_CALLS_LISTED` (50) one by one.
 
 Without `budgets`, both answer empty with why; a refused query says it in Analytics Engine's
-own words. Key reads avoid `IN` (it answers 422). Not measured yet: GitHub Actions minutes.
+own words. Key reads avoid `IN` (it answers 422).

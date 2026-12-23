@@ -23,9 +23,8 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
 - **In parts**. Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
-- **The upload tray** (frame.js): on every page, each file's bar, speed, time left, a refusal's
-  fix and Retry; parts retried; closing the tab asks.
-- **In place**: an upload is a line at the top of the folder (bar, Cancel, Retry, code chip), then a row; pictures get a 256 px WebP.
+- **The upload tray** (frame.js) shows on every page; parts are retried and closing the tab asks.
+  Pictures get a 256 px WebP.
 - **Serving.** A download under its own name, an image in place with `inline=1`, always `nosniff`
   and a sandboxing policy: no file runs as a portal page; scripts and
   HTML go out as `octet-stream`.
@@ -67,6 +66,16 @@ with "From version 2". Whoever put the version up hears of a remark, its author 
 of an answer, its author of Done, never the one who acts: active people who may open the file now
 (`src/hears.ts`), 12 at most, 4 by email. Audited without the words.
 
+**A client's yes** (`src/asks.ts`, `src/ask-answers.ts`). **Ask for a yes** (`files.share`) makes a link
+of 14 days to one version of a picture (`files_shares`, with a row in `files_asks` that stays when the
+link is cleared) and emails it, or gives it to copy; with no email service it is always given to copy.
+The page needs no sign-in and shows that picture, the words and two ways. **Yes** keeps the name typed,
+the version and the time, once and for good, and emails the client a copy; it is no signed contract, and
+the page says so. **Something should change** leaves remarks in the client's name, 20 at most, on the
+place pressed or, unplaced, at the top. A newer version, the trash, a hold, **End the link** or a maker
+switched off closes it. A reminder is a new key to the same question (`again_hash`). Opened is noted
+when the picture is fetched, as mail scanners open links. The asker is told; a client never is.
+
 **Limits** (`/files?show=limits`, for whoever holds `files.access`; set by an Owner), kept in
 `files.room_rules` in MB, 0 for none:
 
@@ -78,8 +87,8 @@ of an answer, its author of Done, never the one who acts: active people who may 
 | One person at most | `files.person_room_max_mb` caps every person's and role's limit |
 | Warning | `files.room_warn_percent` (80) turns a bar amber, and Home's Needs you names a room past it: the person's own (to the trash), all files' for `files.limits.manage` (to Limits) |
 
-Uploads past a limit are refused before storing when the length is known, removed after when not. A **People** card lists each person's share used. Changes are
-audited `files.room-set` (`files.limits.manage`). Files, Storage shows core-health's Cloudflare use.
+Uploads past a limit are refused before storing when the length is known, removed after when not. Changes are
+audited `files.room-set` (`files.limits.manage`).
 
 ## Links that end
 
@@ -109,7 +118,7 @@ at once. Each holds its place first, is judged as an upload, counts toward the l
 and shows "name (file request)"; audited
 `files.request-upload`. It ends at its day, when full, by hand, after ten wrong passcodes, or when
 the folder is trashed (`410`). The maker is
-emailed once per sending; a failed email never fails it.
+emailed once per sending.
 
 A website form's file field (`@oltrem/forms`) sends its files the same way (`drive.takeFormFiles`), to
 Website forms / the form's name, shown as "address (website form)", audited `files.form-upload`. A form
@@ -117,10 +126,8 @@ adds at most 100 MB a day (`FORM_DAY_BYTES`, `KIT-E-2416`, audited `files.form-f
 
 ## Shared with a customer
 
-With `@oltrem/customers`, a person who may share can share a file with a customer's address for 30
-days, 90 days or a year. No link: the customer downloads it signed in, under "Files shared with
-you" (the newest 20), through `/account/open/files/<share>`, audited `files.share-download` by
-`customers.door` without the address. It ends by hand ("Stop sharing"), at its day, or when the
-file or a folder above is trashed (back if restored in time). The page first checks the address against `GET
-/api/customers/people` as the person and refuses one not there; the share route itself does not
-check it.
+With `@oltrem/customers`, whoever may share can share a file with a customer's address for 30 days,
+90 days or a year. No link: they download it signed in, under "Files shared with you" (the newest
+20), audited `files.share-download` by `customers.door` without the address. It ends by hand, at its
+day, or while the file is in the trash. The page refuses an address not among the customers; the
+share route itself does not check it.
