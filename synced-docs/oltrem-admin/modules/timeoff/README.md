@@ -11,7 +11,7 @@ left. Colleagues see who is off, never why.
 the company clock, and, each optional, the messages and the weeks' shifts.
 
 Bit plane 22, read at the location: `timeoff.ask` (ask, see who is off) and `timeoff.decide`
-(answer, with kind and note; holidays and working days). Askers see and may withdraw their own
+(answer, with kind and note; holidays and working days, never their own unless Owner or Vendor). Askers see and may withdraw their own
 (`timeoff.self`); only they and deciders see kind, note and reason.
 
 **One's own request.** An Owner or the Vendor answers their own when nobody else who is on may

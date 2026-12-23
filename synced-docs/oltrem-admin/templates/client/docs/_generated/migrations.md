@@ -145,6 +145,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `0291_invoices_texts.sql` | `@oltrem/invoices` |
 | `0292_shipping_texts.sql` | `@oltrem/shipping` |
 | `0293_server_access.sql` | `@oltrem/server` |
+| `0294_moneyahead_bank.sql` | `@oltrem/moneyahead` |
+| `0295_crm_list_order.sql` | `@oltrem/crm` |
+| `0296_fewer_reads.sql` | `@oltrem/core-config` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

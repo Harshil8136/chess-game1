@@ -89,14 +89,14 @@ Limits are `LIMITS` in `src/approvals.ts`.
 | `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do and `change` (an AI change read back) |
 | `POST /requests/:id/answer` | `approvals.decide` at its place (one's own as above) | Approve or decline, a no with its note; the asker emailed unless their own |
 | `GET /rights?cap=`, `POST /rights` (`cap`, `days` 1, 7 or 0, `why`, `chat`) | `approvals.self` | A request for one right (`rights.ts`), as Ask AI fills it: a yes gives it through IAM for the days the answerer picks, only what they hold; never by bulk |
+| `works` (`src/works.ts`, no route) | `approvals.ask` | A part files a request whose yes does its work, as who says it, taken back if the yes fails: `automations.publish`. Answered on its page, never by bulk |
 | `POST /requests/:id/info`, `/reply`, `/comment` (`text`) | decider; asker; either | Ask for more (asker emailed); reply (the questioner emailed); comment |
 | `GET /settings`, `PUT /settings` (`rules`, `tellDeciders`, `remind`: what is sent is saved), `PUT /stand-in` | self; decider at the top; decider | The rules, emails and stand-ins; change them; name one's own stand-in or none |
 | `GET /deciders` | `approvals.decide` | Who a step or a stand-in may name, with names |
 | `POST /requests/:id/withdraw` | `approvals.self`, asker | While it waits |
 | `POST /bulk/approve` (`ids`) | `approvals.decide` | `approveMany`: each as one answer, `approvedAtOnce` (5) a press; an AI change refused |
 
-Module parts: Needs you (waiting, and needed by today or earlier) and search (titles of one's own
-and where one decides). Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`,
+Needs you counts what waits; search reads titles of one's own and where one decides. Audited, refusals too: `approvals.ask`, `.approve`, `.decline`, `.withdraw`,
 `.info`, `.reply`, `.comment`, `.unsent`. What happened reads those audit rows; the
 audit archive moves older ones out.
 
@@ -111,4 +111,4 @@ reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
 Each file under `test/` opens with what it covers.
 
-**Home.** `home:` is `waiting` (never one's own). Needs you offers Approve in one press when exactly one waits; Decline opens the page.
+**Home.** `home:` is `waiting`, never one's own; Needs you offers Approve in one press when exactly one waits.

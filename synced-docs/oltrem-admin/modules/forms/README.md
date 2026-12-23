@@ -35,7 +35,7 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts
 | Each value | Needed ones present (a needed box ticked); number, date, email, phone, one of the choices, text within its length (`KIT-E-2301`) |
 | The trap | `TRAP` (`_hp`), never filled by a person: a robot is thanked and nothing kept |
 | The bot check | A `bot_check` field, one connected: no pass, `403`, nothing kept |
-| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) answers or `dailyText` (5 million characters) for the form, one answer at most `answer` (40,000), then `429` (`KIT-E-2305`). The sender is a one-way digest; the address is not kept |
+| The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) answers or `dailyText` (5 million characters) for the form, one answer at most `answer` (40,000), then `429` (`KIT-E-2305`). The sender is a one-way digest of its network (an IPv6 address by its /64); the address is not kept |
 | The answer | A browser gets a small page (thanks, or what to fix; dark on a dark device) or the form's page after sending; a script asking for JSON gets `{ "ok": true }` or the problem, from any website |
 
 The people a form names (`notify`, 5 addresses) are emailed a link to the inbox, never what was

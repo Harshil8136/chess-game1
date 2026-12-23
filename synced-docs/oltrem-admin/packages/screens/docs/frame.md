@@ -66,6 +66,9 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   `template[data-go]` (`GoList`, every page and tab the person may open, and the Appearance
   choices), then what `/search?as=json` finds; `>` lists actions only and `#` records only; empty,
   the pages opened last (`oltrem_recent`, cleared at sign out). There is no search page.
+- **Undo after a save** (`just-saved.ts`): what an Undo puts back rides in the address, so the button
+  is drawn only at the address this browser's own save led to (a hash in the `oltrem_saved` cookie,
+  five minutes). A page draws it with `UndoToast`; one that draws its own asks `savedHere(c)`.
 - **Keys** (`KEYS`): `J`/`K` mark a list row, `Enter` opens it, `X` ticks it, `?` opens `dialog#portal-keys`; not while typing.
 - **Groups**, in order: Customers (rose), Work (green), Team (amber), Email (cyan), Admin
   (violet). A module joins its group at its `before`; an unknown group sits before Admin

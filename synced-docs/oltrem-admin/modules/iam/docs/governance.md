@@ -40,6 +40,8 @@ record's `name` and its `changes` (`changesOf`, from `@oltrem/core-audit`). A ro
 |---|---|---|
 | You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position, and by one who manages roles and outranks it wherever it is given; the Owner role is the Vendor's to edit and is never deleted. Refusals name permission and place. | `KIT-E-2007` |
 | Never for yourself | Nobody changes their own grants, overrides or groups; they request access. In a review one may keep one's own role (audited `own`), not remove it. | `KIT-E-2008` |
+| Taking away, only from people below | A deny, a section switched off, or a role or group that brings either, is for people below the actor at every role they hold; an Owner's is for another Owner or the Vendor (`standing.ts`). Nobody ends a group that takes from themselves. | `KIT-E-2007` |
+| A key ends with its maker's right | A person gives a key only powers they hold, and no end day after their own right to give it ends; one not chosen comes on that day (`right-lasts.ts`). | `KIT-E-2010` |
 | Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), another Owner's approval of the exact change when one is in force (the Vendor and a lone Owner never wait), every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on others, someone above all their roles. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
 | No role twice at one place | A role already held there the same way, in force. | `KIT-E-2010` |
 | Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0 (default) none. A given end is at most a year away; `expiresAt: null` is none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
@@ -77,12 +79,12 @@ session ends at the next request; never one's own or the last one on). Audit: `i
 **Invitations** give one role at one scope to one address: single use, a week, under the grant
 rules (`invite`, `revokeInvitation`); the token travels once, the row keeps its hash.
 `acceptInvitation` runs on the identity alone: the address must match (`KIT-E-2016`) and the
-invitation be pending and in date (`KIT-E-2015`). It makes or finds the account, grants in the
+invitation be pending, in date and its sender's account still on (`KIT-E-2015`). It makes or finds the account, grants in the
 inviter's name and closes the address's other invitations. It takes the invitation first, so of two
 sign-ins at once the second gets `KIT-E-2015`; a failed grant leaves it waiting. One invitation per
 address: an existing account (with `details.principalId`) or a waiting invitation (with
 `details.invitationId`) is `KIT-E-2010`, passed on by `POST /invitations/many` in `refused`.
-**Send again** (`inviteAgain`, `POST /invitations/:id/again`) gives a new link and week, ending the
+**Send again** (`inviteAgain`, `POST /invitations/:id/again`) gives a new link and week (as the actor's own when its sender was switched off), ending the
 old link (`iam.invite-again`).
 
 **Emailed invitations.** With `createIam`'s `mail(env, message)` and `send: true`, the module

@@ -52,6 +52,8 @@ Given by another person or an automation, the assignee gets one email (who, plac
 giving to oneself sends nothing. A comment is emailed to the assignee and the maker while they may
 still see it, never to its writer.
 
+A task made from an email keeps `source_key` `outside:…`: its words are a stranger's, for AI too.
+
 **Home figures (round 17 v2).** `home:` is four figures under `/home/<id>`, each the person's own tasks at the places they read: `due` (today and late), `done` (finished in the period, with a chart), `open`, and `today` (a Today list from the calendar feed).
 
 ## Pages and routes

@@ -41,7 +41,7 @@ another's is not found (indexes `0157`). The fourth, `quotes.costs.edit` (joined
 | Note | What is included (2,000) |
 | State | `STATES`: draft, sent (Awaiting response), accepted, declined, withdrawn |
 
-Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). One write checks the quote is still sent, theirs and in date. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept and printed, and the reference is filled with it only when empty. Each customer open adds one to `viewed_count` (not staff, nor the two minutes after sending: mail scanners).
+Only a draft changes or is sent (one past its last day is changed first); an accepted one stays (`KIT-E-3801`). One write checks the quote is still sent, theirs, in date and in the version they were shown. Accepting online needs the customer's full name (100) and may add a purchase order number (60); both are kept and printed, and the reference is filled with it only when empty. Each customer open adds one to `viewed_count` (not staff, nor the two minutes after sending: mail scanners).
 
 Business details: `/quotes/business`, the setting `quotes.business_details`. `POST /business/sample` draws what is typed; saving needs `quotes.make` at the top, reading `quotes.view`. It holds the name, legal name, address, contact, the JPEG logo (200 KB at most, `quotes/logo/<tenant>.jpg`, `GET`/`PUT`/`DELETE /logo`), the GST/HST and QST numbers (`quotes.gst_hst_number`, `quotes.qst_number`), payment instructions, default terms, number prefixes and the layout: `paperStyle` (Classic, Modern, Compact), `paperAccent`, `paperLogo` (`hide`).
 
@@ -50,6 +50,8 @@ Papers: `/quotes/papers`, the setting `quotes.papers` (core-module `paper-texts.
 Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a percent (0.01-100) and one condition (a minimum subtotal, a CRM company, a minimum line quantity). The editor adds the best match as a discount until changed; saved quotes are never held to them; `GET /quotes/:id` gives `matchedRule` (core-module `matchRule`).
 
 **Home figure.** `home:` is `waiting` (sent quotes, "N run out this week").
+
+**Story line.** `story:` gives Quoted and Agreed (`story.ts`); "usually 2" is the median of the last answers, from 5 on.
 
 ## The pages
 

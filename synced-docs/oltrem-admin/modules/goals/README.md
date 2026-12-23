@@ -18,7 +18,8 @@ const modules = [iam.module, /* ... */ withPages(goals.module, goalsPages)];
 ```
 
 Stands on IAM, the audit log and the analytics module's `figures`. No binding, secret or variable.
-Two capabilities on bit plane 45, at the company: `goals.read` and `goals.manage`.
+Two capabilities on bit plane 45, at the company: `goals.read` and `goals.manage`. A figure to follow is
+shown only to who may set goals and see the report it is in.
 
 ## How it works
 

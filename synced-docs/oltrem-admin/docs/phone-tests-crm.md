@@ -19,28 +19,14 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P4011 | Bookings: tap an empty hour, type, Add booking; then Undo | It is on the line, then gone |
-| P4012 | A room: Broken or away until tomorrow | On its week and the board; no booking till then |
-| P4013 | Clients book: pick someone's time, switch it on | The real page beside it; changes save at once |
-| P4014 | That page's link, on a phone | Your colours, day tiles, times under them |
-| P4016 | Your own booking: Change it, a taken time, Save | It says who has it; what you typed is still there |
 | P3731 | A contact: Other email, type one; search for it | That contact; mail from it is there |
 | P3732 | A note, on a contact and on a case: Mention, pick one | Their name in it; they hear |
-| P4017 | Book, Repeat: Every week, 4 times, with one of the days taken | The taken day is named; Book the 3 free ones, and Undo takes them back |
 | P3733 | A project made from a deal | The deal's quotes and invoices; Add makes one for it |
 
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-expenses-answer-pay-claim.md):
 
 | # | Open | You should see |
 |---|---|---|
-| P4090 | Billing, Settings, Papers: press a text; add one below | The paper changes as you type; a sent invoice keeps its words |
-| P4030 | Expenses, Claim: Take a photo, Where: Air Canada, Send it | Travel is picked; the claim says who it waits for |
-| P4035 | Expenses, Claim: a photo only, Keep for later | On top of Yours; press to finish |
-| P4036 | A claim with For a client? filled in, after its yes: Add to an invoice | It is a line of that address's draft |
-| P4031 | Expenses, To answer: Yes, then Undo | The next claim opens; then the first |
-| P4032 | A claim without a receipt | "No receipt yet" and a button to ask |
-| P4033 | To pay: I paid it on a person with two claims | Both gone, one email |
-| P4034 | To pay, Download, with the receipts (computer) | A ZIP: the spreadsheet and the photos |
 | P3735 | Accept a quote, then open its deal | Mark it won; Undo; Start the project |
 | P3711, P3753 | A project: press a task's circle, date or person; add "Fit the counters Friday"; Mark done; Finish them | Saved; due Friday; done, Undo |
 | P3754 | Plan a call for tomorrow, open Home | In This week; in your calendar app, no client name |

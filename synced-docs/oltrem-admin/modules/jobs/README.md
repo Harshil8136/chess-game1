@@ -40,7 +40,7 @@ Statuses, in order: **Off** (part off), **Paused** (and when it resumes), **Fail
 runs), **On hold**
 (due while a free-plan budget is past its pause line), **Running**, **Overdue** (15 minutes
 past due, an hour for a first run; all late makes **Next tick** read **Stopped**), **Idle**, **Active**.
-`src/words.ts` words every cell, and the tests pin each sentence.
+**Next tick** counts to the next even minute. `src/words.ts` words every cell, and the tests pin each sentence.
 
 ## The routes
 

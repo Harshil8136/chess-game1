@@ -39,16 +39,7 @@ split on 2026-11-15 like the Email list.
 
 ### Lists, 22 December
 
-| # | Open | You should see |
-|---|---|---|
-| P4020 | Lists | A tile a list: its icon, its last three records, who changed it; an empty one offers Add the first |
-| P4021 | A list: press a cell, change it, press Undo | The cell is the box itself; "was saved" with Undo, never over that row |
-| P4022 | The same list: Add, then type its first column | One new row on top; saved by itself once what is needed is there |
-| P4023 | A list with a choice: Board; move a card (on a phone, its arrows) | A column a choice; the card moves and says so |
-| P4024 | Create list: paste rows from a spreadsheet | The list drawn beside the box with a kind on each column; "Create list with N rows" |
-| P4025 | A list, More, Change the columns: press one, change its name or kind, Save | Every value is still there; a kind that does not fit is refused |
-| P4026 | A list: the arrow at a row's end; press a value | One card; the value changes where it stands |
-| P4027 | A list, More, Bring in rows: paste a few | "Add N rows" names the columns they fill |
+Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests.md), P4020-P4027.
 
 ### The Files page, 23 November
 
@@ -94,22 +85,11 @@ Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/ph
 
 Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-staff.md), P2630-P3065 and P4100-P4123.
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-visual-run-2-home.md):
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-email-pages-workover.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3262 | A form that is refused | The reason once; in a dialog, inside it only |
-| P3263 | Users, Invite | Location beside Access ends, never folded |
-
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-every-page-sweep.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P3273 | Settings, Region | Country, currency, time zone and language picked from lists |
-| P3275 | Any list on a phone | Bell and Ask AI one size, search full width |
-| P3276 | Customers, Quotes, Invoices | Each address on one line |
-| P3278 | Features: switch one off, open Time off, press Search | Search opens and lists pages |
 | P4300 | Backups: a red night; a switch, a logo | Why it stopped; each saves at once |
 | P4301 | Users, Access requests: Give, Undo | Given with an end, then taken back |
 | P4303 | Developer: Webhook, an address, Send a test, Save | The test result, then its card |

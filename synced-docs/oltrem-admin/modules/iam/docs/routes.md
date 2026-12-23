@@ -33,6 +33,7 @@ Create `201`, change or end `204`, read `200`.
 | Routes | Capability | What they do |
 |---|---|---|
 | `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may` (`read`, `give`, `roles`, `groups`, `places`, `vendor`), `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
+| `GET /me/keep` | `iam.self`, a person’s page (`Sec-Fetch-Site`) | `{ key, until }` for the browser's sealed copies (`keep.ts`): another for each sign-in and policy version; 503 without the KEK |
 | `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `/cdn-cgi/access/logout` (`ACCESS_SIGN_OUT`) |
 | `POST /me/sign-out-everywhere` | `iam.self` | Ends every sign-in of mine (`iam.sign-out-everywhere`), then the same 303 |
 | `POST /me/sign-ins/report` | `iam.self` | Ends all my sign-ins, hands `reported` a `SignInReport` in the same audited step (`iam.sign-in-reported`), then the 303; the client template raises a critical alert (`signInReportAlert`) |

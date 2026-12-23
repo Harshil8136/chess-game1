@@ -16,7 +16,7 @@ capabilities on bit plane 49, read at the list's place: `checklists.read`, `.fil
 | Told | One email a day for a late list (job `checklists.late`), and one when a number is out of range |
 | Record | A month of one list, a chart a number, and a month of all as CSV; a list taken away keeps its record |
 
-Every name, step and ready answer is the client's own: no code knows a list by its name.
+An answer keeps who gave it until another replaces it, which the audit log says. Every name, step and ready answer is the client's own: no code knows a list by its name.
 `/ui/ck-fill.js` sends the answers one after another and keeps them while the portal cannot be reached,
 `/ui/ck-number.js` is − and + of a number; without them each is a form. Routes are under `/api/checklists`, their shapes in `src/types.ts`,
 limits in its `LIMITS`.

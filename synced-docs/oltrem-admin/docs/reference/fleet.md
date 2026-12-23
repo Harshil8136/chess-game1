@@ -55,14 +55,15 @@ A push builds nothing (step 4's watch path), to save build minutes:
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
    the database is never stepped back. Each write leaves an Audit log row
-   (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls to
-   `/hooks/` in 10 s, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
+   (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls in 10 s
+   to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
    `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`); with Mail ticked,
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.
-   A verified kit with new relay code deploys it first (`relay_kit`), reads `/ready`, and steps back if a service is lost.
+   A verified kit first makes the relay's spare sign-in key when one of the two is missing;
+   new relay code is deployed (`relay_kit`), reads `/ready`, and steps back if a service is lost.
 9. **Links the brand CDN** alike, same account: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
 10. **Says how it went**: the accounts reached, then a line per portal (`updated`, `unchanged`,
    `late`, `off`, `held`, `failed`) with its steps. Red when a portal failed or was held, a door or Vendor

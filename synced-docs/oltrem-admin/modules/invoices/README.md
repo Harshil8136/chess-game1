@@ -89,6 +89,8 @@ Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 
 **Home figures.** `home:` is `due` (owed in the largest currency, "N late") and `sales` (the period's payments by day received, less refunds).
 
+**Story line.** `story:` gives Invoiced and Paid (`story.ts`), less credits and refunds.
+
 ## The pages
 
 | Path | Shows |
@@ -118,7 +120,8 @@ kit's Stripe definition (`@oltrem/providers`) and one field: a restricted key
 Write. On Connect the portal makes its own webhook at Stripe (`HEARD_EVENTS`, to
 `/hooks/invoices/stripe/<connection>/<token>`; an older one gains refunds at its next card payment) and
 seals its signing secret and id beside the key; a refused key is not kept; a
-second Connect replaces the first. A test key (`rk_test_`) shows Test mode. Disconnect removes the
+second Connect replaces the first. A test key (`rk_test_`) shows Test mode, and
+Stripe's public test card then pays only an invoice to an address that signs in here (`src/test-card.ts`). Disconnect removes the
 webhook, then the key.
 
 While connected, each invoice the customer owes shows **Pay by card** on `/account`, which

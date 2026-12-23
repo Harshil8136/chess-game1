@@ -35,6 +35,11 @@ with the start it must have.
 
 A new service is one entry with its secrets (token registry rows), or none with a client document.
 
+**The portal is named first** where the access sends or changes something (`may` in the entry):
+`/start/<id>` shows a page (`src/ask.ts`) with the portal's address, what it will be able to do,
+Continue and Cancel. Continue leaves a cookie for that trip, and `/back/<id>` exchanges no code
+without it. The others go straight on.
+
 On the way back, only `error=access_denied` is the person saying no (`e=refused`, "You
 cancelled"). Any other `error`, or no code, is the service refusing the request: `e=failed`, and the
 relay logs the error and up to 200 characters of `error_description`, never the code or the state.
@@ -42,7 +47,7 @@ relay logs the error and up to 200 characters of `error_description`, never the 
 | Flag or case | What it does |
 |---|---|
 | `cimd` (PostHog, Resend, Cloudflare) | A Client ID Metadata Document at `https://<relay>/client/<id>`: the id, the name "Oltrem", the one way back `https://<relay>/back/<id>`, `token_endpoint_auth_method: none`, the scopes under `com.posthog`, kept an hour; nothing set up at PostHog |
-| `relayRenews` (Supabase, the Google apps) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. Only `invalid_grant` is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service is refused |
+| `relayRenews` (Supabase, the Google apps) | `POST /renew/<id>` with a form `refresh_token`: exchanged with the app's id and secret, answered `{token, refresh, expires}`, nothing kept. Only `invalid_grant` is `400 {error: 'refused'}` (the sign-in ended), no secrets 503, else 502; a GET or another service is refused. Reading stops at 12 KB, as at `/oidc/token` |
 | `keepsRefresh` (Google Analytics) | Google answers a renewal without a refresh token, so the one given is handed back; for Supabase, which spends it, that is a failure |
 | No `clientSecret` (Airtable) | The code exchanged with the id and PKCE verifier, no Basic header; the verifier made from the seal key, so it is kept nowhere |
 | The sheet (Google) | The portal seals the link's address and title to the relay's key in the state; the relay writes only `=IMPORTDATA("<portal>/hooks/connect/sheet/<32 letters>.csv")` into the new sheet and seals back only its `https://docs.google.com/` address. A state without it is refused before sign-in: no Google token reaches a portal |
@@ -53,13 +58,14 @@ holding it. Portals keep theirs sealed; a signature per portal would close the r
 
 ## Its secrets
 
-Fourteen Worker secrets (two past the cap, approved), required in `wrangler.jsonc`, by name (token registry rows):
+Fifteen Worker secrets (three past the cap, approved), required in `wrangler.jsonc`, by name (token registry rows):
 
 | Secret | Holds |
 |---|---|
 | `RELAY_PORTALS` | The portal addresses it may return to, spaces or commas between; past 4.8 KB also `RELAY_PORTALS_2`, `_3` |
 | `RELAY_SEAL_KEY` | Its own key pair, from `scripts/seal-key.mjs` |
 | `RELAY_SIGNIN_KEY` | The P-256 key that signs Sign in with Google's id_tokens (made in Cloudflare's API) |
+| `RELAY_SIGNIN_KEY_2` | Its spare, made by the fleet and published beside it; the older one signs. To replace a key, delete its secret: the other signs at once, the next fleet run makes a new spare |
 | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Each app's |
 | `AIRTABLE_CLIENT_ID` | The integration's public id (it has no secret) |
 
@@ -74,8 +80,8 @@ and no redirect.
 `src/oidc.ts`: an OpenID Connect provider for each portal's Access door, its team listed by the fleet
 in `RELAY_PORTALS`; Google redirects to `/oidc/back`, GitHub (an OAuth app) to `/oidc/github/back`
 (oltrem-docs records/2026-12-10-google-sign-in-bridge.md).
-Each answer for a listed team, Google or GitHub (signed in; refused at the provider, by its claims,
-or at the token door) is POSTed after the answer to `https://<host>/hooks/iam/relay-note` for
+Each answer for a listed team (signed in, with the GitHub account's number; refused at the provider,
+by its claims, or at the token door) is POSTed after the answer to `https://<host>/hooks/iam/relay-note` for
 `note:<team>:<host>`, signed `x-oltrem-note` = HMAC-SHA256 of `NOTE_PREFIX` + body under the team's
 SHA-256 (sign-in logging); at the code step at most one a minute a team; a failed note never stops
 the sign-in.
@@ -110,14 +116,13 @@ A trip under way then fails; the person presses again.
    Client ID and Secret from Basic Information.
 3. **Discord.** At discord.com/developers/applications press New Application. Under OAuth2 add the
    redirect `https://<relay>/back/discord` and copy the Client ID and Client Secret.
-4. **Google.** In console.cloud.google.com make a project and enable the Google Sheets API. Under
-   Google Auth Platform: Branding (a name, a support address), Audience External and Publish app,
+4. **Google.** In console.cloud.google.com make a project, enable the Google Sheets API. Under
+   Google Auth Platform: Branding, Audience External and Publish app,
    Data access with `openid`, `email` and `.../auth/drive.file` (non-sensitive), then Clients,
    Create client, Web application, redirect URI `https://<relay>/back/google`. Copy its Client ID
    and secret. For each other Google service, in the same project enable its API, add its scope
    under Data access and its redirect URI `https://<relay>/back/<service>` to the same client.
-   Analytics: the Data and Admin APIs, `.../auth/analytics.readonly` (sensitive: until the app is
-   verified, people press Advanced, then Continue). Search Console: its API,
+   Analytics: the Data and Admin APIs, `.../auth/analytics.readonly`. Search Console: its API,
    `.../auth/webmasters.readonly`. Calendar: its API and two scopes. Gmail and Contacts: the Gmail
    and People APIs, `.../auth/gmail.send`, `.../auth/contacts.readonly`, `/back/gmail` and
    `/back/google-contacts`. Drive: its API, `/back/google-drive`. Staff sign-in: `/oidc/back`.
@@ -127,11 +132,10 @@ A trip under way then fails; the person presses again.
    where listed; never Write. Copy its Client ID and secret.
 6. **Airtable.** At airtable.com/create/oauth press Register new OAuth integration: a name, the
    redirect URL `https://<relay>/back/airtable`, and under Scopes only `data.records:read` and
-   `schema.bases:read`. Do not generate a client secret: the portals renew with the id alone, and a
-   secret added later would stop every portal's renewals. Copy its Client ID into `AIRTABLE_CLIENT_ID`.
-7. **PostHog and Resend.** Nothing to do: the relay serves their own client documents.
-8. **Each portal.** Nothing to do with the fleet: each run gives every portal with its own
-   address the relay's address and keeps `RELAY_PORTALS` to their list (fleet.md, step 8). A portal outside the fleet: add its address to
+   `schema.bases:read`. Never make a client secret: it would stop every
+   portal's renewals, which use the id alone. Copy its Client ID into `AIRTABLE_CLIENT_ID`.
+7. **PostHog and Resend.** Nothing to do.
+8. **Each portal.** The fleet does it (fleet.md, step 8). A portal outside the fleet: add its address to
    `RELAY_PORTALS`, and as the Vendor set Settings, System, "Sign-in service for Slack, Discord,
    Google, Supabase, Airtable and PostHog" to `https://<relay>`; the one-step buttons then show.
 

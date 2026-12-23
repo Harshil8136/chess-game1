@@ -43,7 +43,7 @@ flowchart TB
   subgraph worker [The one Worker]
     pipe["core-http pipeline<br/>/api/&lt;module&gt;/..."]
     pages["screens<br/>every other path"]
-    tick["scheduled: the tick, every minute"]
+    tick["scheduled: the tick, every 2 minutes"]
     queue["queue consumer"]
     wf["KitJobs: the one Workflow"]
   end

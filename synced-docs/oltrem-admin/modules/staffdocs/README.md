@@ -15,8 +15,8 @@ database, pictures in its one bucket, no document deleted (it is archived).
 - **Reminders.** From its reminder day a document waits in Needs you, for its person and whoever
   manages its location.
 - **Asking for a photo.** One link a person and a need, by email or to copy, opens a page without a
-  sign-in for 14 days (only its hash is kept). The photo waits in Needs you for a yes from who
-  manages the place, then is the document, or the next one. Emails go five people a press.
+  sign-in for 14 days (only its hash is kept). The photo waits in Needs you for a yes (to the photo looked at, by `photoId`) from who
+  manages the place that asked (no other place takes it over meanwhile), then is the document, or the next one. Emails go five people a press.
 - **A new one** archives and links the old one (`replaced_by`) in one batch.
 
 ## Routes (under `/api/staffdocs`)

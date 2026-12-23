@@ -12,7 +12,7 @@ sources: [config/tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse or widen a row before adding one (R-05); `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 4 active, 26 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 4 active, 27 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -31,7 +31,7 @@ planned; Airtable, the Vendor's Airtable integration, without a client secret. S
 - May do: none: the integration's public id; it asks only for data.records:read and schema.bases:read, on the bases the person picks
 - Used by: the connect relay (packages/relay); each portal's signed-in Airtable connections, to renew (modules/data)
 - Stored in: a Worker secret of the relay; the relay hands it to the portal, sealed with the connection's tokens
-- Rotation: changes only when the integration is made again; set the new id, and the connections signed in with the old one sign in again
+- Rotation: only when the integration is made again: set the new id; its connections sign in again
 - Why: Airtable gives no lasting key: with this id (PKCE, no secret) each portal renews its hour-long tokens.
 
 ## BACKUP_PUBLIC_KEY
@@ -72,7 +72,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client. 
 - Used by: the client repository's deploy workflow (oltrem release on main, wrangler-action on a branch) and operations menu (oltrem operate, from main)
 - Stored in: as CLOUDFLARE_ACCOUNT_ID
 - Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
-- Why: GitHub Actions runs the gate and the deploy in that account; a token cannot make a token, so it is made by hand. Retired if GitHub OIDC can replace it.
+- Why: GitHub Actions runs the gate and the deploy in that account; made by hand, since a token cannot make a token.
 
 ## DISCORD_CLIENT_ID
 
@@ -82,7 +82,7 @@ planned; Discord, the Vendor's Discord application. Source: oltrem-docs records/
 - Used by: the connect relay (packages/relay)
 - Stored in: a Worker secret of the relay
 - Rotation: when the app is made again
-- Why: Discord exchanges the sign-in code for the channel's webhook only with the application's id and secret.
+- Why: Discord gives the channel's webhook only for the application's id and secret.
 
 ## DISCORD_CLIENT_SECRET
 
@@ -91,7 +91,7 @@ planned; as DISCORD_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what webhook.incoming gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: make a new secret in Discord's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Rotation: a new secret in Discord's developer settings, set on the relay, the old one revoked; yearly or if exposed
 - Why: as DISCORD_CLIENT_ID
 
 ## GITHUB_CLIENT_ID
@@ -151,7 +151,7 @@ planned; as GOOGLE_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what https://www.googleapis.com/auth/drive.file gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: make a new secret in Google's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Rotation: a new secret in Google's developer settings, set on the relay, the old one revoked; yearly or if exposed
 - Why: as GOOGLE_CLIENT_ID
 
 ## KEK
@@ -252,7 +252,7 @@ planned; none: a list the fleet keeps, the relay Worker in the Vendor's own Clou
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: a relay Worker secret, set by the fleet (past 4.8 KB also RELAY_PORTALS_2, _3)
 - Rotation: the fleet sets it again; no other step
-- Why: The relay answers only portals and teams on this list, so nobody can start a sign-in that lands on a site of their own.
+- Why: Nobody can start a sign-in that lands on a site of their own.
 
 ## RELAY_SEAL_KEY
 
@@ -260,9 +260,9 @@ planned; as RELAY_PORTALS. Source: as DISCORD_CLIENT_ID.
 
 - May do: none: the relay's P-256 key pair; answers are sealed with it, its public half at /key
 - Used by: as DISCORD_CLIENT_ID
-- Stored in: a relay Worker secret, piped from the script so it never shows
+- Stored in: a relay Worker secret, never shown
 - Rotation: run the script again; sign-ins under way fail and the person presses again
-- Why: A trip's state is visible in addresses; without this key anyone who read it could answer it.
+- Why: Without it anyone who read a trip's address could answer.
 
 ## RELAY_SIGNIN_KEY
 
@@ -270,9 +270,19 @@ active; none: made in Cloudflare's API, the relay Worker; created 2026-12-10. So
 
 - May do: none: signs Sign in with Google id_tokens
 - Used by: the relay's src/oidc.ts
-- Stored in: a relay Worker secret, never shown
-- Rotation: as RELAY_SEAL_KEY
+- Stored in: as RELAY_SEAL_KEY
+- Rotation: delete it: the spare signs at once, the next fleet run makes another
 - Why: Each portal's Access must be able to check that a Google sign-in came from the relay.
+
+## RELAY_SIGNIN_KEY_2
+
+planned; as RELAY_SIGNIN_KEY. Source: as GITHUB_CLIENT_ID.
+
+- May do: none: as RELAY_SIGNIN_KEY, its spare
+- Used by: as RELAY_SIGNIN_KEY
+- Stored in: as RELAY_SEAL_KEY
+- Rotation: as RELAY_SIGNIN_KEY
+- Why: Access keeps public keys an hour: a spare it knows replaces a key with no outage.
 
 ## SESSION_KEY
 
@@ -292,7 +302,7 @@ planned; Slack, the Vendor's Slack app, distributed to any workspace. Source: as
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
 - Rotation: as DISCORD_CLIENT_ID
-- Why: Slack exchanges the sign-in code for the channel's webhook address only with the app's id and secret, which no portal should hold.
+- Why: Slack gives the channel's webhook address only for the app's id and secret, which no portal should hold.
 
 ## SLACK_CLIENT_SECRET
 
@@ -301,7 +311,7 @@ planned; as SLACK_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what incoming-webhook gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: make a new secret in Slack's developer settings, set it on the relay, then revoke the old one; yearly, or at once if exposed
+- Rotation: a new secret in Slack's developer settings, set on the relay, the old one revoked; yearly or if exposed
 - Why: as SLACK_CLIENT_ID
 
 ## SUPABASE_CLIENT_ID
@@ -312,7 +322,7 @@ planned; Supabase, the Vendor's Supabase OAuth app (Organization settings, OAuth
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
 - Rotation: as DISCORD_CLIENT_ID
-- Why: Supabase gives a one-time Management API token (to read the picked project's key) only for the app's id and secret.
+- Why: Supabase gives a token to read the picked project's key only for the app's id and secret.
 
 ## SUPABASE_CLIENT_SECRET
 

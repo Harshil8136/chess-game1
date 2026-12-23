@@ -86,8 +86,10 @@ the email and the warning.
 relay's note of each Google or GitHub sign-in (`idp`), refused too, as an `iam.relay-sign-in` row
 (`reason` from `RELAY_REASONS`, `relay` back or token, `ip`, `country`, `network`), only when its
 HMAC-SHA256 under oltrem_meta `door.google`'s hash checks and it is at most 2 minutes old. Refusals
-fold an hour per address, reason and network address (`RELAY_REFUSED_PER_HOUR`, 60, in all), or per
-reason at the code step; a replayed sign-in is kept once.
+fold an hour per address, reason and network address (`RELAY_REFUSED_PER_HOUR`, 60 in all, those
+that name nobody counted apart), or per reason at the code step; a replayed sign-in is kept once. A
+GitHub one keeps the account's number (`github`); another account bringing the same address is
+`otherAccount`, and System status alerts on it (the sign-in goes on: GitHub checks an address once).
 
 **The authorizer** fails closed without a session, then asks `holdsAnywhere` (the root or any scope
 with a grant; the handler narrows); a `company: true` route asks the root alone. For a
@@ -102,6 +104,7 @@ asks nobody**. A route that reveals a secret checks `session.fresh` itself
 carries it, and the function behind each route decides the rest. Any `<module>.self` reads the same
 (`SELF_SUFFIX`).
 
-**Making a change visible.** `invalidate(env, principalId)` recompiles one person's record (or
-removes it for a switched-off account); `invalidateTenant(env, tenantId)` moves the policy version,
-seen at once by a dangerous route and by the rest within the recheck. Governance calls both.
+**Making a change visible.** `invalidateTenant(env, tenantId)` moves the policy version, seen at
+once by a dangerous route and by the rest within the recheck. `invalidate(env, principalId)` moves it
+too, so an old record written back meanwhile does not last, then recompiles that person's record (or
+removes it for a switched-off account). Governance calls both.

@@ -17,7 +17,7 @@ With the project's secret key, read when a page opens and never kept, one call e
 - **Users** (`/auth/v1/admin/users`, 25 a page): personal data, so `data.insights.read` (no
   ready-made role gives it), each read audited without what it showed.
 - **Storage**: buckets (`/storage/v1/bucket`), then one folder (`/storage/v1/object/list/<bucket>`,
-  100 at a time; a folder has no id); files listed, never opened. With the access token, the region
+  100 at a time; a folder has no id; `.` and `..` name no bucket); files listed, never opened. With the access token, the region
   and each bucket's file count and size from `storage.objects`.
 - **Health** (`/customer/v1/privileged/metrics`, Prometheus text, Basic `service_role`): memory,
   the `/data` disk, one-minute load, `postgres` connections and size, the connection limit; a

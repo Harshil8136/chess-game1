@@ -146,10 +146,11 @@ An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`)
 only says what it would undo: changes, people, those to access. The second, after a typed word:
 
 1. reads what must survive it: the client's `restore.rules.keep` tables (sent mail, who
-   unsubscribed), at most `KEEP_MAX` rows each, and the audit entries since, kept as a file under
-   `logs/restores/`;
+   unsubscribed) and `rules.ended` (blocked people, stopped keys, links and sign-ins), at most
+   `KEEP_MAX` rows each, and the audit entries since, kept as a file under `logs/restores/`;
 2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
-3. puts the kept rows back, stops what was waiting to go (`rules.hold`), and runs SQLite's check.
+3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends again what had ended,
+   and runs SQLite's check.
 
 A failure takes back whatever had moved, so it ends whole or not at all. The bookmarks before are
 kept in `oltrem_meta` `last_restore`: Undo goes to them, for seven days. The moment is open from

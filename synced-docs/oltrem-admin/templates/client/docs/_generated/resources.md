@@ -34,7 +34,7 @@ have is listed in `oltrem.manifest.json`; `oltrem manifest check` refuses anythi
 |---|---|
 | Queues | `oltrem-client-events`, `oltrem-client-events-dlq` |
 | Durable Object classes | `MailPresence`, `ServerLink` |
-| Crons | `* * * * *` |
+| Crons | `*/2 * * * *` |
 | Vars | `CLIENT_ID`, `ENVIRONMENT`, `PUBLIC_HOST` |
 | Secrets (by name) | `ACCESS_AUD`, `KEK`, `KIT_OPS_TOKEN` |
 

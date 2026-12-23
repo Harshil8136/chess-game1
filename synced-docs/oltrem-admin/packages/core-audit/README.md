@@ -59,7 +59,7 @@ rows never wait. A module's own row for the request wins (`takeRecorded`). A per
 
 `createHookAudit` (`onHook`): a hook call (not a page's own `/ui/` file) is a row by `outside`, `<module>.received`, with the
 `HookCall` facts and notes. At most `HOOK_ROWS_A_MINUTE` (30) a route per isolate, `HOOK_UNKNOWN_A_MINUTE` (5)
-for an unknown address; refused ones 1,000 a day, then one an hour, no GET; the rest are counted.
+unknown; a day 2,500 in all (refused half; 1,000 a route), then one an hour; no refused GET; rest counted.
 
 ## Reading and checking
 

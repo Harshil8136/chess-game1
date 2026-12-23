@@ -80,7 +80,8 @@ audited `files.room-set` (`files.limits.manage`). Files, Storage shows core-heal
 A link hands one file to anyone holding it for 1 to 30 days, optionally for a number of downloads;
 shown once, kept only as a SHA-256. It opens at `/hooks/files/s/<token>` past the door and ends at
 its day, at its downloads (counted by one statement only while good), by hand, or when the file is
-trashed: then `410` with a plain page. Public pages are one card, light or dark, with no script.
+trashed: then `410` with a plain page. While its maker is switched off or blocked, a link, a request
+or a customer's share opens nothing (**Stopped**). Public pages are one card, light or dark, with no script.
 Downloads are audited `files.share-download`.
 
 - **Passcode** (4 to 64 characters): kept as a SHA-256 with the link's id, compared in constant

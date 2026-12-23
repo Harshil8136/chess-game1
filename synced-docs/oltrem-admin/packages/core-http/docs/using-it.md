@@ -81,7 +81,7 @@ Manage; never `MCP_NEVER_CHANGES`, `MCP_NEVER_PATHS`, `MCP_NEVER_ROUTES` or DELE
 and each guide action the key may call, as a tool. Only routes the key's role holds are offered (`roleHolds`). Errors keep `action`, `code`, `errors`, `whyNotForAi`; `once` (one key lookup); `fitted` cuts at whole records; the portal guide names actions and `/todo` sections; prompts `portal-daily-check`, `portal-catch-up`; 429 gives `Retry-After`; `asksWhen` lists `MCP_HELD_FIELDS`; `MCP_ASK_ROUTES` ask too. A `body: 'bytes'` change is listed with `file`
 (`FILE_HINT`): its `rows` or `text` go as CSV (`asFile`), its other fields as the query.
 `aiHold` (fields checked first) holds `ask` routes, `MCP_HELD_CHANGES`, `MCP_MONEY_CHANGES` and an `askFirst` key's changes for a yes (without it they only read); the yes sends it (`attach`, `HeldRun`), once with `approval`; else `ask`
-needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` counts its day; `keyRead` a `rows` key's records (`recordsIn`); `noFiles` too. Door change keys hold a 10-minute window. Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds; `delete` lists Manage sections' DELETEs held for a yes (never `MCP_NEVER_DELETES`); `run` lifts `MCP_RUN_SECTIONS`' asks; `MCP_HELD_FIELDS` body keys ask. Rows of door calls carry `tool`.
+needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` counts its day; `keyRead` a `rows` key's records (`recordsIn`); `noFiles` too. Door change keys hold a 10-minute window; an approved change runs once (`final`). Key `powers` open `MCP_POWER_SECTIONS` (and deletes); `send` lifts holds; `delete` lists Manage sections' DELETEs held for a yes (never `MCP_NEVER_DELETES`); `run` lifts `MCP_RUN_SECTIONS`' asks; `MCP_HELD_FIELDS` body keys ask. Rows of door calls carry `tool`.
 `chatgpt` adds `search`, `fetch`; `aiChanges`, `what_changed`. Calls go via `/hooks/api/` (`via: 'ai'`); `PERSONAL` masked
 (refusals too) without `personal`, `MONEY` without `money`, on direct calls too with `maskApi` (JSON only); `strike` hears a proven key's refusals. Wrong keys count on the limiter (`badkey|<ip>`); past it the address waits 60 s, no lookup. A paused key's secret: refused from memory 60 s. `signIn`: metadata, CORS. `MCP_MODERN`: 2026-07-28.
 `mcpClientOf`, `modelOf` give `keys` the app and model said; the model goes on each key row.
@@ -89,8 +89,8 @@ needs `confirmed`. A route's `mails` holds a key's `mail` limits; `keyMailed` co
 ## Startup, session and identity
 
 - **`startup`** runs once per isolate on the first request past the door, before its session hook
-  (IAM registers capabilities there); others wait on the same run; a failure answers that request
-  and the next runs it again; `/healthz` and identity-less requests never start it. A hook's
+  (IAM registers capabilities there); requests before it ends each run it; a failure answers that one
+  and the next runs it; `/healthz` and identity-less requests never start it. A hook's
   `prepare(modules)` runs at load, outside a request's CPU.
 - **`session` and `authorize`** plug in the permission model: the session hook runs after the
   identity, gets the request's `executionCtx` (so a page's inner calls share what it read), and its

@@ -5,7 +5,7 @@ defined so a bad one fails the build. So far: the id and the version, the capabi
 bit plane, the API routes with their capability and schema, the event types a module handles, its
 jobs, its flows, its health checks, the migrations it ships, the settings and errors it owns, and
 the scheduled hook, its pages, Home cards and public hooks (`pages`, `home`, `hooks`), the money it
-knows is coming (`ahead`), what it knows of a job's money and hours (`costing`), photos (`src/photos.ts`). Words
+knows is coming (`ahead`), what a bank line may pay (`bank`), what it knows of a job's money and hours (`costing`), its stops on a job's line from question to money (`story`, joined by `storyOf`), photos (`src/photos.ts`). Words
 in other languages and per-module docs are not on the manifest. `short(text, max, what)` trims a text and refuses a long one.
 
 ## Contents
