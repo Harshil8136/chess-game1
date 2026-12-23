@@ -108,6 +108,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3211 | Integrations | Bot check: Turnstile, two keys; a wrong secret is refused |
 | P3212 | /account/sign-in, bot check on | Turnstile above the button; no tick, refused |
 | P3213 | A form's Bot check field; a booking page | Turnstile shows; no tick, refused |
+| P4720 | A booking page's link: pick a time, book, then Change or cancel | The day, Add to calendar; a new time or its end, a letter each |
 | P3214 | A user with an API key, Deactivate | Says how many keys stop, links to API keys |
 
 ## Passed

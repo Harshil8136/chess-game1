@@ -63,11 +63,11 @@ Links join any two records, kept once a pair (the lower object first) and read f
 with an optional label; `Primary` is the company a contact or deal belongs to, kept equal to its
 `companyId`. A contact on a deal has a buying role (`crm.buying_roles`) as the label.
 Removing moves a record to the bin (`crm_bin`: a copy with its links and timeline lines). After
-`BIN_DAYS` (30) the daily `crm.purge` job erases it; its files are not served meanwhile. Over 500
+`BIN_DAYS` (30) the daily `crm.purge` erases it; its files are not served meanwhile. Over 500
 linked records are refused (`4308`). Put back, links return where the other end remains; a taken
-address is refused (`4305`). Removed for good, its timeline, files, followers and notes only on it
+address is refused (`4305`). Erased, its timeline, files, followers and notes only on it
 go too. The privacy answer finds the bin. Merging (`merge.ts`: contacts, companies, cases) moves
-what points at a duplicate and bins it; Put back undoes it.
+what points at a duplicate (`twins.ts` finds) and bins it; Put back undoes it.
 
 The standard details are `DETAILS` in `src/types.ts` (0119), the statuses `STATUSES`.
 Last contacted and next activity are kept from activities. A won deal makes

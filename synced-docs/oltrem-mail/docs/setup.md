@@ -139,8 +139,9 @@ the Cloudflare view rests: its jobs and checks skip those domains and delete not
 An **alias** forwards one address, or every address without its own (the catch-all,
 `*@example.com`), to one to ten people and keeps nothing; a **mailbox** of [the inbox](inbox.md)
 keeps mail. To one person it is Cloudflare's own forward rule; to several, a rule to the Worker,
-which forwards to each confirmed person (a rule forwards to one address). Each person must be
-verified in Email Routing: Cloudflare emails each a link, eight a press and the rest by the
+which forwards to each confirmed person; if all their servers
+ask to wait (a 4xx), the sender's tries again. Each must be verified in Email Routing by a link
+Cloudflare emails, eight a press and the rest by the
 five-minute job, and the alias starts once one is pressed.
 
 A domain is looked up in the account's zone (never cached DNS): with no MX, Routing is turned on;

@@ -40,19 +40,20 @@ A public resource's link needs no sign-in: plain HTML, no script or cookie, neve
 
 | Hook | What it does |
 |---|---|
-| `GET /:key` | Open days as tiles (14 days on), one day's times (`?day=`) in the company's colours; `?at=` a time's form, `?from=` later |
-| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`) |
-| `GET`, `POST /cancel/:id/:token` | Asks, then cancels once before it begins; token kept as SHA-256, compared in constant time; any wrong link 404 (`3107`) |
+| `GET /:key` | A week from the first day with a time left: each day open (how many), full or closed; `?day=` its times, `?at=` a time's form |
+| `POST /:key` | Books `at`, `name`, `email`, `note`; honeypot `_hp`; a bot check's pass when connected (`403`); 5 a sender per 10 minutes, 50 a day, 8 KB (`3106`); re-checked, written by the overlap guard as the host (`3105`); leads to the booking's own link |
+| `GET /cancel/:id/:token` | The booking's own link: `?done=` after booking or moving, `?file=ics`, `?pick=1` the page again to move it, else change or cancel; token kept as SHA-256; wrong or begun 404 (`3107`) |
+| `POST /cancel/:id/:token` | With `at` moves it under the same guard, 5 times at most; without, cancels once |
 
 A page not ready is a 404 (`3104`): off, unknown key, removed, no hours or title, no active host.
-`openTimes` cuts each weekday's window into times, minus notice, past and overlaps.
+`openTimes` cuts each weekday's window into times, minus notice, past, overlaps.
 
 Settings sit on the resource (`0176`): key, on, title (80), about (500), `slot_minutes` (15 to 120),
 `public_hours` JSON `{"tue":{"from":"09:00","to":"17:00"}}`, `notice_hours` (24), `days_ahead`
 (30, 90 at most), `host_id` (`booked_by`, told). Guest bookings keep `guest_*`, `cancel_hash`.
 
-After a booking (out of the wait, failures reported): `send` mails the guest (cancel link) when
-`canSend` says an email can go; else the page itself gives the link to keep. `tell` notifies the host, by their own choices;
+After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, cancelled) when
+`canSend` allows; else the page gives the link to keep. `tell` notifies the host, by their own choices;
 `onBooked` calls CRM `fromBooking` (contact source `booking`, a note, a task "Prepare for <name>:
 <title>" at the start; none when CRM or `crm.form_answers` is off). `busyTimes` hides the host's
 Google busy times; a staff cancel mails the guest, or says to tell them. A page never saved

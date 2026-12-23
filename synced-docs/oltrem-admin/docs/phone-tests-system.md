@@ -52,4 +52,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4641 | Change the same person to Full control, run as an account without sudo; they open the Terminal | `whoami` says that account; a notice comes |
 | P4642 | Servers, a server, Databases, New database: a name, Create | Its login once, with Copy; the list has it |
 | P4643 | Press that database, Back up now; New password; then Back up every night | "Backed up" with the time; a new login once; the switch is on |
+| P4690 | Databases: Copy backups to the portal, then Back up all now; Download a copy | "Copies in the portal" lists each database within a minute; the file opens with `pg_restore -l` |
 | P4645 | Servers, a server, Settings, AI apps: let a key in, Look and act; ask that app to restart a container | Approvals names the container and the server; your yes runs it once |
+| P4695 | Status, Usage, Storage | A meter each for Main, Email and AI database, all of 500 MB |

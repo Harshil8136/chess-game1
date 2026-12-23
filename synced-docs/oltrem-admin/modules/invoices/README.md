@@ -60,7 +60,7 @@ with a payment is never voided.
 | `invoices.issuer` | empty | Extra lines under the business name, a fallback; 500 characters |
 
 **Reminders** (`src/reminders.ts`). By hand: **Remind** shows the words first, then emails
-them with how to pay and a link. By job, while on: 3 days before the due date and the day after, and
+them with how to pay and a link (each email also carries a `letter`, as a quote's). By job, while on: 3 days before the due date and the day after, and
 with `_later` 7, 14 and 30 days late; 10 a run, hourly while more wait, up to 3 days behind. Never
 within 3 days of the last (`reminded_at`, `0229`), nor right after sending.
 
@@ -98,7 +98,7 @@ Audit: `invoices.repeat`, `invoices.unrepeat`, `invoices.repeated`.
 | `/invoices` | Owed to you, Late, Paid this month (part payments too), each a filter, beside the money by week; chips for the states that hold any; a search and a Filter, kept by a saved view; **New invoice**; rows by next step, accepted quotes among them, each opening beside the list. `?email=`: one customer's |
 | `/invoices/statement?email=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
 | `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). The last two take any days; each has a CSV. **For the accountant**: a period's CSVs, these and those of bills and expenses, as one ZIP the browser makes (`/ui/books.js`) |
-| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote, `&part=<n>` bills one payment part; `?email=` the customer |
+| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `?email=` the customer |
 | `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More; the paper; beside it **From quote to paid** (`jobOf`), What happened |
 
 The account page lists "Your invoices", how to pay while owed; the title opens the printable page, **Download PDF** the file.
@@ -155,7 +155,7 @@ kept and shown to refund. A voided invoice is refused, audited and reported.
 | `GET`, `POST`, `DELETE /payments` | `invoices.make`, an Owner | Card payments: their state and steps, never the key; connect with `key`; disconnect, answering whether Stripe removed the webhook |
 | `POST /hooks/invoices/stripe/:id/:token` | the token and Stripe's signature | A card payment or refund, above |
 
-Module parts: search (title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you
+Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; sums by email only), Needs you
 (overdue, at places the person makes invoices), Reports under Money, and the privacy answer (each
 invoice to a person). `store.csv(env, session)` gives the viewable invoices, newest 500, for
 the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).

@@ -92,9 +92,11 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `POST /quotes/:id/revise`, `/unrevise` | `quotes.make` at its place | Opens a sent or declined quote as a draft of its next version, or drops that draft. Until it is sent the customer's link gives the version before, kept whole in `revised` (`0236`) |
 | `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (to accept, 100), `po` (60), `picked` (indexes of the optional lines taken; the rest are left out) |
 
-Module parts: search, related (by email, `deal=`, `company=` or `contact=`), Needs you (accepted in the last week), Reports under Money (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
+Module parts: search, related (by email, `deal=`, `company=` or `contact=`), Needs you (accepted in the last week, an emailed yes), Reports under Money (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
 
-Follow-ups (off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (`0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`; the editor's row and company tick need `quotes.make`. Job `quotes.follow-ups` emails a sent, valid quote's customer once per rule day, 100 a run.
+Letters (`src/emails.ts`): beside `text`, a customer's message carries `letter` (core-module `letter.ts`), which the email module draws. **Accept this quote** opens a reply already written; Mail's `replied` hook hands the reply to `mailReplied` (`src/heard.ts`), which keeps a proven yes to the version that is out in `heard` (`0303`). The quote then shows it with **Mark it accepted**; nothing changes before that press.
+
+Follow-ups (off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (`0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`; the editor's row and company tick need `quotes.make`. Job `quotes.follow-ups` emails a sent, valid quote's customer once per rule day, 100 a run, until they say yes.
 
 Costs: a line may carry `cost` (smallest units, in the lines JSON). Quotes only: invoices drop it (`checkedDocument` `withCost`). Without `quotes.costs.edit` at the place, every answer drops it, a body that sets one is refused `403`, and a save keeps each stored line's cost by the same text and `productId` (`carryCosts`); a renamed line loses it. The paper, PDF, emails, door, export and traveler never print it. With it, the editor shows a Cost box and a Margin. `QuotePlace` and `QuoteView` carry `canCost`.
 

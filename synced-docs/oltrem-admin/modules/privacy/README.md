@@ -48,9 +48,8 @@ Limits are `LIMITS` in `src/privacy.ts`.
 6. **Close it**: `STATUSES` answered or refused, with what they were told (`answer` 2,000). A closed
    request stays as it was (`KIT-E-2802`); a new ask is a new request.
 
-Parts that declare `personal`: users, forms, records, connect, customers, quotes,
-invoices, expenses, timeoff, timeclock, shifts, assets, Oltrem Mail's email and campaigns, and the
-audit log. Each package's README says what it answers.
+Which parts declare `personal`, and why the others need not, is held by
+`templates/client/test/personal.test.ts`; Oltrem Mail's do too. Each package's README says what it answers.
 
 ## Pages and routes
 

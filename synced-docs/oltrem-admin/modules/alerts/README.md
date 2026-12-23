@@ -53,7 +53,7 @@ hands it to `reportError` under `waitUntil`.
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
 one message, by the day once 8 AM (`alerts.time_zone`) has passed since the first opened; it sleeps otherwise (`'idle'`, 6 h),
-woken in the write that leaves one waiting (`wakeJobsStatement`). It deletes resolved alerts after 90 days
+woken with the new row and in the write that leaves one waiting. It deletes resolved alerts after 90 days
 (`KEEP_RESOLVED_MS`). Waiting and resolved alerts are read through partial indexes.
 
 ## The Alerts page

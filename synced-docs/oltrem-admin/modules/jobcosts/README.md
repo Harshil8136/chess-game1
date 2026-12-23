@@ -11,5 +11,6 @@ hour of a person costs is pay data with its own, `jobcosts.rates`.
 | By itself | A project's invoices by its deal, a field job's invoice, hours clocked or on site |
 | By hand | A bill or expense, whole or split, never above its amount; another cost; hours |
 | Hour costs | The first counts for all hours, a change from its month on |
+| Privacy request | What an hour of the person costs, and hours typed for them |
 
 Routes are under `/api/jobcosts`, their shapes in `src/types.ts`; the sums are in `src/sums.ts`.

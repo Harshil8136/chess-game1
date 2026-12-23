@@ -58,7 +58,7 @@ Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company
 `error` (`src/expr.ts`, no eval). `record` is what the event is about: the `facts` its module gives,
 read anew by each step that names it. Publishing asks for its own read permission,
 and so do an event's details past its name and place, or a webhook step (`audit.read` where no part covers
-the event).
+the event). `*`, and a recorded action no part covers and no list offers, ask it always.
 
 A draft is saved whole (64 KB, `ifMatch`). Publishing, making one or switching it on checks it (`lint`,
 and that the person holds each action's `capability`) and writes a version that never changes; Restore
@@ -91,15 +91,15 @@ draws each from its `look`, fills in `start` and `from`, and offers what it `giv
 `automations.run`, every 5 minutes while one is on, reads `readPerTick` (100) audit
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
 match, `runsPerTick` (20) a tick, the last hour's runs counted once per automation (one that does not fit waits), then the due schedules (next
-time written first). With none on it moves to the log's end and sleeps (`'idle'`, 1 h); switching
-one on wakes it. With schedules only, it sleeps to the next (1 h at most). Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing (`src/caps.ts`). Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
+time written first). With none on it moves to the log's end and sleeps (`'idle'`, 6 h); switching
+one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing (`src/caps.ts`). Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
 
 ## Pages and routes
 
 | Path | Shows |
 |---|---|
 | `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones; up to six, more to switch on |
-| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press. Someone who may only look sees who to ask |
+| `/automations/new` | Ready-made ones by kind of work (`src/templates.ts`), each with how often it would have run in 30 days; **Switch it on** makes, publishes and starts it in one press; one that writes to you asks the address there. Someone who may only look sees who to ask |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off, each with its next step |
 | `/automations/:id` | The builder, what is missing, who may change it, 50 runs; the webhook URL for a manager |
 

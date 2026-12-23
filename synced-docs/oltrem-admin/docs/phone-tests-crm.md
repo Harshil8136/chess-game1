@@ -15,20 +15,14 @@ sources: [the CRM records of 4 and 5 December; modules/crm/README.md; modules/qu
 
 Older rows (to 22 December): [archive](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md).
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-bookings-day-board.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P3731 | A contact: Other email, type one; search for it | That contact; mail from it is there |
-| P3732 | A note, on a contact and on a case: Mention, pick one | Their name in it; they hear |
-| P3733 | A project made from a deal | The deal's quotes and invoices; Add makes one for it |
-
 From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-22-expenses-answer-pay-claim.md):
 
 | # | Open | You should see |
 |---|---|---|
 | P3735 | Accept a quote, open its deal | Mark the deal won; Undo |
-| P3840 | A deal; a client with one job, then several; Clients | One line, Asked to Paid: who is waited for, the next press; a stop opens under it; every job on Clients |
+| P3840 | A deal; a client with one job, several; Clients | One line, Asked to Paid: who is waited for, next press; a stop opens; paid early stays Paid |
+| P3841 | A deal, Company; Link a record; a new case; Log a call | Newest records first; letters narrow them |
+| P3842 | Paste "Ana Lee, buyer at Elm Dental, wants desks" as a new contact | Job, company; rest a note |
 | P3711, P3753 | A project: press a task's circle, date or person; add "Fit the counters Friday"; Mark done; Finish them | Saved; due Friday; done, Undo |
 | P3754 | Plan a call for tomorrow, open Home | In This week; in your calendar app, no client name |
 | P3756 | A contact who prefers WhatsApp; More, Save to my phone; Do not contact | WhatsApp opens; the phone adds them; a band, no button to reach them |
@@ -42,3 +36,4 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3739 | Import a CSV with owner, notes, birthday and a field of yours | Each column matched, the note kept; dates that read two ways are asked; Undo |
 | P3740 | Open an old link to a contact that was merged | The one that was kept |
 | P4632 | Contacts, press a person, then another row | A panel over the list: tick the next step, Undo; the second person takes its place |
+| P4690 | Contacts, the settings icon, Possible duplicates; Compare, Merge them | Back on the list, one fewer, with Undo |

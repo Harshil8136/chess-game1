@@ -61,6 +61,9 @@ save build minutes:
    to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
    `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`); with Mail ticked,
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
+   It draws Cloudflare's sign-in page as the portal's own (name, colours, logo; `sign_in_look`),
+   left alone when somebody designed it or the account signs people in to other apps; a failure is only a note.
+   Only on the test portals until proved there; were any other sign-in setting to move, all is put back.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.

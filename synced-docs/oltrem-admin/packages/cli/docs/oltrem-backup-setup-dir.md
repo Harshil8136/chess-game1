@@ -19,7 +19,7 @@ Once, after the first deploy made the database and bucket. Each step looks first
 |---|---|
 | Account | `CLOUDFLARE_ACCOUNT_ID`, or the one account `wrangler whoami --json` reaches |
 | Database id | `wrangler d1 info <database_name> --json` |
-| Settings | `backup.account_id` and `backup.database_id`, each only while empty, as `writeSettings` writes (below); another value is left and reported |
+| Settings | `backup.account_id` and `backup.database_id`, each only while empty, as `writeSettings` writes (below); another value is left and reported. AI's and email's ids too; a release fills one added later (`fillBackupIds`) |
 | Cache | after a write, `cfg:snapshot` is deleted from KV, so the Worker rereads within a minute |
 | Lock | rule `oltrem-backups-lock` on `backups/`: no delete or overwrite for 35 days (`LOCK_DAYS`) |
 | Expiry | rule `oltrem-backups-expire` on `backups/`: deleted after 90 days (`EXPIRE_DAYS`) |

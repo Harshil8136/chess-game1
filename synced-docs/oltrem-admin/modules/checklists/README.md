@@ -13,8 +13,9 @@ capabilities on bit plane 49, read at the list's place: `checklists.read`, `.fil
 | Today | What is out of range until somebody says what was done, a mark a step, and 14 days of every list |
 | Day | Kept from its first answer, with the steps as they were that day; a change of steps shows from the next day |
 | Open | Today, and yesterday until noon; then it is missed, and only read (`KIT-E-5301`) |
-| Told | One email a day for a late list (job `checklists.late`), and one when a number is out of range |
+| Told | One email a day for a late list (job `checklists.late`, asleep until the next hour), and one when a number is out of range |
 | Record | A month of one list, a chart a number, and a month of all as CSV; a list taken away keeps its record |
+| Privacy request | What the person answered, with notes and whether there is a photo |
 
 An answer keeps who gave it until another replaces it, which the audit log says. Every name, step and ready answer is the client's own: no code knows a list by its name.
 `/ui/ck-fill.js` sends the answers one after another and keeps them while the portal cannot be reached,

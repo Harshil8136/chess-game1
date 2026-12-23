@@ -39,15 +39,15 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `/uploads/start`, `/part` (PUT), `/finish`, `/abort`; `POST /trash/empty` | `files.write`; `files.purge` | Upload in parts (`repeats`, starter only); empty a trash now |
 | `GET /storage/check`, `POST /storage/orphans/delete` | Owner | Bucket against rows |
 | `POST /folders`, `POST /uploads` (`path` makes folders), `PATCH /items/:id`, `POST /items/:id/trash`, `/restore` | `files.write` | Folder, upload (answers a row: id, name, size, held, type, at, by), rename or move, trash, restore (`root`: its folder is gone) |
-| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`); `email`: a customer share (≤ 365, `tell`); `request`: a file request; end one |
+| `POST /items/:id/shares`, `DELETE /shares/:id` | `files.share` | A link (`days` ≤ 30, `maxDownloads`, `passcode`, `to`, `note`); `email`: a customer share (≤ 365, `tell`); `request`: a file request; end one |
 | `DELETE /items/:id`, `POST /bulk/purge` (100) | `files.purge` | Delete from the trash for good; many at once |
 
-Hooks: `/hooks/files/s/:token` opens a link and takes its passcode; `/hooks/files/r/:token` takes a file request's files.
+Hooks: `GET /hooks/files/s/:token` is a link's page, `POST` sends the file (`passcode`, `look=1`); `/hooks/files/r/:token` takes a file request's files.
 
 **Audit.** Every change, with names and sizes, never content: `files.folder-create`, `-upload`,
 `-copy`, `-update`, `-access-grant`, `-access-remove`, `-restrict`, `-trash`, `-restore`,
 `-purge`, `-share`, `-share-revoke`, `-release`, `-version`, `-version-restore`; the system's
-`files.share-download`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
+`files.share-download`, `-share-look`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
 Staff downloads and previews too, except picture previews and later video parts.
 
 No Home card. The check `files.storage` warns
@@ -77,6 +77,7 @@ access is on and held. The answer is a card with its cost; nothing is saved.
 | `0185_files_room.sql` | `files_room` (room counter), `thumb` |
 | `0194_files_uploads.sql` | `files_uploads` |
 | `0206_files_recent.sql` | indexes for Recent and a place's folders |
+| `0299_files_share_note.sql` | `files_shares.note` |
 
 ## Settings
 

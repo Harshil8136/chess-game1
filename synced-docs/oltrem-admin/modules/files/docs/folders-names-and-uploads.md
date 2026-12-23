@@ -78,17 +78,20 @@ audited `files.room-set` (`files.limits.manage`). Files, Storage shows core-heal
 ## Links that end
 
 A link hands one file to anyone holding it for 1 to 30 days, optionally for a number of downloads;
-shown once, kept only as a SHA-256. It opens at `/hooks/files/s/<token>` past the door and ends at
-its day, at its downloads (counted by one statement only while good), by hand, or when the file is
-trashed: then `410` with a plain page. While its maker is switched off or blocked, a link, a request
-or a customer's share opens nothing (**Stopped**). Public pages are one card, light or dark, with no script.
-Downloads are audited `files.share-download`.
+shown once, kept only as a SHA-256. Opening `/hooks/files/s/<token>` shows a page (who shared it,
+their `note`, the file, until when) and counts nothing, so a mail scanner uses nothing up; its
+**Download** button posts, sends the file and counts one (audited `files.share-download`). **Look at
+it first** opens a PDF or picture in place, uncounted, on a link with no limit and no passcode
+(`files.share-look`). It ends at its day, at its downloads, by hand, or when the file is trashed or
+held: `410`, a page saying why, with an email to its maker ready to send, never the file's name. An
+unknown token is `404`. While its maker is switched off or blocked, a link, a request or a
+customer's share opens nothing (**Stopped**).
 
 - **Passcode** (4 to 64 characters): kept as a SHA-256 with the link's id, compared in constant
-  time, on a never-cached, never-indexed page. A wrong one shows the page again (`403`); the 10th
+  time, on a never-cached, never-indexed page that does not name the file. A wrong one shows the page again (`403`); the 10th
   over the link's life locks it (`410`, audited `files.share-locked`). Guesses at once do no better
   than ten in turn.
-- **Emailed** (`to`) as it is made, from the company's sending address: the name and link, saying
+- **Emailed** (`to`) as it is made, from the company's sending address: who, the name, the note and link, saying
   a passcode is needed but never what. `sent` says whether it went; the address is in the audit
   row.
 

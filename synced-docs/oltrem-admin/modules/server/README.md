@@ -74,6 +74,14 @@ made on the server, reaches only the window that asked, and is in no row, log or
 (`db.backup`, `db.nightly`) stay on the server in `/var/backups/oltrem`, one a day for seven days.
 `stack.install` takes only the names in `STACK`, from the system's packages.
 
+Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until a person with full access
+switches it on, sends each database's newest backup to `POST /hooks/server/copy` in 64 MiB parts, each call
+signed with the server's key and each part checked by its sha256; one cut off goes on where it was. They lie
+in the portal's own bucket at `server/copies/`, not encrypted by a key of the portal's; the limits are
+`LIMITS.copies`, and the last copy of a day stays by the portal's own clock. The switch is kept in
+`server_hosts.copies` too: the hook takes nothing from a server the portal was not asked to copy. Only full access downloads or deletes one, never an AI app. Switching the power tools off at
+the server stops them; a removed server's copies go after 30 days.
+
 Place (agent 2.5): the cloud, region, zone and machine type, read from the machine's own files and its
 cloud's metadata address; with none, whose network the link comes from (`src/place.ts`).
 

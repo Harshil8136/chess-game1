@@ -10,3 +10,5 @@ the reference page render from the same definition.
 |---|---|
 | [four-layers](docs/four-layers.md) | The four layers; the read path; using it; the settings routes; the company's clock |
 | [parts-switches](docs/parts-switches.md) | The parts switches and extras; storage; tests |
+
+Search: `oltrem_find` (0300), read by core-module `findIn`.

@@ -97,7 +97,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   answers it beside today's, so the key's page says Up to date or Old list.
   Unknown, revoked or ended: 401; a call it may not make: 403 naming the permission its role
   lacks. Its page warns where levels or Send pass its role.
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first; the
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown, or renews the app's last used one (`renew`): its settings stay, extra rights only when ticked, its old connection ends when the code is traded (at once when it was paused). Another account, ticked, adds `<App> 2` (`keyNameOf`); the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses); Le Chat, Grok and Perplexity by their one
@@ -111,7 +111,8 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
 - **Guards** (`0120`, `guard` JSON): `askFirst` refuses any change but an approved
   run; `noFiles` (core-http refuses a non-JSON answer); `rowsDay` (`KEY_ROWS_DAY`, counted by
   `keys.counted` after each answer, refused once reached; a sign-in takes `KEY_SIGN_IN_ROWS`);
-  `daily`; `aiMoney` (money shown to AI apps), `hideApi` (direct calls hidden too). A key
+  `daily`; `aiMoney` (money shown to AI apps, else hidden by field and in sentences),
+  `hideApi` (direct calls hidden too). A key
   tightens guards, never loosens them; gives at least its own `STRICT`. An AI app's change to `MCP_MONEY_CHANGES` needs a yes.
   Powers `delete` and `run` add no permission: the AI door reads them. `keys.care` (`iam.tidy`)
   pauses sign-ins idle `KEY_SIGN_IN_IDLE_DAYS` (`iam.key-idle-paused`), warns 14 days before an

@@ -77,7 +77,7 @@ a note (`COLD_START_NOTE`).
 
 | Part | What it does |
 |---|---|
-| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1 (the fullest database); the rest in one GraphQL call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: Account Analytics Read |
+| `health.measure` | `MEASURE_EVERY` (15m), sleeping `MEASURE_IDLE` (1h) while no pausing budget is past `BUSY_SHARE` (25%). The size from D1 (the fullest database, each kept for the Usage tab); the rest in one GraphQL call with `KIT_OPS_TOKEN` (`ANALYTICS_TIMEOUT_MS`, 10 s). One batch writes a row per budget; one it cannot measure keeps its last figure and the reason, never the token. A 401 or codes 6003, 6111, 9106, 9109, 10000, 10001 name the fix: Account Analytics Read |
 | `health.budgets` (lane `budget`) | Fails at 90%, warns from the warning line or a missing or stale figure; a figure counts only on its UTC day. Within `NEW_PERIOD_GRACE_MS` (75 minutes) of midnight a budget measured late the day before is only noted |
 | `health.archive` | With `archive.bucket`: from `ARCHIVE_AT` (70%) of the size limit of the database a table is in (`archive.db`), moves at most `ARCHIVE_ROWS` (500) of the oldest declared rows past their `keepDays` into `archive/<table>/<group>/<first key>.json`, file first, read back and compared, then deletes those keys. Waits while today's writes are past half; hourly while rows move, else daily |
 | `pause` | For the scheduler, as above |

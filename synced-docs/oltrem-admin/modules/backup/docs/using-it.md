@@ -99,8 +99,8 @@ with the Vendor's key. Files are not copied there.
 
 `backup.nightly` starts off on a new portal, with the drill reminder (`backup.drill`). While off,
 the schedule starts nothing, `backup.first` waits and `backup.fresh` is not run; a copy by hand,
-the drill and restores work, and `nightly(env)` tells Home. Switched on, `backup.first` (every 15
-minutes, idle six hours) starts the first copy once settings and keys exist, as the instance
+the drill and restores work, and `nightly(env)` tells Home. Switched on, `backup.first` (hourly,
+idle six hours) starts the first copy once settings and keys exist, as the instance
 `FIRST_COPY` (`backup-first-copy`), so it never starts twice; any other refused start fails the run. Get started shows "Make the first
 backup copy" (with Make it now) or, while off with no copy, "Switch on backups"; the drill step
 appears once a copy exists.

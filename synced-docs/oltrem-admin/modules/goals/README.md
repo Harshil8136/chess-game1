@@ -26,7 +26,7 @@ shown only to who may set goals and see the report it is in.
 | Part | What it is |
 |---|---|
 | Figures | `goals_figures` holds the latest value of every figure a module reports |
-| Refresh | `POST /api/goals/refresh` reads every report; the job `goals.refresh` (every 6 hours) only the modules live goals use, and every report once a day. Both save the figures and today's point for each live goal, and drop points past 400 days |
+| Refresh | `POST /api/goals/refresh` reads every report; the job `goals.refresh` (every 6 hours, daily with no goal) only the modules live goals use, and every report once someone who sets goals opened the page a day after the last time (`oltrem_meta` `goals.full`). Both save the figures and today's point for each live goal, and drop points past 400 days |
 | Pace | `value / day of month * days in month` for money, counts and bytes; a share or days as it is |
 | State | Behind: pace under 90% of a target to reach, or over 110% of one to stay under (`good = 'down'`). Ahead: at or past it. Otherwise on track |
 | Needs you | For who manages goals: each goal behind after day 10 of the month |
