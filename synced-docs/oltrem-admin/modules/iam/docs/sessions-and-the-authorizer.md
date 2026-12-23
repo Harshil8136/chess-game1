@@ -67,8 +67,9 @@ with nothing. Either flag calls `signedIn` with a `SignInEvent` (with `timeZoneO
 hour, and keeps two days; `seenSpans` reads them for Signed in.
 
 **A sign-in used elsewhere.** Each request of a known sign-in is compared with where it was made
-(`movedTo`; an inner call is placed by the browser's request, `edge`): another country, or another browser by name (`deviceName`), is kept in `moved` (at
-most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved`, and passed to `signInMoved`. `createIam` always
+(`movedTo`; an inner call is placed by the browser's request, `edge`): another country or browser (`deviceName`) is kept in `moved` (at
+most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved` and passed to `signInMoved`, but not a phone's
+"Desktop site" (`desktopSite`: same version, country, network). `createIam` always
 emails the person (`signInMovedAlert`), and the client template raises an alert
 (`report.sign-in-moved.<person>.<device>.<country>`, `signInMovedReport`): critical for another
 browser, a warning for another country alone; it says so when no email could go.

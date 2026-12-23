@@ -20,10 +20,10 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie; the frame sets
   `data-theme`); it returns to `back` when it is a portal path, else Home, and refuses a
   cross-site form; with the script the colours spread from the button as a circle (450 ms).
-- **On a phone**, a top bar (`PhoneBar`, `ui-phone-bar`): Menu (the sidebar as a floating drawer, a
-  `dialog` opened by `commandfor`; a tap outside closes it), the mark and name to Home, Search,
-  and the bell. A set that hides its tabs row (Email) also gets a gear to its Settings tab.
-  Nothing sits along the bottom. A head marked `data-bar` drops only its icon and line.
+- **On a phone**, (`phone-nav.tsx`) a top bar: Back inside a section, the page's name, Ask AI,
+  the bell, the account. Along the foot `ui-gb`: Home, Tasks (else the first page), Add (six of
+  the nav's `actions`), Search, Menu (every page, two to a row). It leaves on the way down and
+  while typing; `--foot` is its height for what floats. `data-bar` heads drop icon and line.
 - **One sidebar, everywhere.** No second pane, no phone section menu. A page's own menu (Email's
   folders, `MailShell`) is drawn in the page: `Frame` renders the body inside core-ui's `SideMenu`
   context, where `MailShell` leaves its folders (`SideMenuData`), then the head, then `PageMenu`
@@ -45,7 +45,7 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 |---|---|
 | How a trip ended | A page shows `?trip=` once: on a load or a swap the script drops it from the address (`replaceState`), so a reload or Back never repeats an old notice. |
 | A refused form | Keeps the address it was sent from. On a refusal (`data-refused`) the script refills the form by field name (hidden, file and password fields as drawn), reopens its dialog and shows the reason at its top. |
-| Motion | One 150 ms fade of the content where view transitions exist and motion is on; the head and tabs stay still. Sidebar groups glide; drawers slide. The marked tab, segment or section carries `.ui-mark`, which glides; a filter on the same page moves the mark alone (`data-vt="mark"`). Figures count up and meters fill. None under reduced motion. |
+| Motion | The moves (`/ui/moves.js`, `ui-mv`), 280 to 400 ms, bars and head still: a row or its panel (`ui-peek`) grows into its record and closes back; a tab passes its way; other pages rise 10 px; a row a form took off folds, Undo opens it. The marked tab, segment or section carries `.ui-mark`, which glides. Figures count up and meters fill. None under reduced motion. |
 | Focus and scroll | Focus moves to the new heading or to a form's errors. A change back to the same page keeps its scroll and brings its outcome into view. A link to `#section` is the browser's own. |
 | Fetch ahead | The page under the pointer is fetched a moment ahead. A `data-preload` part (Email's folders) has its links fetched when idle, 16 at most; `data-preload-skip` opts out; nothing while hidden or on data saver. |
 | Pages kept in memory | Each opened page is kept in the tab's memory for 15 minutes, 40 at most, never on disk. A kept page shows at once; older than a minute it is fetched again with every check and swapped in unless the person has tapped, typed or opened a dialog. Any change sent (a POST, a module's own `fetch` other than `/do/side` and `/do/theme`) or a failure forgets them all. |

@@ -63,4 +63,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P3328 | The bell: the tick; the cross | Answered on the row, Undo at the foot; asks why |
 | P3329 | An invoice owed: Record payment | The amount big; + Note opens a box |
 | P3330 | Clients, Contacts: press a name, then another | The panel rises, no dimming; it changes in place; its grip makes it tall |
+| P3331 | The bar along the foot: Home, Tasks, +, Search, Menu | It leaves as you read down, is back on the way up; + offers six things |
+| P3332 | Menu, press a page; a computer: press a group, then a star | Every page, two to a row; one group open; the page joins Your pages, with Undo |
+| P3333 | Open a client from its panel, go back; tick a task, Undo | The panel grows into the page, closes into its row; the task folds away, opens again |
 | P3244 | Sign-in ended, save a form | "Your sign-in ended", a new-tab link, words kept |

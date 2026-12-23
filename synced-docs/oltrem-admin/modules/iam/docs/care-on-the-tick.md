@@ -93,15 +93,16 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   last `KEY_PROOF_HOURS` of refusals by code, place and call. Past `KEY_CALLS_A_DAY` calls a UTC
   day (per isolate, a door call once (`relayed`), saved to `guard.calls` every 50) a key pauses, `iam.key-day-paused`.
   `seen` (`0112`) learns its AI app (another pauses it, `iam.key-app-paused`), model and the
-  AI door's tools it calls (`KEY_TOOLS`, written only when one is new); its page shows them.
-  Unknown, revoked or ended: 401; a key that may not make the call: 403 saying why, naming the
-  permission its role lacks (a fresh-sign-in one: never with the window on). Its page warns where levels or Send pass its role.
+  AI door's tools it calls (`KEY_TOOLS`), and `seen.list`, the tool list it last loaded (`key-tools.ts`): `GET /keys/:id/tools`
+  answers it beside today's, so the key's page says Up to date or Old list.
+  Unknown, revoked or ended: 401; a call it may not make: 403 naming the permission its role
+  lacks. Its page warns where levels or Send pass its role.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown; a second sign-in from the same app (another account) adds `<App> 2` (`keyNameOf`, renamed on Allow), never revoking the first; the
   app holds `oat_` (an hour) and `ort_` (once), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
-  app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses; a refused one is in the audit row as `address`); Le Chat, Grok and Perplexity by their one
-  address each, its id also taken from a Basic header. The keys page's Connect an AI app
-  lists the apps in a panel, each with its steps (screens `AiConnect`, `?open=ai-connect` on the keys list): copy, the app's button copies and opens it (`a[data-copy]`), paste, Allow. Allow is a plain post (`data-reload`) whose answer goes to the app.
+  app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses); Le Chat, Grok and Perplexity by their one
+  address each, its id also taken from a Basic header. Connect an AI app on the
+  keys page (screens `AiConnect`, `?open=ai-connect`) gives each app's steps. Allow is a plain post (`data-reload`).
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
   ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day

@@ -3,7 +3,7 @@ title: "Phone tests owed: the Apps page"
 status: living
 owner: vendor
 last_verified: 2026-12-21
-sources: [oltrem-docs records/2026-12-02-ai-apps-sign-in.md; oltrem-docs records/2026-11-22-apps-page-and-one-click-connect.md; oltrem-docs records/2026-11-26-analytics-sign-in.md; oltrem-docs records/2026-11-26-relay-linked-by-fleet.md; oltrem-docs records/2026-11-23-apps-logs-connected-look.md; oltrem-docs records/2026-11-24-everyones-links.md; modules/connect/README.md; modules/developer/README.md]
+sources: [oltrem-docs records/2026-12-02-ai-apps-sign-in.md; modules/connect/README.md; modules/developer/README.md]
 ---
 
 # Phone tests owed: the Apps page
@@ -43,4 +43,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4441 | New automation, Make the invoice when a quote is accepted, Switch it on; accept a quote | A draft invoice and a task that links to it |
 | P4442 | New automation, Order a low item once it has a yes; let an item run low | A request in Approvals; after the yes, the order in Receiving |
 | P4460 | Two automations, each moving a deal when it moves; move one deal | Two runs each, then "Not run: automations keep setting each other off" |
+| P4680 | API keys, the Claude key | Tools in Claude: counts by kind, Old list or Up to date, See all |
+| P4681 | Old list: disconnect Oltrem in Claude, connect again, open its settings there | Short names such as Find deals; the card says Up to date |
 | P4470 | As someone who edits automations but does not switch them on, build one with Ask AI and ask for a yes | In Approvals, its steps in words; after the yes it is on |

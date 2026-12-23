@@ -27,7 +27,8 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P3735 | Accept a quote, then open its deal | Mark it won; Undo; Start the project |
+| P3735 | Accept a quote, open its deal | Mark the deal won; Undo |
+| P3840 | A deal; a client with one job, then several; Clients | One line, Asked to Paid: who is waited for, the next press; a stop opens under it; every job on Clients |
 | P3711, P3753 | A project: press a task's circle, date or person; add "Fit the counters Friday"; Mark done; Finish them | Saved; due Friday; done, Undo |
 | P3754 | Plan a call for tomorrow, open Home | In This week; in your calendar app, no client name |
 | P3756 | A contact who prefers WhatsApp; More, Save to my phone; Do not contact | WhatsApp opens; the phone adds them; a band, no button to reach them |

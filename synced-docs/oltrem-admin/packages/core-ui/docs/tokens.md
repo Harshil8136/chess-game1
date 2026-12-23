@@ -25,7 +25,7 @@ are reset (`bg-blue-500` does not exist; tested).
 | Shadows, motion | `sm`, `md`; `fast` 120 ms, `base` 200 ms, one `ease-out` |
 | Group colours | `--ui-hue-blue`, `green`, `amber`, `rose`, `cyan`, `violet`, `teal`, `slate`, 3:1 in every mode; `data-hue` sets an element's `--hue` |
 | Surfaces | `ui-canvas` (the page), `ui-glass` (a bar), `ui-page` (the content a page change moves, a size container for `@xl:`; full width, gutter 16, 24 (1024 px), 32 px (1536 px); `data-kind` form 64 rem, door 40 rem), `ui-head` (`-row`, `-text`, `-tools`, `-tile`, `-set`), `ui-crumbs`. Below 1024 px a `data-bar` head drops its tile and line under `ui-phone-bar` |
-| The frame | `ui-frame` (`data-side` open or closed), `ui-side` (`-head`, `-search`, `-nav`, `-group`, `-row`, `-foot`, `-me`, `-menu`, `-tip`), `ui-side-drawer`, `ui-wait`, `ui-orb`; 18 px icons, a 64 px rail when closed |
+| The frame | `ui-frame` (`data-side` open or closed), `ui-side` (`-head`, `-search`, `-nav`, `-group`, `-row`, `-foot`, `-me`, `-menu`, `-tip`), `ui-wait`, `ui-orb`; 18 px icons, a 64 px rail when closed |
 
 **Colours from a seed.** `deriveTokens(seed, mode)` (`src/derive.ts`) is the one path that writes
 colour tokens: light, `deep`, `dim`, `black` from two colours. The
@@ -40,7 +40,7 @@ Light and dark share names; dark follows `prefers-color-scheme` unless `<html da
 otherwise. Every text-on-colour pair reads at 4.5:1 in both (tested). Dialogs, popovers, toasts use
 the top layer; only the frame has a z-index.
 
-**Motion.** Pages swap at once, with no fade (only the marked tab or section glides on a `ui-mark`);
+**Motion.** Pages change by the moves (`/ui/moves.js`: frame-2.md); the marked tab glides on a `ui-mark`;
 nothing slides in by itself; no `backdrop-filter`. Groups fold through a `0fr`
 grid track, drawers slide, a dialog grows in from 96% and rises 10 px (`@starting-style`), folds
 drop in (`ui-unfold`), buttons press to 97%. None runs under reduced motion.
@@ -62,10 +62,9 @@ chosen item that changes in `.ui-swb-seg`, `.ui-s2-seg`, `.ui-jx-seg` or `.ui-am
 the page that arrives with the same row) slides a `.ui-m-mark` behind the words by transform, 250 ms,
 copying the item's own look; `.ui-seg` and `.ui-tabs` keep frame.js's `ui-mark`. *Odometer*: frame.js's live
 swap rolls the changed digits of a `[data-live] .ui-figs dd > span` through `roll`; `data-m-roll` covers
-any other polled value (wired to none yet). *Icons*: a plus inside `[aria-expanded]` or
+any other polled value. *Icons*: a plus inside `[aria-expanded]` or
 `summary` turns 45 degrees (`.ui-m-plus`, added by the script) when open; a Copy icon becomes a check
-for the `data-copied` two seconds (120 ms rotate and fade). Mouse only (`hover` and `pointer: fine`,
-never reduced motion): `data-m-magnet` on the page's one primary action (4 px within 40 px) and
-`data-m-spot` on a big catalogue card (a neutral `--ui-fg` 4% spotlight, `--m-x`, `--m-y`). A phone's
-44 px filter (`.ui-s2-fq`, `.ui-swb-bar .ui-swb-flt`) opens by a clip-path reveal out of the icon. The
-slide direction (`data-dir`) was removed on 2026-12-07 and stays removed.
+for the `data-copied` two seconds. Mouse only (`hover` and `pointer: fine`,
+never reduced motion): `data-m-magnet` on the page's one primary action and
+`data-m-spot` on a big catalogue card (a 4% spotlight). A phone's
+44 px filter (`.ui-s2-fq`, `.ui-swb-bar .ui-swb-flt`) opens by a clip-path reveal out of the icon.

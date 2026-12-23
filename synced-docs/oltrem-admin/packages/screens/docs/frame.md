@@ -29,11 +29,10 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   and points `[data-peek-full]` (Open as a page) at it. Links under the same path and forms stay
   in the panel; any other link closes it; after a change the list's live block is fetched again.
   The panel (core-ui `PeekPanel`, `ui-on-top`) lies on top of the page, never dimmed or narrowed;
-  another row changes it in place. One marker glides to the open row (`data-peeked`); the arrow
+  another row changes it in place. A marker glides to the open row (`data-peeked`); the arrow
   keys, K and J step. `scope="/audit"` takes `/audit?entry=7`, named in the address while open;
   `--h` in the body's `style` colours the top line. Its requests carry `x-oltrem-peek: 1`, so a
   page may answer with a small body of its own (the CRM's `peek.tsx`); `data-peek-out` leaves.
-  Without the script links open pages.
 - **Drag to move** (frame script): an element `data-drag="<form id>"` dropped on a
   `[data-drop="<value>"]` puts that value in the form's `[data-drop-into]` input and sends it.
   Without a mouse or the script, the page's own buttons do the same. Used by the CRM's deal board.
@@ -42,7 +41,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 - **Notifications**: a bell at the right of the head and in the phone's bar, with the unread
   figure (to "99+"). One indexed read a page; none without users.
   The bell opens a panel (`notify-panel`; X, Escape or a tap outside close it) filled from
-  `/notifications`; without the script it opens that page. What waits comes first, then by day.
+  `/notifications`. What waits comes first, then by day.
   A kind in `ANSWERS` is answered on its row; one in `WORDS` (a no, a reply) takes words under it.
   `/notifications/:id` marks it read and opens its page, so its links are `data-no-prefetch`.
 - **Keep portal emails in your main inbox** (`#primary` on `/notifications`, while email names a
@@ -54,18 +53,19 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   dialog. Posts to `/do/bulk`, which calls `POST /api/<module>/bulk/<action>` once and returns with
   `?bulk=<module>.<action>.<done>.<refused>`; the list reports both counts.
 - **The menu**, from 768 px, is the sidebar (224 px), compact (196), the rail (72, panel 236) or
-  focus (the portal's default, `settings.nav_layout`); below 768 px a top bar and a Menu button open the
-  same areas as a full-height panel. A person picks theirs on Appearance (`prefs.nav`); the Vendor
+  focus (the portal's default, `settings.nav_layout`). Past 14 pages (`side-nav.tsx`) it is Home,
+  Your pages and the groups, one open (`/ui/nav.js`). A person picks theirs on Appearance (`prefs.nav`); the Vendor
   may lock the portal's (`settings.nav_locked`, `navLayoutOf` in `src/layout.tsx`). The rail is the
   sidebar closed to icons (`data-nav` and `data-side` on `.ui-frame`): Search, Home, then one icon
   and name for each group, its pages and up to three of its actions in a panel that opens on a
   press (or a pause of the pointer), closes on Escape or a press outside, and moves by the arrow
-  keys. One star beside a title fills Starred (`prefs.stars`, `settings.pinned`); `resolveMenu` lays `settings.menu` and `prefs.menu` over the pages; `/ui/side.js` holds the keys. The sidebar, tinted with the portal's colour (`--ui-side`): an arrow that
+  keys. A star fills Your pages (`prefs.stars`, 40; `settings.pinned`); until the first, the six opened most (a day's usual six on day one); `resolveMenu` lays `settings.menu` and `prefs.menu` over the pages; `/ui/side.js` holds the keys. The sidebar, tinted with the portal's colour (`--ui-side`): an arrow that
   closes it, the mark, Search, Home, the groups and who is signed in; rows 36 px (44 px on touch).
-  Search (or `Ctrl K`, `⌘K`, "/") opens the palette `dialog#go-palette`: the pages that match from
-  `template[data-go]` (`GoList`, every page and tab the person may open, and the Appearance
-  choices), then what `/search?as=json` finds; `>` lists actions only and `#` records only; empty,
-  the pages opened last (`oltrem_recent`, cleared at sign out). There is no search page.
+  Search (or `Ctrl K`, `⌘K`, "/") opens `dialog#go-palette`, which `/ui/find.js` fills. Rules, not
+  AI, read the words (`src/find-read.ts`): "new quote for Bluebird" opens it for them, "call Amelia
+  Friday 2 pm" makes a task and "clock in" clocks in at once, with Undo; "Bluebird quotes" lists
+  theirs. Then what matches in `template[data-go]` (`GoList`: a page's `actions` and `theirs`), in
+  `/search?as=json`, and Ask AI. `>` is orders only, `#` records only.
 - **Undo after a save** (`just-saved.ts`): what an Undo puts back rides in the address, so the button
   is drawn only at the address this browser's own save led to (a hash in the `oltrem_saved` cookie,
   five minutes). A page draws it with `UndoToast`; one that draws its own asks `savedHere(c)`.
