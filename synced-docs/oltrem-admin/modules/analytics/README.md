@@ -118,10 +118,13 @@ draws. Without Integrations (`connect` off): no row.
 | the other services | one page, Overview |
 
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
-  two websites of the same service, `item=` opens one thing beside the list (an error: `entry=`,
-  in the side panel), `only=` keeps to some visits (a row pressed on Traffic, `step:2`, `issue:`),
-  `live=1` is right now (every 30 seconds; nothing new answers 204).
-- `src/kept-pages.tsx`: the Improve pages; `src/health-pages.tsx`: Health. A flag goes off at once,
+  two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the
+  side panel; on Paths the first page, `end=` the last), `only=` keeps to some visits (a row of
+  Traffic, `step:2`, `issue:`), `narrow=` a device, or day, week, month; `live=1` is right now
+  (every 30 seconds; nothing new answers 204).
+- `src/kept-pages.tsx`: the Improve pages; `src/health-pages.tsx`: Health;
+  `src/boards.tsx`, `src/events.tsx`, `src/visitors.tsx`: Dashboards, Events, Visitors;
+  `src/behaviour.tsx`: Funnels, Retention, Paths. A flag goes off at once,
   with an Undo; on asks first. A test is won only when PostHog calls the result significant.
 - `/analytics?tab=website&app=<connection>` stays the address by connection: it goes to that
   service's page. An unknown page goes to the service's first; an unknown service is 404.

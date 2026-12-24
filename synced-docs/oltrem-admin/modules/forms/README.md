@@ -29,7 +29,7 @@ questions, each fault said under its field; inside a website (`Sec-Fetch-Dest: i
 alone, always light. It is the one page other https sites may frame (`framed`), it reads no session
 and tells the page around it only its height. A website posts to the same address, before sign-in. The key is 16 random
 letters and digits, replaced on demand (the old one then stops). The portal's door must let `hooks`
-through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/forms.ts`.
+through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/limits.ts`.
 
 | Check | What happens |
 |---|---|

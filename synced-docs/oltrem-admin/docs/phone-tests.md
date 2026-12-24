@@ -93,13 +93,11 @@ None yet. A line moves here with the date it passed and the phone it was run on.
 None yet.
 | P4792 | Automations, New, Text back when a call is missed (with a text and a phone service connected): switch on, then ring from a client’s phone and let it ring out | Within 20 minutes that phone gets the text, once, and it stands with their texts |
 | P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
-| P4800 | Servers, a server, Terminal: press an account; Files; Terminal again | It goes on where it was; Files opens too |
-| P4801 | Same server: Databases, press one, a table, a row | It reads whole, passwords hidden; Back leads back |
-| P4802 | Same page: Back up now, press, then hold the button | Only holding starts it |
 | P4803 | Same page: a database, star a table, a row; Terminal, `df -h` | Starred first; in colour |
-| P4804 | Servers, a server, Settings | One line: the same people as before; Change who opens them |
 | P4805 | Your own portal: Users and access, Platform; press a person, then a server's arrow, one right, Undo | Each press saves at once and is said; Undo puts it back |
 | P4806 | Same page: Give access, a person, two boxes, One week | Both stand on their line, under Ends soon too |
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
 | P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
 | P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |
+| P3365 | Users, a person, Access: press Edit on a row, Undo; open a page and Deny one permission; Sensitive | Only the row changes; the panel opens on top; a sensitive one asks first |
+| P3366 | An Owner opens /github by its address | It says the page belongs to who runs the portal |

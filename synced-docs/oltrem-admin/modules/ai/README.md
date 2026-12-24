@@ -43,7 +43,7 @@ The browser keeps the chat and its reads sealed (`/ui/keep.js`, `GET /api/iam/me
 ## The model list
 
 Every 6 h (no key: daily) `ai.models.refresh`: https CDN price file (100 KB; an unknown `schema` or half gone changes nothing) + providers' lists (no redirects)
-into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3, then a total). `mailAi(door, caller)`: Mail's hook.
+into KV `ai:models` (only on change). `alert`: retire and >20% price notices (3, then a total).
 
 Each model carries the thinking levels it takes (`efforts.ts`), from the CDN file; any other moves to the nearest. `pick.ts` is the list people choose from. `adapters.ts` and its `adapter-*` files speak to each provider.
 Calls on a client's key go by the binding's `gateway().run` (a plain fetch gets 401), or straight to the provider when the gateway refuses that sign-in; what a guardrail stops goes no further.

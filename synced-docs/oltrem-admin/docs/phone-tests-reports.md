@@ -25,3 +25,6 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 | P5205 | PostHog, Behaviour, Privacy choices | Accepted, essential only, then each answer; only an accepted one says Watch |
 | P5206 | PostHog, Traffic, press Mobile; the cross; Funnels, Watch them | Every figure of those visits alone; every visit again; the visits that stopped there |
 | P5207 | PostHog, Health: Errors, open one; Speed; Alerts, Snooze a day | What people did before the error; phone and computer; it rests until tomorrow |
+| P5208 | PostHog: Dashboards, another one; Behaviour, Events, find one, open it | Each chart as in PostHog; its days, its pages and what came with it |
+| P5209 | PostHog: Behaviour, Visitors, then Most visits | People by week, those gone quiet below the line; each visit a sentence that opens its recording |
+| P5210 | PostHog, Behaviour: Funnels, press who stopped; Retention, Month; Paths, a first page | Their visits; who came back by month; where they went next |

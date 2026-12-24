@@ -73,8 +73,8 @@ comes at once while a new one is read behind it; with no answer, the copy comes 
 `connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only), and
 `connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: its blocks (at
 most `REPLAY_BLOCKS`, 500), or with `run` (at most `REPLAY_RUN`, 20) PostHog's answer streamed on. `connect.webList(env, tenantId, id,
-{days, of})` (`web.list`) is one HogQL question for `events` (each event in these days and the days before, `EVENTS_MAX` 100), two for `visitors`
-(the latest 50 by person, then everyone); it asks for no name, address or email. For Cloudflare it is `security` (`edgeEventsQuery`: the latest
+{days, of})` (`web.list`) is one HogQL question for `events` (each event by day and the days before, `EVENTS_MAX` 100) and for `visitors`
+(the latest 50, the 20 who came most); it asks for no name, address or email. For Cloudflare it is `security` (`edgeEventsQuery`: the latest
 100 events and counts by action and host) or `workers` (`workersQuery`; needs the account ID and Account Analytics Read), 30 days at most; `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. `LISTS_OF` says
@@ -87,7 +87,9 @@ and blocks (trend, bars, table, grid, steps, flow, spots, answers, items, text),
 queries at once, kept as a report is. PostHog's surveys, flags, experiments, dashboards, alerts and
 error states, emailed reports and notes each need one permission more, asked by the sign-in as
 optional; a refusal names it in `needs` and the rest goes on. Errors (`src/posthog-health.ts`) are
-counted from the events, so they show without it. `connect.webAct` (PostHog, `src/posthog-acts.ts`) changes one
+counted from the events, so they show without it. Funnel, retention and paths are
+`src/posthog-behaviour.ts`. What came with an event
+(`src/posthog-events.ts`) leaves out properties that may name a person and values only one person sent. `connect.webAct` (PostHog, `src/posthog-acts.ts`) changes one
 thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out.
 
 | Route (`/api/connect`) | |
