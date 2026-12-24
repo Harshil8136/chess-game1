@@ -30,5 +30,5 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 | P5210 | PostHog, Behaviour: Funnels, press who stopped; Retention, Month; Paths, a first page | Their visits; who came back by month; where they went next |
 | P5211 | Search Console: Searches, open one; Pages; On Google, type /prices | Where it stands; what moved |
 | P5212 | Cloudflare: Traffic, both; Security, Stopped, open one; Domain, both | How it answered; what they looked for; your records; your mail |
-| P5213 | PostHog: Traffic, the pencil, add a note; the gear | The note on its day; what is allowed |
+| P5213 | PostHog: Traffic, the pencil, add a note; the gear | The note on its day; the connection; Reconnect ends on PostHog's Overview |
 | P5214 | Plausible, Umami, Matomo or Fathom, if you use one: each tab | The numbers it shows itself |

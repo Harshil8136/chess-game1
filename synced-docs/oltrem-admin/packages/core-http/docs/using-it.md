@@ -58,7 +58,7 @@ successful GET asking `immutable`; a thrown `KitError` is a problem.
 | `shed` | While it returns a reason (the template's `health.shed`), 503 `KIT-E-0503` with `Retry-After` to midnight UTC (60 s at least), before the body is read |
 | `resting` | Draws a page's 503 for a browser (`screens.resting`): D1's day used up is said with the hour it opens again, and not reported |
 | `limiter` | The `LIMITS` binding, 60 calls per module per address: past it 429 `KIT-E-0429`, `Retry-After: 60`; no address or a failing binding lets the call in |
-| `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time and status; index the path's first part; a key's call adds subject, address, place (the caller's, via the door). Failed writes ignored |
+| `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time, status, 14 to 16 D1's ms, trips, overloads (`reads.ts`); index the path's first part; a key's call adds subject, address, place (the caller's, via the door). Failed writes ignored |
 
 ## API keys
 

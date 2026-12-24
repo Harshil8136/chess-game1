@@ -115,10 +115,12 @@ one number, a kit number of `5000` or more, and a client file below `5000` or no
 ## `oltrem migrations apply [dir]`
 
 Runs the migrations on the account before the deploy, so they are live before the code. The main
-D1 database (bound `DB`) first, then every optional one (`AI_DB`, `MAIL_DB`), each with its own folder, found by `database_name`; a missing one is made
-with `wrangler d1 create`. Only the main one is required: an optional one that cannot be made (a
-full free account) or applied is a warning, and `npm run deploy` and `oltrem release`
-deploy without its binding that time, so that part says "Setting up". No count alone refuses.
+D1 database (bound `DB`) first, then every optional one (`AI_DB`, `MAIL_DB`), each with its own
+folder, by `database_name`. `wrangler d1 create` makes a missing one: the main one in Eastern North
+America, the others where it is (`database-place.ts`); a place unread or refused is said and left
+to Cloudflare, a `jurisdiction` never. An optional one that cannot be made (a full free account) or
+applied is a warning: `npm run deploy` and `oltrem release` leave its binding out that time and that
+part says "Setting up". No count alone refuses.
 A new portal marks `MAIL_DB` as email's home. Then
 `wrangler d1 migrations apply <binding> --remote`, with
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the workflow, or a signed-in wrangler

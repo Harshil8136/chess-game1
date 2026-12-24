@@ -42,8 +42,8 @@ newest copy restores, without touching the client's database.
    until the part that owns it fills it. Every table is made before any row, and a row over D1's
    100,000 bytes a statement goes in parts. A D1-format copy without such a row loads as it is.
 4. **Read:** the tables and row counts; the migrations table and `backup_runs` must be there.
-5. **Load** into `<database>-drill-<date>-<time>` (`wrangler d1 create`, `d1 execute --file`) and
-   **check** every table has exactly its rows.
+5. **Load** into `<database>-drill-<date>-<time>` (made beside the main one, `d1 execute --file`)
+   and **check** every table has exactly its rows.
 6. **Clean up** whatever happened: the scratch database and the opened copy; one that cannot be
    deleted is named with its command.
 7. **The run's AI and email copies** (keys in `verified`), each in its own scratch.

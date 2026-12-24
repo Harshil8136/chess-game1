@@ -57,14 +57,16 @@ nothing updates. The test portal starts a run every 6 hours (pushes start none s
 
 0. **New portals** (`src/fleet-install.ts`): only a line of `OLTREM_FLEET_NEW`
    (`account id | client name | Vendor email`, or `| skip`) installs; no account is found by itself.
-   It gets a portal once R2 is on and Zero Trust is set up (made when missing), as `oltrem deploy` would make it: workers.dev name, master key in Secrets Store, the portal's own
-   key made by the fleet key, database, migrations, deploy with its secrets, Vendor, alerts,
-   backup settings and the door. Each step looks first; an installed portal only has its door kept.
+   It gets a portal once R2 is on and Zero Trust is set up (made when missing),
+   as `oltrem deploy` would make it, on workers.dev, with a key of its own made by the fleet key.
+   Each step looks first; an installed portal only has its door kept.
    A line that does not read turns the run red.
 1. **Find the portals:** in every account the key opens, a D1 database `<worker>-db` whose Worker
    has `CLIENT_ID` `<worker>`.
 2. **Read the choices** (`src/choices.ts`): the `build_choices` row of `oltrem_meta`, written by
-   `oltrem deploy`; else the Worker's `PUBLIC_HOST` and Mail's `send_email` binding.
+   `oltrem deploy`; else the Worker's `PUBLIC_HOST` and Mail's `send_email` binding. `aiDb` in it
+   names AI's database when it is not `<worker>-ai-db`: to move AI, make a database, copy, set it,
+   release. A missing one stops that release; Take back refuses a version on the old one.
 3. **Order:** `OLTREM_FLEET_FIRST` first; one failing or missing holds the rest.
 4. **Each portal:** skipped when `fleet_fingerprint` (the kit's git trees and the choices) is
    current, when a client (not a test portal) was released less than 20 hours ago
@@ -88,12 +90,10 @@ the start page, **Production** beside **Local**).
 
 1. **Sign in:** wrangler's key (`wrangler auth token`), else `wrangler login`; a refused saved
    sign-in is renewed once. `CLOUDFLARE_API_TOKEN` wins when set.
-2. **Pick the portal**, found as `fleet` finds them. `--portal` names one; `--prefer` (the portal
-   picked last, when the start page starts by itself) opens without a question when this login
-   reaches it. Otherwise it asks, the list ending with **Another Cloudflare login**, and the start
-   page keeps the answer.
-3. **Build** `.live/<worker>` (git-ignored) from the template with its choices, on localhost. A
-   folder a running portal still holds is named with its fix.
+2. **Pick the portal**, found as `fleet` finds them. `--portal` names one; `--prefer` (the one
+   picked last) opens without a question when this login
+   reaches it. Otherwise it asks, with **Another Cloudflare login** last.
+3. **Build** `.live/<worker>` (git-ignored) from the template with its choices, on localhost.
 4. **Connect:** refused while the live database is behind this kit's migrations; then a typed
    `yes` (`--yes`). The database, files, cache and queue are the live ones (remote bindings, ids
    only in `.live/`), and so are AI's own database, when the portal has one, and Workers AI.

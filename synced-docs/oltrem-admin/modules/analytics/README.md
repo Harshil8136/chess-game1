@@ -111,12 +111,12 @@ draws. Without Integrations (`connect` off): no row.
 
 | Address | Tabs, and the pages in them |
 |---|---|
-| `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests. The gear: Settings |
+| `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
 | `/analytics/search-console` | Overview, Searches, Pages (web, images, videos, or but for Searches AI answers). On Google: Is my page there?, Sitemaps |
 | `/analytics/google` | Overview, Sources, Pages. Actions: Key actions, Funnel, Sales. Audience |
 | `/analytics/plausible`, `umami`, `matomo`, `fathom` | The same without what a service lacks; Umami adds Retention, Fathom has Events |
 | `/analytics/cloudflare` | Overview, Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
-| the other services | one page, Overview |
+| every service, `/settings` (the gear) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions; a sign-in that left something out lands here |
 
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
   two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the

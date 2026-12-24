@@ -122,16 +122,16 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 renewed at `mcp.cloudflare.com/token`. The sites are each account's Web Analytics sites (up to 4
 accounts). A connection with a key reads the API.
 
-1. **Continue with <app>** posts `/connect/start`; the person allows access (read; for
-   PostHog and Cloudflare changes too, optional).
+1. **Continue with <app>** posts `/connect/start`; the person allows access (read; optional
+   changes for PostHog and Cloudflare).
 2. **The sites.** The portal checks the tokens (a lifetime past a day is kept as a day), then reads PostHog in the
-   region that issued the token (`region`, else US then EU; only a 401 tries the other) by what the
-   person allowed, as PostHog's scoping requires: chosen projects each by its own address
+   token's region (`region`, else US then EU; only a 401 tries the other) by what the
+   person allowed: chosen projects each by its own address
    (`/api/projects/<id>/`, a list is refused for them), a whole organization by its list
    (`/api/organizations/<id>/projects/`), everything by `/api/projects/`; or Google's GA4
    properties (`accountSummaries`): at most `SITES_MAX` (12).
-3. **Pick one.** Tokens and sites wait in a sealed 10-minute row (`HELD_ROW`); Connect posts
-   `/analytics/signin`, which opens it on the server, so no token reaches the page.
+3. **The site.** Tokens and sites wait in a sealed 10-minute row (`HELD_ROW`), opened on the server
+   by `/analytics/signin`: at once for the only site or the one signed in again for, else on Connect.
 4. **Saved** as a new connection, the one signed in again, or that site's, its tokens replacing a
    key (`setCredential` with `replace`); then a first check.
 
