@@ -112,7 +112,7 @@ draws. Without Integrations (`connect` off): no row.
 | Address | Tabs, and the pages in them |
 |---|---|
 | `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
-| `/analytics/search-console` | Overview, Searches, Pages (web, images, videos or AI answers). On Google: Is my page there?, Sitemaps |
+| `/analytics/search-console` | Overview, Searches, Pages (web, images, videos, or but for Searches AI answers). On Google: Is my page there?, Sitemaps |
 | `/analytics/google` | Overview, Sources, Pages. Actions: Key events, Sales. Audience |
 | `/analytics/cloudflare` | Overview, Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
 | the other services | one page, Overview |
