@@ -1,0 +1,110 @@
+{
+  "run": "20261223T234005Z-19737b",
+  "startedAt": "2026-12-23T23:40:16.516Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "2b9ca533e399b572983fcecdf747329d1aed9cad",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 2508,
+        "wasSuiteSeconds": 1849,
+        "files": [
+          {
+            "file": "packages/screens/test/wait.test.ts",
+            "ms": 92957
+          },
+          {
+            "file": "templates/client/test/drawing-told.test.ts",
+            "ms": 61341
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 58590,
+            "was": 51604
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 57446,
+            "was": 49552
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 41973,
+            "was": 46780
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 39308,
+            "was": 34014
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 38292,
+            "was": 35339
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 36360,
+            "was": 36504
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 34877,
+            "was": 40319
+          },
+          {
+            "file": "packages/screens/test/hold.test.ts",
+            "ms": 30449
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
+            "ms": 41006
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 29030,
+            "was": 24352
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › a client asked for a yes is emailed, and so are their copy and whoever asked",
+            "ms": 21127
+          },
+          {
+            "test": "templates/client/test/jobs-mail.test.ts › each job that emails many people keeps to the database limit and tells everybody once",
+            "ms": 20879
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › a thread of twelve: all are told, a few by email, inside the database limit",
+            "ms": 20097
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › whoever put the version up is emailed and told, and no error is kept",
+            "ms": 20035
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 19168,
+            "was": 17285
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 19093,
+            "was": 17568
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 14861,
+            "was": 12340
+          },
+          {
+            "test": "packages/screens/test/wait.test.ts › ticked and added without a connection: kept, then sent by itself, oldest first",
+            "ms": 13612
+          }
+        ]
+      }
+    }
+  ]
+}
