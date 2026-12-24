@@ -52,7 +52,7 @@ After a new kit version, before verify. It writes nothing until every check pass
 
 Then it removes any `assets` line (`withoutAssets`: a Worker with assets gets no Access sign-in),
 copies the new migrations, takes in the client template's new parts (`src/template-sync.ts`),
-writes the reference, records the versions in `migrations/kit.json` and prints the `CHANGELOG.md` notes since then. Then
+writes the reference, records the versions in `migrations/kit.json` and prints each package's new version. Then
 `pnpm verify`, commit, push.
 
 **The template sync** adds what is missing (bindings such as `ai` and `AI_DB`, their manifest

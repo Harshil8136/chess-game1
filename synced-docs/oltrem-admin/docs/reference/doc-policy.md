@@ -26,8 +26,8 @@ A document still over 16 KB holds an allowance in `config/docs-budget.json`: its
 allowance and the total, and never raises one. Raising a number needs the owner's yes.
 
 Not living documents: `vendor/mail/published/` (a
-copy of Oltrem Mail's documents), `.agents/` (generated copies of `.claude/`), `.changeset/` and
-each `CHANGELOG.md`. Search tools skip all but `.changeset/` (`.ignore`).
+copy of Oltrem Mail's documents), `.agents/` (generated copies of `.claude/`) and `.changeset/`.
+Search tools skip the first two (`.ignore`).
 
 The phone-test lists name each test's source once, as a "From" line over its rows, not in a
 column on every row.

@@ -9,8 +9,8 @@ sources: [the plan, sections 4.1, 14.3 and 15.7; .changeset/config.json; scripts
 # Versions and release notes
 
 > **In plain words.** Every change to a kit package carries a short note for the people who use
-> it. When the kit is released, those notes become each package's change log and its new
-> version number. A client's upgrade reads them to show what changed for that client.
+> it. When the kit is released, a portal's Deployments page shows the notes it had not had yet,
+> and each package gets its new version number.
 
 ## The versions
 
@@ -54,8 +54,8 @@ them.
 
 ## Releasing
 
-`pnpm changeset version` turns the waiting notes into version bumps and each package's
-`CHANGELOG.md`, and deletes the notes. Then `pnpm changeset status` shows no package to bump.
+`pnpm changeset version` turns the waiting notes into version bumps and deletes them; git keeps
+their words. Then `pnpm changeset status` shows no package to bump.
 
 ## How a client repository gets the kit
 

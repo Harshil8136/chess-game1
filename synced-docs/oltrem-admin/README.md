@@ -30,7 +30,7 @@ an AI agent can work in it safely. This repository is the kit itself.
 | `.claude/`, `.agents/` | skills and review agents for Claude Code and Antigravity |
 | `.github/`, `.changeset/` | the verify workflow and the docs mirror; release notes waiting for a release |
 
-Each package keeps its release notes in its own `CHANGELOG.md`.
+What a package's older versions changed is in this repository's history.
 
 ## Getting started
 
