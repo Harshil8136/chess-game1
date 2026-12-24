@@ -1,6 +1,6 @@
 # @oltrem/server
 
-Linux servers run from the portal by an agent that calls out over HTTPS (no open port or SSH): live state, start, stop or restart of chosen services, and Claude Code Remote Control
+Linux servers run from the portal by an agent that calls out over HTTPS (no open port or SSH): live state, chosen services, and Claude Code Remote Control
 sessions, switched off (`src/switch.ts`, `KIT-E-4604`) until an API key alone runs them. Plane 37, errors `4601` to `4607`. Wire it with `createServer({ index, bindings, link, alerts })`.
 
 Capabilities, all Vendor floor (granted per person, never by a role): `server.read`,
@@ -10,30 +10,33 @@ and on top of it `server.root` (work as root or an account equal to it), `server
 `server.doors` (firewall and ordinary accounts; the rest needs `server.root` too).
 
 Connect a server makes a one-hour, one-use `curl` line for `/hooks/server/install.sh`, with sudo
-(a system service, with root unless `--limited`) or without (a user service, or a crontab loop with no tasks).
-Codes and tokens are kept as SHA-256 only. 20 minutes without a word is Offline. Time online comes from the audit log (`readOnline`). Agent and portal both refuse to touch the units of the ways in, the network, firewalls, tunnels, systemd and the agent (`DENIED` in `src/agent.ts`), by any name.
+(a system service, with root unless `--limited`) or without (a user service, or a crontab loop, no tasks).
+Codes and tokens: SHA-256 only. 20 minutes of silence is Offline; time online is the audit log's (`readOnline`). Agent and portal both refuse to touch the units of the ways in, the network, firewalls, tunnels, systemd and the agent (`DENIED` in `src/agent.ts`), by any name.
 
-Terms: a server is connected only once a person with `server.admin` accepted the Server Access Terms and the installer got its yes. A new version, in `src/terms-text.ts`, is asked for again; `server_terms` keeps who accepted
+Terms: a server connects once a person with `server.admin` accepted the Server Access Terms and the installer got its yes. A new version (`src/terms-text.ts`) is asked for again; `server_terms` keeps who accepted
 which, where and its hash. `/hooks/server/terms` shows them.
 
-Found: containers, services, ports, websites and the scripts in `/etc/oltrem-agent/scripts`; the page's buttons follow from it (`src/catalogue.ts`).
+Found: containers, services, ports, websites and the scripts in `/etc/oltrem-agent/scripts`; the page's buttons follow (`src/catalogue.ts`).
 
 Security (agent 2.3): SSH settings, firewall, automatic updates, the accounts with a shell, their
-keys by name and fingerprint, and the week's SSH sign-ins. Personal data, shown with `server.inspect` alone.
+keys by name and fingerprint, and the week's SSH sign-ins. Personal data: `server.inspect`.
 `src/checks.ts` judges it. A new account or key is listed for 30 days (alerted if switched on).
 
-Changing who gets in (agent 2.7, `src/doors.ts`): accounts (add with a key, administrator, lock, remove),
-keys, SSH's password and root settings, and firewall rules (ufw, firewalld or iptables; nftables is only
-read). Each is a power task of a person with `server.doors`, as an administrator there (checked twice). Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary. The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files and puts back what did not take, or a firewall change that cuts it off.
+Changing who gets in (agent 2.7, `src/doors.ts`): accounts, keys, SSH's password and root settings,
+and firewall rules (ufw, firewalld or iptables; nftables is only read). Each is a person's power task with `server.doors`, as an administrator there. Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary. The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files and puts back what failed, or a firewall change that cuts it off.
 
 Web addresses (agent 2.10, `src/web-pane.tsx`): the live stream `web` sends sums from nginx's log, never who asked. `web.add` (`server.web`) checks name, port and firewall, installs nginx and Certbot, writes only `conf.d/oltrem-<name>.conf` and takes a certificate; what fails is put back.
 
 Jobs and scripts (agent 2.11, `src/jobs.ts`, `src/scripts.ts`): the live stream `jobs` sends systemd's timers and cron's lines with the next and last times. `job.add` (`server.operate`, a person) makes a timer `oltrem-job-…` that does one of five everyday tasks (`JOB_TASKS`), checked again by the agent each time it runs; it stays when its maker's right goes. Any other is only paused. `server_scripts` (`0342`) keeps each version of a script, its text for `server.root` alone; `script.run` carries the sum of the text shown (another text is not run) and values as arguments. A job never runs one that asks.
 
-Who may open a server (`src/access.ts`, `server_access`): `all` who hold the rights, or `chosen` people,
-each with a list of rights (`RIGHTS`), as one account and until a time; with nobody chosen the Vendor
-alone. The list only takes away from the role; a server not theirs answers 404. Only the Vendor changes this or gives an account equal to root; nobody changes their own row or gives an account not theirs. A change closes what they have open. `tellKeepers` tells the Vendor's people and the Owners of wider access, the tools
-switched on, and root from a new browser.
+Who may open a server (`src/access.ts`, `server_access`): the people on its list, each with rights
+(`RIGHTS`), as one account and until a time, and the Vendor; anyone else gets 404. The list only takes
+away. With `grant` (`src/grant.ts`, the Vendor alone) the same call gives the capabilities too, widens
+no other server, and ends what none needs, in one batch. Only the Vendor gives an account
+equal to root; nobody changes their own row or gives more than they hold. All of it is chosen in Users
+and access (`packages/screens/src/who.tsx`: Platform for the Vendor, Servers for whoever looks after
+one), read and saved in one call (`/reach`); a server's Settings only says who. A change closes what they have
+open. `tellKeepers` tells the Vendor and the Owners of wider access and root from a new browser.
 
 AI apps (`src/ai-keys.ts`): the Vendor lets one API key in, server by server, to look (`view`) or also ask
 for everyday tasks (`operate`), kept in `server_access`; `createKeyFloor` gives its account the matching

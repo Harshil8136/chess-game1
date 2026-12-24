@@ -52,7 +52,7 @@ money fields), and no list sorts or filters by one. A key without money: the sam
 
 ## The objects
 
-Standard objects are typed tables. Limits: `LIMITS` in `src/crm.ts`.
+Standard objects are typed tables. Limits: `LIMITS` in `src/limits.ts`.
 
 | Object | What it holds |
 |---|---|

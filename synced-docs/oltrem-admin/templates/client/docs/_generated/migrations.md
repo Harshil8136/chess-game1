@@ -199,6 +199,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `0345_audit_problems.sql` | `@oltrem/core-config` |
 | `0346_stock_code.sql` | `@oltrem/stock` |
 | `0347_assets_code.sql` | `@oltrem/assets` |
+| `0348_server_chosen.sql` | `@oltrem/server` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

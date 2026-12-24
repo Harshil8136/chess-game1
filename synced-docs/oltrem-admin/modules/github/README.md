@@ -2,7 +2,7 @@
 
 What production runs (plan 4.4): the kit version and build, each release and what it brought, and a
 check on Status that says when production is behind the code; on the Vendor's test portal, every
-client's portal too. There is no GitHub token anywhere (plan 9.2): the deploy workflow reports each run on main into the portal's
+client's portal too. The Vendor's page (`github.read`). There is no GitHub token (plan 9.2): the deploy workflow reports each run on main into the portal's
 database with `oltrem github report` (`@oltrem/cli`) and its Cloudflare deploy token.
 
 ## Using it

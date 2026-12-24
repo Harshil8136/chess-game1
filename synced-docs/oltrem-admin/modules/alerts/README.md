@@ -29,8 +29,7 @@ Mount `alerts.module` beside IAM. The client template sends through `@oltrem/ema
 row), resolved when it passes. Every email ends with the Alerts page's address and `mainInbox`.
 
 `detail` says what happened, `todo` what a person does, `page` where, and `fix` is a button that
-posts one of the portal's own `/api/` routes. The page and
-Needs you show all four, the email all but the button. For each System health check the client
+posts one of the portal's `/api/` routes (never in the email). For each System health check the client
 template keeps the cause in plain words (the title, on Status too; the raw answer stays in the
 detail) and what to do in `src/check-advice.ts`; a test fails for a check with none.
 
@@ -47,7 +46,7 @@ detail) and what to do in `src/check-advice.ts`; a test fails for a check with n
 | Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, `ERROR_KEYS_MAX` 200 keys), the occurrences between added to the next |
 | Ending | The release job resolves one not seen for a day, and other kinds that need nobody after `QUIET_AFTER` days; `resolveErrors(env, area)` closes every open error of exactly that area at once |
 
-A server error whose `status` is 400 to 499 is the caller's fault, not the portal's: `reportError` raises nothing for it (`noAlertFor`). Nor for an error that carries `watched: true`, itself or its cause: a health check tells when it keeps happening (one slow AI answer: `ai.answers`).
+Nothing is raised (`noAlertFor`) for a `status` of 400 to 499, the caller's fault, nor for an error that carries `watched: true`, itself or its cause: a health check tells when it keeps happening.
 
 ## The email and the job
 
@@ -83,7 +82,7 @@ dropped; Unmute ends it for the key.
 
 ## Settings and routes
 
-System settings an Owner changes on Settings, at once:
+An Owner changes these beside Alerts:
 
 | Key | Default | What it holds |
 |---|---|---|
@@ -93,7 +92,9 @@ System settings an Owner changes on Settings, at once:
 | `alerts.time_zone` | empty | Their zone; empty, the portal's |
 
 Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`, `alerts.delete`
-(every Owner role has it; any role can).
+(every Owner role has it; any role can). An alert only the Vendor can mend (vendors.ts: an error, or
+a page of Status, Scheduled jobs or Deployments) is shown and mailed to the Vendor, and shown to who
+holds `health.read`.
 
 | Route | Needs | What it does |
 |---|---|---|

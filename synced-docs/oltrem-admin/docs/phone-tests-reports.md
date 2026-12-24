@@ -1,14 +1,14 @@
 ---
-title: "Phone tests owed: Reports"
+title: "Phone tests owed: Reports and Analytics"
 status: living
 owner: vendor
-last_verified: 2026-11-27
+last_verified: 2026-12-24
 sources: [the Reports records of 26 and 27 November in oltrem-docs records/; modules/analytics/README.md]
 ---
 
-# Phone tests owed: Reports
+# Phone tests owed: Reports and Analytics
 
-> **In plain words.** The phone tests still owed on Admin, Reports. A passed or failed line
+> **In plain words.** The phone tests still owed on Reports and Analytics. A passed or failed line
 > moves to [Phone tests owed](phone-tests.md)'s "Passed" or "Failed, to fix" with the date.
 
 Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-reports.md).
@@ -17,4 +17,11 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 
 | # | Where | What you should see |
 |---|---|---|
-| 1 | Reports, Website, the PostHog app, Privacy choices | How many accepted and how many kept to the essential, then each answer; only an accepted one says Watch |
+| P5200 | The menu, Analytics | One row for each connected service with its logo; Reports has no Website tab |
+| P5201 | Analytics, PostHog; its five tabs; 7, 30 and 90 days | Each page fills with your figures; the days stay from page to page |
+| P5202 | PostHog, Behaviour, Funnels; Recordings, open one, Play | Where people stop; the visit plays in the page |
+| P5203 | Improve: Surveys, open one; Feature flags, switch one off, Undo; A/B tests | The answers; the flag off, then on again; who is winning |
+| P5204 | Analytics, Search Console, Google Analytics, Cloudflare | Each opens on its Overview, its own tabs beside the title |
+| P5205 | PostHog, Behaviour, Privacy choices | Accepted, essential only, then each answer; only an accepted one says Watch |
+| P5206 | PostHog, Traffic, press Mobile; the cross; Funnels, Watch them | Every figure of those visits alone; every visit again; the visits that stopped there |
+| P5207 | PostHog, Health: Errors, open one; Speed; Alerts, Snooze a day | What people did before the error; phone and computer; it rests until tomorrow |

@@ -23,9 +23,9 @@ or variable.
 | `timeZone` | The company's zone for the week of hours (UTC without it) |
 | `web` | The website reports from the Apps page (`WebReport`, `src/types.ts`); the page's call hands in the company's clock and `waitUntil` |
 | `webApps`, `webApp`, `webLive` | The apps with their logos; one app's full view (its report, its kind, the apps to move between) and its right now; null for an app that is not the company's |
-| `webRecordings` | One PostHog app's recordings: the latest 50 visits, narrowed by a `show`, and one visit's steps; null for any other app |
-| `webList` | One app's list (`of`): PostHog's errors, events, the latest 50 visitors never named, the answers in the website's privacy box; Cloudflare's security events and Workers; null for an app without it; `service` names its kind |
-| `webReplay` | One PostHog recording for the player: its blocks, or a run of at most 20 streamed as sent; null for any other app |
+| `webRecordings` | One PostHog app's recordings: figures, the latest 50 visits, one visit's steps; null for another app |
+| `webList` | One app's list (`of`), such as PostHog's events, or Cloudflare's Workers; null for an app without it |
+| `webReplay` | One PostHog recording for the player; null for any other app |
 | `modules` | The modules whose `report` sections are listed and whose money and steps the summaries read |
 | `events` | More marks on the trend (the template: each day a version went live) |
 | `alerts` | Where the morning check raises an unusual day |
@@ -92,16 +92,46 @@ Tuesday"); a usual day resolves it. The page shows it for the last full day.
 
 | Path | Shows |
 |---|---|
-| `/analytics` | Tabs on the title's line: **Overview**, **Money**, **Website** when `web` is wired, **Portal use**, and under More **Customers**, **Work**, **Email**, **Services**, each where a module brings a section; an empty tab opens the Overview. `days=`, `from=`, `who=`, `metric=`, `area=` or `action=` without a tab is the activity view. A period row on every tab but the Overview and Portal use (`PERIODS` 7, 30, 90, and **Custom**: any 1 to 90 days of the last year against as many before, without audit links or website apps), **Earlier** and **Later** stepping by as many days (none on Website). Every trend is explorable ([the frame](../../packages/screens/docs/frame-3.md)). An area or action picked (`area=`, `action=`) narrows Activity to it under a **Showing** row (All areas, the area, the action) |
+| `/analytics` | Tabs on the title's line: **Overview**, **Money**, **Portal use**, and under More **Customers**, **Work**, **Email**, **Services**, each where a module brings a section; an empty tab opens the Overview. `days=`, `from=`, `who=`, `metric=`, `area=` or `action=` without a tab is the activity view. A period row on every tab but the Overview and Portal use (`PERIODS` 7, 30, 90, and **Custom**: any 1 to 90 days of the last year against as many before, without audit links), **Earlier** and **Later** stepping by as many days. Every trend is explorable ([the frame](../../packages/screens/docs/frame-3.md)). An area or action picked (`area=`, `action=`) narrows Activity to it under a **Showing** row (All areas, the area, the action) |
 | Overview | A month (`month=2026-12`, a year back) against the same days of the one before, `src/overview.tsx`, its figures in `src/overview-data.ts`: money received adding up day by day with the goal (Goals, invoices' Paid; one line for each other currency, never added), or without invoices the first of bookings, quotes, forms, customers and tasks with anything counted; from visit to paid (two steps at least); what changed (four moves of a tenth or more, a count or share only with five behind it); who paid most; tasks done by person. Eight reads, ten queries at most; a part off or refused leaves no hole. Opened under 14 days ago with under five payments: `GET /firsts` and what the page can count |
 | Portal use | A month: a square a day for each person, people's hours, what ran by itself, what was refused, from `GET /use` in one batch. "See every action" (`days=30`) is the activity view |
 | Activity view | Whose work (`WHO`: everyone, people, automatic, vendor); six figures with moves, five switching the chart; **Each day**: one trend of that figure with the period before dashed, a day opening in the log, `MARKS` (campaigns out, invoices sent) and `events` as dotted lines, the days as a table; **What stands out** in sentences, with an unusual last day; **Who did the work** as bars; **When work happens** in shades; **By area** with trends, **Most frequent** in words, **People** (new, came back, busiest), **Work done**, **Refused or failed**, **Latest in the log** (10 rows, for a holder of `audit.read`, each opening its day). The panes stack in three columns (`PaneStacks`), in order on a phone. An area row opens that area's report, an action row its own, a refused row it on Refused, a part of Whose work that kind; in a focus the titles name it, Sign-ins goes when nil, New, Came back and the unusual day go, and people and hours are read from the log |
-| Website | One app at a time, its board headed by its logo (`src/website.tsx`): figures and moves (events, goals, errors, stuck taps, recordings where counted, each linked to the app), "In plain words" sentences, a visitors trend, when visitors come (weekday by hour, on the company clock or the app's), right now, how visitors found the site, pages, where visitors are, what they use, how fast pages are (graded against Google's limits), where visitors got stuck, PostHog's funnel (steps picked in its Funnel steps pop-up, offered to a holder of `connect.analytics.manage`, saved through `POST /api/connect/analytics/:id/steps` and back to the same app), the recordings worth watching and the errors visitors met (each row opening it in PostHog), and events and goals, then Cloudflare's part for the domain (`src/edge.tsx`: requests, answers, cache, subdomains, countries with threats, security (never an address), bots, content, DNS, Email Routing, Turnstile, each opening Cloudflare, with "In plain words" sentences); a part shows only when the app counts it and opens the app's own page for it. **An app's view** (`?tab=website&app=`, the first app when none is picked): an Apps row of logos, each named on hover (apps sharing a logo are also said in words), the app's own pages (Overview; Settings, its connection's page with the key and Reconnect), the board read with every call of the request, its chart picked from Visitors or Page views, and right now read again every 30 seconds from `&live=1` (PostHog; nothing new answers 204, marked not current). **Recordings** (PostHog, `&part=recordings`): chips to narrow them (All visits, With errors, Stuck taps, Over a minute active, On a phone, and Left before the last step when a funnel has two steps), the latest 50 visits with a sentence each (device, country, pages, time active, errors, stuck taps, start and end), each watched in PostHog, and one visit (`&rec=`) as what happened in order (pages, taps, dead and repeated taps, forms, errors, events, where visitors left); **the visit plays in the page** (Play, or a time in the steps, fetches `/ui/replay.js`): Pause, a seek bar, 1× to 8×, quiet moments skipped. **Errors, Events, Visitors, Privacy choices** (PostHog, `&part=errors|events|visitors|choices`, `src/lists.tsx`): errors visitors met, most frequent first, each opening its issue in PostHog with its latest visit on Recordings; every event the site sent (PostHog's own in words) against the days before; the latest 50 visitors, never named, new and returning, each with their latest visit; the latest 50 answers in the website's privacy box (event `privacy_choice`: `choice` `accept` or `essential`, `seconds`), only accepted visits to watch. **Security, Workers** (Cloudflare, `&part=security|workers`): what its security stopped (30 days at most), counts by action and host, the latest 100 events, never an address or browser; each Worker's requests against the days before, CPU and errors, opening Cloudflare. **Protection** (Cloudflare, `&part=protection`): settings with Turn on (`POST /web/:id/protection`) and Cloudflare's scan. An address shows by path only. A kept copy says when it was read and why, with a link to the connection; a part the app did not give is named; a failed report says why, with a fix on Apps; with none connected, how to connect |
 | Module tabs | The open tab's sections from `GET /api/<module>/report` as the person, side by side: figures with moves, a daily line with the period before, lists linking their pages, money in its currency; a 403 is left out, a failure said. Money opens on six months of money in, and out while Expenses is on in the same currency, the pressed month's payers, what brought them (each payer's CRM source), costs, and what is owed (`src/money-tab.tsx`) |
 | `/analytics/csv` | The period's days: actions, automatic, vendor, people, sign-ins, refused, failed |
 
 The charts are the kit's report charts (`@oltrem/core-ui`). Days are UTC; hours on the company's
 clock. Whose work narrows actions, not people figures.
+
+## The Analytics section
+
+The menu's own group (2026-12-24), beside Reports: a row for each connected service, or one row
+**Analytics** (`/analytics/services`: what can be connected, and what each gives) while none is.
+`src/services.tsx` is the map, one entry a page; `src/service-page.tsx` answers, `src/service-body.tsx`
+draws. Without Integrations (`connect` off): no row.
+
+| Address | Tabs, and the pages in them |
+|---|---|
+| `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
+| `/analytics/search-console` | Overview, Searches, Pages, Places. On Google: Is my page there?, Sitemaps |
+| `/analytics/google` | Overview, Sources, Pages. Actions: Key events, Sales. Audience |
+| `/analytics/cloudflare` | Overview, Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
+| the other services | one page, Overview |
+
+- A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
+  two websites of the same service, `item=` opens one thing beside the list (an error: `entry=`,
+  in the side panel), `only=` keeps to some visits (a row pressed on Traffic, `step:2`, `issue:`),
+  `live=1` is right now (every 30 seconds; nothing new answers 204).
+- `src/kept-pages.tsx`: the Improve pages; `src/health-pages.tsx`: Health. A flag goes off at once,
+  with an Undo; on asks first. A test is won only when PostHog calls the result significant.
+- `/analytics?tab=website&app=<connection>` stays the address by connection: it goes to that
+  service's page. An unknown page goes to the service's first; an unknown service is 404.
+- **A change** (a form of the page: resolve an error, switch or share a feature flag, start or stop
+  a survey or test, funnel steps, a Cloudflare setting) needs `connect.analytics.manage`; others see
+  no button. The audit row says the page, the act, the item and the value.
+- A page the service has not allowed says which permission it needs and how to give it, with the
+  way there for who may; any other failure is said with its fix, a kept copy with its age.
+- Visitors are never named and no address or email is shown. A visit plays in the page
+  (`/ui/replay.js`). The look is `/ui/ana.css`, loaded by these pages alone.
 
 ## The routes
 
@@ -111,11 +141,13 @@ clock. Whose work narrows actions, not people figures.
 | `GET /activity` (`days` 1 to 90, default 30; `to` in the last year; `who`; `area` or `action`) | `analytics.read` | `range` with `to`, the marks, an unusual last day, both periods' totals and days, areas (`trended` 8) with moves and daily counts, the `top` (10) actions, the `problems` (6) refused or failed most, people (`busiest` 8), the week of hours, the named work, how far the counts reach and rows waiting; with `area` or `action` all narrowed (`focus`), and `log` (10 rows) for `audit.read` |
 | `GET /web` (`days`) | `analytics.read` | `wired`, each app's report, `failed` |
 | `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`logo`, its provider id), `failed`; no figures read |
-| `GET /web/:id` (`days`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); 404 for any other id |
+| `GET /web/:id` (`days`, `only`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); `only=device:Mobile` reads those visits alone (PostHog); 404 for any other id |
 | `GET /web/:id/live` | `analytics.read` | That app's right now (PostHog): visitors in 5 minutes, pages in 30, views a minute; 404 otherwise |
-| `GET /web/:id/recordings` (`days`, `show`, `visit`) | `analytics.read` | That app's recordings (PostHog): 50 visits narrowed by `show`, and `visit`'s steps; a `show` it does not know or an id of another shape is 422; 404 for another app |
-| `GET /web/:id/list` (`of`, `days`) | `analytics.read` | That app's errors, events, visitors or privacy choices (PostHog), security events or Workers (Cloudflare); an `of` it does not know is 422; 404 for an app without that list |
+| `GET /web/:id/recordings` (`days`, `show`, `visit`, `only`) | `analytics.read` | PostHog's recordings; a `show` it does not know or an id of another shape is 422; 404 for another app |
+| `GET /web/:id/list` (`of`, `days`) | `analytics.read` | That app's events, visitors or privacy choices (PostHog), security events or Workers (Cloudflare); an `of` it does not know is 422; 404 for an app without that list |
 | `GET /web/:id/replay` (`visit`, `from`, `to`) | `analytics.read` | One recording for the player: its blocks (`key`, `start`, `end`), or with `from` and `to` (at most 20 blocks, else 422) that run as `application/x-ndjson`; a refusal is `{ok: false}` with the fix; 404 for another app |
+| `GET /web/:id/part` (`of`, `days`, `item`, `narrow`) | `analytics.read` | One page of the service's own ([which](../connect/docs/website-analytics.md)): figures and blocks, and `manage`; 422 for an `of` nobody has, 404 for a service without it |
+| `POST /web/:id/act` (`of`, `act`, `item`, `value`) | `analytics.read` and `connect.analytics.manage` | One change in the service: `{ok, done}` or why not |
 | `GET /parts` | `analytics.read` | The modules' sections (module, title, tab), whether `web` is wired, and today (UTC) |
 
 **AI (round 16, phase 2, with the AI add-on).** `GET /ai/state`, `POST /ai/explain` (`analytics.read`

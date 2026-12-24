@@ -51,7 +51,7 @@ Owed in [their own list](phone-tests-crm.md).
 
 ### Reports
 
-Owed in [their own list](phone-tests-reports.md), P3316-P3321.
+Owed in [their own list](phone-tests-reports.md), P5200-P5204.
 
 ### The Apps page
 
@@ -80,8 +80,6 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 | P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe or Square connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
 | P4794 | Automations, a new one, step Change a row in a table: a database with editing on, a table, Which row `email: …` and What changes `status: Paid`; run it | That one row says Paid, with a link to it on the run; Data, Changes undoes it. An address two rows have changes none and says so |
 | P4890 | Ask AI: “every Monday email me the unpaid invoices”; then “text the customer when an invoice is late” | Both cards, asking only what is missing |
-| P4815 | Billing, Products: press Cost, a product, type what it costs you, Save and next | The next product opens; each says what you keep. On a computer, paste a column from Excel |
-| P4855 | Audit log, Archive; press a month; switch Keep everything | Each log with its size and a download; a month under 24 months has no Delete |
 | P4803 | Sales, Bin: tick two, Put back, Undo; then one person alone | Both return, then go again; the note offers the company |
 | P4835 | Contacts, "…", Paste rows: rows of a spreadsheet, one you have among them | Tinted, one question for that person; Undo takes all back |
 | P4860 | Projects, "…", Timeline: press an amber week, Give it to, Undo | The step is theirs, then back |
@@ -99,15 +97,9 @@ None yet.
 | P4801 | Same server: Databases, press one, a table, a row | It reads whole, passwords hidden; Back leads back |
 | P4802 | Same page: Back up now, press, then hold the button | Only holding starts it |
 | P4803 | Same page: a database, star a table, a row; Terminal, `df -h` | Starred first; in colour |
-| P4817 | Same server: Settings, a person’s Terminal off, Undo | Their open Terminal closes; Undo gives the right back |
-| P4812 | Same server: Terminal, root | It asks what for, for the audit log. Two pasted lines are shown first |
-| P4811 | Same server, Overview: press CPU, press it again; drag over a graph | It opens and closes; one line reads all graphs |
-| P4818 | Same server, Overview: type “space” in the search | Only the disk’s are left |
-| P4863 | Same server, Databases: Back up all now, then Bring it back, Beside it; Try them now | A second database with the day in its name; how many came back |
-| P4864 | Same server, Running, Apps: Look for updates; Add an app, Umami | What is newer shows beside each app; Umami opens at its name with its first sign-in |
-| P4865 | Same server, Logs: What was done; Terminals; Not through Oltrem | Who did what, by day; Play on a Terminal; SSH sign-ins |
-| P4866 | Same server, Files: change a file, Save; its pencil, Earlier versions; Deleted | Red and green show what changed; Put it back as it was |
-| P4867 | Same server, Security, Connection: New key; End a Terminal open elsewhere | Online again within seconds; the Terminal closes |
+| P4804 | Servers, a server, Settings | One line: the same people as before; Change who opens them |
+| P4805 | Your own portal: Users and access, Platform; press a person, then a server's arrow, one right, Undo | Each press saves at once and is said; Undo puts it back |
+| P4806 | Same page: Give access, a person, two boxes, One week | Both stand on their line, under Ends soon too |
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
 | P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
 | P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |

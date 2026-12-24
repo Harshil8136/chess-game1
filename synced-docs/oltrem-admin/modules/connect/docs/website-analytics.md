@@ -2,7 +2,7 @@
 title: "@oltrem/connect: website analytics"
 status: living
 owner: vendor
-last_verified: 2026-12-09
+last_verified: 2026-12-24
 sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts, mcp.ts]
 ---
 
@@ -21,23 +21,19 @@ and exit pages, regions, cities, systems and campaigns among its lists; visits b
 weekday and hour on the company's clock (`hours`, `zone`); kinds of source with their bounce and
 visit length (`channels`); page speed per device at 3 visits in 4 (`speed`); pages where visitors
 got stuck (`trouble`); right now (`now`); and the app's own page for each part (`links`). PostHog
-adds five recordings (most errors, then most clicks), the five errors met most (`issues`), a funnel
-(`funnel`) of two to five steps, and the window before day for day (`previousDaily`). A figure an app
+adds five recordings, the five errors met most (`issues`), a `funnel` of two to five steps, and the window before day for day (`previousDaily`). A figure an app
 does not keep is left out.
 
 **PostHog** is asked four HogQL questions, two at a time (it answers three at once per project):
 the figures (which must answer), where visitors came from, where they are and what they use with
 the hours, then speed, stuck taps, right now, recordings, errors and the funnel. Right now is
-also a question of its own (`web.live`), every 30 seconds on a full view. Its recordings are two more questions
-side by side (`web.recordings`): the latest `RECORDINGS_MAX` (50) visits of the window from
-`session_replay_events`, each joined with its events (pages, stuck taps, device, country, funnel
-steps), narrowed by errors, stuck taps, a minute active, a phone or a funnel
-left unfinished; and one visit's first 200 events (`VISIT_ID` checks its id) told as steps, a
-stuck or repeated tap folded into the tap it marks. A funnel step is
+also a question of its own (`web.live`). Its recordings (`src/web-visits.ts`) are two more
+questions side by side: the latest `RECORDINGS_MAX` (50) visits of the window, each joined with its
+events and narrowed by `show` or `only`; and one visit's first 200 events (`VISIT_ID` checks its
+id) told as steps, a stuck or repeated tap folded into the tap it marks. A funnel step is
 a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote, so
 it is safe in the question), kept on the connection as the providers option `steps` and counted
-with `windowFunnel` (each step within a day of the one before). A question it does not answer is named in
-`missing`. A key's check asks the figures alone.
+with `windowFunnel` (each step within a day of the one before). One not answered is named in `missing`.
 
 **Cloudflare's domain** (`src/edge.ts`): beside a site tag, or alone, a Cloudflare
 connection reads its website's domain (`zone`, else the token's only domain, found with
@@ -70,24 +66,29 @@ Analytics, Fathom) carry no `zone`. Each part opens the app's own report where i
 An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API: fresh for `WEB_CACHE_SECONDS` (10
 minutes), kept `WEB_KEEP_SECONDS` (a day). Past its ten minutes it
 comes at once while a new one is read behind it; with no answer, the copy comes with `kept` (why).
-`connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone` and
-`waitUntil`; the module adds each app's `calls`) answers at most `WEB_MAX` (4) connections.
+`connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone`, `waitUntil`) answers at most `WEB_MAX` (4) connections.
 `connect.webApps(env, tenantId)` lists them, with logos (`mark`);
 `connect.webApp(env, tenantId, id, days, how)` answers one with every call of the request
 (`WEB_CALLS`), its kind (`service`) and the apps to move between, for its full view on Reports;
 `connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only), and
-`connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: without `run`
-its blocks (at most `REPLAY_BLOCKS`, 500), with `run` (at most `REPLAY_RUN`, 20, blocks) PostHog's
-answer itself, which the route streams on. It needs Session recording Read (a key) or
-`session_recording:read` (a sign-in); a refusal names that fix. `connect.webList(env, tenantId, id,
-{days, of})` (`web.list`) is one HogQL question for `errors` (`$exception` by issue, `LIST_MAX` 50)
-or `events` (each event in these days and the days before, `EVENTS_MAX` 100), two for `visitors`
+`connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: its blocks (at
+most `REPLAY_BLOCKS`, 500), or with `run` (at most `REPLAY_RUN`, 20) PostHog's answer streamed on. `connect.webList(env, tenantId, id,
+{days, of})` (`web.list`) is one HogQL question for `events` (each event in these days and the days before, `EVENTS_MAX` 100), two for `visitors`
 (the latest 50 by person, then everyone); it asks for no name, address or email. For Cloudflare it is `security` (`edgeEventsQuery`: the latest
 100 events and counts by action and host) or `workers` (`workersQuery`; needs the account ID and Account Analytics Read), 30 days at most; `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. `LISTS_OF` says
 which lists each kind keeps. The routes mount only with
 `registry`.
+
+**A service's own pages** (`connect.webSheet`, `src/sheet.ts`): `SHEETS_OF` names them for each
+service (PostHog 13, Search Console 5, Google Analytics 5, Cloudflare's speed). Each answers figures
+and blocks (trend, bars, table, grid, steps, flow, spots, answers, items, text), at most three
+queries at once, kept as a report is. PostHog's surveys, flags, experiments, dashboards, alerts and
+error states, emailed reports and notes each need one permission more, asked by the sign-in as
+optional; a refusal names it in `needs` and the rest goes on. Errors (`src/posthog-health.ts`) are
+counted from the events, so they show without it. `connect.webAct` (PostHog, `src/posthog-acts.ts`) changes one
+thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out.
 
 | Route (`/api/connect`) | |
 |---|---|
@@ -116,12 +117,11 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 `/client/posthog`), so the portal renews itself; Google's is renewed through the relay's
 `/renew/<id>`, which adds the secret.
 
-**Cloudflare** signs in to Cloudflare's own MCP server (`mcp.cloudflare.com`) with
-the relay's `/client/cloudflare`. Its token opens that
-server, not the API: every question goes through the server's `execute` tool as one
-`cloudflare.request({method, path, query, body})` the portal builds from data, never typed text
-(`src/mcp.ts`). The sites are each account's Web Analytics sites (up to 4 accounts); the reader
-asks the same GraphQL and `/zones` through it, renewed at `mcp.cloudflare.com/token`. A connection with a key (or an older one keeping it as `token`) reads the API as before.
+**Cloudflare** signs in to Cloudflare's own MCP server (`mcp.cloudflare.com`) with the relay's
+`/client/cloudflare`. Its token opens that server, not the API: every question goes through its
+`execute` tool as one `cloudflare.request(…)` built from data, never typed text (`src/mcp.ts`),
+renewed at `mcp.cloudflare.com/token`. The sites are each account's Web Analytics sites (up to 4
+accounts). A connection with a key reads the API.
 
 1. **Continue with <app>** posts `/connect/start`; the person allows access (read, and for
    Cloudflare optional setting changes).
@@ -137,13 +137,12 @@ asks the same GraphQL and `/zones` through it, renewed at `mcp.cloudflare.com/to
    key (`setCredential` with `replace`); then a first check.
 
 A renewal happens just before a read, from `RENEW_EARLY_MS` (5 minutes) before the end; of two at
-once, the loser reuses the winner's tokens. A refused renewal or read says "PostHog asked you to
-sign in again. Press Reconnect on the connection." A pasted key drops the tokens, and signing in the key.
+once, the loser reuses the winner's tokens. A refusal says to press Reconnect. A pasted key drops
+the tokens, and signing in the key.
 
 **The check** (`connect.analytics-check`, every 3 hours, "Check the analytics apps" on Scheduled
 jobs): up to `DAILY_AT_ONCE` (3) connections unchecked for 20 hours, oldest first, one at a time. A
 change of state is logged once.
 
 **Words.** Buttons say "Continue with <app>" and "Reconnect", never "Sign in with": Safe Browsing
-flagged a portal as phishing for a logo beside sign-in words and a key box. No page shows both
-together; a key box is `SecretInput` (hidden typing, not a password box).
+flagged a portal for a logo beside sign-in words and a key box. No page shows both; a key box is `SecretInput` (hidden typing, not a password box).
