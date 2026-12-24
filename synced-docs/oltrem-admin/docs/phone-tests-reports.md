@@ -17,3 +17,4 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 
 | # | Where | What you should see |
 |---|---|---|
+| 1 | Reports, Website, the PostHog app, Privacy choices | How many accepted and how many kept to the essential, then each answer; only an accepted one says Watch |
