@@ -197,18 +197,17 @@ letter from a person with a read reply address; DMARC to `p=quarantine` once rep
 Gmail Postmaster Tools and Yahoo's Sender Hub (free); a few customers replying or moving one email
 to Primary. Why November's tests landed in Promotions: [cause](../archive/records/2026-11-12-promotions-tab-cause.md).
 
-**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?" in four
-tabs from `GET /api/email/deliverability` (stored checks, 30 `email_daily` rows; no provider, no
-DNS): Overview (the score, what to fix, 30-day rates: spam 0.1% target, 0.3% limit; bounces 2%),
-Sending log, Usage and limits, Domains. The DMARC helper offers the next record (none, quarantine,
+**Deliverability** (`/email/deliverability`) answers "will our email land in the inbox?"
+from `GET /api/email/deliverability` (stored checks, 30 `email_daily` rows; no provider, no DNS): one
+sentence, then numbered steps with the missing records to copy, or **Add them for me** on the
+portal's own Cloudflare; 30-day rates (spam 0.1% target, 0.3% limit; bounces 2%) and sends left. The DMARC helper offers the next record (none, quarantine,
 reject) only after 30 days of aligned mail, as the reports sent to a mailbox here say
 (`rua=mailto:`, `modules/email/src/dmarc.ts`: totals only, a bucket object a report, 400 days);
 paste-only, as the Cloudflare route only adds records.
 
 ### 6.1 The portal's own notices: Updates, and the one sure way to Primary
 
-Sign-in notices and alerts are what Gmail calls Updates ("automated confirmations, notifications,
-statements, and reminders"), and the reader's actions count most. So the one sure way is the
+Gmail files sign-in notices and alerts under Updates. The one sure way to Primary is the
 reader's own filter, which the portal makes for each person: `GET /api/email/primary` names the
 main and sender addresses; the Notifications page turns them into a Gmail filter file and a contact
 card, with steps for Gmail and Outlook and **Send me a test** (`POST /api/email/primary/test`); the

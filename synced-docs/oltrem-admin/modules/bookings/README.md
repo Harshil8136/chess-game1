@@ -91,7 +91,7 @@ if still free, else the host is told to pay it back. No refund is made by itself
 | `GET /board` (`day`), `GET /resources/:id/week` | `bookings.book` | What the two pages draw, minutes on each day's clock |
 | `GET`, `PUT /bookings/:id`, `POST .../restore` | `bookings.book`, booker or manager | Moves one, or its `title` alone; a client's only by `POST .../letter`, which emails them what `GET .../letter` says; takes a cancel back |
 | `GET /public` | `bookings.manage` | Clients book |
-| `GET /public/page` | `bookings.book` | A page that takes bookings now, to send: title, path |
+| `GET /public/page` | `bookings.book` | A page that takes bookings now: title, path (`times=1`: next open times) |
 | `GET /resources/:id` (`day`) | `bookings.book` at its place | A day's bookings (100), its week, the last day allowed |
 | `POST /bookings` | `bookings.book` at the place | Books a day, from a time, for minutes |
 | `DELETE /bookings/:id`, `DELETE .../series` | `bookings.book`, booker or manager | Cancels one not ended; with `series` the later ones of it too, and `restore` brings back what went together |

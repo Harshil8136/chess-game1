@@ -77,16 +77,13 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P4731 | Bookings: press one that is free all day; then **Coming up** | Booked, with a line and Undo; what is still to come |
-| P4790 | Connect Twilio, Bird or Quo, then text its number from a client’s phone | Within 15 minutes the text is on their page, with one task to answer |
-| P4791 | On a client’s page, More, Texts (or Text back under their text): write one, Send; then text Stop from their phone and send again | It arrives and stands in the conversation; after Stop the box is gone and says why |
 | P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe or Square connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
 | P4794 | Automations, a new one, step Change a row in a table: a database with editing on, a table, Which row `email: …` and What changes `status: Paid`; run it | That one row says Paid, with a link to it on the run; Data, Changes undoes it. An address two rows have changes none and says so |
 | P4815 | Billing, Products: press Cost, a product, type what it costs you, Save and next | The next product opens; each says what you keep. On a computer, paste a column from Excel |
 | P4855 | Audit log, Archive; press a month; switch Keep everything | Each log with its size and a download; a month under 24 months has no Delete |
 | P4803 | Sales, Bin: tick two, Put back, Undo; then one person alone | Both return, then go again; the note offers the company |
 | P4835 | Contacts, "…", Paste rows: rows of a spreadsheet, one you have among them | Tinted, one question for that person; Undo takes all back |
-| P4853 | Projects, "…", Timeline: press an amber week, Give it to, Undo | The step is theirs, then back |
+| P4860 | Projects, "…", Timeline: press an amber week, Give it to, Undo | The step is theirs, then back |
 
 ## Passed
 
@@ -104,11 +101,17 @@ None yet.
 | P4811 | Same server, Overview: press CPU, press it again; drag over a graph | It opens and closes; one line reads all graphs |
 | P4818 | Same server, Overview: type “space” in the search | Free up disk and See what fills the disk are left; the empty box shows all |
 | P4819 | Same server, Running, Web addresses: Details of one | Its requests by the hour, errors and the pages asked most |
+| P4861 | Same server, Running, Jobs: press one; Make a job, Free up disk | How its last times went; the new one stands in the list with its next time |
+| P4862 | Same page, Scripts: New script, Save on this server, Run | What it printed shows above the list; Edit keeps each version |
+| P4863 | Same server, Databases: Back up all now, then Bring it back, Beside it; Try them now | A second database with the day in its name; how many came back |
+| P4864 | Same server, Running, Apps: Look for updates; Add an app, Umami | What is newer shows beside each app; Umami opens at its name with its first sign-in |
+| P4865 | Same server, Logs: What was done; Terminals; Not through Oltrem | Who did what, by day; Play on a Terminal; SSH sign-ins |
 | P4810 | Same server: Terminal, Recorded Terminals, Play | Unchanged: what the Terminal showed |
 | P4830 | System, Alerts: press a row with several alerts, one of them, then Back | One row for each cause; the alert opens from below with What to do and one button; Back leaves the row open |
 | P4831 | System, Status: press the first thing to put right; Back; press a part | It opens the page it is done on (the Cloudflare key opens its steps there); the part shows its checks, problems first |
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
-| P4851 | Same page: Plan amounts and prices, change one, Save | A higher amount counts at once, a price from the 1st |
+| P4851 | Same page: Plan amounts and prices; open one, type a price; Undo; then Save | Each client on a line, and what the price means as you type. A higher amount counts at once, a price from the 1st |
 | P4852 | A client past an amount with a price: Invoice extra use | The draft is in Invoices on the 1st, unsent |
 | P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
 | P4854 | Invoice extra use, On the monthly invoice | The lines join the client's next draft, never twice |
+| P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |

@@ -2,8 +2,7 @@
 
 What the company keeps on hand. Each item sits at a place whose
 roles decide who sees and who changes it, with a unit, a SKU and a reorder point. The quantity
-changes only by a move (stock in, stock out, a count or a transfer), and every move is kept. When an item reaches its reorder point it waits in Needs you for the people who
-restock it. An add-on, off on a new portal.
+changes only by a move (stock in, stock out, a count or a transfer), and every move is kept. At its reorder point it waits in Needs you. An add-on, off on a new portal.
 
 ## Using it
 
@@ -19,7 +18,7 @@ Limits are `LIMITS` in `src/base.ts`.
 
 | Part | What it is |
 |---|---|
-| Name, SKU, unit, note | `name` (200), `sku` (60, unique at its location when not empty), `unit` (20), `note` (500) |
+| Name, SKU, code, unit, note | `name` (200), `sku` (60, unique at its location), `code` (the maker's, read at `/code`), `unit` (20), `note` (500) |
 | Quantity | On hand and reorder point, plain numbers with up to three decimals (kept in thousandths), at most 1,000,000,000 |
 | Place | Chosen when the item is added; it stays there (stock moves, the item does not) |
 | State | Out (none on hand), Low (at or below a reorder point above 0), or fine |
@@ -64,7 +63,7 @@ falls to its reorder point, for automations.
 `stock_items` and `stock_moves` (what was on hand before and after, by whom, from which source), in
 thousandths. A SKU in use is `KIT-E-0409`.
 
-Not built: purchase orders; costs and values; barcodes.
+Not built: purchase orders; costs and values.
 
 ## From Receiving and Shipping
 

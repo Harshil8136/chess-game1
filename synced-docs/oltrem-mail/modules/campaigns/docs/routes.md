@@ -17,17 +17,19 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | Routes | Capability | What they do |
 | --- | --- | --- |
 | `GET /places` | `campaigns.write` | Where the person may start one |
-| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list (name, stage, counters); one with counts, today, preview, `missing`, `files`; its people 100 a page (`more` if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
-| `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/test` | `campaigns.write` | A draft (`name`; or whole: `subject`, `body` or `design`, `listId`), its fields or `design`, sender (`campaigns.send` once sending), deleting (archives its design), a test |
+| `GET /campaigns?status=&archived=`, `GET /campaigns/:id`, `GET :id/recipients?status=&page=` | `campaigns.read` | The list (name, stage, counters, `came`); one with counts, today, preview, `missing`, `files`; its people 100 a page (`more` if there is a next), by sending state or by what became of the message (`delivered`, `bounced`, `complained`, `unsubscribed`, `opened`, `clicked`, `notsent`) |
+| `POST /campaigns`, `PATCH /campaigns/:id`, `DELETE /campaigns/:id`, `POST :id/test` | `campaigns.write` | A draft (`name`; or whole: `subject`, `body` or `design`, `listId` or a `group`'s people of now), its fields or `design`, sender (`campaigns.send` once sending), deleting (archives its design), a test |
+| `POST :id/pictures` | `campaigns.write` | A letter's picture: JPEG, PNG or GIF, 1 MB, 30 each; public at `GET /hooks/campaigns/p/:campaign/:file`, gone with the draft |
 | `POST :id/files?name=&mode=` (`everyone` or `each`), `DELETE :id/files/:fileId` | `campaigns.write` | A draft's files |
 | `POST :id/use-list` (`listId`, `add`, `part`: a `field` and up to 20 `values`, '' being empty; kept as `listPart` for a copy or the same list again, null for all of it), `POST :id/remove-people` (`emails`), `GET :id/suggestions` | `campaigns.write` | A saved list, taking off waiting people, suggestions `{ items }` |
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `restDays`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
+| `GET /campaigns/by-list` | `campaigns.read` | Per saved list: when last mailed, and if one is sending or paused |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
 | `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after; `clickers` (50 at most) and `called`, the rows with a call task |
 | `POST :id/called` | `campaigns.write` | `{rows, undo?}`: marks who got a call task; nothing is sent |
-| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate, design as of now (`nonClickers`: who got it, no click, no answer); save a draft's name, subject, preview text, topic, words (no audit; changed words withdraw an ask); the A/B test |
+| `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate, design as of now (`nonClickers`: who got it, no click, no answer); save a draft's name, subject, preview text, topic, letter (no audit; a change withdraws an ask); the A/B test |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |
 | `POST :id/start` (`at`), `/unschedule`, `/pause`, `/resume`, `/cancel`, `/decide` (`choice`) | `campaigns.send` | The stages; `start` answers `asked` or `approvedAlone` |

@@ -17,10 +17,8 @@ Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the ch
 
 | # | Open | You should see |
 |---|---|---|
-| P4715 | On a contact, ask "change the phone to 604 555 0142" | Changed, with Undo |
-| P4716 | On a draft invoice, ask "twelve chairs, and delivery for 40" | The lines changed, with Undo |
-| P4717 | On a field job, ask "move it to Friday at 2" | Moved, with Undo |
-| P4718 | On Users, ask "press Invite for me" | Invite is marked for you |
+| P4720 | In AI, Keys, press Rotate on a key and paste a new one | "It works", or why; a refused key changes nothing |
+| P4721 | Expenses, Yours: add a receipt's photo | Reading with its seconds, then how many boxes were filled, what to type yourself, the model; a failure says why, with Try again |
 
 ### More services, 23 December
 

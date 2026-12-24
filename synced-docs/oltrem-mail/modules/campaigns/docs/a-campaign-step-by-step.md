@@ -2,7 +2,7 @@
 title: "@oltrem/campaigns: a campaign, step by step"
 status: living
 owner: vendor
-last_verified: 2026-11-26
+last_verified: 2026-12-23
 sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 ---
 
@@ -14,19 +14,20 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 
 | Stage | What happens |
 | --- | --- |
-| Draft | A name and a place, then a subject, plain-text message with merge fields, and people. Only a draft is changed or deleted |
+| Draft | Only a draft is changed or deleted |
 | A saved list | **Send email** on a list opens `/campaigns?list=<id>`: a draft named for the list and the day |
-| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`), which records why each person may be emailed; no CSV or typed address. A draft nobody is on takes the first list whole; later ones add, or replace on the builder unless **Keep the people already on it** is ticked. **Take people off** too |
-| From | A bulk sender the person may use, on a passing domain, the domain's bulk default first; changeable until sent or cancelled. An address that also sends everyday mail is warned against |
+| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`), which records why each person may be emailed; no CSV or typed address. The first is taken whole; a later one replaces it unless **Keep the people already on it** is ticked. **Take people off** too |
+| From | A bulk sender the person may use, on a passing domain, the bulk default first; a pick saves; changeable until sent. An address of everyday mail is warned against |
 | Merge fields | `{{first_name}}`, or `{{first_name\|there}}` with words for empty; `{{email}}` and `{{name}}` always exist |
 | **Personalization** | Each field the message names, with its state (From a column, N empty, **N would be blank**, Same text for everyone), **Value from** (a column, a known other name such as `Celular` for `phone`, or `SAME_FOR_EVERYONE` `-`) and **Default value**, saved by `POST /campaigns/:id/fields`. A field anyone would get blank stops the start until it has a default |
-| The message | The text with the locked footer (business name, address, contact, then `campaigns.footer` if set), the unsubscribe link and headers, plus an HTML copy as a plain letter. The preview is the first person's (or an example's), with the likely Gmail tab (`tabSigns`) |
+| The letter | Typed where it stands (`letter-page.tsx`, `letter-script.ts`), autosaved. Words alone are the plain message; a picture, finished job, booking page, button or line makes a design of its own (`letter.ts`; a shared one is copied), which takes `email.templates.write`. A button that opens nothing or a missing picture stops the start |
+| The message | The text with the locked footer, the unsubscribe link and headers, plus an HTML copy as a plain letter. The page shows the first person's |
 | Template | Instead of text, a saved template for campaigns the person may read (a Write-only one is refused); its version is fixed at the start |
-| Files | Kept by the email module: everyone's, or each person's (an address in the file name, or the list's `file`, `files`, `attachment`, `attachments` or `archivo` column, split by `;`). Over 10 MB (up to 95 MB), or through a provider that fetches none, they go as 30-day links. With per-person files, someone without one is skipped and counted. Attached, one email a call. Only a draft takes or loses files |
+| Files | Everyone's, or each person's (an address in the file name, or the list's `file`, `attachment` or `archivo` column, split by `;`). Over 10 MB (up to 95 MB), or through a provider that fetches none, they go as 30-day links. With per-person files, someone without one is skipped and counted. Attached, one email a call. Only a draft takes or loses files |
 | A test | To the signed-in person, as the first person gets it, subject `[Test]` |
 | Approval | Over `campaigns.approval_over` (1,000; 0 for none) it is asked for, with an alert; another approver says yes (it starts) or no with a note; a change to words, fields or files withdraws the ask. When nobody else may approve (up to `PEOPLE_CHECKED` 50 checked; not the Vendor), an Owner or the Vendor with `campaigns.approve` approves alone, audited `approvedAlone` |
 | Pace | Messages a run (1 to 1,000), a daily cap, sending hours and days in the client's `timeZone`; empty uses the settings; **Track opens and clicks**, off by default (2026-12-11); changeable while running |
-| Start | Now, or in 1, 3, 12, 24 or 48 hours (90 days by API). It needs the gate (`gate.ts`): subject, message, people, filled fields, none of a new design's starting words or its sample link, business details, one person with consent, a passing sender; what is missing is named. **Back to draft** undoes a later start before anyone is sent to |
+| Start | Asked once more (**Send to N people?**, with when). Now, or in 1, 3, 12, 24 or 48 hours (90 days by API). It needs the gate (`gate.ts`): subject, message, people, filled fields, none of a new design's starting words or its sample link, business details, one person with consent, a passing sender; what is missing is named. **Back to draft** undoes a later start before anyone is sent to |
 
 ## Sending it
 
@@ -37,13 +38,13 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | While it runs | People added or waiting ones taken off. The wording or template changes only while paused, as a new version |
 | Waits | Outside its hours; a sender that cannot carry bulk (warning); the day or the provider's allowance used up (until 00:05 UTC); a named slow down. Refusals three runs in a row (`REFUSALS_TO_PAUSE`) pause it, critical alert |
 | Unclear | No answer is resent under the same key next run while the provider honours keys (Resend, 24 hours). Unkeyed, or after 23 hours (`REPEAT_WITHIN_MS`), those people are unclear until someone with `campaigns.send` sends again, counts them sent or not. |
-| Who got what | The newest 50 who clicked, kept with the figures, come first; the rest from the email module's report (one join, 50 a page), each with the visit or quote that waits (`related?each=1`). What to do now: call tasks for clicks with an open quote (five a press, Undo), the letter again |
+| Who got what | The newest 50 who clicked come first, then the email module's report (50 a page), each with the visit or quote that waits (`related?each=1`). What to do now: call tasks for clicks with an open quote (five a press, Undo), the letter again |
 | Pause, resume, cancel | A pause stops runs until resumed; a cancel ends it, the unsent staying unsent |
 | **Run now** | `campaigns.run`: the next run at once, within every limit (`POST /campaigns/:id/run`, audited `campaigns.run-now`); a later start starts now. A run holds the campaign four minutes (`held_until`): pressed mid-run it says so |
-| Run log | The newest 20 runs, waits and failures (`run_log`) with who pressed Run now. Each run keeps the provider's answers for the unsent (`answers`), the top five shown |
-| A run that fails | Its page and the audit (`campaigns.run-failed`) say why, with a warning; three in a row pause it, critical |
+| Run log | The newest 20 runs, waits and failures (`run_log`), who pressed Run now, and the provider's top five answers for the unsent |
+| A run that fails | Its page and the audit (`campaigns.run-failed`) say why; three in a row pause it, critical |
 | The sender's name | Every half hour after 200 sent, the latest 1,000 reports are read: over 0.1% spam or 5% hard bounces pauses it, critical alert (`campaigns.protect`) |
-| Sent | Once nobody waits: marked sent, figures audited, and the starter emailed once with `campaigns.summary` |
+| Sent | Once nobody waits: figures audited, the starter emailed once (`campaigns.summary`) |
 | Tidying | **Delete blank drafts** (`POST /campaigns/remove-blank`; the job does it after 7 days); finished ones are archived and taken back; nothing archived is deleted |
 
 Each message carries the key `campaigns:<campaign>:<person>`, where delivery reports find it. With

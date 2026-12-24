@@ -18,6 +18,8 @@ the plan's outside calls less `CALLS_KEPT` (10), stopping before the day's datab
 **Room today** (`GET /room`) shows what is left. A run never hands a provider more than
 its `left`; at none, the campaign waits until the time given, else tomorrow.
 
+**What came of it.** Once a day the same job stores in `tally.came` the quotes, visits and invoices of those who clicked, from the click to 14 days after their message (sent 3 to 60 days ago; the kit's `came`); a reader sees only the kinds they may.
+
 **Old campaigns (`filed.ts`, 2026-12-22).** From 70% of the database's size limit, the
 `campaigns.file` job moves the people of campaigns that ended 365 days ago, with their messages' rows, to
 `archive/campaigns_recipients/<id>/`, 500 a file, each read back before its rows go. The page, filters and
@@ -46,9 +48,9 @@ refused one; an unsubscribe or complaint stays (`KIT-E-2505`).
 
 | Path | Shows |
 | --- | --- |
-| `/campaigns` | Stage chips with counts (all, drafts, scheduled, sending, sent, archived) and **Do not mail**; search; **New campaign**; **Duplicate** on each row; **Archive finished** and **Delete blank drafts**, each asking first; **Room today** |
+| `/campaigns` (`src/list-page.tsx`) | Rows in three groups: **Next**, **Not finished** (Resume, Open), **Sent** (clicks and what came of it); **Find a campaign**; a closed line with cancelled ones, the archive, **Do not mail** and tidying |
 | `/campaigns?show=suppressed` | The do-not-mail list, searched by address, with **Add addresses** and **Take off** |
-| `/campaigns/:id` | A draft opens the **builder** (six lines, the message beside them); a campaign that has left opens its **results** (People, Message, Mailboxes tabs). `?tab=settings` or `?view=classic` is the long page: chips (stage, place, starter, sender, version, approver); the commands; an approval; the progress and **Run log**, live every 10 s; unclear people; **From**; **Message**; **Pace**; people; **Files**. **Send me a test** says "on its way" only when `/api/email/ready` is ready |
+| `/campaigns/:id` | A draft opens its letter; a campaign that has left opens its **results** (People, Message, Mailboxes tabs). `?tab=settings` or `?view=classic` is the long page with every control, with **Run log**. **Send me a test** says "on its way" only when `/api/email/ready` is ready |
 | `/campaigns/:id` (sent) | **Mailboxes** tab (Gmail, Microsoft, Yahoo and AOL, Apple, others); **Download people**; ten minutes after the last run with no report back, a notice with **Register delivery reports** (`/email/settings/connect#reports`) |
 | `/campaigns/:id/live` | The progress alone, one row read, swapped in by `data-live` |
 

@@ -44,6 +44,7 @@ The people bulk mail goes to, on Campaigns, Audience (`/campaigns?tab=audience`;
 
 | Part | What it does |
 | --- | --- |
+| The page | Lists and groups as rows with when each was last used; everyone is one line; people show on a search or a press. **New group** is one sentence (`group-rule.ts`): who, since when, and what more; it counts at each pick, then **Write to them** or **Keep as a group** |
 | Filling a list | A CSV (1 MB, `readCapped`; `readList` finds the address column by heading or by values; other columns are merge fields; past 30 the needed first, the rest named) or typed or pasted addresses (`typedCsv`: lines, commas, semicolons or tabs, `Name <address>`). Adds, updates repeats, or replaces all. 50,000 people a list (`LIST_PEOPLE_MAX`) |
 | Adding, on the page | **Contacts** and **Add contacts**: **From your contacts** (the CRM or Customers, by right), **Upload a file** (`GET /lists/sample`), **Paste addresses**, **From your email** (`GET /lists/:id/suggestions`). Each asks **Permission to email them** |
 | The reason | Asked at every import: `asked`, `customers` or `other` with a note. Each person keeps it, with who and when |

@@ -18,6 +18,6 @@ capabilities on bit plane 49, read at the list's place: `checklists.read`, `.fil
 | Privacy request | What the person answered, with notes and whether there is a photo |
 
 An answer keeps who gave it until another replaces it, which the audit log says. Every name, step and ready answer is the client's own.
-`/ui/ck-fill.js` sends the answers one after another and keeps them while the portal cannot be reached,
+`/ui/ck-fill.js` sends the answers one after another; with no signal they wait on the device (`wait.js`), counted on the page (`keep-up.js`), and count from when they were given,
 `/ui/ck-number.js` is − and + of a number; without them each is a form. Routes are under `/api/checklists`, their shapes in `src/types.ts`,
 limits in its `LIMITS`.

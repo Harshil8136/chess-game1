@@ -94,7 +94,7 @@ which then offers the release before. Selected twice for one release, it goes ba
 
 11. **Reads every portal for Client portals** (`fleet-view.ts`): one read-only query each, five at once,
    60 s in all: counts, states and dates, 7 days of the kit's own errors (title and code, never the message), and its use
-   (`fleet-usage.ts`: this month and the last by day, a total a month). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `clients.watch` on there; an off stays off.
+   (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan is written to the client's `settings.plan_stop`. Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `clients.watch` on there; an off stays off.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 

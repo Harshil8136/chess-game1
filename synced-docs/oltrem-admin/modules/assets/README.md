@@ -1,8 +1,7 @@
 # @oltrem/assets
 
 The company's equipment (laptops, phones, keys, tools) at each place, and who holds which since when.
-An item is handed on, given back or taken back, each undone in one press; it is retired once nobody
-holds it, saying why. Every move is kept. What people whose account is off still hold shows in Needs
+An item is handed on, given back or taken back, each undone in one press; every move is kept. What people whose account is off still hold shows in Needs
 you and on top of the page, with the email that asks for it.
 
 ## Using it
@@ -27,8 +26,8 @@ Limits are `LIMITS` in `src/assets.ts`.
 
 | Part | What it is |
 |---|---|
-| Name, tag, notes | `name` (200, as Laptop 14"); `tag` (100), one item per tag in the company or none (`KIT-E-3401`); `notes` (2,000) |
-| Holder | A person of the company and since when; none when available |
+| Name, tag, code, notes | `name` (200); `tag` (100), one item per tag in the company or none (`KIT-E-3401`); `code`, read at `/code`; `notes` (2,000) |
+| Holder | A person of the company, since when and `due` back (late: Needs you) |
 | Retired | When, with the reason in its moves; it no longer moves |
 | Moves | `MOVES`: added, given (to whom, `note` 500), returned, retired (why), with who and when; the newest `moves` (50) shown |
 
@@ -50,7 +49,7 @@ nobody holds it.
 |---|---|---|
 | `GET /items` (`view` `VIEWS`, `find`) | `assets.self` | `listed` (200) from `scanned` (1,000), with places and counts |
 | `POST /items`, `/items/many` | `assets.manage` at the place | Adds one, or `added` (100) with who has each |
-| `GET /items/:id` | `assets.self`, holder or viewer | One with its moves |
+| `GET /items/:id`, `/codes?code=` | `assets.self`, holder or viewer | One with its moves; what a label names |
 | `PATCH /items/:id`; `POST …/give`, `/retire` | `assets.manage` at its place | Changes it; hands it on; retires it |
 | `POST /items/:id/return` | `assets.self`, holder or manager | Back on the shelf |
 | `POST /undo` | `assets.self` | The person's own last move, `UNDO_SECONDS` (25) |
@@ -61,14 +60,14 @@ Module parts: search, Needs you, the leaving list and the privacy answer. Audite
 
 ## Tables and errors
 
-Migration `0034`: `assets_items` (place, name, tag, notes, holder and since, retired) and
+`0034`, `0347`: `assets_items` (place, name, tag, notes, holder and since, retired) and
 `assets_moves` (item, move, person, who, when, note).
 
 Block `34xx`: `KIT-E-3401` the tag names another item, `3402` not a person of the company who is on,
 `3403` it can no longer change that way. Bad input or retiring without a reason is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
-Not built: photos and signatures at hand-over; value and purchase date; reminders to give back.
+Not built: photos and signatures at hand-over; value and purchase date.
 
 ## Tests
 

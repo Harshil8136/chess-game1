@@ -46,18 +46,6 @@ account and SPF lookups against the limit of 10
 ([setup](setup.md#4-a-backup-provider-and-the-spf-limit)). The portal never sends past a known
 limit; Cloudflare's free route carries staff mail and alerts on top.
 
-**How complex is setup?** A provider: type the From address, paste the key (a tap on a logo only
-when the key does not name its provider); the portal does the rest and sends a test. Cloudflare:
-one button; each staff member presses Cloudflare's confirmation link once.
-
-**Is it worth it?** Yes, for "the simplest, cheapest, safest mail for a small business": one home
-for all mail, free staff mail and alerts, an inbox that would cost $6 to $8 a mailbox a month,
-bulk mail never sent twice and honouring consent, 12,000 to 15,000 free emails a month. Not to
-replace providers for customers' mail (Cloudflare forbids it), run a mail server, or copy Google
-Workspace.
-
-**Both setups in one repository?** Yes: one Mail setup page, two cards; a business can use both.
-
 ## 2. What it is, and is not
 
 It is sending, setup, templates, lists, campaigns, an optional inbox and forwarding, using the
@@ -92,8 +80,7 @@ change in a move, so clients upgrade with no data change.
 |---|---|
 | Journal | A row before each message leaves; a retry finds it; a missing Sent copy is restored from it |
 | Consent in three scopes | Leaving a series, the newsletter or everything are separate choices |
-| Do-not-mail by address | Filled by "leave everything", hard bounces and complaints, contacts or not |
-| Checked twice | When a campaign is planned and again just before each send (M-4) |
+| Do-not-mail by address | Filled by "leave everything", hard bounces and complaints; checked again before each send (M-4) |
 | Unsubscribe scanners cannot press | The link opens a page whose button acts; mail apps get one-tap headers (Gmail and Yahoo's rule) |
 | Every recipient written first | One row per intended message before sending, so a campaign survives a crash |
 
@@ -118,12 +105,10 @@ R2 10 GB, 1 million writes and 10 million reads a month.
 
 ## 7. What one message costs
 
-Estimates from the design: a send writes about 4 rows and reads about 10; each delivery report
-about 2 writes; an arrival about 10 writes and one R2 write under 3 ms; opening a message one read
-and one range read, no parsing; a page of conversations about 50 reads. At 500 sends and 50
-arrivals a day that is about 5,500 rows written (5.5% of the day) and 1,600 requests (under 2%).
-Lists page by the last row seen, never OFFSET. A received message takes about 4 KB of D1 (75 MB a
-year at 50 a day); R2 holds about 130,000 messages of 75 KB in 10 GB; retention keeps both in bounds.
+Estimates: a send writes about 4 rows and reads 10; a delivery report writes 2; an arrival 10 and one
+R2 file. 500 sends and 50 arrivals a day are about 5,500 rows written (5.5% of the day) and 1,600
+requests. A received message takes about 4 KB of D1; R2 holds about 130,000 messages of 75 KB in
+10 GB; retention keeps both in bounds.
 
 ## 8. Getting mail into the inbox, not spam
 

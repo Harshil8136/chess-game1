@@ -1,15 +1,16 @@
 # @oltrem/campaigns
 
 Bulk email: a message written in the portal, sent to a saved list, in chunks within a
-daily limit the email provider's plan allows. Every message carries the one-click unsubscribe Gmail
-and Yahoo ask of bulk senders (RFC 8058); addresses that unsubscribe, complain or bounce
-are kept on the company's do-not-mail list (the email module's) and never mailed a
+daily limit the email provider's plan allows. Every message carries one-click
+unsubscribe (RFC 8058); addresses that unsubscribe, complain or bounce
+are kept on the company's do-not-mail list and never mailed a
 campaign again. A campaign sits at a place of the company; the roles held there decide who may
 read, write and send it, from a sender on a domain that passes its check.
 
-A campaign is a saved template or plain text, sent to a saved list by an engine that
-loses nothing in silence: every five minutes it hands each due campaign's next people to the email
-module's bulk pipe, within the plan, the day's limit and the campaign's pace. An answer
+Every five minutes the engine hands each due campaign's next people to the email
+module's bulk pipe, within the plan, the day's limit and the campaign's pace. At the plan's emails for the month
+(`settings.plan_stop`, the Vendor's) campaigns wait until the 1st; what a service of
+the client's own sends neither counts nor waits. An answer
 that never came is resent under its key or left to a person; three refusals in a row, or spam
 and bounces past the providers' limits, pause it with an alert. A large send waits for an approver (the Owner's own yes if nobody else may). When done, the starter is emailed how it went.
 An AI app's guide is in `src/guide.ts`.
@@ -26,9 +27,6 @@ Starting a campaign counts the people waiting (`mails`), so an API key's limits 
 | [errors](docs/errors.md) | Errors; not built yet; tests |
 
 ## Sending limits
-
-The Campaigns page ends with the day's room (`GET /room`), as bars with a forecast, percent cards
-or one status (`?limits=bars|cards|status`, kept in a cookie).
 
 **Consent and the gate (2026-12-20).** A campaign's people come only from a saved list
 (or a form, below). Only people whose consent record (`email_consent`) allows marketing on the
@@ -50,4 +48,4 @@ start counts the list again and asks for a yes by everyone with a date; past tha
 its list or field, it pauses. Three days late, it is not sent. The To line
 (`who-parts.tsx`) offers all three: list, sign-ups, date.
 
-**The list, the builder and the results (2026-12-21).** A slim list; a draft opens in a builder (autosave, Duplicate, A/B subject test); a sent one shows its results. Steps: [here](docs/a-campaign-step-by-step.md).
+**The list, the builder and the results (2026-12-21).** A draft opens as its letter, typed there (autosave, A/B test); a sent one shows its results. Steps: [here](docs/a-campaign-step-by-step.md).

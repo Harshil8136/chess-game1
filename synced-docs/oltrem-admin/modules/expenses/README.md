@@ -44,7 +44,7 @@ Limits are `LIMITS` in `src/expenses.ts`.
 | Currency | `expenses.currency` (empty: the portal's currency) at the claim; kept; sums by currency |
 | Category | `CATEGORIES`: travel, meals, supplies, equipment, services, other |
 | What for, where | `description` (1,000), `merchant` (200); the day spent is today or before |
-| Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`). With AI on, a photo fills New expense's empty boxes and each says where it was read (`/ui/pic.js`) |
+| Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`). With AI on, a photo fills New expense's empty boxes; beside it stand each value and where it went, the model, or why it failed and Try again (`/ui/pic.js`) |
 | State | `STATES`: waiting, approved or declined once, paid; withdrawn while waiting. Only a claim in the right state changes, so two answers give one (`KIT-E-3302`) |
 | Kept for later | As typed so far with its receipt, 20 a person (`kept` JSON, `0252`), seen by its person alone; the row stands as withdrawn, so nothing counts it, until it is sent |
 | For a client | `client`, asked while Billing is on. After its yes, whoever decides and makes invoices there puts it on that client's waiting draft or a new one (`billing`, `invoice_id`, `0253`); a voided invoice frees it. The receipt stays here |

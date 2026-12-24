@@ -132,13 +132,14 @@ All need `email.senders.use` ([Write](write.md)).
 
 | Route | Capability | What |
 |---|---|---|
-| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with counts (at most 1,000; saved only on a press), and 50 people from `email_consent` by chip (all, may, ends, dnm), group or address start |
-| `POST /audience/counts` | `email.lists.read` | Count the groups again |
-| `POST /audience/groups` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic) and `topic` |
+| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with counts (at most 1,000; saved on a press), 50 people by chip (all, may, ends, dnm), group or address start |
+| `POST /audience/counts` | `email.lists.read` | Count again |
+| `POST /audience/groups`, `DELETE /audience/groups/:id` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic), `topic`, `days` (within; below zero, before) and `ending`; named by itself without a `name`. Built-in ones stay |
+| `GET /audience/count` | `email.lists.read` | How many a group would hold now, some names, who is left out and why; nothing is kept |
 | `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
 | `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |
-| `GET /views` | `email.manage` | The letters and pages customers get: each letter's standard words and the company's own |
+| `GET /views` | `email.manage` | What customers get: each letter's standard words and the company's own |
 | `GET /views/:id/preview` | `email.manage` | One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one |
-| `POST /views/:id/test` | `email.manage` | The letter to oneself now, `Sample:` before its subject; audited as `email.sample` |
+| `POST /views/:id/test` | `email.manage` | The letter to oneself, subject `Sample:`; audited `email.sample` |
 
 Public hooks under `/hooks/email`: `/f/:formId` (dropped: a filled hidden field, a post under 2 s or with no time; 5 sign-ups per address hash and 30 per company an hour, one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page, HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey` and wear the company's look (`mailPage`; unsubscribe too). `/line/<colour>-<colour>.gif` and `/logo/<file>` are the look's moving line and uploaded icon, cached for good. Optional `contacts(env, tenantId, q, limit)` lists people for "No consent" rows.

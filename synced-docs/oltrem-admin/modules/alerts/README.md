@@ -47,7 +47,7 @@ detail) and what to do in `src/check-advice.ts`; a test fails for a check with n
 | Pace | One write a key a minute per isolate (`ERROR_WRITE_EVERY_MS`, `ERROR_KEYS_MAX` 200 keys), the occurrences between added to the next |
 | Ending | The release job resolves one not seen for a day, and other kinds that need nobody after `QUIET_AFTER` days; `resolveErrors(env, area)` closes every open error of exactly that area at once |
 
-A server error whose `status` is 400 to 499 is the caller's fault, not the portal's: `reportError` raises nothing for it (`clientFault`).
+A server error whose `status` is 400 to 499 is the caller's fault, not the portal's: `reportError` raises nothing for it (`noAlertFor`). Nor for an error that carries `watched: true`, itself or its cause: a health check tells when it keeps happening (one slow AI answer: `ai.answers`).
 
 ## The email and the job
 

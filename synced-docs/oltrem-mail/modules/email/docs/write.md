@@ -27,6 +27,8 @@ Ready to send, and **More** (Save draft, Save as template, Words or HTML for `em
 marks). Ctrl or Cmd with Enter sends. On a phone it fills the screen, Send is its plane, the tools scroll, formatting hides
 behind **Aa** and the portal's bar hides; on a computer it is one centred column. **Another address** in From opens a dialog for `email.senders.add` or
 `email.senders.manage` ([Senders](senders-and-sending-domains.md#senders-and-sending-domains)).
+An empty message offers four starts (follow up, thanks, a time, a payment). **Put in** (`write-put.tsx`)
+adds, read as the person, a quote's PDF or a file attached, and times or a form as links.
 A link may start a new email with `?to=`, `?subject=`, `?body=` (`startFrom`, capped).
 
 **The composer** (`RichBox`, `rich-box.tsx`, shared with signatures): text size and colour, marks,

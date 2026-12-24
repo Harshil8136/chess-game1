@@ -26,7 +26,7 @@ sources: [modules/email/migrations, modules/email/src/errors.ts]
 | `1031` | `email_daily` (a row for each company, UTC day and instance, with twelve counts of what became of its messages), kept by triggers on `email_messages` (remade in `1037`) and filled for the last 30 days; `email_list_left_at` |
 | `1029` | `email_consent` (one row per person: basis, method, source, proof, given, ends, topics, withdrawn) and `email_consent_log`; filled from the list members; each later import records it (asked: express, customers: purchase), never reviving a withdrawal or lowering a consent |
 | `1037` | `email_daily` triggers that upsert (a same-instance leased to sent was lost), the last 30 days again; do-not-mail in lower case; consent withdrawn for those listed for an unsubscribe or complaint; index on `email_signup_pending.expires_at` |
-| `1036` | `email_groups` (a rule and its kept count), `email_signup_forms`, `email_signup_pending` (token hash, expiry, IP hash), `email_templates.purpose` |
+| `1036`, `1051` | `email_groups` (a rule, its `days` and `ending`, its kept count), `email_signup_forms`, `email_signup_pending` (token hash, expiry, IP hash), `email_templates.purpose` |
 | `1003` | `email_list_left` (who left which list, the message, when); `email_domains.bulk_since`, the warm-up's start |
 | `1006` | `email_mail_servers` (per domain, no tenant: has a server, why not, when); `email_lists.unreachable` |
 | `1009` | `email_kind_senders` (a kind and its sender; no row, the main address) |

@@ -72,6 +72,9 @@ case, accents too) becomes a line of day and times, never who worked. Nothing is
 `exported` stretches it is refused. An unfinished press's claim expires after 15 minutes; voiding
 the invoice, a draft too, frees its hours.
 
+A press with no signal waits (`data-hold`), the strip goes on to its next state (`/ui/keep-up.js`), and it counts from when it was made (`pressedAt`, `src/pressed.ts`:
+16 hours at most, never into other time); the note says so.
+
 Not built: rounding; paid breaks; location at clock-in.
 
 ## Pay sheet
