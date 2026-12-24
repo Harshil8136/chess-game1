@@ -44,14 +44,15 @@ Limits are `LIMITS` in `src/expenses.ts`.
 | Currency | `expenses.currency` (empty: the portal's currency) at the claim; kept; sums by currency |
 | Category | `CATEGORIES`: travel, meals, supplies, equipment, services, other |
 | What for, where | `description` (1,000), `merchant` (200); the day spent is today or before |
-| Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`). With AI on, a photo fills New expense's empty boxes (`/ui/claim.js`) |
+| Receipt | `RECEIPT_TYPES` (PNG, JPEG, WebP, HEIC, HEIF, PDF), `receipt` (10 MB), with the claim or later while it waits (`KIT-E-3303`). With AI on, a photo fills New expense's empty boxes and each says where it was read (`/ui/pic.js`) |
 | State | `STATES`: waiting, approved or declined once, paid; withdrawn while waiting. Only a claim in the right state changes, so two answers give one (`KIT-E-3302`) |
 | Kept for later | As typed so far with its receipt, 20 a person (`kept` JSON, `0252`), seen by its person alone; the row stands as withdrawn, so nothing counts it, until it is sent |
 | For a client | `client`, asked while Billing is on. After its yes, whoever decides and makes invoices there puts it on that client's waiting draft or a new one (`billing`, `invoice_id`, `0253`); a voided invoice frees it. The receipt stays here |
+| Which job | `job`, `job_name` (`0340`): today's visit, a project or none (`src/job.ts`); Job profit offers it first |
+| Company card | `card`: a yes settles it, nobody is paid back |
 | The answer | Who, when, a reason (always for a no, `reason` 1,000); who marked it paid and when |
 
-A receipt goes only to the claimant and the deciders, as a download or a photo in place, under a
-sandboxing policy, its type never sniffed.
+A receipt goes only to the claimant and the deciders, under a sandboxing policy.
 
 Each upload has a new key and the row changes only while the claim waits
 (`receipt_key`, migration `0224`), so a slow upload cannot replace the receipt of a claim answered
@@ -61,9 +62,9 @@ meanwhile; the one it replaces is deleted.
 
 | Path | Shows |
 |---|---|
-| `/expenses` (To answer) | What waits, by person; the open claim's receipt beside it, what to look at first, **Say no** (with why) and **Yes, pay it**, then the next opens; **Yes to the clear ones** in one press. With no claim ever: the kinds and what happens. Whoever only claims goes to Yours |
-| `/expenses/pay` (To pay) | By person: the total to send, a line for each currency, their claims, one **I paid it**; six months, what it was for, and the downloads |
-| `/expenses/yours` (Yours) | The claim, photo first (camera, file, drop or paste), and one's own with who each waits for. The kind follows the place typed (`KNOWN`, own claims first). A refused receipt keeps the claim and says so |
+| `/expenses` (To answer) | What waits, by person; the open claim's receipt beside it, what to look at first, **Say no** (with why) and **Yes, pay it**, then the next opens; **Yes to the clear ones** in one press. Whoever only claims goes to Yours |
+| `/expenses/pay` (To pay) | By person: the total to send by currency, one **I paid it**; six months and the downloads |
+| `/expenses/yours` (Yours) | The claim, photo first, and one's own with who each waits for. The kind follows the place typed; the same amount and day again is said before sending (`GET /same`). A refused receipt keeps the claim |
 | `/expenses/:id` | One claim whole, with what the reader may do |
 
 **Undo.** An answer or a payment is taken back for 25 seconds (`UNDO`, `src/answers.ts`), the page
@@ -71,8 +72,8 @@ offering it for 20: the news waits 30 in the outbox and is read from the claim a
 email a person. **What to look at first** (`src/checks.ts`), in words, never a score: no receipt;
 the same person, amount and day claimed before; more than three times the person's average for the
 kind, from five approved claims in a year. A batch approves only claims with none.
-`/ui/expenses.js` shows the chosen photo, makes a large or HEIC one a JPEG of 2,000 points at most,
-and builds the month's ZIP in the browser, so the Worker only hands over files.
+`/ui/expenses.js` makes a large or HEIC photo a JPEG of 2,000 points at most and builds the month's
+ZIP.
 
 | Route | Needs | What it does |
 |---|---|---|

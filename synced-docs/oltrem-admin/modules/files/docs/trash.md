@@ -22,13 +22,12 @@ link rows ended a month ago. The Trash shows its size, the next deletion and **E
 
 | Path | Shows |
 |---|---|
-| `/files` | The list, and beside it the panel (a sheet below 952 px): the folder, or the item picked (one read of `/details`; keys and swipe step files). A second press or Enter opens the item's page. The search filters as you type, Enter searches all Files. Drop or paste to upload, drag into folders. **Undo** after a trash |
-| `/files?show=held` | Held files at the person's locations, with why, Release and Move to the trash |
-| `/files?show=shared`, `starred`, `recent` | Shared with me; Starred; Recent |
-| `/files?show=access` (`ends=soon`, `ends=ended`) | The access review (below), with ticks and **End access** |
-| `/files?show=links` | Open links and customer shares the person made or may end, with **End it** |
+| `/files` | The list, and beside it the panel (a sheet below 952 px): the folder, or the item picked (one read of `/details`). A second press or Enter opens the item's page. Drop or paste to upload, drag into folders. **Undo** after a trash |
+| `/files?show=held`, `shared`, `starred`, `recent` | Held files at the person's locations, with why; Shared with me; Starred; Recent |
+| `/files?show=access` (`ends=soon`, `ends=ended`) | The access review |
+| `/files?show=links` | Open links and customer shares the person made or may end |
 | `/files?show=jobs` (`only=yes`, `remarks`) | **By job**: a card a CRM job, each file with who is asked for a yes or its open remarks; its own job wins over its folder's. The newest 60 files and those on a job or waiting, 200 at most. A yes is told on the job's story line |
-| `/files/:id` | One item. The first tab shows the file: a picture, a PDF, sound, video or text; **Inside** a ZIP, a search and any one file taken out; a CSV as a table, its first 200 rows and 20 columns. **Activity** and **Versions** are read only when opened |
+| `/files/:id` | One item. The first tab shows the file: a picture, a PDF, sound, video or text; **Inside** a ZIP; a CSV as a table, its first 200 rows and 20 columns. **Activity** and **Versions** are read only when opened |
 
 **Empty the trash** deletes up to 100 a press. A kept file is not offered Move or the trash.
 

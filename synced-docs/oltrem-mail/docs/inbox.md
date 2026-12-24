@@ -81,26 +81,28 @@ is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the 
 ## 4b. The reading pane
 
 Messages before the newest fold behind a count. The **client card** (`client-card.tsx`), a second
-request, shows each module's own `related` answer. The **sender check**
-(`src/sender-check.ts`), one line above the newest message, is red for a failed DMARC, a portal
-or company name on a foreign address, or a domain that only looks like the company's or like one
-this mailbox wrote to lately; amber for a first or an unproven one; green for Verified. A
-link whose words are another host's address gets a red line. Dark mode keeps a message without a background on
-the portal's colours and one with a background on a light card. Quoted text folds behind
-**•••**. Show images is kept per sender in this browser.
+request, shows each module's own `related` answer. With it comes the **band** (`step.ts` reads the
+newest message by the kit's fixed rules, `step-take.ts` runs the module's own form, its Undo and
+its draft in the reply); unsure: no band. The list's rows show the open record and that step
+(`links.ts`, `?part=links`: one read a module). The **sender check** (`src/sender-check.ts`), a line
+above the newest message, is red for a failed DMARC, a portal or company name on a foreign address,
+or a domain that only looks like the company's or one written to lately; amber for a first or an
+unproven one; green for Verified. A link whose words are another host's address gets a red line.
+Dark mode keeps a message without a background on the portal's colours, one with a background on a
+light card. Quoted text folds behind **•••**. Show images is kept per sender in this browser.
 
 ## 5. Threads
 
 - Arriving mail is filed by `References` and `In-Reply-To` (20 ids), else by subject
   (Re: and Fwd: off) and correspondent within 30 days (`SUBJECT_DAYS`), if DMARC, or SPF for the From, passed.
-- Replies carry both headers on every route: References are the answered message's References and
-  its Message-ID, so the customer's answer names an id the portal holds.
-- Some routes refuse a Message-ID, so the portal sets one only where allowed and stores the id
+- Replies carry both headers on every route: the answered message's References and Message-ID, so
+  the customer's answer names an id the portal holds.
+- Some routes refuse a Message-ID, so the portal sets one only where allowed and keeps the id
   the route returns.
 - No plus addresses: without subaddressing on, Email Routing bounces them. An arriving `+tag` is
   taken off to find the mailbox.
 - A conversation shows its latest 200 messages. A reply that could not go stays, with its reason
-  (`followWritten`). The same reply within ten minutes sends nothing.
+  (`followWritten`). The same reply within ten minutes is not sent.
 
 ## 6. Mailboxes
 
@@ -113,24 +115,23 @@ is the mail app.
 **People's mailboxes.** While the setting "A mailbox for each person" is on (off by default), the
 `mail.people` job makes each active person of the portal a mailbox on the route domain, with its
 rule and a test message that proves mail arrives (the message carries a header the inbox reads and
-does not keep; it goes ten minutes after the rule is made, and a bounced test never puts the
-address on the do-not-mail list). People keep their address when their name changes. When a
+does not keep; sent ten minutes after the rule is made, and a bounce never puts the address on the
+do-not-mail list). People keep their address when their name changes. When a
 person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
-kept in the leavers' mailbox; arrival checks the list before any forward to them. A person's mailbox is private: its owner reads and answers it without
-a grant, and nobody else reads it, sends from it or copies it elsewhere, until the person leaves; then those who
-manage mailboxes there read what it kept. The owner never manages it. Mail to an address with no mailbox can be kept in one chosen mailbox, not refused; a
+kept in the leavers' mailbox; arrival checks the list before any forward to them. A person's mailbox is private: only its owner reads, answers or
+copies it, without a grant and without managing it, until they leave; then those who manage
+mailboxes there read what it kept. Mail to no mailbox can be kept in a chosen one; a
 team mailbox may copy each message to a verified address. Daily the job makes the zone's missing
 rules again, and turns the catch-all on only while that mailbox is chosen.
-A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare must verify it first by an emailed link; until then the mail is kept here and a warning names them. They, or whoever manages the mailbox, may choose the portal's inbox or both; the setting decides only for people added later.
+A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare verifies it first by an emailed link; until then mail stays here and a warning names them. They, or whoever manages it, may choose the inbox or both; the setting is for people added later.
 
 ## 7. Working as a team
 
 Assignee, status, internal notes, the first-reply clock and the Board cost the list nothing (51
 rows a mailbox, one summary statement; a conversation adds one small notes read). "Is replying" is
 one SQLite Durable Object a conversation, opened only when the reply box is used (one request a
-socket, under the free plan's 2,000 a day), holding nothing. How each works:
+socket, under the free plan's 2,000 a day), holding nothing. More:
 [`modules/mail/docs/inbox.md`](../modules/mail/docs/inbox.md).
 
-The familiar parts came from [the research on easier mail](../archive/records/2026-11-02-easier-mail.md) and
-[on Gmail's style](../archive/records/2026-11-11-gmail-style.md); the module's inbox page says how
-each works.
+Research: [easier mail](../archive/records/2026-11-02-easier-mail.md),
+[Gmail's style](../archive/records/2026-11-11-gmail-style.md).

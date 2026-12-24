@@ -25,7 +25,8 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `restDays`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
-| `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after |
+| `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after; `clickers` (50 at most) and `called`, the rows with a call task |
+| `POST :id/called` | `campaigns.write` | `{rows, undo?}`: marks who got a call task; nothing is sent |
 | `POST :id/copy`, `POST :id/autosave`, `POST :id/ab` | `campaigns.write` | Duplicate, design as of now (`nonClickers`: who got it, no click, no answer); save a draft's name, subject, preview text, topic, words (no audit; changed words withdraw an ask); the A/B test |
 | `GET :id/download` | `campaigns.send` | `<name>-results.csv`, audited |
 | `POST :id/run` | `campaigns.run` | Answers `ran`, `busy` or `held` |

@@ -78,7 +78,7 @@ once paid, it leaves an amount to give back, which **Record refund** records (no
 time, all or none, one receipt, an `invoices.pay` audited on each.
 
 **A line from another module** (`src/on-draft.ts`, `addToDraft`): on the customer's newest draft at the
-place in the currency, never one that bills a quote, corrects or repeats.
+place in the currency, never one that bills a quote, corrects or repeats. `joinDraft`: several lines at once, once.
 
 **Repeating invoices** (migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
 `repeat_send`, `repeat_day` (`0282`: the 31st returns after a short month), and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy

@@ -78,9 +78,9 @@ which then offers the release before. Selected twice for one release, it goes ba
    to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
    `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`); with Mail ticked,
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
-   It draws Cloudflare's sign-in page as the portal's own (name, colours, logo; `sign_in_look`),
-   left alone when somebody designed it or the account signs people in to other apps; a failure is only a note.
-   Only on the test portals until proved there; were any other sign-in setting to move, all is put back.
+   It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
+   left alone when somebody designed it or it serves other apps too (Cloudflare's own aside); a failure is only a note.
+   Were any other sign-in setting to move, all is put back.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.
@@ -94,7 +94,7 @@ which then offers the release before. Selected twice for one release, it goes ba
 
 11. **Reads every portal for Client portals** (`fleet-view.ts`): one read-only query each, five at once,
    60 s in all: counts, states and dates, 7 days of the kit's own errors (title and code, never the message), and its use
-   (`fleet-usage.ts`: this month and the last by day, a total a month). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `github.client_watch` on there; an off stays off.
+   (`fleet-usage.ts`: this month and the last by day, a total a month). Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `clients.watch` on there; an off stays off.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 

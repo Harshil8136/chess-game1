@@ -19,3 +19,5 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 | P3352 | Tasks, flight mode on: tick one, add one; flight mode off | "No connection", then "2 things sent" |
 | P3353 | Remove a client, open its old link | "In the bin", Bring it back |
 | P3354 | Business details: change the city, See the paper | "Not saved", "1 change", the city marked |
+| P3355 | Email, Settings: open Campaign defaults, change a number, Save | "1 change"; the same part is open after |
+| P3356 | Home, the plus, Take pictures: a receipt and a job, Done, Put all away | Each in its place; Undo takes both back |

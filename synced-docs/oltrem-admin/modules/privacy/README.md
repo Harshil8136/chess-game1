@@ -33,9 +33,8 @@ Limits are `LIMITS` in `src/privacy.ts`.
    was asked (`details` 2,000), the day it came in (today by default, never ahead); the due day
    follows the setting.
 2. **Find their data**: every mounted module that declares `personal` answers up to `PERSONAL_ROWS`
-   (200) rows for the address, and the audit log what the address did in its last 90 days (older
-   rows are in the bucket, read by the audit export). Each part shows its count and a link to its
-   page (quotes and invoices filtered by `?email=`, the customer's own page). Audited with the parts
+   (200) rows for the address, and the audit log what the address did in its last 90 days, and the log archive's
+   files that name it. Each part shows its count and a link to its page. Audited with the parts
    found.
 3. **Check who asks** (`verification` 500): until written down the copy is refused (`KIT-E-2801`);
    checked after a search, the search runs again.

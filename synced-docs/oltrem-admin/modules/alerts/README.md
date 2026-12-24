@@ -60,8 +60,8 @@ A server error whose `status` is 400 to 499 is the caller's fault, not the porta
 
 `alerts.release` runs every 5 minutes while an alert waits, sending every open held or failed one as
 one message, by the day once 8 AM (`alerts.time_zone`) has passed since the first opened; it sleeps otherwise (`'idle'`, 6 h),
-woken with the new row and in the write that leaves one waiting. It deletes resolved alerts after 90 days
-(`KEEP_RESOLVED_MS`). Waiting and resolved alerts are read through partial indexes.
+woken with the new row and in the write that leaves one waiting. Resolved alerts go to the log archive
+after 90 days (`ALERT_LOG`). Waiting and resolved alerts are read through partial indexes.
 
 ## The Alerts page
 

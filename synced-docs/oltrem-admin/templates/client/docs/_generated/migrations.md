@@ -189,6 +189,12 @@ Each kit file's integrity hash is in `kit.json`.
 | `0335_crm_here.sql` | `@oltrem/crm` |
 | `0336_server_root_rule.sql` | `@oltrem/server` |
 | `0337_server_rights.sql` | `@oltrem/server` |
+| `0338_log_files.sql` | `@oltrem/core-config` |
+| `0339_files_pages.sql` | `@oltrem/files` |
+| `0340_expenses_card_job.sql` | `@oltrem/expenses` |
+| `0341_files_changes.sql` | `@oltrem/files` |
+| `0344_crm_links_to.sql` | `@oltrem/crm` |
+| `0345_audit_problems.sql` | `@oltrem/core-config` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -216,6 +222,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1047_campaigns_design_subject.sql` | `@oltrem/campaigns` |
 | `1048_mail_task.sql` | `@oltrem/mail` |
 | `1049_campaigns_design_subject_all.sql` | `@oltrem/campaigns` |
+| `1050_mail_step.sql` | `@oltrem/mail` |
 
 | This client's migration |
 |---|

@@ -8,7 +8,7 @@ table (`oltrem_audit_log`, migration `0003`), written after the response, every 
 ```ts
 const audit = createAudit({ db: env.DB });
 
-// in a route, after the work: the write runs under waitUntil (plan 11)
+// in a route, after the work
 audit.after(ctx.waitUntil, {
   actor: identity.email,
   actorKind: 'person',
@@ -23,8 +23,7 @@ audit.after(ctx.waitUntil, {
 | Field | Rule |
 |---|---|
 | `actor` | An email, or a job or module name for the system |
-| `action` | `<module>.<verb>`, lower case |
-| `target` | What it was done to, as the module names it |
+| `action`, `target` | `<module>.<verb>`; what it was done to |
 | `details` | Short facts, `DETAILS_LIMIT` (4 KB); a credential-like field (`password`, `token`, `apiKey`) at any depth is `KIT-E-1102` |
 
 A bad entry is `KIT-E-1101`. `record(entry)` writes at once. A module row
@@ -99,10 +98,10 @@ Home's card: the last day's rows and the seal (none while `sealing` is false).
 
 | Job | Pace | What it does |
 |---|---|---|
-| `audit.count` | 15 minutes, idle 3 hours | Adds new rows (200 a run, after the seq in `oltrem_meta`; the page says how far in `countedTo`) to `oltrem_audit_day` by UTC day and `classOf` class; always on |
-| `audit.seal` | Hourly, idle daily | Closes each finished UTC day after the last seal, at most `SEAL_DAYS_A_RUN` (7) a run (a backfill takes a few): the previous seal's hash and each row's, in order (`chainHash`); an empty day too. A day ends at the last row written before midnight, by `seq`, as the recheck reads. Into `oltrem_audit_seals` (migration `0016`) and `logs/audit/<day>.json` |
+| `audit.count` | 15 minutes, idle 3 hours | Adds new rows (200 a run) to `oltrem_audit_day` by UTC day and `classOf` class; always on |
+| `audit.seal` | Hourly, idle daily | Closes each finished UTC day after the last seal, at most `SEAL_DAYS_A_RUN` (7) a run: the previous seal's hash and each row's, in order (`chainHash`); an empty day too. Into `oltrem_audit_seals` and `logs/audit/<day>.json` |
 | `audit.recheck` | 15 minutes, idle 6 hours | Rechecks the newest `RECHECK_SEALS` (7) not checked since midnight, and one older one a day; a seal that does not follow from the one before, a changed, removed or added row or a differing copy marks it broken. At most `RECHECK_ROWS` (200) rows a run; a larger seal is checked whole by the database, then in parts from `logs/audit/recheck.json` |
-| `audit.archive` | Hourly, idle daily | Keeps `KEEP_DAYS` (90) in D1: older rows go, `ARCHIVE_ROWS` (1,000) a run and one UTC day at a time, to `logs/audit/rows/<day>/<first seq>.json` (`ARCHIVE_PREFIX`) before removal; its folds and day counts go too |
+| `audit.archive` | Hourly, idle daily | Keeps `KEEP_DAYS` (90) in D1: older rows go, `ARCHIVE_ROWS` (1,000) a run and one UTC day at a time, to `logs/audit/rows/<day>/<first seq>.json`; its folds and day counts go too. Then the other logs, below |
 
 The seal is an extra (`audit.seal`) that starts off; off, the seal, recheck and `audit.sealed`
 stop. `audit.sealed` (lane `audit`) fails on a broken seal and warns before the first and when the
@@ -110,6 +109,12 @@ last is over two days old. The extra `audit.watch` (off at first) holds `audit.r
 refused `REFUSED_ALERT` times in `REFUSED_WINDOW_MS`), `audit.sensitive` (a person's sensitive change
 in `SENSITIVE_WINDOW_MS`), `audit.new-problem` (a refusal or failure key with a fold row today and none in the 7
 days before, once the log is a week old) and `audit.big-download`. The export reads at most `ARCHIVE_FILES` (40) archive files and fails by name (`KIT-E-0500`) on a bad one. Sign-in rows (`SIGN_IN_ACTIONS`) leave the files after `SIGN_IN_KEEP_DAYS` (365), `SIGN_IN_FILES_A_RUN` (5)
-files a run from `SIGN_IN_PLACE`. Other archived rows are personal data kept in the bucket; the privacy search reads only the database's 90 days.
+files a run from `SIGN_IN_PLACE`.
 
-The tests `map` and `folded-page` hold the queries and rows a page reads.
+## The log archive
+
+A module declares its log tables under `logs` (`LogTable` of `@oltrem/core-module`) and never
+deletes from them; a delete by hand runs `leaveLog` first, in its batch. `log-archive.ts` writes old rows to
+`archive/logs/`, reads the file back, and removes them only on a match; `oltrem_log_files` lists
+each file, its hash and people (privacy search). After 24 months (`LOG_KEEP_MONTHS`) a month waits:
+`POST /archive/delete` (`audit.archive`, Vendor floor) approves it, audited, unless `settings.keep_logs` is on.

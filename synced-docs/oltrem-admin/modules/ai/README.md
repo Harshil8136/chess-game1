@@ -57,4 +57,4 @@ A paid call that does not fit in what is left thinks a level less before the bui
 
 ## Personal data
 
-`personal` finds, by address, a person's calls (with their kept text and question logs in the bucket), changes, titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, a change's Undo past 7 days (its words past one), usage rows past 400 days, errors past 90, instruction versions beyond 20.
+`personal` finds, by address, a person's calls (with their kept text and question logs in the bucket), changes, titles, notice, instructions, knowledge, and gaps or errors naming them. Text is kept `ai.text_days`: the daily `ai.prune` blanks titles and call text and deletes gaps past that, a change's Undo past 7 days (its words past one), instruction versions beyond 20; not while Keep everything is on. Usage past 400 days and errors past 90 go to the log archive.

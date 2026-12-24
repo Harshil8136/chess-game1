@@ -20,7 +20,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added, own storage against room |
 | `GET /items` (`scope`, `folder`, `trash=1`) | `files.read` | A folder or the trash, with what the person may do and the trash's days |
 | `GET /items/:id`, `GET /items/:id/content` (`inline=1`) | `files.read` | One item (path, links, move targets); the file, `Range` answered 206. In place: pictures, PDF, sound, video and text, sandboxed |
-| `GET /items/:id/inside` (`at`, `find`, `table=1`), `GET /items/:id/inside/file` (`path`) | `files.read` | What a ZIP holds, one folder or a search at a time, or a CSV's first rows, from the few bytes that say so; one file taken out of a ZIP, 25 MB at most, always a download. Locked or packed another way: `KIT-E-2417` |
+| `GET /items/:id/inside` (`at`, `find`, `table=1`), `…/inside/file` (`path`) | `files.read` | What a ZIP holds, or a CSV's first rows; one file out of a ZIP, 25 MB at most, always a download. Locked or packed another way: `KIT-E-2417` |
 | `GET /items/:id/activity` (`format=csv`) | `files.read`, Manage on the item | Last 30 audit rows of the item or a folder's contents, with `who` and `level`; CSV up to 1,000 |
 | `PUT /items/:id/keep` (`keepDays`, `hold`) | `files.access`, Manage on the item | A folder's keep days; a legal hold |
 | `GET /access`, `POST /bulk/end-access` (100) | `files.access` | The access review; end many, each refused alone when out of reach |
@@ -29,8 +29,10 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star |
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
 | `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
-| `GET`/`POST /items/:id/remarks` (`x`, `y`, `said`, `line`), `POST /remarks/:id/answers`, `PUT /remarks/:id` (`done`), `DELETE /remarks/:id` | `files.read`; `files.write`, Change on the file | Remarks on a picture; the author takes back one nobody answered |
-| `GET`/`POST /items/:id/asks` (`name`, `email`, `words`, `send`), `POST /asks/:id/remind`, `GET /asks/:id/page` | `files.read`; `files.share`, Edit on the file | A client's yes; the link is shown once; the page as they see it |
+| `GET`/`POST …/remarks` (`page`, `x`, `y`, `said`, `line`), `POST /remarks/:id/answers`, `PUT /remarks/:id` (`done`), `DELETE /remarks/:id` | `files.read`; `files.write`, Change on the file | Remarks; the author takes back one nobody answered |
+| `GET`/`POST …/asks` (`name`, `email`, `words`, `send`), `POST /asks/:id/remind`, `GET /asks/:id/page` | `files.read`; `files.share`, Edit on the file | A client's yes; the link is shown once; the page as they see it |
+| `PUT /items/:id/pages` (`version`, `of`, `sizes`), `GET /items/:id/pages/:n` | `files.write`, Change on the file; `files.read` | A PDF's drawn pages, once a version; one page |
+| `PUT /items/:id/changes` (`version`, `said`) | `files.write`, Change on the file | What changed in a kept version, 1,000 characters |
 | `GET /jobs`, `GET /items/:id/job`; `PUT /jobs` (`ids`, `job` as `deals:id`) | `files.read`; `files.write` | Files by job; put up to 30 on a job, empty takes them off |
 | `GET /links` | `files.share` | Open links and customer shares the person made or may end (200) |
 | `GET /stores` | `files.access` | Storage connections (bucket, check, files, bytes), S3 services, each location's choice |
@@ -53,37 +55,35 @@ Hooks: `GET /hooks/files/s/:token` is a link's page, `POST` sends the file (`pas
 `files.share-download`, `-share-look`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
 Staff downloads and previews too, except picture previews and later video parts.
 
-No Home card. The check `files.storage` warns
+The check `files.storage` warns
 every 6 hours past 8 GB of the bucket's free 10 GB, which backups share.
 `files.room-check` recounts weekly.
 
-**AI (round 16, phase 2, with the AI add-on).** `GET /items/:id/ai/state` (`offer` false for a
+**AI (with the AI add-on).** `GET /items/:id/ai/state` (`offer` false for a
 folder, a held file or a kind it cannot read); `POST /items/:id/ai/summarise` (`files.read` and
 `ai.assistant.run` at the company) reads a text file or a PDF (Workers AI `toMarkdown`, 10 MB at
-most) through the drive's own `open` (place, rights, recorded as a preview); at most 60,000
-characters go to the writer slot (feature `files`), fenced, contact details masked unless personal
-access is on and held. The answer is a card with its cost; nothing is saved.
+most) through the drive's own `open`; at most 60,000 characters go to the writer slot, contact
+details masked unless personal access is on and held. Nothing is saved.
 
 ## Tables
 
 | Migration | Adds |
 |---|---|
-| `0019_files.sql` | `files_items` (files and folders), `files_shares` (links: token hash, end, download limit and count) |
-| `0040_files_customers.sql` | `files_shares.email` for a customer share, indexed in lower case |
-| `0068_files_passcodes_and_room.sql` | A link's passcode hash and wrong-passcode count; an index by uploader with sizes |
-| `0079_files_access.sql` | `files_access` (Manage entries: who, level, view only, end), `files_items.restricted` |
-| `0080_files_stores.sql` | `files_items.store_id` (empty for the portal's bucket) |
-| `0081_files_held.sql` | `files_items.held` (the reason) |
-| `0082_files_versions_and_stars.sql` | `files_items.content_key` (empty is `files/<id>`), `files_versions`, `files_stars` |
-| `0083_files_requests.sql` | `files_shares.request` |
-| `0084_files_keep.sql` | `files_items.keep_days`, `files_items.hold`, indexed |
-| `0185_files_room.sql` | `files_room` (room counter), `thumb` |
-| `0194_files_uploads.sql` | `files_uploads` |
-| `0206_files_recent.sql` | indexes for Recent and a place's folders |
-| `0299_files_share_note.sql` | `files_shares.note` |
-| `0329_files_remarks.sql` | `files_remarks`; a `version` number on `files_items` and `files_versions` |
-| `0330_files_asks.sql` | `files_asks`; `files_remarks.ask_id` |
-| `0331_files_job.sql` | `files_items.job` |
+| `0019` | `files_items` (files and folders), `files_shares` (links: token hash, end, download limit and count) |
+| `0040` | `files_shares.email` for a customer share, indexed in lower case |
+| `0068` | A link's passcode hash and wrong-passcode count; an index by uploader with sizes |
+| `0079` | `files_access` (Manage entries: who, level, view only, end), `files_items.restricted` |
+| `0080` | `files_items.store_id` (empty for the portal's bucket) |
+| `0081` | `files_items.held` (the reason) |
+| `0082` | `files_items.content_key` (empty is `files/<id>`), `files_versions`, `files_stars` |
+| `0083` | `files_shares.request` |
+| `0084` | `files_items.keep_days`, `files_items.hold`, indexed |
+| `0185`, `0194` | `files_room` (room counter), `thumb`; `files_uploads` |
+| `0206` | indexes for Recent and a place's folders |
+| `0299` | `files_shares.note` |
+| `0329`, `0341` | `files_remarks`; `version`, then `changes`, on `files_items` and `files_versions` |
+| `0330` | `files_asks`; `files_remarks.ask_id` |
+| `0331`, `0339` | `files_items.job`; `files_versions.pages` |
 
 ## Settings
 

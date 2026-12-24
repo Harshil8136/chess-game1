@@ -74,8 +74,8 @@ run, same key and encryption, each as its own file under `backups/d1-ai/` or `ba
 main file; the drill and restore read them. One not there, or not migrated
 yet (no `ai_meter` or `mail_store`), is skipped with no error, and `verified` says so.
 
-Old rows the room guard (`health.archive`) moved to `archive/` are in no export, so each database
-backup also copies that folder, whatever the choice about files, the way files are copied: as they
+Old rows moved to `archive/` (the room guard, the log archive) and `logs/audit/` are in no export, so each database
+backup also copies those folders, whatever the choice about files, the way files are copied: as they
 are, only new or changed ones, into `backups/files/`. The second copy outside does not hold them.
 
 ## The files
@@ -136,7 +136,7 @@ report "Backed up": copies made and failed, drills passed, days since one.
 
 `backup.fresh` carries the fix Back up now (`POST /api/backup/runs`), offered in Needs you.
 
-The daily `backup.prune` removes run records past `RUNS_KEPT_DAYS` (365), keeping running ones and
+Run records past `RUNS_KEPT_DAYS` (365) go to the log archive, but running ones and
 the newest of each kind and outcome. Copies go after 90 days by the bucket's rule.
 
 ## Restoring the portal

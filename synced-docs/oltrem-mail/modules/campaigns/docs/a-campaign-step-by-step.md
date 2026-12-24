@@ -32,19 +32,19 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 
 | Stage | What happens |
 | --- | --- |
-| A run | `campaigns.send` every five minutes while a campaign sends or waits to start, else one query and an hourly sleep; a start or resume wakes it. Each due campaign, oldest first, gets its next people up to its pace, `campaigns.chunk_size`, the plan's share, the company's `campaigns.daily_limit` (UTC) and its own cap. The claim (who goes under which key) is written first, then the bulk pipe is called (batches of 100 where taken), route found once; each slice first checks do-not-mail, consent and list-left in one query and leases a journal row. Old claims stay until the one batch recording everyone, counters and the run's line (`campaigns.run`) |
+| A run | `campaigns.send` every five minutes while a campaign sends or waits to start, else one query and an hourly sleep; a start or resume wakes it. Each due campaign, oldest first, gets its next people up to its pace, cap, `campaigns.chunk_size`, the plan's share and `campaigns.daily_limit` (UTC). The claim (who goes under which key) is written first, then the bulk pipe is called (batches of 100 where taken), route found once; each slice first checks do-not-mail, consent and list-left in one query and leases a journal row. Old claims stay until the one batch recording everyone, counters and the run's line (`campaigns.run`) |
 | Outcomes | Sent; refused; skipped (do-not-mail, no-reply, no mail server); not sent (next run) |
 | While it runs | People added or waiting ones taken off. The wording or template changes only while paused, as a new version |
 | Waits | Outside its hours; a sender that cannot carry bulk (warning); the day or the provider's allowance used up (until 00:05 UTC); a named slow down. Refusals three runs in a row (`REFUSALS_TO_PAUSE`) pause it, critical alert |
-| Unclear | No answer is resent under the same key next run while the provider honours keys (Resend, 24 hours). Unkeyed, or after 23 hours (`REPEAT_WITHIN_MS`), those people are unclear until someone with `campaigns.send` sends again, counts them sent or not. A run that died is settled from the email module's rows first |
-| Who got what | The People tab reads what became of each message from the email module's report (one join, 100 a page): Delivered, Bounced, Reported as spam, Left the list, Not sent, Opened and Clicked only when tracked |
+| Unclear | No answer is resent under the same key next run while the provider honours keys (Resend, 24 hours). Unkeyed, or after 23 hours (`REPEAT_WITHIN_MS`), those people are unclear until someone with `campaigns.send` sends again, counts them sent or not. |
+| Who got what | The newest 50 who clicked, kept with the figures, come first; the rest from the email module's report (one join, 50 a page), each with the visit or quote that waits (`related?each=1`). What to do now: call tasks for clicks with an open quote (five a press, Undo), the letter again |
 | Pause, resume, cancel | A pause stops runs until resumed; a cancel ends it, the unsent staying unsent |
-| **Run now** | `campaigns.run`: the next run at once, within every limit (`POST /campaigns/:id/run`, audited `campaigns.run-now`); a later start starts now. A run holds the campaign four minutes (`held_until`), so pressed mid-run it sends nothing and says so |
-| Run log | The newest 20 runs, waits and failures (`run_log`) with who pressed Run now; the page shows eight, refreshed every 10 s. Each run keeps the provider's answers for the unsent (`answers`), the top five shown |
-| A run that fails | Caught for that campaign alone: its page and the audit (`campaigns.run-failed`) say why, with a warning; three in a row pause it, critical |
+| **Run now** | `campaigns.run`: the next run at once, within every limit (`POST /campaigns/:id/run`, audited `campaigns.run-now`); a later start starts now. A run holds the campaign four minutes (`held_until`): pressed mid-run it says so |
+| Run log | The newest 20 runs, waits and failures (`run_log`) with who pressed Run now. Each run keeps the provider's answers for the unsent (`answers`), the top five shown |
+| A run that fails | Its page and the audit (`campaigns.run-failed`) say why, with a warning; three in a row pause it, critical |
 | The sender's name | Every half hour after 200 sent, the latest 1,000 reports are read: over 0.1% spam or 5% hard bounces pauses it, critical alert (`campaigns.protect`) |
 | Sent | Once nobody waits: marked sent, figures audited, and the starter emailed once with `campaigns.summary` |
-| Tidying | **Delete blank drafts** (`POST /campaigns/remove-blank`; the job also does it for those untouched 7 days); finished ones are archived singly or with **Archive finished**, back with **Take out of the archive**; nothing archived is deleted |
+| Tidying | **Delete blank drafts** (`POST /campaigns/remove-blank`; the job does it after 7 days); finished ones are archived and taken back; nothing archived is deleted |
 
 Each message carries the key `campaigns:<campaign>:<person>`, where delivery reports find it. With
 no provider ready for the sender's domain, the campaign waits and says why.

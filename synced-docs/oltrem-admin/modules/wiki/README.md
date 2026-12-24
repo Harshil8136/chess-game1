@@ -35,15 +35,17 @@ Beside the work (`wiki.beside`): a page tied to a page of work, or to records wh
 words, is a card there (`howTo`, `beside-view.tsx`), one step at a time (`steps.ts`). The step and
 its clock stay in the browser (`/ui/howto.js`). "Not right" is a note to the page's owner.
 
+`/wiki/steps` writes a how-to while its writer works (`/ui/do-once.js`): this tab, 30 minutes, only
+the portal's own words (`portal-words.mjs`), nothing on `QUIET` pages.
+
 A live fact (`{{price:<id>|Name}}`, also `stock`, `person`, `setting`) is read when the page is shown,
 from the module that has it (`live` in its manifest) and by the reader's own rights (`live.ts`); it is
 put in with @ (`/ui/know-write.js`). A price typed by hand that the price list does not know is said to
 who edits (`typed.ts`). A page can be one everybody there must read, until each says so (`reading.ts`).
 
-Routes are under `/api/wiki` (`src/module.ts`, `src/true-routes.ts`): reading needs `wiki.read`, every
-write `wiki.edit` at the page's place. A page goes inside one at the same place.
+Routes are under `/api/wiki` (`src/module.ts`, `src/true-routes.ts`): `wiki.read`, and for a
+write `wiki.edit` at the page's place.
 
-Module parts: Needs you (the person's own pages past their day, a page to read) and search.
 
 ## Tables and errors
 

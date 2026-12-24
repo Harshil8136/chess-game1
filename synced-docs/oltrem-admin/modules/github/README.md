@@ -49,7 +49,6 @@ Under `/api/github`, through the IAM module's sessions and check.
 | `GET /runs` | `github.read` | The newest runs (30; `limit` up to 120) |
 | `GET /runs/:id` | `github.read` | One run and its `notes` |
 | `GET /home` | `github.read` | The Home card |
-| `GET /clients` | `github.clients.read` | Client portals (`/portals`): every client, the worst first, with why, and each error of the kit once with the portals it was in; Vendor only |
 | `GET /release` | `github.read` | `link`, `auto`, `askedAt`, `nextAt` |
 | `POST /release` | `github.release.run` | Release now (fleet.md); Vendor only, audited |
 
@@ -63,10 +62,7 @@ version and the commit. A newer kit says how it arrives: the fleet, or
 
 `github.release` calls the fleet's build every 6 hours (setting `github.auto_release`).
 
-`github.clients` runs while `github.client_watch` is on, which the fleet does in the Vendor's test
-portal: every 15 minutes it asks 20 clients' `/healthz` whether they answer (down after two misses; one
-behind a sign-in page is not judged) and raises each problem once: no answer or email not sending (critical),
-a failed update (warning). An alert closes when its problem ends. Email and updates are as of the last fleet run. The daily job `github.prune` removes reports older than a year (`RUNS_KEPT_DAYS`), never the newest
+Reports older than a year (`RUNS_KEPT_DAYS`) go to the log archive, never the newest
 of a repository.
 
 ## Not here yet

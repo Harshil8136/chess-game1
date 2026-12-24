@@ -88,7 +88,7 @@ draws each from its `look`, fills in `start` and `from`, and offers what it `giv
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
 match, `runsPerTick` (20) a tick, the last hour's runs counted once per automation (one that does not fit waits), then the due schedules (next
 time written first). With none on it moves to the log's end and sleeps (`'idle'`, 6 h); switching
-one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing (`src/caps.ts`). Each run is a row of `automations_runs` and the system's `automations.run` audit row; `automations.prune` removes runs past 30 days.
+one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing (`src/caps.ts`). Each run is a row of `automations_runs` and the system's `automations.run` audit row; runs past 30 days go to the log archive (`RUN_LOG`).
 
 ## Pages and routes
 
