@@ -1,64 +1,64 @@
 {
   "v": 1,
-  "run": "20261224T114716Z-2e9310",
-  "startedAt": "2026-12-24T11:47:26.970Z",
+  "run": "20261224T154705Z-c107d5",
+  "startedAt": "2026-12-24T15:47:16.190Z",
   "verdict": "fail",
-  "seconds": 9791,
+  "seconds": 10522,
   "repos": [
     {
       "name": "oltrem-admin",
-      "commit": "544de44",
+      "commit": "60fce8b",
       "tested": true,
       "suites": [
         {
           "id": "verify",
           "status": "pass",
-          "seconds": 793
+          "seconds": 617
         },
         {
           "id": "security",
           "status": "warn",
-          "seconds": 1355
+          "seconds": 2077
         },
         {
           "id": "scanners",
           "status": "pass",
-          "seconds": 22
+          "seconds": 24
         },
         {
           "id": "live",
           "status": "warn",
-          "seconds": 399
+          "seconds": 394
         },
         {
           "id": "use",
-          "status": "pass",
-          "seconds": 167
+          "status": "fail",
+          "seconds": 647
         },
         {
           "id": "api",
           "status": "warn",
-          "seconds": 81
+          "seconds": 80
         },
         {
           "id": "keys",
           "status": "pass",
-          "seconds": 590
+          "seconds": 600
         },
         {
           "id": "pages",
           "status": "warn",
-          "seconds": 249
+          "seconds": 619
         },
         {
           "id": "visual",
           "status": "warn",
-          "seconds": 354
+          "seconds": 254
         },
         {
           "id": "browser",
           "status": "pass",
-          "seconds": 249
+          "seconds": 619
         },
         {
           "id": "queries",
@@ -72,48 +72,58 @@
           "cpu": [
             {
               "path": "/providers",
-              "ms": 15,
-              "median": 17.3
+              "ms": 13.8,
+              "median": 17.4
             },
             {
               "path": "/look",
-              "ms": 12.6,
-              "median": 13.5
-            },
-            {
-              "path": "/audit",
-              "ms": 10.9,
-              "median": 13.5
-            },
-            {
-              "path": "/health",
-              "ms": 9.5,
-              "median": 10.5
-            },
-            {
-              "path": "/calendar",
-              "ms": 8.5,
-              "median": 10.1
+              "ms": 12.5,
+              "median": 13.1
             },
             {
               "path": "/backup",
-              "ms": 7.5,
-              "median": 9.5
+              "ms": 8.7,
+              "median": 9.9
             },
             {
               "path": "/",
-              "ms": 7.1,
-              "median": 9.2
+              "ms": 8.6,
+              "median": 9
             },
             {
-              "path": "/alerts",
-              "ms": 7,
-              "median": 7.4
+              "path": "/health",
+              "ms": 8.4,
+              "median": 9.9
+            },
+            {
+              "path": "/calendar",
+              "ms": 8,
+              "median": 9.3
             },
             {
               "path": "/github",
-              "ms": 6.9,
+              "ms": 7.4,
+              "median": 8.4
+            },
+            {
+              "path": "/alerts",
+              "ms": 7.2,
               "median": 7.6
+            },
+            {
+              "path": "/audit",
+              "ms": 7,
+              "median": 11.8
+            },
+            {
+              "path": "/people",
+              "ms": 6.6,
+              "median": 7.1
+            },
+            {
+              "path": "/records",
+              "ms": 6.5,
+              "median": 6.6
             },
             {
               "path": "/notifications",
@@ -121,34 +131,60 @@
               "median": 6.5
             },
             {
-              "path": "/customers",
-              "ms": 6,
-              "median": 7.3
+              "path": "/privacy",
+              "ms": 6.1,
+              "median": 6.5
             },
             {
               "path": "/files",
-              "ms": 6,
-              "median": 6.3
+              "ms": 6.1,
+              "median": 6.4
             },
             {
-              "path": "/shipping",
+              "path": "/quotes",
+              "ms": 5.9,
+              "median": 6.1
+            },
+            {
+              "path": "/ai",
               "ms": 5.9,
               "median": 6.7
             },
             {
-              "path": "/announcements",
-              "ms": 5.9,
-              "median": 6.3
+              "path": "/data",
+              "ms": 5.8,
+              "median": 6.4
             },
             {
-              "path": "/people",
-              "ms": 5.9,
-              "median": 6.7
+              "path": "/access",
+              "ms": 5.8,
+              "median": 6.4
             },
             {
               "path": "/tasks",
               "ms": 5.7,
-              "median": 6.1
+              "median": 6
+            },
+            {
+              "path": "/bookings",
+              "ms": 5.7,
+              "median": 7.1,
+              "slower": true
+            },
+            {
+              "path": "/campaigns",
+              "ms": 5.6,
+              "median": 6.6
+            },
+            {
+              "path": "/shifts",
+              "ms": 5.6,
+              "median": 5.8
+            },
+            {
+              "path": "/timeclock",
+              "ms": 5.6,
+              "median": 6.4
             },
             {
               "path": "/receiving",
@@ -156,435 +192,409 @@
               "median": 6.1
             },
             {
-              "path": "/records",
-              "ms": 5.6,
-              "median": 6.2
+              "path": "/shipping",
+              "ms": 5.5,
+              "median": 5.8
             },
             {
-              "path": "/timeclock",
-              "ms": 5.6,
+              "path": "/approvals",
+              "ms": 5.5,
               "median": 5.9
-            },
-            {
-              "path": "/quotes",
-              "ms": 5.6,
-              "median": 6.6
-            },
-            {
-              "path": "/ai",
-              "ms": 5.5,
-              "median": 6.2
-            },
-            {
-              "path": "/data",
-              "ms": 5.5,
-              "median": 6.1
-            },
-            {
-              "path": "/invoices",
-              "ms": 5.5,
-              "median": 6.1
-            },
-            {
-              "path": "/access",
-              "ms": 5.5,
-              "median": 6.1
-            },
-            {
-              "path": "/privacy",
-              "ms": 5.5,
-              "median": 6.4
             },
             {
               "path": "/email",
               "ms": 5.5,
-              "median": 5.8
-            },
-            {
-              "path": "/analytics",
-              "ms": 5.4,
               "median": 6
-            },
-            {
-              "path": "/shifts",
-              "ms": 5.4,
-              "median": 5.8
-            },
-            {
-              "path": "/developer",
-              "ms": 5.4,
-              "median": 6
-            },
-            {
-              "path": "/expenses",
-              "ms": 5.3,
-              "median": 5.5
-            },
-            {
-              "path": "/campaigns",
-              "ms": 5.3,
-              "median": 6.2
-            },
-            {
-              "path": "/jobs",
-              "ms": 5.1,
-              "median": 5.6
-            },
-            {
-              "path": "/automations",
-              "ms": 4.6,
-              "median": 5.7
-            },
-            {
-              "path": "/approvals",
-              "ms": 4.5,
-              "median": 5.8
-            },
-            {
-              "path": "/bookings",
-              "ms": 3.9,
-              "median": 6.3
-            },
-            {
-              "path": "/assets",
-              "ms": 2.8,
-              "median": 5.4
             },
             {
               "path": "/timeoff",
-              "ms": 1.2,
+              "ms": 5.5,
+              "median": 5.8,
+              "slower": true
+            },
+            {
+              "path": "/invoices",
+              "ms": 5.3,
+              "median": 5.6
+            },
+            {
+              "path": "/announcements",
+              "ms": 5.3,
               "median": 5.7
             },
             {
+              "path": "/automations",
+              "ms": 5.2,
+              "median": 5.6
+            },
+            {
+              "path": "/assets",
+              "ms": 5.1,
+              "median": 5.5,
+              "slower": true
+            },
+            {
+              "path": "/developer",
+              "ms": 5.1,
+              "median": 5.5
+            },
+            {
+              "path": "/jobs",
+              "ms": 5,
+              "median": 5.7
+            },
+            {
+              "path": "/customers",
+              "ms": 4.9,
+              "median": 7.1
+            },
+            {
+              "path": "/analytics",
+              "ms": 4.5,
+              "median": 5.9
+            },
+            {
+              "path": "/expenses",
+              "ms": 4.1,
+              "median": 6
+            },
+            {
               "path": "/settings",
-              "ms": 0.3,
-              "median": 0.7
+              "ms": 0,
+              "median": 0.6
             }
           ]
         },
         {
           "id": "scale",
-          "status": "warn",
-          "seconds": 1136,
+          "status": "fail",
+          "seconds": 1139,
           "cpu": [
             {
               "path": "/stock",
-              "ms": 113.3,
-              "median": 132
+              "ms": 124.3,
+              "median": 127.6
             },
             {
               "path": "/",
-              "ms": 51.2,
-              "median": 59.1
-            },
-            {
-              "path": "/shifts",
-              "ms": 30.6,
-              "median": 31.1
+              "ms": 50.5,
+              "median": 54.5
             },
             {
               "path": "/announcements",
-              "ms": 29.9,
-              "median": 31.6
-            },
-            {
-              "path": "/invoices",
-              "ms": 26.6,
-              "median": 27.5
+              "ms": 29,
+              "median": 29
             },
             {
               "path": "/tasks",
-              "ms": 26.5,
-              "median": 28.5
+              "ms": 27.4,
+              "median": 29
+            },
+            {
+              "path": "/shifts",
+              "ms": 27.2,
+              "median": 27.3
             },
             {
               "path": "/customers",
-              "ms": 25.3,
+              "ms": 26.5,
               "median": 28.3
             },
             {
-              "path": "/receiving",
-              "ms": 23.9,
-              "median": 25.5
+              "path": "/invoices",
+              "ms": 26.3,
+              "median": 26.9
             },
             {
-              "path": "/audit",
-              "ms": 23.5,
-              "median": 24.3
+              "path": "/receiving",
+              "ms": 23.7,
+              "median": 25.9
             },
             {
               "path": "/timeoff",
-              "ms": 23.2,
-              "median": 23.3
-            },
-            {
-              "path": "/quotes",
-              "ms": 22.7,
-              "median": 22.8
-            },
-            {
-              "path": "/calendar",
-              "ms": 22.6,
+              "ms": 23,
               "median": 23.2
             },
             {
               "path": "/timeclock",
-              "ms": 22.4,
-              "median": 25.7
+              "ms": 22.9,
+              "median": 22.9
+            },
+            {
+              "path": "/audit",
+              "ms": 22.6,
+              "median": 23.9
             },
             {
               "path": "/assets",
-              "ms": 21.4,
-              "median": 21.5
+              "ms": 21.8,
+              "median": 22.2
             },
             {
-              "path": "/people",
-              "ms": 19.9,
-              "median": 21
+              "path": "/calendar",
+              "ms": 21.7,
+              "median": 23.2
+            },
+            {
+              "path": "/quotes",
+              "ms": 20.8,
+              "median": 21.9
             },
             {
               "path": "/campaigns",
-              "ms": 18.8,
-              "median": 20.4
+              "ms": 20.6,
+              "median": 20.7
+            },
+            {
+              "path": "/people",
+              "ms": 20.4,
+              "median": 20.9
             },
             {
               "path": "/look",
-              "ms": 16.5,
-              "median": 16.7
-            },
-            {
-              "path": "/automations",
-              "ms": 16.5,
-              "median": 16.9
-            },
-            {
-              "path": "/access",
-              "ms": 16,
-              "median": 16.2
+              "ms": 16.4,
+              "median": 16.5
             },
             {
               "path": "/bookings",
-              "ms": 15.7,
-              "median": 16.7
-            },
-            {
-              "path": "/shipping",
-              "ms": 15.3,
-              "median": 16.8
+              "ms": 16.2,
+              "median": 16.4
             },
             {
               "path": "/files",
-              "ms": 14.5,
-              "median": 17
+              "ms": 16.1,
+              "median": 17.1
             },
             {
-              "path": "/approvals",
-              "ms": 14.4,
-              "median": 15.2
+              "path": "/shipping",
+              "ms": 15.8,
+              "median": 15.9
             },
             {
-              "path": "/staffdocs",
-              "ms": 12.8,
-              "median": 13.1
+              "path": "/automations",
+              "ms": 15.8,
+              "median": 17.1
             },
             {
-              "path": "/data",
-              "ms": 12.7,
-              "median": 12.9
+              "path": "/access",
+              "ms": 15.6,
+              "median": 17.3
             },
             {
               "path": "/expenses",
-              "ms": 12.7,
-              "median": 15.1
+              "ms": 15.2,
+              "median": 15.5
+            },
+            {
+              "path": "/approvals",
+              "ms": 14.7,
+              "median": 15
             },
             {
               "path": "/moneyahead",
-              "ms": 12.2,
-              "median": 13.9
+              "ms": 13.2,
+              "median": 13.3
             },
             {
-              "path": "/goals",
-              "ms": 11.6,
+              "path": "/staffdocs",
+              "ms": 12.6,
               "median": 13.2
             },
             {
-              "path": "/forms",
-              "ms": 11.6,
-              "median": 13.6
+              "path": "/providers",
+              "ms": 12.5,
+              "median": 12.5
             },
             {
-              "path": "/fieldjobs",
-              "ms": 11.4,
-              "median": 11.5
-            },
-            {
-              "path": "/plans",
-              "ms": 11.4,
-              "median": 11.7
-            },
-            {
-              "path": "/alerts",
-              "ms": 11.1,
-              "median": 11.8
-            },
-            {
-              "path": "/servers",
-              "ms": 11,
-              "median": 11.4
+              "path": "/goals",
+              "ms": 12.4,
+              "median": 12.7
             },
             {
               "path": "/jobcosts",
-              "ms": 10.9,
-              "median": 11.5
+              "ms": 12.3,
+              "median": 12.7
             },
             {
-              "path": "/privacy",
-              "ms": 10.9,
-              "median": 11
+              "path": "/data",
+              "ms": 11.9,
+              "median": 12.7
             },
             {
-              "path": "/records",
-              "ms": 10.9,
-              "median": 11.5
+              "path": "/forms",
+              "ms": 11.7,
+              "median": 14.3
             },
             {
               "path": "/notifications",
-              "ms": 10.6,
-              "median": 11.8
+              "ms": 11.7,
+              "median": 11.9
+            },
+            {
+              "path": "/fieldjobs",
+              "ms": 11.5,
+              "median": 12.3
             },
             {
               "path": "/backup",
-              "ms": 10.5,
+              "ms": 11.3,
+              "median": 11.8
+            },
+            {
+              "path": "/privacy",
+              "ms": 11,
               "median": 11.1
             },
             {
-              "path": "/ai",
-              "ms": 10.3,
-              "median": 10.4
-            },
-            {
-              "path": "/providers",
-              "ms": 10.1,
-              "median": 12.4
-            },
-            {
-              "path": "/wiki",
-              "ms": 9.3,
+              "path": "/records",
+              "ms": 10.7,
               "median": 10.8
             },
             {
-              "path": "/checklists",
-              "ms": 9.2,
-              "median": 9.9
-            },
-            {
-              "path": "/survey",
-              "ms": 9,
-              "median": 9.5
-            },
-            {
-              "path": "/developer",
-              "ms": 8.9,
-              "median": 9.4
+              "path": "/alerts",
+              "ms": 10.6,
+              "median": 11
             },
             {
               "path": "/email",
-              "ms": 8.4,
-              "median": 10.9
+              "ms": 10.5,
+              "median": 10.6
+            },
+            {
+              "path": "/servers",
+              "ms": 10.4,
+              "median": 10.7
+            },
+            {
+              "path": "/ai",
+              "ms": 10.1,
+              "median": 11
+            },
+            {
+              "path": "/survey",
+              "ms": 10.1,
+              "median": 10.7
+            },
+            {
+              "path": "/plans",
+              "ms": 10,
+              "median": 10.5
+            },
+            {
+              "path": "/wiki",
+              "ms": 9.9,
+              "median": 10.1
             },
             {
               "path": "/analytics",
-              "ms": 7.8,
+              "ms": 8.8,
+              "median": 9.7
+            },
+            {
+              "path": "/checklists",
+              "ms": 8.8,
+              "median": 9.7
+            },
+            {
+              "path": "/developer",
+              "ms": 8.2,
               "median": 9
             },
             {
               "path": "/settings",
-              "ms": 0.1,
-              "median": 1
+              "ms": 0.6,
+              "median": 0.7
             }
           ],
           "reads": {
-            "/stock": 10468,
-            "/stock (search)": 9071,
-            "/": 165879,
-            "/announcements": 2953,
-            "/invoices": 19036,
-            "/invoices (search)": 15998,
-            "/tasks": 41187,
+            "/stock": 10477,
+            "/stock (search)": 9072,
+            "/": 167020,
+            "/announcements": 2981,
+            "/tasks": 41192,
             "/customers (search)": 26748,
-            "/audit": 8372,
-            "/timeoff": 2009,
+            "/invoices": 19032,
+            "/invoices (search)": 15994,
+            "/timeoff": 2033,
+            "/audit": 9313,
+            "/assets": 59330,
+            "/calendar": 1258,
             "/quotes": 4039,
             "/quotes (search)": 4039,
-            "/calendar": 1263,
-            "/assets": 59330,
-            "/people": 1490,
-            "/people (search)": 1284,
-            "/automations": 21043,
-            "/automations (search)": 19378,
-            "/access": 1416,
-            "/approvals": 1879,
-            "/approvals (search)": 1879,
-            "/expenses": 1930,
+            "/campaigns": 10129,
+            "/people": 1502,
+            "/people (search)": 1296,
+            "/bookings": 10753,
+            "/automations": 21060,
+            "/automations (search)": 19377,
+            "/access": 1432,
+            "/expenses": 1953,
+            "/approvals": 1900,
+            "/approvals (search)": 1900,
             "/moneyahead": 8778,
-            "/forms": 3308,
-            "/records": 20347,
             "/providers": 40272,
+            "/forms": 3731,
+            "/records": 20347,
             "/quotes/new": 2634,
-            "/expenses/yours": 1890,
+            "/expenses/yours": 1914,
             "/records/new": 20096,
-            "/invoices/new": 14094,
-            "/announcements/write": 3486,
-            "/forms/new": 3303,
-            "/fieldjobs/new": 2488,
-            "/checklists/new": 1027,
-            "/people/invite": 1443,
-            "/people/groups": 1196,
-            "/access/keys/new": 1197,
-            "/automations/new": 1669,
-            "/pictures": 1902,
-            "/calendar/day": 1263,
-            "/calendar/mine": 1263,
-            "/crm/clients": 9163,
-            "/crm/contacts": 2026,
-            "/crm/contacts (search)": 2530,
-            "/crm/companies": 1978,
-            "/crm/companies (search)": 2531,
-            "/crm/deals": 3086,
-            "/crm/deals (search)": 2977,
-            "/crm/today": 5395,
-            "/crm/team": 1119,
-            "/crm/cases": 1249,
-            "/crm/cases (search)": 1356,
-            "/crm/projects": 1068,
-            "/crm/projects (search)": 1107,
+            "/invoices/new": 14070,
+            "/announcements/write": 3542,
+            "/forms/new": 3726,
+            "/fieldjobs/new": 2522,
+            "/checklists/new": 1043,
+            "/people/invite": 1459,
+            "/people/groups": 1208,
+            "/access/keys/new": 1201,
+            "/automations/new": 1687,
+            "/pictures": 1928,
+            "/calendar/day": 1258,
+            "/calendar/mine": 1258,
+            "/crm/clients": 9156,
+            "/bookings/coming": 10753,
+            "/crm/contacts": 2041,
+            "/crm/contacts (search)": 2545,
+            "/crm/companies": 1994,
+            "/crm/companies (search)": 2547,
+            "/crm/deals": 3102,
+            "/crm/deals (search)": 2993,
+            "/crm/today": 5436,
+            "/crm/team": 1136,
+            "/crm/cases": 1265,
+            "/crm/cases (search)": 1372,
+            "/crm/projects": 1084,
+            "/crm/projects (search)": 1123,
             "/receiving/wrong": 20037,
             "/crm/products": 19618,
-            "/announcements/past": 4653,
-            "/people/places": 1445,
-            "/access/vendor": 104515,
-            "/providers?view=browse": 14111,
-            "/stock?view=low": 13197,
-            "/stock?view=low (search)": 10408,
+            "/announcements/past": 4681,
+            "/people/places": 1461,
+            "/access/vendor": 3382,
+            "/providers?view=browse": 14125,
+            "/stock?view=low": 13198,
+            "/stock?view=low (search)": 10409,
             "/stock?view=moves": 5121,
-            "/stock?view=archived": 28808,
-            "/stock?view=archived (search)": 28808,
-            "/stock?view=count": 10315,
-            "/servers/seed-srv-live": 50693,
-            "/forms/:id?view=new": 101397,
-            "/forms/:id?view=new (search)": 101394,
-            "/invoices?view=overdue": 15226,
-            "/invoices?view=overdue (search)": 15226,
+            "/stock?view=archived": 28809,
+            "/stock?view=archived (search)": 28809,
+            "/stock?view=count": 10316,
+            "/servers/seed-srv-live": 50663,
+            "/forms/:id?view=new": 100406,
+            "/forms/:id?view=new (search)": 100406,
+            "/invoices?view=overdue": 15222,
+            "/invoices?view=overdue (search)": 15222,
             "/quotes?view=accepted": 3049,
             "/quotes?view=accepted (search)": 3049,
-            "/announcements/:id": 1746,
-            "/crm/contacts/:id": 1471,
-            "/tasks?layout=calendar": 10005,
-            "/crm/companies?view=clients": 2791,
-            "/crm/companies?view=clients (search)": 1728,
+            "/announcements/:id": 1774,
+            "/crm/contacts/:id": 1484,
+            "/tasks?layout=calendar": 10006,
+            "/crm/activities/:id": 1417,
+            "/crm/companies?view=clients": 2807,
+            "/crm/companies?view=clients (search)": 1744,
+            "/audit (search)": 3392,
             "/announcements/removed": 18580,
-            "/invoices?view=sent": 15370,
-            "/invoices?view=sent (search)": 15370,
+            "/tasks?view=open": 11238,
+            "/tasks?view=done": 9328,
+            "/invoices?view=sent": 15366,
+            "/invoices?view=sent (search)": 15366,
             "/invoices?view=paid": 14333,
             "/invoices?view=paid (search)": 14333,
             "/invoices/money": 12770,
@@ -592,28 +602,24 @@
             "/invoices?view=draft (search)": 14239,
             "/invoices?view=void": 13953,
             "/invoices?view=void (search)": 13953,
-            "/tasks?view=open": 11209,
-            "/tasks?view=done": 9323,
             "/receiving": 1082,
             "/receiving/in/:id": 20241,
             "/receiving/ask/:id": 20241,
-            "/audit (search)": 10017,
-            "/audit/e/:id": 6129,
-            "/timeoff/:id": 2020,
-            "/timeoff?view=holidays": 2031,
+            "/timeoff/:id": 2044,
+            "/timeoff?view=holidays": 2055,
             "api /api/customers/people": 26748,
             "api /api/customers/people (typing)": 36375,
             "api /api/customers/people (word)": 26748,
-            "api /api/approvals/requests": 1875,
-            "api /api/approvals/requests (typing)": 1875,
-            "api /api/wiki/answers (typing)": 4559,
+            "api /api/approvals/requests": 1896,
+            "api /api/approvals/requests (typing)": 1896,
+            "api /api/wiki/answers (typing)": 4623,
             "api /api/wiki/live (typing)": 18955,
-            "api /api/stock/items": 9071,
-            "api /api/stock/items (typing)": 27218,
-            "api /api/stock/items (word)": 9071,
-            "api /api/quotes/quotes": 2028,
+            "api /api/stock/items": 9072,
+            "api /api/stock/items (typing)": 27219,
+            "api /api/stock/items (word)": 9072,
+            "api /api/quotes/quotes": 2024,
             "api /api/quotes/quotes (typing)": 2008,
-            "api /api/quotes/quotes (word)": 2028,
+            "api /api/quotes/quotes (word)": 2024,
             "api /api/invoices/invoices": 10911,
             "api /api/invoices/invoices (typing)": 10925,
             "api /api/invoices/invoices (word)": 10911,
@@ -624,36 +630,36 @@
             "api /api/crm/companies/board": 7643,
             "api /api/crm/companies/board (typing)": 7430,
             "api /api/crm/contacts": 1608,
-            "api /api/crm/contacts/export": 1009,
-            "api /api/crm/contacts/export (typing)": 1008,
+            "api /api/crm/contacts/export": 1008,
+            "api /api/crm/contacts/export (typing)": 1007,
             "api /api/crm/contacts/board": 7643,
             "api /api/crm/contacts/board (typing)": 7631,
             "api /api/crm/find": 3064,
             "api /api/crm/deals": 1657,
             "api /api/crm/deals/export": 1409,
             "api /api/crm/deals/export (typing)": 1408,
-            "api /api/crm/activities": 2220,
-            "api /api/crm/activities/export": 1618,
+            "api /api/crm/activities": 2213,
+            "api /api/crm/activities/export": 1611,
             "api /api/crm/cases/board": 1550,
-            "api /api/audit/entries (typing)": 21619,
-            "api /api/audit/mine": 145591,
-            "api /api/audit/mine (typing)": 73060,
-            "api /api/crm/team": 1119,
-            "api /api/crm/due": 1298,
+            "api /api/audit/entries (typing)": 19545,
+            "api /api/audit/mine": 126957,
+            "api /api/audit/mine (typing)": 63726,
+            "api /api/crm/team": 1136,
+            "api /api/crm/due": 1302,
             "api /api/receiving/items?view=all": 2248,
             "api /api/crm/companies?view=clients": 1013,
-            "api /api/crm/feed/deals": 2028,
+            "api /api/crm/feed/deals": 2029,
             "api /api/crm/feed/activities": 1002,
-            "api /api/forms/todo": 1035,
+            "api /api/forms/todo": 1436,
             "api /api/tasks/todo": 16032,
-            "api /api/approvals/todo": 1806,
+            "api /api/approvals/todo": 1827,
             "api /api/announcements/todo": 1111,
             "api /api/stock/todo": 25805,
-            "api /api/expenses/todo": 1773,
+            "api /api/expenses/todo": 1797,
             "api /api/assets/todo": 38876,
-            "api /api/timeoff/todo": 1829,
+            "api /api/timeoff/todo": 1853,
             "api /api/invoices/todo": 8831,
-            "api /api/automations/todo": 19374,
+            "api /api/automations/todo": 19373,
             "api /api/moneyahead/todo": 8778
           }
         },
@@ -665,109 +671,108 @@
         {
           "id": "tests",
           "status": "fail",
-          "seconds": 5918,
+          "seconds": 5921,
           "ledger": {
             "rounds": 4,
-            "suiteSeconds": 2906,
-            "wasSuiteSeconds": 2678,
+            "suiteSeconds": 2903,
+            "wasSuiteSeconds": 2906,
             "files": [
               {
                 "file": "packages/cli/test/client-modules.test.ts",
-                "ms": 65072,
-                "was": 60503
+                "ms": 67898,
+                "was": 65072
               },
               {
                 "file": "packages/cli/test/docs.test.ts",
-                "ms": 64585,
-                "was": 58013
+                "ms": 61567,
+                "was": 64585
+              },
+              {
+                "file": "templates/client/test/drawing-told.test.ts",
+                "ms": 60297
               },
               {
                 "file": "packages/screens/test/ai-panel-fit.test.ts",
-                "ms": 54229,
-                "was": 45728
-              },
-              {
-                "file": "packages/screens/test/nav.test.ts",
-                "ms": 45085,
-                "was": 37406
-              },
-              {
-                "file": "packages/cli/test/new-module.test.ts",
-                "ms": 44911,
-                "was": 41147
+                "ms": 54397,
+                "was": 54229
               },
               {
                 "file": "packages/cli/test/upgrade.test.ts",
-                "ms": 44849,
-                "was": 41114
+                "ms": 46223,
+                "was": 44849
+              },
+              {
+                "file": "packages/screens/test/nav.test.ts",
+                "ms": 45547,
+                "was": 45085
+              },
+              {
+                "file": "packages/cli/test/new-module.test.ts",
+                "ms": 44172,
+                "was": 44911
               },
               {
                 "file": "packages/cli/test/fleet-view.test.ts",
-                "ms": 41691,
-                "was": 39226
+                "ms": 42408,
+                "was": 41691
               },
               {
                 "file": "packages/screens/test/ai-flow.test.ts",
-                "ms": 40926,
-                "was": 34851
+                "ms": 40933,
+                "was": 40926
               },
               {
                 "file": "templates/client/test/screens.test.ts",
-                "ms": 39771,
-                "was": 35273
-              },
-              {
-                "file": "packages/screens/test/hold.test.ts",
-                "ms": 35133
+                "ms": 40217,
+                "was": 39771
               }
             ],
             "tests": [
               {
                 "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
-                "ms": 31888,
-                "was": 29761
-              },
-              {
-                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
-                "ms": 22887,
-                "was": 20405
+                "ms": 31702,
+                "was": 31888
               },
               {
                 "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
-                "ms": 22369,
-                "was": 20680
+                "ms": 25512,
+                "was": 22369
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+                "ms": 21231,
+                "was": 22887
+              },
+              {
+                "test": "templates/client/test/jobs-mail.test.ts › each job that emails many people keeps to the database limit and tells everybody once",
+                "ms": 20858
               },
               {
                 "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
-                "ms": 20198,
-                "was": 18159
+                "ms": 20318,
+                "was": 20198
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › a thread of twelve: all are told, a few by email, inside the database limit",
+                "ms": 20108
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › whoever put the version up is emailed and told, and no error is kept",
+                "ms": 20056
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › a client asked for a yes is emailed, and so are their copy and whoever asked",
+                "ms": 20030
               },
               {
                 "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
-                "ms": 18400,
-                "was": 41086
+                "ms": 18495,
+                "was": 18400
               },
               {
                 "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
-                "ms": 17885,
-                "was": 14662
-              },
-              {
-                "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
-                "ms": 12094,
-                "was": 10777
-              },
-              {
-                "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
-                "ms": 11634
-              },
-              {
-                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
-                "ms": 11006
-              },
-              {
-                "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
-                "ms": 10972
+                "ms": 15392,
+                "was": 17885
               }
             ]
           }
