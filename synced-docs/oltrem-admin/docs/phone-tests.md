@@ -79,6 +79,7 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 |---|---|---|
 | P4792 | Bookings, Clients book, More, Deposit 5, Save (Stripe or Square connected); its link, book a time, pay | The time waits for payment on the day board, then is booked; its invoice is under Invoices, paid |
 | P4794 | Automations, a new one, step Change a row in a table: a database with editing on, a table, Which row `email: …` and What changes `status: Paid`; run it | That one row says Paid, with a link to it on the run; Data, Changes undoes it. An address two rows have changes none and says so |
+| P4890 | Ask AI: “every Monday email me the unpaid invoices”; then “text the customer when an invoice is late” | Both cards, asking only what is missing |
 | P4815 | Billing, Products: press Cost, a product, type what it costs you, Save and next | The next product opens; each says what you keep. On a computer, paste a column from Excel |
 | P4855 | Audit log, Archive; press a month; switch Keep everything | Each log with its size and a download; a month under 24 months has no Delete |
 | P4803 | Sales, Bin: tick two, Put back, Undo; then one person alone | Both return, then go again; the note offers the company |
@@ -94,21 +95,17 @@ None yet. A line moves here with the date it passed and the phone it was run on.
 None yet.
 | P4792 | Automations, New, Text back when a call is missed (with a text and a phone service connected): switch on, then ring from a client’s phone and let it ring out | Within 20 minutes that phone gets the text, once, and it stands with their texts |
 | P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
-| P4800 | Servers, a server, Terminal; then Files | Each asks which account first |
-| P4801 | Same server: Databases, press one, Look inside, a table | 50 rows at a time, passwords as [masked] |
-| P4817 | Same server: Settings, a person’s Terminal off, Undo | Their open Terminal closes; Undo gives the right back |
-| P4812 | Same server: Terminal, root | It asks what for, for the audit log. Two pasted lines are shown first |
-| P4811 | Same server, Overview: press CPU, press it again; drag over a graph | It opens and closes; one line reads all graphs |
+| P4800 | Servers, a server, Terminal: press an account; Files; Terminal again | It goes on where it was; Files opens too |
+| P4801 | Same server: Databases, press one, a table, a row | It reads whole, passwords hidden; Back leads back |
 | P4818 | Same server, Overview: type “space” in the search | Free up disk and See what fills the disk are left; the empty box shows all |
-| P4819 | Same server, Running, Web addresses: Details of one | Its requests by the hour, errors and the pages asked most |
-| P4861 | Same server, Running, Jobs: press one; Make a job, Free up disk | How its last times went; the new one stands in the list with its next time |
+| P4819 | Same server, Running, Web addresses: Details of one | Its requests by the hour, errors, top pages |
+| P4861 | Same server, Running, Jobs: press one; Make a job, Free up disk | How its last times went; the new one with its next time |
 | P4862 | Same page, Scripts: New script, Save on this server, Run | What it printed shows above the list; Edit keeps each version |
 | P4863 | Same server, Databases: Back up all now, then Bring it back, Beside it; Try them now | A second database with the day in its name; how many came back |
 | P4864 | Same server, Running, Apps: Look for updates; Add an app, Umami | What is newer shows beside each app; Umami opens at its name with its first sign-in |
 | P4865 | Same server, Logs: What was done; Terminals; Not through Oltrem | Who did what, by day; Play on a Terminal; SSH sign-ins |
-| P4810 | Same server: Terminal, Recorded Terminals, Play | Unchanged: what the Terminal showed |
-| P4830 | System, Alerts: press a row with several alerts, one of them, then Back | One row for each cause; the alert opens from below with What to do and one button; Back leaves the row open |
-| P4831 | System, Status: press the first thing to put right; Back; press a part | It opens the page it is done on (the Cloudflare key opens its steps there); the part shows its checks, problems first |
+| P4866 | Same server, Files: change a file, Save; its pencil, Earlier versions; Deleted | Red and green show what changed; Put it back as it was |
+| P4867 | Same server, Security, Connection: New key; End a Terminal open elsewhere | Online again within seconds; the Terminal closes |
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
 | P4851 | Same page: Plan amounts and prices; open one, type a price; Undo; then Save | Each client on a line, and what the price means as you type. A higher amount counts at once, a price from the 1st |
 | P4852 | A client past an amount with a price: Invoice extra use | The draft is in Invoices on the 1st, unsent |

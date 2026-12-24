@@ -25,6 +25,7 @@ Under `/api/campaigns`. `:id/` stands for `/campaigns/:id/`.
 | `POST :id/fields` (`column`, `fallback` per field) | `campaigns.write` (`.send` while paused) | **Personalization** |
 | `POST /campaigns/remove-blank`, `POST /campaigns/archive-finished`, `POST :id/archive`, `POST :id/unarchive` | `campaigns.write` | Tidying (answers `removed`, `archived`) |
 | `POST :id/pace` (`perRun`, `dailyCap`, `hours`, `restDays`, `tracking`) | `campaigns.write` (`.send` once running) | Pace, hours, opens and clicks tracked (off unless `true`) |
+| `GET /campaigns/worth?kinds=` | `campaigns.write` | Worth writing about (`worth.ts`), from the portal's `worth`: finished jobs with pictures, open booking times, clients out of touch for 182 days; `quiet` on `POST /campaigns` takes those people |
 | `GET /campaigns/by-list` | `campaigns.read` | Per saved list: when last mailed, and if one is sending or paused |
 | `GET :id/live`, `GET /room`, `GET :id/report` | `campaigns.read` | Progress from one row; room today; by mailbox provider |
 | `GET :id/results` | `campaigns.read` | The portal's average click rate; each side of a subject test; `replied`: people with an answer under its subject in a mailbox (null without Mail); `links` followed most; `sales` in the 30 days after; `clickers` (50 at most) and `called`, the rows with a call task |

@@ -36,8 +36,8 @@ sources: [modules/mail/src/arrival.ts, inbox.ts, module.ts, reader]
 
 | Route | Capability | What it does |
 |---|---|---|
-| `GET /api/mail/inbox/mailboxes` | `mail.inbox.read` | the mailboxes the person may read or manage, the domain, the locations a new one may go at, and whether the inbox is offered |
-| `POST /api/mail/inbox/mailboxes` | `mail.inbox.manage` | add one (`local`, `name`, `scopeId`, `forwardTo`) and its routing rule |
+| `GET /api/mail/inbox/mailboxes` | `mail.inbox.read` | the mailboxes the person may read or manage, the domain, where a new one may go, and whether the inbox is offered |
+| `POST /api/mail/inbox/mailboxes` | `mail.inbox.manage` | add one (`local`, `name`, `scopeId`, `forwardTo`), its routing rule and, if possible, sender address |
 | `PATCH /api/mail/inbox/mailboxes/:id` | `mail.inbox.read`; the mailbox's manager, or for `delivery` alone its owner | its name, location, forwarding address, `live`, `shareWith`, `lateTo`, or `delivery` (`personal`, `portal`, `both`) |
 | `PUT /api/mail/inbox/mailboxes/:id/auto-reply` | `mail.inbox.manage` | its automatic reply (`on`, `subject`, `body`, `from`, `until` as `2026-12-24`) |
 | `DELETE /api/mail/inbox/mailboxes/:id` | `mail.inbox.manage` | delete an empty one and its rule |

@@ -63,15 +63,15 @@ makes an old one the draft. A practice run sends and changes nothing and skips w
 A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
 other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, a run
 switched off or deleted stops. The tick wakes runs waiting for an audited action (on its target or one of its `targets`), 10 a tick, from its
-own place (`automations.wake`, held at a failed send), while any run is under way, also of a version published over. Run by hand, one goes on though it is off. A run that cannot finish ends Failed: the daily
-prune closes 10 left behind. Five failed runs in a row switch it off
+own place (`automations.wake`, held at a failed send), while any run is under way, also of a version published over. Run by hand, one goes on though it is off. The daily prune ends as Failed 10
+left behind. Five failed runs in a row switch it off
 (`pausedReason`) and raise an alert. One made before flows is version 0.
 An alert an automation raised starts none (`alerts.raise`), so two cannot set each other off.
 
 ## Steps that change a record
 
-A module offers its own (`RecordStep`, `@oltrem/iam`): `approvals.ask`, `receiving.order`,
-`crm.deal`, `crm.deal-stage`, `crm.find`, `crm.contact`, `crm.note`, `crm.case`, `invoices.of-quote`, `invoices.deposit`, `data.add-row`, `data.change-row`. The portal lists them in `actions`; the builder
+A module offers its own as `steps` (`RecordStep`, `@oltrem/iam`), such as `approvals.ask` or `crm.deal`.
+`listStep` makes one that only reads: `invoices.list`, `quotes.list`, `tasks.list` (500 read, 50 named). The builder
 draws each from its `look`, fills in `start` and `from`, and offers what it `gives` to later steps.
 
 - It acts as the person who published the version, with the rights they have at that moment (`actAs`).
@@ -140,8 +140,8 @@ step, with no retry. In the builder: `POST /ai/describe` (drafted as `/plan` is,
 
 Ask AI's card and connected AI apps build one in three calls; the first two save nothing.
 
-- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`). No start fits: also what the log holds (`recorded.ts`), then it asks.
-- `POST /plan/check` looks at any flow, with no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.
-- `POST /built` checks again and refuses while anything is missing. `on: 'ask'` files `automations.publish` in Approvals (`asked.ts`): a yes publishes the draft that was read, with the rights of who says it; one changed since is refused.
+- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`). No start fits: the log's own (`recorded.ts`), then it asks.
+- `POST /plan/check` looks at any flow, no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.
+- `POST /built` checks again and refuses while anything is missing. `on: 'ask'` files `automations.publish` in Approvals (`asked.ts`): a yes publishes the draft that was read, as who says it; one changed since is refused.
 
-An address, link or channel that `said`, `answers` and the records do not hold is taken out and asked for (`settle.ts`): code decides, not AI. So is a first check nobody asked for (`narrows.ts`: `s1.only`, `every` takes it out). An answer goes by its question's id: `s2.to`, `s3.for`, `s5.b1.0`, `s2.text.link`, `start.schedule` (`day 08:30`).
+An address, link or channel that `said`, `answers` and the records do not hold is taken out and asked for (`settle.ts`), with any value the record lacks (`left-out.ts`). So is a first check nobody asked for (`narrows.ts`: `s1.only`, `every` takes it out). An answer goes by its question's id: `s2.to`, `s3.for`, `s5.b1.0`, `s2.text.link`, `start.schedule` (`day 08:30`).

@@ -14,6 +14,8 @@ sources: [tools/test-lab/tools.json; tools/test-lab/run-lab.mjs; scripts/test-la
 > `promote.mjs` (a pin moves only after a clean canary; a first pin needs `--first-pin`).
 
 **When it runs.** The VPS console's Code tests page starts the nightly or weekly unit, and only
-the Saturday canary keeps its own timer (2026-12-17). Set-up: Podman, gVisor, user `oltrem-lab`,
+the Saturday canary keeps its own timer (2026-12-17). Since 2026-12-24 every tool the Code tests
+run has as well (all but Prowler) runs here on Sundays only: the same scan twice a night found
+nothing more. Set-up: Podman, gVisor, user `oltrem-lab`,
 a read-only deploy key, Prowler's read-only token in `/srv/test-lab/secrets/` (else Prowler is
 skipped), the units from `tools/test-lab/systemd/`.

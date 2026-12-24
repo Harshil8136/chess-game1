@@ -134,7 +134,7 @@ All need `email.senders.use` ([Write](write.md)).
 |---|---|---|
 | `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with counts (at most 1,000; saved on a press), 50 people by chip (all, may, ends, dnm), group or address start |
 | `POST /audience/counts` | `email.lists.read` | Count again |
-| `POST /audience/groups`, `DELETE /audience/groups/:id` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic), `topic`, `days` (within; below zero, before) and `ending`; named by itself without a `name`. Built-in ones stay |
+| `POST /audience/groups`, `DELETE /audience/groups/:id` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic), `topic`, `days` (within; below zero, before) and `ending`; named by itself without a `name` (the same choices answer the one there, `already`). Built-in ones stay |
 | `GET /audience/count` | `email.lists.read` | How many a group would hold now, some names, who is left out and why; nothing is kept |
 | `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
 | `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |

@@ -16,17 +16,17 @@ sources: [modules/campaigns/src/campaigns.ts, list.ts, message.ts, pages.tsx]
 | --- | --- |
 | Draft | Only a draft is changed or deleted |
 | A saved list | **Send email** on a list opens `/campaigns?list=<id>`: a draft named for the list and the day |
-| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`), which records why each person may be emailed; no CSV or typed address. The first is taken whole; a later one replaces it unless **Keep the people already on it** is ticked. **Take people off** too |
-| From | A bulk sender the person may use, on a passing domain, the bulk default first; a pick saves; changeable until sent. An address of everyday mail is warned against |
+| **Add people** | **Saved list** (`POST /campaigns/:id/use-list`); no CSV or typed address. A later one replaces the first unless **Keep the people already on it** is ticked. **Take people off** too |
+| From | A bulk sender the person may use, on a passing domain, the bulk default first; a pick saves; changeable until sent. |
 | Merge fields | `{{first_name}}`, or `{{first_name\|there}}` with words for empty; `{{email}}` and `{{name}}` always exist |
-| **Personalization** | Each field the message names, with its state (From a column, N empty, **N would be blank**, Same text for everyone), **Value from** (a column, a known other name such as `Celular` for `phone`, or `SAME_FOR_EVERYONE` `-`) and **Default value**, saved by `POST /campaigns/:id/fields`. A field anyone would get blank stops the start until it has a default |
-| The letter | Typed where it stands (`letter-page.tsx`, `letter-script.ts`), autosaved. Words alone are the plain message; a picture, finished job, booking page, button or line makes a design of its own (`letter.ts`; a shared one is copied), which takes `email.templates.write`. A button that opens nothing or a missing picture stops the start |
-| The message | The text with the locked footer, the unsubscribe link and headers, plus an HTML copy as a plain letter. The page shows the first person's |
+| **Personalization** | Each field the message names, with its state, **Value from** (a column, a known other name such as `Celular` for `phone`, or `SAME_FOR_EVERYONE` `-`) and **Default value** (`POST /campaigns/:id/fields`). One anyone would get blank stops the start |
+| The letter | Typed where it stands (`letter-page.tsx`, `letter-script.ts`), autosaved; **Write it** (`worth-card.tsx`) opens one already filled. Words alone are the plain message; a picture, finished job, booking page, button or line makes a design of its own (`letter.ts`; a shared one is copied), which takes `email.templates.write`. A button that opens nothing or a missing picture stops the start |
+| The message | The text with the locked footer and unsubscribe link, plus an HTML copy, shown as the first person gets it |
 | Template | Instead of text, a saved template for campaigns the person may read (a Write-only one is refused); its version is fixed at the start |
-| Files | Everyone's, or each person's (an address in the file name, or the list's `file`, `attachment` or `archivo` column, split by `;`). Over 10 MB (up to 95 MB), or through a provider that fetches none, they go as 30-day links. With per-person files, someone without one is skipped and counted. Attached, one email a call. Only a draft takes or loses files |
-| A test | To the signed-in person, as the first person gets it, subject `[Test]` |
-| Approval | Over `campaigns.approval_over` (1,000; 0 for none) it is asked for, with an alert; another approver says yes (it starts) or no with a note; a change to words, fields or files withdraws the ask. When nobody else may approve (up to `PEOPLE_CHECKED` 50 checked; not the Vendor), an Owner or the Vendor with `campaigns.approve` approves alone, audited `approvedAlone` |
-| Pace | Messages a run (1 to 1,000), a daily cap, sending hours and days in the client's `timeZone`; empty uses the settings; **Track opens and clicks**, off by default (2026-12-11); changeable while running |
+| Files | Everyone's, or each person's (an address in the file name, or the list's `file`, `attachment` or `archivo` column, split by `;`); someone without theirs is skipped and counted. Over 10 MB (up to 95 MB), or through a provider that fetches none, they go as 30-day links. Only a draft takes or loses files |
+| A test | To the signed-in person, subject `[Test]` |
+| Approval | Over `campaigns.approval_over` (1,000; 0 for none) another approver says yes (it starts) or no with a note; changed words, fields or files withdraw the ask. When nobody else may (`PEOPLE_CHECKED` 50 checked), an Owner or the Vendor with `campaigns.approve` approves alone, audited `approvedAlone` |
+| Pace | Messages a run (1 to 1,000), a daily cap, sending hours and days in the client's `timeZone`; empty uses the settings; **Track opens and clicks**, off by default; changeable while running |
 | Start | Asked once more (**Send to N people?**, with when). Now, or in 1, 3, 12, 24 or 48 hours (90 days by API). It needs the gate (`gate.ts`): subject, message, people, filled fields, none of a new design's starting words or its sample link, business details, one person with consent, a passing sender; what is missing is named. **Back to draft** undoes a later start before anyone is sent to |
 
 ## Sending it

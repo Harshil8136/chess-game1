@@ -48,7 +48,7 @@ refused one; an unsubscribe or complaint stays (`KIT-E-2505`).
 
 | Path | Shows |
 | --- | --- |
-| `/campaigns` (`src/list-page.tsx`) | Rows in three groups: **Next**, **Not finished** (Resume, Open), **Sent** (clicks and what came of it); **Find a campaign**; a closed line with cancelled ones, the archive, **Do not mail** and tidying |
+| `/campaigns` (`src/list-page.tsx`) | **Worth writing about** (three queries; a kind written or put off is not read for 30 days, by a cookie), then **Next**, **Not finished**, **Sent**; **Find a campaign**; a closed line with cancelled ones, the archive, **Do not mail** and tidying |
 | `/campaigns?show=suppressed` | The do-not-mail list, searched by address, with **Add addresses** and **Take off** |
 | `/campaigns/:id` | A draft opens its letter; a campaign that has left opens its **results** (People, Message, Mailboxes tabs). `?tab=settings` or `?view=classic` is the long page with every control, with **Run log**. **Send me a test** says "on its way" only when `/api/email/ready` is ready |
 | `/campaigns/:id` (sent) | **Mailboxes** tab (Gmail, Microsoft, Yahoo and AOL, Apple, others); **Download people**; ten minutes after the last run with no report back, a notice with **Register delivery reports** (`/email/settings/connect#reports`) |
