@@ -1381,7 +1381,7 @@ Each has the current state, the alternative and the question worth asking.
 - **How long any migration would take.** This file gives sizes, not weeks.
 - **Cold start of this program on Lambda**, and its CPU use on Node. Never measured.
 - **Exact AWS prices** for the regions and sizes that would be used. Only those in section 21 were read, and one came from a third party.
-- **Free seat limit of Cloudflare Access.** 50 is the figure usually given; check it for the plan in use.
+- **Free seat limit of Cloudflare Access.** Confirmed at 50 on 24 December 2026. Further people are blocked, not billed, until seats are bought (see reply 2).
 - **Test share inside the Workers runtime.** Most database tests run there; the exact share was not counted.
 - **Counts** come from scripts that match text. They are good for size, not for a contract.
 - Cloudflare and AWS change prices and limits often. Check any number again before relying on it.
