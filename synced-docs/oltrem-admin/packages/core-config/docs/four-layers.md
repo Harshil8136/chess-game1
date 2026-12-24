@@ -97,8 +97,9 @@ through it.
 | `GET /api/settings/values` | `settings.read` | `{ items, standing, sections }`: each setting's title, description, section, live value and default (left out when sensitive), source (`default`, `client`, `system`), last change, control (`text`, `number`, `switch`, `choice`, `list`, `other` with `setOn`) and `canEdit`; `q=` finds by words |
 | `PUT /api/settings/values/:key` | `settings.manage` at the company | `{ value, reason? }`: unknown `KIT-E-0404`, set in the client file or failing its schema `KIT-E-0422`, above the caller `KIT-E-0403`; else saved and audited `settings.update` with `changes` (a sensitive one only as changed) and the reason as `note`; from an AI app it waits in Approvals |
 | `PUT .../look/:key` (`settings.theme`, `settings.nav_*`) | `look.default.edit`; colours `look.brand.edit`; a lock `look.lock` | the Appearance page's Publish: a lock row (`personal.*` false, `settings.nav_locked`) changes only with `look.lock` |
-| `POST .../brand/apply`, `GET .../brand/selections` | `look.brand.edit` or `brand.kit.manage` | a signed logo choice, audited `brand.apply`; or the choices |
-| `GET .../brand/cdn`, `POST .../brand/files`, `commit`, `github`, `rotate` | `brand.kit.manage`; keys `brand.key.manage` | the CDN tab: deploys, upload, GitHub key, rotation; audited |
+| `GET`, `PATCH /api/look/people/:id` | `look.person.edit` | another's colours |
+| `POST .../brand/apply`, `GET .../brand/selections` | `look.brand.edit` or `brand.kit.manage` | a signed logo choice, audited, or the choices |
+| `GET .../brand/cdn`, `POST .../brand/files`, `commit`, `github`, `rotate` | `brand.kit.manage`; keys `brand.key.manage` | the CDN tab; audited |
 
 `editableBy` is read against the caller's `standing` from the session: the Vendor changes every
 live setting, an Owner `owner` and `admin` ones, others with `settings.manage` the `admin` ones.
@@ -114,7 +115,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `sidebar` (default), `compact`, `rail` or `focus`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
 | `settings.palettes` | Vendor only: `{ allowed: 'all' or ids, default? }` |
-| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next`, `settings.brand_changed` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown; when a logo last changed, so pages re-read it. A chosen logo wins over `settings.theme` colours and the icon |
+| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next`, `settings.brand_changed` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown; when a logo last changed, so pages re-read it. A newly chosen logo wins over `settings.theme` colours and the icon |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 

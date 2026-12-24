@@ -59,6 +59,7 @@ stands above everyone but an Owner. A reason is kept when given.
 | Sessions | See another's remembered sign-ins (`moved`: where else it was used), end one, or all ("Sign out everywhere"); never your own here; an Owner or the Vendor ends anyone's | `users.session-end`, `users.sign-out` |
 | A session's end time | `endsAt` up to `SESSION_END_MAX_DAYS` (30), `null` clears | `users.session-change` |
 | Profile | Another's name or locale | `users.profile` |
+| Look | Another's theme (`look.person.edit`, below you); everyone's put aside (`look.brand.edit`) | `users.look`, `users.looks-aside`, `-back` |
 
 Ending every session is written and moves the policy version before stored sessions go, so one that
 outlives it is refused within one recheck; a failed removal goes to `report`.
@@ -111,8 +112,8 @@ Under `/api/users`.
 | `POST /me/sign-ins/:device/mine` | `users.self` | The person's yes; one from that same browser is said as such |
 | `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage, fresh sign-in |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
-| `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is the counter, kept a minute in memory; `?fresh=true`, which the page after a form asks, reads it again |
-| `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`, with `side`: the sidebar dark, light or the page's): one write, `v` up, session copy and `oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
+| `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is kept a minute in memory; `?fresh=true` reads it again |
+| `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`): one write, `v` up, session copy and `oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
 | `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |

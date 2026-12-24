@@ -97,18 +97,17 @@ None yet.
 | P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
 | P4800 | Servers, a server, Terminal: press an account; Files; Terminal again | It goes on where it was; Files opens too |
 | P4801 | Same server: Databases, press one, a table, a row | It reads whole, passwords hidden; Back leads back |
-| P4818 | Same server, Overview: type “space” in the search | Free up disk and See what fills the disk are left; the empty box shows all |
-| P4819 | Same server, Running, Web addresses: Details of one | Its requests by the hour, errors, top pages |
-| P4861 | Same server, Running, Jobs: press one; Make a job, Free up disk | How its last times went; the new one with its next time |
-| P4862 | Same page, Scripts: New script, Save on this server, Run | What it printed shows above the list; Edit keeps each version |
+| P4802 | Same page: Back up now, press, then hold the button | Only holding starts it |
+| P4803 | Same page: a database, star a table, a row; Terminal, `df -h` | Starred first; in colour |
+| P4817 | Same server: Settings, a person’s Terminal off, Undo | Their open Terminal closes; Undo gives the right back |
+| P4812 | Same server: Terminal, root | It asks what for, for the audit log. Two pasted lines are shown first |
+| P4811 | Same server, Overview: press CPU, press it again; drag over a graph | It opens and closes; one line reads all graphs |
+| P4818 | Same server, Overview: type “space” in the search | Only the disk’s are left |
 | P4863 | Same server, Databases: Back up all now, then Bring it back, Beside it; Try them now | A second database with the day in its name; how many came back |
 | P4864 | Same server, Running, Apps: Look for updates; Add an app, Umami | What is newer shows beside each app; Umami opens at its name with its first sign-in |
 | P4865 | Same server, Logs: What was done; Terminals; Not through Oltrem | Who did what, by day; Play on a Terminal; SSH sign-ins |
 | P4866 | Same server, Files: change a file, Save; its pencil, Earlier versions; Deleted | Red and green show what changed; Put it back as it was |
 | P4867 | Same server, Security, Connection: New key; End a Terminal open elsewhere | Online again within seconds; the Terminal closes |
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
-| P4851 | Same page: Plan amounts and prices; open one, type a price; Undo; then Save | Each client on a line, and what the price means as you type. A higher amount counts at once, a price from the 1st |
-| P4852 | A client past an amount with a price: Invoice extra use | The draft is in Invoices on the 1st, unsent |
 | P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
-| P4854 | Invoice extra use, On the monthly invoice | The lines join the client's next draft, never twice |
 | P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |
