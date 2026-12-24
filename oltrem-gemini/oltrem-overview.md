@@ -1,7 +1,7 @@
 # Oltrem: the full technical overview
 
 > A standalone briefing for discussing Oltrem's architecture with an AI assistant or an engineer who has never seen the code.
-> Written 24 December 2026 from the code itself. Where a number was counted by script it is the count of that day; where something could not be confirmed it says so.
+> Written 24 December 2026 from the code itself, and corrected the same day after a first review. Where a number was counted by script it is the count of that day; where something could not be confirmed it says so.
 > This file is public, so it holds no keys, client names, client data, addresses, prices charged to clients or details of open security work.
 
 ## Contents
@@ -277,11 +277,11 @@ sequenceDiagram
   W-)D: audit row after the response, if it changed something
 ```
 
-**Pages use the same API as everyone else.** A screen never touches the database. It calls the module's API routes in-process, so the permission check, the validation and the shape are the same for a person, an API key and an AI app. The Home page makes about 25 such inner calls.
+**Pages use the same API as everyone else.** A screen never touches the database. It calls the module's API routes in-process, so the permission check, the validation and the shape are the same for a person, an API key and an AI app. The Home page makes about 25 such inner calls. Reads started together are gathered into **one database batch**, so a warm Home opening sends 91 statements in 2 trips to the database (measured 24 December). Across 65 pages and searches the middle value is 2 trips and the most is 6.
 
 There are **1,548 routes** in a full portal: 1,489 that need a signed-in person or a key, and 59 public hooks. Changing routes accept an idempotency key; lists carry ETags and rate-limit headers.
 
-**Reads near the user.** Each request opens a D1 session. Reads may be served by a nearby replica; a bookmark cookie makes sure people see their own writes. Writes and hooks go to the primary, which sits in eastern North America.
+**Reads near the user.** Each request opens a D1 session. Reads may be served by a nearby replica; a bookmark cookie makes sure people see their own writes. Writes and hooks go to the primary, in North America on every portal checked. Replicas are switched on for the main database only, not for mail or AI.
 
 ---
 
@@ -1026,7 +1026,7 @@ These portals are **small**. This matters more than anything else when comparing
 | Rows written a month | 50,000 to 107,000 | higher |
 | Rows read a day | far below the limit | 55,000 to 350,000 on a quiet day, up to about 780,000 on a heavy development day |
 | Emails a month | tens | tens |
-| CPU per request | | median 14 to 18 ms, 95th percentile 64 to 76 ms |
+| CPU per run, 17 to 24 December, scheduled runs included | median about 2.5 ms, 95th percentile 32 to 34 ms | median about 8 ms, 95th percentile 59 ms (an earlier, heavier sample: 14 to 18 and 64 to 76) |
 | Home page | | about 56 ms of CPU cold, 8 ms warm |
 
 **Design target per client:** 100,000 contacts and 20,000 companies, a handful to a few dozen staff. No real portal is near that yet, so behaviour at that size comes from tests, not production.
@@ -1053,7 +1053,7 @@ These portals are **small**. This matters more than anything else when comparing
 Two notes:
 
 - **The kit still designs for 50 database queries a request**, the free plan's older limit. Cloudflare's page now says 1,000. If that holds in practice, some of the most awkward code (packing many reads into one, small job batches) is more cautious than it needs to be.
-- Median CPU is over the free plan's 10 ms. No request had been refused for it in the measurements so far, but Cloudflare does not promise that. The US$5 plan removes the concern.
+- The slowest runs use several times the free plan's 10 ms of CPU. In 30 days to 24 December, about 136,000 runs over all portals, none was stopped for it. Cloudflare allows a Worker to go over "infrequently" and says one that does so consistently will be stopped, so this is a risk, not a right. The US$5 plan removes it, after one new deploy.
 
 ---
 
@@ -1079,7 +1079,7 @@ Two notes:
 | No interactive transactions | Money-like flows need careful conditional SQL |
 | Weak reporting tools | Heavy reports compete with daily work in the same database |
 | An account per client | Setup needs the client to create an account and give access |
-| Fleet time | Builds run one at a time with a monthly allowance; about 20 portals fill one run. More clients need a different pipeline or a paid one |
+| Fleet time | Builds run one at a time, with 3,000 free minutes a month. A portal takes 1 to 2 minutes and a run starts nothing new after 12, so one run updates roughly 6 to 12 portals. More clients need parallel runs or a paid build plan |
 | Slow full check | 18 to 30 minutes per change set |
 | Heavy work | Virus scanning, large file conversion, whole-email parsing and browser automation do not fit in a Worker. A shared job server was designed once and put off as extra complexity until a client needs it |
 | Small team | One owner and AI agents. Anything that needs a person on call is expensive |
@@ -1142,7 +1142,7 @@ Two points that are easy to miss:
 | `RETURNING` | 77 | The same | None |
 | Loose types | Everywhere | Strict types | Shows up as runtime errors; tests find them |
 
-The hardest part is not syntax. SQLite allows **one writer at a time**, so a conditional update followed by a check of the changed rows is safe by nature. In Postgres two of those can run together. Every place that numbers invoices, moves stock, takes a lease or records a payment needs a look at its isolation level or locks.
+The hardest part is not syntax. SQLite allows **one writer at a time**, so a whole batch is safe by nature. In Postgres two batches can run together. A conditional update of one row stays safe there, because the second writer waits and checks its condition again. What does not stay safe is a write that depends on **other** rows: "insert if nothing overlaps", "the highest number plus one", or a history row written from a quantity that is about to change. Those need a constraint, a lock or a stricter isolation level.
 
 ---
 
@@ -1260,7 +1260,7 @@ Self-hosting needs, at the least: a standby in another place, continuous log shi
 | Private databases | Yes, through a Cloudflare Tunnel or Workers VPC |
 | Not supported | `LISTEN` and `NOTIFY`, session-level advisory locks, SQL-level `PREPARE`, changing session state |
 
-Watch the **distance**. A page here makes many small queries. Next to the database that is fine; an ocean away, 30 queries in a row at 100 ms each is 3 seconds. The Worker has to run near the database (Smart Placement can do that) or pages need fewer, larger queries.
+Watch the **distance**. A page here sends its reads in a few batches, usually 2 trips. That holds up over distance only if the Postgres driver also sends a whole batch in one trip. If an adapter sends Home's 91 statements one after another, an ocean away at 100 ms each, that is 9 seconds.
 
 ### How to separate clients
 
