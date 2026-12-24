@@ -71,8 +71,9 @@ backup still runs.
 
 **CPU is judged by what Cloudflare does with it.** A quiet portal's slowest requests are a fresh
 copy's first ones (Home 56 ms cold, 8 ms warm), and Cloudflare stops only a Worker that runs over
-consistently. So the median is held to 10 ms, stopped requests warn and the 95th percentile is
-shown with a note (`COLD_START_NOTE`).
+consistently. So the median is held to 10 ms once most of the day's requests are people's and not
+the timer's (`tooFew`), stopped requests warn and the 95th percentile is shown with a note
+(`COLD_START_NOTE`).
 
 | Part | What it does |
 |---|---|

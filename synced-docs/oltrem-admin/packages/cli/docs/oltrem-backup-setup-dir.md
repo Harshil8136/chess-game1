@@ -103,8 +103,7 @@ unset from unreadable. Tested in `test/door.test.ts`.
 Which modules are off: `settings.parts_off`, also changed on the portal's Features page. `list`
 prints each part `on`, `off` or `always on` with its needs; `set` switches off exactly those
 named; `preset email` keeps email, its integrations, Deployments and the core; `preset
-everything` switches all on. Backups is always on. `src/parts.ts` exports `PARTS` (equal to
-`KIT_PARTS`), `partsHere(dir)` (the add-ons built, Mail where wired), the presets, `partsRefusal`,
+everything` switches all on. Backups is always on. `src/parts.ts` exports `partsHere(dir)` (the add-ons built, Mail where wired), `partsRefusal`,
 `readParts`, `writeParts`, `partsQuestion`, `switchPart` and the terminal's lines.
 
 Exit `0` written or already so, `1` a write failed, `3` a refused list or an unreadable database.

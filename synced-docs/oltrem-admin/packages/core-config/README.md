@@ -1,8 +1,8 @@
 # @oltrem/core-config
 
 The configuration layers of the kit and the one registry every setting is defined in. Everything
-about a setting is data: the Settings page, the seed, the snapshot validator, the JSON Schema and
-the reference page render from the same definition.
+about a setting is data: the Settings page, the seed, the snapshot validator and the
+reference page render from the same definition.
 
 ## Contents
 

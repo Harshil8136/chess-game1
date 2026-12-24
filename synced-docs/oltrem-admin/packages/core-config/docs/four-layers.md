@@ -61,10 +61,7 @@ defineSetting({
   description: 'Hard cap on emails sent per UTC day. 0 disables sending.',
   schema: z.number().check(z.int(), z.minimum(0), z.maximum(10_000)),
   default: 500,
-  layer: 'system',
   editableBy: 'owner',
-  takesEffect: 'immediately',
-  module: 'email',
 });
 
 const config = createConfig({ registry: settings, client: clientFile, db: env.DB, cache: env.CACHE });
@@ -74,7 +71,7 @@ const limit = config.get<number>('email.daily_limit');
 ```
 
 A definition is refused at once when its key is not `module.name` (module id, name in lower snake
-case), its module does not match, the key exists, its section is unknown or its unit is not a
+case), the key exists, its section is unknown or its unit is not a
 short word. `settings.checkDefaults()` throws one error naming every default that fails its own
 schema; the template's tests run it, not the Worker at load.
 

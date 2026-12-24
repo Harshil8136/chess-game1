@@ -23,7 +23,7 @@ keys by name and fingerprint, and the week's SSH sign-ins. Personal data: `serve
 `src/checks.ts` judges it. A new account or key is listed for 30 days (alerted if switched on).
 
 Changing who gets in (agent 2.7, `src/doors.ts`): accounts, keys, SSH's password and root settings,
-and firewall rules (ufw, firewalld or iptables; nftables is only read). Each is a person's power task with `server.doors`, as an administrator there. Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary. The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files and puts back what failed, or a firewall change that cuts it off.
+and firewall rules (ufw, firewalld or iptables; nftables is only read). Each is a person's power task with `server.doors`, as an administrator there. Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary, as it does of each ordinary account it adds (2.17.2). The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files and puts back what failed, or a firewall change that cuts it off.
 
 Web addresses (agent 2.10, `src/web-pane.tsx`): the live stream `web` sends sums from nginx's log, never who asked. `web.add` (`server.web`) checks name, port and firewall, installs nginx and Certbot, writes only `conf.d/oltrem-<name>.conf` and takes a certificate; what fails is put back.
 
@@ -54,7 +54,7 @@ One server's writes have a budget (`LINK.burst`): past it a new link is refused.
 Apps (agent 2.13, `src/apps-pane.tsx`, `agent/apps.go`, `agent/appadd.go`): root's own compose files. `app.update` takes a copy, starts the newer image and puts the old one back when it does not answer; `app.back` goes to a copy (7 days). `app.add` puts in one of the list in `agent/appadd.go`, each image pinned by its digest, behind an address of its own (then `server.web` too). The daily look and an app's small updates by itself are off at first. An app's first sign-in stays on the server a week and reaches only the window that asked.
 
 Databases (`src/databases-page.tsx`): a third window, under `server.database`. Data is only read (`src/browse-pane.tsx`, `agent/peek.go`), masked, audited; search, download and hidden values want `server.data`; stars stay in the browser. A new password reaches only the window that asked. Every engine shows, or why not (`agent/dbfind.go`); `letin` (2.17) makes a PostgreSQL that asks for a password a read-only login, kept in `/var/backups/oltrem/.logins`, and adds one `pg_hba.conf` line. Backups stay beside it 7 days; one runs at a time, from a held button (`src/keep-pane.tsx`).
-Brought back (agent 2.12, `src/back-pane.tsx`, `agent/restore.go`): `db.restore` makes the database beside today's, or puts it in its place once a copy of now is in `before/` (7 days). A login with at most its owner's rights reads it back. `db.try`, `db.trial` (Sundays, off).
+Brought back (agent 2.12, `src/back-pane.tsx`, `agent/restore.go`): `db.restore` makes the database beside today's, or in its place: the one there gets another name first and is then copied to `before/` (7 days), so nothing written meanwhile is lost. A login with at most its owner's rights reads it back. `db.try`, `db.trial` (Sundays, off).
 
 Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until
 switched on, sends each database's newest backup to `POST /hooks/server/copy` in signed 64 MiB parts. They lie at `server/copies/`, not encrypted.

@@ -3,7 +3,7 @@ title: "@oltrem/core-config: the parts switches, storage, tests"
 status: living
 owner: vendor
 last_verified: 2026-12-22
-sources: [packages/core-config/src/parts.ts, module.ts, migrations]
+sources: [packages/core-config/src/parts-list.ts, parts.ts, migrations]
 ---
 
 # @oltrem/core-config: the parts switches, storage, tests
@@ -17,12 +17,12 @@ deploy: one setting, `settings.parts_off` (`PARTS_SETTING`, the ids off), kept o
 page's free edit. `settings.parts` (admin, no floor, so every Owner and the Vendor hold it; fresh
 sign-in to read or save) changes it.
 
-| In `src/parts.ts` | What it is |
+| In `src/parts-list.ts`, `parts.ts` | What it is |
 |---|---|
-| `KIT_PARTS` | Each kit module's name, line, `core`, `requires` and `features` (the screens' copy in `packages/screens/src/names.ts` is held to it by a test) |
+| `KIT_PARTS` | Each kit module's name, line, `core`, `requires` and `features` (the command-line tool carries it as JavaScript, made by `pnpm docs:build`; core-ui's `part-names.ts` is held to it by a test) |
 | `CORE_PARTS` | Never off: iam, users, settings, audit, health, alerts, jobs, backup |
 | `PART_PRESETS` | Everything; Email only (the email parts and Deployments); the route adds Nothing optional |
-| `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a written list stays safe |
+| `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a list stays safe |
 | `partsRefusal(wanted, mounted)` | Why a list cannot be saved, in the page's words |
 | `createPartsReader` | Rebuilds the set only when the snapshot's list changes: one comparison, no I/O |
 | `BUSINESS_KINDS`, `kindOff` | Five kinds (Services by appointment, Shop, Office, Field team, Something else), each with the parts it does not use and a starter Lists list; never a core part or Lists; Something else leaves the parts |

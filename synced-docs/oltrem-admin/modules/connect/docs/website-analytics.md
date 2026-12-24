@@ -21,7 +21,7 @@ and exit pages, regions, cities, systems and campaigns among its lists; visits b
 weekday and hour on the company's clock (`hours`, `zone`); kinds of source with their bounce and
 visit length (`channels`); page speed per device at 3 visits in 4 (`speed`); pages where visitors
 got stuck (`trouble`); right now (`now`); and the app's own page for each part (`links`). PostHog
-adds five recordings, the five errors met most (`issues`), a `funnel` of two to five steps, and the window before day for day (`previousDaily`). A figure an app
+adds five recordings, the five errors met most (`issues`), a `funnel` of two to five steps, its `notes` on the whole site and the days before (`previousDaily`). A figure an app
 does not keep is left out.
 
 **PostHog** is asked four HogQL questions, two at a time (it answers three at once per project):
@@ -35,72 +35,70 @@ a page path (a trailing `*` takes every page under it) or an event name (`WEB_ST
 it is safe in the question), kept on the connection as the providers option `steps` and counted
 with `windowFunnel` (each step within a day of the one before). One not answered is named in `missing`.
 
-**Cloudflare's domain** (`src/edge.ts`): beside a site tag, or alone, a Cloudflare
-connection reads its website's domain (`zone`, else the token's only domain, found with
-`GET /zones`; a token made for Web Analytics alone is left quiet). `edge` holds every request
-it answered, people and bots alike: requests, data, cache share, threats, HTTPS, distinct
-visitors against the window before, each day (`httpRequests1dGroups`, a year kept), status codes,
-countries, content types, HTTP and TLS versions; over 30 days at most (`httpRequestsAdaptiveGroups`),
-subdomains, pages, cache answers and failed pages. Its security (`edgeSecurityQuery`): what each
-protection did (allowed and logged requests left out), the pages and countries it acted on most,
-verified bots by kind, and the latest 10 events with their rule. Also DNS lookups (`edgeMoreQuery`), Email Routing's mail, and Turnstile checks over a week at most
-(`turnstileQuery`). No visitor's address or browser is asked.
+**Cloudflare's domain** (`src/edge*.ts`): beside a site tag, or alone, a Cloudflare connection reads
+its website's domain (`zone`, else the token's only domain; a token made for Web Analytics alone is
+left quiet). The report says only what is `worth` a look: requests stopped, DMARC, the page that
+rose, the slowest on a phone. The pages: **requests** (`httpRequests1dGroups`, up to 90 days; hosts,
+pages, cache answers and failed addresses 30), **workers** (against 100,000 a day; needs the account ID
+and Account Analytics Read), **stopped** (by reason and day, the latest 20; one of them with what the
+same visitor did in 24 hours: its address is asked for on the server and never leaves
+`edge-stopped.ts`), **domain** (lookups; records, certificate and registrar where the token reads
+them; a server's address and a TXT's words are left out) and **mail** (SPF, DKIM, DMARC and MX from
+public DNS, Email Routing, Turnstile). The days before show where Cloudflare still keeps them.
 
 **The other six apps** fill the same parts where their APIs allow (the table below). A report's
-calls are shared: `WEB_CALLS` (40 of the 50 a free-plan request may make) split evenly between the
-apps connected (`how.calls`). Each app asks its first answer, then its other parts while its
-share lasts. A part it does not know (400, 404) is left out; other failures are named in `missing`. Hours on the app's own clock (Plausible, Google
-Analytics, Fathom) carry no `zone`. Each part opens the app's own report where it has one
-(`links`).
+calls are shared: `WEB_CALLS` (40 of the 50 a request may make) split evenly between the
+apps (`how.calls`). Each asks its first answer, then its other parts while its share lasts. A part it does not know (400, 404) is left out; other failures are named in `missing`. All but Cloudflare give places, systems and campaigns. Hours on the app's own clock (Plausible, Google
+Analytics, Fathom) carry no `zone`. Each part links the app's own report (`links`).
 
 | App | Asked through | Other parts | Not given |
 |---|---|---|---|
 | PostHog | Four HogQL questions, `POST /api/projects/<id>/query/` (Query Read key) | All of them, with recordings, errors and the funnel | Goals (its events stand in) |
-| Plausible | Stats API v2, `POST /api/v2/query`, 10 calls, then one per part | Channels, hours (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Speed, stuck taps, minutes |
-| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`) | Channels, hours (company clock), entry and exit pages, right now with minutes, regions, cities, systems, campaigns | Speed, stuck taps |
-| Cloudflare Web Analytics | GraphQL `rum*AdaptiveGroups` (Account Analytics Read); the domain's `httpRequests*`, `firewallEventsAdaptive`, `dnsAnalytics*`, `emailRouting*` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Hours (company clock), systems, speed (microseconds), right now with minutes, the domain's part (`edge`) with its security, bots, DNS, routed mail and Turnstile | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
-| Google Analytics 4 | Data API batches and realtime reports, a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Channels, hours (property's clock), landing pages, goals (`keyEvents`), regions, cities, systems, campaigns, right now with minutes | Exit pages, speed; its built-in events and `(not set)` left out |
-| Matomo | One `API.getBulkRequest` POST, the token in the body; a part switched off leaves only itself out | Channels, entry and exit pages, goals, regions, cities, systems, campaigns | Visitors over a range unless turned on, hours, speed, right now |
-| Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now, regions, cities, systems, campaigns | Visits apart from visitors, events, channels, speed |
+| Plausible | Stats API v2, `POST /api/v2/query`, 10 calls, then one per part | Channels, hours (site's clock), entry and exit pages, right now | Speed, stuck taps, minutes |
+| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`) | Channels, hours (company clock), entry and exit pages, right now with minutes | Speed, stuck taps |
+| Cloudflare Web Analytics | GraphQL `rum*AdaptiveGroups` (Account Analytics Read); the domain's `httpRequests*`, `firewallEventsAdaptive`, `dnsAnalytics*`, `emailRouting*` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Hours (company clock), systems, speed (microseconds), right now with minutes, what the domain has `worth` a look, and pages of its own | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
+| Google Analytics 4 | Data API batches and realtime reports, a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Channels, hours (property's clock), landing pages, goals (`keyEvents`), right now with minutes | Exit pages, speed; its built-in events and `(not set)` left out |
+| Matomo | One `API.getBulkRequest` POST, the token in the body; a part switched off leaves only itself out | Channels, entry and exit pages, goals | Visitors over a range unless turned on, hours, speed, right now |
+| Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now | Visits apart from visitors, events, channels, speed |
 
 An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API: fresh for `WEB_CACHE_SECONDS` (10
-minutes), kept `WEB_KEEP_SECONDS` (a day). Past its ten minutes it
-comes at once while a new one is read behind it; with no answer, the copy comes with `kept` (why).
+minutes), then shown while a new one is read, for `WEB_KEEP_SECONDS` (a day); with no
+answer it comes with `kept` (why).
 `connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone`, `waitUntil`) answers at most `WEB_MAX` (4) connections.
 `connect.webApps(env, tenantId)` lists them, with logos (`mark`);
 `connect.webApp(env, tenantId, id, days, how)` answers one with every call of the request
-(`WEB_CALLS`), its kind (`service`) and the apps to move between, for its full view on Reports;
+(`WEB_CALLS`), its kind (`service`) and the apps to move between;
 `connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only), and
 `connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: its blocks (at
 most `REPLAY_BLOCKS`), or with `run` (at most `REPLAY_RUN`) PostHog's answer streamed on. `connect.webList(env, tenantId, id,
 {days, of})` (`web.list`) is one HogQL question for `events` (each event by day and the days before, `EVENTS_MAX` 100) and for `visitors`
-(the latest 50, the 20 who came most); it asks for no name, address or email. For Cloudflare it is `security` (`edgeEventsQuery`: the latest
-100 events and counts by action and host) or `workers` (`workersQuery`; needs the account ID and Account Analytics Read), 30 days at most; `protection`
+(the latest 50, the 20 who came most); it asks for no name, address or email. For Cloudflare it is `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. The routes mount only with `registry`.
 
 **A service's own pages** (`connect.webSheet`, `src/sheet.ts`): `SHEETS_OF` names them for each
-service (PostHog 13, Search Console 5, Google Analytics 5, Cloudflare's speed). Each answers figures
+service. Each answers figures
 and blocks (trend, bars, table, grid, steps, flow, spots, answers, items, text), at most three
-queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts and
-error states, emailed reports and notes each need one permission more, asked by the sign-in as
-optional; a refusal names it in `needs` and the rest goes on. Errors (`src/posthog-health.ts`) are
-counted from the events, so they show without it. Funnel, retention, paths:
-`posthog-behaviour.ts`; heatmaps: `posthog-heat.ts`. What came with an event
+queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts,
+error states, emailed reports and notes each need one more permission, optional at the
+sign-in; a refusal names it in `needs`, and `posthog-access.ts` asks each for one row (Settings, never kept). Errors (`src/posthog-health.ts`) are
+counted from the events, so they show without it. What came with an event
 (`src/posthog-events.ts`) leaves out what may name a person, or that only one sent. `connect.webAct` (PostHog, `src/posthog-acts.ts`) changes one
-thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out.
+thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out. Plausible, Umami, Matomo and Fathom
+(`<service>-pages.ts`) answer the blocks of Google Analytics (`visit-pages.ts`); Fathom gives hours
+for a week at most, and events one by one (10).
 
 | Route (`/api/connect`) | |
 |---|---|
 | `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check; a sign-in's fields never listed |
 | `POST /analytics` | Connect one (`definitionId`, `fields`, `label`), then a first check; the same site twice is `KIT-E-0422`; typed tokens, or a key for a sign-in-only app, are refused |
-| `GET /analytics/:id` | Its open fields and its last check |
+| `GET /analytics/:id` | Its open fields, its last check |
 | `GET /analytics/:id/report?days=` | Its report (7 by default) |
 | `POST /analytics/:id/credential` | A new key or field (left out keeps what is saved), checked at once; a signed-in connection's site changes only with a key |
 | `POST /analytics/:id/check` | The last day; again within 30 s, the last answer |
 | `POST /analytics/:id/steps` | PostHog's funnel: two to five `steps`, or none to remove it; another app or one step is `KIT-E-0422` |
 | `DELETE /analytics/:id` | The connection and its sealed key |
-| `POST /analytics/signin` | After signing in: `held` and `site`; saves (new, again, or that site's), checks, answers `{id, again, check}` |
+| `POST /analytics/signin` | After signing in: `held` and `site`; saves, checks, answers `{id, again, check}` |
 
 `GET /links` also answers `analytics` in the same D1 batch. Home's Needs you lists failing connections for
 `connect.analytics.manage`.
@@ -124,8 +122,8 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 renewed at `mcp.cloudflare.com/token`. The sites are each account's Web Analytics sites (up to 4
 accounts). A connection with a key reads the API.
 
-1. **Continue with <app>** posts `/connect/start`; the person allows access (read, and for
-   Cloudflare optional setting changes).
+1. **Continue with <app>** posts `/connect/start`; the person allows access (read; for
+   PostHog and Cloudflare changes too, optional).
 2. **The sites.** The portal checks the tokens (a lifetime past a day is kept as a day), then reads PostHog in the
    region that issued the token (`region`, else US then EU; only a 401 tries the other) by what the
    person allowed, as PostHog's scoping requires: chosen projects each by its own address

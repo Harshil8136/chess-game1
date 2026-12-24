@@ -30,7 +30,7 @@ Starting a campaign counts the people waiting (`mails`), so an API key's limits 
 
 **Consent and the gate (2026-12-20).** A campaign's people come only from a saved list
 (or a form, below). Only people whose consent record (`email_consent`) allows marketing on the
-send date get it, checked again before each send (else "no consent for marketing"); a campaign `topic` (1038) also skips who chose other topics. The footer is locked: business name, mailing address
+send date get it, checked again before each send (else "no consent for marketing"); a campaign `topic` (1038; a group brings its own) also skips who chose other topics or none. The footer is locked: business name, mailing address
 and a contact from `quotes.business_details` (or Invoices', or `campaigns.business_*`), the optional
 `campaigns.footer` line and the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the
 check Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe

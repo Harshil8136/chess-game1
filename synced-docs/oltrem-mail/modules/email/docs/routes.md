@@ -124,9 +124,9 @@ All need `email.senders.use` ([Write](write.md)).
 
 ## Score and limits
 
-`src/score/` (pure, shared by Compose, designs and campaigns): A authentication 30, B reputation 25, C content 20, D links 15, E HTML 10. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50, an unsafe link 25 (these block Send to all), complaints at 0.3% 45, a test domain 30, a merge tag left 60, a new design's starting words or link 40 (blocks too). A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, Web Risk and SpamCheck are off with monthly caps.
+`src/score/` (pure, shared by Compose, designs and campaigns): 100 less what is lost, at most A authentication 25, B reputation 13, C content 20, D links 10, E HTML 9. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50 (these block Send to all), complaints at 0.3% 45, a merge tag left 60, a new design's starting words or link 40 (blocks too). A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, the DMARC policy among them, and B the last 30 days' totals.
 
-`src/limits/`: `catalog.ts` is each provider's free and paid plan; `roomRow` the tightest window; `fit` never lets a send pass the room; `mayAsk` allows a provider read every 10 minutes at most, only while an Email page is open, never in a send. `LimitsMeter` is the one meter, `LimitsLine` the builder's Send line.
+`src/limits/`: `catalog.ts` is each provider's free and paid plan; `roomRow` the tightest window. `LimitsMeter` is the one meter.
 
 ## Audience (Campaigns › Audience)
 

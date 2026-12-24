@@ -99,5 +99,3 @@ None yet.
 | P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
 | P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
 | P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |
-| P3365 | Users, a person, Access: press Edit on a row, Undo; open a page and Deny one permission; Sensitive | Only the row changes; the panel opens on top; a sensitive one asks first |
-| P3366 | An Owner opens /github by its address | It says the page belongs to who runs the portal |
