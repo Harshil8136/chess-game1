@@ -19,12 +19,13 @@ Owed from before 2026-11-28: [the archived list](https://github.com/Harshil8136/
 |---|---|---|
 | P5200 | The menu, Analytics | One row for each connected service with its logo; Reports has no Website tab |
 | P5201 | Analytics, PostHog; its five tabs; 7, 30 and 90 days | Each page fills with your figures; the days stay from page to page |
-| P5202 | PostHog, Behaviour, Funnels; Recordings, open one, Play | Where people stop; the visit plays in the page |
+| P5202 | PostHog, Recordings: open one, Play; Heatmaps, Computer | The visit plays in the page; where they tap |
 | P5203 | Improve: Surveys, open one; Feature flags, switch one off, Undo; A/B tests | The answers; the flag off, then on again; who is winning |
-| P5204 | Analytics, Search Console, Google Analytics, Cloudflare | Each opens on its Overview, its own tabs beside the title |
+| P5204 | Analytics, Google Analytics, Cloudflare | Each opens on its Overview |
 | P5205 | PostHog, Behaviour, Privacy choices | Accepted, essential only, then each answer; only an accepted one says Watch |
 | P5206 | PostHog, Traffic, press Mobile; the cross; Funnels, Watch them | Every figure of those visits alone; every visit again; the visits that stopped there |
 | P5207 | PostHog, Health: Errors, open one; Speed; Alerts, Snooze a day | What people did before the error; phone and computer; it rests until tomorrow |
 | P5208 | PostHog: Dashboards, another one; Behaviour, Events, find one, open it | Each chart as in PostHog; its days, its pages and what came with it |
 | P5209 | PostHog: Behaviour, Visitors, then Most visits | People by week, those gone quiet below the line; each visit a sentence that opens its recording |
 | P5210 | PostHog, Behaviour: Funnels, press who stopped; Retention, Month; Paths, a first page | Their visits; who came back by month; where they went next |
+| P5211 | Search Console: Searches, open one; Pages; On Google, type /prices | Where it stands; what moved |

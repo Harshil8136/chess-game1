@@ -104,7 +104,7 @@ clock. Whose work narrows actions, not people figures.
 
 ## The Analytics section
 
-The menu's own group (2026-12-24), beside Reports: a row for each connected service, or one row
+The menu's own group: a row for each connected service, or one row
 **Analytics** (`/analytics/services`: what can be connected, and what each gives) while none is.
 `src/services.tsx` is the map, one entry a page; `src/service-page.tsx` answers, `src/service-body.tsx`
 draws. Without Integrations (`connect` off): no row.
@@ -112,7 +112,7 @@ draws. Without Integrations (`connect` off): no row.
 | Address | Tabs, and the pages in them |
 |---|---|
 | `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
-| `/analytics/search-console` | Overview, Searches, Pages, Places. On Google: Is my page there?, Sitemaps |
+| `/analytics/search-console` | Overview, Searches, Pages (web, images, videos or AI answers). On Google: Is my page there?, Sitemaps |
 | `/analytics/google` | Overview, Sources, Pages. Actions: Key events, Sales. Audience |
 | `/analytics/cloudflare` | Overview, Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
 | the other services | one page, Overview |
@@ -120,12 +120,11 @@ draws. Without Integrations (`connect` off): no row.
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
   two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the
   side panel; on Paths the first page, `end=` the last), `only=` keeps to some visits (a row of
-  Traffic, `step:2`, `issue:`), `narrow=` a device, or day, week, month; `live=1` is right now
+  Traffic, `step:2`, `issue:`), `narrow=` a device, a month, images; `live=1` is right now
   (every 30 seconds; nothing new answers 204).
-- `src/kept-pages.tsx`: the Improve pages; `src/health-pages.tsx`: Health;
-  `src/boards.tsx`, `src/events.tsx`, `src/visitors.tsx`: Dashboards, Events, Visitors;
-  `src/behaviour.tsx`: Funnels, Retention, Paths. A flag goes off at once,
-  with an Undo; on asks first. A test is won only when PostHog calls the result significant.
+- In `src/`: `kept-pages.tsx` (Improve), `health-pages.tsx`, `boards.tsx` (Dashboards),
+  `behaviour.tsx`, `taps.tsx` (Heatmaps), `search-body.tsx` (Search Console). A flag goes off at
+  once, with an Undo; on asks first. A test is won only when PostHog calls the result significant.
 - `/analytics?tab=website&app=<connection>` stays the address by connection: it goes to that
   service's page. An unknown page goes to the service's first; an unknown service is 404.
 - **A change** (a form of the page: resolve an error, switch or share a feature flag, start or stop
@@ -146,10 +145,10 @@ draws. Without Integrations (`connect` off): no row.
 | `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`logo`, its provider id), `failed`; no figures read |
 | `GET /web/:id` (`days`, `only`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); `only=device:Mobile` reads those visits alone (PostHog); 404 for any other id |
 | `GET /web/:id/live` | `analytics.read` | That app's right now (PostHog): visitors in 5 minutes, pages in 30, views a minute; 404 otherwise |
-| `GET /web/:id/recordings` (`days`, `show`, `visit`, `only`) | `analytics.read` | PostHog's recordings; a `show` it does not know or an id of another shape is 422; 404 for another app |
-| `GET /web/:id/list` (`of`, `days`) | `analytics.read` | That app's events, visitors or privacy choices (PostHog), security events or Workers (Cloudflare); an `of` it does not know is 422; 404 for an app without that list |
+| `GET /web/:id/recordings` (`days`, `show`, `visit`, `only`) | `analytics.read` | PostHog's recordings; an unknown `show` or id is 422; 404 for another app |
+| `GET /web/:id/list` (`of`, `days`) | `analytics.read` | That app's events, visitors or privacy choices (PostHog), security events or Workers (Cloudflare); an unknown `of` is 422; 404 without that list |
 | `GET /web/:id/replay` (`visit`, `from`, `to`) | `analytics.read` | One recording for the player: its blocks (`key`, `start`, `end`), or with `from` and `to` (at most 20 blocks, else 422) that run as `application/x-ndjson`; a refusal is `{ok: false}` with the fix; 404 for another app |
-| `GET /web/:id/part` (`of`, `days`, `item`, `narrow`) | `analytics.read` | One page of the service's own ([which](../connect/docs/website-analytics.md)): figures and blocks, and `manage`; 422 for an `of` nobody has, 404 for a service without it |
+| `GET /web/:id/part` (`of`, `days`, `item`, `narrow`) | `analytics.read` | One page of the service's own ([which](../connect/docs/website-analytics.md)): figures and blocks, and `manage`; an unknown `of` is 422, 404 without it |
 | `POST /web/:id/act` (`of`, `act`, `item`, `value`) | `analytics.read` and `connect.analytics.manage` | One change in the service: `{ok, done}` or why not |
 | `GET /parts` | `analytics.read` | The modules' sections (module, title, tab), whether `web` is wired, and today (UTC) |
 
