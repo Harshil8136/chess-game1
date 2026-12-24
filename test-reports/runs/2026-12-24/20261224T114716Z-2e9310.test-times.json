@@ -1,0 +1,115 @@
+{
+  "run": "20261224T114716Z-2e9310",
+  "startedAt": "2026-12-24T11:47:26.970Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "544de448f1bfdb655060590e41e712d74398cfd0",
+      "ledger": {
+        "rounds": 4,
+        "suiteSeconds": 2906,
+        "wasSuiteSeconds": 2678,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 65072,
+            "was": 60503
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 64585,
+            "was": 58013
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 54229,
+            "was": 45728
+          },
+          {
+            "file": "packages/screens/test/nav.test.ts",
+            "ms": 45085,
+            "was": 37406
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 44911,
+            "was": 41147
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 44849,
+            "was": 41114
+          },
+          {
+            "file": "packages/cli/test/fleet-view.test.ts",
+            "ms": 41691,
+            "was": 39226
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 40926,
+            "was": 34851
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 39771,
+            "was": 35273
+          },
+          {
+            "file": "packages/screens/test/hold.test.ts",
+            "ms": 35133
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 31888,
+            "was": 29761
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 22887,
+            "was": 20405
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 22369,
+            "was": 20680
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 20198,
+            "was": 18159
+          },
+          {
+            "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
+            "ms": 18400,
+            "was": 41086
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 17885,
+            "was": 14662
+          },
+          {
+            "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
+            "ms": 12094,
+            "was": 10777
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module is deterministic, and the template is its own output: sample-notes comes back byte for byte",
+            "ms": 11634
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
+            "ms": 11006
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 10972
+          }
+        ]
+      }
+    }
+  ]
+}
