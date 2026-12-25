@@ -111,6 +111,7 @@ account. A service binding cannot cross accounts, so that account has its own pr
 | Key the agent trusts | `production` | `oltrem`: the same rights, so removing its block cuts this console off alone |
 | `CONSOLE_SIGNING_KEY` | Optional | Required: without it, or with an unsigned request, it answers nobody |
 | Who may do what | The Access page, in cf-admin's database | The portal decides; no database and no Access page |
+| How long logs are kept | Changed on Log storage; cf-admin may hold it for a second person | Shown, not changed: this portal has nobody to hold it for |
 
 - `npm run build` builds both, the second first: `wrangler deploy` follows the file the last build
   wrote, so the plain command always means the first console (`test/build-output.test.ts`).
