@@ -60,6 +60,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`features/SALES-BOT.md`](features/SALES-BOT.md) | The sales job: what a run does, its limits, dry run and live, its report |
 | [`features/RESTORE-TESTS.md`](features/RESTORE-TESTS.md) **P** | A backup copy unlocked, rebuilt and checked in a sealed container: who may run one, the checks, the lab key |
 | [`features/CLAUDE.md`](features/CLAUDE.md) | Claude on the server: who may start it, the two actions, the unit that stops itself |
+| [`features/BROWSER.md`](features/BROWSER.md) | The sealed Chrome for Claude: the box, its limits, the site list, what was checked (not installed yet) |
 | [`features/LOG-STORAGE.md`](features/LOG-STORAGE.md) **P** | Retention per kind, preview and delete, compression |
 
 ## Operations
