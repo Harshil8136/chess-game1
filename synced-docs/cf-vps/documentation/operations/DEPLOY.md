@@ -115,7 +115,8 @@ account. A service binding cannot cross accounts, so that account has its own pr
 - `npm run build` builds both, the second first: `wrangler deploy` follows the file the last build
   wrote, so the plain command always means the first console (`test/build-output.test.ts`).
 - `scripts/deploy-oltrem.mjs` deploys the second with the build secret `OLTREM_DEPLOY_TOKEN`, a token
-  that can change that one Worker only. Without the token it says so and stops there.
+  that can change that one Worker only: a token that can also read the portal's Worker is refused. Without the
+  token it says so and stops there.
 - Both consoles reach the same agent, so the hourly limits and red lines hold across them, and the
   server's own record names the person either way. The portal keeps its own record of changes.
 
