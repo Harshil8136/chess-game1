@@ -17,4 +17,3 @@ Owed from 23 and 24 November: [the archived list](https://github.com/Harshil8136
 
 | # | Do | See |
 |---|---|---|
-| P3865 | A PDF of several pages: Remark; next page, press a place, write; Ask for a yes, Copy link, open it | Pages drawn in seconds; the remark names its page; every page is on the client's page |

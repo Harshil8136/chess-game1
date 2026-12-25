@@ -9,28 +9,25 @@ sources: [modules/tasks, modules/approvals, modules/announcements, templates/cli
 # Adding a module to the kit
 
 > **In plain words.** The steps, in order, to add a feature every client gets, such as Tasks or
-> Approvals: which files to write, which numbers to take, how to mount it in the client template,
-> what to test and which documents to change in the same commit. An agent or a developer starting
-> from a blank chat follows it top to bottom. A feature for one client only is not this: run
-> `oltrem new module <name>` in that client's repository ([the tool](../../packages/cli/README.md)).
+> Approvals. A feature for one client only is not this: run `oltrem new module <name>` in that
+> client's repository ([the tool](../../packages/cli/README.md)).
 
 The smallest complete examples are [`modules/announcements`](../../modules/announcements/README.md)
-and [`modules/approvals`](../../modules/approvals/README.md): copy the one closer to the new feature
-and change it, rather than starting from nothing.
+and [`modules/approvals`](../../modules/approvals/README.md): copy the one closer to the new feature.
 
 ## 1. Before writing code
 
 - Read [the module contract](../../packages/core-module/README.md) and
-  [the permission model](../../modules/iam/README.md) for the parts the module will use.
+  [the permission model](../../modules/iam/README.md).
 - Check [the roadmap](../roadmap.md): the module fits an edition, needs no new binding, secret or
   variable (R-09), and is not aimed at one kind of business.
 - Take the next free numbers from [the numbers table](../architecture.md#numbers-that-are-taken):
   a migration number, a bit plane, and an error block if the module has errors of its own. They
-  are claimed in the same commit, and never reused.
+  are never reused.
 
 ## 2. The files
 
-Every module has the same shape; the names below are the ones to keep.
+Every module has these files, under these names.
 
 | File | What it holds |
 |---|---|
@@ -82,8 +79,8 @@ In `templates/client`:
 5. `test/screens.test.ts`: the page and its words in the list of pages, and a journey through the
    page as the Owner.
 
-Then add the id to `RESERVED` in `packages/cli/src/new-module.ts`; a test fails when a kit module
-is missing from it.
+Then write the module's card in `packages/core-config/src/parts-list.ts`: its menu group, name, what
+it needs, if it starts off and what it gives. Pages, API keys and the tool read their words there.
 
 ## 4. The documents, in the same commit
 
@@ -102,5 +99,4 @@ pnpm format && pnpm ui:build && pnpm docs:build && pnpm oltrem docs templates/cl
 pnpm verify
 ```
 
-`pnpm verify` passes, its summary line goes in the commit message with the documents changed, and
-the commit goes to `main` (R-01, R-02).
+`pnpm verify` passes, and its summary line goes in the commit message (R-01, R-02).

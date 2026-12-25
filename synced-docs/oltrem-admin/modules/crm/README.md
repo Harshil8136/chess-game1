@@ -104,7 +104,7 @@ but the actor through `send`. A note may mention up to
 | `/crm/clients` | Overview tab: tiles, all jobs, What needs you (`/overview`) |
 | `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; cells change in the row) or **Board** by status; views, search, **Paste rows** or Ctrl V (`paste-in.tsx`; `paste-plan.ts` decides, only the unclear is asked), **Add** (an empty list: its form on the page, `first-form.tsx`) |
 | `/crm/:object/:id` | The facts strip; three columns: About (empties folded), the middle's **Overview** (pinned entry, composer, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (unlink under "…", Portal access **Invite**); phone and panel `?tab=`; **Follow**, **Call**, **Email**, **More** (a follow-up plan) |
-| `/crm/today` | **List** (`/due?list=1`): late band, figures, day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
+| `/crm/today` | **List** (`/due?list=1`): late band (3 alike: one line), figures, directions, a visit ended on its page (`visit.tsx`), day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team` | A bar a person: open work by kind, late, off today; `?who=` names it; nobody's leads, deals, cases shared among `crm.edit` |
 | `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
 | `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Undo**, a day |

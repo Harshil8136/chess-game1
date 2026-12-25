@@ -12,62 +12,22 @@ sources: [modules/customers/src/door.ts, customers.ts, services.ts, module.ts, p
 
 ## Using it
 
-```ts
-import { createCustomers } from '@oltrem/customers';
-import { doorViews, pages as customersPages } from '@oltrem/customers/pages';
-import { withPages } from '@oltrem/core-module';
-
-const customers = createCustomers<Env>({
-  bindings: (env) => ({ db: env.DB }),
-  // Codes and links go out as plain email.
-  send: async (env, message) => {
-    await email.send(env, {
-      tenantId: message.tenantId,
-      template: 'customers.message',
-      to: [{ email: message.to }],
-      data: { subject: message.subject, text: message.text },
-      messageKey: message.key,
-    });
-  },
-  // Seals the sign-in services' secrets.
-  kek: (env) => env.KEK,
-  // Each module that declares `customer` adds a section to the account page.
-  modules: () => modules,
-});
-const modules = [iam.module, /* ... */ withPages(customers.module, customersPages)];
-
-createApp<Env>({
-  modules,
-  // The door answers before any Access identity is read.
-  publicRoutes: (routes) => {
-    const door = customers.door({
-      portal: client.name,
-      views: doorViews,
-      document: screens.customerPage,
-    });
-    routes.all('/account', (c) => door.handle(c.req.raw, c.env));
-    routes.all('/account/*', (c) => door.handle(c.req.raw, c.env));
-  },
-  // ...
-});
-```
-
-`createCustomers` returns the `store`, `services`, module and `door`, on IAM and the audit log:
-four tables, no binding, variable or setting; the providers' KEK.
+`templates/client/src/index.ts` wires it: `createCustomers`, with email and the KEK, on
+IAM and the audit log returns the `store`, `services`, module and `door` (`/account`): four
+tables, nothing to bind or set. A module with `customer` adds a section there.
 
 ## The door and Cloudflare Access
 
-Staff come through Access; customers do not (Access's free plan counts 50 people). The client
-lets `/account` past Access with a self-hosted application on the path `account` and a Bypass
-policy, as for `/hooks` and `/healthz` (`oltrem deploy` prints it); until then a customer meets the
-Access sign-in. The pipeline hands `/account` to the door before reading any Access identity:
+Staff come through Access; customers do not (it counts 50 people). A self-hosted application on the
+path `account` with a Bypass policy lets them past, as for `/hooks` (`oltrem deploy` prints it);
+until then they meet the Access sign-in. The door answers before any Access identity is read:
 
-- the door reads only its own cookie, so a staff sign-in opens no customer page, and every other
-  path still needs Access, so a customer's cookie opens no staff page;
+- the door reads only its own cookie, and every other path needs Access: neither sign-in opens the
+  other's pages;
 - its forms need the portal's own `Origin` or `Sec-Fetch-Site: same-origin`; answers are
   `no-store`;
-- with a bot check connected, the sign-in shows Turnstile; no pass, no write;
-- a form body is read only to 4 KB (`FORM_MAX`); a badly encoded path leads back to the account.
+- with a bot check connected, no pass is no write;
+- a form body is read to 4 KB; a badly encoded path leads back to the account.
 
 ## Signing in
 

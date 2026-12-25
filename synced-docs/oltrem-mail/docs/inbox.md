@@ -29,7 +29,7 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
    server tries again (or the forwarding address takes it).
 5. `kept` (MailAddonDeps), when handed one, is told the plain facts of each message kept
    and reply sent: ids, direction, the other side's addresses (20 at most), subject, time.
-   A scheduled reply is told when it leaves. Never a body, spam or failed DMARC.
+   A reply is told when it leaves. Never a body, spam or failed DMARC.
 6. A rule may start automations (`mail.arrive`; `starts.ts`): a team mailbox's new conversation from
    a proven sender, once an email, 50 a sender and 200 in all a day; never a machine's mail within
    an hour of ours to its domain. The audit entry names the rule and mailbox, not the sender.

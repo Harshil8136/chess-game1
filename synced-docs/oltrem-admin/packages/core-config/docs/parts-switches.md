@@ -25,10 +25,10 @@ sign-in to read or save) changes it.
 | `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a list stays safe |
 | `partsRefusal(wanted, mounted)` | Why a list cannot be saved, in the page's words |
 | `createPartsReader` | Rebuilds the set only when the snapshot's list changes: one comparison, no I/O |
-| `BUSINESS_KINDS`, `kindOff` | Five kinds (Services by appointment, Shop, Office, Field team, Something else), each with the parts it does not use and a starter Lists list; never a core part or Lists; Something else leaves the parts |
+| `BUSINESS_KINDS`, `kindOff` | Five kinds, each with the parts it does not use and a starter Lists list; never a core part or Lists |
 
 **Optional extras.** A part may list `features` the portal works without, each with the jobs and
-checks it stops, kept in the same list by its id (no new setting; nothing they wrote is deleted;
+checks it stops, kept in the same list by its id (nothing they wrote is deleted;
 `featuresOff` gives what they stop). Those marked `startsOff` are off on a new portal
 (`EXTRAS_OFF_AT_FIRST` is the setting's default). An add-on or extra made after a list was saved is
 off there too: a newer id counts as on only when the list says `on-<id>` (`offNow` reads,
@@ -45,13 +45,14 @@ off there too: a newer id counts as on only when the list says `on-<id>` (`offNo
 | `audit.since` | Home's What changed card | Off |
 | `audit.watch` | Watch the Audit log: refusals, sensitive changes | Off |
 | `health.status-pages` | Service status | Off |
-| `providers.domains` | Email domain checks (SPF, DMARC) | Off |
+| `providers.domains` | Email domain checks | Off |
 | `data.watch` | The hourly database checks | Off |
 | `analytics.summary` | The Monday summary email | Off |
 | `analytics.monthly` | The Monthly report email | Off |
 | `analytics.unusual` | The Unusual days warning | Off |
 | `backup.nightly` | The nightly schedule, a first copy, the age check (a copy by hand still runs) | Off |
 | `backup.drill` | The restore-drill warning | Off |
+| `timeclock.tablet` | Pages, routes, hooks, buttons (`ofExtra` of core-module) | Off |
 
 | Route | Needs | What it does |
 |---|---|---|

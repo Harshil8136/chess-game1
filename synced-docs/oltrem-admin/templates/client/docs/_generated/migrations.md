@@ -204,6 +204,15 @@ Each kit file's integrity hash is in `kit.json`.
 | `0350_announcements_removed_list.sql` | `@oltrem/announcements` |
 | `0351_consent.sql` | `@oltrem/consent` |
 | `0352_consent_checked.sql` | `@oltrem/consent` |
+| `0353_workorders.sql` | `@oltrem/workorders` |
+| `0354_consent_setup.sql` | `@oltrem/consent` |
+| `0355_estimating.sql` | `@oltrem/estimating` |
+| `0356_workorders_materials.sql` | `@oltrem/workorders` |
+| `0357_workorders_load.sql` | `@oltrem/workorders` |
+| `0358_timeclock_tablet.sql` | `@oltrem/timeclock` |
+| `0359_stock_cost.sql` | `@oltrem/stock` |
+| `0360_workorders_checks.sql` | `@oltrem/workorders` |
+| `0361_wiki_questions.sql` | `@oltrem/wiki` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -233,6 +242,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `1049_campaigns_design_subject_all.sql` | `@oltrem/campaigns` |
 | `1050_mail_step.sql` | `@oltrem/mail` |
 | `1051_email_group_sentence.sql` | `@oltrem/email` |
+| `1052_campaigns_asked_design.sql` | `@oltrem/campaigns` |
 
 | This client's migration |
 |---|

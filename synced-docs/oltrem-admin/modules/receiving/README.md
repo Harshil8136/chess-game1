@@ -20,3 +20,4 @@ a bill, by whoever may change customers. A letter about it is written, never sen
 Home's `expected`: items not received yet, and how many are past their day.
 **Supplier bills** (`receiving.bills.edit`): a supplier's bill, its items matched to what came, its due day and payments.
 Paying only records it; no money moves. A supplier not found is added from the bill (CRM rights apply).
+`lastPaid` gives Estimating what a unit last cost.

@@ -17,4 +17,4 @@ This README is split by section, so each part can be read whole.
 | [routes](docs/routes.md) | The routes; Tables; Settings; Errors |
 | [tests](docs/tests.md) | Tests |
 
-**Home figures.** `home:` is `added`: the files changed in the period, of the recent 50 the person may open, with a chart and the latest five.
+**Home figure**: `added`, the files changed in the period, of the recent 50 the person may open.

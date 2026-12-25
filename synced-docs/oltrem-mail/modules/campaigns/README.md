@@ -12,7 +12,7 @@ module's bulk pipe, within the plan, the day's limit and the campaign's pace. At
 (`settings.plan_stop`, the Vendor's) campaigns wait until the 1st; what a service of
 the client's own sends neither counts nor waits. An answer
 that never came is resent under its key or left to a person; three refusals in a row, or spam
-and bounces past the providers' limits, pause it with an alert. A large send waits for an approver (the Owner's own yes if nobody else may). When done, the starter is emailed how it went.
+and bounces past the providers' limits, pause it with an alert. A large send waits for an approver (the Owner's own yes if nobody else may), its design as asked (1052). When done, the starter is emailed how it went.
 An AI app's guide is in `src/guide.ts`.
 Starting a campaign counts the people waiting (`mails`), so an API key's limits hold it.
 

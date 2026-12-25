@@ -54,7 +54,7 @@ still see it, never to its writer.
 
 A task made from an email keeps `source_key` `outside:…`: its words are a stranger's, for AI too.
 
-**Home figures (round 17 v2).** `home:` is four figures under `/home/<id>`, each the person's own tasks at the places they read: `due` (today and late), `done` (finished in the period, with a chart), `open`, and `today` (a Today list from the calendar feed).
+**Home figures**, each of the person's own tasks: `due` (today and late), `done` (in the period, with a chart), `open`, `today`.
 
 ## Pages and routes
 

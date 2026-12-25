@@ -65,28 +65,28 @@ An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API
 minutes), then shown while a new one is read, for `WEB_KEEP_SECONDS` (a day); with no
 answer it comes with `kept` (why).
 `connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone`, `waitUntil`) answers at most `WEB_MAX` (4) connections.
-`connect.webApps(env, tenantId)` lists them, with logos (`mark`);
+`connect.webApps(env, tenantId)` lists them;
 `connect.webApp(env, tenantId, id, days, how)` answers one with every call of the request
 (`WEB_CALLS`), its kind (`service`) and the apps to move between;
 `connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only), and
 `connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: its blocks (at
-most `REPLAY_BLOCKS`), or with `run` (at most `REPLAY_RUN`) PostHog's answer streamed on. `connect.webList(env, tenantId, id,
-{days, of})` (`web.list`) is one HogQL question for `events` (each event by day and the days before, `EVENTS_MAX` 100) and for `visitors`
+most `REPLAY_BLOCKS`), or with `run` (at most `REPLAY_RUN`) PostHog's answer. `connect.webList(env, tenantId, id,
+{days, of})` (`web.list`) is one HogQL question for `events` (by day, beside the days before, `EVENTS_MAX` 100) and for `visitors`
 (the latest 50, the 20 who came most); it asks for no name, address or email. For Cloudflare it is `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. The routes mount only with `registry`.
 
 **A service's own pages** (`connect.webSheet`, `src/sheet.ts`): `SHEETS_OF` names them for each
 service. Each answers figures
-and blocks (trend, bars, table, grid, steps, flow, spots, answers, items, text), at most three
-queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts,
+and blocks, at most three queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts,
 error states, emailed reports and notes each need one more permission, optional at the
 sign-in; a refusal names it in `needs`, and `posthog-access.ts` asks each for one row (Settings, never kept). Errors (`src/posthog-health.ts`) are
 counted from the events, so they show without it. What came with an event
-(`src/posthog-events.ts`) leaves out what may name a person, or that only one sent. `connect.webAct` (PostHog, `src/posthog-acts.ts`) changes one
-thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out. Plausible, Umami, Matomo and Fathom
-(`<service>-pages.ts`) answer the blocks of Google Analytics (`visit-pages.ts`); Fathom gives hours
-for a week at most, and events one by one (10).
+(`src/posthog-events.ts`) leaves out what may name a person, or that only one sent. `connect.webAct` (`src/posthog-acts.ts`) changes one
+thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out. What changed, Pages,
+Campaigns, one goal and Broken links are one reading (`visit-service.ts`; its shapes, PostHog's too, in `visit-reads.ts`):
+a service (`<service>-pages.ts`) says what it `knows` and answers `read`. Broken links come from the 404 page: Plausible's
+`404` goal (never counted as one), Matomo's `404/URL` title, for Google a title with 404 or "not found". Fathom gives hours for a week at most, and events one by one (10).
 
 | Route (`/api/connect`) | |
 |---|---|

@@ -43,10 +43,10 @@ emits a `style` attribute, so the hash-based CSP holds; a test renders each and 
 | `Checklist` | `<ul>` | Each check an icon, its state in words, what was found, and what to do |
 | `Skeleton`, `EmptyState` | `<div aria-hidden>`; `<section>` | No shimmer under reduced motion; one icon, two lines, one action; no border inside a box |
 
-**Page blocks.** `Panel`, `Section` (heading mark and `count`; with `icon`, a coloured edge and tile), `Notice` (a quiet `.ui-note`
-callout for a state), `Halted` (a stopped part), `Toasts`, `Stats` (drawn with `Figures`), `ActionRow`, `ProblemNotice`,
-`Loaded`, `Done` and `when`: a page shows an API answer with `Loaded`, a problem with
-`ProblemNotice`, an outcome with `Done`.
+**Page blocks.** `Panel`, `Section` (heading mark and `count`; with `icon`, a coloured edge and tile), `Notice` (a quiet callout:
+`.ui-note`), `Halted` (a stopped part), `LookSwitch`, `PlayLine` (a drawing on a stage), `Toasts`, `Stats` (by `Figures`), `ActionRow`, `ProblemNotice`,
+`Loaded`, `Done` and `when`: an API answer is shown with `Loaded`, a problem
+`ProblemNotice`, an outcome `Done`.
 
 **Chips and toasts.** A chip is `.ui-chip` (`CHIP_BASE`, current `CHIP_CURRENT` = `ui-chip-on`): a
 bordered rounded square, 8 px corners, 13 px words, 32/36 px, tinted when current or ticked. Every

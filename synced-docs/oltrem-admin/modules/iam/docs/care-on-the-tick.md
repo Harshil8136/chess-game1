@@ -135,4 +135,4 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   addresses are counted, never written. `@oltrem/core-health` counts its calls.
 
 **Idempotency-Key** (`src/idempotency.ts`, `iam.idempotency`): first answers kept in
-`iam_idempotency`, a day (`hold:` ids a week), pruned with `iam_app_tokens` by the daily `iam.tidy`.
+`iam_idempotency`, sealed under the KEK for their own row, a day (`hold:` ids a week), pruned with `iam_app_tokens` by the daily `iam.tidy`.
