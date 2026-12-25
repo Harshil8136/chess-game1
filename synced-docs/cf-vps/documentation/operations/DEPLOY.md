@@ -5,7 +5,7 @@ audience: [operator, ai, technical]
 last_verified: 2026-12-25
 verified_against: [code]
 owner: harshil
-related_code: [package.json, scripts/deploy-agent.mjs, host/push.sh, host/60-agent/apply.sh, host/66-jobs/apply.sh, wrangler.json, scripts/setup]
+related_code: [package.json, scripts/deploy-agent.mjs, host/push.sh, host/60-agent/apply.sh, host/66-jobs/apply.sh, wrangler.json, scripts/setup, wrangler.oltrem.json, src/portals.ts, scripts/deploy-oltrem.mjs]
 related_docs: [HOST-MODULES.md, ../architecture/OVERVIEW.md, ../security/PERMISSIONS.md]
 tags: [operations, deploy, rollback, workers-builds]
 ---
@@ -66,7 +66,8 @@ compares the table's fingerprint (`ROUTE_TABLE_ID`) with the Worker's and says w
   `public/_releases/`, for the Apps page's **Install** button
   ([ACTIONS](../features/ACTIONS.md#installing-an-update-apprelease-2026-11-07)).
 - Workers Builds settings: root `/`, branch `main`, build command `npm run verify`, deploy
-  command `npx wrangler deploy`. A push therefore runs the tests, then deploys.
+  command `npm run deploy`: `wrangler deploy`, then the second console ([below](#the-second-console)).
+  A push therefore runs the tests, then deploys.
 - `npm run verify` runs, in order: `typecheck` (Worker, Node tests, UI, agent, agent tests),
   `types:check` (`wrangler types --check`), `test` (unit and agent projects), `build`,
   `test:build` (the built output, including that no dev-only code remains), and `audit`
@@ -95,6 +96,28 @@ compares the table's fingerprint (`ROUTE_TABLE_ID`) with the Worker's and says w
   Worker's uncaught exceptions, failed invocations, 5xx answers and `console.error` lines on
   its **Issues** tab, free during the beta. A deploy without the line switches it off.
 - The Worker has no public route. After a deploy, check the console through the portal.
+
+## The second console
+
+The same console also opens inside the owner's own Oltrem portal, which lives in another Cloudflare
+account. A service binding cannot cross accounts, so that account has its own private Worker,
+`oltrem-server-console`, built from the same code (`src/portals.ts` holds every difference):
+
+| | First console | Second console |
+|---|---|---|
+| Opens in | cf-admin, `/dashboard/vps` | The Oltrem portal, for its Vendor only |
+| Build and config | `vite build`, `wrangler.json`, `dist/` | `vite build --mode oltrem`, `wrangler.oltrem.json`, `dist-oltrem/` |
+| Way to the server | The first tunnel | Its own tunnel (`cloudflared-oltrem.service`) and Workers VPC service |
+| Key the agent trusts | `production` | `oltrem`: the same rights, so removing its block cuts this console off alone |
+| `CONSOLE_SIGNING_KEY` | Optional | Required: without it, or with an unsigned request, it answers nobody |
+| Who may do what | The Access page, in cf-admin's database | The portal decides; no database and no Access page |
+
+- `npm run build` builds both, the second first: `wrangler deploy` follows the file the last build
+  wrote, so the plain command always means the first console (`test/build-output.test.ts`).
+- `scripts/deploy-oltrem.mjs` deploys the second with the build secret `OLTREM_DEPLOY_TOKEN`, a token
+  that can change that one Worker only. Without the token it says so and stops there.
+- Both consoles reach the same agent, so the hourly limits and red lines hold across them, and the
+  server's own record names the person either way. The portal keeps its own record of changes.
 
 ## The agent
 
@@ -189,7 +212,9 @@ the restart.
 |---|---|---|
 | Worker signing key (private) | The Worker secret `VPS_SIGNING_KEY` | `scripts/setup/signing-key.mjs`; the public half is committed to `host/60-agent/files/etc/vps/` |
 | Console signing key (optional) | The Worker secret `CONSOLE_SIGNING_KEY`, the same value as cf-admin's | The owner, in the Cloudflare dashboard (Settings → Variables and Secrets → Add → Secret), on cf-admin first. It lets the Worker check that cf-admin signed the identity headers ([OVERVIEW](../architecture/OVERVIEW.md#trust-boundaries)) |
-| Tunnel connector token | The server only | `scripts/setup/tunnel-token.mjs` |
+| Tunnel connector token | The server only | `scripts/setup/tunnel-token.mjs`; the second tunnel's by `40-tunnel oltrem-key` and `oltrem-token` |
+| The second console's keys | Worker secrets of `oltrem-server-console`: its own `VPS_SIGNING_KEY` and `CONSOLE_SIGNING_KEY` | Made inside Cloudflare's API, so no person or file ever held them; the public half is the `oltrem` block beside the first |
+| Second console's deploy token | Workers Builds, secret `OLTREM_DEPLOY_TOKEN` | Made and stored the same way; limited to one Worker |
 | R2 upload key pair | The server only, as systemd credentials | `scripts/setup/r2-audit-creds.mjs` |
 | A job's secrets | The server only, as systemd credentials: `jobs-shared.<NAME>` for every job that lists the name, or `job-<job>.<NAME>` for one job | The Jobs page's Set key, or `scripts/setup/job-secret.mjs <job> <NAME>` for one job (typed at a prompt, never echoed) |
 | The restore test's lab key | The server only, as the systemd credential `job-restore_test.LAB_KEY`; its public half in `/etc/vps/jobs/` | `scripts/setup/lab-key.mjs`, which makes the pair on the server so no person sees the private half ([RESTORE-TESTS](../features/RESTORE-TESTS.md#the-lab-key)) |

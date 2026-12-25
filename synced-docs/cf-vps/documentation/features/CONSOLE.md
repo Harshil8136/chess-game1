@@ -56,6 +56,9 @@ What the Overview held: its live charts are on Usage, the host facts in Usage's 
 four figures on Home and on Server's first page. The launcher is now Find; the Needs attention
 sheet is Home's **Needs you** list, with its count on the Home button.
 
+The same console opens in the owner's Oltrem portal, without the People page: there the portal decides
+who may open it ([the second console](../operations/DEPLOY.md#the-second-console)).
+
 ## How the console behaves
 
 - **The frame.** It runs inside the portal's Server page and copies its light or dark theme. The six

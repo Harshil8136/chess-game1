@@ -23,6 +23,7 @@ tags: [architecture, worker, agent, tunnel, trust]
 |---|---|---|
 | cf-admin gateway | The admin portal's Worker | Signs the person in and checks their page permission; refuses any change from a read-only role and holds every change until the server access notice is accepted; then forwards `/dashboard/vps/app/` to cf-vps through a service binding with an actor header, and records each change in the portal's activity log |
 | cf-vps Worker | Cloudflare, private (`workers_dev` and preview URLs off, no route) | Serves the console and its API, resolves the person's capabilities, signs each agent call |
+| Second console | A private Worker in the owner's own Cloudflare account | The same code behind the owner's Oltrem portal, with its own tunnel and keys; it answers only requests that portal signed ([DEPLOY](../operations/DEPLOY.md#the-second-console)) |
 | Console UI | Static assets in the Worker (`src/ui`, Preact) | One page per area; shows only what the person may open |
 | Workers VPC binding + tunnel | Cloudflare and the server | Carries the Worker's calls to the agent over an outbound-only Cloudflare Tunnel; no inbound port is open |
 | Host agent | The server, Node, runs as an unprivileged user | Reads host state, enforces capabilities again, starts controlled actions |
@@ -69,7 +70,7 @@ socket the Worker hands back untouched once the agent accepts it
 | Agent to root | Nothing beyond named units | polkit lets the agent start only the fixed `vps-act-*` units. Each unit first runs a root pre-check that needs a fresh, unused action ticket the Worker signed for that exact unit (`contract/action-ticket.ts`), so the agent alone cannot start one; then the root script validates its target again |
 | Terminal | A 30-second ticket | The Worker mints it, the root-side signer verifies it, and issues a 60-second SSH certificate for one account |
 
-Fail-closed rules: no signing key in the Worker answers 503; no public key on the agent answers
+Fail-closed rules: no signing key in the Worker answers 503; the second console without its console key answers 503 to everyone; no public key on the agent answers
 401 on every signed route; an invalid stored access policy errors rather than falling back to
 open; an unknown route is 404; the agent answers only loopback `Host` names.
 

@@ -93,6 +93,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`runbooks/disk-full.md`](runbooks/disk-full.md) | The audit disk or system disk is full and sudo refuses |
 | [`runbooks/tunnel-down.md`](runbooks/tunnel-down.md) | The console says the agent did not answer |
 | [`runbooks/cloudflared-upgrade.md`](runbooks/cloudflared-upgrade.md) | Upgrade cloudflared by hand (it never updates itself) |
+| [`runbooks/second-console.md`](runbooks/second-console.md) | The console in the Oltrem portal: its parts, keys, and how to cut it off |
 | [`runbooks/restore-app-database.md`](runbooks/restore-app-database.md) | Open an old app database copy (nothing makes new ones) |
 | [`runbooks/agent-rollback.md`](runbooks/agent-rollback.md) | A new agent release misbehaves |
 | [`runbooks/audit-rule-change.md`](runbooks/audit-rule-change.md) | Changing audit rules after the lock |
