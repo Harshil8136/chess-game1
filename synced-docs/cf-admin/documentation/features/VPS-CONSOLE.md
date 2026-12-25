@@ -94,7 +94,7 @@ Every request under `/dashboard/vps/app/` passes the normal auth pipeline
 | Time | cf-vps has 65 s to send the answer's headers (cf-vps gives the host up to 60 s on its slowest reads and answers 504 itself after that). After that nothing is timed: the body streams for as long as it takes, so the live metrics and log streams (`text/event-stream`) stay open, and a download (up to 200 MB) is never buffered. A live stream that cf-vps breaks off (the agent restarted, the tunnel reconnected) ends as a finished stream, which the console reopens by itself, and is logged once as the warning `vps.gateway.stream_lost` with how long it lived; it used to be logged as the request's error, "Network connection lost." (2026-10-08). A download that breaks off still fails, so a truncated file never looks whole |
 | Failure | A missing binding, a timeout or an unreachable cf-vps gets a small "Server console unavailable" page, or the console's JSON error (`{ ok: false, code, message }`) on its API; the rest of the portal is unaffected. The browser is told fixed words, never the runtime's error |
 | Answer | Passed through, status, body and headers, minus `Set-Cookie` and `x-vps-audit` — including a download's `Content-Type`, `Content-Disposition` (`filename*=UTF-8''…`) and `Content-Length`, and cf-vps's own capability refusal (`403 { code: 'forbidden', need: '<capability>' }`) |
-| Audit | One `admin_audit_log` row per change and per terminal opened (§6); a terminal's typing, resizing, closing and live socket write none (§5) |
+| Audit | One `admin_audit_log` row per change and per terminal opened (§6); a terminal's typing, resizing, closing and live socket, and watching Claude's Chrome, write none (§5) |
 
 `src/lib/vps-proxy.ts` is the only code that calls the binding. It has no HTTP
 fallback, because cf-vps must never have a public address. Its one shared
@@ -249,6 +249,11 @@ refused for read-only roles. They write **no** audit row each (`UNAUDITED` in th
 gateway): the session was audited when it opened, everything typed in it is
 recorded on the server, and the socket is opened again on every reconnect.
 
+`GET …/api/terminal/chrome` (also an upgrade) is the screen of Claude's Chrome on
+the server. It is held to the same rules and writes no row either: watching is a
+read. Taking control is a request of its own, `POST …/api/browser/take`, recorded
+as `browser.control`; without it cf-vps drops every key and click.
+
 The gateway accepts a WebSocket handshake (a GET carrying
 `Upgrade: websocket`) **only** under
 `/dashboard/vps/app/api/terminal/`; anywhere else it is refused with 400
@@ -305,6 +310,7 @@ action onto a cf-admin verb, module `vps`, target type `vps_console`
 | `access.save` | `vps_access_change` |
 | `terminal.open` | `vps_terminal_open` |
 | `claude.start`, `claude.stop` (Claude Remote Control on the server, from the Terminal page) | `vps_claude` |
+| `browser.start`, `browser.stop`, `browser.allow`, `browser.block` (target the site's name), `browser.control` (a person took the mouse and keyboard): Claude's Chrome on the server (2026-12-25) | `vps_browser` |
 | `logs.purge`, `logs.vacuum` | `vps_logs_purge` |
 | `retention.set` | `vps_retention_change` |
 
@@ -399,6 +405,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | §5 and §6 for Claude's Chrome: `UNAUDITED` (now with `chrome`) in the gateway, the five `browser.*` actions in `src/lib/vps-audit.ts` (46 actions) against cf-vps's `contract/actions.ts` and `agent/src/server.ts`; the new cases in `test/vps-gateway.test.ts` and `test/vps-audit.test.ts` pass | Those parts match. Not re-checked: every other section; not seen live, as Chrome is installed with the server's rebuild |
 | 2026-12-25 | claude | §2's test bot row and §3's system callers after the Chatbot section's removal, against `src/lib/vps-proxy.ts` and the gateway; `test/vps-gateway.test.ts` and `test/vps-proxy.test.ts` pass | Two rows became one, `lab-update` removed; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-29 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.reset` (`vps_app_reset`, `test/vps-audit.test.ts`), for cf-vps's Reset button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |
