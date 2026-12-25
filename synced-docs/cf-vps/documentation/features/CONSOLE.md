@@ -21,8 +21,8 @@ tags: [feature, console, ui, pages]
 
 Twenty-five pages in six places (`PLACES` and `PAGES` in `src/ui/pages.ts`). The capability opens
 the page; the Worker and the agent enforce it again on every call. A page's id is its address,
-`/dashboard/vps/<id>`, and never changes, so old links and bookmarks keep working. **Find** (the
-magnifier) opens any page and knows its old name.
+`/dashboard/vps/<id>`, and never changes, so old links and bookmarks keep working. **All pages**
+(the four squares) opens any page and knows its old name.
 
 | Place | Page | Was, before 2026-12-25 | Id | Needs | Answers |
 |---|---|---|---|---|---|
@@ -54,7 +54,7 @@ magnifier) opens any page and knows its old name.
 | Access and terminal | API | the same | `api` | `api.raw` | Raw read-only JSON |
 
 What the Overview held: its live charts are on Usage, the host facts in Usage's About sheet, the
-four figures on Home and on Server's first page. The launcher is now Find; the Needs attention
+four figures on Home and on Server's first page. The launcher is now All pages; the Needs attention
 sheet is Home's **Needs you** list, with its count on the Home button.
 
 The same console opens in the owner's Oltrem portal, without the People page: there the portal decides
@@ -62,9 +62,10 @@ who may open it ([the second console](../operations/DEPLOY.md#the-second-console
 
 ## How the console behaves
 
-- **The frame.** It runs inside the portal's Server page and copies its light or dark theme. The six
-  places are a bar at the bottom of a phone and a row at the top of a computer; a place's pages are
-  one row under it that slides sideways. The look is the design system
+- **The frame.** It runs inside the portal's Server page and copies its light or dark theme. There is
+  one slim bar: a computer shows the six places in it, with the place's pages in a row under it; a
+  phone shows the place's pages in it, sliding sideways, and the six places at the bottom. While all
+  is well, or while a banner tells the rest, a phone shows the live status as its dot alone. The look is the design system
   (`documentation/reference/DESIGN-SYSTEM.md`, private).
 - **Every page opens with its answer**, then the work, then an About sheet that explains it. What a
   page says is a pure function in `src/ui/<page>-view.ts`, tested without a browser.
