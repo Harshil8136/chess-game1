@@ -58,10 +58,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`features/JOBS.md`](features/JOBS.md) **P** | Server jobs: the busy gate every job waits on, the queue, a job's manifest and secrets, jobs with staged input, the Jobs page |
 | [`features/CODE-TESTS.md`](features/CODE-TESTS.md) | Code tests: the nightly `code_tests` job that tests the Oltrem code for hours (gates, every page in a browser with axe, server time per page, flaky-test rounds), its own low-weight slice, its keys, and its report in plain words and in full |
 | [`features/RESTORE-TESTS.md`](features/RESTORE-TESTS.md) **P** | Backup restore tests: a cf-backup copy staged, unlocked, rebuilt and checked in a sealed container; who may run one, the checks and score, resources, the lab key, testing PostgreSQL by hand |
-| [`features/MAILROOM.md`](features/MAILROOM.md) | **Retired 2026-10-14**, kept as history: Mailroom, the app that held the email service's attachments while ClamAV scanned them. The email service now checks files itself and keeps them on Cloudflare |
-| [`features/CRMS.md`](features/CRMS.md) | Ended 2026-12-05: what the client's CRM trial was, and everything removed with it (the CRM now lives in Oltrem) |
 | [`features/CLAUDE.md`](features/CLAUDE.md) | Claude on the server: the Terminal page's Start Claude, which runs Claude Remote Control as `vps-admin` for 24 hours; who may press it, the two actions, the unit that stops itself, how to look at it |
-| [`features/WHATSAPP-LAB.md`](features/WHATSAPP-LAB.md) | The WhatsApp bot's test lab: a private copy of the bot with a fake WhatsApp and a model gateway, how the copy is made safe, a test turn, choosing Claude or Gemini per step, what is recorded and what it cost, the lab's pages and its server steps |
 | [`features/LOG-STORAGE.md`](features/LOG-STORAGE.md) **P** | Retention per kind, preview and delete, compression |
 
 ## Operations
@@ -119,12 +116,6 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`specs/2026-12-25-clean-rebuild-design.md`](specs/2026-12-25-clean-rebuild-design.md) | Plan for a clean rebuild of the server from this repository: what stays, what goes, and the order | active |
 | [`specs/2026-12-25-repo-makeover-design.md`](specs/2026-12-25-repo-makeover-design.md) | Brief for the repository makeover: the threads, what each owns and when it is done | active |
 
-## Proposals (not built)
-
-| Doc | What it is | Status |
-|---|---|---|
-| [`minecraft/README.md`](minecraft/README.md) | A proposal, uploaded 2026-10-06, to host a Minecraft server on the server in a Podman container, with six parts (sizing, the container, networking, monitoring, backups, administration). Nothing of it is built; it waits on the owner's decision (`program/HANDOFF.md`) | draft |
-
 ## Records (dated, frozen)
 
 Rulings, change records and the superseded first draft, oldest first.
@@ -177,6 +168,7 @@ Rulings, change records and the superseded first draft, oldest first.
 | [`records/2026-12-15-code-tests-remake.md`](records/2026-12-15-code-tests-remake.md) | Change record: complete remake of the Code tests console page (four-tab mission control, live stress trackers, per-repository analytics & flags, interactive Trends, missing-report diagnostics fallback, 14-suite catalog parity, and `< 220 KiB` `slimReport` trimming) |
 | [`records/2026-12-20-code-tests-page-rebuilt.md`](records/2026-12-20-code-tests-page-rebuilt.md) | Change record: the Code tests page rebuilt from the owner's picks: Now, History and Settings, a full-page run report, and every test kind explained with what ran, how it went and sample rows |
 | [`records/2026-12-24-code-tests-use-every-part.md`](records/2026-12-24-code-tests-use-every-part.md) | Change record: Code tests use every part of the kit (chains of work, the same button pressed at one moment), keep the whole browser console, upgrade a portal that has data; repeated scans cut (image `:47`) |
+| [`records/2026-12-25-clean-out.md`](records/2026-12-25-clean-out.md) | Change record: the WhatsApp lab, the CRM trial's and Mailroom's guides and the Minecraft proposal removed; the console carries no app to install |
 | [`records/2026-12-17-code-tests-run-picker-and-lab.md`](records/2026-12-17-code-tests-run-picker-and-lab.md) | Change record: Code tests reworked around a run picker (repositories and kinds of test, all ticked by default, one-run or nightly choice), a Home section, and the Oltrem lab started after code tests instead of on its own timers |
 | [`records/2026-12-15-tool-canary-and-run-history.md`](records/2026-12-15-tool-canary-and-run-history.md) | Change record: the weekly `tools_canary` that proves newer scanner releases in a sealed run and moves them into the code tests (`promotes`, pins), and the Code tests page's new and fixed findings, trends and past runs |
 | [`records/2026-12-15-lead-finder.md`](records/2026-12-15-lead-finder.md) | Change record: the `lead_finder` job, nightly public checks of CRM companies with a score, best offer, deals for strong leads and a daily "10 to contact" task, no Claude |

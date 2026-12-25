@@ -37,14 +37,13 @@ and never edited to match today; their status is `historical`.
 |---|---|---|---|
 | `architecture/` | How the parts fit and where trust changes | living | yes |
 | `security/` | Permissions and the audit pipeline | living | yes |
-| `features/` | One document per feature (console, actions, log storage, jobs, restore tests) | living | partly: console, actions, jobs, restore tests and log storage (Mailroom's retired doc stays private) |
+| `features/` | One document per feature (console, actions, log storage, jobs, restore tests) | living | partly: console, actions, jobs, restore tests and log storage |
 | `operations/` | Deploy and host modules (public); owner setup (private) | living | partly |
 | `reference/` | Lookup tables: the agent route table (public); the server's layout and the console's design system (private) | living | partly |
 | `runbooks/` | What to do when something breaks | living | no |
 | `program/` | Current status and what to resume (`HANDOFF.md`) | living | no |
 | `specs/` | Dated design specs; `active` while it is the plan of record | spec | no |
 | `records/` | Dated, frozen records, with executed plans in `records/plans/`, incident reports in `records/incidents/`, and a change record for every big change (`main.md` §4, from 2026-10-04) | record | no |
-| `minecraft/` | A proposal, uploaded 2026-10-06, to host a game server; nothing of it is built, and it waits on the owner's decision | draft | no |
 | `_templates/` | The doc template and the change-record template | meta | no |
 
 The rule behind "published": publish how the system works, not the state of it. Runbooks,

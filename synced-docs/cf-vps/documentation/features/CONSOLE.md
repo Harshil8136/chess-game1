@@ -178,17 +178,17 @@ Every page has the same three layers (see the design system, `documentation/refe
   app's root-only key file and restarts the app if it runs. The value is write-only: it is never
   shown again, and the box is cleared the moment the action starts.
 - The inspector's **Reset** section (since 2026-11-29), for `apps.manage` on a group whose
-  manifest says `resettable = true` (none since the CRM trial ended on 2026-12-05): Reset `<group>` (`app.reset`, the
+  manifest says `resettable = true` (none today): Reset `<group>` (`app.reset`, the
   typed name, a fresh sign-in) keeps a root-only copy of its folder, deletes everything in it and
   starts it as on its first day ([ACTIONS](ACTIONS.md#resetting-an-app-appreset-2026-11-29)).
 - **Updates** (since 2026-11-07), for `apps.manage`: when this console was built with a newer
-  version of an app it can install (only `whatsapp-lab`) than the one its member's image names,
+  version of an app it can install (none today) than the one its member's image names,
   a panel above the apps says so with an **Install `<version>`** button (`app.release`, a fresh
   sign-in, no typed word). The server builds it, starts it and checks it, and the running
   version comes back by itself when it is not healthy
   ([ACTIONS](ACTIONS.md#installing-an-update-apprelease-2026-11-07)). The panel goes once the
   member runs that version. Its job dialog is titled with the app and version ("Install update
-  whatsapp-lab 1.24.1"); the unit name with the sum and stage is the subtitle, wrapped.
+  `<app>` 1.24.1"); the unit name with the sum and stage is the subtitle, wrapped.
 - About: how to add an app (the deploy guide), what the status words mean, limits, public and
   private access, the busy rule, and who can do what.
 

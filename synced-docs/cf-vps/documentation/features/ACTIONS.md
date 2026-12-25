@@ -44,8 +44,8 @@ Worker and again by the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-si
 | `app.resources` | `apps.manage` | `<app>[.<member>]:<memory>:<cpu %>:<weight>` | none | no | New memory cap, CPU cap (a share of the whole server) and CPU weight; applied live without a restart, and written to the manifest and unit. A group's members take their own; the members together stay within 6G |
 | `app.image` | `apps.manage` | `<app>[.<member>]:<64 hex digits>` | `upgrade` | yes | Pin the app or member to an exact version of its image by its sha256 digest, in the same repository. It pulls first and changes nothing if the pull fails or takes too long; then it switches, health-checks, and puts the old manifest and unit back at once if the new version is not healthy. A pinned version never updates on its own |
 | `app.secret` | `apps.manage` | `<app>[.<member>]:<KEY>:<stage id>` | none | yes | Write one key the manifest lists in `secrets` into the app's root-only key file, then restart it if it runs. The value is in the request body only (below) |
-| `app.release` | `apps.manage` | `<app>:<version>:<sha256>:<stage id>` | none | yes | The Install button: install the newer version of an app this console was built with (only `whatsapp-lab`). Builds its image on the server, applies the group, health-checks the member it built, and applies the old manifest again at once if it is not healthy (below) |
-| `app.reset` | `apps.manage` | An app group's name | its name | yes | The Reset button: only a group whose manifest says `resettable = true` (none since the CRM trial ended on 2026-12-05). Stops it, keeps a root-only copy of its folder (the newest 3), empties the folder, gives each member's `reset_secrets` a new value and applies the group again, so it starts empty (below) |
+| `app.release` | `apps.manage` | `<app>:<version>:<sha256>:<stage id>` | none | yes | The Install button: install the newer version of an app this console was built with (none today). Builds its image on the server, applies the group, health-checks the member it built, and applies the old manifest again at once if it is not healthy (below) |
+| `app.reset` | `apps.manage` | An app group's name | its name | yes | The Reset button: only a group whose manifest says `resettable = true` (none today). Stops it, keeps a root-only copy of its folder (the newest 3), empties the folder, gives each member's `reset_secrets` a new value and applies the group again, so it starts empty (below) |
 | `logs.purge` | `logs.purge` | Dates and kinds | `delete` | yes | Delete stored log files for past days |
 | `logs.vacuum` | `logs.purge` | Days | `delete` | yes | Delete journal files (and recordings in them) older than N days |
 | `retention.set` | `retention.manage` | Key and days | none | yes | Change how long one kind of log is kept |
@@ -189,14 +189,14 @@ member. A single app can be private too (`access = "private"`): no site, only it
 
 Inside the pod, every member is reachable by its own name, and by up to four `aliases`: each goes
 into the pod's one `/etc/hosts` as its localhost, so members call each other as they did on a
-compose network (`http://waha:3000`, Redis as `evolution-redis`). Two members may not share a name
+compose network (`http://web:3000`). Two members may not share a name
 or an alias. A member may also name `user` (a numeric `uid` or `uid:gid`, for an image whose
 entrypoint would need root powers the pod does not give, such as Redis's) and `exec` (up to 32
 arguments that replace the image's command, like `["--appendonly", "yes"]`; each argument is
 letters, digits and `._/:=@+,-` only, so systemd has nothing to split or expand). Added
-2026-11-04 so the hotel's current WhatsApp stack moves in with no change to its workflows.
+2026-11-04.
 
-Since 2026-11-29 (added for the CRM trial, which ended 2026-12-05) a member may also name `tmpfs` (up to eight
+Since 2026-11-29 a member may also name `tmpfs` (up to eight
 absolute folders, each a small writable tmpfs, for an image that writes its run files under a
 read-only root, like Apache's `/run/apache2`) and `volumes_from` (another member of the group
 whose volumes it mounts at the same paths, for a worker or cron beside its app). A group may set
@@ -259,10 +259,11 @@ failed; the code tests are never included. The action id is unchanged, so the au
 
 ## Installing an update (`app.release`, 2026-11-07)
 
-The owner asked for lab updates without uploads or commands. The source of every app the
-console can install sits in this repository (`RELEASE_APPS` in `contract/releases.ts`: only
-`whatsapp-lab`, so the live bot's group is never changed by a button), so each Worker build
-carries it:
+The owner asked for app updates without uploads or commands. The source of every app the
+console can install sits in this repository, named in `RELEASE_APPS` (`contract/releases.ts`) and
+`RELEASE_SOURCES` (`scripts/pack-releases.mjs`), so each Worker build carries it. **Both lists are
+empty since 2026-12-25:** no package is built, the Apps page offers nothing, and the Worker, the
+agent and the root script refuse every target. For an app on the lists:
 
 1. **The build packs it.** `npm run build` runs `scripts/pack-releases.mjs` first: each app's
    folder becomes one package, base64 of gzip of `{ app, version, files }` (every file as text,
@@ -272,7 +273,7 @@ carries it:
    reads them.
 2. **The Apps page offers it.** `GET releases` (the Worker answers it from its assets, for
    `apps.manage`) lists the packages. When one is newer than the version in the member's image
-   tag (`localhost/whatsapp-lab-phone:<version>`), an **Updates** panel shows "Install
+   tag (`localhost/<image>:<version>`), an **Updates** panel shows "Install
    `<version>`". The first install of an app is still by hand.
 3. **The Worker adds the package.** The button sends only the target, with a new random stage id.
    The Worker reads its own index and package, checks the version and sum match the target and
@@ -313,7 +314,7 @@ Install before the build has changed nothing and can simply be pressed again.
 
 ### Installing by themselves (cf-admin's `lab-update` job, 2026-11-07)
 
-The owner chose that lab updates install with no press. cf-admin's `lab-update` job does what
+The job finds no package since 2026-12-25, so it starts nothing. cf-admin's `lab-update` job does what
 the button does, as its own system actor (`x-vps-actor` with `kind: 'system'`, signed by
 cf-admin), on the five-minute tick: it reads `releases`, reads `apps` for the version the
 member runs, and starts `app.release` for a newer package, once per package; then it reads the
@@ -330,11 +331,11 @@ run's result with `actions/job` and records it. The server allows that job exact
 - **The ticket** names the job as `lab-update@system` (the root check wants an address), with
   cf-admin's request id, so the journal says which job asked.
 - Everything else is the button's path: the Worker's own package, the root unit's checks
-  (never an older version), the health check and the rollback. `RELEASE_APPS` is the lab only.
+  (never an older version), the health check and the rollback.
 
 ## Resetting an app (`app.reset`, 2026-11-29)
 
-Built for the CRM trial (ended 2026-12-05; no group is resettable now): one press starts an app
+No group is resettable today. One press starts an app
 group again as on its first day. `vps act reset:<group>` (and `vps app reset <group>
 --confirm <group>` in the terminal) refuses any app whose manifest does not say
 `resettable = true` and a blocked app. Then it stops the group, copies `/srv/apps/<group>/` to
