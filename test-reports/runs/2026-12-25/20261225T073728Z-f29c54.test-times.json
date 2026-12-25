@@ -1,0 +1,114 @@
+{
+  "run": "20261225T073728Z-f29c54",
+  "startedAt": "2026-12-25T07:37:39.577Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "ddf87000f0d189d206ce61f7538ff7169d2d4eda",
+      "ledger": {
+        "rounds": 4,
+        "suiteSeconds": 2930,
+        "wasSuiteSeconds": 2903,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 66578,
+            "was": 67898
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 62122,
+            "was": 61567
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 53922,
+            "was": 54397
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 48298,
+            "was": 44172
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 45948,
+            "was": 46223
+          },
+          {
+            "file": "packages/screens/test/nav.test.ts",
+            "ms": 45103,
+            "was": 45547
+          },
+          {
+            "file": "packages/cli/test/fleet-view.test.ts",
+            "ms": 43505,
+            "was": 42408
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 42198,
+            "was": 40933
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 42162,
+            "was": 40217
+          },
+          {
+            "file": "packages/screens/test/hold.test.ts",
+            "ms": 35681
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 31564,
+            "was": 31702
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 23011,
+            "was": 25512
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 22908,
+            "was": 21231
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 20124,
+            "was": 20318
+          },
+          {
+            "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
+            "ms": 18527,
+            "was": 18495
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 15976,
+            "was": 15392
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no layout of the menu, long or short, leaves a blank where a group stands",
+            "ms": 11609
+          },
+          {
+            "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
+            "ms": 11221
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused",
+            "ms": 11215
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 11093
+          }
+        ]
+      }
+    }
+  ]
+}
