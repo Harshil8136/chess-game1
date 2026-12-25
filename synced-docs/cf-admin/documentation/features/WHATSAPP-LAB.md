@@ -1,6 +1,6 @@
 ---
 title: "Test bot (the WhatsApp lab) — testing the hotel's WhatsApp bot from the Chatbot section"
-status: active
+status: historical
 audience: [owner, operator, ai, technical]
 last_verified: 2026-12-04
 verified_against: [code]
@@ -11,6 +11,10 @@ tags: [chatbot, whatsapp, lab, testing, models, n8n]
 ---
 
 # Test bot (the WhatsApp lab) — testing the hotel's WhatsApp bot from the Chatbot section
+
+> **Removed on 2026-12-25.** The Test bot pages left the portal on the owner's choice: the WhatsApp bot was a
+> test, and its server is to be wiped (record (private)).
+> Everything below describes the section as it was and is kept for reference.
 
 > **TL;DR (non-technical):** The Test bot (called the WhatsApp lab until 2026-11-07) is a private copy of the hotel's WhatsApp bot that
 > runs on our server beside the real one and can never reach WhatsApp or a real customer. In the

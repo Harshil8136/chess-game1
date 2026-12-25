@@ -256,7 +256,7 @@ A full set of semantic badge color tokens for status badges across the admin UI.
 --color-badge-teal-border:    rgba(192, 132, 252, 0.3);
 ```
 
-**Usage:** The `.chatbot-badge-*` selectors that read these variables were deleted with the old Chatbot stylesheets on 2026-11-04 (the Chatbot pages use the kit's `ck-badge`); check for other readers before changing a value.
+**Usage:** The `.chatbot-badge-*` selectors that read these variables were deleted with the old Chatbot stylesheets on 2026-11-04; check for other readers before changing a value.
 
 **Rule:** When adding a new badge color, add the three-variant token group here first, then reference `var(--color-badge-*)` in component CSS. Never write raw hex values for badge colors.
 
@@ -331,10 +331,8 @@ src/styles/
 │   ├── seo-patterns.css  (blog-studio.css, its three unused button styles, was removed 2026-11-08)
 │   ├── console.css      ← the console kit, `.ck-*` (§9.9, 2026-10-10)
 │   └── shell.css        ← the frame, `.sh-*` on the `--nav-*` colours: sidebar, top bar, phone menu, page search, toasts (§5, 2026-10-27)
-│                          (the old `chatbot/` folder of nine stylesheets was deleted 2026-11-04: the Chatbot pages are on the kit)
+│                          (the old `chatbot/` folder of nine stylesheets was deleted 2026-11-04, and the Chatbot section itself 2026-12-25)
 └── pages/                  ← Page-level overrides
-    ├── chatbot-insights.css  ← the WhatsApp bot's Overview and seven tabs on the PostHog page's scene (`ph-scene[data-part='chatbot']`): a teal accent per theme, then `bt-` pieces: status strip, likely-range bars, flag cards, allowance meter, server parts, chat thread (2026-11-05)
-    ├── chatbot.css  ← the Chatbot section's frame (`ch-`: hues `chat` and `whatsapp`, the page bar, figures, segmented sub-pages; 2026-11-05) and its `cb-` pieces on the kit: the daily token chart, the conversation thread, prompt previews, the form grid, the save bar (2026-11-04)
     ├── audit.css, cron.css  (diagnostics.css was removed 2026-10-17 with Diagnostics)
     ├── github.css, settings.css  ← the GitHub and Settings pages' own rules on the console kit (2026-10-10)
     ├── health.css  ← System health's own look on the kit's frame: hue `pulse`, monitor band, pulse line, triage board (2026-10-17)
@@ -653,7 +651,7 @@ the highlighted page as the arrows move.
 - Every icon-only button requires `aria-label` — *enforced by `scripts/a11y_check.py` A11Y-01, which also accepts `title`; see `coding-standards.md` §6*
 - Form errors announced via `role="alert"` + `aria-describedby`
 - `role="progressbar"` + `aria-valuenow` on quota bars — ***target, unmet:*** `role="progressbar"` has **0 occurrences** in `src/`
-- `role="tablist"` + `role="tab"` + `aria-selected` on tabs that switch a panel in place (`ActivityCenter.tsx`, `ApiAccessView.tsx`, `ui/Tabs.tsx`). A row of links to sub-pages is navigation, not tabs: since 2026-10-10 the Website Content, Chatbot and Cloud Services rows are one component, `src/components/navigation/RegistryTabs.astro`, a `<nav>` whose current link carries `aria-current="page"`, with names from the page registry
+- `role="tablist"` + `role="tab"` + `aria-selected` on tabs that switch a panel in place (`ActivityCenter.tsx`, `ApiAccessView.tsx`, `ui/Tabs.tsx`). A row of links to sub-pages is navigation, not tabs: since 2026-10-10 the Website Content and Cloud Services rows are one component, `src/components/navigation/RegistryTabs.astro`, a `<nav>` whose current link carries `aria-current="page"`, with names from the page registry
 - Color must NOT be the only state indicator — add icons/text too
 - Live regions: `aria-live="polite"` on toast region and loading states
 
@@ -848,7 +846,7 @@ in `shell.css`).
 ### 9.9 Console kit *(implemented 2026-10-10)*
 
 `src/styles/components/console.css`, the page frame Sessions, Settings, GitHub, Page
-Registry, Users (since 2026-10-16), System health (since 2026-10-17) and the eight Chatbot pages (since 2026-11-04) share (and, through `ck-scope`, a person's Access page
+Registry, Users (since 2026-10-16), and System health (since 2026-10-17) share (and, through `ck-scope`, a person's Access page
 since 2026-10-14), on the look
 of the cf-backup and cf-vps consoles. A page opts in with
 `<div class="ck-page" data-hue="rose|violet|blue">` and imports the file from its `.astro`
@@ -889,28 +887,9 @@ Its lists are dense rows (`ss-row`, a tone bar inset on the left), its alert tab
 (`ss-savebar`); all in `src/styles/pages/sessions.css`, on theme tokens only. The change record
 is `2026-10-24-sessions-page-redesign.md` (private).
 
-The Chatbot section (since 2026-11-04) uses the kit as it is: its layout (`src/layouts/ChatbotLayout.astro`) wraps every page in
-`ck-page data-hue="chat"` (cyan, mixed 72% toward the text colour on the light theme, as System
-health does) with the page registry's tab row, and its pop-ups open inside that frame, so they
-take its hue without `ck-scope`. `src/styles/pages/chatbot.css` adds only what the kit has no
-piece for: bar rows (`cb-bar`), a daily token chart (`cb-days`), the conversation thread
-(`cb-msg`), prompt previews (`cb-pre`), a two-column form (`cb-form`) and a sticky save bar
-(`cb-savebar`), on theme tokens only (`test/chatbot-look.test.ts`). The change record is
-`2026-11-04-chatbot-section-look.md` (private). *Since the evening of 2026-11-05* the bot's Overview and its seven tabs are drawn instead with
-the PostHog page's scene and kit (`ChatbotLayout scene`: `an-scene ph-scene` with
-`data-part="chatbot"`), so they read like the PostHog page; `src/styles/pages/chatbot-insights.css`
-sets a teal accent for each theme (hex only in its token blocks) and the `bt-` pieces the kit has
-no part for ([analytics design](../specs/2026-11-05-chatbot-analytics.md) §5). The WhatsApp lab
-keeps the console kit frame above.
-
-Since 2026-11-05 the section's frame is its own ([design](../specs/2026-11-05-chatbot-section-frame.md)):
-the layout takes `hue` (`chat`, or `whatsapp` for the WhatsApp lab, WhatsApp's green: the
-emerald leaning to cyan) and `fill` (a page that is one app window grows to the screen's height);
-the tab row is `RegistryTabs variant="line"`, one underlined row with a divider before the
-WhatsApp lab (`groupStart`); and each page opens on `PageBar`
-(`src/components/admin/chatbot/PageBar.tsx`: `ch-bar`, a row of `Figure` pills `ch-fig`, and
-`SubNav` `ch-seg`, a segmented row for a page's own sub-pages). `--ck-on-hue` is the colour on a
-solid hue fill. `RegistryTabs`' default stays the pill row everywhere else.
+The Chatbot section, which had a frame of its own on this kit, left the portal on 2026-12-25
+(record (private)), and with it `RegistryTabs`'
+underlined row and expanding tab: every row of sub-pages is the pill row.
 
 `ck-search` and `ck-rename` work in a row and in a column alike: their 16rem flex basis
 applies only inside `ck-toolbar` and `ck-item`, because in a column (`ck-group`, a pop-up's
@@ -932,6 +911,7 @@ body) a basis is a height, and it made a tall empty box around the field
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-25 | §3's tree, §9.9's Chatbot paragraphs and the sub-page rows after the Chatbot section's removal, against `src/styles/pages/` and `RegistryTabs.astro` | Every other section; `last_verified` left as it was |
 | 2026-12-04 | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §6.2's `slideInFromTop` note corrected: `CommandPalette.tsx` no longer names it | Behaviour on the live site, live data and counts not tied to a path, symbol or address |
 | 2026-11-08 | **Scope-limited to §9.8's sentence on `CodeDialog.tsx` and `OtpInput.tsx`, and §4.4's account menu and page motion** against the components, Dialog.css's code boxes and verify screen, `SidebarProfile.tsx`, shell.css's `.sh-theme*` and `src/styles/components/motion.css`; `test/code-dialog.test.ts`, `test/dialog-look.test.ts` and `test/theme-engine.test.ts` pass | The rest of the document; `last_verified` left as it was |
 | 2026-11-08 | **Scope-limited to the new §4.4** against `src/lib/themes/`, `AdminLayout.astro`, `theme-client.ts`, `theme-init.js`, `dark.css`, `light.css` and `Dialog.css`; `test/theme-engine.test.ts` and `test/shell-look.test.ts` pass | The rest of the document; `last_verified` left as it was |

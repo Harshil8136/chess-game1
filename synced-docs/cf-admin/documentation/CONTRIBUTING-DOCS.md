@@ -80,7 +80,7 @@ never edited to match today, and its `status` is `historical`. Records live in
 | `documentation/commercial/` | Evergreen commercial reference (module pricing, buy-vs-build, billing model). **Not published** |
 | `documentation/commercial/analyses/` | Dated commercial analyses (cost model, GTM, viability). **Not published** |
 | `documentation/operations/incidents/` | Dated incident post-mortems |
-| `documentation/features/` | Per-feature docs (dashboard, users, CMS, chatbot, control-plane) |
+| `documentation/features/` | Per-feature docs (dashboard, users, CMS, control-plane) |
 | `documentation/operations/` | Binding IDs, limits, secrets registry, deploy, dev tools |
 | `documentation/program/` | The long-term viability program (started 2026-09-02): the evergreen roadmap and debt registry, a chunk-record template, dated chunk records under `program/chunks/`, decision records under `program/adr/`, executable task plans under `program/plans/` (added to this map 2026-09-14; the folder dates from 2026-09-10), and dated per-target assessment records under `program/assessments/` (the written case for a feature or service, produced before its first chunk — see ADR-0002). Chunk and assessment records follow §3's dated naming and move `draft` → `active` → `historical` as they ship (see `program/CHUNK-TEMPLATE.md`). Excluded from the public docs mirror by decision ADR-0001, except `program/cf-backup/` (the cf-backup plan of record, named `program/cf-backend/` until it was re-scoped the same day), which the owner carved back in on 2026-09-22 — see `SYNC_INCLUDE_PREFIXES` in `sync-docs.yml`. Anything added under `program/cf-backup/` is public from its next sync |
 | `documentation/reference/` | Coding standards, design system, deep design docs |

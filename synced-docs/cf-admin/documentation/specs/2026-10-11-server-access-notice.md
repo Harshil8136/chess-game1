@@ -182,10 +182,18 @@ has programs on the server and does not agree should reach out.
   negligence or intent. "To the fullest extent the law allows" is there for that reason. The
   owner was told to have a lawyer read the text once.
 
-## 8. Verification log
+## 8. The Chatbot pages leave (2026-12-25)
+
+The Chatbot section left the portal, so the notice is the Server page's alone again: only a
+person with that page's own key may answer it (`mayUseConsole`). The words lose their mentions
+of the chatbot and its pages and change in nothing else. That is a new version, `2026-12-25`,
+so everyone reads and accepts it once more.
+
+## 9. Verification log
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | §8 written with the code: `src/lib/vps-notice.ts` (version `2026-12-25`), `ServerNotice.tsx`, `src/pages/api/vps/notice.ts`; `test/vps-notice.test.ts` passes | §7 describes 2026-11-05 to 2026-12-25; not seen in a browser |
 | 2026-10-11 | claude | Written with the code. `test/vps-notice.test.ts` (the route, the record, the acceptance check, which requests are held, the text), `test/vps-gateway.test.ts` (frames and tabs held until acceptance, console calls not held), `test/vps-page.test.ts` (one frame, in the accepted branch; the pop-up's choices) | Matches the code. Not yet seen on a phone (owner step); the research in §2 is from secondary sources |
 | 2026-11-05 | claude | Version `2026-11-05` (§7) written with the code: `src/lib/vps-notice.ts`, `ServerNotice.tsx` (`place`, three new icons), `src/layouts/ChatbotLayout.astro`, `src/lib/vps-notice-record.ts` (`mayUseNotice`, `isChatbotPath`), `src/pages/api/vps/notice.ts`, `src/lib/auth/routes.ts`; `test/vps-notice.test.ts` and `test/chatbot-look.test.ts` pass | §1 to §5 still describe the Server page as before; not seen in a browser (the owner's phone test); not read by a lawyer |
 | 2026-10-12 | claude | Rewritten and redesigned with the code (version `2026-10-12`): `src/lib/vps-notice.ts`, `src/components/admin/vps/ServerNotice.tsx`, `src/styles/pages/vps.css`; `test/vps-notice.test.ts` (the words, the owner, the rule icons) and `test/vps-page.test.ts` (the consent line in the foot above both buttons, an icon for every rule) pass. §2's two new rows from secondary sources read the same day | §1, §2 and §3 match the code. Not seen in a browser: the owner checks it on his phone. Not re-checked: §5 and §6, whose code did not change |

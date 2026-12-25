@@ -88,9 +88,9 @@ isolated by `allSettled`, so one failure cannot starve another.
 > **Do not trust a job count in prose — derive it.** The list is
 > `src/lib/jobs/registry.ts` (`FIVE_MIN_JOBS` + `SUNDAY_JOBS`), the tiers are
 > in `src/lib/jobs/tiers.ts`, and the outcomes are in
-> `src/lib/jobs/telemetry.ts`. On 2026-11-19 the registry held **21 jobs: 19 on
-> `*/5`, 2 on Sunday**. The table below has a row for the 16 of 2026-10-16; the five
-> added since (`health-checks`, `log-scan`, `bot-flags`, `bot-weekly`, `lab-update`)
+> `src/lib/jobs/telemetry.ts`. On 2026-12-25 the registry held **19 jobs: 17 on
+> `*/5`, 2 on Sunday**. The table below has a row for the 16 of 2026-10-16; the three
+> added since (`health-checks`, `log-scan`, `account-watch`)
 > have none yet (`MAINTENANCE.md` (private)).
 >
 > **Possible outcomes an operator will see**, since the 2026-09-16 control
@@ -231,6 +231,7 @@ blog for this to hold (cf-astro `AGENTS.md` invariant 7).
 
 | Date | Method | Result |
 |---|---|---|
+| 2026-12-25 | claude: §3's job count against `src/lib/jobs/registry.ts` (17 and 2) after the WhatsApp bot's three jobs were removed | One note updated; the table not re-checked |
 | 2026-12-04 | claude: §3's asset-cleanup paragraph against `src/workers/scheduled-asset-cleanup.ts` and `src/lib/content/photos.ts` (`PROTECTED_PREFIXES` became the `DELETABLE_PREFIXES` allow-list) | One sentence corrected; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-29 | claude: the `booking-outbox-poke` and `heartbeat-watchdog` rows against `src/workers/scheduled-heartbeat-watchdog.ts` after the job became the heartbeat's one runner (no fallback report, no server job) | Two rows' wording; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-19 | claude: `src/lib/jobs/registry.ts` (21 jobs, 19 + 2); the live `cron-control` row through the D1 connector (`cf-access-reconcile` on, every 60 minutes; `gsc-sync` and `pagespeed-sync` off) | The job count corrected; the five jobs without a row named and logged in MAINTENANCE. Not re-checked: the rows themselves, §1, §2, §4 to §6 |

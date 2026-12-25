@@ -196,6 +196,11 @@ urgent flags, so it is listed here. Real customers' messages are stored only fro
 WhatsApp's second webhook points at the recorder, with the owner's yes; until then it holds the
 lab's test chats on the testing number.
 
+> **Since 2026-12-25 the portal reads none of it.** The Chatbot pages and the two email jobs were
+> removed, the bot was only a test, and no real customer's message was stored. The record stays on
+> the server until the owner has it wiped; until then the console refuses its messages to everyone.
+> The table describes the record as it was used, and this activity ends with the wipe.
+
 | Field | Detail |
 |---|---|
 | Purpose | Check the WhatsApp bot's answers (the nine AI checks), find what a person should handle now (flags: a payment claim, a person promised, a customer waiting, a bot failure), and count the hotel's demand (the chat insight step: services, dates, prices quoted, bookings and why customers were lost), for the Chatbot pages |
@@ -314,13 +319,14 @@ Summarised; full detail in [`SECURITY.md`](SECURITY.md).
 | Audit log: the newest day and unlocked copies | Art. 32 integrity. Since 2026-10-16 the portal cannot delete an entry younger than 180 days and each day is sealed the next morning (C-9 closed). Left: today's entries are unsealed until then, and the R2 copies are not locked yet, so someone with Cloudflare access could rewrite both; the emails already sent would still show it. The log was bulk-cleared on 2026-09-18, before the seal | `../MAINTENANCE.md` AL-1, AL-2 |
 | Raw IPs held in four D1 stores and in KV sessions | Data minimisation (Art. 5(1)(c)) and Art. 15/34 search scope — see §2.1 | This doc §2.1 |
 | Manual-only retention | Every target in `src/lib/retention-tables.ts` except the storage access logs requires an Owner to run the Retention Review tool, so "365 days" is an intention, not a control | This doc §2.1 |
-| WhatsApp customers and the privacy notice | Before real customers' messages are kept (activity L), the hotel's privacy notice should say that WhatsApp conversations are kept 12 months and read by an AI for quality and the hotel's figures. Not checked against the notice here | This doc §2 L; the owner, before move night |
+| ~~WhatsApp customers and the privacy notice~~ | No longer needed since 2026-12-25: the bot was a test and is not going live. Was: before real customers' messages are kept (activity L), the hotel's privacy notice should say that WhatsApp conversations are kept 12 months and read by an AI for quality and the hotel's figures. Not checked against the notice here | This doc §2 L; the owner, before move night |
 | Function EXECUTE not fully revoked | 2 of 6 public Postgres functions are still executable by `anon`/`authenticated`. Not exploitable today (neither is `SECURITY DEFINER`, and `anon` has no table grants) but it defeats the defence-in-depth claim and one of the two is a deletion routine | [`SECURITY.md`](SECURITY.md) §10.3 — needs a Supabase migration |
 
 ## 7. Verification log
 
 | Date | Checked | Not checked |
 |---|---|---|
+| 2026-12-25 | §2 L's note and §6's privacy-notice row after the Chatbot section's removal, against the code (no page, route or job reads the record) and the gateway's refusals in `src/lib/vps-proxy.ts` | What the record on the server holds today; the rest of the document |
 | 2026-12-04 | §3's Cloudflare row, for the account watch: what `classify` and `maskEmail` in `src/lib/security/account-log.ts` keep of an entry (Cloudflare's words, a record's or token's name, a masked address; no IP, no attached payload) and the email in `src/workers/scheduled-account-watch.ts`; `test/account-watch.test.ts` passes | The rest of the document; `last_verified` left as it was |
 | 2026-11-27 | §3 Sub-processors against the outside hosts the code in `src/` calls (Cloudflare, Brevo, Resend, Supabase, Sentry, PostHog, Google, GitHub, OpenRouter; the IndexNow and search-engine pings carry public URLs only, no personal data; no Upstash or Anthropic call from cf-admin, as the rows say) | Sections 1, 2 and 4 to 6; the other repositories' calls; `last_verified` moved for this scope-limited pass |
 | 2026-11-08 | Activity A's categories: the colour theme and who set it, against `src/lib/dal/UserSettingsRepository.ts` (`saveLook`) and `src/pages/api/settings/user.ts` | The rest of the document; `last_verified` left as it was |

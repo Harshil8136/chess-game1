@@ -166,9 +166,9 @@ Removing one reverses all four.
 
 ### Live module set
 
-Verified against `src/pages/dashboard/` on 2026-10-17. Twenty-one module folders:
+Verified against `src/pages/dashboard/` on 2026-10-17, less `chatbot` (removed 2026-12-25). Twenty module folders:
 
-`alerts` · `arco` · `backup` · `bookings` · `chatbot` · `content` · `control-plane` ·
+`alerts` · `arco` · `backup` · `bookings` · `content` · `control-plane` ·
 `cron` · `debug` · `email-api` · `emails` · `inquiries` · `logs` · `privacy` ·
 `retention` · `seo` · `sessions` · `settings` · `storage` · `users` · `vps`, plus
 four single pages (`configuration`, `github`, `health` and the dashboard home).
@@ -268,13 +268,13 @@ the build if they rise; ROADMAP chunks 13.x and 18 are what drives them down.
 
 → [`../reference/coding-standards.md`](../reference/coding-standards.md)
 
-### Chatbot
+### Chatbot (removed 2026-12-25)
 
-Since 2026-11-05 the section shows the hotel's WhatsApp bot on n8n, on the server: an Overview
-read from the server console and PostHog, and the bot's test lab. The old website chatbot
-(`cf-chatbot`) and its `/api/chatbot` proxy were removed from the portal that day.
+The Chatbot section showed the hotel's WhatsApp bot, which was a test. It left the portal on
+2026-12-25, before its server is wiped; the old website chatbot (`cf-chatbot`) had left on
+2026-11-05.
 
-→ [`../features/CHATBOT.md`](../features/CHATBOT.md)
+→ the change record (private)
 
 ---
 
@@ -402,6 +402,7 @@ tier limits, the environment registry, Sentry integration and deploy commands.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | §6's Chatbot paragraph and the live module set after the Chatbot section's removal, against `src/pages/dashboard/` | Updated; nothing else re-checked |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §10's bindings outline against `wrangler.toml` (one D1, one KV, two R2, two queues, four services, seven rate limits, AI, Analytics Engine, assets) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-29 | claude | The `heartbeat-watchdog` line of the cron paragraph against `src/lib/jobs/registry.ts` after it became the heartbeat's one runner | One line; nothing else re-checked; `last_verified` left as it was |
 | 2026-11-05 | claude | §2's layer 5 box, §6's Chatbot paragraph and §8's bindings outline against `wrangler.toml` (no `CHATBOT_SERVICE`) and `src/pages/dashboard/chatbot/` | Updated for charlar leaving the portal; the rest not re-read |

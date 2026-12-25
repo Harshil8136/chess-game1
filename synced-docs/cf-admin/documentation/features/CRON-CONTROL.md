@@ -6,7 +6,7 @@ audience: [owner, operator, ai, technical]
 last_verified: 2026-12-04
 verified_against: [code, infra]
 owner: harshil
-related_code: [src/lib/jobs/dispatch.ts, src/workers/job-runner.ts, src/lib/jobs/control.ts, src/lib/jobs/job-log.ts, src/lib/jobs/tiers.ts, src/lib/jobs/registry.ts, src/lib/jobs/runJob.ts, src/lib/jobs/read-model.ts, src/lib/jobs/cron-expr.ts, src/lib/jobs/schedule.ts, src/lib/jobs/check.ts, src/lib/jobs/health.ts, src/lib/jobs/history.ts, src/lib/dal/CronControlRepository.ts, src/workers/scheduled-usage-probe.ts, src/lib/auth/surface-guards.ts, src/lib/auth/guard.ts, src/pages/api/cron/index.ts, src/pages/api/cron/state.ts, src/pages/api/cron/config.ts, src/pages/api/cron/sync.ts, src/pages/api/cron/jobs/[id]/check.ts, src/pages/api/cron/jobs/[id]/history.ts, src/pages/api/cron/jobs/[id]/stream.ts, src/components/admin/cron/CronDashboard.tsx, src/components/admin/cron/Overview.tsx, src/components/admin/cron/JobRow.tsx, src/components/admin/cron/JobDrawer.tsx, src/components/admin/cron/JobHistory.tsx, src/components/admin/cron/ManageForm.tsx, src/components/admin/cron/RunPrecheck.tsx, src/components/admin/cron/AccessSummary.tsx, src/components/admin/cron/JobFilter.tsx, src/components/admin/cron/RunConsole.tsx, src/components/admin/cron/status.ts, src/components/admin/cron/run-log.ts, src/components/admin/cron/DrawerOverview.tsx, src/components/admin/cron/DrawerHow.tsx, src/components/admin/cron/RunTrace.tsx, src/components/admin/cron/CheckResult.tsx, src/lib/jobs/run-steps.ts, src/lib/jobs/telemetry.ts, src/pages/dashboard/cron/index.astro, migrations/0056_cron_action_roles.sql, src/workers/scheduled-backup-tick.ts, src/workers/scheduled-heartbeat-watchdog.ts, src/workers/scheduled-email-api-sweep.ts, src/workers/scheduled-access-summary.ts, src/workers/scheduled-health-checks.ts, src/workers/scheduled-log-scan.ts, src/workers/scheduled-bot-flags.ts, src/workers/scheduled-bot-weekly.ts, src/workers/scheduled-lab-update.ts, src/workers/scheduled-account-watch.ts, src/lib/blog/publish-scheduled.ts]
+related_code: [src/lib/jobs/dispatch.ts, src/workers/job-runner.ts, src/lib/jobs/control.ts, src/lib/jobs/job-log.ts, src/lib/jobs/tiers.ts, src/lib/jobs/registry.ts, src/lib/jobs/runJob.ts, src/lib/jobs/read-model.ts, src/lib/jobs/cron-expr.ts, src/lib/jobs/schedule.ts, src/lib/jobs/check.ts, src/lib/jobs/health.ts, src/lib/jobs/history.ts, src/lib/dal/CronControlRepository.ts, src/workers/scheduled-usage-probe.ts, src/lib/auth/surface-guards.ts, src/lib/auth/guard.ts, src/pages/api/cron/index.ts, src/pages/api/cron/state.ts, src/pages/api/cron/config.ts, src/pages/api/cron/sync.ts, src/pages/api/cron/jobs/[id]/check.ts, src/pages/api/cron/jobs/[id]/history.ts, src/pages/api/cron/jobs/[id]/stream.ts, src/components/admin/cron/CronDashboard.tsx, src/components/admin/cron/Overview.tsx, src/components/admin/cron/JobRow.tsx, src/components/admin/cron/JobDrawer.tsx, src/components/admin/cron/JobHistory.tsx, src/components/admin/cron/ManageForm.tsx, src/components/admin/cron/RunPrecheck.tsx, src/components/admin/cron/AccessSummary.tsx, src/components/admin/cron/JobFilter.tsx, src/components/admin/cron/RunConsole.tsx, src/components/admin/cron/status.ts, src/components/admin/cron/run-log.ts, src/components/admin/cron/DrawerOverview.tsx, src/components/admin/cron/DrawerHow.tsx, src/components/admin/cron/RunTrace.tsx, src/components/admin/cron/CheckResult.tsx, src/lib/jobs/run-steps.ts, src/lib/jobs/telemetry.ts, src/pages/dashboard/cron/index.astro, migrations/0056_cron_action_roles.sql, src/workers/scheduled-backup-tick.ts, src/workers/scheduled-heartbeat-watchdog.ts, src/workers/scheduled-email-api-sweep.ts, src/workers/scheduled-access-summary.ts, src/workers/scheduled-health-checks.ts, src/workers/scheduled-log-scan.ts, src/workers/scheduled-account-watch.ts, src/lib/blog/publish-scheduled.ts]
 related_docs: [../records/reports/2026-11-19-scheduled-jobs-details-and-run-log.md, ../records/reports/2026-10-09-scheduled-jobs-page-rebuild.md, ../operations/OPERATIONS.md, ../operations/incidents/2026-09-26-cron-exceeded-cpu.md, ../architecture/PERMISSIONS-SYSTEM.md, ../MAINTENANCE.md, ../specs/2026-09-16-cron-control-plane-design.md, ../specs/2026-09-20-cron-control-improvement-plan.md, ../records/reports/2026-10-04-resource-usage-optimisation.md, ../records/reports/2026-10-07-heartbeat-watchdog.md]
 tags: [cron, jobs, control-plane, plac, operations]
 ---
@@ -168,7 +168,7 @@ than a gap in it.
 
 ## 3. Tiers
 
-There are **22 registered jobs** (`src/lib/jobs/registry.ts`): 20 on the
+There are **19 registered jobs** (`src/lib/jobs/registry.ts`): 17 on the
 `*/5 * * * *` tick and 2 more on the Sunday `0 2 * * SUN` tick (`asset-cleanup`
 and `staff-storage-reconcile`, both dispatched through the same `dispatchCronJobs`,
 each due job in its own invocation — §5). `redis-ttl-hygiene`, the third Sunday
@@ -178,17 +178,17 @@ job, was removed on 2026-10-04 when cf-admin stopped using Upstash
 `email-api-sweep`, the twelfth, on 2026-10-10 (§3b); `access-change-summary`, the
 thirteenth, on 2026-10-15 (§3c); `audit-seal`, the fourteenth, on 2026-10-16 (§3d);
 `health-checks`, the fifteenth, on 2026-10-17 (§3e); `log-scan`, the sixteenth, on
-2026-10-24 (§3f); `bot-flags`, the seventeenth, on 2026-11-06 (§3g); `bot-weekly`, the
-eighteenth, the same day (§3h); `lab-update`, the nineteenth, on 2026-11-07 (§3i);
-`account-watch`, the twentieth, on 2026-12-04 (§3j).
+2026-10-24 (§3f); `account-watch`, the seventeenth, on 2026-12-04 (§3j). The WhatsApp test
+bot's three jobs of November (`bot-flags`, `bot-weekly`, `lab-update`) were removed on
+2026-12-25 with the Chatbot section (§3g).
 
 Tiers live in **code** (`src/lib/jobs/tiers.ts`), not in the control document, so
 a corrupt or hand-edited row cannot mark a security job as sheddable.
 
 | Tier | Jobs | Automatic shedding |
 |---|---|---|
-| `essential` | `cf-access-audit-poll`, `cf-access-reconcile`, `booking-email-retry`, `booking-outbox-poke`, `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog`, `email-api-sweep`, `health-checks`, `bot-flags`, `account-watch` | never |
-| `deferrable` | `storage-notifications`, `access-change-summary`, `audit-seal`, `log-scan`, `bot-weekly`, `lab-update`, `blog-scheduled-publish`, `asset-cleanup`, `staff-storage-reconcile` | yes |
+| `essential` | `cf-access-audit-poll`, `cf-access-reconcile`, `booking-email-retry`, `booking-outbox-poke`, `cron-usage-probe`, `backup-tick`, `heartbeat-watchdog`, `email-api-sweep`, `health-checks`, `account-watch` | never |
+| `deferrable` | `storage-notifications`, `access-change-summary`, `audit-seal`, `log-scan`, `blog-scheduled-publish`, `asset-cleanup`, `staff-storage-reconcile` | yes |
 | `idle` | `gsc-sync`, `pagespeed-sync` | yes |
 
 > **A missing tier is not a compile error.** `JobDefinition.id` is typed `string`,
@@ -505,90 +505,13 @@ It is deferrable: a scan an hour late reads the same logs, since it starts where
 one ended, and Cloudflare keeps them three days. It takes no lease: two scans at once ask
 the same questions and the second write of the row loses its compare-and-swap.
 
-## 3g. The WhatsApp bot's urgent flags by email (2026-11-06)
+## 3g. The WhatsApp test bot's jobs (removed 2026-12-25)
 
-`bot-flags` (`src/workers/scheduled-bot-flags.ts`) emails the WhatsApp bot's new urgent flags.
-What it reads and sends is owned by [`CHATBOT.md`](CHATBOT.md) §0.2; this section says how the
-job runs.
-
-Its gate keys are its settings row, `chatbot-urgent-email` in `admin_portal_settings`, and its
-state row, `chatbot-urgent-email-sent`. Its gate is the settings row's mode: with no row, or
-`off`, the dispatcher skips it, so an off tick costs the gate-key query it already makes. On, a
-run reads the server once, as its own system actor (`vpsSystemRead`, job `bot-flags`), and with
-nothing new writes nothing; a run that emails writes the state row once, compare-and-swap, after
-the email is queued, so an email that could not be queued is tried again at the next tick. Until
-the record has answered once (no state row for it), a run first reads the server's list of apps
-(`apps`, the job's second read) and sleeps half an hour without asking the record when the list
-lacks it (2026-11-14). When the record does not answer because it is not installed yet, or has no
-database, it sleeps half an hour; with no connection to the server console at all, an hour. Any other failed read writes its
-streak row (`reportIfPersistent`, key `bot-flags:read`) and reaches Sentry once it has lasted half
-an hour, then at most once an hour.
-
-It is essential: a customer who says they paid, or waits for an answer, should not wait for D1
-to recover, and it reads no D1 rows beyond its gate keys. It takes no lease: two runs at once
-read the same flags, and the second write of the state row loses its compare-and-swap, so at
-worst the same email is sent twice.
-
-## 3h. The WhatsApp bot's weekly report by email (2026-11-06)
-
-`bot-weekly` (`src/workers/scheduled-bot-weekly.ts`) emails the WhatsApp bot's week in numbers.
-What it reads and sends is owned by [`CHATBOT.md`](CHATBOT.md) §0.6; this section says how the
-job runs.
-
-Its gate keys are its settings row, `chatbot-weekly-email` in `admin_portal_settings`, and its
-state row, `chatbot-weekly-email-sent`. Its gate is the settings row's mode, as `bot-flags`'s: with
-no row, or `off`, the dispatcher skips it. On, a run whose week was already sent reads nothing
-and reports the next Monday at 15:00 UTC as its due time, so it sleeps the hour cap until then. A
-due run reads the server once, as its own system actor (`vpsSystemRead`, job `bot-weekly`),
-queues one email, and then writes the state row once, compare-and-swap, so an email that could
-not be queued is tried again an hour later. Since 2026-11-14 a due run reads the server's list of
-apps first and sleeps six hours without asking the record when the list lacks it. When the record
-does not answer because it is not installed yet, or has no database, it sleeps six hours; with no connection to the server console
-at all, an hour. Any other failed read is tried again within an hour, writes its streak row
-(`reportIfPersistent`, key `bot-weekly:read`) and reaches Sentry once it has lasted two hours,
-then at most every six.
-
-It is deferrable: a Monday summary that arrives an hour late loses nothing, and the week it sends
-is the record's last 7 days whenever it reads them. It takes no lease: two runs at once would
-both send the week, and the second write of the state row loses its compare-and-swap.
-
-## 3i. The WhatsApp lab's updates install by themselves (2026-11-07)
-
-`lab-update` (`src/workers/scheduled-lab-update.ts`) installs a new WhatsApp lab version without
-anyone pressing Install, as the owner chose on 7 November. The install itself is cf-vps's Install
-button, step for step ([`VPS-CONSOLE.md`](VPS-CONSOLE.md) §3): the server console's own package,
-never an older version, a health check, and the version before put back when the new one is not
-healthy. The live bot is never installed this way.
-
-It has no gate: it is on by default, and paused on this page like any job. Its one gate key is its
-state row, `vps-lab-update` in `admin_portal_settings`: the package last tried (version and
-sum), its status and the server's last line about it. Each tick, as its own system actor:
-
-1. With an install under way, it reads the run (`actions/job`) and, once it has ended, writes the
-   result to the state row and one activity-log row (`vps_app_deploy`, by the system). A failed
-   or unknown result also reaches Sentry. An install it cannot read for two hours is recorded as
-   unknown.
-2. Otherwise it reads the packages the console carries (`releases`). A package already tried is
-   never tried again, whatever became of it, so an idle tick is this one read and no D1.
-3. For a new one it reads which version the lab runs (`apps`). The lab already on that version or
-   a newer one is noted in the state row, and nothing more.
-4. Otherwise it writes the state row as `starting` (compare-and-swap), then POSTs `app.release`
-   with a new stage id (`vpsSystemPost`), and on the answer writes `running` with the run's unit
-   and id, and one activity-log row. A start whose answer is lost is never asked again: the next
-   tick records it as unknown. A refusal that started nothing is asked again an hour later; an
-   agent older than the job refuses for want of a sign-in, which it logs as waiting for the agent.
-
-It is deferrable: a test lab's version that installs an hour late loses nothing. It takes no lease:
-the compare-and-swap on `starting` lets only one of two runs at once start an install. A failed
-read is tried again on the next tick, writes its streak row (`reportIfPersistent`, key
-`lab-update:read`) and reaches Sentry once it has lasted two hours, then at most every six.
-
-**First live install (2026-11-07).** Its first tick after the server's new agent went in (05:45 UTC)
-found the lab already on 1.24.2 and wrote `skipped`. Lab 1.24.3 reached the console with cf-vps
-`e5cbe0e`; the job started it at 06:00:41, the server installed it in 18 seconds ("whatsapp-lab runs
-1.24.3 and phone is healthy (it was 1.24.2)"), and the next tick, at 06:05:40, wrote `succeeded`
-and the second activity-log row. Read back through the Cloudflare D1 connector: the state row and
-the two `vps_app_deploy` rows by `system`.
+`bot-flags` (urgent flags by email), `bot-weekly` (the week by email) and `lab-update` (the test
+lab's updates) left with the Chatbot section, on the owner's choice
+(record (private)). No record of either email ever being sent was found in
+`admin_portal_settings`. Their rows there stay and nothing reads them: `chatbot-urgent-email`,
+`chatbot-weekly-email`, `vps-lab-update`.
 
 ## 3j. The Cloudflare account watch (2026-12-04)
 
@@ -635,12 +558,7 @@ interval from the start of a run, so it sleeps an hour after each run (§3a).
 `audit-seal` (2026-10-16) does the same once it has caught up (§3d). `health-checks`
 (2026-10-17) also reports a due time, but with its five-minute checks it is always the
 next tick, so it runs on every tick (§3e). `log-scan` (2026-10-24) reports its next scan,
-an hour after the last by default (§3f). `bot-flags` (2026-11-06) runs on every tick while it
-is on, and sleeps half an hour while the bot's record is not installed (§3g). `bot-weekly`
-(2026-11-06) reports the next Monday at 15:00 UTC once its week is sent, so it sleeps the hour
-cap until then, and six hours while the bot's record is not installed (§3h). `lab-update`
-(2026-11-07) runs on every tick, sleeps an hour after a refusal and six hours while the lab is not
-installed (§3i). `account-watch` (2026-12-04) reports 15 minutes after its last read, five
+an hour after the last by default (§3f). `account-watch` (2026-12-04) reports 15 minutes after its last read, five
 minutes while it is still catching up, and an hour without a key or account id (§3j). The page shows a
 sleeping job as **Sleeping until HH:MM**, and gives the time it wakes as its next run (§7).
 Until 2026-10-09 a seeded catalog row (`scripts/lib/cron-catalog.mjs`, now deleted) said this
@@ -1148,6 +1066,7 @@ with no capsules or boxes, when he still saw cards (that record's §9 and §10).
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | §3's count and tier table, §3g and §4's sleeping jobs after `bot-flags`, `bot-weekly` and `lab-update` were removed, against `src/lib/jobs/registry.ts` (17 and 2 jobs) and `tiers.ts` | Updated; `last_verified` left as it was |
 | 2026-12-04 | claude | `account-watch` added: `src/workers/scheduled-account-watch.ts`, `src/lib/security/account-log.ts`, `src/lib/jobs/registry.ts` (its about), `tiers.ts`, `budgets.ts`; `test/account-watch.test.ts`, `test/jobs-budget.test.ts` (idle 0 queries; a quiet read 1 query, 2 read, 3 written; a read that emails 2 queries, 1 read, 1 written) and `test/cron-contract.test.ts` pass; jobs counted in `registry.ts` (22) | §3's count, tier table and reason, §3j (new), §4a's sleeping jobs, §5's line and §7's lease note (its count, stale at sixteen, now twenty). Not re-checked: the rest of the document; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); all 21 job ids in `src/lib/jobs/registry.ts` are described | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | **Drawn and looked at, with Harshil's yes (01:52Z) to a local headless browser:** the real components bundled with sample data built from the registry, the production stylesheets from `npm run build`, at 390 px and 1280 px, dark and light, main page, Details' Overview, How it works and Settings | Found and fixed: phone rows four lines tall with the strip and three buttons crowding the name (now two lines), Details' fourth tab cut off on a phone and a focus ring drawn round the whole tab row on opening (the browser focused the scrolling row; it now focuses the open tab), a gap under the overview figures, Settings still boxed with capsule choices. Not checked: Activity and Check against live answers (the harness has none) |

@@ -1,7 +1,7 @@
 ---
 
 title: "The Chatbot section: the WhatsApp bot on n8n — CF-Admin"
-status: active
+status: historical
 audience: [ai, technical]
 last_verified: 2026-12-04
 verified_against: [code]
@@ -12,6 +12,10 @@ tags: [chatbot, whatsapp, n8n, ai, analytics]
 ---
 
 # The Chatbot section: the WhatsApp bot on n8n — CF-Admin
+
+> **Removed on 2026-12-25.** The Chatbot section left the portal on the owner's choice: the WhatsApp bot was a
+> test, and its server is to be wiped (record (private)).
+> Everything below describes the section as it was and is kept for reference.
 
 > **TL;DR (non-technical):** Since 2026-11-05 the Chatbot section shows the hotel's one chatbot, the WhatsApp bot that runs on n8n on the server: whether it runs, what its AI costs against the monthly AI budget, how well it answers, and its test bot. The old website chatbot (charlar, `cf-chatbot`) is retired: its pages, its connection and its health check left the portal on 2026-11-05.
 

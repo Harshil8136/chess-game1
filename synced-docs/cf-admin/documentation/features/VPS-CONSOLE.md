@@ -66,9 +66,8 @@ legal action. The console's frame is not rendered until they choose **I agree**;
 writes one Audit Log row (§6) and, for an acceptance, keeps the notice's version
 in the session, so it lasts until the session ends. The words live in
 `src/lib/vps-notice.ts`; a change to them is a new version, which everyone
-accepts again. Since 2026-11-05 (version `2026-11-05`) the same words, from the
-same file, also stand in front of every Chatbot page, and one acceptance covers
-both; the text adds the owner's terms on the use of data and on liability. The
+accepts again. From 2026-11-05 to 2026-12-25 the same words also stood in front of
+the Chatbot pages; they added the owner's terms on the use of data and on liability. The
 gateway holds the console too (§2). Why each sentence says what it says, and the
 limits:
 [the notice's design](../specs/2026-10-11-server-access-notice.md).
@@ -90,8 +89,7 @@ Every request under `/dashboard/vps/app/` passes the normal auth pipeline
 | Same origin | Every change (POST, PUT, PATCH, DELETE) must come from this site; so must every terminal (§5) |
 | Read-only | A read-only role (Viewer) is refused every change and every terminal with 403 `read_only`, before anything is sent |
 | Second person | *Since 2026-10-16 (permissions item #36).* A `retention.set` (how long the server keeps a log) from someone cf-vps gives `retention.manage` is held here when another active Owner or Vendor support could approve it: after a recent sign-in (else 403 with `need: 'fresh_sign_in'`), it waits on the Users page and the console gets `202 { ok: false, code: 'second_person', message }`, which Log storage shows as a notice. It reaches cf-vps only once approved, sent as the approver. A body the hold cannot read, or a person without the capability, passes on as before, and cf-vps refuses it itself ([USER-MANAGEMENT](USER-MANAGEMENT.md) §6.3) |
-| Customers' words | *Since 2026-11-06.* A read of the WhatsApp bot's record that returns what customers wrote (a GET of `api/apps/bridge/view` whose `path` is `record/conversations`, `record/conversation`, `record/questions` or, since lab 1.19.0, `record/data/chat`, `CHAT_WORDS_PATHS` in `src/lib/vps-proxy.ts`; or `record/data/export` for one of the tables `messages`, `chats` or `insights`, `CHAT_WORDS_TABLES`) also needs the Chatbot section's **Chats** page, Owner and Vendor support by default; without it the answer is 403 `chat_words` and nothing reaches cf-vps. The record's counts, flags and urgent list are not held ([CHATBOT](CHATBOT.md) §0.3) |
-| The bot's own AI | *Since 2026-11-06.* A change of the WhatsApp bot's record that sets what its own AI spends or, since lab 1.17.0, which models the bot runs on (a POST of `api/apps/bridge` whose body's `path` is `record/ai` or `record/settings/save`, and since lab 1.19.0 the admin calls that remove the record's data, erase one chat, set the months kept or switch an n8n workflow, `record/data/remove`, `record/data/forget`, `record/data/keep` and `record/n8n/switch`; `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts`, read from a copy of the body) also needs the Chatbot section's **Settings** page, Owner and Vendor support by default; without it the answer is 403 `bot_settings` and nothing reaches cf-vps. Marking a flag (`record/flag`) is not held ([CHATBOT](CHATBOT.md) §0.5) |
+| The test bot's record | *Since 2026-12-25, when the Chatbot section left the portal.* The WhatsApp test bot stays on the server until its wipe, and nobody reaches its messages or settings through the console any more. A read that returns the chats' words (a GET of `api/apps/bridge/view` whose `path` is in `CHAT_WORDS_PATHS`, or `record/data/export` for a table in `CHAT_WORDS_TABLES`) answers 403 `chat_words`; a change to its AI, models, data or n8n (a POST of `api/apps/bridge` whose body's `path` is in `BOT_AI_CHANGES`) answers 403 `bot_settings`. Both apply to everyone, the Owner included, and nothing reaches cf-vps. Until then they needed the Chatbot section's Chats and Settings pages. The lists are in `src/lib/vps-proxy.ts` and go once the server is wiped (record (private)) |
 | Body | Buffered, at most 1 MiB. **An upload larger than that must be sent in parts**; a larger request is refused with 413 before anything reaches cf-vps |
 | Time | cf-vps has 65 s to send the answer's headers (cf-vps gives the host up to 60 s on its slowest reads and answers 504 itself after that). After that nothing is timed: the body streams for as long as it takes, so the live metrics and log streams (`text/event-stream`) stay open, and a download (up to 200 MB) is never buffered. A live stream that cf-vps breaks off (the agent restarted, the tunnel reconnected) ends as a finished stream, which the console reopens by itself, and is logged once as the warning `vps.gateway.stream_lost` with how long it lived; it used to be logged as the request's error, "Network connection lost." (2026-10-08). A download that breaks off still fails, so a truncated file never looks whole |
 | Failure | A missing binding, a timeout or an unreachable cf-vps gets a small "Server console unavailable" page, or the console's JSON error (`{ ok: false, code, message }`) on its API; the rest of the portal is unaffected. The browser is told fixed words, never the runtime's error |
@@ -135,14 +133,8 @@ cf-vps grants a job only the reads its contract lists for it, here `host.view`
 on that one route (`SYSTEM_JOB_READS` in `cf-vps/contract/capabilities.ts`), and
 refuses it every other route.
 
-One system job also makes a change (since 2026-11-07): `lab-update` installs the
-WhatsApp lab's new versions by itself ([CRON-CONTROL](CRON-CONTROL.md) §3i). It
-reads `releases`, `apps` and `actions/job`, and POSTs `app.release` to
-`actions/run` (`vpsSystemPost` in `src/lib/vps-proxy.ts`, the same signed binding
-as `vpsSystemRead`). cf-vps lets that job start that one action and no other,
-with no fresh sign-in since no person presses it (`SYSTEM_JOB_ACTIONS` in
-`cf-vps/contract/capabilities.ts`). The gateway does not see these calls, so the
-job writes its own activity-log rows (§6).
+No scheduled job makes a change. From 2026-11-07 to 2026-12-25 one did (`lab-update`, the
+WhatsApp lab's updates); it left with the Chatbot section.
 
 ## 4. Permissions and the page row
 
@@ -407,6 +399,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | §2's test bot row and §3's system callers after the Chatbot section's removal, against `src/lib/vps-proxy.ts` and the gateway; `test/vps-gateway.test.ts` and `test/vps-proxy.test.ts` pass | Two rows became one, `lab-update` removed; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-29 | claude | §6's verb table against `src/lib/vps-audit.ts` after adding `app.reset` (`vps_app_reset`, `test/vps-audit.test.ts`), for cf-vps's Reset button (cf-vps `documentation/features/ACTIONS.md`) | §6's table matches. Not re-checked: every other section |
 | 2026-11-07 | claude | §3's system callers and §6's `app.release` row against `src/workers/scheduled-lab-update.ts`, `vpsSystemPost` in `src/lib/vps-proxy.ts` and cf-vps `67b70b2` (`SYSTEM_JOB_ACTIONS`); `test/lab-update.test.ts` and `test/vps-proxy.test.ts` pass | The two paragraphs. Not re-checked: every other section |
@@ -428,7 +421,7 @@ hourly); the owner and vendor support see it at once.
 | 2026-10-16 | claude | §4's `x-vps-target` sentence against `consoleTarget` (`src/lib/access-center/profile.ts`) and `cf-vps/src/gateway/target.ts` and `cf-vps/src/access/policy.ts` (`grantFor`); `test/access-center-api.test.ts` asserts the id is sent | Not re-checked: every other section |
 | 2026-10-16 | claude | §1's frame features against the iframe in `src/pages/dashboard/vps/[...section].astro` (pinned by `test/vps-page.test.ts`); §5 against the gateway's `UNAUDITED` (now with `socket`) and cf-vps's live terminal connection (`cf-vps/src/agent/proxy.ts`, `cf-vps/agent/src/server.ts`); the new case in `test/vps-gateway.test.ts` passes | §5 matches. Not re-checked: every other section; the live connection not yet seen on a phone |
 | 2026-10-11 | claude | §1's access notice paragraph, §2's Access notice row, §6's notice verbs and §8's two new rows, written with the code: `src/pages/dashboard/vps/[...section].astro`, the gateway, `src/pages/api/vps/notice.ts`, `src/lib/vps-notice-record.ts`; `test/vps-notice.test.ts`, `test/vps-gateway.test.ts` and `test/vps-page.test.ts` pass | Those parts match. Not re-checked: every other section; not yet seen on a phone |
-| 2026-11-05 | claude | §1's access notice paragraph against `src/lib/vps-notice.ts` (version `2026-11-05`) and `src/layouts/ChatbotLayout.astro` | The rest of the document; not seen in a browser |
+| 2026-11-05 | claude | §1's access notice paragraph against `src/lib/vps-notice.ts` (version `2026-11-05`) and `src/layouts/ChatbotLayout.astro` | The rest of the document; not seen in a browser (the Chatbot files it names were removed 2026-12-25) |
 | 2026-10-12 | claude | §1's access notice paragraph against `src/lib/vps-notice.ts` and `src/components/admin/vps/ServerNotice.tsx` after the notice's rewrite (version `2026-10-12`) | Heading and owner card updated. Not re-checked: every other section |
 | 2026-10-08 | claude | §2's Time row against `endStreamCleanly` in `src/lib/vps-proxy.ts` (event streams only; a download still fails) and the cf-vps agent's stream intervals (`agent/src/main.ts`: a sample a second, a ping every 15 s); the new cases in `test/vps-proxy.test.ts` | The Time row matches. Not re-checked: every other section |
 | 2026-10-08 | claude | §6's paragraph on error answers against the gateway (`answered()`, the `vps.gateway.change_failed` report) and cf-vps's agent (`written()` and `actions/run` stamp `x-vps-audit` only on success); the new cases in `test/vps-gateway.test.ts` | §6 matches. Not re-checked: every other section |

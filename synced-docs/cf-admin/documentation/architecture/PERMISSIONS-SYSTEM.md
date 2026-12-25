@@ -334,44 +334,14 @@ hub key, then the part or the action, each by exact key, in the page and in
 pass as on every key. They are not grant-only like Page Registry: a grant from the Access page
 opens one ([`DEVELOPER-TOOLS.md`](../features/DEVELOPER-TOOLS.md)). Deploys and Keys and tokens
 show what comes from the GitHub page only to someone `canViewGitHub` admits.
-*Changed 2026-11-05 (the owner's ask for a testing ground for the WhatsApp bot):* the Chatbot
-section has the WhatsApp lab, migration `0093`: `/dashboard/chatbot/whatsapp`,
-`/dashboard/chatbot/whatsapp/usage` and `/dashboard/chatbot/whatsapp/setup`, all stored role
-`owner`, so the Owner and Vendor support open them and anyone else needs a grant. The pages read
-and write through the server console's gateway, so the console's own rules apply on top of the
-page key: `mayUseConsole` (the `/dashboard/vps` key by exact match), the server access notice
-before any change, and cf-vps's `apps.bridge.view` and `apps.bridge.operate`. A grant on the lab
-pages alone opens them and shows why the lab refuses ([`WHATSAPP-LAB.md`](../features/WHATSAPP-LAB.md)).
-*Changed 2026-11-05 evening (the owner's ask for analytics sections like the PostHog page):* the
-Chatbot section has seven tabs about the WhatsApp bot, migration `0096`: `/dashboard/chatbot/chats`
-(stored role `owner`, as it shows the lab chats' words), and `/dashboard/chatbot/quality`, `/flags`,
-`/money`, `/trends`, `/steps` (Models and steps) and `/system`, stored role `admin`. `denyBotPart`
-(`src/lib/auth/surface-guards.ts`) asks for the section's key `/dashboard/chatbot` and then the
-tab's own, each by exact key, in the page and in `GET /api/whatsapp-bot/part`, so holding the
-section or one tab opens no other tab; the owner and vendor support pass as on every key. The
-Overview links a panel to a tab only for someone that rule admits ([`CHATBOT.md`](../features/CHATBOT.md) §0.1).
-*Changed 2026-11-06 (phase 3 of the Chatbot analytics plan, "chat text in the portal: behind its
-own permission"):* the Chats tab is that permission. The bot record's reads that carry customers'
-words (`record/conversations`, `record/conversation`, `record/questions`, since cf-vps lab 1.19.0
-one chat's download `record/data/chat`, `CHAT_WORDS_PATHS` in `src/lib/vps-proxy.ts`, and an export
-of messages, chats or chat insights, `CHAT_WORDS_TABLES`) pass the console gateway only when `denyBotPart` admits the Chats tab too,
-so the `/dashboard/vps` key and cf-vps's `apps.bridge.view` alone no longer open them (the
-gateway's `chat_words` refusal). Marking a flag right, wrong or done is an operate call through the
-same gateway, so it needs the console and cf-vps's `apps.bridge.operate`, as the lab's changes do
-([`CHATBOT.md`](../features/CHATBOT.md) §0.3).
-*Changed 2026-11-06 (phase 3, "a screen to change the monthly AI allowance and the judge share"):*
-the Chatbot section's eighth tab, `/dashboard/chatbot/settings` (migration `0097`, stored role
-`owner`, so the Owner and Vendor support by default). `denyBotPart` asks for the section's key and
-this one, each by exact key, in the page and in `POST /api/whatsapp-bot/settings` (the month's AI
-allowance and the urgent flags email). Changing the AI checks' share and cap on the server
-(`record/ai`) or, since cf-vps lab 1.17.0, the bot's models (`record/settings/save`; both in
-`BOT_AI_CHANGES`, `src/lib/vps-proxy.ts`) passes the console gateway only when
-`denyBotPart` admits this tab too (the gateway's `bot_settings` refusal), on top of the console,
-the server notice and cf-vps's `apps.bridge.operate` ([`CHATBOT.md`](../features/CHATBOT.md) §0.5).
-Since cf-vps lab 1.19.0 the same list holds the record's admin calls (removing a range of days,
-erasing one chat, the months kept, switching an n8n workflow: `record/data/remove`,
-`record/data/forget`, `record/data/keep`, `record/n8n/switch`), which cf-vps also holds to
-`apps.bridge.admin` and a sign-in from the last 10 minutes.
+*Changed 2026-12-25 (the owner's choice, "Remove it now"):* the Chatbot section left the portal.
+Migration `0102` switched off its registry rows (`/dashboard/chatbot` and everything under it), so
+no key of the section opens a page; the rows and people's grants stay in the database, unused.
+`denyBotPart` and the `/api/whatsapp-bot` routes were removed. The test bot's record is still on the server
+until its wipe, so the console gateway refuses to everyone, the Owner and Vendor support included,
+the reads that carry the chats' words (`CHAT_WORDS_PATHS` and `CHAT_WORDS_TABLES`, answer
+`chat_words`) and the changes to the bot's AI, data and n8n (`BOT_AI_CHANGES`, answer
+`bot_settings`), all in `src/lib/vps-proxy.ts` (record (private)).
 *Added 2026-11-08 (the owner's ask for colour themes, [spec](../specs/2026-11-08-colour-themes.md)):*
 two Settings actions, migration `0099`, both under `/dashboard/settings` and checked by exact key
 through `placRequireGrant`, in the page and in their route. `/dashboard/settings#themes` (stored
@@ -1562,16 +1532,17 @@ mismatches, closed on 2026-09-16.
 
 | Date | Checked by | Method | Result |
 |------------|-----------|-------------------------------|------------------------|
+| 2026-12-25 | claude | **Scope-limited to the Chatbot paragraph**: `migrations/0102_chatbot_section_off.sql`, `CHAT_WORDS_PATHS`, `CHAT_WORDS_TABLES` and `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts` and the gateway; `test/vps-gateway.test.ts` passes | The four paragraphs on the section replaced by one; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §4's role ladder against `ROLES`, the stored values and `ROLE_VOCABULARY` (`legacy`) in `src/lib/auth/rbac.ts` | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | **Scope-limited to the 2026-11-20 note on the Sentry Security part**: read `migrations/0101_sentry_security.sql` (its row read back live through the Cloudflare D1 connector), `SENTRY_PARTS` and `denySentry` in `src/lib/auth/surface-guards.ts` and `src/pages/api/sentry/[part].ts`; `test/sentry-security.test.ts` passes (the part refused without its own key, given alone) | The rest of the document not re-read |
 | 2026-11-08 | claude | **Scope-limited to §10.5's 2026-11-08 note on the code boxes**: read `src/components/ui/CodeDialog.tsx`, `src/lib/fresh-sign-in-client.ts` (`codeDialog`, `submitCode`, `resendCode`) and Dialog.css's code boxes; `test/code-dialog.test.ts` and `test/confirm-code.test.ts` pass | The rest of the document not re-read |
 | 2026-11-08 | claude | **Scope-limited to the 2026-11-08 note on `#themes` and `#colours`**: read `migrations/0099_colour_themes.sql` (and both rows read back live through the Cloudflare D1 connector), `src/pages/api/settings/themes.ts`, `src/pages/api/settings/user.ts` and `src/pages/dashboard/settings/index.astro`; `test/api-settings-themes.test.ts` and `test/api-settings-user.test.ts` pass (both keys refused without a grant, the role ceiling) | The rest of the document not re-read |
 | 2026-11-06 | claude | **Scope-limited to the Chatbot tabs paragraph's Chats and Settings notes**: read `CHAT_WORDS_PATHS`, `CHAT_WORDS_TABLES` and `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts` (lab 1.19.0's paths added); `test/vps-gateway.test.ts` passes | Matches the code. `last_verified` left as it was |
 | 2026-11-06 | claude | **Scope-limited to the Chatbot tabs paragraph's Settings note**: read `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts` (`record/settings/save` added) and the gateway's `bot_settings` refusal; `test/vps-gateway.test.ts` passes | Matches the code. `last_verified` left as it was |
-| 2026-11-06 | claude | **Scope-limited to the Chatbot tabs paragraph's Settings note**: read `migrations/0097_chatbot_settings_page.sql`, `BOT_SETTINGS_PAGE`, `denyBotPart`, `src/pages/dashboard/chatbot/settings.astro`, `src/pages/api/whatsapp-bot/settings.ts`, `API_PAGE_MAPPING`, `changesBotAi` and the console gateway; `test/whatsapp-bot-settings.test.ts` and `test/vps-gateway.test.ts` pass (the route's 401 and 403s, `record/ai` held without the tab) | The rest of the document not re-read |
+| 2026-11-06 | claude | **Scope-limited to the Chatbot tabs paragraph's Settings note**: read `migrations/0097_chatbot_settings_page.sql`, `BOT_SETTINGS_PAGE`, `denyBotPart`, `src/pages/dashboard/chatbot/settings.astro`, `src/pages/api/whatsapp-bot/settings.ts`, `API_PAGE_MAPPING`, `changesBotAi` and the console gateway; `test/whatsapp-bot-settings.test.ts` and `test/vps-gateway.test.ts` pass (the route's 401 and 403s, `record/ai` held without the tab) | The rest of the document not re-read (the Chatbot files it names were removed 2026-12-25) |
 | 2026-11-06 | claude | **Scope-limited to the Chatbot tabs paragraph's 2026-11-06 note**: read `readsChatWords` and `CHAT_WORDS_PATHS` in `src/lib/vps-proxy.ts`, the console gateway `src/pages/dashboard/vps/app/[...path].ts` and `denyBotPart`; `test/vps-gateway.test.ts` passes (each words read refused without the Chats tab, a second `path` caught, other reads unchanged) | The rest of the document not re-read |
-| 2026-11-05 | claude | **Scope-limited to the Chatbot tabs paragraph**: read `migrations/0096_chatbot_bot_sections.sql`, `denyBotPart` and `CHATBOT_PAGE` in `src/lib/auth/surface-guards.ts`, `src/pages/dashboard/chatbot/[part].astro`, `src/pages/api/whatsapp-bot/part.ts` and `API_PAGE_MAPPING`; `test/whatsapp-bot-sections.test.ts` passes (a tab refused without its own key, the route's 403) | The rest of the document not re-read |
-| 2026-11-05 | claude | **Scope-limited to the WhatsApp lab paragraph** (after Developer Tools' of 2026-10-31): read `migrations/0093_whatsapp_lab_pages.sql`, `mayUseConsole` in `src/lib/vps-proxy.ts`, the notice check in `src/pages/dashboard/vps/app/[...path].ts` and cf-vps's `DEFAULT_ROLE_CAPABILITIES` (`contract/capabilities.ts`: the Owner holds every capability); `test/whatsapp-lab-look.test.ts` passes | The rest of the document not re-read |
+| 2026-11-05 | claude | **Scope-limited to the Chatbot tabs paragraph**: read `migrations/0096_chatbot_bot_sections.sql`, `denyBotPart` and `CHATBOT_PAGE` in `src/lib/auth/surface-guards.ts`, `src/pages/dashboard/chatbot/[part].astro`, `src/pages/api/whatsapp-bot/part.ts` and `API_PAGE_MAPPING`; `test/whatsapp-bot-sections.test.ts` passes (a tab refused without its own key, the route's 403) | The rest of the document not re-read (the Chatbot files it names were removed 2026-12-25) |
+| 2026-11-05 | claude | **Scope-limited to the WhatsApp lab paragraph** (after Developer Tools' of 2026-10-31): read `migrations/0093_whatsapp_lab_pages.sql`, `mayUseConsole` in `src/lib/vps-proxy.ts`, the notice check in `src/pages/dashboard/vps/app/[...path].ts` and cf-vps's `DEFAULT_ROLE_CAPABILITIES` (`contract/capabilities.ts`: the Owner holds every capability); `test/whatsapp-lab-look.test.ts` passes | The rest of the document not re-read (the Chatbot files it names were removed 2026-12-25) |
 | 2026-11-04 | claude | **Scope-limited to §10.5's Email code paragraph and its limits**, for the one-hour confirmation. Read `src/lib/auth/fresh-sign-in.ts` (`CODE_CONFIRMED_MS`, `codeConfirmedActive`, `confirmedAt`), `src/pages/api/settings/confirm-code.ts`, `src/lib/fresh-sign-in-client.ts` and the three actor builders; in `cf-vps/contract/signing.ts` and `cf-backup/src/lib/fresh.ts` (their own 10-minute checks, unchanged); `test/confirm-code.test.ts` passes | The rest of §10.5 and the document not re-read |
 | 2026-10-31 | claude | **Scope-limited to the Developer Tools parts paragraph, wave 2.** Read `DEBUG_PARTS`, the three new pages under `src/pages/dashboard/debug/` (each `denyDebug(user, '<part>')`, and `canViewGitHub` before the GitHub snapshot) and `migrations/0092_developer_tools_wave2.sql`, and the three rows read back live through the D1 connector; `test/devtools-wave2.test.ts` and `test/debug-access.test.ts` pass | The paragraph matches the code; `last_verified` left as it was |
 | 2026-10-31 | claude | **Scope-limited to the Developer Tools parts paragraph.** Read `denyDebug` in `src/lib/auth/surface-guards.ts`, the three new pages under `src/pages/dashboard/debug/`, `src/pages/api/debug/handoff.ts`, `API_PAGE_MAPPING` (`/api/debug`) and `migrations/0091_developer_tools.sql`, and the four rows read back live through the D1 connector; `test/devtools.test.ts` passes | The paragraph matches the code; `last_verified` left as it was |
