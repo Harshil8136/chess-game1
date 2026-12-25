@@ -90,6 +90,9 @@ GitHub token.
 Refusals carry `need`: the capability, `fresh_sign_in`, `system_job_action`, or from the agent
 `owner_role` (403) and `hourly_limit` (429), with a plain message shown beside the button.
 
+**The allow-list** (`host/65-actions/files/etc/vps/actions/services.allow`) names only services the server runs;
+nginx, PostgreSQL and its nightly dump left it on 2026-12-25.
+
 **Protected units** are refused whatever the allow-list says: SSH, auditd, Vector, the agent,
 the terminal signer, Claude, the tunnel connector, dbus, polkit, `systemd-*`, user and getty
 instances, and the action units (`isProtectedUnit`).
