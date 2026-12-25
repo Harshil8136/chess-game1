@@ -57,6 +57,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`features/ACTIONS.md`](features/ACTIONS.md) **P** | The controlled actions, the enforcement chain from the console to the root script, and the Worker's action tickets |
 | [`features/JOBS.md`](features/JOBS.md) **P** | Server jobs: the busy gate every job waits on, the queue, a job's manifest and secrets, jobs with staged input, the Jobs page |
 | [`features/CODE-TESTS.md`](features/CODE-TESTS.md) | The nightly job that tests the Oltrem code for hours: what it runs, its keys, and its report |
+| [`features/SALES-BOT.md`](features/SALES-BOT.md) | The sales job: what a run does, its limits, dry run and live, its report |
 | [`features/RESTORE-TESTS.md`](features/RESTORE-TESTS.md) **P** | A backup copy unlocked, rebuilt and checked in a sealed container: who may run one, the checks, the lab key |
 | [`features/CLAUDE.md`](features/CLAUDE.md) | Claude on the server: who may start it, the two actions, the unit that stops itself |
 | [`features/LOG-STORAGE.md`](features/LOG-STORAGE.md) **P** | Retention per kind, preview and delete, compression |

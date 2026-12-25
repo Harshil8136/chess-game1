@@ -25,8 +25,7 @@ Jobs run to completion and leave nothing behind. Long-running services are **app
 | `restore_test` | `heavy`, takes input: proves a backup copy restores ([RESTORE-TESTS](RESTORE-TESTS.md)) |
 | `code_tests` | tests code for hours every night, in its own slice at the lowest weight (CODE-TESTS.md, private) |
 | `tools_canary` | weekly, light: tries new scanner releases with no keys and passes good ones to the code tests |
-
-The sales jobs' manifests are in `host/66-jobs/files/etc/vps/jobs`.
+| `sales` | three times a day, light: prepares the owner's sales tasks and sends nothing (SALES-BOT.md, private) |
 
 ## The busy gate: the rule every job follows
 
