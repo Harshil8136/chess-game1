@@ -172,7 +172,7 @@ column.
 |---|---|---|---|---|
 | `browser/state` | GET | `browser.view` | 15 s | On, starting, off, failed or missing, since when, memory and CPU against their limits, the site list, the newest events (`contract/browser.ts`) |
 | `browser/take` | POST | `browser.control` | 15 s | A grant to control Chrome: one use, 30 seconds, for the same person. Owner or Vendor support and a fresh sign-in; audited as `browser.control` |
-| `terminal/chrome` | stream | `browser.view` | open | Chrome's screen, a WebSocket carrying VNC. Without `grant` the agent drops every key, pointer move and paste; a used, old or someone else's grant is 403. 429 past 4 screens, 502 `chrome_off` |
+| `terminal/chrome` | stream | `browser.view` | 30 min | Chrome's screen, a WebSocket carrying VNC. Without `grant` the agent drops every key, pointer move and paste; a used, old or someone else's grant is 403. 429 past 4 screens, 502 `chrome_off` |
 
 The screen's route sits under `terminal/` because the portals in front of this console pass a
 WebSocket on there and nowhere else. Chrome itself: `features/BROWSER.md` (private).
