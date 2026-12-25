@@ -213,6 +213,14 @@ Each kit file's integrity hash is in `kit.json`.
 | `0359_stock_cost.sql` | `@oltrem/stock` |
 | `0360_workorders_checks.sql` | `@oltrem/workorders` |
 | `0361_wiki_questions.sql` | `@oltrem/wiki` |
+| `0362_receiving_orders.sql` | `@oltrem/receiving` |
+| `0363_estimating_asked.sql` | `@oltrem/estimating` |
+| `0364_workorders_outside.sql` | `@oltrem/workorders` |
+| `0365_receiving_orders_revised.sql` | `@oltrem/receiving` |
+| `0366_workorders_told.sql` | `@oltrem/workorders` |
+| `0367_fieldjobs_way.sql` | `@oltrem/fieldjobs` |
+| `0368_assets_service.sql` | `@oltrem/assets` |
+| `0369_workorders_why.sql` | `@oltrem/workorders` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

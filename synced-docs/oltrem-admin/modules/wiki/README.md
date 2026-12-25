@@ -41,8 +41,9 @@ the portal's own words (`portal-words.mjs`), nothing on `QUIET` pages.
 A live fact (`{{price:<id>|Name}}`, also `stock`, `person`, `setting`) is read when the page is shown,
 from the module that has it (`live` in its manifest) and by the reader's own rights (`live.ts`); it is
 put in with @ (`/ui/know-write.js`). A typed price that is not on the price list is said to who edits
-(`typed.ts`). Everybody must read a page (`reading.ts`): once or again every year, with questions at
-its end (`questions.ts`, `/wiki/:id/questions`); a wrong answer shows only the part to read again.
+(`typed.ts`). Everybody must read a page (`reading.ts`): once or every year, with questions at its end
+(`questions.ts`, `/wiki/:id/questions`); a wrong one shows
+the part to read again and is counted.
 
 Routes are under `/api/wiki` (`src/module.ts`, `src/true-routes.ts`): `wiki.read`, and for a
 write `wiki.edit` at the page's place.

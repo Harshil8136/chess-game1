@@ -49,7 +49,7 @@ A file step (`agent/reach.go`) follows a link only if the system or that user ma
 
 The line (`src/line-pane.tsx`, `src/line.ts`): `cut` closes every window and refuses the server's key
 until a new line. `link.key` (agent 2.14) has the server make a new key, signed for that one task; the old one is refused at once. An administrator sees who has a window open and may end it. Another provider's network is told of (`server.network`); with `hold` on, no task is sent and no window opens until an administrator says it is fine.
-One server's writes have a budget (`LINK.burst`): past it a new link is refused.
+One server's writes have a budget (`LINK.burst`): past it a new link is refused. Unwatched figures read no row.
 
 Apps (agent 2.13, `src/apps-pane.tsx`, `agent/apps.go`, `agent/appadd.go`): root's own compose files. `app.update` takes a copy, starts the newer image and puts the old one back when it does not answer; `app.back` goes to a copy (7 days). `app.add` puts in one of the list in `agent/appadd.go`, each image pinned by its digest, behind an address of its own (then `server.web` too). The daily look and an app's small updates by itself are off at first. An app's first sign-in stays on the server a week and reaches only the window that asked.
 

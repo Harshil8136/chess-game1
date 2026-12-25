@@ -59,6 +59,8 @@ It refuses:
 - an `optionalSecrets` name that is also in `secrets` or in `secrets.required`: an optional secret
   (the backup key the portal can keep in its database) may be set on the Worker and
   read as `env.NAME`, but a deploy goes on without it, and it counts against the secret cap;
+- `releaseBindings` lists what a release binds by itself, in the Vendor's portal alone (`SERVER_CONSOLE`,
+  the server console): the code may read it, and a configuration that declares it is still refused;
 - named environments (`env`), and a `wrangler.toml`;
 - an `env.NAME` or `env['NAME']` in the code the manifest does not list. The scan is textual and
   skips `process.env`, `import.meta.env`, tests, `*.d.ts`, `node_modules`, `dist`, `.wrangler`; a

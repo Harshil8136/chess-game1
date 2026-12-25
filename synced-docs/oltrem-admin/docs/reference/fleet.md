@@ -59,7 +59,8 @@ which then offers the release before. Selected twice for one release, it goes ba
    `CLIENT_ID` `<worker>`.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
    `npm run deploy`; for an older portal, its running Worker's `PUBLIC_HOST` and Mail binding. The
-   Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail.
+   Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail. The
+   Vendor's own portal is built with `clients` and `vps` too, and bound to the server console when that Worker runs in its account.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched. Clients get only a kit `pnpm verify` passed (`verified.json`, from
    `scripts/stamp-verified.mjs`), once a test portal has run it 30 min, answers and met no new

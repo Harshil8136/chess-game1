@@ -1,16 +1,17 @@
 # @oltrem/estimating
 
 What a job costs, and the price to ask. An add-on, off at first.
-Bit plane 55, each at a location: `estimating.read`, `estimating.edit`, `estimating.rates.edit` (the rates and what a new estimate starts with).
+Bit plane 55, each at a location: `estimating.read`, `.edit`, `.rates.edit` (also what a new one starts with).
 
 | Part | What it is |
 |---|---|
 | Rate | An hour of work, a material (waste, sold by the sheet) or outside work |
 | Estimate | Its lines priced for up to five quantities: set-up once, the rest a piece, then profit and a least price |
-| Price | `src/sums.ts` alone (the page's script uses it too) |
-| Quote | A draft through Quotes' own route, as the person; a work order from it takes over steps, times and material |
-| What it took | Time and material planned beside real, the profit made; after three jobs over 10% off, that pace |
-| Last paid | A material's cost in Receiving, to who may see it there, when over 2% off |
-| Drawing | A flat DXF's size and cut (`src/dxf.ts`), read in the browser: never sent or kept |
+| Price | `src/sums.ts` alone (the script too) |
+| Asked | A website form's answer (`prices`, `src/asked.ts`) waits until priced, once for each part; `asked` keeps `form/answer` |
+| Quote | A draft in Quotes, as the person; its work order takes over steps, times and material |
+| What it took | Time, material and profit beside the plan; after 3 jobs a pace 10% off, and won against lost |
+| Last paid | A material's cost in Receiving, to who sees it there, when 2% off |
+| Drawing | DXF (`src/dxf.ts`, not sent) or cuts (`src/cuts.ts`), sheet or bar (`src/fit.ts`) |
 
 The customer never sees a cost. Routes: `/api/estimating`; shapes: `src/types.ts`.

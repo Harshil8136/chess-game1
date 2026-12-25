@@ -12,7 +12,7 @@ sources: [config/tokens.registry.json]
 
 Every token, key and secret, by name only; no value is ever in the repository. Reuse or widen a row before adding one (R-05); `pnpm verify` refuses a secret name without a row.
 
-**Where things stand:** 4 active, 27 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
+**Where things stand:** 5 active, 27 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
 ## ACCESS_AUD
 
@@ -69,10 +69,20 @@ planned; Cloudflare, the client's own Cloudflare account. Source: plan section 1
 planned; Cloudflare, the client's own Cloudflare account; one token per client. Source: plan section 9.2 and 14.1.
 
 - May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Account Secrets Store, Queues, AI Gateway: Edit
-- Used by: the client repository's deploy workflow (oltrem release on main, wrangler-action on a branch) and operations menu (oltrem operate, from main)
+- Used by: as CLOUDFLARE_ACCOUNT_ID
 - Stored in: as CLOUDFLARE_ACCOUNT_ID
 - Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
 - Why: GitHub Actions runs the gate and the deploy in that account; made by hand, since a token cannot make a token.
+
+## CONSOLE_SIGNING_KEY
+
+active; none: 32 random bytes, the server console Worker; created 2026-12-25. Source: modules/vps/README.md.
+
+- May do: none: signs that portal's requests
+- Used by: the server console Worker; vps.console_key
+- Stored in: a Worker secret, a hidden setting
+- Rotation: new, in both at once
+- Why: It answers only the Vendor's portal.
 
 ## DISCORD_CLIENT_ID
 
@@ -119,8 +129,8 @@ planned; as GITHUB_CLIENT_ID. Source: as GITHUB_CLIENT_ID.
 planned; GitHub, the vendor's GitHub account; one classic personal access token per machine that installs the kit packages; expires one year after creation. Source: plan section 15.7.
 
 - May do: read:packages
-- Used by: a developer machine, or an AI tool's cloud environment, that installs the kit packages outside GitHub Actions
-- Stored in: that machine's npm configuration, or that environment's own secret store; never a repository or a workflow
+- Used by: a computer that installs the kit packages outside GitHub Actions
+- Stored in: that computer's npm configuration; never a repository or a workflow
 - Rotation: make a new classic token with the one scope, replace it on the machine, delete the old one
 - Why: GitHub Packages accepts only a classic token outside GitHub Actions, even for reading.
 
@@ -151,7 +161,7 @@ planned; as GOOGLE_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what https://www.googleapis.com/auth/drive.file gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: a new secret in Google's developer settings, set on the relay, the old one revoked; yearly or if exposed
+- Rotation: as DISCORD_CLIENT_SECRET, in Google's settings
 - Why: as GOOGLE_CLIENT_ID
 
 ## KEK
@@ -199,7 +209,7 @@ planned; GitHub, the Vendor's own GitHub account. Source: plan section 14.4.
 active; Cloudflare, the Vendor's Cloudflare account: a deploy hook of oltrem-fleet; created 2026-12-05. Source: as OLTREM_FLEET_GITHUB_TOKEN.
 
 - May do: none: starts one fleet build on main
-- Used by: oltrem fleet copies it to each test portal (OLTREM_FLEET_FIRST) on every run; that portal's job github.release calls it every 6 hours, and its Release now at once
+- Used by: each test portal's job github.release, every 6 hours, and its Release now (docs/reference/fleet.md)
 - Stored in: a build secret of oltrem-fleet; a copy in the test portal's database
 - Rotation: make a new hook, replace the build secret; the next run copies it
 - Why: Builds run only on a push; a quiet day needs a hook to start one.
@@ -311,7 +321,7 @@ planned; as SLACK_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what incoming-webhook gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: a new secret in Slack's developer settings, set on the relay, the old one revoked; yearly or if exposed
+- Rotation: as DISCORD_CLIENT_SECRET, in Slack's settings
 - Why: as SLACK_CLIENT_ID
 
 ## SUPABASE_CLIENT_ID

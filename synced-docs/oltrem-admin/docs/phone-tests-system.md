@@ -16,6 +16,5 @@ November: [the second](https://github.com/Harshil8136/oltrem-docs/blob/main/phon
 of 26 November and 1 December, and the Servers rows of 11 December: [the third](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-system-3.md);
 servers, checks, releases and jobs of 11 to 21 December: [the fourth](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-system-4.md); the Status page, Servers and
 Claude sessions of 11 December, motion and look faults of 21 December: [the fifth](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-system-5.md).
-The CRM's: [their list](phone-tests-crm.md).
 
 ## Owed

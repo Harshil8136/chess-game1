@@ -112,7 +112,7 @@ automations hear of it.
 | `0039` | An index on the reply address in lower case, for the account page |
 | `0071` | `forms_entries.read_at`, every answer already in marked read, and the index `forms_entries_unread` |
 | `0175` | `forms_entries.first_reply_at`, backfilled from reply notes; index `forms_entries_replied` |
-| `0314` | `forms_forms.after_send`: the words after sending; `visits` when answers ask for a visit (Field jobs) |
+| `0314` | `forms_forms.after_send`: the words after sending; `visits`, `prices`: answers ask for one (Field jobs, Estimating) |
 | `0316` | The index `forms_entries_waiting`: `view=waiting`, new or open with no reply |
 
 Block `2300`–`2399`: `KIT-E-2301` a value does not fit, `2302` the limit of forms or fields, `2303`

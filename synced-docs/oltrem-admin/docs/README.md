@@ -48,13 +48,9 @@ redacted: all of it is written as if public (R-04).
 | [Dependencies](reference/dependencies.md) | Every third-party package and why (generated from `config/dependencies.registry.json`) |
 | [The VPS test lab](test-lab.md) | The sealed runner `oltrem-lab`, its schedule, pins and the owner's steps |
 
-**Phone tests owed**, by page, with what to see: [the main list](phone-tests.md),
-[Email and Mail](phone-tests-email.md), [Users and access](phone-tests-users.md),
-[Connected data](phone-tests-data.md), [Apps](phone-tests-apps.md),
-[Home and the frame](phone-tests-frame.md), [Files](phone-tests-files.md),
-[Backups and Status](phone-tests-system.md),
-[the CRM](phone-tests-crm.md), and
-[the flows fixed on 15 November](phone-tests-flows.md).
+**Phone tests owed**, by page, with what to see: [the main list](phone-tests.md), which leads to
+[Email and Mail](phone-tests-email.md), [Apps](phone-tests-apps.md),
+[Home and the frame](phone-tests-frame.md) and [Backups and Status](phone-tests-system.md).
 
 **Packages**, each README beside its code: [core-module](../packages/core-module/README.md) (the
 module contract), [core-http](../packages/core-http/README.md) (the pipeline),
@@ -71,7 +67,8 @@ sign-in). The logo CDN has its own repository, oltrem-cdn.
 [users](../modules/users/README.md), [privacy](../modules/privacy/README.md),
 [alerts](../modules/alerts/README.md), [jobs](../modules/jobs/README.md),
 [backup](../modules/backup/README.md), [github](../modules/github/README.md),
-[clients](../modules/clients/README.md) (the Vendor's portal alone); Work
+[clients](../modules/clients/README.md) and [vps](../modules/vps/README.md) (the Vendor's portal
+alone); Work
 [records](../modules/records/README.md), [forms](../modules/forms/README.md),
 [files](../modules/files/README.md), [tasks](../modules/tasks/README.md),
 [approvals](../modules/approvals/README.md), [announcements](../modules/announcements/README.md), [wiki](../modules/wiki/README.md), [stock](../modules/stock/README.md), [staffdocs](../modules/staffdocs/README.md), [goals](../modules/goals/README.md), [survey](../modules/survey/README.md), [consent](../modules/consent/README.md), [estimating](../modules/estimating/README.md), [workorders](../modules/workorders/README.md), [fieldjobs](../modules/fieldjobs/README.md), [moneyahead](../modules/moneyahead/README.md), [checklists](../modules/checklists/README.md), [jobcosts](../modules/jobcosts/README.md), [plans](../modules/plans/README.md),

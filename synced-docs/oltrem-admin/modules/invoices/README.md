@@ -57,31 +57,31 @@ with a payment is never voided.
 |---|---|---|
 | `invoices.currency` | empty | New invoices'; empty, the portal's |
 | `invoices.reminders`, `_later` | off | The reminder emails below |
-| `invoices.issuer` | empty | Extra lines under the business name, a fallback; 500 characters |
+| `invoices.issuer` | empty | Extra lines under the business name, a fallback |
 
 **Reminders** (`src/reminders.ts`). By hand: **Remind** shows the words, then emails them with how to
-pay and a link (and a `letter`, as a quote's). By job, while on: 3 days before the due date and the day after, and
+pay and a link. By job, while on: 3 days before the due date and the day after, and
 with `_later` 7, 14 and 30 days late; 10 a run, hourly while more wait, up to 3 days behind. Never
 within 3 days of the last (`reminded_at`, `0229`), nor right after sending.
 
 **Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered by its place
-on the invoice; Record payment emails one unless unticked. A statement is made when asked: open
+on the invoice; Record payment emails one unless unticked. A statement, when asked: open
 invoices, ages, 90 days of payments, only what the person sees.
 
 **Putting a sent invoice right** (`src/credits.ts`, `copies.ts`, `0237`). **Correct**, while
 nothing is paid: a draft copy says which one it replaces; sent, it voids that one and takes its repeat and
 billed hours. **Credit note**: a row of `invoices_payments` with its own number, a reason
 and its share of the tax; it lowers the balance and the sales tax, and is no money received. Credited
-once paid, it leaves an amount to give back, which **Record refund** records (no money moves; Stripe's news joins that row).
+once paid, it leaves an amount to give back, which **Record refund** records (Stripe's news joins that row).
 
 **One payment for several** (`src/several.ts`): on the statement, the longest due first, 10 at a
 time, all or none, one receipt, an `invoices.pay` audited on each.
 
 **A line from another module** (`src/on-draft.ts`, `addToDraft`): on the customer's newest draft at the
-place in the currency, never one that bills a quote, corrects or repeats. `joinDraft`: several lines at once, once.
+place in the currency, never one that bills a quote, corrects or repeats. `joinDraft`: several at once.
 
-**Repeating invoices** (migration `0174`): `repeat_every`, `repeat_next`, `repeat_until`,
-`repeat_send`, `repeat_day` (`0282`: the 31st returns after a short month), and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
+**Repeating invoices** (`0174`): `repeat_every`, `repeat_next`, `repeat_until`,
+`repeat_send`, `repeat_day` (`0282`), and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
 and moves `repeat_next` on in one batch, guarded on the date it read; a missed run makes one copy. Past
 `repeat_until`, or voided, it stops. With `send` the copy goes through Send; one that cannot stays a
 draft, reported to Health.
@@ -96,7 +96,7 @@ draft, reported to Health.
 |---|---|
 | `/invoices` | Owed to you, Late, Paid this month (part payments too), each a filter, beside the money by week; chips for the states that hold any; a search and a Filter, kept by a saved view; **New invoice**; rows by next step, accepted quotes among them, each opening beside the list. `?email=`: one customer's |
 | `/invoices/statement?email=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
-| `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). The last two take any days; each has a CSV. **For the accountant**: a period's CSVs, these and those of bills and expenses, as one ZIP the browser makes (`/ui/books.js`) |
+| `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). Those two take any days; all three have a CSV. **Gone quiet**: who ordered three times or more in two years, then nothing for twice their usual time (`src/quiet.ts`), a message ready. **For the accountant**: a period's CSVs and those of bills and expenses as one ZIP (`/ui/books.js`) |
 | `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `?email=` the customer |
 | `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, closed and read only once opened (a draft is open); beside it What happened: what is still to make (`jobOf`), then the last lines |
 
@@ -123,7 +123,7 @@ See [services.md](docs/services.md).
 | `POST /invoices` | `invoices.make` at the place | Makes a draft |
 | `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote; `quote=` one quote's, with what is paid and owed |
 | `GET /invoices/:id` | `invoices.view` at its place | One, and whether the reader makes invoices there |
-| `GET /money/owed`, `/received`, `/tax`, each with `/csv`; `/sales/csv` | `invoices.view` | The money pages' figures (`src/ledger.ts`, `0228`); `from`, `to` are days, this month when left out. `sales`: each invoice and credit note with its taxes (`src/sales.ts`) |
+| `GET /money/owed`, `/received`, `/tax`, each with `/csv`; `/quiet`; `/sales/csv` | `invoices.view` | The money pages' figures (`src/ledger.ts`, `0228`); `from`, `to` are days, this month when left out. `sales`: each invoice and credit note with its taxes (`src/sales.ts`) |
 | `GET /invoices/:id/pdf` | `invoices.view` at its place | A PDF (`paperPdf`): a draft made now, DRAFT across it; a sent invoice the copy kept at send, as sent |
 | `GET /invoices/:id/paper` | `invoices.view` at its place | The printable page: no script or image, not cached; a draft is marked |
 | `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears. `PATCH` changes a part, as a quote's, with `dueOn` (`amend.ts`) |

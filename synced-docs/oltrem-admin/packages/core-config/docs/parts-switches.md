@@ -52,7 +52,7 @@ off there too: a newer id counts as on only when the list says `on-<id>` (`offNo
 | `analytics.unusual` | The Unusual days warning | Off |
 | `backup.nightly` | The nightly schedule, a first copy, the age check (a copy by hand still runs) | Off |
 | `backup.drill` | The restore-drill warning | Off |
-| `timeclock.tablet` | Pages, routes, hooks, buttons (`ofExtra` of core-module) | Off |
+| `timeclock.tablet`, `receiving.orders`, `assets.service` | Pages, routes, hooks, buttons (`ofExtra` of core-module) | Off |
 
 | Route | Needs | What it does |
 |---|---|---|

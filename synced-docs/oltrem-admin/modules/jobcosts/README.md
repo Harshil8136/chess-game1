@@ -7,7 +7,7 @@ hour of a person costs is pay data with its own, `jobcosts.rates`.
 | Part | What it is |
 |---|---|
 | Other parts | Each part's `costing` ([core-module](../../packages/core-module/README.md)). One the person does not see at every place, or that fails, is named and not counted |
-| By itself | A project's invoices by its deal, a field job's one, a work order's by its quote; hours clocked, on site or on steps; a work order's material at its cost in Stock |
+| By itself | A project's invoices by its deal, a field job's one, a work order's by its quote; hours clocked, on site or on steps; material and parts at their cost in Stock |
 | By hand | A bill or expense, whole or split, never above its amount; another cost; hours |
 | Hour costs | The first counts for all hours, a change from its month on |
 | Privacy request | What an hour of the person costs, and hours typed for them |
