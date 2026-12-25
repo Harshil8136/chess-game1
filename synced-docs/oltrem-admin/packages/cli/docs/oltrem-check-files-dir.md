@@ -62,7 +62,7 @@ nothing updates. The test portal starts a run every 6 hours (pushes start none s
    Each step looks first; an installed portal only has its door kept.
    A line that does not read turns the run red.
 1. **Find the portals:** in every account the key opens, a D1 database `<worker>-db` whose Worker
-   has `CLIENT_ID` `<worker>`.
+   has `CLIENT_ID` `<worker>`, or `<worker>-db-<region>` when the Worker runs on it.
 2. **Read the choices** (`src/choices.ts`): the `build_choices` row of `oltrem_meta`, written by
    `oltrem deploy`; else the Worker's `PUBLIC_HOST` and Mail's `send_email` binding. `aiDb` in it
    names AI's database when it is not `<worker>-ai-db`: to move AI, make a database, copy, set it,

@@ -17,5 +17,4 @@ Older rows (to 22 December): [archive](https://github.com/Harshil8136/oltrem-doc
 
 | # | Do this | What should happen |
 |---|---|---|
-| P4880 | Companies: press a client | Beside the list: next steps, people to call, deals, files, details; Write a note, Save: it stands under Lately |
 | P4881 | A company with an open deal; then "…" on that deal, under Related | No row of steps in the middle; Write the quote and Mark the deal won in the menu, with Undo |

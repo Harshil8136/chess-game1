@@ -13,12 +13,12 @@ sources: [oltrem-docs records/2026-12-02-ai-apps-sign-in.md; modules/connect/REA
 
 Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup), the 3 December hub and AI rounds A to C, automations of 20 December: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-apps.md).
 
+P4720, P4721 and the services of 23 December: the same list.
 ### Ask AI, 23 December
 
 | # | Open | You should see |
 |---|---|---|
-| P4720 | In AI, Keys, press Rotate on a key and paste a new one | "It works", or why; a refused key changes nothing |
-| P4721 | Expenses, Yours: add a receipt's photo | Reading with its seconds, then how many boxes were filled, what to type yourself, the model; a failure says why, with Try again |
+| P4722 | Ask AI, the clock, open a past chat | Its answers, what was done with Undo, what waits for your OK; a failed one says why |
 
 ### More services, 23 December
 

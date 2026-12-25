@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 Reads stay in memory while the snapshot is fresh (`ttlMs`, a minute). A stale one is served and
-refreshed after the response; a cold Worker reads KV once; a miss rebuilds from D1 and fills KV.
+refreshed after the response; a cold Worker asks KV and D1's version at once; a miss rebuilds from D1 and fills KV.
 Each snapshot carries a short hash of the settings its Worker defines, their defaults and the
 client file, so after a deploy that changes them the first read rebuilds from D1. A failed read
 keeps the last good copy and reports one event; with none, `ensure` throws (R-10).

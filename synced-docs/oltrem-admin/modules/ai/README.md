@@ -6,23 +6,22 @@ The portal's own AI: Workers AI, or a provider whose key the company added, insi
 
 | Tab | Path | Who |
 |---|---|---|
-| Assistant | `/ai` | `ai.assistant.run`: a question, its answer, past chats; `/ai/style` your own words |
+| Assistant | `/ai` | `ai.assistant.run`; `/ai/style`: your own words |
 | Activity | `/ai/activity` | your questions (everyone’s: `ai.logs.read`), charts, Find; `?view=changes`: what AI changed, with Undo; `?view=can`: what AI can do for you (`can.ts`) |
-| Models | `/ai/models` | `ai.usage.read`: the model of each job, a price line a provider; `ai.settings.manage` changes a job, `ai.budget.manage` a key's monthly limit |
-| Keys | `/ai/keys` | `providers.manage`: Integrations' key forms; a new key also answers one real question |
-| Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: the library, how often each item answered, Try it |
+| Models | `/ai/models` | `ai.usage.read`: the model of each job, a price line a provider; `ai.settings.manage` changes a job, `ai.budget.manage` a key's limit |
+| Keys | `/ai/keys` | `providers.manage`: Integrations' key forms |
+| Knowledge | `/ai/knowledge` | `ai.knowledge.manage`: the library, Try it |
 | Settings | `/ai/settings` | `ai.settings.manage`: how AI acts, what each role gets by section (`reachOf`), spending (`ai.budget.manage`), features, privacy, instructions with a Test |
 
 ## Routes under `/api/ai`
 
 Write a route with `routesOf(kit)` (`kit.ts`), a query with `` sql(db)`…` `` and several at once with `trip` (`sql.ts`), a panel button with `ai-kit.js`.
-Beside each route's `summary`: `POST /ask` answers `call`, `conv`, `cost`, `model` and `sources`, the header `x-ai-used` (0 to 100), and NDJSON with `accept: application/x-ndjson`; `POST /file` gives a file's words for `files` of `/ask`; `POST /picture` a picture as a form's values (not kept, unsure empty); `GET /reach?parts` sorts what AI may do by part.
+Beside each route's `summary`: `POST /ask` answers `call`, `conv`, `cost`, `model` and `sources`, the header `x-ai-used` (0 to 100), and NDJSON with `accept: application/x-ndjson`; `POST /file` gives a file's words for `files` of `/ask`; `GET /convs/:id` each answer, or why there is none, and its `acts` (a waiting one never to an API key); `POST /picture` a picture as a form's values (not kept, unsure empty); `GET /reach?parts` sorts what AI may do by part.
 
 ## Asking
 
-`scrub.ts` takes a typed key out first. The base prompt and the company, feature and person layers,
-then five knowledge passages, or a small library whole.
-The company's wins. The page title and a file's words (`file.ts`; a picture's by a model that sees; never kept, every change waits from then on)
+`scrub.ts` takes a typed key out first. The base prompt and the company, feature and person layers (the company's wins),
+then five knowledge passages, or a small library whole. The page title and a file's words (`file.ts`; a picture's by a model that sees; never kept, every change waits from then on)
 go in the next message, fenced.
 `leaks.ts` runs a call written as words; `check.ts` looks at every answer last. A wrong answer goes in `ai-said.test.ts`.
 A reply starting `NO_ANSWER:` loses it and counts in `ai_gaps`. `library.ts` finds an answer's sources by the words and numbers it repeats (`ai_knowledge_use`).
@@ -35,10 +34,10 @@ The model gets the API-keys door's tools (`portal.door`, as the person); with `a
 `ai_acts` holds a row a change: `POST /cards/run` and `/cards/undo` take its id, run the server's copy once as the person (`via: 'ai'`) or hold it in Approvals. What it has no queries left for, the browser sends after it (`turn.ts`), judged anew. Undo refuses a record changed since.
 `verbs.ts` holds its own verbs: code picks the place (`places.ts`); after outside words it only links. A missing right becomes a ready request (`needs.ts`); `who-may.ts`: who opens a page. `more_tools`, `use_tool`: any other section.
 `pieces.ts` and `piece-*.ts`: only `ask_person` and `remember` are the model's tools; code picks the rest: a list to tick, a plan, side by side, Download. None changes anything itself.
-The browser keeps the chat and its reads sealed (`/ui/keep.js`, `GET /api/iam/me/keep`) until sign-out or 12 hours.
-`open-form.ts`: the form open on the page goes with each question (`/ui/ai-form.js`; no secret, no field that saves as it changes), and `fill_form` writes into it. A button is never pressed: `point.ts` says so and marks it (`/ui/ai-point.js`). `mail-design.ts`: an email's design as Mail's blocks, put on the draft by `/ui/ai-mail.js`; elsewhere Compose opens first. For many it is a campaign draft (`campaign.ts`), never started. `doc-lines.ts`: a quote's or invoice's lines as one field; the editor (`/ui/doc-editor.js`, `oltremFields`) finds the customer and the list's price. `price-fill.ts`, for AI's own draft: a price nobody gave is the list's (`GET /api/crm/price-list`), else 0 and said. `here.ts` reads an email or a form's entry on the page whole.
+The browser keeps the chat sealed (`/ui/keep.js`) until sign-out or 12 hours.
+`open-form.ts`: the form open on the page goes with each question (`/ui/ai-form.js`; no secret, no field that saves as it changes), and `fill_form` writes into it. `point.ts` marks a button and never presses it (`/ui/ai-point.js`). `mail-design.ts`: an email's design as Mail's blocks, put on the draft by `/ui/ai-mail.js`; for many a campaign draft (`campaign.ts`), never started. `doc-lines.ts`: a quote's or invoice's lines as one field; the editor finds the customer and the list's price. `price-fill.ts`, for AI's own draft: a price nobody gave is the list's (`GET /api/crm/price-list`), else 0 and said. `here.ts` reads an email or a form's entry on the page whole.
 `views.ts` and `reports.ts` make blocks (figure, ranking, list, record) of each read; the model picks up to three by a marker (`view-book.ts`).
-`trace.ts`: one trace a question in the bucket, no content.
+`trace.ts`: a trace a question, no content.
 
 ## The model list
 

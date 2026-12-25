@@ -91,6 +91,17 @@ words are kept plain, 80 characters. It is an extra that starts off; off, no pag
 Given `migrations` (the files of `migrations/kit.json`), `health.migrations` (storage, 1h) fails
 naming the first missing from `oltrem_migrations`. It never stops the portal.
 
+## The databases look after themselves
+
+Given `budgets`, `health.database` (storage, 1d; `src/care.ts`) fails naming the tables whose
+records point at one that is gone, in each database. It also reads yesterday's 25 heaviest
+statements from Cloudflare and, at most once a day, makes the index a plan shows is missing, named
+`auto_…`: tables up to `TABLE_ROWS` (20,000) rows, `MOST_INDEXES` (10) a database, only while
+under half of the day's writes are spent. One SQLite does not use goes at once; one that saves
+under 30% of the rows, or that
+another heavy read goes through, goes after a full day. What was tried is in KV `health:care` for 30 days. A
+migration that drops a column drops the `auto_` index on it first, or it fails.
+
 ## Web addresses to watch
 
 Given `watched` (`addresses(env)`, and `fetch` for tests), the check `health.addresses` (lane

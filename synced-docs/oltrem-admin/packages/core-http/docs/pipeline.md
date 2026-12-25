@@ -52,7 +52,7 @@ A hook that throws goes to `report`; the answer stays as it was.
 With `idempotency`, a key's POST, PUT, PATCH or DELETE with `Idempotency-Key` (1 to 255 printable
 characters) runs once (`src/idempotency.ts`), the answer kept (up to `IDEMPOTENCY_KEPT_BYTES`). For `IDEMPOTENCY_KEEP_MS` (ten minutes from the AI door) a repeat gets it with
 `Idempotent-Replayed: true`; another body is 422; a repeat while the first runs, or of an answer too
-big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store fails no call. A person's change with `x-oltrem-held` (`src/held.ts`) runs once per id for a week: a repeat goes where the first led. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
+big to keep, is 409 `KIT-E-0409`. A throw or 5xx frees the key; a failing store fails no call. A route that answers a one-time secret (a key, a signing secret, an invitation token) sets `secretOnce` on its definition (`@oltrem/core-module`): its body is never kept, so no secret sits in `iam_idempotency`; the first caller still gets the secret, and a repeat is barred from running twice and answered "already done" (`{ ok, replayed }`) with no secret. A person's change with `x-oltrem-held` (`src/held.ts`) runs once per id for a week: a repeat goes where the first led. With `limiter`, a key's answer carries `RateLimit-Policy: "key";q=<60 / weight>;w=60`, a 429
 also `RateLimit`; refusals are one `iam.key-refused` row a minute per address and code (a proven key's per country), at most `REFUSED_ROWS_A_MINUTE` (20) in all (rest in `notLoggedBefore`). A 200 JSON GET up to
 1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, a bodiless 304.
 

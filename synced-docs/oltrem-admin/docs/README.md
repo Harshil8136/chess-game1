@@ -52,7 +52,7 @@ redacted: all of it is written as if public (R-04).
 [Email and Mail](phone-tests-email.md), [Users and access](phone-tests-users.md),
 [Connected data](phone-tests-data.md), [Apps](phone-tests-apps.md),
 [Home and the frame](phone-tests-frame.md), [Files](phone-tests-files.md),
-[Reports](phone-tests-reports.md), [Backups and Status](phone-tests-system.md),
+[Backups and Status](phone-tests-system.md),
 [the CRM](phone-tests-crm.md), and
 [the flows fixed on 15 November](phone-tests-flows.md).
 
@@ -74,7 +74,7 @@ sign-in). The logo CDN has its own repository, oltrem-cdn.
 [clients](../modules/clients/README.md) (the Vendor's portal alone); Work
 [records](../modules/records/README.md), [forms](../modules/forms/README.md),
 [files](../modules/files/README.md), [tasks](../modules/tasks/README.md),
-[approvals](../modules/approvals/README.md), [announcements](../modules/announcements/README.md), [wiki](../modules/wiki/README.md), [stock](../modules/stock/README.md), [staffdocs](../modules/staffdocs/README.md), [goals](../modules/goals/README.md), [survey](../modules/survey/README.md), [fieldjobs](../modules/fieldjobs/README.md), [moneyahead](../modules/moneyahead/README.md), [checklists](../modules/checklists/README.md), [jobcosts](../modules/jobcosts/README.md), [plans](../modules/plans/README.md),
+[approvals](../modules/approvals/README.md), [announcements](../modules/announcements/README.md), [wiki](../modules/wiki/README.md), [stock](../modules/stock/README.md), [staffdocs](../modules/staffdocs/README.md), [goals](../modules/goals/README.md), [survey](../modules/survey/README.md), [consent](../modules/consent/README.md), [fieldjobs](../modules/fieldjobs/README.md), [moneyahead](../modules/moneyahead/README.md), [checklists](../modules/checklists/README.md), [jobcosts](../modules/jobcosts/README.md), [plans](../modules/plans/README.md),
 [bookings](../modules/bookings/README.md), [timeoff](../modules/timeoff/README.md),
 [expenses](../modules/expenses/README.md), [assets](../modules/assets/README.md),
 [timeclock](../modules/timeclock/README.md), [shifts](../modules/shifts/README.md),

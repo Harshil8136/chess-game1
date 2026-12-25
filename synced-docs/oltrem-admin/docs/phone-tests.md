@@ -51,7 +51,7 @@ Owed in [their own list](phone-tests-crm.md).
 
 ### Reports
 
-Owed in [their own list](phone-tests-reports.md), P5200-P5204.
+Owed in [their own list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-reports.md).
 
 ### The Apps page
 
@@ -77,16 +77,8 @@ From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-
 
 | # | Open | You should see |
 |---|---|---|
-| P4803 | Sales, Bin: tick two, Put back, Undo; then one person alone | Both return, then go again; the note offers the company |
-| P4860 | Projects, "…", Timeline: press an amber week, Give it to, Undo | The step is theirs, then back |
-| P4793 | Ring or text from a number nobody in Contacts has; then Sales, Today, See who | It waits under New callers; Add with a name makes the contact with what was said; Not a client takes it off, with Undo |
-| P4803 | Same page: a database, star a table, a row; Terminal, `df -h` | Starred first; in colour |
-| P4805 | Your own portal: Users and access, Platform; press a person, then a server's arrow, one right, Undo | Each press saves at once and is said; Undo puts it back |
-| P4806 | Same page: Give access, a person, two boxes, One week | Both stand on their line, under Ends soon too |
-| P4850 | Your own portal, Settings, Client portals, **Usage and cost**; press a client | Cost and use this month; press a measure and its month is drawn; Add what you pay keeps an amount |
-| P4853 | The same client: Send usage notice; write a line of your own, Send | The letter as it will arrive, redrawn as you type; after it, “notice sent” with the day and name |
-| P4870 | A client, When it passes an amount: Stop AI and bulk email | Kept at once; within 6 hours in its portal. Past the amount: Held at the plan, and Let it go on |
-| P5230 | System status, Usage | Database wait under Requests; Cloudflare Access seats in use |
+| P5240 | Settings, Appearance, **AI** | It opens as its own page, AI in sight at the end of the row; the other tabs still open from there |
+The rest is owed in [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests.md).
 
 ## Passed
 

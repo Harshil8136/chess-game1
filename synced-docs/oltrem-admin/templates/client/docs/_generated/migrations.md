@@ -202,6 +202,8 @@ Each kit file's integrity hash is in `kit.json`.
 | `0348_server_chosen.sql` | `@oltrem/server` |
 | `0349_bindings_tenant_index.sql` | `@oltrem/core-config` |
 | `0350_announcements_removed_list.sql` | `@oltrem/announcements` |
+| `0351_consent.sql` | `@oltrem/consent` |
+| `0352_consent_checked.sql` | `@oltrem/consent` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

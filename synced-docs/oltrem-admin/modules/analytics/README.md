@@ -111,22 +111,20 @@ draws. Without Integrations (`connect` off): no row.
 
 | Address | Tabs, and the pages in them |
 |---|---|
-| `/analytics/posthog` | Overview: Traffic, Dashboards. Behaviour: Funnels, Retention, Paths, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
+| `/analytics/posthog` | Overview: Traffic, What changed, Pages, Campaigns, Dashboards. Behaviour: Goals, Funnels, Retention, Paths, Buttons and links, Events, Visitors, Privacy choices. Recordings: Recordings, Heatmaps. Health: Errors, Broken links, Speed, Alerts. Improve: Surveys, Feature flags, A/B tests |
 | `/analytics/search-console` | Overview, Searches, Pages (web, images, videos, or but for Searches AI answers). On Google: Is my page there?, Sitemaps |
 | `/analytics/google` | Overview, Sources, Pages. Actions: Key actions, Funnel, Sales. Audience |
 | `/analytics/plausible`, `umami`, `matomo`, `fathom` | The same without what a service lacks; Umami adds Retention, Fathom has Events |
 | `/analytics/cloudflare` | Overview, Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
-| every service, `/settings` (the gear) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions; a sign-in that left something out lands here |
+| every service, `/settings` (the gear) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions and this month's use of its allowance; a sign-in that left something out lands here |
 
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
   two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the
   side panel; on Paths the first page, `end=` the last), `only=` keeps to some visits (a row of
   Traffic, `step:2`, `issue:`), `narrow=` a device, a month, images; `live=1` is right now
   (every 30 seconds, Google Analytics 60; nothing new answers 204).
-- In `src/`: `kept-pages.tsx` (Improve), `health-pages.tsx`, `boards.tsx` (Dashboards),
-  `behaviour.tsx`, `taps.tsx` (Heatmaps), `search-body.tsx` (Search Console),
-  `cloudflare-body.tsx`, `google-body.tsx`, `service-settings.tsx`. A flag goes off at
-  once, with an Undo; on asks first. A test is won only when PostHog calls the result significant.
+- The drawings are in `src/*-body.tsx` and the files they load. A flag goes off at once, with an
+  Undo; on asks first. A test is won only when PostHog calls the result significant.
 - `/analytics?tab=website&app=<connection>` stays the address by connection: it goes to that
   service's page. An unknown page goes to the service's first; an unknown service is 404.
 - **A change** (a form of the page: resolve an error, switch or share a flag, start or stop
@@ -134,8 +132,8 @@ draws. Without Integrations (`connect` off): no row.
   no button. The audit row says the page, the act, the item and the value.
 - A page the service has not allowed says which permission it needs, with the way to Settings for
   who may; any other failure is said with its fix, a kept copy with its age.
-- Visitors are never named and no address or email is shown. A visit plays in the page
-  (`/ui/replay.js`). The look is `/ui/ana.css`, loaded by these pages alone.
+- Visitors are never named and no address or email is shown. A visit plays in the page, and a
+  heatmap's page is drawn from one on a press (`/ui/replay.js`). The look is `/ui/an*.css`.
 
 ## The routes
 

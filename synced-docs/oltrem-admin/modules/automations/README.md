@@ -140,7 +140,7 @@ step, with no retry. In the builder: `POST /ai/describe` (drafted as `/plan` is,
 
 Ask AI's card and connected AI apps build one in three calls; the first two save nothing.
 
-- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`). No start fits: the log's own (`recorded.ts`), then it asks.
+- `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`: what follows `approvals.ask` waits for the yes). A rule on a state the record never has is asked again, then left open (`left-out.ts`). No start fits: the log's own (`recorded.ts`), then it asks.
 - `POST /plan/check` looks at any flow, no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.
 - `POST /built` checks again and refuses while anything is missing. `on: 'ask'` files `automations.publish` in Approvals (`asked.ts`): a yes publishes the draft that was read, as who says it; one changed since is refused.
 

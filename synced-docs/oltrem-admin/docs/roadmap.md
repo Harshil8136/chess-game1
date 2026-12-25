@@ -37,7 +37,7 @@ An edition is a list of modules mounted in the client's Worker; nothing else cha
 | **Admin** | `data` (connected databases), `server` (Linux servers), API keys (`iam`) |
 | **Messages** | `providers`, and from Oltrem Mail (packed in `vendor/mail/`) `email`, `campaigns`, `mail` |
 | **Developer** | `developer` (webhooks, the API reference) |
-| **Website** (later) | The public site shell, content, SEO, visitor analytics |
+| **Website** | `consent` (visitors' privacy choices); later the public site shell, content, SEO |
 
 ## State
 
