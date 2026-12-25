@@ -2,7 +2,7 @@
 title: "Deploying cf-vps"
 status: active
 audience: [operator, ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-25
 verified_against: [code]
 owner: harshil
 related_code: [package.json, scripts/deploy-agent.mjs, host/push.sh, host/60-agent/apply.sh, host/66-jobs/apply.sh, wrangler.json, scripts/setup]
@@ -39,7 +39,7 @@ tags: [operations, deploy, rollback, workers-builds]
 
 A new server job (`host/66-jobs`) follows the same order, with its steps in this sequence:
 `install` (files only, nothing runs yet), `image` (builds what the manifest names
-`localhost/…`), then each of its secrets with `scripts/setup/job-secret.mjs`, then `enable`
+`localhost/…`), then each of its secrets ([below](#secrets-and-keys)), then `enable`
 (switches the timers on). `test` runs each job once and proves the console's controls on the
 `selftest` job. Doing `enable` before the image and the secrets exist makes the first run fail
 for a reason the Jobs page then shows ([JOBS](../features/JOBS.md)). Applying the module again
@@ -47,15 +47,12 @@ never undoes the console: a paused or blocked job keeps its timer off, and limit
 set from the console stay.
 
 **The exception: the Worker first.** When the agent starts to require something that only a
-newer Worker sends, the Worker goes first and the agent after it. Since 2026-10-15 the agent
-requires the sign-in time (`s`) in the signed actor for every change that needs a fresh
-sign-in ([PERMISSIONS](../security/PERMISSIONS.md#fresh-sign-in)). A Worker older than that
-does not send it, so behind one the new agent refuses the admin terminal, a reboot, installing
-updates, stopping a service, deleting files or logs, retention changes and restore tests, and
-says the console is older than the agent. Push first, wait for the Workers Builds check on the
-commit to pass, then run `npm run agent:deploy`. Rolling the Worker back past such a change
-means rolling the agent back too (`60-agent apply.sh rollback`, under
-[The agent](#the-agent)). An agent older than the Worker simply ignores the field.
+newer Worker sends, the Worker goes first and the agent after it. Example: the agent requires the
+sign-in time in the signed actor for every change that needs a
+[fresh sign-in](../security/PERMISSIONS.md#fresh-sign-in), so behind an older Worker it refuses them all and says the
+console is older than the agent. Push first, wait for the Workers Builds check on the commit to
+pass, then run `npm run agent:deploy`. Rolling the Worker back past such a change means rolling
+the agent back too ([The agent](#the-agent)). An agent older than the Worker ignores the field.
 
 The route table in `contract/capabilities.ts` is shared. The Worker refuses a route that is not
 in its copy, and the agent answers 404 for one that is not in its own, so a Worker newer than
@@ -75,33 +72,25 @@ compares the table's fingerprint (`ROUTE_TABLE_ID`) with the Worker's and says w
   `test:build` (the built output, including that no dev-only code remains), and `audit`
   (`scripts/audit-gate.mjs`: `npm audit --audit-level=high`, less the advisories listed in
   `.audit-exceptions.json`). Run it locally before every push.
-- A new advisory turns `audit` red with no code change (it did on 2026-10-06), and then every
-  push is refused until it is fixed. When the direct packages do not carry the fixed version
-  yet, pin it under `overrides` in `package.json` and remove the pin once they do. Never lower
-  the audit level, and never take `npm audit fix --force` when it offers a downgrade. Current
-  pins: `sharp` 0.35.5, which miniflare (under wrangler and the Vite plugin) still holds at
-  0.35.4 (GHSA-wq5f-xc86-pv6w); `ws` 8.23.1 (since 2026-12-04), which the Vite plugin and
-  miniflare hold at 8.21.0 (GHSA-37g9-w4hg-h9qr).
+- A new advisory can turn `audit` red with no code change, and then every push is refused until it is
+  fixed. When the direct packages do not carry the fixed version yet, pin it under `overrides` in
+  `package.json` and remove the pin once they do. Never lower the audit level, and never take
+  `npm audit fix --force` when it offers a downgrade.
 - When no fixed version exists at all, the owner may allow a dated exception: an entry in
   `.audit-exceptions.json` naming the one advisory by its GHSA id, with evidence someone can
   re-check and an expiry date. An expired entry turns `audit` red again, and a different
-  advisory is never excused (`test/audit-gate.test.ts`). No exception is open: the
-  picomatch entry (GHSA-fc5q-39xc-vjpf, the owner's choice of 2026-11-18) was removed on
-  2026-12-04, once `npm audit` stopped reporting it for the installed picomatch.
+  advisory is never excused (`test/audit-gate.test.ts`). None is open.
 - Bindings: the shared D1 database (`DB`), the VPC service binding to the server, the assets binding.
   The required secret `VPS_SIGNING_KEY` must exist or `wrangler deploy` is refused. The
   optional secret `CONSOLE_SIGNING_KEY` is not required, so a deploy never waits for it.
 - The build token needs permission to edit Worker scripts, read D1 and bind to the
   connectivity directory. Build secrets are visible to install scripts, so keep none there.
-- npm is pinned and install scripts are off (2026-11-19,
-  [record](../records/2026-11-19-npm-12-and-workers-issues.md)). `"packageManager":
-  "npm@12.2.2"` in `package.json` makes Workers Builds install npm 12 before `npm ci` (its
-  default npm 10 runs every dependency's install script). npm 12 runs one only when
-  `allowScripts` in `package.json` allows it; `esbuild` and `workerd` are denied, since their
-  binaries come from platform packages and verify passes without the scripts. A new dependency
-  with a script is skipped with a warning until `npm install-scripts approve <name>`.
-  `.npmrc` sets `min-release-age=7` for `npm install` and `npm update`; `npm ci` installs the
-  lockfile as it is. npm 12 needs Node 22.22.2 or later; `.nvmrc` asks for 24.
+- npm is pinned (`packageManager` in `package.json`), so Workers Builds installs npm 12 before
+  `npm ci`. npm 12 runs a dependency's install script only when `allowScripts` allows it; `esbuild`
+  and `workerd` are denied, since verify passes without theirs. A new dependency with a script is
+  skipped with a warning until `npm install-scripts approve <name>`. `.npmrc` sets
+  `min-release-age=7` for `npm install` and `npm update`; `npm ci` installs the lockfile as it is.
+  npm 12 needs Node 22.22.2 or later; `.nvmrc` asks for 24.
 - Workers Issues is on (`observability.issues` in `wrangler.json`): Cloudflare groups the
   Worker's uncaught exceptions, failed invocations, 5xx answers and `console.error` lines on
   its **Issues** tab, free during the beta. A deploy without the line switches it off.
@@ -111,7 +100,8 @@ compares the table's fingerprint (`ROUTE_TABLE_ID`) with the Worker's and says w
 
 `npm run agent:deploy [-- <ssh-host>]` (`scripts/deploy-agent.mjs`):
 
-1. Builds the agent with `tsc` from the `typescript` 5.x package (the type check, `npm run typecheck`, runs TypeScript 7, installed as `typescript7`; `typescript` stays 5.x because TypeScript 7 has no programmatic API for the tools that import it) and writes `VERSION` (`<git sha>[-dirty]-<timestamp>`).
+1. Builds the agent with `tsc` from the `typescript` 5.x package (the type check runs TypeScript 7,
+   installed as `typescript7`, which has no programmatic API for the tools that import it) and writes `VERSION` (`<git sha>[-dirty]-<timestamp>`).
 2. Packs a tarball and copies it with `host/lib`, `00-baseline`, `30-node` and `60-agent` to a
    temporary folder on the server over SSH.
 3. Runs `60-agent apply.sh install <tarball> <version>` as root. It unpacks the release
@@ -201,7 +191,7 @@ the restart.
 | Console signing key (optional) | The Worker secret `CONSOLE_SIGNING_KEY`, the same value as cf-admin's | The owner, in the Cloudflare dashboard (Settings → Variables and Secrets → Add → Secret), on cf-admin first. It lets the Worker check that cf-admin signed the identity headers ([OVERVIEW](../architecture/OVERVIEW.md#trust-boundaries)) |
 | Tunnel connector token | The server only | `scripts/setup/tunnel-token.mjs` |
 | R2 upload key pair | The server only, as systemd credentials | `scripts/setup/r2-audit-creds.mjs` |
-| A job's own secrets | The server only, as the systemd credential `job-<job>.<ENV_NAME>` | `scripts/setup/job-secret.mjs <job> <NAME>` (typed at a prompt, never echoed) |
+| A job's secrets | The server only, as systemd credentials: `jobs-shared.<NAME>` for every job that lists the name, or `job-<job>.<NAME>` for one job | The Jobs page's Set key, or `scripts/setup/job-secret.mjs <job> <NAME>` for one job (typed at a prompt, never echoed) |
 | The restore test's lab key | The server only, as the systemd credential `job-restore_test.LAB_KEY`; its public half in `/etc/vps/jobs/` | `scripts/setup/lab-key.mjs`, which makes the pair on the server so no person sees the private half ([RESTORE-TESTS](../features/RESTORE-TESTS.md#the-lab-key)) |
 
 These scripts print no secret. Rotation steps are in the private runbook `key-rotation.md`.

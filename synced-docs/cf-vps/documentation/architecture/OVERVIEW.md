@@ -28,7 +28,7 @@ tags: [architecture, worker, agent, tunnel, trust]
 | Host agent | The server, Node, runs as an unprivileged user | Reads host state, enforces capabilities again, starts controlled actions |
 | Host modules | `host/NN-name/` | Everything installed on the server, as code, applied over SSH |
 | Audit plane | The server | auditd, Laurel, tlog, sudo I/O and process accounting into Vector, then local storage, R2 and Sentry |
-| App platform | The server | Rootful Podman apps behind one nginx ingress, PostgreSQL on a socket |
+| App platform | The server | Rootful Podman apps, each private to the server. No app ships in this repository today, and since 2026-12-25 it installs no nginx or PostgreSQL (the server has both until its rebuild) |
 | Job runner | The server, root, started by systemd | Runs a job's container to completion, but only once the server is not busy; one queue for every job ([JOBS](../features/JOBS.md)) |
 
 ## Request path
@@ -83,12 +83,12 @@ open; an unknown route is 404; the agent answers only loopback `Host` names.
 | Host config in `/etc/vps` | Retention table, service allow-list, Worker public keys, job manifests and the busy-gate settings | Written by host modules; a job's limits changed from the console sit beside its manifest as an override, which the modules never touch |
 | Audit disk | `/srv/audit`: the forensic record | A fixed-size image, so a full audit disk cannot fill the system disk |
 | System journal | Service logs and terminal recordings | Age-limited by retention |
-| R2 audit bucket | Off-server copy of security classes; encrypted database dumps under `backups/postgres/` | Security classes locked for 90 days, see [AUDIT-PIPELINE](../security/AUDIT-PIPELINE.md); dumps locked 30 days, expired at 35 |
+| R2 audit bucket | Off-server copy of security classes; until they expire, the last encrypted database dumps under `backups/postgres/` | Security classes locked for 90 days, see [AUDIT-PIPELINE](../security/AUDIT-PIPELINE.md); dumps locked 30 days, expired at 35 |
 | Sentry | Alerts for real problems only | Not a record |
 | Agent releases | `/opt/vps/agent/releases/<version>`, `current` link | Rollback switches the link |
 | Agent state | `/var/lib/vps/metrics`: one sample a minute, one file per day; and `limits.json`, each person's admin terminal opens and reboot requests in the last hour | The unit's `StateDirectory`; the samples kept 30 days, at most 12 MiB; survives deploys and reboots. See [Metrics history](../features/CONSOLE.md#metrics-history) and [Hourly limits](../security/PERMISSIONS.md#hourly-limits) |
 | Job runs | `/var/lib/vps/jobs`: the queue, each run's record, output and report, a day's index of finished runs, and a person's pause | Written by root, readable by the agent (2750 `root:vps-agent`); kept 30 days |
-| App data | `/srv/apps`, `/srv/share`, PostgreSQL dumps kept 7 days, each also sent off the server encrypted (R2 `backups/postgres/`) | Apps run with a read-only root and no capabilities. The server holds only the public half of the backup key |
+| App data | `/srv/apps`, `/srv/share` | Apps run with a read-only root and no capabilities. The server holds only the public half of the backup key |
 
 ## Agent hardening
 

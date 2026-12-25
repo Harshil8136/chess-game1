@@ -91,7 +91,7 @@ only if it passes this rule:
 | `terminal_admin` | A certificate was issued for the sudo-capable terminal account, keyed by that opening, so a second one within 10 minutes alerts too (needs `25-logship` as it is in the repository now) | warning |
 | `integrity` | AIDE or debsums found files changed outside a package or deploy | warning |
 | `probe_down` | A public site is down twice in a row | error |
-| `offbox_failed` | A nightly database dump could not be encrypted and sent to R2 (`57-postgres`), keyed by database; it is sent again on the next night's run while the dump is on disk | error |
+| `offbox_failed` | A nightly database dump could not be encrypted and sent to R2; nothing in this repository makes one any more, so it can fire only until the server is rebuilt | error |
 | `job_failed` | A server job's run failed (after its retries), keyed by job | error |
 | `job_missed` | A server job waited longer than its own limit and did not run, keyed by job | warning |
 | `job_quiet` | A scheduled server job has not succeeded for longer than its `quiet_after`, or its schedule is off though nobody paused or blocked it (the agent's 5-minute check, one line when it turns quiet), keyed by job | warning |
