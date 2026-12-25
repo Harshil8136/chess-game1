@@ -2,7 +2,7 @@
 title: "Documentation Conventions"
 status: active
 audience: [ai, technical]
-last_verified: 2026-10-17
+last_verified: 2026-12-25
 verified_against: [code]
 owner: harshil
 related_code: [scripts/docs-mirror.mjs, .github/workflows/sync-docs.yml, test/docs-mirror.test.ts]
@@ -41,7 +41,7 @@ and never edited to match today; their status is `historical`.
 | `operations/` | Deploy and host modules (public); owner setup (private) | living | partly |
 | `reference/` | Lookup tables: the agent route table (public); the server's layout and the console's design system (private) | living | partly |
 | `runbooks/` | What to do when something breaks | living | no |
-| `program/` | Current status and what to resume (`HANDOFF.md`) | living | no |
+| `program/` | What is true now and what to resume (`HANDOFF.md`): one screen, no log | living | no |
 | `specs/` | Dated design specs; `active` while it is the plan of record | spec | no |
 | `records/` | Dated, frozen records, with executed plans in `records/plans/`, incident reports in `records/incidents/`, and a change record for every big change (`main.md` §4, from 2026-10-04) | record | no |
 | `_templates/` | The doc template and the change-record template | meta | no |
@@ -76,6 +76,8 @@ That date says when they last changed, not that they were re-checked.
 ## 5. Writing rules
 
 - Plain English first: a TL;DR for non-technical readers, then precise detail.
+- Short enough to read whole: aim for at most 16 KB. Say what is true now; when and why it changed
+  goes in a record. Cut a sentence before adding one.
 - One fact, one home. Link to the doc that owns a fact instead of restating it.
 - Names of secrets only, never values. Capability, action and route ids are code names and are fine.
 - Links are repo-relative and case-exact. Add `related_docs` for machine readers.
@@ -118,7 +120,8 @@ until the two match).
 1. Copy `_templates/doc-template.md` and fill the header; a big change's dated record starts
    from `_templates/change-record.md` instead.
 2. Put it in the right folder (section 2) with a conforming name (section 3).
-3. Add one line to [`README.md`](README.md). A test fails if a living doc is not linked there.
+3. Add one line to [`README.md`](README.md), or for a record to `records/README.md` (private). A test
+   fails if a living doc is not linked there.
 4. Use `git mv` when relocating, and fix every old path.
 
 ## 8. What the tests enforce

@@ -115,13 +115,13 @@ runbooks, specs, records and `HOST-LAYOUT.md`) open only in the private reposito
 | How a part deploys | [`operations/DEPLOY.md`](./documentation/operations/DEPLOY.md) |
 | A console screen | [`features/CONSOLE.md`](./documentation/features/CONSOLE.md) |
 | What to do when something breaks | its runbook in `documentation/runbooks/` |
-| The current state, or something left undone | [`program/HANDOFF.md`](./documentation/program/HANDOFF.md) |
+| The current state, or something left undone | [`program/HANDOFF.md`](./documentation/program/HANDOFF.md), one screen: delete a line once it is done, and tell what happened in a record |
 | A design decision | a dated spec in `documentation/specs/`, or a ruling in `documentation/records/` |
 | A plan you executed | `documentation/records/plans/`, dated, `status: historical` |
 | An incident | a report in `documentation/records/incidents/` |
 | A big change: a new system, tool or service, a rework across screens or parts, a change in how something runs or deploys | a dated change record in `documentation/records/`, started from [`change-record.md`](./documentation/_templates/change-record.md): what changed and why in plain words, the impact on each service, how it worked before and how it works now as mermaid flowcharts with an explanation, and how it was verified. It must read well on GitHub |
 | A published doc, or the published list | `PUBLISHED_DOCS` and the workflow's `on.push.paths`, in a reviewed commit |
-| A new document | the [documentation index](./documentation/README.md): a test fails until a living doc is linked there |
+| A new document | the [documentation index](./documentation/README.md): a test fails until a living doc is linked there; a record goes in [its own index](./documentation/records/README.md) |
 
 For every document you touch:
 

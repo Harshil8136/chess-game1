@@ -356,7 +356,7 @@ run. Stop on the Jobs page (`jobs.run`) does the same.
 ## Testing PostgreSQL by hand
 
 **First run for real on 2026-10-08** (two tests: Full, Vault, the copy of 2026-10-07, all five
-stores; their ids are in `documentation/program/HANDOFF.md`, private). Proven:
+stores; their ids are in `documentation/records/2026-12-25-handoff-log.md`, private). Proven:
 the cluster in `lab-pg.mjs`, the bootstrap and the `lab.*` functions, loading a real Supabase
 dump (C), every count (D), the health checks (E), the settings comparison (H) and the works
 checks (I); and the live sample's PostgreSQL row text agrees with the lab's (137 of 144 rows the
@@ -389,7 +389,7 @@ Run these again whenever the image, the PostgreSQL version or either fingerprint
    A few `differs` on a copy with an export boundary is a real finding, or a boundary bug: read
    which store before trusting either. **H** is never a gate: expect differences from what the
    lab's bootstrap adds or lacks, and check that the names make sense.
-4. **Record the result**, with the test id, in `documentation/program/HANDOFF.md` (private).
+4. **Record the result**, with the test id, in a dated record under `documentation/records/` (private).
 
 ## Updating the lab
 
