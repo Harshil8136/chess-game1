@@ -161,8 +161,8 @@ sudo bash /tmp/vps-host/<module>/apply.sh <step>        # on the server, one ste
 Every step is idempotent and reads `host/lib/install.sh`, which does not rewrite an unchanged
 file, so a re-run raises no audit alert. Run one step, read the output, then the next. Destructive
 steps run alone. A first-time build follows the numbering of [HOST-MODULES](HOST-MODULES.md):
-baseline, firewall, audit, log shipping, Node, tunnel, Podman, nginx, PostgreSQL, agent,
-actions, jobs, integrity, probes, terminal. The firewall step skips rules for a user that does not
+baseline, firewall, audit, log shipping, Node, tunnel, Podman, agent, actions, jobs, integrity,
+probes, terminal. The firewall step skips rules for a user that does not
 exist yet (the tunnel and agent users) and says so; apply it again after those modules. The
 terminal goes last because its `sshd` step moves sshd to loopback: by then SSH must already
 reach the server through the tunnel.
