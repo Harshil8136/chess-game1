@@ -29,13 +29,14 @@ once in 20 hours a notice, five people a go through the outbox.
 
 | Path | Shows |
 |---|---|
-| `/announcements`, `/past`, `/removed` | A card a notice, unread first; posters see the readers' faces and **Remind** |
+| `/announcements` | Everybody's Home beside the open one (`?open=`): who read it, who has not, **Remind** |
+| `/past`, `/removed` | A card a notice, with the readers' faces |
 | `/announcements/write` | Four starts, and Home as people will see it; also the first day's page, and `?change=` |
 | `/announcements/:id` | It whole, and who read it and when |
 
 | Route | What it does |
 |---|---|
-| `GET /posts` (`view`), `GET /posts/:id` | The list with each notice's `seen`; one, with `readers` and `missing` |
+| `GET /posts` (`view`, `open`), `GET /posts/:id` | The list with each notice's `seen`; one, with `readers` and `missing` |
 | `POST /posts`, `PATCH /posts/:id` | Posts, changes |
 | `POST /posts/:id/read`, `/remind`, `/restore`, `DELETE /posts/:id` | Reads or confirms once; reminds; puts back; removes |
 | `GET /places` | Where the person may post, and how many read there |

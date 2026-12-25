@@ -13,6 +13,9 @@ Connect a server makes a one-hour, one-use `curl` line for `/hooks/server/instal
 (a system service, with root unless `--limited`) or without (a user service, or a crontab loop, no tasks).
 Codes and tokens: SHA-256 only. 20 minutes of silence is Offline; time online is the audit log's (`readOnline`). Agent and portal both refuse to touch the units of the ways in, the network, firewalls, tunnels, systemd and the agent (`DENIED` in `src/agent.ts`), by any name.
 
+The Servers page (`src/fleet.tsx`): one line that says what matters, then a row a server with its CPU of the last 24 hours by the half hour, read for all servers in one query (`readDay`) from the rows
+kept every 15 minutes. Without contact the bars stop where it was lost and `/servers/:id/try` gives three steps in the side panel. The figures are read again each minute, only while the page is in front.
+
 Terms: a server connects once a person with `server.admin` accepted the Server Access Terms and the installer got its yes. A new version (`src/terms-text.ts`) is asked for again; `server_terms` keeps who accepted
 which, where and its hash. `/hooks/server/terms` shows them.
 

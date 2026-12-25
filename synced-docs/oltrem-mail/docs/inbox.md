@@ -112,18 +112,20 @@ rule the key may not make shows its dashboard step and is retried every few minu
 hour, hourly after. Who reads and who sends from each mailbox are capabilities. No IMAP: the portal
 is the mail app.
 
+The Mailboxes page draws the way a message takes (`src/mailbox-way.tsx`). Its "Send a test" sends
+nothing: `wayOf` works out as arrival does where the address lands.
+
 **People's mailboxes.** While the setting "A mailbox for each person" is on (off by default), the
 `mail.people` job makes each active person of the portal a mailbox on the route domain, with its
-rule and a test message that proves mail arrives (the message carries a header the inbox reads and
-does not keep; sent ten minutes after the rule is made, and a bounce never puts the address on the
-do-not-mail list). People keep their address when their name changes. When a
+rule and a test message that proves mail arrives (sent ten minutes after the rule; a
+bounce never puts the address on the do-not-mail list). People keep their address when their name changes. When a
 person is deactivated or removed, nothing is deleted: the mailbox goes on receiving and its mail is
 kept in the leavers' mailbox; arrival checks the list before any forward to them. A person's mailbox is private: only its owner reads, answers or
 copies it, without a grant and without managing it, until they leave; then those who manage
 mailboxes there read what it kept. Mail to no mailbox can be kept in a chosen one; a
 team mailbox may copy each message to a verified address. Daily the job makes the zone's missing
 rules again, and turns the catch-all on only while that mailbox is chosen.
-A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare verifies it first by an emailed link; until then mail stays here and a warning names them. They, or whoever manages it, may choose the inbox or both; the setting is for people added later.
+A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare verifies it first by an emailed link; until then mail stays here. They, or whoever manages it, may choose the inbox or both.
 
 ## 7. Working as a team
 

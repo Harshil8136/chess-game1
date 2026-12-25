@@ -18,13 +18,15 @@ Under `/api/vps`, bit plane 56, one capability, `vps.use`, with the Vendor's flo
 | `GET /state` | Whether the console is connected |
 | `GET`, `POST /app/…`, up to four names deep | A page, a file, a reading, a live connection or a change, passed on to the console and back |
 
-`/server-console` shows it in a frame, with Sign in again above it: the console asks for a sign-in of
-the last 10 minutes before a change that matters.
+`/server-console` is the console, edge to edge under the portal's bar and in the portal's own colours
+and font. It writes the page it is on into the address (`?at=jobs`), so a reload opens that page
+again. Before a change that matters it asks for a sign-in of the last 10 minutes and offers Sign in
+again itself.
 
 ## The door (`src/console.ts`)
 
-- **Who**: the Vendor, in the portal. An API key, an AI app and a person the permission was lent to are
-  refused, whatever else they hold.
+- **Who**: the Vendor, signed in at a browser. Every other way in (an API key, an AI app) and a person
+  the permission was lent to are refused, whatever else they hold.
 - **What goes on**: ten request headers by name, never a cookie; who asks (`x-vps-actor`), the request's
   id, and a signature over the method, the address, the actor and the id (HMAC-SHA-256 with
   `vps.console_key`, good for a minute). The console answers nothing unsigned.
