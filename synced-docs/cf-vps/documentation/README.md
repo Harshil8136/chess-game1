@@ -117,6 +117,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`specs/2026-11-29-crm-trial-design.md`](specs/2026-11-29-crm-trial-design.md) | Plan to run the client trial CRMs (Twenty, EspoCRM, Monica, Odoo) as fully separate app groups: isolation per folder, where they run, addresses, nightly updates with a backup and a database put-back, the `apps` backup kind; decided 2026-11-29, batch 1 built (`features/CRMS.md`) | active |
 | [`specs/2026-11-29-crm-reset-and-people.md`](specs/2026-11-29-crm-reset-and-people.md) | Plan for the trial CRMs' Reset button (`app.reset`) and a People tab in the console that adds people, passwords and roles without email, through a helper inside each CRM's group and the admin bridge; the CRMs' own Access list approved; phase 1 built, phases 2 and 3 for all four | active |
 | [`specs/2026-12-25-clean-rebuild-design.md`](specs/2026-12-25-clean-rebuild-design.md) | Plan for a clean rebuild of the server from this repository: what stays, what goes, and the order | active |
+| [`specs/2026-12-25-repo-makeover-design.md`](specs/2026-12-25-repo-makeover-design.md) | Brief for the repository makeover: the threads, what each owns and when it is done | active |
 
 ## Proposals (not built)
 
