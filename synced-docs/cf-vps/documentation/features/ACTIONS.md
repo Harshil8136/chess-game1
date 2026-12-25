@@ -198,9 +198,8 @@ and root script refuse every target. For a listed app, the build packs its sourc
 itself adds the package (up to 1 MiB in base64) after matching version and sum, and root checks
 sum, size (8 MiB, 500 text files, plain relative paths), version (newer only), manifest, no
 gained or lost address, installed group and not blocked, then builds, switches and puts the old
-manifest back if the health check fails (`agent/src/cli/release.ts`). cf-admin's `lab-update`
-job may also start it, without a sign-in
-([PERMISSIONS](../security/PERMISSIONS.md#how-a-decision-is-made)).
+manifest back if the health check fails (`agent/src/cli/release.ts`). No cf-admin
+job may start it ([PERMISSIONS](../security/PERMISSIONS.md#how-a-decision-is-made)).
 
 ## Resetting an app (`app.reset`, 2026-11-29)
 

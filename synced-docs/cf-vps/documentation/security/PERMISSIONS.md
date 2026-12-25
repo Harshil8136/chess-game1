@@ -87,13 +87,10 @@ person view answers `mayEdit: false`.
 | Job | May |
 |---|---|
 | `health-checks` | Read `diagnostics` (`host.view`) |
-| `bot-flags` | Read `apps` (`host.view`), and `apps/bridge/view` (`apps.bridge.view`) only for `record/urgent` of the live bot's recorder and the lab's phone |
-| `bot-weekly` | The same, only for those two members' `record/week` |
-| `lab-update` | Read `apps` and `actions/job` (`host.view`) and `releases`; start only `app.release` (`actions/run` holds `host.view` and `apps.manage`) |
 
-The bridged app also refuses a system actor every other path. For `lab-update`, the Worker and
-agent refuse other actions and ask no fresh sign-in (no person presses it); its ticket names
-`lab-update@system`, and root checks it like a person's.
+No job may start an action or read an app's bridge: the two lists are empty since 2026-12-25, when
+cf-admin's WhatsApp Chatbot section and its three jobs were removed
+([record](../records/2026-12-25-chatbot-permissions-removed.md)). The Worker and the agent still check them.
 
 ## Stored policy and per-person grants
 

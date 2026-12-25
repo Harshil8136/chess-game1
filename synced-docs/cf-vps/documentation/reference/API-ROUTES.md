@@ -139,7 +139,7 @@ loopback. The app verifies the Worker's signature itself.
   change body is `{ app, member?, level, path, body? }`, `level` being `operate` or `admin`.
 - `path` is lowercase segments of letters, digits, `-` and `_` joined by `/`, at most 128
   characters, with no dots or query. `member` may be omitted when only one has an admin port.
-- A system job reads only the exact app, member and path listed in `SYSTEM_JOB_BRIDGE`.
+- A system job reads only the exact app, member and path listed in `SYSTEM_JOB_BRIDGE`, which names none today.
 - A bad query or body is 400 `bad_request` (`bad_app`, `bad_path`, `bad_level`); a missing level
   capability is 403. The Worker and the agent both check.
 - The agent answers 404 `no_bridge`, 502 `bridge_unreachable`, 504 `bridge_timeout` (55 s),
@@ -177,7 +177,7 @@ Same prefix; these never reach the agent.
 | Route | Method | Capability | What it does |
 |---|---|---|---|
 | `me` | GET | none | Email, role, `caps` (what the console shows), `agentCaps` (what the agent accepts), preview, policy, catalog, signing and agent status, `routes` |
-| `releases` | GET | `apps.manage` | App packages built into this Worker (also a system job that may start `app.release`) ([ACTIONS](../features/ACTIONS.md)) |
+| `releases` | GET | `apps.manage` | App packages built into this Worker (also a system job that may start `app.release`: none today) ([ACTIONS](../features/ACTIONS.md)) |
 | `access` | GET | `access.view` | The whole policy |
 | `access` | POST | `access.manage` | Save it (compare-and-swap on the revision; up to 64 KiB) |
 | `access/person` | GET | `access.view`, or `access.delegate` for a lower-ranked person named in `x-vps-target` | One person's defaults, grant and effective capabilities |
@@ -202,4 +202,5 @@ refusals are `{ ok: false, error, need }`: 403 `forbidden` with `need` a capabil
 
 | Date | Who | What was checked | Result |
 |---|---|---|---|
+| 2026-12-25 | claude | The two system job mentions (`SYSTEM_JOB_BRIDGE`, `releases`) after cf-admin's WhatsApp jobs were removed, against `contract/capabilities.ts` | Both lists are empty; nothing else re-checked |
 | 2026-12-25 | claude | By script against `contract/capabilities.ts` and `timeoutFor`: every route, method, capability, wait, body limit and the fresh-policy list. By reading: system job lists, proxy checks, error codes. Not checked: each route's parameter limits and cache times, the live server | pass |
