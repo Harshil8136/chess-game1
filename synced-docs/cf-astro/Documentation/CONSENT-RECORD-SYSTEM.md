@@ -105,7 +105,11 @@ Two drain triggers:
 
 - **Opportunistic** — after any successful consent write, `waitUntil` drains up
   to 5 rows (3s budget). A healthy write proves Postgres is reachable, so it is
-  the cheapest moment to flush a backlog.
+  the cheapest moment to flush a backlog. It starts once this record is marked
+  delivered: run beside it, the drain took the same record for a stranded one
+  and sent it again (44% of the records of October to December 2026, read live
+  on 2026-12-25; no duplicate, the write is idempotent). Those rows say
+  `db_replayed` with no failed attempt.
 - **Scheduled** — `POST /api/consent/replay/` (bearer `HEALTH_CHECK_SECRET`),
   called by every heartbeat run, right after `?probe=heartbeat` (§4). Covers a
   site with no traffic. **Not running from GitHub today:** the workflow has no
