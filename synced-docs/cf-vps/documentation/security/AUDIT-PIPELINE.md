@@ -24,7 +24,7 @@ tags: [security, audit, forensics, vector, r2, sentry]
 | Kernel audit (auditd) read by Laurel as JSON | Every command run by a logged-in person (the login id survives sudo), commands run by services and containers, changes to watched config paths, kernel modules, clock changes, mounts, ptrace, and changes to the audit rules themselves | `20-audit` |
 | System journal | SSH logins and failures, sudo, a per-login session record, terminal recordings (tlog: what the screen showed, never the keys typed), terminal certificates, integrity scan results, site probes, console purge and retention lines, pipeline chatter | `20-audit`, `25-logship` |
 | Process accounting | The exit code or signal of every process | `20-audit` |
-| sudo I/O | The terminal output of sudo sessions. For `vps-admin`, the browser terminal's admin account, also what it typed (since 2026-10-16, once `80-terminal sudoers` is applied), with the input after a password, passphrase, secret or token prompt replaced by stars | `20-audit`, `80-terminal` |
+| sudo I/O | The terminal output of sudo sessions. For `vps-admin`, the browser terminal's admin account, also what it typed (from the `80-terminal sudoers` step on), with the input after a password, passphrase, secret or token prompt replaced by stars | `20-audit`, `80-terminal` |
 
 The audit rules are locked (`-e 2`) after P1, so a rule change needs a reboot; the steps are in
 the private runbook `documentation/runbooks/audit-rule-change.md`. The login id is
@@ -57,7 +57,7 @@ Vector (`25-logship`) normalises everything to one schema (`ts`, `host`, `source
    past days with zstd level 19 (files quiet for an hour; today's stay plain) and expires each
    class after its own retention. See [LOG-STORAGE](../features/LOG-STORAGE.md).
 3. **Off-server copy.** The six leaving classes are redacted, then written to one outbox
-   file per minute. `vps-r2-upload` runs every 15 minutes (every minute until 2026-11-19),
+   file per minute. `vps-r2-upload` runs every 15 minutes,
    gathers the finished files into one gzip object per UTC day (the canaries into one of their
    own), uploads it with a unique key, and deletes the files locally only after R2 answers 200.
    A failed batch stays whole and is retried. So an event's off-server copy can be up to about
@@ -88,7 +88,7 @@ only if it passes this rule:
 | `audit_change` | A logged-in person changed the audit rules | error |
 | `security` | A person loaded a kernel module or set the clock; root mounted or ptraced (routine container and systemd mounts are not alerted) | warning |
 | `auth_failure` | A real account ran out of SSH attempts (root and scanners are recorded only) | warning |
-| `terminal_admin` | A certificate was issued for the sudo-capable terminal account, keyed by that opening, so a second one within 10 minutes alerts too (since 2026-10-16, once `25-logship` is applied again on the server; until then all openings share one key) | warning |
+| `terminal_admin` | A certificate was issued for the sudo-capable terminal account, keyed by that opening, so a second one within 10 minutes alerts too (needs `25-logship` as it is in the repository now) | warning |
 | `integrity` | AIDE or debsums found files changed outside a package or deploy | warning |
 | `probe_down` | A public site is down twice in a row | error |
 | `offbox_failed` | A nightly database dump could not be encrypted and sent to R2 (`57-postgres`), keyed by database; it is sent again on the next night's run while the dump is on disk | error |
@@ -103,17 +103,14 @@ and at most 30 alerts an hour overall. Anything dropped by a limit is still in t
 record and, for the leaving classes, in R2. The Sentry sink has a 256 MB disk buffer and drops
 the newest events when full. Every alert also appears on the console's Alerts page.
 
-Who is told (since 2026-11-19): Sentry's alert rule **Security alerts: email at once** emails
+Who is told: Sentry's alert rule **Security alerts: email at once** emails
 the hotel's own Sentry account (the hotel's Gmail, the owner's choice) on every event whose `alert` tag is `auth_failure`, `config_change`,
 `audit_change`, `security`, `terminal_admin` or `log_purge`, at most once per issue every 10
 minutes. `integrity` is left out: AIDE moves its snapshot forward each night, so its summary is
-the day's normal change on a server that gets installs and updates most days (49 to 5,678
-changed files a night from 2026-11-11 to 2026-11-18, Sentry CF-VPS-T) and would email every
-night. A changed SSH key, sudo rule or audit rule still emails through its own class. Before it, these were warnings that only Sentry's default rule (high
-priority issues) could email, and it had last fired on 2026-10-08. The same rule also emails
+the day's normal change on a server that gets installs and updates most days and would email every
+night. A changed SSH key, sudo rule or audit rule still emails through its own class. The same rule also emails
 cf-admin's sign-in alerts. The other classes still reach email only through that default
-rule; every class stays on the console's Alerts page. Checked live through the Sentry
-connector on 2026-11-19.
+rule; every class stays on the console's Alerts page.
 
 A backup restore test is a server job, so it alerts the same way: `job_failed` when it fails,
 including a run whose cleanup could not be proven (`CLEANUP FAILED`), and `job_missed` when it
@@ -124,7 +121,7 @@ logged by the agent with the person's email, like every console change (`restore
 `restore.start`, `restore.cancel`, which cf-admin's activity log records as
 `vps_restore_test`); see [RESTORE-TESTS](../features/RESTORE-TESTS.md).
 
-Changing an app's version and setting an app's key (since 2026-11-04) are console actions like
+Changing an app's version and setting an app's key are console actions like
 the others: the agent logs `app.image` and `app.secret` with the person's email, the target and
 the job, and cf-admin's activity log records them as `vps_app_deploy` and `vps_app_secret`. The
 target names the key and a random stage id, never the value: the value travels in the request
@@ -141,22 +138,21 @@ unpacking a release or pruning an old one is recorded and not alerted.
 
 ## The heartbeat
 
-`vps-heartbeat` runs every 15 minutes (every 5 until 2026-11-19). It checks that auditd is enabled, Laurel and Vector are
+`vps-heartbeat` runs every 15 minutes. It checks that auditd is enabled, Laurel and Vector are
 running, the audit disk is not filling and the clock is in sync. It then proves delivery end
 to end: the newest canary in R2 must be under 40 minutes old (a canary waits for the uploader's next
 15-minute run, and sometimes the one after). A listing that
 R2 refuses with a passing server error (`InternalError`, `ServiceUnavailable`, `SlowDown`), or
 that never answers, is tried once more 3 seconds later before it counts as a problem
-(`heartbeat_list_retryable`, 2026-10-23). It reads yesterday's canaries, just after midnight,
+(`heartbeat_list_retryable`). It reads yesterday's canaries, just after midnight,
 only when R2 answered today's listing; a refused or unanswered listing is reported as that, not
-as a stale canary (`heartbeat_list_answered`, 2026-10-23). Only a whole listing counts as an
+as a stale canary (`heartbeat_list_answered`). Only a whole listing counts as an
 answer: one that curl's 20-second limit cut short is tried once more and otherwise reported the
-same way, and its dates are never read (2026-10-30). It reports to a
+same way, and its dates are never read. It reports to a
 Sentry cron monitor, and sends a Sentry event only when the set of problems changes, with a
 reminder every 6 hours while it lasts. An R2 listing problem (refused or unreachable) counts for
 that event only once the heartbeat before had it too, so one that R2 clears by the next run
-is not sent (`heartbeat_settled`, 2026-11-18: on 2026-11-17 R2 refused twice, 3
-seconds apart, and the next run was clean).
+is not sent (`heartbeat_settled`).
 
 ## Who can read it
 
