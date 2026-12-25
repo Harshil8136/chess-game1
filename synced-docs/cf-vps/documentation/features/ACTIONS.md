@@ -65,6 +65,10 @@ an app group, or a member as `<group>.<member>`.
 | `tests.plan` | `jobs.manage` | repositories and test kinds | none | no | Choose what the code tests test, nightly or for one run |
 | `claude.start` | `terminal.admin` | none | none | yes | Start Claude as `vps-admin` and keep it on; hourly limit |
 | `claude.stop` | `terminal.admin` | none | none | no | Stop Claude and keep it off; never rate-limited |
+| `browser.start` | `browser.control` | none | none | yes | Start Claude's Chrome and keep it on, after a reboot too |
+| `browser.stop` | `browser.control` | none | none | no | Close it and keep it off; its sign-ins are kept |
+| `browser.allow` | `browser.control` | site | none | yes | Let it open one more site and its subdomains |
+| `browser.block` | `browser.control` | site | none | no | Take a site off its list |
 
 **Targets and values** are checked by `checkActionRequest`; the parsers it calls in `contract/`
 state the exact forms. An action that takes no target refuses one.
@@ -73,6 +77,7 @@ state the exact forms. An action that takes no target refuses one.
 |---|---|
 | Service unit | A `.service` name, at most 120 characters, not protected |
 | `app.resources` | Memory 32M to 6G, CPU cap 5 to 100% of the whole server (100 is no cap), weight 1 to 10000 (`parseAppResources`) |
+| `browser.allow`, `browser.block` | A plain host name with a dot, at most 100 characters, never an address of numbers (`isBrowserSite`); the sites Claude signs in with cannot be removed |
 | `job.limits` | Memory 16M to 20G, up to 4 cores, time 10s to 4h, wait 30s to 4h, retries 0 to 2 (`parseJobLimits`); jobs in the shared jobs slice still hold 3G together |
 | `job.schedule` | Fixed patterns only, never more often than every 5 minutes, UTC (`parseScheduleTarget`) |
 | `logs.purge` | Never today, at most 400 days, known kinds (`parsePurgeTarget`) |
@@ -150,6 +155,9 @@ templated unit passes the unescaped instance (`%I`), since the Worker escapes un
   not name and the Services page treats as protected. Start makes it restart always, afresh
   every 7 days (pressed while running, it starts again); 3 failures in 15 minutes leave it
   failed. Stop disables it. See `features/CLAUDE.md` (private).
+- **Chrome.** `vps-act-browser@<verb>[:<site>]` runs `vps-act-browser`: start and stop
+  `vps-browser.service`, which polkit does not name and the Services page treats as protected, or
+  change Chrome's site list, which Chrome reads again at once. See `features/BROWSER.md` (private).
 
 ## App groups, versions and keys (2026-11-04)
 

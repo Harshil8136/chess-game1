@@ -48,6 +48,7 @@ magnifier) opens any page and knows its old name.
 | Logs and files | Files | the same | `files` | `files.view` | Browse and change files |
 | Logs and files | Log storage | the same | `logstore` | `security.view` | How much room do logs take? |
 | Access and terminal | Terminal | the same | `terminal` | `terminal.ops` | A recorded shell |
+| Access and terminal | Chrome | (new, 2026-12-25) | `chrome` | `browser.view` | What is Claude's Chrome doing? |
 | Access and terminal | Recordings | the same | `recordings` | `sessions.replay` | Replay a session |
 | Access and terminal | People | Access | `access` | `access.view` | Who may do what? |
 | Access and terminal | API | the same | `api` | `api.raw` | Raw read-only JSON |
@@ -163,6 +164,12 @@ last 10 minutes ([hourly limits](../security/PERMISSIONS.md#hourly-limits)). Cop
 2,000 rows; a phone gets a key row and full screen. While no session is open, holders of
 `terminal.admin` see Claude on the server (on, off, hours left), and holders of `sessions.replay` the
 last recorded sessions.
+
+**Chrome.** The live screen of the sealed Chrome Claude uses on the server, with its start and stop, the
+sites it may open, what it uses and who did what. Only an Owner or Vendor support sees it. Opening the
+page only watches; **Take control** hands over the mouse and keyboard after a recent sign-in, with a typing
+field and a key row on a phone. Until Chrome is installed the page says so. The picture is drawn by noVNC, a
+library this one page loads when it is opened. The rules: `features/BROWSER.md` (private).
 
 **Recordings.** Sessions of up to 90 days, replayed with speed, skip and export.
 

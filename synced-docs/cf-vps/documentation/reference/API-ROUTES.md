@@ -31,11 +31,11 @@ at `/v1/<route>`, signed. A route missing from the table is 404 on both.
   60 s for slow reads, 15 s otherwise, no limit for streams. A timeout is 504.
 - The Worker refuses a missing capability with 403 and `need: <capability>` before it signs
   anything, and the agent checks it again from the signed list.
-- The Worker decides on its 30-second copy of the access policy. 15 routes
+- The Worker decides on its 30-second copy of the access policy. 18 routes
   (`FRESH_POLICY_ROUTES`) read the stored row first: every change except typing into, resizing
   or closing an open terminal, and the reads a floor guards (the `audit/` routes except
-  `audit/alerts`, and `logstore/preview`). A power taken away stops those at once
-  ([PERMISSIONS](../security/PERMISSIONS.md#stored-policy-and-per-person-grants)).
+  `audit/alerts`, `logstore/preview`, `browser/state` and `terminal/chrome`). A power taken away
+  stops those at once ([PERMISSIONS](../security/PERMISSIONS.md#stored-policy-and-per-person-grants)).
 - A fresh sign-in means a cf-admin sign-in from the last 10 minutes, checked by the Worker and
   the agent.
 - `ROUTE_TABLE_ID` fingerprints the table. `GET me` returns the Worker's, and the console warns
@@ -165,6 +165,19 @@ column.
 | `terminal/resize` | POST | `host.view` | 15 s | Same |
 | `terminal/close` | POST | `host.view` | 15 s | Same |
 | `terminal/list` | GET | `host.view` | 15 s | Same capability; only the person's sessions |
+
+## Claude's Chrome
+
+| Route | Type | Capability | Wait | What it answers or refuses |
+|---|---|---|---|---|
+| `browser/state` | GET | `browser.view` | 15 s | On, starting, off, failed or missing, since when, memory and CPU against their limits, the site list, the newest events (`contract/browser.ts`) |
+| `browser/take` | POST | `browser.control` | 15 s | A grant to control Chrome: one use, 30 seconds, for the same person. Owner or Vendor support and a fresh sign-in; audited as `browser.control` |
+| `terminal/chrome` | stream | `browser.view` | open | Chrome's screen, a WebSocket carrying VNC. Without `grant` the agent drops every key, pointer move and paste; a used, old or someone else's grant is 403. 429 past 4 screens, 502 `chrome_off` |
+
+The screen's route sits under `terminal/` because the portals in front of this console pass a
+WebSocket on there and nowhere else. Chrome itself: `features/BROWSER.md` (private).
+
+## Formats and limits
 
 Message format: `contract/terminal.ts` and
 [CONSOLE](../features/CONSOLE.md#how-the-terminal-connects). Fresh sign-in, red lines and hourly

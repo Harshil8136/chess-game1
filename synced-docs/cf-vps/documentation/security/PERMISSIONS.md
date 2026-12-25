@@ -51,13 +51,15 @@ support, **A** Admin. **Floor** means only Owner and Vendor support can ever hol
 | `logs.purge` | admin | Delete stored logs; never today, never the locked R2 copy | O V | yes |
 | `terminal.ops` | operate | Shell as unprivileged `vps-ops` through a 60-second certificate; recorded | O V | no |
 | `terminal.admin` | admin | Shell as `vps-admin` (sudo), and Start and Stop Claude as that account; recorded, each opening alerts. No root password: these checks stand in for it; sudo input is recorded once the `80-terminal sudoers` step is applied ([AUDIT-PIPELINE](AUDIT-PIPELINE.md)) | O V | yes |
+| `browser.view` | read | See the screen of Claude's Chrome, whatever page is open in it, and its site list | O V | yes |
+| `browser.control` | admin | Its mouse and keyboard, start, stop, site list (with view); fresh sign-in except to stop it or remove a site; recorded, never what is typed | O V | yes |
 | `access.view` | read | See who holds what | O V | no |
 | `access.delegate` | admin | Give or take away what you hold, for people below you ([Delegation](#delegation)) | O V A | no |
 | `access.manage` | admin | Change role defaults and per-person grants | O V | yes |
 
 ## Roles
 
-`vendor_support` and `owner` hold all 28. `admin` holds `host.view`, `logs.view` and
+`vendor_support` and `owner` hold all 30. `admin` holds `host.view`, `logs.view` and
 `access.delegate`. `manager`, `staff` and `viewer` hold none. The role comes from cf-admin in
 the actor header. These are code defaults; a saved policy can
 change any role, but never adds a floor outside `FLOOR_ROLES` and never changes Vendor support.
@@ -175,7 +177,7 @@ than **10 minutes** or more than **60 seconds ahead** (a wrong or forged clock):
 
 - every action marked Fresh in [ACTIONS](../features/ACTIONS.md) (`fresh` in `ACTIONS`);
 - a bridge call of level `admin`;
-- `files/delete` and `restore/stage` (`FRESH_SIGN_IN_ROUTES`);
+- `files/delete`, `restore/stage` and `browser/take` (`FRESH_SIGN_IN_ROUTES`);
 - opening a terminal as `vps-admin` (`FRESH_SIGN_IN_ACCOUNTS`).
 
 The capability is checked first. The Worker refuses before signing, and signs the
@@ -202,7 +204,7 @@ at once. cf-admin owns the rule and its record.
 ## The agent's own red lines
 
 The agent does not trust the signed list alone for `terminal.admin` (root terminal, Start and
-Stop Claude) and `host.reboot`: unless the signed role (`r`) is Owner or Vendor support it
+Stop Claude), `host.reboot` and `browser.control` (Claude's Chrome): unless the signed role (`r`) is Owner or Vendor support it
 answers 403, `need: owner_role` (`RED_LINE_CAPS`, `isFloorRole`), even if the Worker signed a
 wider list by mistake.
 
