@@ -38,8 +38,8 @@ tags: [architecture, worker, agent, tunnel, trust]
 flowchart TD
   B["Browser"] --> A["cf-admin gateway<br/>Access sign-in, portal role and page permission,<br/>server access notice, no changes from a read-only role"]
   A -->|"service binding: x-vps-actor and x-vps-request-id,<br/>plus x-vps-signature once CONSOLE_SIGNING_KEY is set"| W["cf-vps Worker<br/>checks the signature and the actor, loads the access policy,<br/>works out the capabilities, refuses early"]
-  W -->|"Ed25519-signed call over method, path, query, body hash,<br/>actor, sign-in time and the capability list"| T["Workers VPC binding and Cloudflare Tunnel,<br/>outbound from the server"]
-  T --> G["Host agent on loopback<br/>verifies the signature, re-checks the route's capability,<br/>then its own red lines, sign-in time and hourly limits"]
+  W -->|"Ed25519-signed call over method, path, query, body hash,<br/>actor and the capability list"| T["Workers VPC binding and Cloudflare Tunnel,<br/>outbound from the server"]
+  T --> G["Host agent on loopback<br/>verifies the signature, re-checks the route's capability,<br/>then its own red lines and hourly limits"]
   G --> H["Reads host state"]
   G --> R["Starts a fixed vps-act unit through polkit;<br/>the unit's root pre-check needs the Worker's action ticket"]
 ```
@@ -48,7 +48,7 @@ Each hop checks again rather than trusting the one before it. cf-admin knows who
 is; the Worker decides what they may do and refuses early, with the capability it needed or
 an old sign-in; the agent believes only what the Worker signed, so it re-checks the
 capability and keeps a few rules of its own (the root terminal and a reboot only for Owner
-and Vendor support, the sign-in time, per-person hourly limits). A change on the server runs
+and Vendor support, per-person hourly limits). A change on the server runs
 as root only through a fixed unit, and that unit refuses to start without a ticket the
 Worker signed for exactly it.
 

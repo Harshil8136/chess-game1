@@ -177,9 +177,6 @@ person signed in, and no code is asked for (owner's decision of 2026-12-26, whic
 and hourly limits below, the typed words, and the record and alert of every use. How a person
 signs in, and how long that lasts, is the portal's own rule.
 
-An agent installed before that date still wants the sign-in time in the signed actor (`s`), so
-the Worker keeps sending it until the server runs a newer one.
-
 Typed words for actions are in the ACTIONS table, checked by the Worker and the agent. Deleting
 a folder asks for its name (agent-checked). Shortening retention asks for `shorten`, in the
 console only. Deleting one file, staging a copy, setting an app's key, a bridge admin call and
