@@ -1035,8 +1035,9 @@ shown to the person who saved: their change stands.
 
 ### 10.5 Dangerous actions ask for a recent sign-in
 
-*Added 2026-10-16 (items #14 and #15).* The Backups and Server consoles already asked for a
-sign-in from the last 10 minutes before keys, downloads, restores and reboots. The portal and the
+*Added 2026-10-16 (items #14 and #15).* The Backups console already asked for a sign-in from the
+last 10 minutes before keys, downloads and restores. The Server console asked too until
+2026-12-26, when the owner had it removed there: a permission alone decides. The portal and the
 Email API Console now ask the same before the actions below
 (`src/lib/auth/fresh-sign-in.ts`, `freshSignInRefusal`):
 
@@ -1052,7 +1053,6 @@ Email API Console now ask the same before the actions below
 | Delete sign-in, consent or email records, or activity entries past 180 days | `DELETE` on `/api/audit/consent`, `/api/audit/emails`, `/api/audit/delete-targeted`; `/api/audit/delete`; `/api/retention/purge` | always (the targeted delete's preview does not ask). Since 2026-10-16 no route deletes a younger activity entry ([`plac-and-audit.md`](plac-and-audit.md) §3.2) |
 | Create or rotate an Email API token; rotate a webhook secret | `POST`/`PATCH` `/api/emails/api-tokens`, `/api/emails/api-clients` | always; checked in the portal before the Console is called |
 | Approve a change waiting for a second person (§10.7) | `POST /api/users/approvals` | decision `approve`; declining and cancelling do not ask |
-| Change how long the server keeps a log | the server console gateway, `POST /dashboard/vps/app/api/actions/run` with `retention.set` | always; the portal asks before it holds the change for a second person, and cf-vps asks again when it runs |
 
 The time is the session's `signedInAt`, the Cloudflare Access assertion's issue time taken at
 bootstrap (`signedInAtFromAssertion`); a session from before that field falls back to its
@@ -1532,6 +1532,7 @@ mismatches, closed on 2026-09-16.
 
 | Date | Checked by | Method | Result |
 |------------|-----------|-------------------------------|------------------------|
+| 2026-12-26 | claude | **Scope-limited to §10.5's first paragraph and its table.** Read `holdRetention` in `src/lib/approvals/retention.ts` after its sign-in check was removed; `test/fresh-sign-in.test.ts` and `test/two-person-rule.test.ts` pass | The row for server logs is gone. The rest not re-read; `last_verified` left as it was |
 | 2026-12-25 | claude | **Scope-limited to the Chatbot paragraph**: `migrations/0102_chatbot_section_off.sql`, `CHAT_WORDS_PATHS`, `CHAT_WORDS_TABLES` and `BOT_AI_CHANGES` in `src/lib/vps-proxy.ts` and the gateway; `test/vps-gateway.test.ts` passes | The four paragraphs on the section replaced by one; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written); §4's role ladder against `ROLES`, the stored values and `ROLE_VOCABULARY` (`legacy`) in `src/lib/auth/rbac.ts` | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
 | 2026-11-20 | claude | **Scope-limited to the 2026-11-20 note on the Sentry Security part**: read `migrations/0101_sentry_security.sql` (its row read back live through the Cloudflare D1 connector), `SENTRY_PARTS` and `denySentry` in `src/lib/auth/surface-guards.ts` and `src/pages/api/sentry/[part].ts`; `test/sentry-security.test.ts` passes (the part refused without its own key, given alone) | The rest of the document not re-read |

@@ -51,8 +51,7 @@ ceilings, a test's live steps, its report and its server log. A test is started
 from cf-backup's Restore tests section, which stages the copy here and starts the
 `restore_test` job, a sealed container with no network that is deleted when the
 test ends. Staging and starting need cf-vps's `restore.test` capability (a floor:
-Owner and Vendor support only) and a sign-in from the last 10 minutes. The design
-is cf-backup's plan of record [15](../program/cf-backup/15-restore-tests.md).
+Owner and Vendor support only). The design is cf-backup's plan of record [15](../program/cf-backup/15-restore-tests.md).
 
 When the deployment has no `VPS` binding (local development), the page says
 "cf-vps is not connected" instead of showing a dead frame.
@@ -88,7 +87,7 @@ Every request under `/dashboard/vps/app/` passes the normal auth pipeline
 | Identity | The gateway adds `x-vps-actor` (§3) and `x-vps-request-id`, built from the session. Once `CONSOLE_SIGNING_KEY` is set (permissions item #33), it also adds `x-vps-signature` over those headers (and over `x-vps-target`, which only the Access Center sends, §4), and cf-vps with the same key answers nothing without it, the terminal's WebSocket included ([CONSOLE-SIGNATURE](CONSOLE-SIGNATURE.md)) |
 | Same origin | Every change (POST, PUT, PATCH, DELETE) must come from this site; so must every terminal (§5) |
 | Read-only | A read-only role (Viewer) is refused every change and every terminal with 403 `read_only`, before anything is sent |
-| Second person | *Since 2026-10-16 (permissions item #36).* A `retention.set` (how long the server keeps a log) from someone cf-vps gives `retention.manage` is held here when another active Owner or Vendor support could approve it: after a recent sign-in (else 403 with `need: 'fresh_sign_in'`), it waits on the Users page and the console gets `202 { ok: false, code: 'second_person', message }`, which Log storage shows as a notice. It reaches cf-vps only once approved, sent as the approver. A body the hold cannot read, or a person without the capability, passes on as before, and cf-vps refuses it itself ([USER-MANAGEMENT](USER-MANAGEMENT.md) §6.3) |
+| Second person | *Since 2026-10-16 (permissions item #36).* A `retention.set` (how long the server keeps a log) from someone cf-vps gives `retention.manage` is held here when another active Owner or Vendor support could approve it: it waits on the Users page and the console gets `202 { ok: false, code: 'second_person', message }`, which Log storage shows as a notice. It reaches cf-vps only once approved, sent as the approver. A body the hold cannot read, or a person without the capability, passes on as before, and cf-vps refuses it itself ([USER-MANAGEMENT](USER-MANAGEMENT.md) §6.3) |
 | The test bot's record | *Since 2026-12-25, when the Chatbot section left the portal.* The WhatsApp test bot stays on the server until its wipe, and nobody reaches its messages or settings through the console any more. A read that returns the chats' words (a GET of `api/apps/bridge/view` whose `path` is in `CHAT_WORDS_PATHS`, or `record/data/export` for a table in `CHAT_WORDS_TABLES`) answers 403 `chat_words`; a change to its AI, models, data or n8n (a POST of `api/apps/bridge` whose body's `path` is in `BOT_AI_CHANGES`) answers 403 `bot_settings`. Both apply to everyone, the Owner included, and nothing reaches cf-vps. Until then they needed the Chatbot section's Chats and Settings pages. The lists are in `src/lib/vps-proxy.ts` and go once the server is wiped (record (private)) |
 | Body | Buffered, at most 1 MiB. **An upload larger than that must be sent in parts**; a larger request is refused with 413 before anything reaches cf-vps |
 | Time | cf-vps has 65 s to send the answer's headers (cf-vps gives the host up to 60 s on its slowest reads and answers 504 itself after that). After that nothing is timed: the body streams for as long as it takes, so the live metrics and log streams (`text/event-stream`) stay open, and a download (up to 200 MB) is never buffered. A live stream that cf-vps breaks off (the agent restarted, the tunnel reconnected) ends as a finished stream, which the console reopens by itself, and is logged once as the warning `vps.gateway.stream_lost` with how long it lived; it used to be logged as the request's error, "Network connection lost." (2026-10-08). A download that breaks off still fails, so a truncated file never looks whole |
@@ -112,7 +111,7 @@ the backup console receives, with two optional fields appended:
 | `v` | `1` |
 | `kind` | `"user"` |
 | `userId`, `email`, `role` | From the session; the email is lower-cased, the role is the canonical role |
-| `signedInAt` | The time Cloudflare Access issued the sign-in (its `iat`), as ISO 8601 — not the session's creation time, so a console can ask for a fresh sign-in before a dangerous action. During a Vendor support testing pass (since 2026-10-17), the current time instead, so cf-vps and the agent ticket it signs accept the session until the pass ends ([PERMISSIONS-SYSTEM §10.5](../architecture/PERMISSIONS-SYSTEM.md)); the server access notice's record keeps the real sign-in. Since 2026-10-25 also a 6-digit code emailed to the person; since 2026-11-04 the current time for an hour after it is entered, like a testing pass, so the Terminal and server changes stop asking every 10 minutes; on a `fresh_sign_in` refusal the console asks the portal to open its **Confirm it's you** dialog |
+| `signedInAt` | The time Cloudflare Access issued the sign-in (its `iat`), as ISO 8601 — not the session's creation time, so a console can ask for a fresh sign-in before a dangerous action (cf-vps stopped asking on 2026-12-26). During a Vendor support testing pass (since 2026-10-17), the current time instead, so cf-vps and the agent ticket it signs accept the session until the pass ends ([PERMISSIONS-SYSTEM §10.5](../architecture/PERMISSIONS-SYSTEM.md)); the server access notice's record keeps the real sign-in. Since 2026-10-25 also a 6-digit code emailed to the person; since 2026-11-04 the current time for an hour after it is entered, like a testing pass, so the Terminal and server changes stop asking every 10 minutes |
 | `requestId` | A new UUID per request; also `x-vps-request-id` and the audit row's correlation id |
 | `country` | Optional. Cloudflare's two-character country code for the request (`cf-ipcountry`); left out when absent or malformed |
 | `ipHash` | Optional. The session's HMAC-SHA256 IP hash, the same value the portal's audit rows carry, so a cf-vps record and a portal row can be matched. It is computed once at sign-in, so it describes the sign-in address, not necessarily this request's. Left out when the session has none |
@@ -328,7 +327,7 @@ summary — never the request body, and never the value of a sensitive field
 
 cf-vps stamps the header only on a change it made. An error answer with no
 header is recorded as `vps_change` with the summary `refused: HTTP <status>`
-(a 4xx: bad input, a missing capability, a fresh sign-in, a conflict) or
+(a 4xx: bad input, a missing capability, a conflict) or
 `failed: HTTP <status>` (a 5xx), and a 5xx also raises a Sentry warning
 (`vps.gateway.change_failed`) at most once an hour per status. A success with
 no header, or any header naming an action cf-admin does not know, is recorded
@@ -405,6 +404,7 @@ hourly); the owner and vendor support see it at once.
 
 | Date | Checked by | Method | Result |
 |---|---|---|---|
+| 2026-12-26 | claude | §2's Second person and `signedInAt` rows and §1's Restore tests paragraph after the 10-minute sign-in left the server console, against `src/lib/approvals/retention.ts` and cf-vps's PERMISSIONS document; `test/two-person-rule.test.ts` passes | The two rows and the paragraph. The rest not re-read; `last_verified` left as it was |
 | 2026-12-25 | claude | §5 and §6 for Claude's Chrome: `UNAUDITED` (now with `chrome`) in the gateway, the five `browser.*` actions in `src/lib/vps-audit.ts` (46 actions) against cf-vps's `contract/actions.ts` and `agent/src/server.ts`; the new cases in `test/vps-gateway.test.ts` and `test/vps-audit.test.ts` pass | Those parts match. Not re-checked: every other section; not seen live, as Chrome is installed with the server's rebuild |
 | 2026-12-25 | claude | §2's test bot row and §3's system callers after the Chatbot section's removal, against `src/lib/vps-proxy.ts` and the gateway; `test/vps-gateway.test.ts` and `test/vps-proxy.test.ts` pass | Two rows became one, `lab-update` removed; `last_verified` left as it was |
 | 2026-12-04 | claude | 45-day pass, scope-limited: every backticked repository path, code symbol and `/api` or `/dashboard` address in the live text checked against the code at `0eb92fa` (history rows and other repositories' files left as written) | Passed. Behaviour on the live site, live data and counts not tied to a path, symbol or address not checked |
