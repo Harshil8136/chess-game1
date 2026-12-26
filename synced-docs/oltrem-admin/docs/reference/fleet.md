@@ -137,12 +137,12 @@ The keys live only in Cloudflare's build secrets.
      kit only), `OLTREM_FLEET_REPO` (`owner/name`) and `OLTREM_FLEET_VENDOR` (secret, the Vendor's
      email, set on every portal, else copied from one; more addresses after commas are named there as
      Vendors); `OLTREM_FLEET_HOOK` (secret, this build's deploy hook on `main`, called by the test portal).
-   - **The approval check** (2026-12-22): GitHub access alone must not reach the keys, so nothing of the
+   - **The approval check**: GitHub access alone must not reach the keys, so nothing of the
      repository runs before it. `SKIP_DEPENDENCY_INSTALL` = `1`; `RELEASE_GATE` is a short script, kept
      only there: it stops the build unless `git rev-parse HEAD^{tree}` is in `release_approved`
-     (`oltrem_meta` of the test portal's database, commas between, the last five). Whoever pushes writes
-     it there first, with the Vendor's Cloudflare account; `not approved: <tree>` in the log names a missing one.
-5. **Try it**: the test portal's Deployments, Release now (or Cloudflare's Retry); the log lists every portal. `npm run oltrem -- fleet --check` changes nothing.
+     (`oltrem_meta` of the test portal's bound `DB`, commas between, the last five). Whoever pushes writes
+     it first, with the Vendor's Cloudflare account; `not approved: <tree>` in the log names one.
+5. **Try it**: the test portal's Deployments, Release now (or Cloudflare's Retry); the log lists every portal; `npm run oltrem -- fleet --check` changes nothing.
 
 **The update key** deploys Workers and changes their databases, storage and queues only; **the install key** adds zone rules, Access apps and account keys (never members, billing or DNS). Rotation is in the [token registry](tokens.md).
 
