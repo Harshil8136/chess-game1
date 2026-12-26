@@ -178,8 +178,8 @@ all takes the newest 2,000 rows.
 
 **Chrome.** The live screen of the sealed Chrome Claude uses on the server, with its start and stop, the
 sites it may open, what it uses and who did what. Only an Owner or Vendor support sees it. Opening the
-page only watches; **Take control** hands over the mouse and keyboard, with a typing
-field and a key row on a phone. Until Chrome is installed the page says so. The picture is drawn by noVNC, a
+page only watches; **Take control** hands over the mouse and keyboard. On a phone it fills the whole
+screen, in the phone's own shape: slide to scroll, tap to click, pinch to zoom, hold to select. Until Chrome is installed the page says so. The picture is drawn by noVNC, a
 library this one page loads when it is opened. The rules: `features/BROWSER.md` (private).
 
 **Recordings.** Sessions of up to 90 days. The list, the player and the commands side by side (on a phone
