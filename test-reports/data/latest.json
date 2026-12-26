@@ -1,755 +1,409 @@
 {
   "v": 1,
-  "run": "20261226T073151Z-0ec8d4",
-  "startedAt": "2026-12-26T07:32:02.447Z",
-  "verdict": "warn",
-  "seconds": 10478,
-  "image": "localhost/vps-job-code-tests:54",
-  "kinds": null,
+  "run": "20261226T103349Z-529250",
+  "startedAt": "2026-12-26T10:33:59.739Z",
+  "verdict": "pass",
+  "seconds": 215,
+  "image": "localhost/vps-job-code-tests:55",
+  "kinds": [
+    "audit"
+  ],
   "repos": [
     {
       "name": "oltrem-admin",
-      "commit": "02fe882",
+      "commit": "beb8b94",
       "tested": true,
       "suites": [
         {
-          "id": "verify",
+          "id": "audit",
           "status": "pass",
-          "seconds": 658
-        },
-        {
-          "id": "security",
-          "status": "warn",
-          "seconds": 2200
-        },
-        {
-          "id": "scanners",
-          "status": "pass",
-          "seconds": 22
-        },
-        {
-          "id": "live",
-          "status": "warn",
-          "seconds": 773
-        },
-        {
-          "id": "use",
-          "status": "pass",
-          "seconds": 581
-        },
-        {
-          "id": "api",
-          "status": "pass",
-          "seconds": 85
-        },
-        {
-          "id": "keys",
-          "status": "pass",
-          "seconds": 607
-        },
-        {
-          "id": "pages",
-          "status": "warn",
-          "seconds": 626
-        },
-        {
-          "id": "visual",
-          "status": "warn",
-          "seconds": 269
-        },
-        {
-          "id": "browser",
-          "status": "pass",
-          "seconds": 626
-        },
-        {
-          "id": "queries",
-          "status": "pass",
-          "seconds": 1
-        },
-        {
-          "id": "cpu",
-          "status": "warn",
-          "seconds": 65,
-          "cpu": [
-            {
-              "path": "/providers",
-              "ms": 10.8,
-              "median": 12.3
-            },
-            {
-              "path": "/audit",
-              "ms": 10.5,
-              "median": 11.7
-            },
-            {
-              "path": "/look",
-              "ms": 9.7,
-              "median": 10.8
-            },
-            {
-              "path": "/health",
-              "ms": 9.4,
-              "median": 10.2
-            },
-            {
-              "path": "/calendar",
-              "ms": 8.6,
-              "median": 10.8
-            },
-            {
-              "path": "/backup",
-              "ms": 8.2,
-              "median": 9
-            },
-            {
-              "path": "/",
-              "ms": 7.3,
-              "median": 8.8
-            },
-            {
-              "path": "/alerts",
-              "ms": 6.9,
-              "median": 7.9
-            },
-            {
-              "path": "/notifications",
-              "ms": 6.5,
-              "median": 6.8
-            },
-            {
-              "path": "/records",
-              "ms": 6,
-              "median": 7
-            },
-            {
-              "path": "/customers",
-              "ms": 5.9,
-              "median": 6.7,
-              "slower": true
-            },
-            {
-              "path": "/people",
-              "ms": 5.9,
-              "median": 6.3
-            },
-            {
-              "path": "/privacy",
-              "ms": 5.7,
-              "median": 6.2
-            },
-            {
-              "path": "/approvals",
-              "ms": 5.7,
-              "median": 5.8
-            },
-            {
-              "path": "/github",
-              "ms": 5.7,
-              "median": 7.8
-            },
-            {
-              "path": "/quotes",
-              "ms": 5.7,
-              "median": 6.5
-            },
-            {
-              "path": "/ai",
-              "ms": 5.6,
-              "median": 6,
-              "slower": true
-            },
-            {
-              "path": "/tasks",
-              "ms": 5.5,
-              "median": 6.2
-            },
-            {
-              "path": "/files",
-              "ms": 5.5,
-              "median": 6.2
-            },
-            {
-              "path": "/analytics",
-              "ms": 5.5,
-              "median": 6
-            },
-            {
-              "path": "/announcements",
-              "ms": 5.5,
-              "median": 5.8
-            },
-            {
-              "path": "/access",
-              "ms": 5.5,
-              "median": 6.5
-            },
-            {
-              "path": "/developer",
-              "ms": 5.5,
-              "median": 5.7
-            },
-            {
-              "path": "/invoices",
-              "ms": 5.5,
-              "median": 5.8
-            },
-            {
-              "path": "/bookings",
-              "ms": 5.4,
-              "median": 6
-            },
-            {
-              "path": "/shifts",
-              "ms": 5.3,
-              "median": 6
-            },
-            {
-              "path": "/automations",
-              "ms": 5.3,
-              "median": 5.7
-            },
-            {
-              "path": "/shipping",
-              "ms": 5.3,
-              "median": 5.9
-            },
-            {
-              "path": "/timeoff",
-              "ms": 5.3,
-              "median": 6.2
-            },
-            {
-              "path": "/timeclock",
-              "ms": 5.2,
-              "median": 6
-            },
-            {
-              "path": "/expenses",
-              "ms": 5.1,
-              "median": 5.4
-            },
-            {
-              "path": "/email",
-              "ms": 5.1,
-              "median": 6.3
-            },
-            {
-              "path": "/campaigns",
-              "ms": 5.1,
-              "median": 6.1
-            },
-            {
-              "path": "/assets",
-              "ms": 4.8,
-              "median": 5.3
-            },
-            {
-              "path": "/jobs",
-              "ms": 4.1,
-              "median": 5.6
-            },
-            {
-              "path": "/data",
-              "ms": 4.1,
-              "median": 6
-            },
-            {
-              "path": "/receiving",
-              "ms": 2.4,
-              "median": 5.8
-            },
-            {
-              "path": "/settings",
-              "ms": 0.1,
-              "median": 0.7
-            }
-          ]
-        },
-        {
-          "id": "scale",
-          "status": "warn",
-          "seconds": 1183,
-          "cpu": [
-            {
-              "path": "/",
-              "ms": 57.9,
-              "median": 60.8
-            },
-            {
-              "path": "/invoices",
-              "ms": 36.5,
-              "median": 37.6
-            },
-            {
-              "path": "/shifts",
-              "ms": 29.6,
-              "median": 31.2
-            },
-            {
-              "path": "/calendar",
-              "ms": 27.3,
-              "median": 30.1
-            },
-            {
-              "path": "/access",
-              "ms": 25.5,
-              "median": 25.8
-            },
-            {
-              "path": "/quotes",
-              "ms": 25,
-              "median": 26
-            },
-            {
-              "path": "/customers",
-              "ms": 25,
-              "median": 29
-            },
-            {
-              "path": "/timeoff",
-              "ms": 24.7,
-              "median": 24.7
-            },
-            {
-              "path": "/timeclock",
-              "ms": 24.3,
-              "median": 24.6
-            },
-            {
-              "path": "/assets",
-              "ms": 24,
-              "median": 26.3
-            },
-            {
-              "path": "/stock",
-              "ms": 23.3,
-              "median": 24
-            },
-            {
-              "path": "/audit",
-              "ms": 22.9,
-              "median": 23
-            },
-            {
-              "path": "/tasks",
-              "ms": 22.4,
-              "median": 22.6
-            },
-            {
-              "path": "/receiving",
-              "ms": 21.7,
-              "median": 26.6
-            },
-            {
-              "path": "/campaigns",
-              "ms": 20.5,
-              "median": 21.6
-            },
-            {
-              "path": "/people",
-              "ms": 17.7,
-              "median": 20.5
-            },
-            {
-              "path": "/expenses",
-              "ms": 17.4,
-              "median": 18.5
-            },
-            {
-              "path": "/approvals",
-              "ms": 17.2,
-              "median": 18.1
-            },
-            {
-              "path": "/automations",
-              "ms": 16.7,
-              "median": 18.1
-            },
-            {
-              "path": "/files",
-              "ms": 16,
-              "median": 19.1
-            },
-            {
-              "path": "/bookings",
-              "ms": 15.5,
-              "median": 17.7
-            },
-            {
-              "path": "/shipping",
-              "ms": 15.2,
-              "median": 15.3
-            },
-            {
-              "path": "/jobcosts",
-              "ms": 14.6,
-              "median": 14.8
-            },
-            {
-              "path": "/forms",
-              "ms": 14,
-              "median": 14.1
-            },
-            {
-              "path": "/announcements",
-              "ms": 14,
-              "median": 14.2
-            },
-            {
-              "path": "/staffdocs",
-              "ms": 12.8,
-              "median": 14.1
-            },
-            {
-              "path": "/goals",
-              "ms": 12.7,
-              "median": 12.8
-            },
-            {
-              "path": "/look",
-              "ms": 12.6,
-              "median": 13.8
-            },
-            {
-              "path": "/moneyahead",
-              "ms": 12.5,
-              "median": 12.7
-            },
-            {
-              "path": "/plans",
-              "ms": 12.4,
-              "median": 12.5
-            },
-            {
-              "path": "/providers",
-              "ms": 12.4,
-              "median": 12.4
-            },
-            {
-              "path": "/data",
-              "ms": 12.1,
-              "median": 12.2
-            },
-            {
-              "path": "/estimating",
-              "ms": 11.7,
-              "median": 11.7
-            },
-            {
-              "path": "/workorders",
-              "ms": 11.2,
-              "median": 11.5
-            },
-            {
-              "path": "/alerts",
-              "ms": 11.1,
-              "median": 11.6
-            },
-            {
-              "path": "/privacy",
-              "ms": 10.9,
-              "median": 11.3
-            },
-            {
-              "path": "/email",
-              "ms": 10.8,
-              "median": 11
-            },
-            {
-              "path": "/notifications",
-              "ms": 10.8,
-              "median": 11.2
-            },
-            {
-              "path": "/servers",
-              "ms": 10.7,
-              "median": 12.5
-            },
-            {
-              "path": "/fieldjobs",
-              "ms": 10.7,
-              "median": 10.8
-            },
-            {
-              "path": "/records",
-              "ms": 10.6,
-              "median": 11.2
-            },
-            {
-              "path": "/ai",
-              "ms": 10.4,
-              "median": 10.8
-            },
-            {
-              "path": "/consent",
-              "ms": 10.3,
-              "median": 10.4
-            },
-            {
-              "path": "/backup",
-              "ms": 10.2,
-              "median": 11.6
-            },
-            {
-              "path": "/checklists",
-              "ms": 10.2,
-              "median": 10.3
-            },
-            {
-              "path": "/wiki",
-              "ms": 9.9,
-              "median": 11
-            },
-            {
-              "path": "/survey",
-              "ms": 9.5,
-              "median": 10.1
-            },
-            {
-              "path": "/developer",
-              "ms": 8.7,
-              "median": 8.8
-            },
-            {
-              "path": "/analytics",
-              "ms": 7.9,
-              "median": 9.3
-            },
-            {
-              "path": "/settings",
-              "ms": 0.6,
-              "median": 0.6
-            }
+          "seconds": 189,
+          "run": "20261226T103349Z-529250",
+          "commit": "beb8b94359e9aaf1bc4d152e4a18cbe6f8c5cc7c",
+          "auditIds": [
+            "0d2be96b0b41",
+            "041e6af72d73",
+            "02e98950fa93",
+            "03893d5d5026",
+            "0646a5768bb5",
+            "00ad1b6c7f1f",
+            "0b8987fb4d9d",
+            "00d1f8db5daf",
+            "00c86fc0ae40",
+            "0435cd6731eb",
+            "09821561e80e",
+            "0e3ed6708b9c",
+            "0cac8bd400cc",
+            "0c52202e3e95",
+            "0f5a188e6295",
+            "0c18f2e781c7",
+            "074462c44af9",
+            "077fd4327ccc",
+            "033040cfda4a",
+            "01b7a1f58b0e",
+            "0126202b4038",
+            "0f4764107f95",
+            "05e68b4bc999",
+            "06678573dc61",
+            "07ccffb8a610",
+            "075f2984e9ed",
+            "009ca90678b1",
+            "09e42c55ebd2",
+            "0c73e4a9f794",
+            "099c3cd0379c",
+            "0690bafe6a79",
+            "05b8ba42856e",
+            "0becb76b61ed",
+            "0b48ab066845",
+            "0837cffcfc3a",
+            "06055591cb47",
+            "0ef98ffea8b2",
+            "0e545c691d67",
+            "00f559d804b8",
+            "0c2b958b1c9b",
+            "03372b1dbd12",
+            "00e9085adfed",
+            "0c8038b50b90",
+            "038b9257156e",
+            "0fa915bc4004",
+            "024b458e98b4",
+            "068e1e679cbd",
+            "0a67e303901e",
+            "05374002f686",
+            "0609fe340be3",
+            "08abbb1c1288",
+            "0ded1ebaf8ed",
+            "0613a78c360d",
+            "046bf32ce491",
+            "01348d0cac7a",
+            "0e525449720b",
+            "0d4228024b9f",
+            "0e55be583c75",
+            "01bc597cbc26",
+            "00a713341fc6",
+            "02f273122d19",
+            "0da8f9d0811b",
+            "067832770326",
+            "05d7a17dd51e",
+            "0c855d71b247",
+            "034fe200bdee",
+            "0aec94556ee1",
+            "0dec3b478334",
+            "035472804197",
+            "0c15930453ab",
+            "01f9b498ebc5",
+            "0568d0443039",
+            "08621ebb1fd9",
+            "0e82ef651307",
+            "06106d4ce7ea",
+            "02840c24855f",
+            "01511dc968b0",
+            "2394208e4459",
+            "2d3cc25231a2",
+            "2b24577a8c4b",
+            "29593676d634",
+            "26bf9d744f9c",
+            "2db8fad19b2e",
+            "2f6fe850cb89",
+            "2c7235aa65ce",
+            "271d70baa942",
+            "2ead6d1c7f18",
+            "2128aa717bfd",
+            "2f4e271e1b52",
+            "2d882db244d0",
+            "220558cb74dd",
+            "2f9bf292112c",
+            "25a60d21b1fb",
+            "2fa7c2cafcdc",
+            "2d7f13ecaa01",
+            "2cd17f68ef02",
+            "22b6670cb762",
+            "29245b11f21a",
+            "201cb326dfc2",
+            "25c2e5545014",
+            "207314dcee93",
+            "2a19dd4cfeba",
+            "2ac6d077305e",
+            "29ef5c789d34",
+            "24485df3e87a",
+            "22d326da597c",
+            "224db1bfaf89",
+            "2b7972d65a54",
+            "2d4996646bf3",
+            "2c5ac78270a3",
+            "2a9c81b3081c",
+            "2613c1920a9e",
+            "21852bdc1957",
+            "28fb61053edd",
+            "24b238c1aafa",
+            "2cf643ed405a",
+            "2bc5f8fe2c7b",
+            "2d827341bad8",
+            "23b5e8c0af5b",
+            "2322caad32f8",
+            "2bffdd81419b",
+            "2645947dbdb4",
+            "225de7aed5df",
+            "25b729f2d8d1",
+            "2bbc5b936255",
+            "22f49dc0f964",
+            "2a79eacaac48",
+            "27d7471dde8e",
+            "238c8e8eae54",
+            "24c96654c730",
+            "2cca0dcfda99",
+            "2e6f137912b0",
+            "24c36bb24d9e",
+            "21902d0ff17a",
+            "237a9561dd02",
+            "29176945bd12",
+            "2f77d77d5d0f",
+            "2aad77a06201",
+            "2240672350b3",
+            "23804b0a20fa",
+            "22ae0965d672",
+            "2a2d7cccad88",
+            "200162734444",
+            "23d38a32a82b",
+            "246492a4432e",
+            "25a0cf613b7c",
+            "275455dd3326",
+            "26f58591fd6f",
+            "2f027843eb83",
+            "2c4313bac239",
+            "2302d60582e4",
+            "226f38973c1c",
+            "2c546d00f001",
+            "22d57e10ea23",
+            "2607d8546b58",
+            "2871ce837afb",
+            "273c41e14209",
+            "24ea47edfd9a",
+            "2afe343ec316",
+            "2458f4c2d015",
+            "249fc265722c",
+            "20dce2f9ab5e",
+            "2d79ed3f4492",
+            "2148ac7db8e5",
+            "2edde1484a9f",
+            "24748b107f96",
+            "20eb50ab9fe2",
+            "219fed9bd472",
+            "2e32e18f2fc1",
+            "254d1377cd38",
+            "26dc7e8b9dc9",
+            "240d633bc528",
+            "298a669fd44d",
+            "2bd81ac9f081",
+            "23f213f67a72",
+            "21b216b1ff70",
+            "2d3375d0b051",
+            "297f0520a037",
+            "269ea0a2775c",
+            "2d834edd1822",
+            "22c58a1a0550",
+            "268df408c0e8",
+            "21b19dbe1a55",
+            "2154315cb18d",
+            "27c2589e3fec",
+            "298b71c36e4b",
+            "2ab8a1921b2f",
+            "2053c41e87e7",
+            "256a37952842",
+            "2070bce502a9",
+            "249d497af1ed",
+            "263756588141",
+            "2d3f474a1f23",
+            "23bc0095299c",
+            "2178f3624d5e",
+            "28b369dd4d52",
+            "26a5425085bc",
+            "2b9453d30232",
+            "205191288c17",
+            "22a9c2643a07",
+            "2da346aaffc1",
+            "258c6f3e9bdc",
+            "2fafea0e8bf9",
+            "27cdf97d99b0",
+            "28a438280d7a",
+            "36dc2027d3a2",
+            "334e530ea9a0",
+            "33fe7f4db694",
+            "3fc4d83b79ee",
+            "3efd86256f2b",
+            "3309362f4221",
+            "371f240382c2",
+            "36282690f296",
+            "3c447e529d5c",
+            "3f7f143c3bc4",
+            "3c9e1d91e394",
+            "3dad524ef9b3",
+            "3fdb27e64c46",
+            "3ec3b09accff",
+            "3927faaeacd7",
+            "3b1dbc38f65e",
+            "3f658a2fb852",
+            "3d5f3f6326f6",
+            "367d3637cc7a",
+            "30a1213cfc69",
+            "3f6d1ff37076",
+            "37502e374523",
+            "380b047f19fc",
+            "30b09f303ee3",
+            "3f74c0e76bdd",
+            "3498c09f6291",
+            "3c8a724580c8",
+            "3c7a2889534b",
+            "32b423bc4dd4",
+            "3b4598d60508",
+            "38dd5d2c45c9",
+            "3bc87853c4c6",
+            "3be2c8a6a507",
+            "323f0952211e",
+            "336f4b7c0d37",
+            "363d7419f0b5",
+            "3b3c38cc7262",
+            "3f7a84afed28",
+            "3c0a4b1b6925",
+            "46e6cdb5f169",
+            "48b8d8755aa4",
+            "43644c7c31f3",
+            "429169d216db",
+            "540a017a3a8d",
+            "5aa11f100373",
+            "553ac425f463",
+            "5d3f66c1250f",
+            "5b4a926ac76b",
+            "5345fcb7d868",
+            "5ef2c994352f",
+            "54174a2a70b9",
+            "575c9d1dbf72",
+            "55955ccb38c6",
+            "5c7dd5b8f524",
+            "5bd8a6f5fef5",
+            "5a3642d8149f",
+            "5ad6fe1d2034",
+            "55dce56eb22b",
+            "5b69bdc296f5",
+            "551123a455cc",
+            "59ef6bbdeb4c",
+            "510cb334b14d",
+            "59fa138df23c",
+            "571e72385b84",
+            "50b30fa62d53",
+            "57e8cc7f9691",
+            "55d9cc56fc81",
+            "52aaa87a1cec",
+            "5d2ede455292",
+            "5a5d0f2a0668",
+            "505bd429a778",
+            "5753d35ee60b",
+            "5f2ec375b67e",
+            "50f745d1fb92",
+            "5a5cd6f5f0bb",
+            "5fdc9e293f16",
+            "589a4d718e2c",
+            "5c68f991e824",
+            "5f5fe0ba2b5a",
+            "5bcccef7b785",
+            "5203247b1965",
+            "5671b20f7df1",
+            "5ded17f8e4ec",
+            "5d0e8daaacd6",
+            "5cbf614f6919",
+            "5a8d60e9759e",
+            "516efd7c08c0",
+            "5ba97be2a9d7",
+            "57876b75e98c",
+            "5df30234bcbf",
+            "59039c091c12",
+            "57d5d2318225",
+            "5a3a754342fc",
+            "5e0ac7cc6d4b",
+            "594bd6da1d13",
+            "53975792bde7",
+            "5d2f8a23a28e",
+            "58e6451d9e71",
+            "5cd1d446878d",
+            "5d9e9ec1bb0d",
+            "55bb762c427f",
+            "55bbcb240e24",
+            "5e2811a46f0a",
+            "512ec1267b03",
+            "52bcd54e89f8",
+            "54779291dc0c",
+            "57b0e2fde96a",
+            "5942942e4896",
+            "5a49c071eb30",
+            "5794c11169b9",
+            "50f2b64e24c5",
+            "53d53236f5ad",
+            "56d45cab66b9",
+            "5c5d52e2484a",
+            "57eea50f0ca8",
+            "56250224b4e5",
+            "5a8d2614f036",
+            "528107e2f5d6",
+            "53a262371b0b",
+            "52f7bcbf0567",
+            "5f731d2fdd58",
+            "5b3301c0cef2",
+            "5f2c5cbda12b",
+            "5194f43d38cb",
+            "5a6a534ab21a",
+            "5330c55a0dfd",
+            "52eabb227fa7",
+            "5fc19c9c895e",
+            "58c928fc48c7",
+            "532aa39e5599",
+            "5f73707cec2a",
+            "5299ac841696",
+            "5108acaed7f3",
+            "5fbe7c1af88a",
+            "58af60423585",
+            "642707149d3e",
+            "6940d5798e96",
+            "6b8d1e6f8998",
+            "743c2336e11f"
           ],
-          "reads": {
-            "/": 32109,
-            "/invoices": 7365,
-            "/invoices (search)": 4551,
-            "/calendar": 1110,
-            "/access": 1914,
-            "/quotes": 4025,
-            "/quotes (search)": 4025,
-            "/customers (search)": 15225,
-            "/assets": 59363,
-            "/stock": 9207,
-            "/stock (search)": 7963,
-            "/audit": 9385,
-            "/people": 1555,
-            "/people (search)": 1118,
-            "/automations": 1743,
-            "/forms": 3730,
-            "/announcements": 2460,
-            "/quotes/new": 2634,
-            "/records/new": 1096,
-            "/invoices/new": 5202,
-            "/announcements/write": 1247,
-            "/forms/new": 3725,
-            "/people/invite": 1459,
-            "/access/keys/new": 1217,
-            "/automations/new": 1725,
-            "/calendar/month": 3646,
-            "/calendar/day": 1109,
-            "/calendar/mine": 1109,
-            "/crm/clients": 9156,
-            "/crm/contacts": 1234,
-            "/crm/contacts (search)": 1738,
-            "/crm/companies": 1187,
-            "/crm/companies (search)": 1740,
-            "/crm/deals": 2295,
-            "/crm/deals (search)": 2186,
-            "/crm/today": 5467,
-            "/records": 1348,
-            "/announcements/past": 4160,
-            "/people/places": 1238,
-            "/access/vendor": 3462,
-            "/providers?view=browse": 5461,
-            "/access/keys": 1005,
-            "/access/mine": 8848,
-            "/servers/seed-srv-live": 50660,
-            "/forms/:id?view=new": 25197,
-            "/forms/:id?view=new (search)": 25197,
-            "/invoices?view=overdue": 3503,
-            "/invoices?view=overdue (search)": 3503,
-            "/stock?view=low": 37739,
-            "/stock?view=low (search)": 34103,
-            "/goals/:id": 66517,
-            "/quotes?view=accepted": 3531,
-            "/quotes?view=accepted (search)": 3531,
-            "/announcements/:id": 1253,
-            "/crm/companies?view=clients": 2000,
-            "/audit (search)": 3471,
-            "/invoices?view=sent": 3549,
-            "/invoices?view=sent (search)": 3549,
-            "/invoices?view=paid": 4369,
-            "/invoices?view=paid (search)": 4369,
-            "/invoices?view=draft": 3442,
-            "/invoices?view=draft (search)": 3442,
-            "/invoices?view=void": 3384,
-            "/invoices?view=void (search)": 3384,
-            "/access/roles/:id?view=holders": 1649,
-            "/quotes?view=draft": 3510,
-            "/quotes?view=draft (search)": 3510,
-            "/quotes?view=waiting": 3022,
-            "/quotes?view=waiting (search)": 3022,
-            "/quotes?view=closed": 3025,
-            "/quotes?view=closed (search)": 3025,
-            "api /api/customers/people": 15225,
-            "api /api/customers/people (typing)": 11520,
-            "api /api/customers/people (word)": 15225,
-            "api /api/wiki/live (typing)": 18930,
-            "api /api/stock/items": 7963,
-            "api /api/stock/items (typing)": 26110,
-            "api /api/stock/items (word)": 7963,
-            "api /api/quotes/quotes": 2024,
-            "api /api/quotes/quotes (typing)": 2008,
-            "api /api/quotes/quotes (word)": 2024,
-            "api /api/invoices/invoices": 2193,
-            "api /api/invoices/invoices (typing)": 2207,
-            "api /api/invoices/invoices (word)": 2193,
-            "api /api/receiving/prices": 3010,
-            "api /api/receiving/prices (typing)": 3010,
-            "api /api/crm/board": 10258,
-            "api /api/crm/board (typing)": 10259,
-            "api /api/crm/companies": 1608,
-            "api /api/crm/companies/export": 1010,
-            "api /api/crm/companies/board": 7643,
-            "api /api/crm/companies/board (typing)": 7430,
-            "api /api/crm/contacts": 1608,
-            "api /api/crm/contacts/export": 1008,
-            "api /api/crm/contacts/export (typing)": 1007,
-            "api /api/crm/contacts/board": 7643,
-            "api /api/crm/contacts/board (typing)": 7631,
-            "api /api/crm/find": 3064,
-            "api /api/crm/deals": 1657,
-            "api /api/crm/deals/export": 1409,
-            "api /api/crm/deals/export (typing)": 1408,
-            "api /api/crm/activities": 2213,
-            "api /api/crm/activities/export": 1611,
-            "api /api/crm/cases/board": 1550,
-            "api /api/audit/entries (typing)": 21105,
-            "api /api/audit/mine": 131441,
-            "api /api/audit/mine (typing)": 65949,
-            "api /api/crm/due": 1307,
-            "api /api/receiving/items?view=all": 2248,
-            "api /api/crm/companies?view=clients": 1013,
-            "api /api/crm/feed/deals": 1027,
-            "api /api/crm/feed/activities": 1002,
-            "api /api/forms/todo": 1434,
-            "api /api/announcements/todo": 1111,
-            "api /api/stock/todo": 5257
-          }
-        },
-        {
-          "id": "fit",
-          "status": "pass",
-          "seconds": 220
-        },
-        {
-          "id": "tests",
-          "status": "warn",
-          "seconds": 5311,
-          "ledger": {
-            "rounds": 4,
-            "suiteSeconds": 2555,
-            "wasSuiteSeconds": 2271,
-            "files": [
+          "auditSummary": {
+            "health": 90,
+            "phases": [
               {
-                "file": "packages/cli/test/client-modules.test.ts",
-                "ms": 106043,
-                "was": 74703
+                "id": "sql",
+                "ran": true
               },
               {
-                "file": "packages/cli/test/docs.test.ts",
-                "ms": 84993,
-                "was": 76914
+                "id": "work",
+                "ran": false
               },
               {
-                "file": "packages/cli/test/upgrade.test.ts",
-                "ms": 56203,
-                "was": 48155
+                "id": "repeat",
+                "ran": true
               },
               {
-                "file": "packages/cli/test/fleet-view.test.ts",
-                "ms": 52582,
-                "was": 54238
+                "id": "unused",
+                "ran": true
               },
               {
-                "file": "packages/screens/test/ai-panel-fit.test.ts",
-                "ms": 50857,
-                "was": 54706
+                "id": "old",
+                "ran": true
               },
               {
-                "file": "packages/cli/test/new-module.test.ts",
-                "ms": 50797,
-                "was": 49523
+                "id": "shape",
+                "ran": true
               },
               {
-                "file": "packages/screens/test/nav.test.ts",
-                "ms": 46770,
-                "was": 47537
+                "id": "habits",
+                "ran": true
               },
               {
-                "file": "templates/client/test/screens.test.ts",
-                "ms": 46371,
-                "was": 43679
+                "id": "words",
+                "ran": true
               },
               {
-                "file": "packages/screens/test/ai-flow.test.ts",
-                "ms": 36354,
-                "was": 41165
-              },
-              {
-                "file": "packages/screens/test/wait.test.ts",
-                "ms": 33755
-              }
-            ],
-            "tests": [
-              {
-                "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
-                "ms": 40928,
-                "was": 40462
-              },
-              {
-                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
-                "ms": 29732,
-                "was": 24322
-              },
-              {
-                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
-                "ms": 26429,
-                "was": 23801
-              },
-              {
-                "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
-                "ms": 21568,
-                "was": 19131
-              },
-              {
-                "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
-                "ms": 20666,
-                "was": 20072
-              },
-              {
-                "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
-                "ms": 18349,
-                "was": 18021
-              },
-              {
-                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit error code and a hundred shared with another module are refused",
-                "ms": 16235
-              },
-              {
-                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules an import outside the module's folder, past a package's public entry points or of an unlisted package is refused",
-                "ms": 14706
-              },
-              {
-                "test": "packages/cli/test/docs.test.ts › the Modules page a client with no module yet says so; a module written by the generator is read from src/modules.ts",
-                "ms": 14158
-              },
-              {
-                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration only adds to the module's own tables; a removal step is marked and waits for the owner",
-                "ms": 13666
+                "id": "parts",
+                "ran": true
               }
             ]
           }

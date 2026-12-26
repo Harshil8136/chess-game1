@@ -1,0 +1,1098 @@
+{
+  "v": 1,
+  "run": "20261226T103349Z-529250",
+  "image": "localhost/vps-job-code-tests:55",
+  "startedAt": "2026-12-26T10:33:59.739Z",
+  "finishedAt": "2026-12-26T10:37:34.428Z",
+  "seconds": 215,
+  "verdict": "pass",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "beb8b94359e9aaf1bc4d152e4a18cbe6f8c5cc7c",
+      "committedAt": "2026-12-26T08:16:06Z",
+      "subject": "Stamp the verified kit",
+      "suites": [
+        {
+          "id": "audit",
+          "title": "Code audit",
+          "status": "pass",
+          "seconds": 189,
+          "plain": "Passed: 198 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Passed: 198 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-habits",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-words",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-unused",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-habits",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-habits",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-repeat",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-old",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-sql",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-old",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-old",
+              "severity": "low",
+              "private": true
+            },
+            {
+              "kind": "audit-old",
+              "severity": "low",
+              "private": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "choice": {
+    "once": true,
+    "repos": [
+      "oltrem-admin"
+    ],
+    "kinds": [
+      "audit"
+    ]
+  },
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-admin": "HARSHIL"
+    }
+  },
+  "tools": [
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "from": "image",
+      "note": ""
+    },
+    {
+      "tool": "osv-scanner",
+      "version": "2.8.0",
+      "from": "image",
+      "note": "the canary's version is not newer than the image's"
+    },
+    {
+      "tool": "semgrep",
+      "version": "1.190.0",
+      "from": "image",
+      "note": "the canary's version is not newer than the image's"
+    },
+    {
+      "tool": "zizmor",
+      "version": "1.33.1",
+      "from": "image",
+      "note": ""
+    }
+  ],
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 18,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 36,
+        "requirements": 345,
+        "inCoveredSections": 174,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
