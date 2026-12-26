@@ -56,6 +56,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | [`features/CONSOLE.md`](features/CONSOLE.md) **P** | Every console page and the capability it needs |
 | [`features/ACTIONS.md`](features/ACTIONS.md) **P** | The controlled actions, the enforcement chain from the console to the root script, and the Worker's action tickets |
 | [`features/JOBS.md`](features/JOBS.md) **P** | Server jobs: the busy gate every job waits on, the queue, a job's manifest and secrets, jobs with staged input, the Jobs page |
+| [`features/CODE-AUDIT.md`](features/CODE-AUDIT.md) | Two parts of the code tests: the audit that reads the code in nine phases, and the portal used in Chrome |
 | [`features/CODE-TESTS.md`](features/CODE-TESTS.md) | The nightly job that tests the Oltrem code for hours: what it runs, its keys, and its report |
 | [`features/SALES-BOT.md`](features/SALES-BOT.md) | The sales job: what a run does, its limits, dry run and live, its report |
 | [`features/RESTORE-TESTS.md`](features/RESTORE-TESTS.md) **P** | A backup copy unlocked, rebuilt and checked in a sealed container: who may run one, the checks, the lab key |
