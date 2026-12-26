@@ -153,10 +153,10 @@ certificates; what it all depends on. Reboot needs `host.reboot`, a recent sign-
 **Logs.** The journal by words, unit, priority and time, or live. A picture shows how many lines each minute had;
 a drag on it narrows the time. Repeated lines fold into one. Login and sudo sources need `security.view`.
 
-**Activity.** One day by who did it: people, Claude, releases and the server, each on its own line; then the visits,
+**Activity.** One day, midnight to midnight where the reader is, by who did it: people, Claude, releases and the server, each on its own line; then the visits,
 each opening its commands, files and alerts.
 
-**Alerts.** Seven days as stacks; then what to look at and what is only good to know, in plain words, with the place
+**Alerts.** Seven such days as stacks; then what to look at and what is only good to know, in plain words, with the place
 to go. Seen is kept in this browser. Each is also in Activity.
 
 **Files.** Folders with a bar for size, preview, find and download (`files.download`); create, upload, rename and
