@@ -20,7 +20,7 @@ sources: [modules/email/migrations, modules/email/src/errors.ts]
 | `0047` | `email_templates` (name, kind, the current subject, preview line, accent, blocks or cleaned HTML, what cleaning took out, last tested version, archived) and `email_template_versions` |
 | `0048` | `email_lists` (name, description, merge fields, kept counts, last import's reason, note, person, time, source, archived) and `email_list_members` (address, name, fields, reason, who, when) |
 | `0052` | `email_written` (writer, sender, addresses, subject, words, state, send time, message key, why last not queued) |
-| `0053` | Each sender's `signature` |
+| `0053`, `1053` | Each sender's `signature`; its `card` |
 | `0054` | Templates' `uses`, `style`, `used_count`, `used_at`; Write's `template_id`, `template_version`, `fields`, `format` |
 | `1000` | `email_messages.pinned_route` |
 | `1031` | `email_daily` (a row for each company, UTC day and instance, with twelve counts of what became of its messages), kept by triggers on `email_messages` (remade in `1037`) and filled for the last 30 days; `email_list_left_at` |

@@ -36,12 +36,6 @@ page sideways.
 | Field jobs, Time clock, Bill hours, Onboarding | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-staff.md) |
 | Lists, 22 December, and the rest | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests.md) |
 
-From [record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-21-settings-tiles-live.md):
-
-| # | Open | You should see |
-|---|---|---|
-| P5240 | Settings, Appearance, **AI** | It opens as its own page, AI in sight at the end of the row; the other tabs still open from there |
-
 ## Passed
 
 None yet. A line moves here with the date it passed and the phone it was run on.

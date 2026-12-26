@@ -39,8 +39,8 @@ with `windowFunnel` (each step within a day of the one before). One not answered
 its website's domain (`zone`, else the token's only domain; a token made for Web Analytics alone is
 left quiet). The report says only what is `worth` a look: requests stopped, DMARC, the page that
 rose, the slowest on a phone. The pages: **requests** (`httpRequests1dGroups`, up to 90 days; hosts,
-pages, cache answers and failed addresses 30), **workers** (against 100,000 a day; needs the account ID
-and Account Analytics Read), **stopped** (by reason and day, the latest 20; one of them with what the
+pages, cache answers, who asked by the hour (`edge-kinds.ts`) and failed addresses 30), **workers** (against 100,000 a day; needs Account
+Analytics Read), **stopped** (by reason and day, the latest 20; one of them with what the
 same visitor did in 24 hours: its address is asked for on the server and never leaves
 `edge-stopped.ts`), **domain** (lookups; records, certificate and registrar where the token reads
 them; a server's address and a TXT's words are left out) and **mail** (SPF, DKIM, DMARC and MX from

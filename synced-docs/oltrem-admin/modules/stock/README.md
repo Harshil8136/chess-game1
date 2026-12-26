@@ -21,7 +21,7 @@ paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once),
 | Place | Chosen when the item is added; it stays there |
 | Cost of one | In the portal's currency, to a thousandth of a cent; only who changes the item sees it. What Receiving last paid is offered in a press. A move out keeps it, so a job is charged what it cost that day (`spent.ts`) |
 | State | Out (none on hand), Low (at or below a reorder point above 0), or fine |
-| Archived | Out of the list and search until restored; it refuses moves and edits |
+| Archived | Hidden and refusing moves and edits until restored |
 
 A move is `in`, `out` (refused below zero) or `count`, written with the quantity in one batch. A new
 item's quantity is its first move.
@@ -29,10 +29,10 @@ item's quantity is its first move.
 ## Transfers and counts
 
 A **transfer** takes some of an item to another location, into its item there with the same SKU
-(without one, the same name), or a new one with no reorder point. It needs `stock.edit` at both, writes an out and an in move (read as Transferred
-to or from) in one batch, and refuses more than is on hand or a match that is archived.
+(without one, the same name), or a new one with no reorder point. It needs `stock.edit` at both, writes both moves in one batch, and refuses
+more than is on hand or an archived match.
 
-A **count** sets what is on hand to what was found; a match is kept as "Checked".
+A **count** sets on hand to what was found; a match is kept as "Checked".
 
 ## Pages and routes
 
@@ -40,7 +40,7 @@ A **count** sets what is on hand to what was found; a match is kept as "Checked"
 |---|---|
 | `/stock` | What to order (`order.ts`: six weeks of the last eight weeks' use less what is on hand, never under the mark; under 21 days known, twice the mark; plus what open work orders take) to change, copy, print, or order in Receiving (by email without it); what is on the way is not asked for again; each item's level, use by week, last day and **Change**; tabs Low, Moves, Archived; a search; **New item** |
 | `/stock?view=count` | **Count**: a location's items one at a time with large keys (`stock.js`), kept in the browser until the end lists what differs and saves it (`POST /counts`, 200 at once); what moved meanwhile is asked for again |
-| `/stock/:id` | Its facts; a form to record In or Out with a note; **Transfer** and **Count** in dialogs; its recent moves; **Edit**, **Archive** (confirmed); an archived item's warning band with Restore it |
+| `/stock/:id` | Its facts; a form to record In or Out with a note; **Transfer** and **Count** in dialogs; its recent moves; **Edit**, **Archive** (confirmed); on an archived one, Restore |
 
 Routes are under `/api/stock` (`src/module.ts` lists them, `src/types.ts` their shapes): reading needs
 `stock.read`, every write `stock.edit` at the item's place, a transfer at both. Caps: `scanned` 1,000 items, `found` 100, `moves` 50, `used` 2,000.

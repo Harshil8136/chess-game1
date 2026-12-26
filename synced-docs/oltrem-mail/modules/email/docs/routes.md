@@ -77,7 +77,7 @@ All need `email.senders.use` ([Write](write.md)).
 | `DELETE /domains/:domain` | `email.senders.manage` | Remove one with no sender address |
 | `GET /senders` | `email.senders.manage` | Every address, its domain's state and defaults held |
 | `GET /senders/places` | `email.senders.manage` | Places the person may add one, the company first |
-| `GET /senders/usable?use=` | `email.senders.use` | Usable bulk or everyday addresses, defaults first; bulk only on a passing domain |
+| `GET /senders/usable?use=` | `email.senders.use` | Usable bulk or everyday addresses, the portal's own domain's default first, marked alone; bulk only on a passing domain |
 | `POST /senders` | `email.senders.manage` | Add (`email`, `name`, `replyTo`, `scopeId`, `purpose`) |
 | `POST /senders/own` | `email.senders.use` and `email.senders.add` or `.manage` (company) | Another address from Write; 201 |
 | `PATCH /senders/:id` | `email.senders.manage` | Name, reply-to, place or purpose |
@@ -124,7 +124,7 @@ All need `email.senders.use` ([Write](write.md)).
 
 ## Score and limits
 
-`src/score/` (pure, shared by Compose, designs and campaigns): 100 less what is lost, at most A authentication 25, B reputation 13, C content 20, D links 10, E HTML 9. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50 (these block Send to all), complaints at 0.3% 45, a merge tag left 60, a new design's starting words or link 40 (blocks too). A group with no facts is `notChecked`, never a pass; A reads the stored domain checks, the DMARC policy among them, and B the last 30 days' totals.
+`src/score/` (pure, shared by Compose, designs and campaigns): 100 less what is lost, at most A authentication 25, B reputation 13, C content 20, D links 10, E HTML 9. Bands 90, 75, 60. Caps: no DMARC or alignment 40, no one-click unsubscribe 50 (these block Send to all), complaints at 0.3% 45, a merge tag left 60, a new design's starting words or link 40 (blocks too). A group with no facts is `notChecked`, never a pass; A reads the stored domain checks with the DMARC policy, B the last 30 days.
 
 `src/limits/`: `catalog.ts` is each provider's free and paid plan; `roomRow` the tightest window. `LimitsMeter` is the one meter.
 
@@ -138,8 +138,9 @@ All need `email.senders.use` ([Write](write.md)).
 | `GET /audience/count` | `email.lists.read` | How many a group would hold now, some names, who is left out and why; nothing is kept |
 | `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
 | `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |
+| `GET /look` | `email.manage` | The look, each signature drawn, the choices, what is missing |
 | `GET /views` | `email.manage` | What customers get: each letter's standard words and the company's own |
-| `GET /views/:id/preview` | `email.manage` | One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one |
+| `GET /views/:id/preview` | `email.manage` | One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one; `look.*` (`SAMPLES`) and `email.look`'s fields try a look |
 | `POST /views/:id/test` | `email.manage` | The letter to oneself, subject `Sample:`; audited `email.sample` |
 
-Public hooks under `/hooks/email`: `/f/:formId` (dropped: a filled hidden field, a post under 2 s or with no time; 5 sign-ups per address hash and 30 per company an hour, one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page, HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey` and wear the company's look (`mailPage`; unsubscribe too). `/line/<colour>-<colour>.gif` and `/logo/<file>` are the look's moving line and uploaded icon, cached for good. Optional `contacts(env, tenantId, q, limit)` lists people for "No consent" rows.
+Public hooks under `/hooks/email`: `/f/:formId` (dropped: a filled hidden field, a post under 2 s or with no time; 5 sign-ups per address hash and 30 per company an hour, one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page, HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey` and wear the company's look (`mailPage`; unsubscribe too). `/line/<colour>-<colour>.gif` (`-<height>`: standing), `/logo/<file>` and `/flag/<country>.png` are the look's pictures, cached for good. Optional `contacts(env, tenantId, q, limit)` lists people for "No consent" rows.

@@ -13,9 +13,4 @@ sources: [docs/phone-tests.md, which held these lines until 2026-11-11; the reco
 
 Owed from before 2026-11-19, and the 2 and 11 December look and inbox placement rows: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-email.md).
 
-### Email
-
-From [screens README](../packages/screens/README.md):
-
-### Email pages, 22 December
-
+- Email look: pick each signature, press Dark, Send me one.

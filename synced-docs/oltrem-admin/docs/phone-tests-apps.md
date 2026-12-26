@@ -18,8 +18,8 @@ P4720, P4721 and the services of 23 December: the same list.
 
 | # | Open | You should see |
 |---|---|---|
-| P4722 | Ask AI, the clock, open a past chat | Its answers, what was done with Undo, what waits for your OK; a failed one says why |
-| P4723 | Ask AI: "who hasn't paid", then "any email from Grace today" | Real answers |
+| P4723 | Ask AI: "who hasn't paid" | Real answers |
+| P4724 | Ask AI: "always email from …" | A card, and what is left |
 
 ### More services, 23 December
 

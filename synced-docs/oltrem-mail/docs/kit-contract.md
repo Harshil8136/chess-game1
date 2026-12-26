@@ -72,7 +72,7 @@ addon = mail?.({ email, /* the rest of MailAddonDeps, below */ });
 | `tasks` | optional: `may(env, session, scopeId)` and `add(env, actor, task, origin)`, the kit's Tasks module (its rights and audit), for a task made of a conversation |
 | `automations` | optional: `(env)`, whether they are on, for a rule |
 | `replied` | optional: `(env, reply)`, told of each reply (`MailReply`) |
-| `look` | `@oltrem/email`, optional: `(env)`, the company's name, logo, colours and contacts (`EmailLook`); without it notices stay plain |
+| `look` | `@oltrem/email`, optional: `(env)`, the company's name, logo (`logoBack`: its background), colours, contacts and `country` (`EmailLook`); without it notices stay plain |
 | `local` | optional: true only on the builder's computer (the kit hands `(env) => !env.ACCESS_AUD`, so a deployed portal is never local); a mailbox is then made without Email Routing, so mail tried there reaches the inbox; forwarding asks Cloudflare nothing (everyone an alias names counts as confirmed); and Send a test is offered on Forwarding and Mailboxes |
 
 The client's Worker hands every arriving message to the add-on, and refuses mail when there is

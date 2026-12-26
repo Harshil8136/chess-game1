@@ -92,15 +92,14 @@ Tuesday"); a usual day resolves it. The page shows it for the last full day.
 
 | Path | Shows |
 |---|---|
-| `/analytics` | Tabs on the title's line: **Overview**, **Money**, **Portal use**, and under More **Customers**, **Work**, **Email**, **Services**, each where a module brings a section; an empty tab opens the Overview. `days=`, `from=`, `who=`, `metric=`, `area=` or `action=` without a tab is the activity view. A period row on every tab but the Overview and Portal use (`PERIODS` 7, 30, 90, and **Custom**: any 1 to 90 days of the last year against as many before, without audit links), **Earlier** and **Later** stepping by as many days. Every trend is explorable ([the frame](../../packages/screens/docs/frame-3.md)). An area or action picked (`area=`, `action=`) narrows Activity to it under a **Showing** row (All areas, the area, the action) |
-| Overview | A month (`month=2026-12`, a year back) against the same days of the one before, `src/overview.tsx`, its figures in `src/overview-data.ts`: money received adding up day by day with the goal (Goals, invoices' Paid; one line for each other currency, never added), or without invoices the first of bookings, quotes, forms, customers and tasks with anything counted; from visit to paid (two steps at least); what changed (four moves of a tenth or more, a count or share only with five behind it); who paid most; tasks done by person. Eight reads, ten queries at most; a part off or refused leaves no hole. Opened under 14 days ago with under five payments: `GET /firsts` and what the page can count |
+| `/analytics` | Tabs on the title's line: **Overview**, **Money**, **Portal use**, and under More **Customers**, **Work**, **Email**, **Services**, each where a module brings a section; an empty tab opens the Overview. `days=`, `from=`, `who=`, `metric=`, `area=` or `action=` without a tab is the activity view. A period row on every tab but the Overview and Portal use (`PERIODS` 7, 30, 90, and **Custom**: any 1 to 90 days of the last year against as many before, without audit links), **Earlier** and **Later** stepping by as many days. An area or action picked (`area=`, `action=`) narrows Activity to it under a **Showing** row (All areas, the area, the action) |
+| Overview | A month (`month=2026-12`, a year back) against the same days of the one before, `src/overview.tsx`, its figures in `src/overview-data.ts`: money received adding up day by day with the goal (Goals, invoices' Paid; one line for each other currency, never added), or without invoices the first of bookings, quotes, forms, customers and tasks with anything counted; from visit to paid (two steps at least); what changed (four moves of a tenth or more, a count or share only with five behind it); who paid most; tasks done by person. Ten queries at most. Opened under 14 days ago with under five payments: `GET /firsts` and what the page can count |
 | Portal use | A month: a square a day for each person, people's hours, what ran by itself, what was refused, from `GET /use` in one batch. "See every action" (`days=30`) is the activity view |
-| Activity view | Whose work (`WHO`: everyone, people, automatic, vendor); six figures with moves, five switching the chart; **Each day**: one trend of that figure with the period before dashed, a day opening in the log, `MARKS` (campaigns out, invoices sent) and `events` as dotted lines, the days as a table; **What stands out** in sentences, with an unusual last day; **Who did the work** as bars; **When work happens** in shades; **By area** with trends, **Most frequent** in words, **People** (new, came back, busiest), **Work done**, **Refused or failed**, **Latest in the log** (10 rows, for a holder of `audit.read`, each opening its day). The panes stack in three columns (`PaneStacks`), in order on a phone. An area row opens that area's report, an action row its own, a refused row it on Refused, a part of Whose work that kind; in a focus the titles name it, Sign-ins goes when nil, New, Came back and the unusual day go, and people and hours are read from the log |
+| Activity view | Whose work (`WHO`: everyone, people, automatic, vendor); six figures with moves, five switching the chart; **Each day**: one trend of that figure with the period before dashed, a day opening in the log, `MARKS` (campaigns out, invoices sent) and `events` as dotted lines, the days as a table; **What stands out** in sentences, with an unusual last day; **Who did the work** as bars; **When work happens** in shades; **By area** with trends, **Most frequent** in words, **People** (new, came back, busiest), **Work done**, **Refused or failed**, **Latest in the log** (10 rows, for a holder of `audit.read`, each opening its day). The panes stack in three columns (`PaneStacks`), in order on a phone. An area row opens that area's report, an action row its own, a refused row it on Refused, a part of Whose work that kind; in a focus the titles name it, and people and hours are read from the log |
 | Module tabs | The open tab's sections from `GET /api/<module>/report` as the person, side by side: figures with moves, a daily line with the period before, lists linking their pages, money in its currency; a 403 is left out, a failure said. Money opens on six months of money in, and out while Expenses is on in the same currency, the pressed month's payers, what brought them (each payer's CRM source), costs, and what is owed (`src/money-tab.tsx`) |
 | `/analytics/csv` | The period's days: actions, automatic, vendor, people, sign-ins, refused, failed |
 
-The charts are the kit's report charts (`@oltrem/core-ui`). Days are UTC; hours on the company's
-clock. Whose work narrows actions, not people figures.
+Days are UTC; hours on the company's clock. Whose work narrows actions, not people figures.
 
 ## The Analytics section
 
@@ -116,19 +115,21 @@ draws, with `src/visit-body.tsx` for the pages all services share. Without Integ
 | `/analytics/google` | Overview, What changed. Sources, Campaigns. Pages, Broken links. Actions: Key actions, Funnel, Sales. Audience |
 | `/analytics/plausible`, `umami`, `matomo`, `fathom` | The same without what a service lacks; Umami adds Retention, Fathom has Events |
 | `/analytics/cloudflare` | Overview, What changed. Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
-| every service, `/settings` (the gear) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions and this month's use of its allowance; a sign-in that left something out lands here |
+| every service, `/settings` (head menu) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions and this month's use of its allowance; a sign-in that left something out lands here |
 
+- **A board** (`src/board.tsx`, `/ui/anq.js`) draws one reading in many ways: a view, a kind, a
+  country, a day or a shorter period is worked out in the browser, never asked for again. The view
+  picked is kept in the browser. A new view is one function in `shape-views.js`.
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
   two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the
   side panel; on Paths the first page, `end=` the last), `only=` keeps to some visits (a row of
   Traffic, `step:2`, `issue:`), `narrow=` a device, a month, images; `live=1` is right now
   (every 30 seconds, Google Analytics 60; nothing new answers 204).
-- A flag goes off at once, with an
-  Undo; on asks first. A test is won only when PostHog calls the result significant.
+- A flag goes off at once, with an Undo; on asks first. A test is won only when PostHog says so.
 - `/analytics?tab=website&app=<connection>` goes to that service. An unknown page goes to its
-  first; an unknown service is 404.
-- **A change** (an error, a flag, a survey, a test, a note, funnel steps, a setting) needs `connect.analytics.manage`; others see
-  no button. The audit row says the page, the act, the item and the value.
+  first.
+- **A change** (a flag, a note, funnel steps) needs `connect.analytics.manage`; others see no
+  button. The audit row says the page, the act, the item and the value.
 - A page the service has not allowed names the permission, with the way to Settings for who may;
   any other failure is said with its fix, a kept copy with its age.
 - Visitors are never named and no address or email is shown. A visit plays in the page, and a
