@@ -127,7 +127,7 @@ Install button (none today).
 **Services.** What stopped, with why and Restart; then ours and the system's as tiles with plain names (the
 unit's own name under them), and what ran once or is off folded away. A press opens the side panel; "Everything
 about it" at its end holds the properties, dependencies, 100 journal lines and all controls. Restart, Start and
-Stop need `services.control`, Stop also a sign-in from the last 10 minutes; protected units show none.
+Stop need `services.control`; protected units show none.
 
 **Timers.** The next 24 hours as a plan, a line a timer, soonest first, over the load of the same hours
 yesterday. A start inside the code tests' usual run is marked.
@@ -135,7 +135,7 @@ yesterday. A start inside the code tests' usual run is marked.
 **Processes.** Processes under who owns them, by memory or processor, with a search, the older views and a pause.
 
 **Updates.** Security updates first with both versions, whether a restart waits, then every installed package by
-size. Refresh and Upgrade need `packages.update`, Upgrade also a recent sign-in.
+size. Refresh and Upgrade need `packages.update`.
 
 **Disks.** Each real disk against its two limits (amber 80%, red 90%, of space or inodes) and about when it is
 full; what fills the main one, measured when asked; every mount in a sheet.
@@ -148,7 +148,7 @@ reachable.
 worst first, each with its step; who gets in; and the evidence in sheets (baseline, integrity, accounts, exposure).
 
 **Health checks.** The way of an event from the server to its safe copy, a station a step; the websites and their
-certificates; what it all depends on. Reboot needs `host.reboot`, a recent sign-in, and an update that waits for it.
+certificates; what it all depends on. Reboot needs `host.reboot` and an update that waits for it.
 
 **Logs.** The journal by words, unit, priority and time, or live. A picture shows how many lines each minute had;
 a drag on it narrows the time. Repeated lines fold into one. Login and sudo sources need `security.view`.
@@ -160,14 +160,14 @@ each opening its commands, files and alerts.
 to go. Seen is kept in this browser. Each is also in Activity.
 
 **Files.** Folders with a bar for size, preview, find and download (`files.download`); create, upload, rename and
-delete (`files.write`, delete also a recent sign-in) inside app source and config folders and the share
+delete (`files.write`) inside app source and config folders and the share
 folder only. Secrets are refused. Downloads stop at 200 MB.
 
 **Log storage.** See [LOG-STORAGE](LOG-STORAGE.md).
 
 **Terminal.** One recorded session at a time, two open per person and four in all; it ends after 10
-minutes without typing or 30 in all. The sudo account needs `terminal.admin` and a sign-in from the
-last 10 minutes ([hourly limits](../security/PERMISSIONS.md#hourly-limits)). The page opens on "What do
+minutes without typing or 30 in all. The sudo account needs `terminal.admin`, within its
+[hourly limits](../security/PERMISSIONS.md#hourly-limits). The page opens on "What do
 you want to do?": your open sessions with their time left, six ready lines that only read, your own kept
 lines (stored in this browser only), an empty terminal, a terminal as root, Claude on the server for
 `terminal.admin`, and the last recorded sessions for `sessions.replay`. A line opens a session and is
@@ -178,7 +178,7 @@ all takes the newest 2,000 rows.
 
 **Chrome.** The live screen of the sealed Chrome Claude uses on the server, with its start and stop, the
 sites it may open, what it uses and who did what. Only an Owner or Vendor support sees it. Opening the
-page only watches; **Take control** hands over the mouse and keyboard after a recent sign-in, with a typing
+page only watches; **Take control** hands over the mouse and keyboard, with a typing
 field and a key row on a phone. Until Chrome is installed the page says so. The picture is drawn by noVNC, a
 library this one page loads when it is opened. The rules: `features/BROWSER.md` (private).
 

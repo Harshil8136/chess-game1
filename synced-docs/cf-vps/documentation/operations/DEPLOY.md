@@ -47,10 +47,7 @@ never undoes the console: a paused or blocked job keeps its timer off, and limit
 set from the console stay.
 
 **The exception: the Worker first.** When the agent starts to require something that only a
-newer Worker sends, the Worker goes first and the agent after it. Example: the agent requires the
-sign-in time in the signed actor for every change that needs a
-[fresh sign-in](../security/PERMISSIONS.md#fresh-sign-in), so behind an older Worker it refuses them all and says the
-console is older than the agent. Push first, wait for the Workers Builds check on the commit to
+newer Worker sends, the Worker goes first and the agent after it. Push first, wait for the Workers Builds check on the commit to
 pass, then run `npm run agent:deploy`. Rolling the Worker back past such a change means rolling
 the agent back too ([The agent](#the-agent)). An agent older than the Worker ignores the field.
 
@@ -113,7 +110,6 @@ account. A service binding cannot cross accounts, so that account has its own pr
 | Who may do what | The Access page, in cf-admin's database | The portal decides; no database and no Access page |
 | Its look | cf-admin's light or dark, the console's own colours | One page of the portal: it fills the page and wears the portal's colours and font |
 | Its address | `/dashboard/vps/<page>` | `/server-console?at=<page>`, kept in step, so a reload opens the same page |
-| A change that needs a fresh sign-in | cf-admin's own window | The console says so and offers **Sign in again** |
 | How long logs are kept | Changed on Log storage; cf-admin may hold it for a second person | Shown, not changed: this portal has nobody to hold it for |
 
 - `npm run build` builds both, the second first: `wrangler deploy` follows the file the last build

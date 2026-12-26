@@ -36,8 +36,6 @@ at `/v1/<route>`, signed. A route missing from the table is 404 on both.
   or closing an open terminal, and the reads a floor guards (the `audit/` routes except
   `audit/alerts`, `logstore/preview`, `browser/state` and `terminal/chrome`). A power taken away
   stops those at once ([PERMISSIONS](../security/PERMISSIONS.md#stored-policy-and-per-person-grants)).
-- A fresh sign-in means a cf-admin sign-in from the last 10 minutes, checked by the Worker and
-  the agent.
 - `ROUTE_TABLE_ID` fingerprints the table. `GET me` returns the Worker's, and the console warns
   when its own differs.
 
@@ -89,7 +87,7 @@ Shapes are in `contract/jobs.ts` and `contract/tests.ts`; behaviour is in
 | Route | Type | Capability | Wait | What it answers or refuses |
 |---|---|---|---|---|
 | `restore/info` | GET | `host.view` | 15 s | The `restore_test` job's image, ceilings and lab public key (`RestoreInfo`); 404 if not installed |
-| `restore/stage` | POST | `restore.test` | 15 s | One chunk of a staged file; needs a fresh sign-in; refuses a chunk out of order, a bad name, a stage past its cap or one leaving too little disk |
+| `restore/stage` | POST | `restore.test` | 15 s | One chunk of a staged file; refuses a chunk out of order, a bad name, a stage past its cap or one leaving too little disk |
 
 See [RESTORE-TESTS](../features/RESTORE-TESTS.md).
 
@@ -105,7 +103,7 @@ See [RESTORE-TESTS](../features/RESTORE-TESTS.md).
 | `files/mkdir` | POST | `files.write` | 15 s | New folder |
 | `files/upload` | POST | `files.write` | 15 s | Upload |
 | `files/rename` | POST | `files.write` | 15 s | Rename |
-| `files/delete` | POST | `files.write` | 15 s | Delete; needs a fresh sign-in, and a folder with contents needs its name typed |
+| `files/delete` | POST | `files.write` | 15 s | Delete; a folder with contents needs its name typed |
 
 ## Audit, security and log storage
 
@@ -133,7 +131,7 @@ loopback. The app verifies the Worker's signature itself.
 | Route | Type | Capability | Wait | Audited |
 |---|---|---|---|---|
 | `apps/bridge/view` | GET | `apps.bridge.view` | 60 s | no |
-| `apps/bridge` | POST | `apps.bridge.operate`; level `admin` needs `apps.bridge.admin` and a fresh sign-in | 60 s | yes |
+| `apps/bridge` | POST | `apps.bridge.operate`; level `admin` needs `apps.bridge.admin` | 60 s | yes |
 
 - The view query is `app`, an optional `member` and `path`; other parameters are the app's. The
   change body is `{ app, member?, level, path, body? }`, `level` being `operate` or `admin`.
@@ -156,9 +154,9 @@ column.
 
 | Route | Type | Capability | Wait | Also needs |
 |---|---|---|---|---|
-| `actions/run` | POST | `host.view` | 15 s | The action's own capability, and a fresh sign-in where the action is marked `fresh`; reboot also needs Owner or Vendor support and passes an hourly limit ([ACTIONS](../features/ACTIONS.md)). A system job may start only what `SYSTEM_JOB_ACTIONS` lists, with no sign-in |
+| `actions/run` | POST | `host.view` | 15 s | The action's own capability; reboot also needs Owner or Vendor support and passes an hourly limit ([ACTIONS](../features/ACTIONS.md)). A system job may start only what `SYSTEM_JOB_ACTIONS` lists |
 | `actions/job` | GET | `host.view` | 15 s | An action's progress; `vps-act-*` units only |
-| `terminal/open` | POST | `host.view` | 15 s | `terminal.ops` or `terminal.admin` for the account; admin also needs a fresh sign-in, Owner or Vendor support and the hourly limit |
+| `terminal/open` | POST | `host.view` | 15 s | `terminal.ops` or `terminal.admin` for the account; admin also needs Owner or Vendor support and the hourly limit |
 | `terminal/socket` | stream | `host.view` | open | The live WebSocket (`from` is the last sequence received); `terminal.ops` or `terminal.admin`; own session; without `Upgrade: websocket`, 400 at the Worker and 426 at the agent |
 | `terminal/stream` | stream | `host.view` | open | Fallback output; same capability (agent); own session |
 | `terminal/input` | POST | `host.view` | 15 s | Fallback typing; same capability; own session |
@@ -171,7 +169,7 @@ column.
 | Route | Type | Capability | Wait | What it answers or refuses |
 |---|---|---|---|---|
 | `browser/state` | GET | `browser.view` | 15 s | On, starting, off, failed or missing, since when, memory and CPU against their limits, the site list, the newest events (`contract/browser.ts`) |
-| `browser/take` | POST | `browser.control` | 15 s | A grant to control Chrome: one use, 30 seconds, for the same person. Owner or Vendor support and a fresh sign-in; audited as `browser.control` |
+| `browser/take` | POST | `browser.control` | 15 s | A grant to control Chrome: one use, 30 seconds, for the same person. Owner or Vendor support; audited as `browser.control` |
 | `terminal/chrome` | stream | `browser.view` | 30 min | Chrome's screen, a WebSocket carrying VNC. Without `grant` the agent drops every key, pointer move and paste; a used, old or someone else's grant is 403. 429 past 4 screens, 502 `chrome_off` |
 
 The screen's route sits under `terminal/` because the portals in front of this console pass a
@@ -180,7 +178,7 @@ WebSocket on there and nowhere else. Chrome itself: `features/BROWSER.md` (priva
 ## Formats and limits
 
 Message format: `contract/terminal.ts` and
-[CONSOLE](../features/CONSOLE.md#how-the-terminal-connects). Fresh sign-in, red lines and hourly
+[CONSOLE](../features/CONSOLE.md#how-the-terminal-connects). Red lines and hourly
 limits: [PERMISSIONS](../security/PERMISSIONS.md).
 
 ## Routes served by the Worker itself
@@ -208,7 +206,7 @@ and `upstream_timeout` (504). The Worker never answers 401: only cf-admin signs 
 
 The agent answers 401 for an unsigned, stale, replayed or badly signed request. Its own
 refusals are `{ ok: false, error, need }`: 403 `forbidden` with `need` a capability,
-`fresh_sign_in`, `owner_role`, `own_ticket` or `own_session`; 429 `too_many` with
+`owner_role`, `own_ticket` or `own_session`; 429 `too_many` with
 `need: hourly_limit`; 400 `bad_json` or `bad_ticket` for a body or ticket it cannot use.
 
 ## Verification log

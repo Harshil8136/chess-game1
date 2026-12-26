@@ -16,7 +16,7 @@ tags: [security, permissions, capabilities, rbac]
 > permissions, set by role and adjusted per person, and the most dangerous ones only the owner
 > and the vendor can ever hold. Vendor support holds every one, always. Every change is checked
 > in the portal's private service, on the server's agent and by the root script that makes it.
-> The riskiest also need a sign-in from the last 10 minutes.
+> Whoever holds a permission may use it: nobody is asked to sign in again or type a code.
 
 ## The catalog
 
@@ -42,7 +42,7 @@ support, **A** Admin. **Floor** means only Owner and Vendor support can ever hol
 | `apps.manage` | admin | Block, resources, version, keys, install an update, reset ([ACTIONS](../features/ACTIONS.md)) | O V | no |
 | `apps.bridge.view` | read | Read a private app's panels through the [bridge](../reference/API-ROUTES.md#the-admin-bridge), as the app decides; not audited | O V | no |
 | `apps.bridge.operate` | operate | Everyday changes in those panels (with view); recorded | O V | no |
-| `apps.bridge.admin` | admin | What the app marks admin (with view); fresh sign-in; recorded | O V | no |
+| `apps.bridge.admin` | admin | What the app marks admin (with view); recorded | O V | no |
 | `restore.test` | admin | Stage a backup copy, start or cancel a restore test ([RESTORE-TESTS](../features/RESTORE-TESTS.md)) | O V | yes |
 | `jobs.run` | operate | Run now, stop, restart, pause, resume jobs ([JOBS](../features/JOBS.md)) | O V | no |
 | `jobs.manage` | admin | Block, limits, schedules, job keys, code-test tokens and choice | O V | no |
@@ -52,7 +52,7 @@ support, **A** Admin. **Floor** means only Owner and Vendor support can ever hol
 | `terminal.ops` | operate | Shell as unprivileged `vps-ops` through a 60-second certificate; recorded | O V | no |
 | `terminal.admin` | admin | Shell as `vps-admin` (sudo), and Start and Stop Claude as that account; recorded, each opening alerts. No root password: these checks stand in for it; sudo input is recorded once the `80-terminal sudoers` step is applied ([AUDIT-PIPELINE](AUDIT-PIPELINE.md)) | O V | yes |
 | `browser.view` | read | See the screen of Claude's Chrome, whatever page is open in it, and its site list | O V | yes |
-| `browser.control` | admin | Its mouse and keyboard, start, stop, site list (with view); fresh sign-in except to stop it or remove a site; recorded, never what is typed | O V | yes |
+| `browser.control` | admin | Its mouse and keyboard, start, stop, site list (with view); recorded, never what is typed | O V | yes |
 | `access.view` | read | See who holds what | O V | no |
 | `access.delegate` | admin | Give or take away what you hold, for people below you ([Delegation](#delegation)) | O V A | no |
 | `access.manage` | admin | Change role defaults and per-person grants | O V | yes |
@@ -169,24 +169,16 @@ The save is then validated like any other; its audit line ends `via=delegate`. V
 cf-admin's role for them. `GET /api/access/catalog` gives cf-admin every capability, each role's
 level and defaults, and what the caller holds and may delegate; it names nobody else.
 
-## Fresh sign-in
+## No second sign-in
 
-`checkSignIn` (`contract/signing.ts`) refuses a sign-in time (cf-admin's `signedInAt`) older
-than **10 minutes** or more than **60 seconds ahead** (a wrong or forged clock): 403,
-`need: fresh_sign_in`. It applies to:
+Holding a capability is enough: neither the Worker nor the agent looks at how long ago the
+person signed in, and no code is asked for (owner's decision of 2026-12-26, which removed the
+10-minute rule of 2026-10-15). What still stands is each capability, the floors, the red lines
+and hourly limits below, the typed words, and the record and alert of every use. How a person
+signs in, and how long that lasts, is the portal's own rule.
 
-- every action marked Fresh in [ACTIONS](../features/ACTIONS.md) (`fresh` in `ACTIONS`);
-- a bridge call of level `admin`;
-- `files/delete`, `restore/stage` and `browser/take` (`FRESH_SIGN_IN_ROUTES`);
-- opening a terminal as `vps-admin` (`FRESH_SIGN_IN_ACCOUNTS`).
-
-The capability is checked first. The Worker refuses before signing, and signs the
-sign-in time into the actor (`s`); the agent checks it again with its own clock and refuses when
-it is missing, so an older Worker cannot pass
-([DEPLOY](../operations/DEPLOY.md#order-for-a-change-that-spans-parts)).
-
-cf-admin counts a later emailed 6-digit code as the sign-in time; on `fresh_sign_in` the
-console asks the portal to open that pop-up.
+An agent installed before that date still wants the sign-in time in the signed actor (`s`), so
+the Worker keeps sending it until the server runs a newer one.
 
 Typed words for actions are in the ACTIONS table, checked by the Worker and the agent. Deleting
 a folder asks for its name (agent-checked). Shortening retention asks for `shorten`, in the
@@ -196,9 +188,9 @@ opening the admin terminal ask for no word.
 ### A second person, in cf-admin
 
 For `retention.set`, when the person holds `retention.manage` and another active Owner or Vendor
-support could approve, cf-admin first asks for a fresh sign-in, answers `202 second_person` and
+support could approve, cf-admin first asks for a sign-in from the last 10 minutes, answers `202 second_person` and
 holds the change; nothing reaches this Worker. Once approved it is sent as the approver, who is
-checked here like anyone (capability, floor, fresh sign-in). With nobody to approve, it passes
+checked here like anyone (capability, floor). With nobody to approve, it passes
 at once. cf-admin owns the rule and its record.
 
 ## The agent's own red lines
@@ -223,8 +215,8 @@ written, the agent logs why and counts in memory. The `vps-ops` terminal has no 
 |---|---|
 | cf-admin's gateway | Admits only a role and page settings that allow `/dashboard/vps`; refuses every change from a Viewer; holds changes until the server access notice is accepted; names the actor in `x-vps-actor` (signed once `CONSOLE_SIGNING_KEY` is set), and `x-vps-target` only from its Access Center |
 | Console | Hides pages and disables buttons (`/api/me` lists capabilities) |
-| Worker | With `CONSOLE_SIGNING_KEY` set, refuses unsigned identity headers (400 `bad_signature`, [OVERVIEW](../architecture/OVERVIEW.md#trust-boundaries)). Then `proxyToAgent` refuses with 403 and the capability, or `fresh_sign_in`, before signing |
-| Agent | Re-checks the route's capability from the signed list (headers alone are never trusted), then the red lines, fresh sign-in and hourly limits |
+| Worker | With `CONSOLE_SIGNING_KEY` set, refuses unsigned identity headers (400 `bad_signature`, [OVERVIEW](../architecture/OVERVIEW.md#trust-boundaries)). Then `proxyToAgent` refuses with 403 and the capability before signing |
+| Agent | Re-checks the route's capability from the signed list (headers alone are never trusted), then the red lines and hourly limits |
 | Root script | Needs a fresh, unused ticket signed by the Worker for that exact unit ([ACTIONS](../features/ACTIONS.md#enforcement-chain)), then validates its target |
 | Private app, via the bridge | Verifies the Worker's signature itself (public key mounted read-only, its own nonce store) and that the signed list holds the level's capability (`contract/bridge.ts`), so nothing on the server can call it as someone else |
 

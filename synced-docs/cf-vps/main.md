@@ -89,7 +89,7 @@ cf-vps has three parts that ship three ways
 | Your task touches | Read first |
 |---|---|
 | Anything at all | the [documentation index](./documentation/README.md), then [`architecture/OVERVIEW.md`](./documentation/architecture/OVERVIEW.md): components, request path, trust boundaries, data stores |
-| Access, a new route or action | [`security/PERMISSIONS.md`](./documentation/security/PERMISSIONS.md): the capability catalog, roles, floors, grants, delegation, fresh sign-in, the agent's own red lines and where each rule is enforced |
+| Access, a new route or action | [`security/PERMISSIONS.md`](./documentation/security/PERMISSIONS.md): the capability catalog, roles, floors, grants, delegation, the agent's own red lines and where each rule is enforced |
 | Resuming work, the current state | [`program/HANDOFF.md`](./documentation/program/HANDOFF.md) (private) |
 | Deploying, the server's modules | [`operations/DEPLOY.md`](./documentation/operations/DEPLOY.md), [`operations/HOST-MODULES.md`](./documentation/operations/HOST-MODULES.md), [`reference/HOST-LAYOUT.md`](./documentation/reference/HOST-LAYOUT.md) |
 | Controlled changes on the server | [`features/ACTIONS.md`](./documentation/features/ACTIONS.md): the actions and their enforcement chain |

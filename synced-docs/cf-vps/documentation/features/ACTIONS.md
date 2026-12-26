@@ -14,61 +14,60 @@ tags: [feature, actions, polkit, systemd, enforcement]
 
 > **TL;DR (non-technical):** The console can change the server in only a fixed set of ways,
 > each a named action with its own permission. The request is checked at every step on its way
-> to the server. Risky actions ask you to type a confirmation word first. The riskiest also
-> need a sign-in from the last 10 minutes.
+> to the server. Risky actions ask you to type a confirmation word first. Nobody is asked to
+> sign in again: a person who holds the permission may use it.
 
 ## The actions
 
 Defined in `contract/actions.ts` (`ACTIONS`); cf-admin's activity log uses the same ids.
-**Fresh** means a cf-admin sign-in from the last 10 minutes, checked by the Worker and again by
-the agent ([PERMISSIONS](../security/PERMISSIONS.md#fresh-sign-in)). An **app ref** is an app,
+An **app ref** is an app,
 an app group, or a member as `<group>.<member>`.
 
-| Action | Capability | Target | Typed confirmation | Fresh | Effect |
-|---|---|---|---|---|---|
-| `service.restart` | `services.control` | service unit | none | no | Restart it, if allow-listed |
-| `service.start` | `services.control` | service unit | none | no | Start it, if allow-listed |
-| `service.stop` | `services.control` | service unit | the unit name | yes | Stop it, if allow-listed |
-| `packages.update` | `packages.update` | none | none | no | `apt-get update` |
-| `packages.upgrade` | `packages.update` | none | `upgrade` | yes | Install updates; no removals, config files kept |
-| `host.reboot` | `host.reboot` | none | `reboot` | yes | Reboot in one minute, cancellable on the host; Owner or Vendor support only, hourly limit |
-| `app.deploy` | `apps.deploy` | app or group | none | no | Regenerate unit and site from the manifest, restart, health-check |
-| `app.start` | `apps.control` | app ref | none | no | Start the container |
-| `app.stop` | `apps.control` | app ref | the target | no | Stop it until started again or the server reboots |
-| `app.restart` | `apps.control` | app ref | none | no | Restart the container |
-| `app.pause` | `apps.control` | app ref | none | no | Freeze its processes: memory kept, no CPU, no answers |
-| `app.resume` | `apps.control` | app ref | none | no | Unfreeze it |
-| `app.block` | `apps.manage` | app ref | the target | no | Stop and mask it, so nothing starts it until unblocked |
-| `app.unblock` | `apps.manage` | app ref | none | no | Unmask and start it |
-| `app.resources` | `apps.manage` | ref, memory, CPU cap, weight | none | no | Change its caps live, and in its manifest and unit |
-| `app.image` | `apps.manage` | ref, image digest | `upgrade` | yes | Pin an exact image version; rolls back if unhealthy |
-| `app.secret` | `apps.manage` | ref, key name, stage id | none | yes | Write one key the manifest allows (write-only) |
-| `app.release` | `apps.manage` | app, version, sha256, stage id | none | yes | Install the newer version built into the console |
-| `app.reset` | `apps.manage` | app group | the target | yes | Empty a resettable group and start it as new |
-| `logs.purge` | `logs.purge` | dates and kinds | `delete` | yes | Delete stored log files of past days |
-| `logs.vacuum` | `logs.purge` | days | `delete` | yes | Delete journal files (and their recordings) older than N days |
-| `retention.set` | `retention.manage` | key and days | none | yes | Change how long one kind of log is kept |
-| `job.run` | `jobs.run` | job | none | no | Run a job now; it waits its turn ([JOBS](JOBS.md)) |
-| `restore.start` | `restore.test` | `restore_test:<stage>` | `restore` | yes | Restore-test a staged copy ([RESTORE-TESTS](RESTORE-TESTS.md)) |
-| `restore.cancel` | `restore.test` | `restore_test` | none | no | Stop the restore test; remove its container, work space and staged files |
-| `job.stop` | `jobs.run` | job | none | no | Stop the run; recorded `cancelled`, no alert |
-| `job.restart` | `jobs.run` | job | none | no | Stop the run, then start a new one |
-| `job.pause` | `jobs.run` | job | none | no | Stop its schedule; Run now still works |
-| `job.resume` | `jobs.run` | job | none | no | Restart its schedule |
-| `job.block` | `jobs.manage` | job | the job name | no | Mask its run unit and timer until unblocked |
-| `job.unblock` | `jobs.manage` | job | none | no | Unmask; the timer starts unless paused |
-| `job.limits` | `jobs.manage` | job and limits, or `reset` | none | no | Override limits from its next run |
-| `job.schedule` | `jobs.manage` | job and pattern, or `repo` | none | no | Override its schedule |
-| `tests.token` | `jobs.manage` | token name, stage id | none | yes | Keep a code-test GitHub token (write-only) |
-| `jobs.secret` | `jobs.manage` | job or `*`, key name, stage id | none | yes | Keep a job's key (write-only) |
-| `tests.untoken` | `jobs.manage` | token name | the name | no | Delete a code-test GitHub token |
-| `tests.plan` | `jobs.manage` | repositories and test kinds | none | no | Choose what the code tests test, nightly or for one run |
-| `claude.start` | `terminal.admin` | none | none | yes | Start Claude as `vps-admin` and keep it on; hourly limit |
-| `claude.stop` | `terminal.admin` | none | none | no | Stop Claude and keep it off; never rate-limited |
-| `browser.start` | `browser.control` | none | none | yes | Start Claude's Chrome and keep it on, after a reboot too |
-| `browser.stop` | `browser.control` | none | none | no | Close it and keep it off; its sign-ins are kept |
-| `browser.allow` | `browser.control` | site | none | yes | Let it open one more site and its subdomains |
-| `browser.block` | `browser.control` | site | none | no | Take a site off its list |
+| Action | Capability | Target | Typed confirmation | Effect |
+|---|---|---|---|---|
+| `service.restart` | `services.control` | service unit | none | Restart it, if allow-listed |
+| `service.start` | `services.control` | service unit | none | Start it, if allow-listed |
+| `service.stop` | `services.control` | service unit | the unit name | Stop it, if allow-listed |
+| `packages.update` | `packages.update` | none | none | `apt-get update` |
+| `packages.upgrade` | `packages.update` | none | `upgrade` | Install updates; no removals, config files kept |
+| `host.reboot` | `host.reboot` | none | `reboot` | Reboot in one minute, cancellable on the host; Owner or Vendor support only, hourly limit |
+| `app.deploy` | `apps.deploy` | app or group | none | Regenerate unit and site from the manifest, restart, health-check |
+| `app.start` | `apps.control` | app ref | none | Start the container |
+| `app.stop` | `apps.control` | app ref | the target | Stop it until started again or the server reboots |
+| `app.restart` | `apps.control` | app ref | none | Restart the container |
+| `app.pause` | `apps.control` | app ref | none | Freeze its processes: memory kept, no CPU, no answers |
+| `app.resume` | `apps.control` | app ref | none | Unfreeze it |
+| `app.block` | `apps.manage` | app ref | the target | Stop and mask it, so nothing starts it until unblocked |
+| `app.unblock` | `apps.manage` | app ref | none | Unmask and start it |
+| `app.resources` | `apps.manage` | ref, memory, CPU cap, weight | none | Change its caps live, and in its manifest and unit |
+| `app.image` | `apps.manage` | ref, image digest | `upgrade` | Pin an exact image version; rolls back if unhealthy |
+| `app.secret` | `apps.manage` | ref, key name, stage id | none | Write one key the manifest allows (write-only) |
+| `app.release` | `apps.manage` | app, version, sha256, stage id | none | Install the newer version built into the console |
+| `app.reset` | `apps.manage` | app group | the target | Empty a resettable group and start it as new |
+| `logs.purge` | `logs.purge` | dates and kinds | `delete` | Delete stored log files of past days |
+| `logs.vacuum` | `logs.purge` | days | `delete` | Delete journal files (and their recordings) older than N days |
+| `retention.set` | `retention.manage` | key and days | none | Change how long one kind of log is kept |
+| `job.run` | `jobs.run` | job | none | Run a job now; it waits its turn ([JOBS](JOBS.md)) |
+| `restore.start` | `restore.test` | `restore_test:<stage>` | `restore` | Restore-test a staged copy ([RESTORE-TESTS](RESTORE-TESTS.md)) |
+| `restore.cancel` | `restore.test` | `restore_test` | none | Stop the restore test; remove its container, work space and staged files |
+| `job.stop` | `jobs.run` | job | none | Stop the run; recorded `cancelled`, no alert |
+| `job.restart` | `jobs.run` | job | none | Stop the run, then start a new one |
+| `job.pause` | `jobs.run` | job | none | Stop its schedule; Run now still works |
+| `job.resume` | `jobs.run` | job | none | Restart its schedule |
+| `job.block` | `jobs.manage` | job | the job name | Mask its run unit and timer until unblocked |
+| `job.unblock` | `jobs.manage` | job | none | Unmask; the timer starts unless paused |
+| `job.limits` | `jobs.manage` | job and limits, or `reset` | none | Override limits from its next run |
+| `job.schedule` | `jobs.manage` | job and pattern, or `repo` | none | Override its schedule |
+| `tests.token` | `jobs.manage` | token name, stage id | none | Keep a code-test GitHub token (write-only) |
+| `jobs.secret` | `jobs.manage` | job or `*`, key name, stage id | none | Keep a job's key (write-only) |
+| `tests.untoken` | `jobs.manage` | token name | the name | Delete a code-test GitHub token |
+| `tests.plan` | `jobs.manage` | repositories and test kinds | none | Choose what the code tests test, nightly or for one run |
+| `claude.start` | `terminal.admin` | none | none | Start Claude as `vps-admin` and keep it on; hourly limit |
+| `claude.stop` | `terminal.admin` | none | none | Stop Claude and keep it off; never rate-limited |
+| `browser.start` | `browser.control` | none | none | Start Claude's Chrome and keep it on, after a reboot too |
+| `browser.stop` | `browser.control` | none | none | Close it and keep it off; its sign-ins are kept |
+| `browser.allow` | `browser.control` | site | none | Let it open one more site and its subdomains |
+| `browser.block` | `browser.control` | site | none | Take a site off its list |
 
 **Targets and values** are checked by `checkActionRequest`; the parsers it calls in `contract/`
 state the exact forms. An action that takes no target refuses one.
@@ -92,7 +91,7 @@ GitHub token.
 **Errors:** `unknown_action`, `bad_target`, `protected`, `confirm_required`, `includes_today`,
 `range_too_long`, `out_of_range`, `bad_value`; from the agent also `bad_json`, `bad_stage`,
 `bad_ticket` (no ticket for exactly this unit) and 502 `action_refused` (the unit did not start).
-Refusals carry `need`: the capability, `fresh_sign_in`, `system_job_action`, or from the agent
+Refusals carry `need`: the capability, `system_job_action`, or from the agent
 `owner_role` (403) and `hourly_limit` (429), with a plain message shown beside the button.
 
 **The allow-list** (`host/65-actions/files/etc/vps/actions/services.allow`) names only services the server runs;
@@ -107,8 +106,8 @@ instances, and the action units (`isProtectedUnit`).
 | # | Where | What it checks |
 |---|---|---|
 | 1 | Console | Hides or disables the button without the capability; asks for the typed word |
-| 2 | Worker (`proxyToAgent`) | The route needs `host.view`; `checkActionRequest`; the action's own capability; fresh sign-in where required. It adds the ticket for exactly this unit, signs the body hash (so the agent runs exactly this body), and signs the actor with role and sign-in time |
-| 3 | Agent (`actions/run`) | Verifies signature and nonce, repeats `checkActionRequest` and the capability check, then from the signed actor: the Owner or Vendor support role for a reboot and Claude, the fresh sign-in (refused if missing, old or over a minute ahead), a ticket naming this unit, and the hourly limits. It starts the unit with `systemctl start --no-block` as its unprivileged user; the job id is the systemd invocation id |
+| 2 | Worker (`proxyToAgent`) | The route needs `host.view`; `checkActionRequest`; the action's own capability. It adds the ticket for exactly this unit, signs the body hash (so the agent runs exactly this body), and signs the actor with the role |
+| 3 | Agent (`actions/run`) | Verifies signature and nonce, repeats `checkActionRequest` and the capability check, then from the signed actor: the Owner or Vendor support role for a reboot and Claude, a ticket naming this unit, and the hourly limits. It starts the unit with `systemctl start --no-block` as its unprivileged user; the job id is the systemd invocation id |
 | 4 | polkit rule | The agent user may only start units named `vps-act-*` (fixed oneshots, and templates with a restricted instance name). Every other verb, unit or polkit action is denied |
 | 5 | Root oneshot unit | `vps-act-ticket.mjs` checks the ticket, then a fixed script validates its target again. `vps-act-svc` allows a unit only if it is a platform app unit or listed in a root-owned allow-list, never a protected one. The app controls run `vps act <verb>:<target>` (`vps-act-app@.service`), which accepts only `APP_VERBS`, a valid ref, bounded resources, a digest or a listed key, and refuses to start, restart, pause or deploy a blocked app |
 

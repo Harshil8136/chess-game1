@@ -46,9 +46,8 @@ Starting needs both consoles' permissions. Code defaults; the owner can change t
 
 - **Floors** cannot be granted, asked for or handed on; one person can be denied them. `jobs.run` and `jobs.manage` are not floors
   ([JOBS](JOBS.md#who-may-see-run-and-change-jobs)).
-- **Recent sign-in (last 10 minutes) and a typed word.** cf-vps needs the sign-in to stage and
-  start (checked by Worker and agent), and the word `restore` to start. cf-backup needs the
-  sign-in to prepare, unlock, change settings and pin the lab key, and the word to prepare.
+- **A typed word.** cf-vps needs the word `restore` to start. cf-backup needs a sign-in from
+  the last 10 minutes to prepare, unlock, change settings and pin the lab key, and the word to prepare.
   Cancelling needs neither.
 - A removed permission is refused at the next stage, start, cancel, run or settings step.
 - Staging also needs Server page access, a non-Viewer account and the accepted server access
@@ -235,8 +234,8 @@ such image". From a checkout of `main` on the owner's computer (needs `bash`):
    `... status` (also shows the lab key is still installed). Start no test between `install` and
    `image`.
 
-**From a phone only:** the console's Terminal as `vps-admin` (floor `terminal.admin`, sign-in in
-the last 10 minutes, at most 6 opens an hour per person, each alerts):
+**From a phone only:** the console's Terminal as `vps-admin` (floor `terminal.admin`,
+at most 6 opens an hour per person, each alerts):
 
 1. Save the commit's `host/66-jobs/files` diff to a file.
 2. `sudo patch --dry-run -p4 -d /` with it, then apply the same way.

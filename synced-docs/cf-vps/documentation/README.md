@@ -29,7 +29,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 | If you want | Read |
 |---|---|
 | How the parts fit and where trust changes | [`architecture/OVERVIEW.md`](architecture/OVERVIEW.md) **P** |
-| Who can do what | [`security/PERMISSIONS.md`](security/PERMISSIONS.md) **P** | The capability catalog, roles, floors, grants, fresh sign-in, the agent\'s own red lines, and where each rule is enforced |
+| Who can do what | [`security/PERMISSIONS.md`](security/PERMISSIONS.md) **P** | The capability catalog, roles, floors, grants, the agent\'s own red lines, and where each rule is enforced |
 | What is recorded and alerted | [`security/AUDIT-PIPELINE.md`](security/AUDIT-PIPELINE.md) **P** |
 | What to resume, current state | [`program/HANDOFF.md`](program/HANDOFF.md) |
 | How to ship a change | [`operations/DEPLOY.md`](operations/DEPLOY.md) **P** |
@@ -46,7 +46,7 @@ contain no identifiers. Everything else is private, so links to it do not resolv
 
 | Doc | What it is |
 |---|---|
-| [`security/PERMISSIONS.md`](security/PERMISSIONS.md) **P** | The capability catalog, roles, floors, grants, fresh sign-in, the agent\'s own red lines, and where each rule is enforced |
+| [`security/PERMISSIONS.md`](security/PERMISSIONS.md) **P** | The capability catalog, roles, floors, grants, the agent\'s own red lines, and where each rule is enforced |
 | [`security/AUDIT-PIPELINE.md`](security/AUDIT-PIPELINE.md) **P** | Sources, classes, local record, R2 copy, redaction, what reaches Sentry |
 
 ## Features

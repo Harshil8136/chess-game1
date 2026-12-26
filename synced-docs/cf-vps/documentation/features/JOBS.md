@@ -187,7 +187,6 @@ Code defaults; the owner can change a role's list or one person's
 
 - `jobs.run` and `jobs.manage` are **not floors**: they can be granted, asked for for a while or
   handed down.
-- No job control needs a recent sign-in.
 - Every control reads the stored access policy fresh, so a removed capability is refused on the
   next press; page reading stops within 30 seconds.
 - cf-admin's gateway requires page access to the Server page and the accepted server access
