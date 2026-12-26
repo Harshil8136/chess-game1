@@ -2,7 +2,7 @@
 title: "Server Console Pages"
 status: active
 audience: [owner, operator, ai, technical]
-last_verified: 2026-12-25
+last_verified: 2026-12-26
 verified_against: [code]
 owner: harshil
 related_code: [src/ui/pages.ts, src/ui/home-view.ts, src/ui/work-view.ts, src/ui/needs.ts, src/ui/screens, src/ui/shell, src/ui/App.tsx, src/ui/hooks.ts, src/ui/api.ts, src/ui/me.ts, src/ui/terminal-link.ts, src/http/router.ts, contract/metrics-history.ts, agent/src/recorder.ts]
@@ -53,22 +53,22 @@ the page; the Worker and the agent enforce it again on every call. A page's id i
 | Access and terminal | People | Access | `access` | `access.view` | Who may do what? |
 | Access and terminal | API | the same | `api` | `api.raw` | Raw read-only JSON |
 
-What the Overview held: its live charts are on Usage, the host facts in Usage's About sheet, the
-four figures on Home and on Server's first page. The launcher is now All pages; the Needs attention
-sheet is Home's **Needs you** list, with its count on the Home button.
-
 The same console opens in the owner's Oltrem portal, without the People page: there the portal decides
 who may open it ([the second console](../operations/DEPLOY.md#the-second-console)).
 
 ## How the console behaves
 
 - **The frame.** It runs inside the portal's Server page and copies its light or dark theme. There is
-  one slim bar: a computer shows the six places in it, with the place's pages in a row under it; a
-  phone shows the place's pages in it, sliding sideways, and the six places at the bottom. While all
-  is well, or while a banner tells the rest, a phone shows the live status as its dot alone. The look is the design system
+  one menu row: a computer shows the six places in it, the open one with its pages beside its name; a
+  phone shows the pages of the place, and the six places at the bottom. Server's pages fold into
+  Running, Room and Safety, each with a lamp when something in it waits or is broken. The look is the design system
   (`documentation/reference/DESIGN-SYSTEM.md`, private).
 - **Every page opens with its answer**, then the work, then an About sheet that explains it. What a
   page says is a pure function in `src/ui/<page>-view.ts`, tested without a browser.
+- **Find** (the magnifier, `/`, Ctrl or Cmd and K) searches pages, services, jobs, apps and actions. An
+  action always asks first.
+- **A service, job or app opens at the side:** its state and why, the one action that fits, its ties and
+  its last lines.
 - **Only what a person may use.** `GET /api/me` returns their capabilities. A page or place without
   its capability is not listed; a button without it is disabled and says why.
 - **What needs you** comes from failed services, a waiting reboot, security updates (with their
@@ -86,11 +86,11 @@ who may open it ([the second console](../operations/DEPLOY.md#the-second-console
 
 ## The pages
 
-**Home.** How many things need you; last night (10 PM to 6 AM, the reader's time) on one line, each
-run as long as it took and the code tests split into their kinds; what needs you, each with its page;
-CPU, memory, disk and network over the last hour; today beside yesterday (failed runs, alerts, files
-changed), left out where both are zero; and the latest five things that happened. Claude's own work
-carries its logo.
+**Home.** One sentence: what is wrong, then what runs now. The last 24 hours on one line: the
+processor, under it each run as long as it took, and the alerts at their moment; what came after the
+last visit in this browser is tinted. What needs you, each with its button; what is new since that
+visit; the four figures now; and the day against the day before. When something could not be read it
+says so.
 
 **Code tests.** See [CODE-TESTS](CODE-TESTS.md).
 
@@ -111,7 +111,9 @@ be read is said plainly.
 score of the last 12 tests as a line; past tests, each opening its report; and the test lab. Cancel
 needs `restore.test`. Tests are started from the backup console.
 
-**Server, All.** The four figures now, and each page of the place with its one number.
+**Server, All.** The machine: the ways in, and its processor, memory and disk as squares in the colour
+of who holds them. Who holds the disk is not measured, so
+it is one colour. Then each page of the place with its one figure.
 
 **Usage** ([Metrics history](#metrics-history)). CPU and memory, disk and network live over five
 minutes; then seven recorded charts over 1 hour, 24 hours, 7 or 30 days. About holds the host facts.
@@ -245,12 +247,11 @@ refusal. Access edits save to the local test database.
 ## Key code paths
 
 - Places, pages, icons, capabilities, Find: `src/ui/pages.ts`; the shell: `src/ui/shell/`.
-- Home: `src/ui/home-view.ts`, read by `src/ui/needs.ts`; Work: `src/ui/work-view.ts`.
+- Home: `src/ui/day-view.ts`, `src/ui/home-view.ts`, read by `src/ui/needs.ts`; Server: `src/ui/server-view.ts`;
+  the side panel: `src/ui/panel-view.ts`; Work: `src/ui/work-view.ts`.
 - One screen per page: `src/ui/screens/`; the drawings: `src/ui/components/drawings.tsx`.
 - The live stream and its reconnects: `openStream` and `openMetrics` in `src/ui/api.ts`; the
   hidden-tab rule: `useInterval` and `whileVisible` in `src/ui/hooks.ts`.
 - The Terminal: `src/ui/terminal-*.ts`, `agent/src/websocket.ts`; `/api/me` and the proxy:
   `src/http/router.ts`; the agent's answers: `contract/views.ts`.
 - Metrics history: `contract/metrics-history.ts`, `agent/src/recorder.ts`, `agent/src/history-store.ts`.
-
-The longer page, as it was on 2026-12-25 before the six places: `git show 27fbecf:documentation/features/CONSOLE.md`.
