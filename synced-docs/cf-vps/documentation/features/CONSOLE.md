@@ -21,37 +21,37 @@ tags: [feature, console, ui, pages]
 
 Twenty-five pages in six places (`PLACES` and `PAGES` in `src/ui/pages.ts`). The capability opens
 the page; the Worker and the agent enforce it again on every call. A page's id is its address,
-`/dashboard/vps/<id>`, and never changes, so old links and bookmarks keep working. **All pages**
-(the four squares) opens any page and knows its old name.
+`/dashboard/vps/<id>`, and never changes, so old links and bookmarks keep working. **Find**
+opens any page and knows its old name.
 
-| Place | Page | Was, before 2026-12-25 | Id | Needs | Answers |
-|---|---|---|---|---|---|
-| Home | Home | Overview | `overview` | `host.view` | Does anything need me? |
-| Code tests | Code tests | the same | `code-tests` | `host.view` | How are my repositories holding up? |
-| Work | Jobs | the same | `jobs` | `host.view` | Did the jobs run, and what runs next? |
-| Work | Sales | new; was a file in the job's run | `sales` | `host.view` | Which companies do I contact today? |
-| Work | Restore tests | the same | `restore` | `host.view` | Do the backups restore? |
-| Server | All | new; the Overview's figures | `server` | `host.view` | How is the server, at a glance? |
-| Server | Usage | Metrics, and the Overview's live charts | `metrics` | `host.view` | How busy is it, now and over 30 days? |
-| Server | Apps | the same | `apps` | `host.view` | Are the apps healthy? |
-| Server | Services | the same | `services` | `host.view` | What has failed, and what runs? |
-| Server | Timers | the same | `timers` | `host.view` | What starts by itself, and when? |
-| Server | Processes | the same | `processes` | `host.view` | What is using the machine? |
-| Server | Updates | Packages | `packages` | `host.view` | Are updates or a reboot waiting? |
-| Server | Disks | Storage | `storage` | `host.view` | Is any disk filling? |
-| Server | Network | the same | `network` | `host.view` | Is the tunnel up, and what listens? |
-| Server | Security checks | Posture | `posture` | `security.view` | Is the server hardened? |
-| Server | Health checks | Diagnostics | `diagnostics` | `host.view` | Is the plumbing healthy? |
-| Logs and files | Logs | the same | `logs` | `logs.view` | What did the journal say? |
-| Logs and files | Activity | Timeline | `timeline` | `audit.view` | Who did what? |
-| Logs and files | Alerts | the same | `alerts` | `security.view` | What was flagged? |
-| Logs and files | Files | the same | `files` | `files.view` | Browse and change files |
-| Logs and files | Log storage | the same | `logstore` | `security.view` | How much room do logs take? |
-| Access and terminal | Terminal | the same | `terminal` | `terminal.ops` | A recorded shell |
-| Access and terminal | Chrome | (new, 2026-12-25) | `chrome` | `browser.view` | What is Claude's Chrome doing? |
-| Access and terminal | Recordings | the same | `recordings` | `sessions.replay` | Replay a session |
-| Access and terminal | People | Access | `access` | `access.view` | Who may do what? |
-| Access and terminal | API | the same | `api` | `api.raw` | Raw read-only JSON |
+| Place | Page | Id | Needs | Answers |
+|---|---|---|---|---|
+| Home | Home | `overview` | `host.view` | Does anything need me? |
+| Code tests | Code tests | `code-tests` | `host.view` | How are my repositories holding up? |
+| Work | Jobs | `jobs` | `host.view` | Did the jobs run, and what runs next? |
+| Work | Sales | `sales` | `host.view` | Which companies do I contact today? |
+| Work | Restore tests | `restore` | `host.view` | Do the backups restore? |
+| Server | All | `server` | `host.view` | How is the server, at a glance? |
+| Server | Usage | `metrics` | `host.view` | How busy is it, now and over 30 days? |
+| Server | Apps | `apps` | `host.view` | Are the apps healthy? |
+| Server | Services | `services` | `host.view` | What has failed, and what runs? |
+| Server | Timers | `timers` | `host.view` | What starts by itself, and when? |
+| Server | Processes | `processes` | `host.view` | What is using the machine? |
+| Server | Updates | `packages` | `host.view` | Are updates or a reboot waiting? |
+| Server | Disks | `storage` | `host.view` | Is any disk filling? |
+| Server | Network | `network` | `host.view` | Is the tunnel up, and what listens? |
+| Server | Security checks | `posture` | `security.view` | Is the server hardened? |
+| Server | Health checks | `diagnostics` | `host.view` | Is the plumbing healthy? |
+| Logs and files | Logs | `logs` | `logs.view` | What did the journal say? |
+| Logs and files | Activity | `timeline` | `audit.view` | Who did what? |
+| Logs and files | Alerts | `alerts` | `security.view` | What was flagged? |
+| Logs and files | Files | `files` | `files.view` | Browse and change files |
+| Logs and files | Log storage | `logstore` | `security.view` | How much room do logs take? |
+| Access and terminal | Terminal | `terminal` | `terminal.ops` | A recorded shell |
+| Access and terminal | Chrome | `chrome` | `browser.view` | What is Claude's Chrome doing? |
+| Access and terminal | Recordings | `recordings` | `sessions.replay` | Replay a session |
+| Access and terminal | People | `access` | `access.view` | Who may do what? |
+| Access and terminal | API | `api` | `api.raw` | Raw read-only JSON |
 
 The same console opens in the owner's Oltrem portal, without the People page: there the portal decides
 who may open it ([the second console](../operations/DEPLOY.md#the-second-console)).
@@ -68,7 +68,7 @@ who may open it ([the second console](../operations/DEPLOY.md#the-second-console
 - **Find** (the magnifier, `/`, Ctrl or Cmd and K) searches pages, services, jobs, apps and actions. An
   action always asks first.
 - **A service, job or app opens at the side:** its state and why, the one action that fits, its ties and
-  its last lines.
+  its last lines. System services carry plain names (`PLAIN` in `src/ui/things.ts`).
 - **Only what a person may use.** `GET /api/me` returns their capabilities. A page or place without
   its capability is not listed; a button without it is disabled and says why.
 - **What needs you** comes from failed services, a waiting reboot, security updates (with their
@@ -94,79 +94,87 @@ says so.
 
 **Code tests.** See [CODE-TESTS](CODE-TESTS.md).
 
-**Jobs** ([JOBS](JOBS.md)). What failed, is blocked or is paused; the last 7 days as a grid of jobs
-by days, where a press opens that day's run; and what runs next. Then what runs or waits now, a card
-per job with its controls, the history with its charts, and "Could a job start now?". Run now, Stop,
-Restart, Pause and Resume need `jobs.run`; Block, Unblock, limits and schedule need `jobs.manage`;
-output needs `logs.view`. A job that lists `secrets` (today the `sales` job, with one key) has a
-**Keys** section: a key is written once, never shown again, and kept for every job that needs it.
-`?job=<name>` filters the history; `?run=<job>/<run>` opens a run.
+**Jobs** ([JOBS](JOBS.md)). A line a job: a bar a run in the owner's colour, as high as it was long, red
+when it failed; its usual time, how many worked, its memory limit and what comes next. Then "Could a job start
+now?" and the last runs, with every run of 30 days in a sheet. A press on a job opens its settings, limits,
+schedule and controls. Run now, Stop, Restart, Pause and Resume need `jobs.run`; Block, Unblock, limits and
+schedule need `jobs.manage`; output needs `logs.view`. A job that lists `secrets` (today the `sales` job, with
+one key) has a **Keys** section: a key is written once, never shown again, and kept for every job that needs
+it. `?job=<name>` opens a job; `?run=<job>/<run>` opens a run.
 
-**Sales** (private: `features/SALES-BOT.md`). The companies of the last run, each with why, the message and
-its form, number or map; how many wait in Oltrem against the mark where research holds; the week's
-contacts, replies and meetings; and the run's notes. A dry run, a blocked job or a report that cannot
-be read is said plainly.
+**Sales** (private: `features/SALES-BOT.md`). Who answered, then today's companies one at a time: why, the
+message, its form, number or map, and Next company. Beside them the week's numbers against the mark where
+research holds, the owner's own dates by day or town, and the follow-ups that fall due. A dry run, a blocked
+job or a report that cannot be read is said plainly.
 
-**Restore tests** ([RESTORE-TESTS](RESTORE-TESTS.md)). The running test's steps, or the last result; the
-score of the last 12 tests as a line; past tests, each opening its report; and the test lab. Cancel
-needs `restore.test`. Tests are started from the backup console.
+**Restore tests** ([RESTORE-TESTS](RESTORE-TESTS.md)). Which copy is proven, or the running test step by step;
+what was checked; each tested copy with its score and a dot a step, opening its report; and the test lab.
+Cancel needs `restore.test`. Tests are started from the backup console.
 
 **Server, All.** The machine: the ways in, and its processor, memory and disk as squares in the colour
 of who holds them. Who holds the disk is not measured, so
 it is one colour. Then each page of the place with its one figure.
 
-**Usage** ([Metrics history](#metrics-history)). CPU and memory, disk and network live over five
-minutes; then seven recorded charts over 1 hour, 24 hours, 7 or 30 days. About holds the host facts.
+**Usage** ([Metrics history](#metrics-history)). Ten measures on one time axis under what ran, live or over 1
+hour, 24 hours, 7 or 30 days. Pointing at a moment reads every measure there. About holds the host facts.
 
-**Apps.** Every app with its state, memory, CPU and restarts, those with issues first; a group folds
+**Apps.** Every app with its state, memory, address, check and restarts, those with issues first; a group folds
 its members. A row opens its inspector: limits, version, keys, reset. Start, Restart, Pause, Resume and
 Stop need `apps.control`; Block, limits, keys, version and reset need `apps.manage`; Deploy needs
-`apps.deploy`. What each does: [ACTIONS](ACTIONS.md). A new version the console was built with shows as
-an Updates panel (none today).
+`apps.deploy`. What each does: [ACTIONS](ACTIONS.md). A new version the console was built with shows its own
+Install button (none today).
 
-**Services.** Every unit by state, failed ones first. Restart, Start and Stop need `services.control`,
-Stop also a sign-in from the last 10 minutes; protected units show none.
+**Services.** What stopped, with why and Restart; then ours and the system's as tiles with plain names (the
+unit's own name under them), and what ran once or is off folded away. A press opens the side panel; "Everything
+about it" at its end holds the properties, dependencies, 100 journal lines and all controls. Restart, Start and
+Stop need `services.control`, Stop also a sign-in from the last 10 minutes; protected units show none.
 
-**Timers.** Which runs next, the next 24 hours on one line (ours in green, the system's own in grey),
-and every timer with its next and last run.
+**Timers.** The next 24 hours as a plan, a line a timer, soonest first, over the load of the same hours
+yesterday. A start inside the code tests' usual run is marked.
 
-**Processes.** What uses CPU and memory most, then every process with filters, a tree and a pause.
+**Processes.** Processes under who owns them, by memory or processor, with a search, the older views and a pause.
 
-**Updates.** Security updates first, then the others and every installed package. Refresh and Upgrade
-need `packages.update`, Upgrade also a recent sign-in.
+**Updates.** Security updates first with both versions, whether a restart waits, then every installed package by
+size. Refresh and Upgrade need `packages.update`, Upgrade also a recent sign-in.
 
-**Disks.** Every mount, amber from 80% and red from 90% of its space or inodes.
+**Disks.** Each real disk against its two limits (amber 80%, red 90%, of space or inodes) and about when it is
+full; what fills the main one, measured when asked; every mount in a sheet.
 
-**Network.** The tunnel, the interfaces and every listening port. A port that listens beyond loopback
-is a warning: the console cannot see the cloud firewall that decides whether it is reachable.
+**Network.** The way in from the internet to the server, a day of traffic, and every listening port. A port that
+listens beyond loopback is a warning: the console cannot see the cloud firewall that decides whether it is
+reachable.
 
-**Security checks.** Scored checks with their evidence in four tabs: Baseline, Integrity (with the
-files changed each day), Accounts and Exposure.
+**Security checks.** A ring of every check, what passes in green and what does not standing out; then the fix list,
+worst first, each with its step; who gets in; and the evidence in sheets (baseline, integrity, accounts, exposure).
 
-**Health checks.** Agent, signing, tunnel, clock, audit pipeline and outside checks, failures first.
-Reboot sits at the end: it needs `host.reboot`, a recent sign-in, and an update that waits for it.
+**Health checks.** The way of an event from the server to its safe copy, a station a step; the websites and their
+certificates; what it all depends on. Reboot needs `host.reboot`, a recent sign-in, and an update that waits for it.
 
-**Logs.** The journal by words, unit, priority and time, or live; bars show which units wrote the
-lines in view, and a press keeps one. Login and sudo sources need `security.view`.
+**Logs.** The journal by words, unit, priority and time, or live. A picture shows how many lines each minute had;
+a drag on it narrows the time. Repeated lines fold into one. Login and sudo sources need `security.view`.
 
-**Activity.** One day's audit events; bars show how many of each kind, and a press keeps one. SSH
-sessions are behind a button.
+**Activity.** One day by who did it: people, Claude, releases and the server, each on its own line; then the visits,
+each opening its commands, files and alerts.
 
-**Alerts.** Seven days as bars, a press opens a day; then its alerts, newest first. Each is also in
-Activity.
+**Alerts.** Seven days as stacks; then what to look at and what is only good to know, in plain words, with the place
+to go. Seen is kept in this browser. Each is also in Activity.
 
-**Files.** Preview, find and download (`files.download`); create, upload, rename and delete
-(`files.write`, delete also a recent sign-in) inside app source and config folders and the share
+**Files.** Folders with a bar for size, preview, find and download (`files.download`); create, upload, rename and
+delete (`files.write`, delete also a recent sign-in) inside app source and config folders and the share
 folder only. Secrets are refused. Downloads stop at 200 MB.
 
 **Log storage.** See [LOG-STORAGE](LOG-STORAGE.md).
 
 **Terminal.** One recorded session at a time, two open per person and four in all; it ends after 10
 minutes without typing or 30 in all. The sudo account needs `terminal.admin` and a sign-in from the
-last 10 minutes ([hourly limits](../security/PERMISSIONS.md#hourly-limits)). Copy all takes the newest
-2,000 rows; a phone gets a key row and full screen. While no session is open, holders of
-`terminal.admin` see Claude on the server (on, off, hours left), and holders of `sessions.replay` the
-last recorded sessions.
+last 10 minutes ([hourly limits](../security/PERMISSIONS.md#hourly-limits)). The page opens on "What do
+you want to do?": your open sessions with their time left, six ready lines that only read, your own kept
+lines (stored in this browser only), an empty terminal, a terminal as root, Claude on the server for
+`terminal.admin`, and the last recorded sessions for `sessions.replay`. A line opens a session and is
+written at the prompt, never run. A pasted line never presses Enter and more than one line is shown
+first; an address in the output (http or https) is shown before it opens; a program's copy waits for a
+press. The open terminal has Find, copy, paste, text size, full screen and, on a phone, a key row. Copy
+all takes the newest 2,000 rows.
 
 **Chrome.** The live screen of the sealed Chrome Claude uses on the server, with its start and stop, the
 sites it may open, what it uses and who did what. Only an Owner or Vendor support sees it. Opening the
@@ -174,12 +182,16 @@ page only watches; **Take control** hands over the mouse and keyboard after a re
 field and a key row on a phone. Until Chrome is installed the page says so. The picture is drawn by noVNC, a
 library this one page loads when it is opened. The rules: `features/BROWSER.md` (private).
 
-**Recordings.** Sessions of up to 90 days, replayed with speed, skip and export.
+**Recordings.** Sessions of up to 90 days. The list, the player and the commands side by side (on a phone
+the list, then the player with the commands under it). One clock drives the terminal, a picture of how much
+was on the screen and the marks, so going somewhere winds there. Speed, skipping quiet time, find, save as
+text or data. The commands come from the audit record (`audit.view`), matched by account, session and time;
+an error is marked only when the record of finished programs can mean no other command.
 
-**People.** Each role's permissions as dots, personal grants with their end dates, and what every
-capability unlocks. Editing needs `access.manage`. The rules: [PERMISSIONS](../security/PERMISSIONS.md).
+**People.** Each person as five groups of small bars, a bar a permission, with what was given and until when; each
+role; and what every permission unlocks. Editing needs `access.manage`. The rules: [PERMISSIONS](../security/PERMISSIONS.md).
 
-**API.** Any read route, with its JSON.
+**API.** Any read route, its JSON as a tree that folds.
 
 ## How the terminal connects
 
@@ -249,7 +261,7 @@ refusal. Access edits save to the local test database.
 - Places, pages, icons, capabilities, Find: `src/ui/pages.ts`; the shell: `src/ui/shell/`.
 - Home: `src/ui/day-view.ts`, `src/ui/home-view.ts`, read by `src/ui/needs.ts`; Server: `src/ui/server-view.ts`;
   the side panel: `src/ui/panel-view.ts`; Work: `src/ui/work-view.ts`.
-- One screen per page: `src/ui/screens/`; the drawings: `src/ui/components/drawings.tsx`.
+- One screen per page: `src/ui/screens/`, its words in `src/ui/<page>-view.ts`; the drawings: `src/ui/components/drawings.tsx`.
 - The live stream and its reconnects: `openStream` and `openMetrics` in `src/ui/api.ts`; the
   hidden-tab rule: `useInterval` and `whileVisible` in `src/ui/hooks.ts`.
 - The Terminal: `src/ui/terminal-*.ts`, `agent/src/websocket.ts`; `/api/me` and the proxy:
