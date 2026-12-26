@@ -1,0 +1,117 @@
+{
+  "run": "20261225T231929Z-814c0c",
+  "startedAt": "2026-12-25T23:19:40.025Z",
+  "repos": [
+    {
+      "name": "oltrem-admin",
+      "commit": "25607476f1ee09e3155aab551e38437d47ec807b",
+      "ledger": {
+        "rounds": 4,
+        "suiteSeconds": 2271,
+        "wasSuiteSeconds": 2930,
+        "files": [
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 76914,
+            "was": 62122
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 74703,
+            "was": 66578
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 54706,
+            "was": 53922
+          },
+          {
+            "file": "packages/cli/test/fleet-view.test.ts",
+            "ms": 54238,
+            "was": 43505
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 49523,
+            "was": 48298
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 48155,
+            "was": 45948
+          },
+          {
+            "file": "packages/screens/test/nav.test.ts",
+            "ms": 47537,
+            "was": 45103
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 43679,
+            "was": 42162
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 41165,
+            "was": 42198
+          },
+          {
+            "file": "packages/screens/test/hold.test.ts",
+            "ms": 34136,
+            "was": 35681
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 40462,
+            "was": 31564
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 24322,
+            "was": 22908
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 23801,
+            "was": 23011
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 20072,
+            "was": 20124
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 19131,
+            "was": 15976
+          },
+          {
+            "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
+            "ms": 18021,
+            "was": 18527
+          },
+          {
+            "test": "packages/cli/test/new-module.test.ts › oltrem new module a second module takes the next migration number, hundred of codes and plane; both are listed in name order",
+            "ms": 14258
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules two modules made by oltrem new module pass, each in a hundred of its own",
+            "ms": 14193,
+            "was": 11093
+          },
+          {
+            "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+            "ms": 13720
+          },
+          {
+            "test": "templates/client/test/busy.test.ts › a day of ticks with a dozen items waiting in every part: no tick passes 45 queries, no job fails",
+            "ms": 13108,
+            "was": 11221
+          }
+        ]
+      }
+    }
+  ]
+}
