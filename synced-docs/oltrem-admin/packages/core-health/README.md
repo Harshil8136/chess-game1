@@ -10,5 +10,5 @@ come through `onOpen` and `onClose`, and `advice` gives each its cause and what 
 
 | Part | Sections |
 |---|---|
-| [declaring-a-check](docs/declaring-a-check.md) | Declaring a check; running the checks; service status; web addresses to watch; tables; tests |
+| [declaring-a-check](docs/declaring-a-check.md) | Declaring a check; running the checks; service status; web addresses to watch; tables |
 | [cloudflare-plans-budgets](docs/cloudflare-plans-budgets.md) | The plan and what one run may do; the free plan's budgets; Workers Paid; the events queue; request figures |

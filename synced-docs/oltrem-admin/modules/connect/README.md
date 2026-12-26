@@ -23,4 +23,4 @@ person; calendar and spreadsheet links are this module's.
 |---|---|
 | [using-it](docs/using-it.md) | Using it; who may do what; a link; one-click sign-in; Supabase and Airtable for the data part |
 | [website-analytics](docs/website-analytics.md) | Website analytics; signing in with PostHog, Google or Cloudflare |
-| [page](docs/page.md) | The page; the logos; logging, tables, personal data, errors; not built yet; tests |
+| [page](docs/page.md) | The page; the logos; logging, tables, personal data, errors |

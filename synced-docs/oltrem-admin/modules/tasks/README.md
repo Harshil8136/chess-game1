@@ -107,13 +107,3 @@ when) and `0178` (board, steps, repeat), `0208` (Home's done figure by when). Do
 capability `KIT-E-0403`.
 
 Not built: files on a task; a task given to a group.
-
-## Tests
-
-| File | Covers |
-|---|---|
-| `test/tasks.test.ts` | The manifest; who may make, give, finish, comment on and remove a task, refusals audited; places, own list, Needs you; bulk with refusals named; the automation's task once per key; search; Reports; calendar items |
-| `test/board.test.ts` | Stages, the board and its cap, a month, steps, repeats |
-| `test/pages.test.ts` | New task on Mine, board, calendar, one task's forms |
-| `test/day-list.test.ts` | Days in words, the strip, the list by day, each press and its Undo, the typed line |
-| `test/ai.test.ts` | Break it down with a stand-in door: cleaned and capped steps, refusals, the card and its forms |

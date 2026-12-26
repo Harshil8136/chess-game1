@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/iam: errors and tests"
+title: "@oltrem/iam: errors"
 status: living
 owner: vendor
 last_verified: 2026-11-26
 sources: [modules/iam/src/errors.ts, modules/iam/test]
 ---
 
-# @oltrem/iam: errors and tests
+# @oltrem/iam: errors
 
 > Part of [the @oltrem/iam README](../README.md).
 
@@ -37,11 +37,3 @@ the core's `KIT-E-0401`; a missing grant, request, approval, review or invitatio
 | `KIT-E-2017` | A sign-in while the account is blocked, with the time it ends |
 | `KIT-E-2018` | A grant, override or group for an API key's account |
 | `KIT-E-2019` | A second open review at one location |
-
-## Tests
-
-Inside the Workers runtime against the real migrations, one file per subject under `test/`; each
-file's opening comment says what it proves.
-
-The plan's `can()` timing budget is measured on the sandbox: the test runtime does not advance its
-clock during a check.

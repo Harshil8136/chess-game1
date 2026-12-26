@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/relay: the services, its secrets, the seal key, setting it up, tests"
+title: "@oltrem/relay: the services, its secrets, the seal key, setting it up"
 status: living
 owner: vendor
 last_verified: 2026-12-01
 sources: [packages/relay/src/index.ts, providers.ts, wrangler.jsonc, scripts]
 ---
 
-# @oltrem/relay: the services, its secrets, the seal key, setting it up, tests
+# @oltrem/relay: the services, its secrets, the seal key, setting it up
 
 > Part of [the @oltrem/relay README](../README.md).
 
@@ -138,7 +138,3 @@ A trip under way then fails; the person presses again.
 8. **Each portal.** The fleet does it (fleet.md, step 8). A portal outside the fleet: add its address to
    `RELAY_PORTALS`, and as the Vendor set Settings, System, "Sign-in service for Slack, Discord,
    Google, Supabase, Airtable and PostHog" to `https://<relay>`; the one-step buttons then show.
-
-## Tests
-
-`test/relay.test.ts`, `test/oidc.test.ts` and `scripts/relay-deploy.test.mjs` name each case.

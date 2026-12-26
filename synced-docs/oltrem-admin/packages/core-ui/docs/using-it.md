@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/core-ui: using it, tests"
+title: "@oltrem/core-ui: using it"
 status: living
 owner: vendor
 last_verified: 2026-11-26
 sources: [packages/core-ui/src/index.ts, cx.ts, test]
 ---
 
-# @oltrem/core-ui: using it, tests
+# @oltrem/core-ui: using it
 
 > Part of [the @oltrem/core-ui README](../README.md).
 
@@ -31,14 +31,5 @@ with `clsx`. There is no class merger (tailwind-merge cost 8.4 KB and about 18 m
 page), so a caller never passes a class that fights a primitive's; looks are `cva` tables such as
 `buttonVariants({ variant, size })`. New screens follow `.claude/skills/ui-design-system` and
 `.claude/skills/preact-ui`.
-
-## Tests
-
-On Node: every primitive rendered with `preact-render-to-string` and read back (roles, ids,
-command attributes, button order, cards and table); the theme compiled with Tailwind's Node API
-(semantic utilities exist, defaults do not); every text-on-colour contrast in light and dark; the
-Email pieces
-(`test/mail.test.tsx`); the charts (`test/charts.test.tsx`: scale, moves and colours, the dashed
-period, five shades, shares, no style attribute).
 
 A page outside the sign-in: `publicDocument`; `setCompany` gives it its look.

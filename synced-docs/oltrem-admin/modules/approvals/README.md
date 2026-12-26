@@ -107,8 +107,4 @@ adds kind, amount, currency, vendor, link, info_asked, decider. Block `30xx`: `K
 one's own, `3002` no longer waiting, `3003` a rule gives it to someone else. Bad input or a no without a
 reason is `KIT-E-0422`, no capability `KIT-E-0403`.
 
-## Tests
-
-Each file under `test/` opens with what it covers.
-
 **Home.** `home:` is `waiting`, never one's own; Needs you offers Approve in one press when exactly one waits.

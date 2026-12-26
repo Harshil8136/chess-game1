@@ -164,7 +164,3 @@ Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.remin
 Block `39xx`: `KIT-E-3901` the invoice can no longer change that way, `KIT-E-3902` retired, `KIT-E-3903` the quote or part is billed. Bad input is `KIT-E-0422`, no capability `0403`, not there `0404`.
 
 Not built: disputes, an e-invoice (CFDI).
-
-## Tests
-
-`test/`: each file's opening comment says what it proves.

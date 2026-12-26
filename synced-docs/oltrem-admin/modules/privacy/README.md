@@ -78,12 +78,3 @@ Block `28xx`: `KIT-E-2801` identity not checked yet, `2802` already closed. Bad 
 
 Not built: erasing rows (a hook beside `find` in `personal`, a change across modules); a public form
 for people to ask themselves; business days for the due day.
-
-## Tests
-
-| File | Covers |
-|---|---|
-| `test/privacy.test.ts` | The manifest and the contract refusing an untitled `personal`; logged at the company only, due day, refusals audited; the search across modules and the audit log; the copy refused then given, audited; Needs you and the check; a closed request kept |
-| `test/pages.test.ts` | A delete request says what cannot be erased; no copy before the check; a check after a search keeps the results; the rings |
-
-Each module's `personal` is tested in its own package. The client template's screens test logs a request, finds it, checks who asks, downloads and closes.

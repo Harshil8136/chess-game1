@@ -107,7 +107,3 @@ Migrations `0029`, `0176` and `0250` (above): `bookings_resources` (place, name,
 booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above; `3108` not ready to switch on), `3109` broken or away, `3110` some days of a repeat taken. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
 
 Not built: a yes before a booking; reminders.
-
-## Tests
-
-Each file under `test/` opens with what it covers.

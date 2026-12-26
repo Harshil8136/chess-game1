@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/core-config: the parts switches, storage, tests"
+title: "@oltrem/core-config: the parts switches, storage"
 status: living
 owner: vendor
 last_verified: 2026-12-22
 sources: [packages/core-config/src/parts-list.ts, parts.ts, migrations]
 ---
 
-# @oltrem/core-config: the parts switches, storage, tests
+# @oltrem/core-config: the parts switches, storage
 
 > Part of [the @oltrem/core-config README](../README.md).
 
@@ -25,7 +25,7 @@ sign-in to read or save) changes it.
 | `partsOff(stored, mounted)` | Drops a core part or an unmounted id and takes along a part whose needs are off, so a list stays safe |
 | `partsRefusal(wanted, mounted)` | Why a list cannot be saved, in the page's words |
 | `createPartsReader` | Rebuilds the set only when the snapshot's list changes: one comparison, no I/O |
-| `BUSINESS_KINDS`, `kindOff` | Five kinds, each with the parts it does not use and a starter Lists list; never a core part or Lists |
+| `BUSINESS_KINDS`, `kindOff` | Six kinds: the parts each leaves off, the extras it starts (`on`), a starter list |
 
 **Optional extras.** A part may list `features` the portal works without, each with the jobs and
 checks it stops, kept in the same list by its id (nothing they wrote is deleted;
@@ -71,10 +71,3 @@ were ever saved.
 | `0000_baseline.sql` | The kit's whole schema up to 0152, in one file: `oltrem_meta` (the configuration version), `oltrem_settings`, `oltrem_settings_history`, and every other kit package's tables; the ledger is `oltrem_migrations`. Its comment says how it was made |
 
 The files it replaced (0067 to 0125) moved saved lists of modules; a new portal has none.
-
-## Tests
-
-Inside the Workers runtime with the migrations applied: precedence and locks, refusals, the no-I/O
-hot path, KV and D1 failures (`test/config.test.ts`, `layers.test.ts`, `client.test.ts`,
-`define.test.ts`); the routes (`test/module.test.ts`); the clock (`test/clock.test.ts`); the parts,
-the kinds and the saved list (`test/parts.test.ts`).

@@ -52,12 +52,3 @@ confirmation that did not land, costs one duplicate delivery. A consumer quicker
 than the sent mark keeps its `done`: the mark never overwrites it. A row goes dead after seven
 failed sends, or after eight sends no consumer confirmed; the job that replays reports it, and a
 person looks at it. Its table is `oltrem_outbox`, migration `0002`.
-
-## Tests
-
-Inside the Workers runtime against a local D1 with the migration applied: the row written before
-the send, the duplicate key, the failed send and its backoff, held and released rows (by key too), a handled
-row done, every status counted, the ladder to dead, the unconfirmed row sent again and further
-apart each time, a delayed row not sent before its wait ends, a `done` the sent mark leaves
-alone, a row nobody confirms ending dead after eight
-sends, and two replays that overlap.

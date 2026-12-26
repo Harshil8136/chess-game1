@@ -8,8 +8,7 @@ a line changed meanwhile stays on the way. What is missing stays a line with no 
 `more` is false; what is broken is an item of its own, failed, with its picture. Undo:
 one's own, 5 minutes, while nothing changed. The slip (JPEG, PNG) is kept once with all that came
 in; `/receiving/in` finds the order of one that waits (`PUT /slips/waiting`, 7 days, 20 a person). What was ordered already goes in
-one a line (`POST /orders`, 100 at most). A supplier new to the CRM is added there
-by whoever may change customers.
+one a line (`POST /orders`, 100 at most). A supplier new to the CRM is added there.
 **Arrived**, **Not right** (held, failed or reported): lists with saved views and Filter.
 `receiving.costs.edit` sees landed cost; Scan fills boxes.
 
@@ -17,7 +16,7 @@ by whoever may change customers.
 (`receiving.create`, `receiving.receive`); `targets` names each item in.
 
 **An order to a supplier** (`/receiving/order`, `/api/receiving/purchases`, `purchase.ts`): what runs low in
-Stock, one part a supplier (who sent it last), prices from `lastPaid` for who sees costs. It takes the next
+Stock or a work order is short of (`asked=`), one part a supplier (who sent it last), prices from `lastPaid` for who sees costs. It takes the next
 `PO-` number and its lines are on the way at once. A person sends it: an email with a link to its PDF
 (`/hooks/receiving/order/…`, 30 days), or says it was ordered another way. It can change until something
 came, as a revision to send again.

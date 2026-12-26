@@ -73,7 +73,7 @@ A sideways row of views (`?view=`), each with its count (domains "1 of 2" until 
 
 | View | What it holds |
 | --- | --- |
-| **Addresses** | A pane per domain: its state tag (**Verified**, **Not verified yet**, **Not checked yet**) and when it was checked; its addresses with Edit and Remove; **Defaults** where two could serve. **Add an address** opens one dialog (domain as chips, **Everyday** first) |
+| **Addresses** | One table with each row's menu; **Defaults** where two could serve |
 | **Domains** | A pane per domain with **Check again**, the **Gmail, Yahoo and Outlook rules** line, and **Checks and DNS records: 2 of 3 pass** folded (open while failing); **Remove the domain** once it has no address |
 | **Kinds of mail** | Each kind's address; shown only when there are kinds |
 
@@ -82,4 +82,7 @@ What an address sends is a coloured tag everywhere: **Everyday mail** green, **C
 blue. **Edit** opens on a card of the address, then **Who it is from** (name, and Everyday, Bulk or
 Both; a default must hand over first, else the API refuses), **Replies** (empty means the address
 itself) and **Signature** (the composer). **Cancel** and **Save** stay at the foot. Each change
-returns to its view with its words or refusal.
+returns to its view.
+
+**Use for every email** (an address's menu, then marked **Every email**) sets the domain's default,
+`email.from_address` and every kind of mail; only for who may change the setting; not for bulk only, Gmail sign-in or a failing domain.

@@ -170,7 +170,3 @@ more first, `4307` too few database writes left today, `4308` too much linked to
 `4309` changed since it was read.
 
 Not built: a page for a stage's required fields and lost reason on one move; record access.
-
-## Tests
-
-`test/crm.test.ts` (manifest, records, rights), `scale` (rows at 100,000 contacts), one a subject, and the pages on the real API; the template's screens test holds each list, a record and the fields page to 10 queries.

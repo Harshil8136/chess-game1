@@ -21,4 +21,3 @@ Supabase, Neon or Turso can be changed, deleted and undone for 30 days
 | [timed-check-and-home](docs/timed-check-and-home.md) | The timed checks and Home; the services; Sign in with Airtable; Editing; hidden and masked columns |
 | [a-supabase-project-beyond-its-tables](docs/a-supabase-project-beyond-its-tables.md) | A Supabase project beyond its tables; a database's usage; questions in SQL |
 | [what-a-dialect-does](docs/what-a-dialect-does.md) | What a dialect does; finding the service; using it; errors; not built yet |
-| [tests](docs/tests.md) | Tests |

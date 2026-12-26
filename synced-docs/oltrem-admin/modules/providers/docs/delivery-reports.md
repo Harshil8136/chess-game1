@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/providers: delivery reports, detection, checks, credentials, tables, tests"
+title: "@oltrem/providers: delivery reports, detection, checks, credentials, tables"
 status: living
 owner: vendor
 last_verified: 2026-11-27
 sources: [modules/providers/src/webhooks, detection, registry.ts, module.ts, errors.ts]
 ---
 
-# @oltrem/providers: delivery reports, detection, checks, credentials, tables, tests
+# @oltrem/providers: delivery reports, detection, checks, credentials, tables
 
 > Part of [the @oltrem/providers README](../README.md).
 
@@ -109,9 +109,3 @@ kind, status, order). `0051` adds `usage`.
 
 A batch for Postmark (500 a call, broadcast stream), SendGrid, Mailgun and SES; until then they send
 campaigns one call a message.
-
-## Tests
-
-In the Workers runtime beside IAM. `definitions.test.ts`: every kit definition passes the contract.
-`adapters.test.ts` checks SigV4 against AWS's vector, `webhooks.test.ts` signatures made outside the
-kit. The other files are named after what they test.

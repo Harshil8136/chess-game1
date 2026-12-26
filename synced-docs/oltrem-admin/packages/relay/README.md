@@ -23,4 +23,4 @@ How the portal starts and finishes a trip, and why each check is there, is in
 
 | Part | Sections |
 |---|---|
-| [services](docs/services.md) | The services; its secrets; the seal key; setting it up (once, by the Vendor); tests |
+| [services](docs/services.md) | The services; its secrets; the seal key; setting it up (once, by the Vendor) |

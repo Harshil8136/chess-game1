@@ -123,8 +123,3 @@ Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.revise`
 | `0150` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version` |
 
 Block `38xx`: `KIT-E-3801` the quote can no longer change that way. `KIT-E-3804` the signing service did not take it, or none is connected.
-
-## Tests
-
-Under `test/`, each file's opening comment says what it proves.
-

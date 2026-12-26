@@ -15,4 +15,4 @@ address the customer proved: forms (their messages and replies), files shared wi
 | Part | Sections |
 |---|---|
 | [using-it](docs/using-it.md) | Using it; the door and Cloudflare Access; signing in; sign-in services; who may do what; the pages |
-| [routes](docs/routes.md) | The routes; tables; errors; not built yet; tests |
+| [routes](docs/routes.md) | The routes; tables; errors; not built yet |

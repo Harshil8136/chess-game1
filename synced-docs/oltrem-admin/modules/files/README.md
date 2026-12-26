@@ -15,6 +15,5 @@ This README is split by section, so each part can be read whole.
 | [folders-names-and-uploads](docs/folders-names-and-uploads.md) | Folders, names and uploads; what a file is, and room; links that end; file requests; shared with a customer |
 | [trash](docs/trash.md) | The trash; The pages; Search |
 | [routes](docs/routes.md) | The routes; Tables; Settings; Errors |
-| [tests](docs/tests.md) | Tests |
 
 **Home figure**: `added`, the files changed in the period, of the recent 50 the person may open.

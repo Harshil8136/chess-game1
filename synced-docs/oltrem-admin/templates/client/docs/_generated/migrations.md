@@ -224,6 +224,7 @@ Each kit file's integrity hash is in `kit.json`.
 | `0370_connect_links_source.sql` | `@oltrem/core-config` |
 | `0371_stock_find.sql` | `@oltrem/stock` |
 | `0372_forms_replied.sql` | `@oltrem/forms` |
+| `0373_server_commands.sql` | `@oltrem/server` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

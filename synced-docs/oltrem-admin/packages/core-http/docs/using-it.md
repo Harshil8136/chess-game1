@@ -133,13 +133,3 @@ With `off` (`@oltrem/core-config`), read once per request: a part's `/api/<id>/`
 answer 404 `KIT-E-0404`, `/healthz` leaves it out, `partsOff` rides on the request for the screens,
 its `scheduled` is skipped and its events are acknowledged without `onEvent` or `onHandled`, so the
 outbox sends them again once it is back.
-
-## Tests
-
-Inside the Workers runtime with a sample module of every route shape and one echoing the session
-hook: `test/app.test.ts` (the pipeline, hooks, shed, limiter, metrics),
-`test/identity.test.ts`, `test/local-door.test.ts`, `test/key-calls.test.ts` (API keys, idempotency),
-`test/worker.test.ts` (the handlers and retries), `test/parts.test.ts` (parts off), and
-`test/inner.test.ts` (the inner call: one pass, same refusals, told to `onChange`, the fallbacks).
-`test/replicas.test.ts` (sessions); `groupReads` is tested in the client template's
-`test/worker.test.ts` and `side-by-side.test.ts`.

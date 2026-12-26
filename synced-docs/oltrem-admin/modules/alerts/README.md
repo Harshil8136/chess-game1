@@ -125,7 +125,3 @@ each with its "What to do:" line and one press: its `fix` (an API route), else A
 | `0104` | `fix`: the one press offered on Needs you, as JSON |
 
 Not built: routes other than email; an alert emailed again while it stays open; snoozing.
-
-## Tests
-
-`test/alerts.test.ts`: all of the above, over the real settings reader and database.

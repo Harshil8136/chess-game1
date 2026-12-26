@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/customers: routes, tables, errors, tests"
+title: "@oltrem/customers: routes, tables, errors"
 status: living
 owner: vendor
 last_verified: 2026-11-26
 sources: [modules/customers/src/module.ts, customers.ts, services.ts, errors.ts]
 ---
 
-# @oltrem/customers: routes, tables, errors, tests
+# @oltrem/customers: routes, tables, errors
 
 > Part of [the @oltrem/customers README](../README.md).
 
@@ -61,9 +61,3 @@ bounds is `KIT-E-0422`, not there `KIT-E-0404`. The door answers in pages, never
 - Customers who sign themselves up.
 - The outbox keeps an email's text, code included, until sent: a direct database reader could see
   a code in its ten minutes.
-
-## Tests
-
-`test/customers.test.ts` and `test/pages.test.ts` say in their opening comments what they prove.
-The template's screens journey adds a customer, signs them in with the outbox's code, and shows
-their messages, a shared file and a quote accepted there, then its invoice owed and paid.

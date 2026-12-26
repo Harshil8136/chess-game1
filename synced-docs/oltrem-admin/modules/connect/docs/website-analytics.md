@@ -14,26 +14,22 @@ sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts, mcp.ts]
 
 Each connection is a providers instance of kind `analytics` (`src/definitions/analytics.ts`): its
 key sealed by the registry, its address built only from pinned fields.
-Email's pages neither list nor count one. `src/web.ts` reads each app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
+`src/web.ts` reads each app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
 before, each day, top pages, sources, countries, devices, browsers, events and people on the site
 now. A report may also hold events, goals, errors, stuck taps and recordings among its figures; entry
 and exit pages, regions, cities, systems and campaigns among its lists; visits by
 weekday and hour on the company's clock (`hours`, `zone`); kinds of source with their bounce and
 visit length (`channels`); page speed per device at 3 visits in 4 (`speed`); pages where visitors
 got stuck (`trouble`); right now (`now`); and the app's own page for each part (`links`). PostHog
-adds five recordings, the five errors met most (`issues`), a `funnel` of two to five steps, its `notes` on the whole site and the days before (`previousDaily`). A figure an app
-does not keep is left out.
+adds five recordings, the five errors met most (`issues`), a `funnel`, its `notes` on the whole site and the days before (`previousDaily`).
 
-**PostHog** is asked four HogQL questions, two at a time (it answers three at once per project):
+**PostHog** is asked four HogQL questions, two at a time:
 the figures (which must answer), where visitors came from, where they are and what they use with
-the hours, then speed, stuck taps, right now, recordings, errors and the funnel. Right now is
-also a question of its own (`web.live`). Its recordings (`src/web-visits.ts`) are two more
-questions side by side: the latest `RECORDINGS_MAX` (50) visits of the window, each joined with its
+the hours, then speed, stuck taps, right now, recordings, errors and the funnel. Its recordings (`src/web-visits.ts`) are two more: the latest `RECORDINGS_MAX` (50) visits of the window, each joined with its
 events and narrowed by `show` or `only`; and one visit's first 200 events (`VISIT_ID` checks its
 id) told as steps, a stuck or repeated tap folded into the tap it marks. A funnel step is
-a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote, so
-it is safe in the question), kept on the connection as the providers option `steps` and counted
-with `windowFunnel` (each step within a day of the one before). One not answered is named in `missing`.
+a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote), kept on the connection as the providers option `steps` and counted
+with `windowFunnel` (each step within a day of the one before).
 
 **Cloudflare's domain** (`src/edge*.ts`): beside a site tag, or alone, a Cloudflare connection reads
 its website's domain (`zone`, else the token's only domain; a token made for Web Analytics alone is
@@ -41,14 +37,22 @@ left quiet). The report says only what is `worth` a look: requests stopped, DMAR
 rose, the slowest on a phone. The pages: **requests** (`httpRequests1dGroups`, up to 90 days; hosts,
 pages, cache answers, who asked by the hour (`edge-kinds.ts`) and failed addresses 30), **workers** (against 100,000 a day; needs Account
 Analytics Read), **stopped** (by reason and day, the latest 20; one of them with what the
-same visitor did in 24 hours: its address is asked for on the server and never leaves
-`edge-stopped.ts`), **domain** (lookups; records, certificate and registrar where the token reads
+same visitor did in 24 hours, their address kept on the server), **domain** (lookups; records, certificate and registrar where the token reads
 them; a server's address and a TXT's words are left out) and **mail** (SPF, DKIM, DMARC and MX from
 public DNS, Email Routing, Turnstile). The days before show where Cloudflare still keeps them.
 
+**One visitor let through** (`connect.webPass`, `src/edge-pass.ts`): an IP Access rule on that zone
+allows the one address of the event, asked of Cloudflare again by its ray. Only a stop that Cloudflare
+documents Allow to pass over (`LIFTED`), at most a week old, qualifies. The rule's note is `PASS_NOTE`; only a rule with
+exactly that note, mode, zone and one address is ever deleted. What is open (20 at most, no address) is
+in `oltrem_meta` (`connect.passes:<company>`); the job `connect.pass-end` ends each a day after its
+`created_on`. A key needs Zone, Firewall Services, Edit. A restore keeps today's list. With Integrations
+switched off the job does not run, so nothing ends until it is on again. A connection lost any other way
+than Remove leaves its rule at Cloudflare: the job fails once and names it, to delete by hand.
+
 **The other six apps** fill the same parts where their APIs allow (the table below). A report's
 calls are shared: `WEB_CALLS` (40 of the 50 a request may make) split evenly between the
-apps (`how.calls`). Each asks its first answer, then its other parts while its share lasts. A part it does not know (400, 404) is left out; other failures are named in `missing`. All but Cloudflare give places, systems and campaigns. Hours on the app's own clock (Plausible, Google
+apps (`how.calls`). A part it does not know (400, 404) is left out; other failures are named in `missing`. All but Cloudflare give places, systems and campaigns. Hours on the app's own clock (Plausible, Google
 Analytics, Fathom) carry no `zone`. Each part links the app's own report (`links`).
 
 | App | Asked through | Other parts | Not given |
@@ -81,7 +85,7 @@ service. Each answers figures
 and blocks, at most three queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts,
 error states, emailed reports and notes each need one more permission, optional at the
 sign-in; a refusal names it in `needs`, and `posthog-access.ts` asks each for one row (Settings, never kept). Errors (`src/posthog-health.ts`) are
-counted from the events, so they show without it. What came with an event
+counted from the events. What came with an event
 (`src/posthog-events.ts`) leaves out what may name a person, or that only one sent. `connect.webAct` (`src/posthog-acts.ts`) changes one
 thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out. What changed, Pages,
 Campaigns, one goal and Broken links are one reading (`visit-service.ts`; its shapes, PostHog's too, in `visit-reads.ts`):
@@ -90,7 +94,7 @@ a service (`<service>-pages.ts`) says what it `knows` and answers `read`. Broken
 
 | Route (`/api/connect`) | |
 |---|---|
-| `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check; a sign-in's fields never listed |
+| `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check |
 | `POST /analytics` | Connect one (`definitionId`, `fields`, `label`), then a first check; the same site twice is `KIT-E-0422`; typed tokens, or a key for a sign-in-only app, are refused |
 | `GET /analytics/:id` | Its open fields, its last check |
 | `GET /analytics/:id/report?days=` | Its report (7 by default) |
@@ -120,7 +124,7 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 `/client/cloudflare`. Its token opens that server, not the API: every question goes through its
 `execute` tool as one `cloudflare.request(…)` built from data, never typed text (`src/mcp.ts`),
 renewed at `mcp.cloudflare.com/token`. The sites are each account's Web Analytics sites (up to 4
-accounts). A connection with a key reads the API.
+accounts).
 
 1. **Continue with <app>** posts `/connect/start`; the person allows access (read; optional
    changes for PostHog and Cloudflare).
@@ -136,7 +140,7 @@ accounts). A connection with a key reads the API.
    key (`setCredential` with `replace`); then a first check.
 
 A renewal happens just before a read, from `RENEW_EARLY_MS` (5 minutes) before the end; of two at
-once, the loser reuses the winner's tokens. A refusal says to press Reconnect. A pasted key drops
+once, the loser reuses the winner's tokens. A pasted key drops
 the tokens, and signing in the key.
 
 **The check** (`connect.analytics-check`, every 3 hours, "Check the analytics apps" on Scheduled

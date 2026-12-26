@@ -106,8 +106,4 @@ that way, `3303` that receipt cannot be kept, `3304` no receipt, `3305` not bill
 Not built: mileage and per-diem; limits and two answers above an amount; reading the amount from the
 photo; paying from the portal; receipts in the files' storage check.
 
-## Tests
-
-Each file under `test/` opens with what it covers.
-
 **Home figures.** `home:` is `spent`: claims approved or paid in the period, in the main currency, with a chart.

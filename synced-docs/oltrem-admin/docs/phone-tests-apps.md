@@ -20,6 +20,7 @@ P4720, P4721 and the services of 23 December: the same list.
 |---|---|---|
 | P4723 | Ask AI: "who hasn't paid" | Real answers |
 | P4724 | Ask AI: "always email from …" | A card, and what is left |
+| P4725 | Ask AI: "quote [customer] 2 chairs at 50" | A quote with their address |
 
 ### More services, 23 December
 

@@ -153,3 +153,5 @@ Worker code is tested inside the Workers runtime against local D1, KV and R2 wit
 applied (`@cloudflare/vitest-plugin`); the tool and the scripts on Node. The client template's
 `test/` runs whole journeys through the real pipeline: sign-in, first run, permissions, providers,
 alerts. Rows written in one test stay for the next in the same file, so each test makes its own.
+The clock stands still inside a check, so a time limit is measured on the sandbox. A test file says
+what it covers in its first lines or its tests' names; a README does not list them.

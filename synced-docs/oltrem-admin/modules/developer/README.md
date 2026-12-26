@@ -82,9 +82,3 @@ KEK, `2604` the same webhook just added.
 
 Not built: events beyond what is audited (a module records a system action instead), and a webhook
 per place.
-
-## Tests
-
-`test/developer.test.ts` opens with what it covers, in the Workers runtime with the real
-scheduler and a receiver that checks each signature. The client template's screens test opens the
-pages.

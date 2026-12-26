@@ -24,7 +24,8 @@ or variable.
 | `web` | The website reports from the Apps page (`WebReport`, `src/types.ts`); the page's call hands in the company's clock and `waitUntil` |
 | `webApps`, `webApp`, `webLive` | The apps with their logos; one app's full view (its report, its kind, the apps to move between) and its right now; null for an app that is not the company's |
 | `webRecordings` | One PostHog app's recordings: figures, the latest 50 visits, one visit's steps; null for another app |
-| `webList` | One app's list (`of`), such as PostHog's events, or Cloudflare's protections; null for an app without it |
+| `webList` | One app's list (`of`); null for an app without it |
+| `webPass` | Lets one visitor Cloudflare stopped through for a day, or stops it |
 | `webReplay` | One PostHog recording for the player; null for any other app |
 | `modules` | The modules whose `report` sections are listed and whose money and steps the summaries read |
 | `events` | More marks on the trend (the template: each day a version went live) |
@@ -79,14 +80,22 @@ since one passed) and `iam`'s "Who has access" (people who can sign in, added an
 keys in use). Marked in `analytics.summary_month`, keyed by month and Owner; a day not due costs
 one read; an empty month is marked and sends nothing.
 
+## The AI report
+
+`/analytics/report` lists what to fix on the website by fixed rules (`src/report-rules.ts`), with no
+AI key, as one Markdown file: totals only, words from outside cleaned and marked as data. A person
+copies or downloads it; an AI app with `analytics.read` asks `GET /api/analytics/web?file=report`.
+The last one is kept as task ids and figures in `oltrem_meta`, to compare with. A service with a read
+that failed is named, not compared, and keeps its kept tasks. "A new one each
+month" is off until switched on; Home says when it is ready.
+
 ## Unusual days
 
 An extra (`analytics.unusual`) that starts off (migration `0103_parts_unusual_off.sql`). With
 `alerts`, the daily job compares yesterday's actions, and each website app's visitors (or page
 views), with the same weekday's average over the four weeks before (`UNUSUAL.samples`, three at
 least): a move of `share` (half) or more from a usual day of `least` (10) or more raises one
-warning (`analytics.unusual`, "Tuesday 2026-12-08 had 75% fewer actions in the portal than a usual
-Tuesday"); a usual day resolves it. The page shows it for the last full day.
+warning (`analytics.unusual`); a usual day resolves it. The page shows it for the last full day.
 
 ## The page
 
@@ -95,7 +104,7 @@ Tuesday"); a usual day resolves it. The page shows it for the last full day.
 | `/analytics` | Tabs on the title's line: **Overview**, **Money**, **Portal use**, and under More **Customers**, **Work**, **Email**, **Services**, each where a module brings a section; an empty tab opens the Overview. `days=`, `from=`, `who=`, `metric=`, `area=` or `action=` without a tab is the activity view. A period row on every tab but the Overview and Portal use (`PERIODS` 7, 30, 90, and **Custom**: any 1 to 90 days of the last year against as many before, without audit links), **Earlier** and **Later** stepping by as many days. An area or action picked (`area=`, `action=`) narrows Activity to it under a **Showing** row (All areas, the area, the action) |
 | Overview | A month (`month=2026-12`, a year back) against the same days of the one before, `src/overview.tsx`, its figures in `src/overview-data.ts`: money received adding up day by day with the goal (Goals, invoices' Paid; one line for each other currency, never added), or without invoices the first of bookings, quotes, forms, customers and tasks with anything counted; from visit to paid (two steps at least); what changed (four moves of a tenth or more, a count or share only with five behind it); who paid most; tasks done by person. Ten queries at most. Opened under 14 days ago with under five payments: `GET /firsts` and what the page can count |
 | Portal use | A month: a square a day for each person, people's hours, what ran by itself, what was refused, from `GET /use` in one batch. "See every action" (`days=30`) is the activity view |
-| Activity view | Whose work (`WHO`: everyone, people, automatic, vendor); six figures with moves, five switching the chart; **Each day**: one trend of that figure with the period before dashed, a day opening in the log, `MARKS` (campaigns out, invoices sent) and `events` as dotted lines, the days as a table; **What stands out** in sentences, with an unusual last day; **Who did the work** as bars; **When work happens** in shades; **By area** with trends, **Most frequent** in words, **People** (new, came back, busiest), **Work done**, **Refused or failed**, **Latest in the log** (10 rows, for a holder of `audit.read`, each opening its day). The panes stack in three columns (`PaneStacks`), in order on a phone. An area row opens that area's report, an action row its own, a refused row it on Refused, a part of Whose work that kind; in a focus the titles name it, and people and hours are read from the log |
+| Activity view | Whose work (`WHO`: everyone, people, automatic, vendor); six figures with moves, five switching the chart; **Each day**: one trend of that figure with the period before dashed, a day opening in the log, `MARKS` (campaigns out, invoices sent) and `events` as dotted lines, the days as a table; **What stands out** in sentences, with an unusual last day; **Who did the work** as bars; **When work happens** in shades; **By area** with trends, **Most frequent** in words, **People** (new, came back, busiest), **Work done**, **Refused or failed**, **Latest in the log** (10 rows, for a holder of `audit.read`, each opening its day). An area row opens that area's report, an action row its own, a refused row it on Refused, a part of Whose work that kind; in a focus people and hours are read from the log |
 | Module tabs | The open tab's sections from `GET /api/<module>/report` as the person, side by side: figures with moves, a daily line with the period before, lists linking their pages, money in its currency; a 403 is left out, a failure said. Money opens on six months of money in, and out while Expenses is on in the same currency, the pressed month's payers, what brought them (each payer's CRM source), costs, and what is owed (`src/money-tab.tsx`) |
 | `/analytics/csv` | The period's days: actions, automatic, vendor, people, sign-ins, refused, failed |
 
@@ -104,9 +113,9 @@ Days are UTC; hours on the company's clock. Whose work narrows actions, not peop
 ## The Analytics section
 
 The menu's own group: a row for each connected service, or one row
-**Analytics** (`/analytics/services`: what can be connected, and what each gives) while none is.
+**Analytics** (`/analytics/services`: what can be connected) while none is.
 `src/services.tsx` is the map, one entry a page; `src/service-page.tsx` answers, `src/service-body.tsx`
-draws, with `src/visit-body.tsx` for the pages all services share. Without Integrations (`connect` off): no row.
+draws, with `src/visit-body.tsx` for the shared pages. Without Integrations (`connect` off): no row.
 
 | Address | Tabs, and the pages in them |
 |---|---|
@@ -115,25 +124,23 @@ draws, with `src/visit-body.tsx` for the pages all services share. Without Integ
 | `/analytics/google` | Overview, What changed. Sources, Campaigns. Pages, Broken links. Actions: Key actions, Funnel, Sales. Audience |
 | `/analytics/plausible`, `umami`, `matomo`, `fathom` | The same without what a service lacks; Umami adds Retention, Fathom has Events |
 | `/analytics/cloudflare` | Overview, What changed. Speed. Traffic: Requests, Workers. Security: Stopped, Protection. Domain: Address, Mail and forms |
-| every service, `/settings` (head menu) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions and this month's use of its allowance; a sign-in that left something out lands here |
+| every service, `/settings` (head menu) | Whether it answers, Reconnect or Change the key, Disconnect; PostHog's permissions and month's use; a sign-in that left something out lands here |
 
-- **A board** (`src/board.tsx`, `/ui/anq.js`) draws one reading in many ways: a view, a kind, a
-  country, a day or a shorter period is worked out in the browser, never asked for again. The view
-  picked is kept in the browser. A new view is one function in `shape-views.js`.
+- **A board** (`src/board*.tsx`, `/ui/anq.js`) draws one reading in many ways: Requests, Searches,
+  Traffic, all services. Views, days and shorter periods are worked out in the browser. A new view is one function in `shape-views.js` or its shape's `anq-*.js`.
 - A page is `<service>/<slug>`. `days=` 7, 30 or 90 (kept from page to page), `site=` picks one of
   two websites of the same service, `item=` opens one thing (an error or event with `entry=`, in the
   side panel; on Paths the first page, `end=` the last), `only=` keeps to some visits (a row of
   Traffic, `step:2`, `issue:`), `narrow=` a device, a month, images; `live=1` is right now
-  (every 30 seconds, Google Analytics 60; nothing new answers 204).
+  (every 30 seconds, Google Analytics 60).
 - A flag goes off at once, with an Undo; on asks first. A test is won only when PostHog says so.
-- `/analytics?tab=website&app=<connection>` goes to that service. An unknown page goes to its
-  first.
+- `/analytics?tab=website&app=<connection>` goes to that service, an unknown page to its first.
 - **A change** (a flag, a note, funnel steps) needs `connect.analytics.manage`; others see no
-  button. The audit row says the page, the act, the item and the value.
+  button.
 - A page the service has not allowed names the permission, with the way to Settings for who may;
   any other failure is said with its fix, a kept copy with its age.
 - Visitors are never named and no address or email is shown. A visit plays in the page, and a
-  heatmap's page is drawn from one on a press (`/ui/replay.js`). The look is `/ui/an*.css`.
+  heatmap's page is drawn from one on a press (`/ui/replay.js`).
 
 ## The routes
 
@@ -142,17 +149,18 @@ draws, with `src/visit-body.tsx` for the pages all services share. Without Integ
 | `GET /firsts`; `GET /use` (`month`) | `analytics.read`, company-wide | the first day counted and the firsts worth saying; the month of Portal use |
 | `GET /activity` (`days` 1 to 90, default 30; `to` in the last year; `who`; `area` or `action`) | `analytics.read` | `range` with `to`, the marks, an unusual last day, both periods' totals and days, areas (`trended` 8) with moves and daily counts, the `top` (10) actions, the `problems` (6) refused or failed most, people (`busiest` 8), the week of hours, the named work, how far the counts reach and rows waiting; with `area` or `action` all narrowed (`focus`), and `log` (10 rows) for `audit.read` |
 | `GET /web` (`days`) | `analytics.read` | `wired`, each app's report, `failed` |
-| `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`logo`, its provider id), `failed`; no figures read |
-| `GET /web/:id` (`days`, `only`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); `only=device:Mobile` reads those visits alone (PostHog); 404 for any other id |
+| `GET /apps` | `analytics.read` | `wired`, each app with its name and logo (`logo`, its provider id), `failed` |
+| `GET /web/:id` (`days`, `only`) | `analytics.read` | One app's report, its `service`, the `apps` to move between and `manage` (the reader holds `connect.analytics.manage`); `only=device:Mobile` reads those visits alone (PostHog); else 404 |
 | `GET /web/:id/live` | `analytics.read` | That app's right now (PostHog, Google Analytics): visitors in 5 minutes, pages in 30, views a minute; 404 otherwise |
 | `GET /web/:id/recordings` (`days`, `show`, `visit`, `only`) | `analytics.read` | PostHog's recordings; unknown `show` or id 422; 404 for another app |
 | `GET /web/:id/list` (`of`, `days`) | `analytics.read` | That app's events, visitors, privacy choices (PostHog; `records`: may open their consent records), protections (Cloudflare); 404 without that list |
 | `GET /web/:id/replay` (`visit`, `from`, `to`) | `analytics.read` | One recording for the player: its blocks (`key`, `start`, `end`), or with `from` and `to` (at most 20, else 422) that run as `application/x-ndjson`; a refusal is `{ok: false}` with the fix; 404 for another app |
 | `GET /web/:id/part` (`of`, `days`, `item`, `narrow`) | `analytics.read` | One page of the service's own ([which](../connect/docs/website-analytics.md)): figures and blocks, and `manage`; unknown `of` 422, 404 without it |
 | `POST /web/:id/act` (`of`, `act`, `item`, `value`) | `analytics.read` and `connect.analytics.manage` | One change in the service: `{ok, done}` or why not |
+| `POST /web/:id/pass` (`ray`), `DELETE /web/:id/pass/:ray` | the same, by a person, never an API key | That visitor let through, or no more: `{ok, zone, until}` or why not |
 | `GET /parts` | `analytics.read` | The modules' sections (module, title, tab), whether `web` is wired, and today (UTC) |
 
-**AI (round 16, phase 2, with the AI add-on).** `GET /ai/state`, `POST /ai/explain` (`analytics.read`
+**AI (with the AI add-on).** `GET /ai/state`, `POST /ai/explain` (`analytics.read`
 and `ai.assistant.run` at the company). **Explain this chart** under each trend chart sends its
 own numbers (at most 400 points), never rows, to the writer slot (feature `analytics`),
 fenced; a card with its cost; nothing saved.
@@ -168,8 +176,3 @@ Counts and ids the log already holds, never what changed. No errors of its own: 
 
 - Website visitors without an analytics app (a website edition, with a privacy choice).
 - Days in the company's zone (the hours already are).
-
-## Tests
-
-Under `test/`, each file's opening comment says what it proves; the template's screens test opens
-the page before any count and after a tick, and downloads the CSV.

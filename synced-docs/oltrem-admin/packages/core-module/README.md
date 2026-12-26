@@ -5,7 +5,7 @@ defined so a bad one fails the build. So far: the id and the version, the capabi
 bit plane, the API routes with their capability and schema, the event types a module handles, its
 jobs, its flows, its health checks, the migrations it ships, the settings and errors it owns, and
 the scheduled hook, its pages, Home cards and public hooks (`pages`, `home`, `hooks`), the money it
-knows is coming (`ahead`), what a bank line may pay (`bank`), what it knows of a job's money and hours (`costing`), its stops on a job's line from question to money (`story`, joined by `storyOf`), photos (`src/photos.ts`); a customer letter's parts (`Letter`). Words
+knows is coming (`ahead`), what a bank line may pay (`bank`), what it knows of a job's money and hours (`costing`), its stops on a job's line from question to money (`story`, joined by `storyOf`), photos (`src/photos.ts`); a customer letter's parts (`Letter`) and the email a module asks for (`PortalMail`). Words
 in other languages and per-module docs are not on the manifest. A date is written with `dateWords(at, how)`, never `toLocaleDateString` or a formatter made per row (37 µs each); `dayIn(at)` is its day here. `short(text, max, what)` trims a text and refuses a long one.
 
 ## Contents

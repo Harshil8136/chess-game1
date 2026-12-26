@@ -103,12 +103,8 @@ seal or open asked without its tenant and row; `1307` a recipient that is not an
 
 ## Bytes (`@oltrem/core-crypto/bytes`)
 
-`b64url`, `fromB64url` (unpadded only), `hex`, `sha256Hex` and `verifyHmac`: the one copy every
+`b64url`, `fromB64url` (unpadded only), `hex`, `sha256Hex`, `packJson` and `unpackJson` (a value in an address, any alphabet), `sameText`, `verifyHmac`, `newToken`, `randomHex` and `randomCode`: the one copy every
 package imports, so an encoding never drifts between writer and reader.
 
 `envelopeOnce(kekOf, noKey?)` (main entry): the envelope made once per isolate from the first
 request's secret, again on a new secret or a failure; every sealing store uses it.
-
-## Tests
-
-Each file under `test/` says what it covers in its first lines.

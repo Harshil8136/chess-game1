@@ -67,7 +67,3 @@ Block `34xx`: `KIT-E-3401` the tag names another item, `3402` not a person of th
 `3403` it can no longer change that way.
 
 Not built: photos, signatures at hand-over; value.
-
-## Tests
-
-Each file under `test/` opens with what it covers.

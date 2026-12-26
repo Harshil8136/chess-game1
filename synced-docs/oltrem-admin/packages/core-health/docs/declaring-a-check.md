@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/core-health: declaring and running checks, status pages, watched addresses, tables, tests"
+title: "@oltrem/core-health: declaring and running checks, status pages, watched addresses, tables"
 status: living
 owner: vendor
 last_verified: 2026-11-26
 sources: [packages/core-health/src/health.ts, watched.ts, test]
 ---
 
-# @oltrem/core-health: declaring and running checks, status pages, watched addresses, tables, tests
+# @oltrem/core-health: declaring and running checks, status pages, watched addresses, tables
 
 > Part of [the @oltrem/core-health README](../README.md).
 
@@ -125,14 +125,3 @@ show host and path, never the query.
 |---|---|---|
 | `0009` | `oltrem_health` | `id`, `module_id`, `lane`, `status`, `message`, `checked_at`, `ms`, `failures`, `open_since`; written only by the job |
 | `0014` | `oltrem_budgets` | `id`, `used`, `day`, `measured_at`, `tried_at`, `problem`; written only by `health.measure` |
-
-## Tests
-
-| File | What it proves |
-|---|---|
-| `test/health.test.ts` | Rows; a problem opens on the second failure, closes on a pass; throws and timeouts recorded; undeclared rows left out; the tick's job; the contract's refusals |
-| `test/budgets.test.ts` | A stand-in for Cloudflare: every figure read, warn and fail lines, jobs paused and resumed, a missing key named with its fix, Workers Paid, the queue's backlog |
-| `test/status-pages.test.ts` | Only with pages; minor OK, major warns; no answer or another shape said and OK |
-| `test/watched.test.ts` | Each failure and warning; public addresses only; the query never shown |
-| `test/parts.test.ts` | A switched-off module's checks not run or listed, its problem closed |
-| `test/check-again.test.ts` | Check again: a minute's rest, 404 and 403, a pass closing; `problemOf` titles, fixes and What to do |

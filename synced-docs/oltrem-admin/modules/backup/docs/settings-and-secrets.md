@@ -1,12 +1,12 @@
 ---
-title: "@oltrem/backup: settings and secrets, the table, error codes, tests"
+title: "@oltrem/backup: settings and secrets, the table, error codes"
 status: living
 owner: vendor
 last_verified: 2026-12-04
 sources: [modules/backup/src/backup.ts, errors.ts, migrations]
 ---
 
-# @oltrem/backup: settings and secrets, the table, error codes, tests
+# @oltrem/backup: settings and secrets, the table, error codes
 
 > Part of [the @oltrem/backup README](../README.md).
 
@@ -62,9 +62,3 @@ A public key that is not an `age1` recipient is `KIT-E-1307` (`@oltrem/core-cryp
   module that owns it.
 - The cache (KV) and the Worker's secrets are not copied: the cache fills itself again, and the
   secrets are made again from the Key recipes page.
-
-## Tests
-
-`test/backup.test.ts`, inside the Workers runtime on the real migrations, with Cloudflare's API and
-the signed address scripted and the Workflow a stand-in. The browser's side of Test a copy is in
-`packages/screens/test/backup-open.test.ts`, on copies the kit's own age writer locked.

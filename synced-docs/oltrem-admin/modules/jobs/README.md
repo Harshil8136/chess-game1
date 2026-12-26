@@ -67,10 +67,3 @@ switched-off ones.
 
 Not built: a throttle and a run whose log streams to the page; **Run now** answers once the run
 ends, within the free plan's CPU.
-
-## Tests
-
-| File | Covers |
-|---|---|
-| `test/jobs.test.ts` | The manifest; capabilities; every job listed by part; a failed run, run soon, pause and resume read back as activity; run now and its permission; a timed pause ending; pause all and resume all; a switched-off part; the status order, last and next run, schedules in words |
-| `test/pages.test.ts` | the grouped list, its filter and fragment; the sheet, its forms and the redirect; History; the Why notes |

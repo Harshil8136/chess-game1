@@ -59,8 +59,3 @@ refusals too: `records.list-create`, `-update`, `-remove`, `records.field-add`, 
 Block `2200`–`2299`: `KIT-E-2201` a value does not fit, `2202` the list still has records, `2203`
 the limit of lists or fields, `2204` the name is taken, `2205` somebody
 else changed the value first.
-
-## Tests
-
-`test/records.test.ts` and `test/views.test.ts`: every route by place and capability,
-values by kind, files in and out, Undo, the audit without values.

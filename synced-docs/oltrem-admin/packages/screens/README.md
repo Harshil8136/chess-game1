@@ -29,4 +29,4 @@ This README is split by section, so each part can be read whole.
 | [frame](docs/frame.md) | The frame: toolbar, reads, saved views, record panel, bell, bulk, sidebar, groups, tabs, width |
 | [frame-2](docs/frame-2.md) | The frame: account, phone bar, one sidebar; no reloads; the page alone; live blocks |
 | [frame-3](docs/frame-3.md) | The frame: compose boxes, the composer, what the script leaves to the browser, Not found |
-| [stylesheet-and-the-script](docs/stylesheet-and-the-script.md) | The stylesheet and the script; Not here yet; Tests |
+| [stylesheet-and-the-script](docs/stylesheet-and-the-script.md) | The stylesheet and the script; Not here yet |

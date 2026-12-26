@@ -74,7 +74,3 @@ of a repository.
 
 `github_runs` (migration `0013_github.sql`), as above, with an index on `reported_at`. The
 module's errors are `KIT-E-1701` to `KIT-E-1703`.
-
-## Tests
-
-`github.test.ts` and `clients.test.ts`, inside the Workers runtime on the real migration.

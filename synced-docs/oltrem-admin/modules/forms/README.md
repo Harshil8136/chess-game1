@@ -118,7 +118,3 @@ automations hear of it.
 Block `2300`–`2399`: `KIT-E-2301` a value does not fit, `2302` the limit of forms or fields, `2303`
 the name is taken, `2304` no email to answer, `2305` too many answers, `2306` changed by someone else. Not visible is `KIT-E-0404`,
 not allowed at the place `KIT-E-0403`.
-
-## Tests
-
-`test/forms.test.ts` runs in the Workers runtime on a company with two places, four roles and five people; migrations `0071` and `0175` have their backfills tested.

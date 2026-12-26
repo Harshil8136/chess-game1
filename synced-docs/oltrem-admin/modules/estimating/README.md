@@ -6,7 +6,7 @@ Bit plane 55, each at a location: `estimating.read`, `.edit`, `.rates.edit` (als
 | Part | What it is |
 |---|---|
 | Rate | An hour of work, a material (waste, sold by the sheet) or outside work |
-| Estimate | Its lines priced for up to five quantities: set-up once, the rest a piece, then profit and a least price |
+| Estimate | Can start from a typed line. Its lines priced for up to five quantities: set-up once, the rest a piece, then profit and a least price |
 | Price | `src/sums.ts` alone (the script too) |
 | Asked | A website form's answer (`prices`, `src/asked.ts`) waits until priced, once for each part; `asked` keeps `form/answer` |
 | Quote | A draft in Quotes, as the person; its work order takes over steps, times and material |

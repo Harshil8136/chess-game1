@@ -13,4 +13,4 @@ goes back holds unsent mail for a look; the copies cover a lost database or a mi
 | Part | Sections |
 |---|---|
 | [using-it](docs/using-it.md) | Using it; what a run does; the files; a second copy outside; the nightly extra; routes; health; the drill |
-| [settings-and-secrets](docs/settings-and-secrets.md) | Settings and secrets; the table and the error codes; not built yet; tests |
+| [settings-and-secrets](docs/settings-and-secrets.md) | Settings and secrets; the table and the error codes; not built yet |

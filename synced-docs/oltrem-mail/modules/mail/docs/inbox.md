@@ -56,7 +56,7 @@ sources: [modules/mail/src/arrival.ts, inbox.ts, module.ts, reader]
 | `POST /api/mail/inbox/threads/:id/task` | `mail.inbox.read`, and the kit's `tasks.manage` | a task at the mailbox's place (`title`, else the subject; `notes`, `assignee` by email, else the person; `dueOn`), a link back in its notes and an internal note here, through `MailAddonDeps.tasks`, once: with no `title` again it answers that task (`made: false`; migration `1048`); `mayTask` says whether to offer it |
 | `GET /api/mail/inbox/threads/:id/presence` | `mail.inbox.reply` | the WebSocket upgrade to the conversation's `MailPresence` room; 404 without the `presence` dep, 426 without an upgrade |
 | `POST /api/mail/inbox/threads/:id/reply` | `mail.inbox.reply` | answer the latest message (`body`, `all`, `remind` of 1, 3 or 7 days) |
-| `GET`, `POST /api/mail/inbox/rules`, `DELETE .../rules/:id` | read; manage | the rules and blocked senders; add and remove a rule (`automate`: automations hear of a team mailbox's new conversation as `mail.arrive`) |
+| `GET`, `POST /api/mail/inbox/rules`, `PATCH`, `DELETE .../rules/:id` | read; manage | the rules and blocked senders; add, change, remove a rule (`automate`: automations hear of a team mailbox's new conversation as `mail.arrive`) |
 | `POST`, `DELETE /api/mail/inbox/blocked` | `mail.inbox.manage` | block or unblock an address or `@domain` |
 | `GET /api/mail/inbox/room`, `/usage` | `mail.inbox.read` | the room (see Room) |
 | `GET /api/mail/inbox/labels` | `mail.inbox.read` | the team's labels with their colours: those made, then those only a rule puts on |

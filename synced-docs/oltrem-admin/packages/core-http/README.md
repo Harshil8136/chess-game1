@@ -10,4 +10,4 @@ the three Worker handlers (`fetch`, `scheduled`, `queue`) from one place.
 | Part | Sections |
 |---|---|
 | [pipeline](docs/pipeline.md) | The pipeline; what is told; Idempotency-Key; the inner call; the router |
-| [using-it](docs/using-it.md) | Using it; hooks and API keys; startup, session and identity; the local door; the three handlers; tests |
+| [using-it](docs/using-it.md) | Using it; hooks and API keys; startup, session and identity; the local door; the three handlers |
