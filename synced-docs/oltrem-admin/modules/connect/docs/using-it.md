@@ -124,7 +124,7 @@ An item with a `page` links back to it. `POST /google-calendar/events` and the a
 `/data/connect/supabase` and `/data/connect/airtable` offer the sign-in to `data.manage` at the
 company once the relay is set; starting it without that is refused before the trip. The answer is
 never saved on the way back: it is held sealed under the KEK in a second 10-minute cookie
-(`oltrem_connect_trip_held`, HttpOnly, Path=/connect), and the page asks "Connect <project>?".
+(`__Secure-oltrem_connect_trip_held`, HttpOnly, Path=/connect), and the page asks "Connect <project>?".
 Only **Connect** (`POST /api/connect/oneclick/held` with `use`) opens it, while the person still
 holds `data.manage`, and saves it through `POST /api/data/connections` (fresh sign-in).
 Afterwards the cookie keeps only `made.<id>`, so Back or a second press opens that connection

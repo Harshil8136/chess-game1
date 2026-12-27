@@ -56,8 +56,6 @@ bounds is `KIT-E-0422`, not there `KIT-E-0404`. The door answers in pages, never
 ## Not built yet
 
 - A setting to switch the emailed code off for a company whose customers all use a service.
-- The ID token's signature checked against `jwks_uri`; today TLS to the token endpoint stands for
-  it, as the standard allows.
 - Customers who sign themselves up.
 - The outbox keeps an email's text, code included, until sent: a direct database reader could see
   a code in its ten minutes.

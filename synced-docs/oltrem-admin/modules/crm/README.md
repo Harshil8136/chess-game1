@@ -106,7 +106,7 @@ but the actor through `send`. A note may mention up to
 | `/crm/:object/:id` | The facts strip; three columns: About (empties folded), the middle's **Overview** (pinned entry, composer, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (unlink under "…", Portal access **Invite**); phone and panel `?tab=`; **Follow**, **Call**, **Email**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band (3 alike: one line), figures, directions, a visit ended on its page (`visit.tsx`), day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
 | `/crm/team`, `/:who` | A square a record by person, late, off until; `?share=` draws nobody's work on the rows of `crm.edit` first |
-| `/crm/reports` | Deal tiles, pipeline by stage, won/lost and win rate by owner (90 days, `?days=30\|365`), won by month (12 months), activities per person (7 days); CSV each but the months |
+| `/crm/reports` | Bars by tone, lying if a name would be cut; views by choice (first pipeline; 600 open and 600 closed deals read); five figures; won/lost, win rate, won by month (12), activities (7 days) as unseen tables; CSV ×4 (`?days=30\|365`) |
 | `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Undo**, a day |
 | `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back; a project also from a finished one's steps (`project-like.tsx`) |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
@@ -121,7 +121,7 @@ the bar sets stage (lost: why), owner, close date, status or lifecycle, up to `B
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
 **Add** asks few fields; **More details** the rest; text about them fills the rows (`/ui/crm-new.js`), a deal's line too (`crm-deal.js`, `GET /pace`), a known name is named (`GET /same`), a known email filled in (`into`); type to find records
-(`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`peek.tsx`; what it holds: `peek-rows.tsx`).
+(`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`peek.tsx`; rows: `peek-rows.tsx`; its next step is typed there: `client/nx.js`).
 A record shows what the other parts hold for its people (`related`), a deal and its project by the deal's id too; each Add opens a new quote or invoice for them.
 `store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** when one went, else **note**. `store.dealWon` (off by default) wins a deal when a customer accepts its quote, the total as its amount in the same currency, unless the won stage asks for more. Both skip below the write floor and never throw.
 

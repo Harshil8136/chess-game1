@@ -41,7 +41,7 @@ password fields, never put back into a page.
 | Make it send (held mail released, `POST /api/email/release`), take out of use, remove; paste the key again | `.../activate`, `.../disable`, `DELETE`; `.../credential` | Its key |
 | Alerts: assign to me; resolve with a reason (words needed for Other) | `POST /api/alerts/items/:id/acknowledge`, `.../resolve` | `?done=acknowledged`, `alert-resolved` |
 | Audit export: two dates (7 days default), fetched by the browser | `GET /api/audit/export?since=&until=` | The CSV |
-| Theme (`POST /do/theme`, `theme` and `back`) | The `oltrem_theme` cookie (cleared for system) | `back` when a portal path, else Home |
+| Theme (`POST /do/theme`, `theme` and `back`) | The `__Host-oltrem_theme` cookie (`system` kept as such) | `back` when a portal path, else Home |
 | Sign out (account menu, `data-reload`) | Behind Access `SIGN_OUT`, `POST /api/iam/me/sign-out`, then `/cdn-cgi/access/logout`; locally `/local/sign-out` | Out of the portal |
 
 The rest (requests, approvals, reviews, groups, the Vendor's access, lists, website forms) call the API

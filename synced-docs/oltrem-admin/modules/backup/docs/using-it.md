@@ -2,7 +2,7 @@
 title: "@oltrem/backup: using it, a run, routes, health, the drill"
 status: living
 owner: vendor
-last_verified: 2026-12-04
+last_verified: 2026-12-26
 sources: [modules/backup/src/backup.ts, cloudflare.ts]
 ---
 
@@ -111,7 +111,7 @@ Under `/api/backup`.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /runs` | `backup.read` | The newest sixty: when, who, outcome, copy and size, parts, step, check, a failure's fix |
+| `GET /runs` | `backup.read` | The newest sixty, or `limit` (200 at most): when, who, outcome, copy and size, parts, step, check, a failure's fix |
 | `GET /runs/:id/copy` | `backup.restore.run` at the company | One night's copy, locked (`?part=ai` or `mail`: that database's); audited `backup.download` |
 | `POST /runs/:id/tested` | `backup.restore.run` at the company | What Test a copy found: `{ copies: [{ part, opened, bytes, tables, rows }] }`, kept as a `drill` run, audited `backup.tested`. Not for an AI assistant |
 | `GET /target` | `backup.run`, the Vendor | This portal's account and database, found with its Cloudflare key |
@@ -119,7 +119,7 @@ Under `/api/backup`.
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |
 | `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
-| `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days, and with `day` and `time` (company clock) `plan`: what it would undo |
+| `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days; `open`, how far back one may go; with `day` and `time` (company clock) `plan`: what it would undo |
 | `POST /restore` | `backup.restore.run`, a fresh sign-in | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now |
 
@@ -141,7 +141,8 @@ the newest of each kind and outcome. Copies go after 90 days by the bucket's rul
 
 ## Restoring the portal
 
-An Owner or the Vendor picks a day and a time on the Backups page (`restore.ts`). The first press
+An Owner or the Vendor picks a moment on the Backups page's line (seven days to the minute, a bar a
+night for ninety; on a phone the card has one button and More) or types it (`restore.ts`). The first press
 only says what it would undo: changes, people, those to access. The second, after a typed word:
 
 1. reads in one batch what must survive it: `restore.rules.keep`
@@ -163,7 +164,7 @@ Files are not touched. For older days: the encrypted copy, by the drill's steps.
 
 ## Testing a copy
 
-**Test a copy**, on the Backups page, opens the newest copies in the browser with the key file,
+The page asks **What happened?** (`?for=change|file|portal|test`): steps and a tool for each. **Test a copy**, its fourth case, opens the newest copies in the browser with the key file,
 which never leaves it (`/ui/backup-open.js`), checks each piece and counts tables and rows.
 
 `oltrem backup drill --key <file>`, from a signed-in wrangler, also loads them into a scratch

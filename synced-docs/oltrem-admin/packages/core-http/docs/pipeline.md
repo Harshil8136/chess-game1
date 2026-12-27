@@ -56,6 +56,10 @@ big to keep, is 409 `KIT-E-0409` (a lost answer too: it may have run). A throw o
 also `RateLimit`; refusals are one `iam.key-refused` row a minute per address and code (a proven key's per country), at most `REFUSED_ROWS_A_MINUTE` (20) in all (rest in `notLoggedBefore`). A 200 JSON GET up to
 1 MB carries an `ETag` (`src/etag.ts`); sent back in `If-None-Match`, a bodiless 304.
 
+A signed-in person's own requests are counted by their sign-in on eight keys of `keyLimiter`'s 120
+(about 960 a minute in a location); past it 429 with `Retry-After: 60`, a page as a page. Calls made
+inside a request, or not come over Cloudflare, are not counted; a failing limiter lets the request in.
+
 ## The inner call
 
 The screens render a page by calling the API inside its request (Home: about 25). The app

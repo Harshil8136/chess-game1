@@ -76,7 +76,9 @@ A press with no signal waits (`data-hold`), the strip goes on to its next state 
 minutes) and keeps a secret of its own, for one place. A name and four digits give 90 seconds
 (`src/tablet.ts`): clock in, out, break, the steps of `work` and its checks, each done as that person with no
 more than they hold (`atTablet` of iam; the audit names the tablet). Five wrong codes rest a name for
-15 minutes, twenty the tablet. Codes and secrets are kept as hashes and shown once. A press without
+15 minutes, twenty the tablet. Codes and secrets are kept as hashes and shown once. A code a manager
+hands out is kept as `given:<hash>`: the turn it opens takes only a new code of the person's own (other
+digits) or **Done**, then goes on. Codes kept before the mark work as they did. A press without
 a connection is not kept. Drawn by `screen` (`shopTablet` of screens).
 
 Not built: rounding; paid breaks; location at clock-in.

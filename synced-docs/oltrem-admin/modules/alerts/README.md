@@ -64,18 +64,18 @@ after 90 days (`ALERT_LOG`). Waiting and resolved alerts are read through partia
 
 ## The Alerts page
 
-One short list (round 65): `packages/screens/src/alerts.tsx` (the address, the views),
-`alerts-inbox.tsx` (the list) and `alerts-panel.tsx` (one alert). Alerts with one cause are one row:
-`causesOf` folds them by the part they are about (`partOf`; an error in a job or the queue counts for
-the part it ran for, sign-ins together), critical first, then the newest.
+`packages/screens/src/alerts.tsx` (address, views), `alerts-inbox.tsx` (open rows),
+`alerts-month.tsx` (sentence, 30 days, checks), `alerts-panel.tsx`. Alerts with one cause are one row
+(`causesOf`, `partOf`; sign-ins together), critical first, then the newest.
 
 | Part | What it does |
 |---|---|
-| The top row | Open, Mine and Resolved with counts, the last 24 hours as bars, a search over title, detail, section, key, assignee and note. `?show=untaken`, `critical`, `all`, `?kind=` and `?sev=` still read; a line says what is left out, with **Show all** |
-| Nobody is emailed | A line with **Choose who** (Settings, Alerts, which holds recipients, quiet hours and zone) |
-| A cause of several | Opens in place (`?in=`); at its foot **I’m on it** and **Resolve all N** (or Delete all N of resolved ones), at most 100 ids to `POST /bulk` |
-| An alert (`?g=`) | A panel on top: what to do, what was seen, who is on it; its press (`fix`), its page, **I’m on it** or **Let it go**, and Resolve for a sign-in |
-| More, in the panel | Note, mute (1, 7 or 30 days), emailed or not, times, fingerprint, Copy the details, Resolve with its reason (`RESOLUTIONS`, kept as `resolution`), Delete of a resolved one (`alerts.delete`) |
+| The sentence | Causes that need you and right away, the oldest’s age, closed in 30 days |
+| Open now | A row a cause: what to do, the `fix` (else its page) and **I’m on it**, people by name; one filled button. “N alerts” opens a cause in place (`?in=`), with **Resolve all N** (or Delete all N), at most 100 ids to `POST /bulk` |
+| Filter | Search, the views (`?show=`), `?kind=`, warnings (`?sev=`) |
+| The last 30 days | A line a part with alerts, open bars ending today; quiet parts in one line. A press opens the alert. More closed than listed: `/alerts/month` once |
+| What is checked | The health checks of the parts the person may see (option `checks`), by a name of two to four words that opens the sentence, failing ones marked. **Check now** (`health.read` and manage) runs `health.run` |
+| An alert (`?g=`) | A panel: what was seen, what to do, the times, note, the six reasons (`RESOLUTIONS`), mute 1, 7 or 30 days; under More the fingerprint, copy and Delete (`alerts.delete`) |
 
 A mute belongs to the key: a new alert under it is listed, not emailed, and a waiting one is
 dropped; Unmute ends it for the key.
@@ -98,7 +98,8 @@ holds `health.read`.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /items` | `alerts.read` | Open alerts last seen first and the latest resolved (`limit` `RECENT` 30, at most 100; `before` pages; `more`), with `manage` and `remove`; `emailing` for managers |
+| `GET /items` | `alerts.read` | Open alerts last seen first and the latest resolved (`limit` `RECENT` 30, at most 100; `before` pages; `more`), with `manage` and `remove`; `emailing` for managers; `checks=1` adds `checks`, `checkNow` |
+| `GET /month` | `alerts.read` | Open alerts and those closed in 30 days, at most `MONTH_MOST` 200 |
 | `POST /items/:id/acknowledge`, `/release` | `alerts.manage` | Take an open, untaken alert, or let one go; else 404 |
 | `POST /items/:id/resolve` | `alerts.manage` | Resolve any open alert (`reason`, words), keeping `resolvedBy` (and as taker when nobody was) |
 | `POST /items/:id/note` | `alerts.manage` | `{ note }`, `NOTE_MAX` 500, with who and when; empty clears |

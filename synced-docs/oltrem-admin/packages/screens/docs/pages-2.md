@@ -31,4 +31,4 @@ shows "First, name the company" with the form.
 | `/people/signed-in` | A person a line, their half hours on one time line, strange sign-ins first (**Ask**, **It is fine**), Sign out, Sign everyone else out; **Turned away**, each address once, with Invite (`signed-in.tsx`, sheet `td`) | `/api/users/signed-in`, `people/:id/sign-ins/:device/ask`, `/fine`, `people/:id/sign-out`, `sign-out-everyone` |
 | `/people/signed-in/history?outcome=&q=&before=` | Sign-in history: search, chips, 50 a page, Download CSV (90 days) | `/api/users/sign-ins`, `.../export?days=90`, `/api/users/export` |
 | `/access` | Roles: **Create role**; each role's modules, permission count and holders | `/api/iam/me`, `roles`, `bindings?inForce=true` |
-| `/people/groups` | Groups as cards of faces and roles; add, take out, Undo (`access-groups.tsx`, sheet `gr`) | `/api/iam/groups?faces=true` |
+| `/people/groups` | Groups as shelves; a person may be in several, one Save, Undo (`access-groups.tsx`, sheet `gsh`) | `/api/iam/groups?faces=true` |

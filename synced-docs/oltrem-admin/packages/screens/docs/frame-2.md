@@ -14,12 +14,12 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 ## The frame, continued
 
 - **Closed to icons.** The arrow closes the sidebar to the rail (1 of 3): `POST /do/side` posts
-  `side` and `back` (`oltrem_side` cookie).
+  `side` and `back` (`__Host-oltrem_side` cookie).
 - **Your account**, at the foot: initials, name and role, and a menu (the ellipsis) with it,
   Appearance (`/look`), the theme as three icons, and Sign out. The theme posts `theme` (light,
-  dark, system) and `back` to `POST /do/theme` (`oltrem_theme` cookie, `data-theme`).
+  dark, system) and `back` to `POST /do/theme` (`__Host-oltrem_theme` cookie, `data-theme`).
 - **Around the page.** `moves.js` puts the page's colour in the `theme-color` tags and the
-  `oltrem_bar` cookie, which `/site.webmanifest` answers: Android paints an installed app's
+  `__Host-oltrem_bar` cookie, which `/site.webmanifest` answers: Android paints an installed app's
   gesture strip so.
 - **On a phone**, (`phone-nav.tsx`) a top bar: Menu, Back inside a section, the page's name, the
   buttons of a page with no tabs (`actOf`), Search, Ask AI, bell. Menu slides in the sidebar

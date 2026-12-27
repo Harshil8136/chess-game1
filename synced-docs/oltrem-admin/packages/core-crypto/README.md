@@ -3,7 +3,9 @@
 Envelope encryption for the credentials a client Worker keeps in its database (plan section 8.4):
 many tenants times many providers cannot be Worker secrets, so one key-encryption key is the
 secret and everything else is a sealed string in a row. Web Crypto only, no dependency. Under
-`@oltrem/core-crypto/age`, the age file format a backup copy is written in (below).
+`@oltrem/core-crypto/age`, the age file format a backup copy is written in (below). Under
+`/jwt`, the one reader of an ID token: RS256 or ES256 only, signed by a key at the JWKS address
+the caller names, with issuer, audience and times checked to a minute.
 
 ## The envelope
 
@@ -38,12 +40,13 @@ the keys people add.
 The kit has no second secret for the previous key (R-09): the `KEK` secret holds the new key and
 the old one, separated by a space, for as long as the rotation takes. The first key wraps; any
 key in the list unwraps. The procedure: set `KEK` to `<new> <old>`, rewrap every stored data key
-(`needsRewrap` finds them), then set `KEK` to `<new>`. A data key wrapped by a key the Worker no
-longer has is refused with `KIT-E-1303`, which names the key's id; putting the old key back
-beside the current one recovers it. The steps a person follows, with the command that makes a
-key, are the `KEK` key recipe of `@oltrem/providers`; keep the key, since Cloudflare never shows a
-secret back and a rotation needs the old one. A rotation wraps the same data key again: if a master
-key and a copy of the database may both have been seen, change the services' own keys too.
+(`WRAPPED_COLUMNS` is every column that keeps one; a new place to keep one is a new line there),
+then set `KEK` to `<new>`. A data key wrapped by a key the Worker no longer has is refused with
+`KIT-E-1303`, which names the key's id; putting the old key back beside the current one recovers
+it. The steps a person follows, with the command that makes a key, are the `KEK` key recipe of
+`@oltrem/providers`; keep the key, since Cloudflare never shows a secret back and a rotation
+needs the old one. A rotation wraps the same data key again: if a master key and a copy of the
+database may both have been seen, change the services' own keys too.
 
 ## What the caller owes
 

@@ -108,7 +108,7 @@ held: `410`, a page saying why, with an email to its maker ready to send, never 
 unknown token is `404`. While its maker is switched off or blocked, a link, a request or a
 customer's share opens nothing (**Stopped**).
 
-- **Passcode** (4 to 64 characters): kept as a SHA-256 with the link's id, compared in constant
+- **Passcode** (8 to 64 characters): kept as a SHA-256 with the link's id, compared in constant
   time, on a never-cached, never-indexed page that does not name the file. A wrong one shows the page again (`403`); the 10th
   over the link's life locks it (`410`, audited `files.share-locked`).
 - **Emailed** (`to`) as it is made, from the company's sending address, saying a passcode is needed
