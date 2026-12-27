@@ -26,7 +26,9 @@ at `/v1/<route>`, signed. A route missing from the table is 404 on both.
   body hash; any other method is 405. The body limit is 16 KiB, except 1 MiB for `files/upload`
   and `restore/stage`, 257 KiB for `apps/bridge`, and 1 MiB plus 16 KiB for `actions/run`
   (it may carry an app's package, `contract/releases.ts`).
-- **stream** routes stay open (`STREAM_ROUTES`); every other request is bounded.
+- **stream** routes stay open (`STREAM_ROUTES`), at most until
+  [the sign-in ends](../security/PERMISSIONS.md#when-a-sign-in-ends) where the portal says when;
+  every other request is bounded.
 - **Wait** is how long the Worker waits for the agent's response headers (`timeoutFor`):
   60 s for slow reads, 15 s otherwise, no limit for streams. A timeout is 504.
 - The Worker refuses a missing capability with 403 and `need: <capability>` before it signs

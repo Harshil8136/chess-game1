@@ -110,6 +110,7 @@ account. A service binding cannot cross accounts, so that account has its own pr
 | Who may do what | The Access page, in cf-admin's database | The portal decides; no database and no Access page |
 | Its look | cf-admin's light or dark, the console's own colours | One page of the portal: it fills the page and wears the portal's colours and font |
 | Its address | `/dashboard/vps/<page>` | `/server-console?at=<page>`, kept in step, so a reload opens the same page |
+| When the person signs out | Live connections end at their own limits | They close within about three minutes ([how](../security/PERMISSIONS.md#when-a-sign-in-ends)) |
 | How long logs are kept | Changed on Log storage; cf-admin may hold it for a second person | Shown, not changed: this portal has nobody to hold it for |
 
 - `npm run build` builds both, the second first: `wrangler deploy` follows the file the last build

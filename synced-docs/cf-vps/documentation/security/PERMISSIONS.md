@@ -197,6 +197,24 @@ Stop Claude), `host.reboot` and `browser.control` (Claude's Chrome): unless the 
 answers 403, `need: owner_role` (`RED_LINE_CAPS`, `isFloorRole`), even if the Worker signed a
 wider list by mistake.
 
+## When a sign-in ends
+
+A request is checked each time; a live connection (`STREAM_ROUTES`: terminal, Chrome's screen, live
+logs, live readings) is checked once, when it opens. So where the portal says until when a sign-in
+is known good, the agent closes that sign-in's live connections once the time passes
+(`agent/src/sign-ins.ts`):
+
+- The portal puts `until` (unix seconds, about three minutes ahead) beside `signedInAt` in the actor
+  header, on every call. The Worker signs both on to the agent. A malformed one is `bad_actor`.
+- Every later call with the same sign-in moves the time on, ten minutes ahead at most. While
+  something live is open the console makes one small call a minute (`stillHere` in `src/ui/api.ts`).
+- Signed out, no call gets past the portal: the time passes, and within five seconds the agent closes
+  the connection and passes nothing more from it. Another device of the same person counts for itself.
+- A terminal's session stays on the server until its own limits; signing in again reattaches it.
+
+A portal that sends no `until` keeps the older rule: the connection's own limits end it. The second
+console's portal is the one that sends it; cf-admin does not.
+
 ## Hourly limits
 
 Per person, in any rolling hour (`HOURLY_LIMITS`): **6** admin terminal opens and Claude starts
@@ -213,7 +231,7 @@ written, the agent logs why and counts in memory. The `vps-ops` terminal has no 
 | cf-admin's gateway | Admits only a role and page settings that allow `/dashboard/vps`; refuses every change from a Viewer; holds changes until the server access notice is accepted; names the actor in `x-vps-actor` (signed once `CONSOLE_SIGNING_KEY` is set), and `x-vps-target` only from its Access Center |
 | Console | Hides pages and disables buttons (`/api/me` lists capabilities) |
 | Worker | With `CONSOLE_SIGNING_KEY` set, refuses unsigned identity headers (400 `bad_signature`, [OVERVIEW](../architecture/OVERVIEW.md#trust-boundaries)). Then `proxyToAgent` refuses with 403 and the capability before signing |
-| Agent | Re-checks the route's capability from the signed list (headers alone are never trusted), then the red lines and hourly limits |
+| Agent | Re-checks the route's capability from the signed list (headers alone are never trusted), then the red lines and hourly limits; closes live connections when their sign-in ends |
 | Root script | Needs a fresh, unused ticket signed by the Worker for that exact unit ([ACTIONS](../features/ACTIONS.md#enforcement-chain)), then validates its target |
 | Private app, via the bridge | Verifies the Worker's signature itself (public key mounted read-only, its own nonce store) and that the signed list holds the level's capability (`contract/bridge.ts`), so nothing on the server can call it as someone else |
 
