@@ -32,31 +32,35 @@ Create `201`, change or end `204`, read `200`.
 
 | Routes | Capability | What they do |
 |---|---|---|
-| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may` (`read`, `give`, `roles`, `groups`, `places`, `vendor`), `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
+| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may`, `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
 | `PUT /me/second-step` | `iam.self`, a person’s page | Ask me for a second sign-in step, or stop (`iam.second-step`); my state is `secondStep` in `GET /me/devices` (care-on-the-tick.md, the door) |
 | `GET /me/keep` | `iam.self`, a person’s page (`Sec-Fetch-Site`) | `{ key, until }` for the browser's sealed copies (`keep.ts`): another for each sign-in and policy version; 503 without the KEK |
-| `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `/cdn-cgi/access/logout` (`ACCESS_SIGN_OUT`) |
+| `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `ACCESS_SIGN_OUT` |
 | `POST /me/sign-out-everywhere` | `iam.self` | Ends every sign-in of mine (`iam.sign-out-everywhere`), then the same 303 |
-| `POST /me/sign-ins/report` | `iam.self` | Ends all my sign-ins, hands `reported` a `SignInReport` in the same audited step (`iam.sign-in-reported`), then the 303; the client template raises a critical alert (`signInReportAlert`) |
-| `GET /me/grants`, `POST /me/grants/:id/activate` | `iam.self` | My grants; bring an eligible one into force |
-| `GET /me/options` | `iam.self` | What I may ask for: every role but Owner, every place |
+| `POST /me/sign-ins/report` | `iam.self` | Ends all my sign-ins, hands `reported` a `SignInReport` in the same step (`iam.sign-in-reported`), then the 303; the template raises a critical alert (`signInReportAlert`) |
+| `GET /me/grants`, `POST /me/grants/:id/activate` | `iam.self` | My grants; start an eligible one |
+| `GET /me/options` | `iam.self` | What I may ask for: any role but Owner, any place |
 | `GET /todo` | `iam.self` | Home's Needs you (`waitingFor`) |
-| `GET /report?days=&to=` | `iam.read` | "Who has access" (Reports, monthly report): people who can sign in, added, switched off, API keys in use |
+| `GET /report?days=&to=` | `iam.read` | "Who has access": people, added, switched off, API keys in use |
 | `GET`, `POST /me/requests`, `DELETE /me/requests/:id` | `iam.self` | My access requests |
 | `GET`, `POST /me/approvals`, `POST /approvals/:id/decision` | `iam.self` | Approvals I asked for; ask; decide one (same power, not the asker) |
-| `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | `/groups?faces=true` adds member faces. The company, the registry and every list, filtered by status, scope, role, subject or person; `/bindings?inForce=true`, `subjectIds=a,b` for one page of people |
-| `GET /people/:id/access?scopeId=` | `iam.read` | "See it as": every capability with its `name`, whether the person may use it there and why (`owner`, `allow`, `deny`, `not_granted`, a floor), and its `sources` (`sourcesOf`). Read only; no session made |
-| `GET /capabilities?roleId=&scopeId=` | `iam.read` | Per permission `mine` and `denied`; `/roles` adds `mine`, `lacking` |
-| `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `POST /overrides/many`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions; `/many` a whole Save in one batch, all or none |
+| `GET /tenant`, `/capabilities`, `/people`, `/people/:id`, `/groups`, `/groups/:id`, `/roles`, `/roles/:id`, `/scopes`, `/bindings`, `/overrides`, `/invitations`, `/requests`, `/approvals`, `/reviews`, `/reviews/:id` | `iam.read` | Every list (`/groups?faces=true`: member faces), by status, scope, role, subject or person; `/bindings?inForce=true`, `subjectIds=a,b` for one page of people |
+| `GET /people/:id/access?scopeId=` | `iam.read` | "See it as": every capability with its `name`, if the person may use it there and why (`owner`, `allow`, `deny`, `not_granted`, a floor), and its `sources` (`sourcesOf`). Read only; no session made |
+| `GET /capabilities?roleId=&scopeId=` | `iam.read` | `mine`, `denied` for each; `/roles` adds `mine`, `lacking` |
+| `POST /bindings`, `DELETE /bindings/:id`, `POST /overrides`, `POST /overrides/many`, `DELETE /overrides/:id` | `iam.bindings.manage` | Grant and end; one-capability exceptions; `/many` a whole Save, all or none |
+| `POST /people/many` | `iam.bindings.manage` | Up to 50 people in one batch: roles, groups, ends, `like`; an answer each, never Owners (`people-many.ts`) |
+| `GET /counts` | `iam.self` | How many of each thing; mine to see only |
+| `GET /pages/:module/people` | `iam.read` | Who opens a page, and why |
+| `POST /people/shut-out` | `iam.bindings.manage` | Bars an address; an older backup restored forgets it |
 | `GET /reviews/:id/export` | `iam.reviews.export` | A review as CSV (audited; `?probe=1`) |
 | `GET`, `PUT /sections` | `iam.read`, `iam.sections.manage` | Sections off for a role, group or person (`through`: from their groups, roles; no `subjectId`: all of a kind, `bySubject`); never your own ([record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-07-sections-off.md)) |
 | `/keys` (list, make, read, change, delete), `/keys/:id/roll`, `/stop-old`, `/access`, `/pause`, `/resume`, `/remove`, `/tools`, `POST /keys/pause`, `/keys/bulk` (an end day for 6 at most), `GET /sign-in/ask`, `POST /sign-in/allow` | `iam.keys.manage` | API keys, AI sign-in ([care-on-the-tick](care-on-the-tick.md#api-keys)); `/remove` deactivates |
-| `POST /invitations`, `/invitations/many`, `/invitations/:id/again`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one (token once) or 50 in one batch (`made`, `refused`); `send` emails the first `INVITE_MAIL_MANY`; again; withdraw |
-| `POST /requests/:id/decision`, `/requests/:id/undo`, `POST /reviews`, `/reviews/:id/items/:bindingId`, `/reviews/:id/keep-rest`, `/reviews/:id/close` | `iam.bindings.manage` | Decide a request, take the answer back within the hour; open (one open review a location), decide, keep the undecided grants (`inUse`: the used ones) and close a review |
-| `GET`, `POST /fix`, `POST /fix/undo` | `iam.self`, then `iam.roles.manage` | The error popup's Fix card: plan, add one permission, undo; never the Owner role or a floor permission |
-| `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below your standing, with capabilities you hold where it is given; `DELETE` deactivates |
+| `POST /invitations`, `/invitations/many`, `/invitations/again`, `/invitations/:id/again`, `PATCH`, `DELETE /invitations/:id` | `iam.bindings.manage` | Invite one (token once) or 50 in one batch (`made`, `refused`); `send` emails the first `INVITE_MAIL_MANY`; again (`waiting`: not yet); change; withdraw |
+| `POST /requests/:id/decision`, `/requests/decide` (3), `/requests/:id/undo`, `POST /reviews`, `/reviews/:id/items` (50), `/items/:bindingId`, `/keep-rest`, `/close` | `iam.bindings.manage` | Decide a request, with another role or permissions alone; undo within the hour; open a review (one a location), decide (`lower`: a smaller role; `null`: undo), keep the undecided (`inUse`), close |
+| `GET`, `POST /fix`, `POST /fix/undo` | `iam.self`, then `iam.roles.manage` | The error popup's Fix card: plan, add one permission, undo; never Owner or a floor permission |
+| `POST`, `PATCH`, `DELETE /roles…` | `iam.roles.manage` | Roles below yours, with capabilities you hold where given; `DELETE` deactivates |
 | `POST`, `PATCH`, `DELETE /groups…`, `POST /groups/:id/members`, `DELETE /groups/:id/members/:principalId` | `iam.groups.manage` | Groups and members, never yourself; `DELETE` deactivates |
-| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent, and one that holds work stays (`KIT-E-2010`); `POST /scopes/:id/move-people` moves its roles elsewhere |
+| `POST`, `PATCH`, `DELETE /scopes…` | `iam.scopes.manage` | The tree, four levels; one name (any case) once per parent, and one that holds work stays (`KIT-E-2010`); `POST /scopes/:id/move-people` moves its roles elsewhere, `/move` (`GET`: who gains, who loses) the location itself, an Owner's |
 | `PUT /tenant/vendor-access`, `POST /tenant/vendor-window` | `iam.tenant.manage` | How the Vendor may enter; an Owner's window |
 | `POST /tenant/incident`, `DELETE /tenant/vendor-window` | `iam.self` | The Vendor declares an incident; the Vendor or an Owner closes a window |
 | `POST /tenant` | `iam.vendor.manage` | The Vendor creates the company and invites its first Owner |
@@ -83,7 +87,7 @@ test refuses a new permission named otherwise (`NAME_PATTERN`). Tests: `test/ali
 
 ## Tables
 
-In the one ledger `oltrem_migrations`, each additive and idempotent:
+In the ledger `oltrem_migrations`, all additive, idempotent:
 
 | Migration | Adds |
 |---|---|
@@ -92,10 +96,9 @@ In the one ledger `oltrem_migrations`, each additive and idempotent:
 | `0006_iam_handover.sql` | `iam_tenants.handed_over_at`, `vendor_window_until`, `vendor_window_reason`; `iam_invitations` |
 | `0058_iam_sign_ins.sql` | `iam_principals.last_signed_in_at` |
 | `0065_iam_blocks.sql` | `iam_principals.blocked_until`, `signed_out_at` |
-| `0076_iam_ready_role_names.sql` | Renames the ready roles to Admin, Member and Viewer where free |
-| `0078_iam_drop_policy_compiles.sql` | Drops the unused `iam_policy_compiles` (`-- contract:`) |
-| `0089_iam_api_keys.sql`, `0090_iam_api_key_limits.sql`, `0105_iam_api_key_controls.sql`, `0106_iam_api_key_app.sql` | `iam_api_keys`, its limits, its controls (note, pause, daily cap, hours, AI) and its app |
+| `0089_iam_api_keys.sql`, `0090_…`, `0105_…`, `0106_…` | `iam_api_keys`, its limits, controls and app |
 | `0101_iam_idempotency.sql` | `iam_idempotency`, keyed by key and Idempotency-Key |
 | `0107_iam_app_tokens.sql` | `iam_app_tokens` (hashed), `iam_api_keys.signed_in` |
 | `0109_iam_api_key_powers.sql` | `iam_api_keys.powers` |
+| `0374_…`, `0375_…` | `iam_invitations.more`; `iam_review_items.lower_to`; `iam_access_requests.wants`, `override_ids` |
 | `0261_access_use.sql` | `iam_review_items.used_at`, `used_how`; `iam_principals.seen_day`, `seen_slots`, `seen_slots_before` |

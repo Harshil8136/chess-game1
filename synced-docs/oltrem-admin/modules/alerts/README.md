@@ -94,7 +94,7 @@ An Owner changes these beside Alerts:
 Under `/api/alerts`; capabilities on bit plane 8: `alerts.read`, `alerts.manage`, `alerts.delete`
 (every Owner role has it; any role can). An alert only the Vendor can mend (vendors.ts: an error, or
 a page of Status, Scheduled jobs or Deployments) is shown and mailed to the Vendor, and shown to who
-holds `health.read`.
+holds `health.read`; one whose page is a server's, to who may open it.
 
 | Route | Needs | What it does |
 |---|---|---|

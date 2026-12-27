@@ -26,9 +26,6 @@ P4720, P4721 and the services of 23 December: the same list.
 | P4734 | An invoices list with no invoice yet, then Ask AI | Dashed bars and Make my first invoice |
 | P4735 | AI settings, AI off for Users, then ask for a task for somebody by first name | It finds nobody and lists no other names |
 | P4736 | Staff documents, Stock or Shipping with a few records, then Ask AI | It says how many rows it sees, marks those that need a look, offers Sum up and What needs me first |
-| P4733 | Invoices with a late one, then Ask AI | It says how many it sees and how many need you, a bar a row; the late ones are lit, no tick is set. Remind asks about those rows only |
-| P4737 | On Email say "open 1st email"; then "show me how to write emails" | The email opens; then a walk past each box |
-| P4734 | An invoices list with no invoice yet, then Ask AI | Dashed bars and Make my first invoice |
 
 ### More services, 23 December
 

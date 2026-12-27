@@ -12,8 +12,8 @@ sources: [modules/iam/src/care.ts, todo.ts, handover.ts, keys.ts, idempotency.ts
 
 ## Care on the tick
 
-Four rules kept without anyone remembering them (`src/care.ts`), each an extra of the Access part
-on the Features page. Sign-in alerts start on; the other three start off.
+Four rules (`src/care.ts`). `iam.unusual` always runs; the others are extras on the Features page,
+of which sign-in alerts start on.
 
 | Kind | Id | What it does |
 |---|---|---|
@@ -22,19 +22,17 @@ on the Features page. Sign-in alerts start on; the other three start off.
 | Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`), the country, the time in the sign-in's zone and UTC, and a link to one's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. |
 | Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts; warns on a wrong Google sign-in secret, which anyone can send. |
 
-**The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): with
-`accessLogins` (core-http `accessLoginsFor`), logins Cloudflare Access kept for the portal's
-address (24 hours on the free plan) with no `iam.sign-in` row from 1 minute before to 10 after
-become `iam.access-sign-in` rows (`account` here, `idp`, `ip`, `country`, `ray`; refused unless active),
-folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins under 10
-minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
+**The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): logins
+Cloudflare Access kept for the portal's address (24 hours on the free plan, `accessLoginsFor`) with
+no `iam.sign-in` row near them become `iam.access-sign-in` rows (refused unless the account is
+active), folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins
+under 10 minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
 
 Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
 whoever looks after access instead.
 
-**The main-inbox line.** Gmail files notices under Updates unless the reader's filter or contact
-says otherwise, so the sign-in alert, the invitation and the alerts module's emails end with
-`mainInbox(origin)`, pointing to `<portal>/notifications/told#primary`.
+**The main-inbox line.** The sign-in alert, the invitation and the alerts module's emails end with
+`mainInbox(origin)`: how to keep them out of Gmail's Updates (`<portal>/notifications/told#primary`).
 
 **Needs you** (`todo`, `src/todo.ts`, under `iam.self`): the requests and approvals the person may
 decide, reviews with grants they may keep or remove, their own grants ending within 7 days and those they
@@ -64,10 +62,12 @@ deletes the old one in Zero Trust (Team & Resources, Users, MFA devices).
 
 **Allowed places** (`src/places.ts`, off at first): with `iam.places_mode` on, each request of a
 person must come from a country or address in `iam.places`, else `KIT-E-2020` and a refused
-`iam.sign-in` row. The Vendor always passes. API keys and AI apps keep their own limits; public
-forms, hooks and customer links have none. Saving asks a person signed in within 30 minutes and
+`iam.sign-in` row, but never the Vendor. API keys and AI apps keep their own limits; public forms,
+hooks and customer links have none. Saving asks a person signed in within 30 minutes and
 refuses a list that shuts them out (`guard`). Watching, the check `iam.places` names the sign-ins of
-30 days it would refuse. A restore keeps today's list.
+30 days it would refuse. A restore keeps today's list. `door` is on, and the fleet also puts a
+policy first on the door that blocks everywhere else, the Vendor excepted (`@oltrem/cli`
+`src/door-places.ts`, noted in `oltrem_meta` `door_places`), within a day of a change.
 
 Who gets in is this module's list. A sign-in with no active account is refused with `KIT-E-2005`
 ("No account here"), except accepting an invitation (`POST /invitations/accept`,
@@ -77,8 +77,7 @@ Who gets in is this module's list. A sign-in with no active account is refused w
 lines `address owner|staff|team|vendor`; passed through `createIam({ settings })`). Each **gets in
 at their first sign-in**: `handover.admitNamed` makes the account at the whole company, the Owner
 as Owner, Staff as Member, Your team as Admin (each role made from its ready set when missing);
-another Vendor gets a Vendor account. The grant is the Vendor's, reason "named at setup", audited
-`iam.setup-admit`. Refused: before
+another Vendor gets a Vendor account. The grant is the Vendor's, audited `iam.setup-admit`. Refused: before
 there is a company (the Vendor makes it), an Owner after the handover, and anyone after it unless the
 Vendor may enter at any time (`always`). A waiting invitation is accepted as one; a switched-off
 account stays off.
@@ -111,7 +110,7 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
   Unknown, revoked or ended: 401; a call it may not make: 403 naming the permission its role
   lacks. Its page warns where levels or Send pass its role.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown, or renews the app's last used one (`renew`): its settings stay, extra rights only when ticked, its old connection ends when the code is traded (at once when it was paused). Another account, ticked, adds `<App> 2` (`keyNameOf`); the
-  app holds `oat_` (an hour) and `ort_` (once; a used one is kept until its year is over, about a row an hour of use, so an old one sent again ends the key's sign-ins, as does one sent again at once from another network or program), hashed; a used code is kept as long, so a second use ends what came of it; one Allow lasts a year (`APP_CHAIN_DAYS`) at most; unfinished after `KEY_SIGN_IN_GRACE_MS`,
+  app holds `oat_` (an hour) and `ort_` (once; a used one is kept until its year is over, so an old one sent again ends the key's sign-ins, as does one sent again at once from another network or program), hashed; a used code is kept as long, so a second use ends what came of it; one Allow lasts a year (`APP_CHAIN_DAYS`) at most; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. Connect an AI app on the

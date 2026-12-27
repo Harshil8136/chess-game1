@@ -47,6 +47,7 @@ Every route is under `/api/timeclock`, its words in `src/module.ts`; those with 
 | `POST /entries/:id/say` | `timeclock.self`, one's own | A task for someone who manages the place |
 | `POST /entries` | `timeclock.manage` at the place (one's own as above) | Adds a stretch for a person who is on, with why, and `breakMinutes`, `billable`, `client` |
 | `POST /entries/:id/fix` | `timeclock.manage` at its place (one's own as above) | Sets day and times with why, closing an open one; the break, billable and client too |
+| `POST /entries/:id/remove` | the same | Removes them with why, unless invoiced or in a pay file |
 | `POST /invoice` | `timeclock.manage` at the place | A draft invoice of one client's hours (see Bill hours) |
 | `GET /export?from=&to=` | `timeclock.export` | Stretches started in the range where the person manages, by person, as CSV (decimal hours net of the break), `exportDays` (62); refused past `exported` (5,000) entries. Marks the ended stretches it holds |
 

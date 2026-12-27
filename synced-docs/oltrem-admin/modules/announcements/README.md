@@ -29,8 +29,8 @@ once in 20 hours a notice, five people a go through the outbox.
 
 | Path | Shows |
 |---|---|
-| `/announcements` | Everybody's Home beside the open one (`?open=`): who read it, who has not, **Remind** |
-| `/past`, `/removed` | A card a notice, with the readers' faces |
+| `/announcements` | A row a notice, what waits for somebody first; the first (or `?open=`) row holds who has not read it |
+| `/past`, `/removed` | The same rows |
 | `/announcements/write` | Four starts, and Home as people will see it; also the first day's page, and `?change=` |
 | `/announcements/:id` | It whole, and who read it and when |
 

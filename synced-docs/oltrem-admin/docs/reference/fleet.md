@@ -60,7 +60,7 @@ which then offers the release before. Selected twice for one release, it goes ba
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
    `npm run deploy`; for an older portal, its running Worker's `PUBLIC_HOST` and Mail binding. The
    Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail. The
-   Vendor's own portal is built with `clients` and `vps` too, and bound to the server console when that Worker runs in its account.
+   Vendor's own portal has `clients` and `vps` too, and the server console when that Worker runs in its account.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched. Clients get only a kit `pnpm verify` passed (`verified.json`, from
    `scripts/stamp-verified.mjs`), once a test portal has run it 30 min, answers and met no new
@@ -69,7 +69,7 @@ which then offers the release before. Selected twice for one release, it goes ba
    three such runs in a row (`fleet_waits`) are red. Release now skips the wait, not the verify.
 4. **Once a day for clients** (the owner's pick): a client released less than 20 hours ago says `waiting` and when it is due (`fleet_released_at`). Test portals get every run; Release now releases every client, in waves (step 0).
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
-   is released to bind it; the old secret goes once no data key names it (`fleetKek`). `npm run deploy` too; a row read is resealed.
+   is released to bind it; the old secret goes once no data key names it (`fleetKek`). `npm run deploy` too.
 6. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`,
    the lockfile and the choices is kept after a good update; a docs-only push updates nobody.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
@@ -82,7 +82,8 @@ which then offers the release before. Selected twice for one release, it goes ba
    It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
    left alone when somebody designed it or it serves other apps too (Cloudflare's own aside); a failure is only a note.
    Were any other sign-in setting to move, all is put back.
-   The door asks Owners for a second step (`door-second-step.ts`), in an unchanged run too when they changed.
+   The door asks Owners for a second step (`door-second-step.ts`) and takes a portal's allowed places
+   (`door-places.ts`), in an unchanged run too when either changed.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.

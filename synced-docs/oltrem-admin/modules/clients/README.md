@@ -17,16 +17,16 @@ Under `/api/clients`, both capabilities with the Vendor's floor.
 | `POST /portals/:id/stop` | `clients.costs` | One client's own choice, or it goes on until the 1st; audited |
 | `POST /portals/:id/bills/:month` | `clients.costs` | That month's extra use, once it has ended: an invoice draft of its own, or lines on the monthly one (its own from the 4th when none waits); never twice; audited |
 | `DELETE /portals/:id/bills/:month` | `clients.costs` | Calls off a draft not made yet |
-| `GET /portals/:id/notice/preview` | `clients.costs` | The usage letter as it will arrive (`src/letter.ts`), read only when its panel opens |
-| `POST /portals/:id/notice` | `clients.costs` | Sends it to the typed contact; a second one the same day asks first; never an AI app; audited |
+| `GET /portals/:id/notice/preview` | `clients.costs` | The usage letter as it will arrive (`src/letter.ts`), read when it opens |
+| `POST /portals/:id/notice` | `clients.costs` | Sends it to the typed contact; a second that day asks first; never an AI app; audited |
 
-`/portals` shows Health and, with `?view=usage`, Usage and cost. Nothing goes out,
-slows or stops without a press.
+`/portals` shows Health, each problem with its cure (`CURES`), and, with `?view=usage`, Usage
+and cost. Nothing goes out, slows or stops without a press.
 
 Past an amount the client goes on and is charged, or its AI and bulk email wait until the 1st;
 everything else always goes on (`src/stops.ts`, `client_stops`). The fleet writes the choice into the
 client's portal (`settings.plan_stop`), which holds itself to it. The figures come from the fleet's last run (docs/reference/fleet.md, step 11) in
-`oltrem_meta`: `fleet_client:*`, `fleet_run`; typed ones in `client_costs`, `client_levels`, `client_prices` and `client_bills` (bills, the contact and the last notice; the contact is found by a privacy request).
+`oltrem_meta`: `fleet_client:*`, `fleet_run`; typed ones in `client_costs`, `client_levels`, `client_prices` and `client_bills` (bills, last notice, and the contact, which a privacy request finds).
 
 ## The job
 

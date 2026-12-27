@@ -19,7 +19,7 @@ kept every 15 minutes. Without contact the bars stop where it was lost and `/ser
 Terms: a server connects once a person with `server.admin` accepted the Server Access Terms and the installer got its yes. A new version (`src/terms-text.ts`) is asked for again; `server_terms` keeps who accepted
 which, where and its hash. `/hooks/server/terms` shows them.
 
-Found: containers, services, ports, websites and the scripts in `/etc/oltrem-agent/scripts`; the page's buttons follow (`src/catalogue.ts`).
+Found: containers, services, ports, websites and the scripts in `/etc/oltrem-agent/scripts`; each a row with its one button, what needs a look first (`src/things-page.tsx`, `src/catalogue.ts`).
 
 Security (agent 2.3): SSH settings, firewall, automatic updates, the accounts with a shell, their
 keys by name and fingerprint, and the week's SSH sign-ins. Personal data: `server.inspect`.
@@ -56,7 +56,7 @@ One server's writes have a budget (`LINK.burst`): past it a new link is refused.
 
 Apps (agent 2.13, `src/apps-pane.tsx`, `agent/apps.go`, `agent/appadd.go`): root's own compose files. `app.update` takes a copy, starts the newer image and puts the old one back when it does not answer; `app.back` goes to a copy (7 days). `app.add` puts in one of the list in `agent/appadd.go`, each image pinned by its digest, behind an address of its own (then `server.web` too). The daily look and an app's small updates by itself are off at first. An app's first sign-in stays on the server a week and reaches only the window that asked.
 
-Databases (`src/databases-page.tsx`): a third window, under `server.database`. Data is only read (`src/browse-pane.tsx`, `agent/peek.go`), masked, audited; search, download and hidden values want `server.data`; stars stay in the browser. A new password reaches only the window that asked. Every engine shows, or why not (`agent/dbfind.go`); `letin` (2.17) makes a PostgreSQL that asks for a password a read-only login, kept in `/var/backups/oltrem/.logins`, and adds one `pg_hba.conf` line. Backups stay beside it 7 days; one runs at a time, from a held button (`src/keep-pane.tsx`).
+Databases (`src/databases-page.tsx`, rows in `src/db-things.tsx`): a third window, under `server.database`. Data is only read (`src/browse-pane.tsx`, `agent/peek.go`), masked, audited; search, download and hidden values want `server.data`; stars stay in the browser. A new password reaches only the window that asked. Every engine shows, or why not (`agent/dbfind.go`); `letin` (2.17) makes a PostgreSQL that asks for a password a read-only login, kept in `/var/backups/oltrem/.logins`, and adds one `pg_hba.conf` line. Backups stay beside it 7 days; one runs at a time, from a held button (`src/keep-pane.tsx`).
 Brought back (agent 2.12, `src/back-pane.tsx`, `agent/restore.go`): `db.restore` makes it beside today's, or in its place: that one gets another name, then is copied to `before/` (7 days): nothing written meanwhile is lost. A login with at most its owner's rights reads it. SQLite files too (2.18, `agent/sqliteback.go`), in place only while nothing has one open. `db.try`, `db.trial` (Sundays, off).
 
 Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until

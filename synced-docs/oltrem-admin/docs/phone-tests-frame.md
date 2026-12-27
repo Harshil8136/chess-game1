@@ -19,7 +19,7 @@ P3356 to P3364 are in the first archived list too.
 
 | # | Open | You should see |
 |---|---|---|
-| P4737 | The test portal after a release, signed out, as an Owner with no app or passkey yet | A second step, and a way to add one; then You says "Second sign-in step", On |
+| P4741 | The test portal after a release, signed out, as an Owner with no app or passkey yet | A second step, and a way to add one; then You says "Second sign-in step", On |
 | P4738 | The same page as somebody who is not an Owner, then Turn on | "Starts soon" |
 | P4739 | Settings, Features, Audit log; then Status | No switch for the daily seal or unusual sign-ins; both checks are on Status |
 | P4740 | Settings, search `allowed`: countries and addresses `CA`, then Watch only | Status, Allowed places, says who would have been refused |
