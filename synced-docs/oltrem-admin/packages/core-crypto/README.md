@@ -40,8 +40,8 @@ the keys people add.
 The kit has no second secret for the previous key (R-09): the `KEK` secret holds the new key and
 the old one, separated by a space, for as long as the rotation takes. The first key wraps; any
 key in the list unwraps. The procedure: set `KEK` to `<new> <old>`, rewrap every stored data key
-(`WRAPPED_COLUMNS` is every column that keeps one; a new place to keep one is a new line there),
-then set `KEK` to `<new>`. A data key wrapped by a key the Worker no longer has is refused with
+(`WRAPPED_COLUMNS` is every column that keeps one; a new place to keep one is a new line there; the
+sealed settings follow by `config.reseal`), then set `KEK` to `<new>`. A data key wrapped by a key the Worker no longer has is refused with
 `KIT-E-1303`, which names the key's id; putting the old key back beside the current one recovers
 it. The steps a person follows, with the command that makes a key, are the `KEK` key recipe of
 `@oltrem/providers`; keep the key, since Cloudflare never shows a secret back and a rotation

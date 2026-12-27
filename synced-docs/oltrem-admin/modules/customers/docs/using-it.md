@@ -53,7 +53,7 @@ sequenceDiagram
 | Only addresses staff added, and on, get a code | The company decides its customers |
 | Eight digits drawn evenly, kept as the SHA-256 of its row id and itself | A database copy shows no code |
 | `codeMinutes` (10), once; a right one ends all; tried only in the browser that asked, each try counted before it is compared; `tries` (5) wrong end it (`customers.code-burned`); `wrongANetwork` (20) an hour | No guessing |
-| `perAddress` (6) codes an hour, 4 by one network; `perNetwork` (30) an hour by the network's hash (IPv6 by /64); `perMinute` (10) rows for no-code requests, in memory | No flooded mailbox, no sweeping, no lock-out |
+| `perAddress` (6) codes an hour, 4 by one network; `perNetwork` (30) an hour by the network's hash (IPv6 by /64); `perMinute` (10) rows for no-code requests, in memory | No flooded mailbox, no sweeping. A stranger on two networks can use up an address's six codes, so no new one is sent to it for up to an hour; a code already sent still works, and a signed-in browser stays in |
 | 32 bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30), kept as its SHA-256, marked used at most hourly; signing in again in a browser ends the sign-in it had | No script reads it, a copy opens nothing |
 | Ends after 30 days, on sign out, sign out of other devices, switched off, or staff ending sign-ins | A lost phone is closed from either side |
 
@@ -88,6 +88,7 @@ sequenceDiagram
 | The secret is sealed under the KEK with its own data key, bound to its row, never shown again | A database copy shows no secret |
 | `state`, `nonce` and PKCE `S256` in `__Host-oltrem_customer_with` for `returnMinutes` (10) | No finishing another browser's sign-in, replay or stolen code |
 | The ID token is signed RS256 or ES256 by a key at the service's `jwks_uri` (kept up to an hour); issuer, audience (and `azp`), nonce and times (`skewSeconds`, 60) checked | It answers this sign-in only |
+| A return that names its sender (`iss`, RFC 9207) must name this issuer; a service that says it names itself must do so | One service's answer is not taken for another's |
 | `email_verified` and an added customer who is on | A service proves an address; the company decides |
 | The same sign-in as the code's, marked with the service | Ending, switching off and signing out work alike |
 | Each call gives up after `callSeconds` (10) | A hanging service fails with a reason |

@@ -70,6 +70,10 @@ await config.ensure(ctx.waitUntil.bind(ctx));
 const limit = config.get<number>('email.daily_limit');
 ```
 
+A setting that is a key is `sealed: true`: kept sealed under the master key (`createConfig`'s `box`),
+its history says only `sealed`, and `config.secret(key)` opens it. `config.reseal()`, in the hourly
+check of the providers, seals one kept from before and follows a new master key.
+
 A definition is refused at once when its key is not `module.name` (module id, name in lower snake
 case), the key exists, its section is unknown or its unit is not a
 short word. `settings.checkDefaults()` throws one error naming every default that fails its own
@@ -112,7 +116,7 @@ live setting, an Owner `owner` and `admin` ones, others with `settings.manage` t
 | `settings.nav_layout` (`NAV_LAYOUT_SETTING`) | `sidebar` (default), `compact`, `rail` or `focus`: how the menu is drawn for everyone who has not picked their own; the Owner may set it |
 | `settings.nav_locked` (`NAV_LOCKED_SETTING`) | The Vendor's lock: everyone gets the portal's layout |
 | `settings.palettes` | Vendor only: `{ allowed: 'all' or ids, default? }` |
-| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next`, `settings.brand_changed` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown; when a logo last changed, so pages re-read it. A newly chosen logo wins over `settings.theme` colours and the icon |
+| `settings.brand_cdn`, `settings.brand_key`, `settings.brand_key_next`, `settings.brand_changed` | The CDN's address (empty: off), its signing key and the next one while it rotates, never shown and kept sealed; when a logo last changed, so pages re-read it. A newly chosen logo wins over `settings.theme` colours and the icon |
 
 The first five are Owner-editable, immediate, and read from memory with the parts on every request.
 

@@ -82,6 +82,7 @@ which then offers the release before. Selected twice for one release, it goes ba
    It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
    left alone when somebody designed it or it serves other apps too (Cloudflare's own aside); a failure is only a note.
    Were any other sign-in setting to move, all is put back.
+   The door asks Owners for a second step (`door-second-step.ts`), in an unchanged run too when they changed.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.

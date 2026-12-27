@@ -46,8 +46,12 @@ fields dropped, a `personal` field kept as `{ hidden: true }`) and `placeName` o
 A request's rows get what the pipeline noted (a module's own fact wins): `ip`, `country`, `region`, `city` (never finer), `asn`, `network`,
 `browser`, `agent`, `via` and `key` (an API key's public id) and `session` (the IAM device id).
 
+A request the same-origin check stops and a signed-in person's 429 (`hourly`) are one row a caller,
+kind and hour, held by the row's id.
 Rows are written for every change (not a call marked `asRead`: a preview), a read refused outside a
 page's render, a file handed over, a read marked `audited` (PCI DSS 10.2.1.3) and every API key call.
+A page of a section closed to a person is `<module>.open-page` (core-http `pageRefused`; `daily`: one row a person, page and UTC day,
+held by its id, so neither a second copy of the Worker nor a retry adds one).
 Reads and a known caller's refusals are held back so a stolen key cannot spend a day's writes (`src/share.ts`):
 the same one is quiet for `SAME_READ_QUIET_MS` (10 minutes), a caller writes `READ_ROWS_A_MINUTE` (10)
 an isolate, outside refusals `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly); waits count as `notLoggedBefore`. Changes, downloads, faults and the key door's

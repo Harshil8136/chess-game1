@@ -24,6 +24,7 @@ Under `/api/customers`. `view` is `customers.view`, `manage` `customers.manage`,
 | `POST /people/:id` | manage | Name and note; the address stays |
 | `POST /people/:id/off`, `/on` | manage | Off ends every sign-in; on again |
 | `POST /people/:id/end-sign-ins` | manage | Ends every sign-in, saying how many |
+| `POST /end-sign-ins` | manage | Ends every sign-in of every customer at once, saying how many; one audit row |
 | `POST /people/:id/invite` | manage | Emails the sign-in link to a customer who is on |
 | `GET /services` | view | The sign-in services, never their secrets |
 | `POST /services` | services | Connects one by issuer, client id and secret, after reading its published details |
@@ -33,7 +34,7 @@ Under `/api/customers`. `view` is `customers.view`, `manage` `customers.manage`,
 Search (customers by name or address) and the Reports section (new and all customers, who signed
 in, a line a day; sign-ins kept 30 days after they end) are module parts. Audited:
 `customers.add` (whether the link went), `.import` (counts only), `.change`, `.off`, `.on`,
-`.end-sign-ins`, `.invite`, `.service-add`, `.service-on`, `.service-off`, `.service-remove`,
+`.end-sign-ins`, `.end-all-sign-ins`, `.invite`, `.service-add`, `.service-on`, `.service-off`, `.service-remove`,
 refusals included. A privacy request finds the customer's row and sign-ins.
 
 ## Tables

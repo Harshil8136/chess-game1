@@ -86,8 +86,9 @@ one read; an empty month is marked and sends nothing.
 AI key, as one Markdown file: totals only, words from outside cleaned and marked as data. A person
 copies or downloads it; an AI app with `analytics.read` asks `GET /api/analytics/web?file=report`.
 The last one is kept as task ids and figures in `oltrem_meta`, to compare with. A service with a read
-that failed is named, not compared, and keeps its kept tasks. "A new one each
-month" is off until switched on; Home says when it is ready.
+that failed, or was left for the next press (`ROOM` in connect's `types.ts`: the outside calls one
+request may make), is named, not compared, and keeps its kept tasks. "A new one each month" is off
+until switched on; Home says when it is ready.
 
 ## Unusual days
 

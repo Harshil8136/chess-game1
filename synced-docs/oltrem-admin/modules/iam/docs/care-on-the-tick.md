@@ -48,9 +48,19 @@ request), so nobody is sent to a decision the API would refuse.
 
 Cloudflare Access stands on the Worker (`ACCESS_AUD` `worker`). `npm run deploy` sets it once with
 Cloudflare's `cf` (`@oltrem/cli` `src/door.ts`); the Worker holds no key that could change it. The
-door sends anyone a code by email (One-time PIN, one policy for everyone) and leaves the customers'
+door sends anyone a code by email (One-time PIN, a policy for everyone) and leaves the customers'
 pages, webhooks, health check and styles open. Anyone may so take one of the 50 free Zero Trust
 seats for a month, seeing nothing of the portal.
+
+**A second step.** A policy before that one names who is also asked for an authenticator app, a
+passkey or a security key, once a week a device: Owners (any kind of grant) and the Vendor always,
+everyone when `iam.second_step` says so, others by their choice on the page You (`second-step.ts`).
+The fleet writes it at each update and within a day of a change (`@oltrem/cli`
+`src/door-second-step.ts`; both keep theirs in `oltrem_meta` `second_step`). Whoever it misses comes
+in by the policy for everyone, so an old list locks nobody out. People add one in the account's App
+Launcher, which the door opens to its own people first (`door-access.ts`); closed, nobody is asked.
+Clients wait for a trial on the test portal (`STEP_TRIED`). **A lost phone:** the Vendor deletes the
+old one in Zero Trust (Team & Resources, Users, MFA devices).
 
 Who gets in is this module's list. A sign-in with no active account is refused with `KIT-E-2005`
 ("No account here"), except accepting an invitation (`POST /invitations/accept`,
@@ -98,7 +108,7 @@ Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 day
   Unknown, revoked or ended: 401; a call it may not make: 403 naming the permission its role
   lacks. Its page warns where levels or Send pass its role.
 - **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown, or renews the app's last used one (`renew`): its settings stay, extra rights only when ticked, its old connection ends when the code is traded (at once when it was paused). Another account, ticked, adds `<App> 2` (`keyNameOf`); the
-  app holds `oat_` (an hour) and `ort_` (once; known 90 days from its making, so an old one sent again ends the key's sign-ins), hashed; unfinished after `KEY_SIGN_IN_GRACE_MS`,
+  app holds `oat_` (an hour) and `ort_` (once; a used one is kept until its year is over, about a row an hour of use, so an old one sent again ends the key's sign-ins, as does one sent again at once from another network or program), hashed; a used code is kept as long, so a second use ends what came of it; one Allow lasts a year (`APP_CHAIN_DAYS`) at most; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. Connect an AI app on the

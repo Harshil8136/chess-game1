@@ -31,6 +31,8 @@ again itself.
   id, and a signature over the method, the address, the actor and the id (HMAC-SHA-256 with
   `vps.console_key`, good for a minute). The console answers nothing unsigned.
 - **From where**: a change or a live connection starts on the portal's own page.
+- **How long**: each call says its sign-in is good for 170 s more (`until`); after a sign-out the server
+  closes an open terminal, log or screen by then.
 - **What is kept**: each change, one audit row, `vps.change`, in the console's own words; readings and the
   keys typed in an open terminal are not (the server keeps its own record of those).
 - **What comes back**: no cookie, framed by the portal alone, built files kept by the browser.
@@ -39,6 +41,6 @@ Error codes `KIT-E-5901` (not connected) and `KIT-E-5902` (no answer: a change m
 
 ## The key
 
-`vps.console_key`, hidden once saved, the Vendor's to change; the console Worker holds the same value
+`vps.console_key`, kept sealed and hidden once saved, the Vendor's to change; the console Worker holds the same value
 as its secret `CONSOLE_SIGNING_KEY` (docs/reference/tokens.md). Change both together: while they differ
 the console refuses every request. Emptied, the door is shut.

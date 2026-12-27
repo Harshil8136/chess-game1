@@ -20,6 +20,9 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
   name, place and folder from the query. A known length streams to the bucket; otherwise it is
   read up to the limit `files.max_upload_mb` (25, at most 5120). Content is stored at `files/<id>`
   before the row, and deleted if the row fails.
+  Under any Allowed types setting the name fits the first bytes: a picture under another picture's
+  ending gets its own; a `.pdf`, ZIP or Office name whose bytes are something else is refused
+  (`KIT-E-2407`), and so is a file declared as text with a zero byte in its first 512.
 - **In parts**. Past 20 MB, 10 MiB parts go into the own bucket (R2 multipart,
   past the 100 MB request limit); `/uploads/finish` checks the real size, kind and rooms, then
   writes the row. Storage connections refuse parts (`KIT-E-2415`).
@@ -108,7 +111,8 @@ held: `410`, a page saying why, with an email to its maker ready to send, never 
 unknown token is `404`. While its maker is switched off or blocked, a link, a request or a
 customer's share opens nothing (**Stopped**).
 
-- **Passcode** (8 to 64 characters): kept as a SHA-256 with the link's id, compared in constant
+- **Passcode** (8 to 64 characters; a new one may not hold the company's, portal's or file's name (4
+  letters or more), "oltrem", "password" or "passcode", or be one repeated character or a plain run): kept as a SHA-256 with the link's id, compared in constant
   time, on a never-cached, never-indexed page that does not name the file. A wrong one shows the page again (`403`); the 10th
   over the link's life locks it (`410`, audited `files.share-locked`).
 - **Emailed** (`to`) as it is made, from the company's sending address, saying a passcode is needed

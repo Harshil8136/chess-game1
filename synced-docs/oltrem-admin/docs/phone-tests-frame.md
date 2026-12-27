@@ -16,3 +16,8 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 ### Since 22 December
 
 P3356 to P3364 are in the first archived list too.
+
+| # | Open | You should see |
+|---|---|---|
+| P4737 | The test portal after a release, signed out, as an Owner with no app or passkey yet | A second step, and a way to add one; then You says "Second sign-in step", On |
+| P4738 | The same page as somebody who is not an Owner, then Turn on | "Starts soon" |

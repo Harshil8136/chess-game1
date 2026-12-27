@@ -33,6 +33,7 @@ Create `201`, change or end `204`, read `200`.
 | Routes | Capability | What they do |
 |---|---|---|
 | `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may` (`read`, `give`, `roles`, `groups`, `places`, `vendor`), `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
+| `PUT /me/second-step` | `iam.self`, a person’s page | Ask me for a second sign-in step, or stop (`iam.second-step`); my state is `secondStep` in `GET /me/devices` (care-on-the-tick.md, the door) |
 | `GET /me/keep` | `iam.self`, a person’s page (`Sec-Fetch-Site`) | `{ key, until }` for the browser's sealed copies (`keep.ts`): another for each sign-in and policy version; 503 without the KEK |
 | `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `/cdn-cgi/access/logout` (`ACCESS_SIGN_OUT`) |
 | `POST /me/sign-out-everywhere` | `iam.self` | Ends every sign-in of mine (`iam.sign-out-everywhere`), then the same 303 |
