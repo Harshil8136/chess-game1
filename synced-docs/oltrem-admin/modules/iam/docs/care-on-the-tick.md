@@ -17,10 +17,10 @@ on the Features page. Sign-in alerts start on; the other three start off.
 
 | Kind | Id | What it does |
 |---|---|---|
-| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Group grants are not noticed. 200 a run; a refused message fails the run after the rest, and the next run sends what is missing. Its check sends nothing. |
+| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Not group grants. 200 a run; a refused message fails the run after the rest, and the next run sends it. |
 | Health check, `access` | `iam.reviews` | Warns when an open access review is overdue, or none was opened for 90 days (`REVIEW_EVERY_DAYS`). |
-| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`, also `@oltrem/iam/device`), the country, the time in the sign-in's zone and UTC (`localTime`), browser and country in the subject, and a link to one's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`; the row is written even if none is sent. |
-| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts (not Access's server at the code step); warns on a wrong Google sign-in secret, which anyone can send. One query on the audit log's action index. |
+| Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`), the country, the time in the sign-in's zone and UTC, and a link to one's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. |
+| Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts; warns on a wrong Google sign-in secret, which anyone can send. |
 
 **The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): with
 `accessLogins` (core-http `accessLoginsFor`), logins Cloudflare Access kept for the portal's
@@ -30,15 +30,15 @@ folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`)
 minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
 
 Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
-whoever looks after access instead. Cloudflare's bot score is not used.
+whoever looks after access instead.
 
-**The main-inbox line.** Gmail files automatic notices under Updates; only the reader's filter or
-contact keeps them in Primary. So the sign-in alert, the invitation and the alerts module's emails
-end with `mainInbox(origin)` (`MAIN_INBOX`), pointing to `<portal>/notifications/told#primary`.
+**The main-inbox line.** Gmail files notices under Updates unless the reader's filter or contact
+says otherwise, so the sign-in alert, the invitation and the alerts module's emails end with
+`mainInbox(origin)`, pointing to `<portal>/notifications/told#primary`.
 
 **Needs you** (`todo`, `src/todo.ts`, under `iam.self`): the requests and approvals the person may
-decide, reviews with grants they may keep or remove, their own grants ending within 7 days; for
-whoever may renew them (`standingAt`), others' grants ending within 7 days; for
+decide, reviews with grants they may keep or remove, their own grants ending within 7 days and those they
+may renew (`standingAt`); for
 `iam.bindings.manage`, "An access review is due" when none is open for 90 days and someone else
 holds a grant; for `iam.keys.manage`, keys ending within 7 days or unused for 90
 (`KEY_IDLE_DAYS`). `waitingFor` counts with the same rules the decisions check (never one's own
@@ -49,8 +49,8 @@ request), so nobody is sent to a decision the API would refuse.
 Cloudflare Access stands on the Worker (`ACCESS_AUD` `worker`). `npm run deploy` sets it once with
 Cloudflare's `cf` (`@oltrem/cli` `src/door.ts`); the Worker holds no key that could change it. The
 door sends anyone a code by email (One-time PIN, a policy for everyone) and leaves the customers'
-pages, webhooks, health check and styles open. Anyone may so take one of the 50 free Zero Trust
-seats for a month, seeing nothing of the portal.
+pages, webhooks, health check and styles open. Anyone may so take one of the 50 Zero Trust seats
+for a month, seeing nothing.
 
 **A second step.** A policy before that one names who is also asked for an authenticator app, a
 passkey or a security key, once a week a device: Owners (any kind of grant) and the Vendor always,
@@ -58,9 +58,16 @@ everyone when `iam.second_step` says so, others by their choice on the page You 
 The fleet writes it at each update and within a day of a change (`@oltrem/cli`
 `src/door-second-step.ts`; both keep theirs in `oltrem_meta` `second_step`). Whoever it misses comes
 in by the policy for everyone, so an old list locks nobody out. People add one in the account's App
-Launcher, which the door opens to its own people first (`door-access.ts`); closed, nobody is asked.
-Clients wait for a trial on the test portal (`STEP_TRIED`). **A lost phone:** the Vendor deletes the
-old one in Zero Trust (Team & Resources, Users, MFA devices).
+Launcher, which the door first opens to them, keeping what is set (`door-access.ts`); one that
+denies, needs approval or asks a step is left, and nobody is asked. **A lost phone:** the Vendor
+deletes the old one in Zero Trust (Team & Resources, Users, MFA devices).
+
+**Allowed places** (`src/places.ts`, off at first): with `iam.places_mode` on, each request of a
+person must come from a country or address in `iam.places`, else `KIT-E-2020` and a refused
+`iam.sign-in` row. The Vendor always passes. API keys and AI apps keep their own limits; public
+forms, hooks and customer links have none. Saving asks a person signed in within 30 minutes and
+refuses a list that shuts them out (`guard`). Watching, the check `iam.places` names the sign-ins of
+30 days it would refuse. A restore keeps today's list.
 
 Who gets in is this module's list. A sign-in with no active account is refused with `KIT-E-2005`
 ("No account here"), except accepting an invitation (`POST /invitations/accept`,
@@ -71,21 +78,17 @@ lines `address owner|staff|team|vendor`; passed through `createIam({ settings })
 at their first sign-in**: `handover.admitNamed` makes the account at the whole company, the Owner
 as Owner, Staff as Member, Your team as Admin (each role made from its ready set when missing);
 another Vendor gets a Vendor account. The grant is the Vendor's, reason "named at setup", audited
-`iam.setup-admit`. Refused (`test/setup-admit.test.ts`):
+`iam.setup-admit`. Refused: before
+there is a company (the Vendor makes it), an Owner after the handover, and anyone after it unless the
+Vendor may enter at any time (`always`). A waiting invitation is accepted as one; a switched-off
+account stays off.
 
-- no company yet (the Vendor signs in first and makes it);
-- an Owner after the handover (only an Owner adds one then);
-- anyone after the handover unless the Vendor may enter at any time (`always`);
-- an address with a waiting invitation is accepted as an invitation; a switched-off account stays
-  off.
-
-The Users page can invite them all in one press (`GET /setup-people` lists those without an account
-or invitation); the Vendor is never asked for a second person (`templates/client/test/setup-people.test.ts`).
+The Users page can invite them all in one press (`GET /setup-people`).
 
 ## API keys
 
 Another system calls `/hooks/api/...` with a key (`src/keys.ts`; core-http's `keys`), made under
-Integrations, API keys (`POST /keys`: name, role, location, optional end, 90 days on if left out, `null` none).
+API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` none).
 
 - **What a key is.** A service account (kind `service`, ends with its owner) given its role by the grant rules
   (`forKey`; else `KIT-E-2018`): never more than its maker may give, **never Owner**. `okey_` shows

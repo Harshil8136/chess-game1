@@ -39,11 +39,9 @@ off there too: a newer id counts as on only when the list says `on-<id>` (`offNo
 | `iam.expiring` | Emails about access ending | Off |
 | `iam.reviews` | The overdue-review warning | Off |
 | `iam.sign-in-alerts` | The new or unusual sign-in email | On |
-| `iam.unusual` | The unusual sign-ins warning | Off |
 | `settings.get-started` | Home's Get started card | On |
-| `audit.seal` | The daily seal, its recheck and check | Off |
 | `audit.since` | Home's What changed card | Off |
-| `audit.watch` | Watch the Audit log: refusals, sensitive changes | Off |
+| `audit.watch` | Watch the Audit log: sensitive changes, new refusals | Off |
 | `health.status-pages` | Service status | Off |
 | `providers.domains` | Email domain checks | Off |
 | `data.watch` | The hourly database checks | Off |

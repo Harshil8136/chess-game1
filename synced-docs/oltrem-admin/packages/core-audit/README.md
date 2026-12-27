@@ -98,7 +98,7 @@ const audit = createAuditModule<Env>({
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |
 | `GET /export?since=&until=` | `audit.export` ("Download the audit log") at the company | Whole UTC days, `EXPORT_MAX` (10,000) rows, `format=csv\|json`, `addresses=1` keeps each IP (off: dropped, network and place stay); streamed in batches of 500; one `audit.export` row; over `BIG_DOWNLOAD` (1,000) rows `audit.big-download` fails |
 
-Home's card: the last day's rows and the seal (none while `sealing` is false).
+Home's card: the last day's rows and the seal.
 
 | Job | Pace | What it does |
 |---|---|---|
@@ -107,12 +107,11 @@ Home's card: the last day's rows and the seal (none while `sealing` is false).
 | `audit.recheck` | 15 minutes, idle 6 hours | Rechecks the newest `RECHECK_SEALS` (7) not checked since midnight, and one older one a day; a seal that does not follow from the one before, a changed, removed or added row or a differing copy marks it broken. At most `RECHECK_ROWS` (200) rows a run; a larger seal is checked whole by the database, then in parts from `logs/audit/recheck.json` |
 | `audit.archive` | Hourly, idle daily | Keeps `KEEP_DAYS` (90) in D1: older rows go, `ARCHIVE_ROWS` (1,000) a run and one UTC day at a time, to `logs/audit/rows/<day>/<first seq>.json`; its folds and day counts go too. Then the other logs, below |
 
-The seal is an extra (`audit.seal`) that starts off; off, the seal, recheck and `audit.sealed`
-stop. `audit.sealed` (lane `audit`) fails on a broken seal and warns before the first and when the
-last is over two days old. The extra `audit.watch` (off at first) holds `audit.refused` (one address
-refused `REFUSED_ALERT` times in `REFUSED_WINDOW_MS`), `audit.sensitive` (a person's sensitive change
-in `SENSITIVE_WINDOW_MS`), `audit.new-problem` (a refusal or failure key with a fold row today and none in the 7
-days before, once the log is a week old) and `audit.big-download`. The export reads at most `ARCHIVE_FILES` (40) archive files and fails by name (`KIT-E-0500`) on a bad one. Sign-in rows (`SIGN_IN_ACTIONS`) leave the files after `SIGN_IN_KEEP_DAYS` (365), `SIGN_IN_FILES_A_RUN` (5)
+Always on, no switch: the seal, its recheck, `audit.sealed` (fails on a broken seal, warns when none
+was made for over two days), `audit.refused` (one address refused `REFUSED_ALERT` times in
+`REFUSED_WINDOW_MS`) and `audit.big-download`. The extra `audit.watch` (off at first) holds
+`audit.sensitive` (a person's sensitive change in `SENSITIVE_WINDOW_MS`) and `audit.new-problem` (a
+refusal or failure key with a fold row today and none in the 7 days before, once the log is a week old). The export reads at most `ARCHIVE_FILES` (40) archive files and fails by name (`KIT-E-0500`) on a bad one. Sign-in rows (`SIGN_IN_ACTIONS`) leave the files after `SIGN_IN_KEEP_DAYS` (365), `SIGN_IN_FILES_A_RUN` (5)
 files a run from `SIGN_IN_PLACE`.
 
 ## The log archive
