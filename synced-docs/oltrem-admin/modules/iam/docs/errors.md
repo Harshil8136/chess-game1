@@ -10,11 +10,8 @@ sources: [modules/iam/src/errors.ts, modules/iam/test]
 
 > Part of [the @oltrem/iam README](../README.md).
 
-## Errors
-
-The module owns `KIT-E-2000` to `2099` (`src/errors.ts`). Another Access application's sign-in is
-the core's `KIT-E-0401`; a missing grant, request, approval, review or invitation the core's
-`KIT-E-0404`.
+`KIT-E-20xx` (`src/errors.ts`). Another Access application's sign-in is `KIT-E-0401`; a
+missing grant, request, approval, review or invitation `KIT-E-0404`.
 
 | Code | When |
 |---|---|
@@ -38,3 +35,6 @@ the core's `KIT-E-0401`; a missing grant, request, approval, review or invitatio
 | `KIT-E-2018` | A grant, override or group for an API key's account |
 | `KIT-E-2019` | A second open review at one location |
 | `KIT-E-2020` | A sign-in or request from a place not on `iam.places` |
+| `KIT-E-2021` | A second step turned off for someone always asked |
+| `KIT-E-2022` | The portal's key may not remove sign-in methods yet |
+| `KIT-E-2023` | Cloudflare gave no answer about sign-in methods |

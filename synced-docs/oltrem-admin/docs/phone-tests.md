@@ -9,9 +9,7 @@ sources: [the records under oltrem-docs records/ from 2026-10-21 to 2026-11-03, 
 # Phone tests owed
 
 > **In plain words.** What is still owed on a real phone, by page. A passed line moves to "Passed"
-> with its date; a failed one becomes a fix. A change adds its line in the same commit (Email in
-> [its list](phone-tests-email.md), System in
-> [theirs](phone-tests-system.md)).
+> with its date; a failed one becomes a fix. A change adds its line in the same commit.
 
 **How to run them.** On one portal, open each page on the phone (light and dark if you can). A
 line passes when you see what it says, with nothing cut off, overlapping or scrolling the whole
@@ -26,6 +24,7 @@ page sideways.
 | Apps and Ask AI | [list](phone-tests-apps.md) |
 | Email and Mail | [list](phone-tests-email.md) |
 | Users and access | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-users.md) |
+| Sign-in methods | You: make codes; `/back-in` takes one |
 | Files | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md) |
 | The CRM | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md) |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |

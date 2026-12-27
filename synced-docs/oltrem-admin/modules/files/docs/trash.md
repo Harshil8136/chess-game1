@@ -39,5 +39,5 @@ folders first, in the places the person's roles reach, never in the trash (nor i
 ## The list and its panel
 
 `files.js` fills the panel's two `<template>`s (`Pane`) from the row, then from the read. A ZIP's
-names come from one range read of its tail, then the Cache API (`src/zip.ts`, no D1). With nothing
+names come from one range read of its tail each time (`src/zip.ts`, no D1). With nothing
 picked it says what the folder holds and the room used.

@@ -41,42 +41,42 @@ and a due version check runs beside it. A write in the isolate makes the next ca
 takes one write a second per key: a request that gets 429 goes on; `invalidate` retries once, then
 moves the policy version.
 
-**Devices.** A device is one Access sign-in, keyed by its `iat`. Its first request adds it (one
+**Devices.** One Access sign-in each, keyed by its `iat`. Its first request adds it (one
 write; the 10 latest kept, `DEVICE_LIMIT`). `revokeDevice` ends one (`KIT-E-2006` until a new
 sign-in), `revokeAll` ends all (`sessions_ended_at`), `setDeviceEnd` sets an end (30 days at most).
-The database keeps each end first (`sign_ins_ended`, 31 days), so a record lost, or written back
-by a request under way, lets none in again. A record is kept while Access lets its newest sign-in in; one KV had no writes left for
+Each end is in the database first (`sign_ins_ended`, 31 days), so a lost or rewritten record
+lets none in again. A record is kept while Access lets its newest sign-in in; one KV had no writes left for
 stays in memory (`session-memory.ts`). A sign-in not used for 12 hours ends (`idle.ts`, audited `iam.sign-in-unused`):
 `usedAt` is right to two hours; what a page asks by itself (`x-ui-live`) is no use.
 
 **Blocks.** An account with `blocked_until` ahead or `is_active = 0` is `KIT-E-2017` with the time.
 A block or switch off writes `signed_out_at`, moves the policy version and removes the record; the
-next compile keeps it as `notBefore`: earlier sign-ins stay ended, one made during a block works
-after it. A recompile refuses an account blocked since, so a stale record lasts one
+next compile keeps it as `notBefore`: earlier sign-ins stay ended. A recompile refuses an account blocked since, so a stale record lasts one
 recheck at most.
 
-**Recorded and compared**, after the answer (`waitUntil`), once per new device: one D1 batch writes
+**Recorded and compared**, after the answer, once a new device: one D1 batch writes
 `last_signed_in_at` and an `iam.sign-in` audit row (device, browser, country). It compares with the
 person's last 50 sign-ins over 90 days (`SIGN_INS_COMPARED`, `SIGN_IN_LOOKBACK_DAYS`): a browser
 (versions aside) or country (`countryOf`; `T1` is Tor) not seen makes it `new`; another country
-within 60 minutes (`TWO_COUNTRIES_MINUTES`) `unusual`, with `countries`. A first sign-in compares
-with nothing. Either flag calls `signedIn` with a `SignInEvent` (with `timeZoneOf`), which
+within 60 minutes (`TWO_COUNTRIES_MINUTES`) `unusual`, with `countries`; another Access user id for
+the address `new` and `newUser` (not refused). A first sign-in compares
+with nothing. A flag calls `signedIn` with a `SignInEvent` (with `timeZoneOf`), which
 `createIam` turns into the sign-in alert ([care-on-the-tick](care-on-the-tick.md#care-on-the-tick)).
 
-**Who is here** (`seen.ts`): on the recheck `markSeen` sets one bit on the person's row, once a half
-hour, and keeps two days; `seenSpans` reads them for Signed in.
+**Who is here** (`seen.ts`): the recheck sets one bit a half hour on the person's row,
+kept two days; `seenSpans` reads them for Signed in.
 
 **A sign-in used elsewhere.** Each request of a known sign-in is compared with where it was made
 (`movedTo`; an inner call is placed by the browser's request, `edge`): another country or browser (`deviceName`) is kept in `moved` (at
 most 3, `MOVED_LIMIT`), audited `iam.sign-in-moved` and passed to `signInMoved`, but not a phone's
-"Desktop site" (`desktopSite`: same version, country, network). `createIam` always
+"Desktop site" (`desktopSite`: same version, country, network). `createIam`
 emails the person (`signInMovedAlert`), and the client template raises an alert
 (`report.sign-in-moved.<person>.<device>.<country>`, `signInMovedReport`): critical for another
 browser, a warning for another country alone; it says so when no email could go.
 
 **Refused sign-ins.** A sign-in turned away writes an `iam.sign-in` row, outcome `refused`, target
 empty, `{reason, country, ip, asn, network, idp}`: `reason` is `no account`, `deactivated`,
-`blocked` or `sign-in ended` (a revoked or ended sign-in used again; never for a key), at most
+`blocked` or `sign-in ended` (a revoked or ended one used again; never for a key), at most
 hourly per address; `no account` rows at most `REFUSED_PER_HOUR` (20) an hour in all, so made-up
 addresses never hide an account that is here. Every sign-in row keeps `ip`, `asn`, `network`
 (`networkOf`) and `idp` (`onetimepin`, `oidc` = the relay's Google or GitHub, `cloudflare`) from `ctx.access`. Comparisons and refused
@@ -104,7 +104,7 @@ and a page meeting `KIT-E-2004` offers to sign in again.
 carries it, and the function behind each route decides the rest; so for any `<module>.self`
 (`SELF_SUFFIX`).
 
-**Making a change visible.** `invalidateTenant(env, tenantId)` moves the policy version, seen at
-once by a dangerous route and by the rest within the recheck. `invalidate(env, principalId)` moves it
+**Making a change visible.** `invalidateTenant(env, tenantId)` moves the policy version: seen at
+once by a dangerous route, else within the recheck. `invalidate(env, principalId)` moves it
 too, so an old record written back meanwhile does not last, then recompiles that person's record (or
 removes it for a switched-off account). Governance calls both.

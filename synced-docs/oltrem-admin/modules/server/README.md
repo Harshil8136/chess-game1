@@ -28,7 +28,7 @@ keys by name and fingerprint, and the week's SSH sign-ins. Personal data: `serve
 Changing who gets in (agent 2.7, `src/doors.ts`): accounts, keys, SSH's password and root settings,
 and firewall rules (ufw, firewalld or iptables; nftables is only read). Each is a person's power task with `server.doors`, as an administrator there. Without `server.root` it says `plain`: the agent then asks sudo whether the account is ordinary, as it does of each ordinary account it adds (2.17.2). The agent refuses what leaves no administrator able to sign in or shuts SSH's port, writes only its own files and puts back what failed, or a firewall change that cuts it off.
 
-Web addresses (agent 2.10, `src/web-pane.tsx`): the live stream `web` sends sums from nginx's log, never who asked. `web.add` (`server.web`) checks name, port and firewall, installs nginx and Certbot, writes only `conf.d/oltrem-<name>.conf` and takes a certificate; what fails is put back.
+Web addresses (agent 2.10, `src/web-things.tsx`): the live stream `web` sends sums from nginx's log, never who asked. `web.add` (`server.web`) checks name, port and firewall, installs nginx and Certbot, writes only `conf.d/oltrem-<name>.conf` and takes a certificate; what fails is put back.
 
 Jobs and scripts (agent 2.11, `src/jobs.ts`, `src/scripts.ts`): the live stream `jobs` sends systemd's timers and cron's lines with the next and last times. `job.add` (`server.operate`, a person) makes a timer `oltrem-job-…` that does one of five everyday tasks (`JOB_TASKS`), checked again by the agent each time it runs; it stays when its maker's right goes. Any other is only paused. `server_scripts` (`0342`) keeps each version of a script, its text for `server.root` alone; `script.run` carries the sum of the text shown (another text is not run) and values as arguments. A job never runs one that asks.
 
@@ -54,7 +54,7 @@ The line (`src/line-pane.tsx`, `src/line.ts`): `cut` closes every window and ref
 until a new line. `link.key` (agent 2.14) has the server make a new key, signed for that one task; the old one is refused at once. An administrator sees who has a window open and may end it. Another provider's network is told of (`server.network`); with `hold` on, no task is sent and no window opens until an administrator says it is fine.
 One server's writes have a budget (`LINK.burst`): past it a new link is refused. Unwatched figures read no row.
 
-Apps (agent 2.13, `src/apps-pane.tsx`, `agent/apps.go`, `agent/appadd.go`): root's own compose files. `app.update` takes a copy, starts the newer image and puts the old one back when it does not answer; `app.back` goes to a copy (7 days). `app.add` puts in one of the list in `agent/appadd.go`, each image pinned by its digest, behind an address of its own (then `server.web` too). The daily look and an app's small updates by itself are off at first. An app's first sign-in stays on the server a week and reaches only the window that asked.
+Apps (agent 2.13, `src/app-rows.tsx`, `agent/apps.go`, `agent/appadd.go`): root's own compose files. `app.update` takes a copy, starts the newer image and puts the old one back when it does not answer; `app.back` goes to a copy (7 days). `app.add` puts in one of the list in `agent/appadd.go`, each image pinned by its digest, behind an address of its own (then `server.web` too). The daily look and an app's small updates by itself are off at first. An app's first sign-in stays on the server a week and reaches only the window that asked.
 
 Databases (`src/databases-page.tsx`, rows in `src/db-things.tsx`): a third window, under `server.database`. Data is only read (`src/browse-pane.tsx`, `agent/peek.go`), masked, audited; search, download and hidden values want `server.data`; stars stay in the browser. A new password reaches only the window that asked. Every engine shows, or why not (`agent/dbfind.go`); `letin` (2.17) makes a PostgreSQL that asks for a password a read-only login, kept in `/var/backups/oltrem/.logins`, and adds one `pg_hba.conf` line. Backups stay beside it 7 days; one runs at a time, from a held button (`src/keep-pane.tsx`).
 Brought back (agent 2.12, `src/back-pane.tsx`, `agent/restore.go`): `db.restore` makes it beside today's, or in its place: that one gets another name, then is copied to `before/` (7 days): nothing written meanwhile is lost. A login with at most its owner's rights reads it. SQLite files too (2.18, `agent/sqliteback.go`), in place only while nothing has one open. `db.try`, `db.trial` (Sundays, off).
@@ -62,7 +62,7 @@ Brought back (agent 2.12, `src/back-pane.tsx`, `agent/restore.go`): `db.restore`
 Copies (agent 2.6, `src/copies.ts`, `agent/copies.go`): `db.copies`, off until
 switched on, sends each database's newest backup to `POST /hooks/server/copy` in signed 64 MiB parts. They lie at `server/copies/`, not encrypted.
 
-What can be done is one list (`src/doing.tsx`).
+What each task is called: `src/task-words.ts`; what was done, in words: `src/acts.ts`.
 
 Live view (agent 2.1): `GET /hosts/:id/live` goes into the `ServerLink`, which has the agent `watch` only while a browser does: `server.inspect` or
 `server.logs` (fresh sign-in). `parts` (2.18, `agent/parts.go`): why it is slow or full. Log lines and answers are masked on the server (`agent/mask.go`).

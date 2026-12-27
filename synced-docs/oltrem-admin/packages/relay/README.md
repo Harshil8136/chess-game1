@@ -4,8 +4,8 @@ The connect relay: one Cloudflare Worker in the Vendor's own account, for every 
 one-click sign-in possible without any portal holding an app's secret. It holds the sign-in apps'
 ids and secrets, sends the person to the service's own approval page, exchanges the code that comes
 back, keeps only the fields the portal needs and seals them to the portal's one-time key with its
-own seal key. It stores nothing: no table and no key-value store, and its logs keep errors only, not
-the addresses of requests (a trip's state rides in them).
+own seal key. It stores nothing: no table and no key-value store, and its logs keep errors and refusals,
+never request addresses (a trip's state rides in them).
 
 ```text
 portal  --302-->  /start/<service>?state=...        the portal must be listed in RELAY_PORTALS

@@ -18,12 +18,11 @@ tables, nothing to bind or set. A module with `customer` adds a section there.
 
 ## The door and Cloudflare Access
 
-Staff come through Access; customers do not (it counts 50 people). A self-hosted application on the
+Customers skip Access (it counts 50 people). A self-hosted application on the
 path `account` with a Bypass policy lets them past, as for `/hooks` (`oltrem deploy` prints it);
-until then they meet the Access sign-in. The door answers before any Access identity is read:
+until then they meet Access. The door answers before reading any Access identity:
 
-- the door reads only its own cookie, and every other path needs Access: neither sign-in opens the
-  other's pages;
+- it reads only its own cookie: neither sign-in opens the other's pages;
 - its forms need the portal's own `Origin` or `Sec-Fetch-Site: same-origin`; answers are
   `no-store`;
 - with a bot check connected, no pass is no write;
@@ -52,17 +51,17 @@ sequenceDiagram
 | The same answer for any address | Nobody learns who is a customer |
 | Only addresses staff added, and on, get a code | The company decides its customers |
 | Eight digits drawn evenly, kept as the SHA-256 of its row id and itself | A database copy shows no code |
-| `codeMinutes` (10), once; a right one ends all; tried only in the browser that asked, each try counted before it is compared; `tries` (5) wrong end it (`customers.code-burned`); `wrongANetwork` (20) an hour | No guessing |
+| `codeMinutes` (10), once, the newest this browser asked for; a right one ends all; tried only there, each try counted before it is compared; `tries` (5) wrong end it (`customers.code-burned`); `wrongANetwork` (20) an hour | No guessing |
 | `perAddress` (6) codes an hour, 4 by one network; `perNetwork` (30) an hour by the network's hash (IPv6 by /64); `perMinute` (10) rows for no-code requests, in memory | No flooded mailbox, no sweeping. A stranger on two networks can use up an address's six codes, so no new one is sent to it for up to an hour; a code already sent still works, and a signed-in browser stays in |
 | 32 bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30, 7 unused), kept as its SHA-256, marked used at most hourly; signing in again in a browser ends the sign-in it had | No script reads it, a copy opens nothing |
-| Ends after 30 days, on sign out, sign out of other devices, switched off, or staff ending sign-ins | A lost phone is closed from either side |
+| Ends after 30 days, on sign out (here or elsewhere, with no new code), switched off, or by staff | A lost phone is closed at once |
 
-Each sign-in is audited `customers.sign-in` by `customers.door`.
+Sign-ins are audited `customers.sign-in`.
 
 ## Sign-in services
 
-A company whose customers have an account elsewhere (its app on Auth0 or Supabase, Google
-Workspace, Okta, Keycloak) can offer "Continue with" it beside the code, which always stays.
+Where customers have an account elsewhere (Auth0, Supabase, Google Workspace, Okta, Keycloak),
+the company can offer "Continue with" it beside the code, which always stays.
 `customers.services` connects one on `/customers/sign-in` with the issuer, a client id and secret;
 the service's application gets the return address `https://<portal>/account/return`.
 
@@ -84,16 +83,16 @@ sequenceDiagram
 
 | Rule (`SERVICE_LIMITS`) | Why |
 |---|---|
-| Connecting reads `<issuer>/.well-known/openid-configuration` (kept `discoveryMinutes`, 60): the issuer typed, HTTPS only | A typo or look-alike is refused |
-| The secret is sealed under the KEK with its own data key, bound to its row, never shown again | A database copy shows no secret |
-| `state`, `nonce` and PKCE `S256` in `__Host-oltrem_customer_with` for `returnMinutes` (10) | No finishing another browser's sign-in, replay or stolen code |
+| Connecting reads `<issuer>/.well-known/openid-configuration` (kept `discoveryMinutes`, 60): the issuer typed, HTTPS only | A look-alike is refused |
+| The secret is sealed under the KEK, bound to its row, never shown again | A database copy shows none |
+| `state`, `nonce`, PKCE `S256` in `__Host-oltrem_customer_with`, `returnMinutes` (10) | No replay, stolen code or other browser's sign-in |
 | The ID token is signed RS256 or ES256 by a key at the service's `jwks_uri` (kept up to an hour); issuer, audience (and `azp`), nonce and times (`skewSeconds`, 60) checked | It answers this sign-in only |
 | A return that names its sender (`iss`, RFC 9207) must name this issuer; a service that says it names itself must do so | One service's answer is not taken for another's |
-| `email_verified` and an added customer who is on | A service proves an address; the company decides |
-| The same sign-in as the code's, marked with the service | Ending, switching off and signing out work alike |
-| Each call gives up after `callSeconds` (10) | A hanging service fails with a reason |
+| `email_verified`, an added customer who is on, and the `sub` of their first time there (`links.ts`; staff can reset it) | A service proves an address; an address that changed hands opens nothing |
+| The code's sign-in, marked with the service | Ending works alike |
+| Calls give up after `callSeconds` (10) | A hanging service fails |
 
-Any OpenID provider that publishes its details and sends `email_verified` fits: Auth0, Okta,
+Any OpenID provider with published details and `email_verified` fits: Auth0, Okta,
 Keycloak, Google, and Supabase's OAuth 2.1 server (issuer `/auth/v1`, asymmetric signing keys).
 Microsoft Entra ID sends no `email_verified`, so its sign-ins are refused. At most `count` (10)
 services; one switched off leaves the door, its sign-ins stay.

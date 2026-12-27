@@ -19,41 +19,39 @@ const governance = createGovernance<Env>({
   bindings: (env) => ({ kv: env.CACHE, db: env.DB }),
   sessions,
 });
-// actorOf(ctx): the session, the request id and waitUntil, so the audit row lands after the answer
+// actorOf(ctx): the session, the request id and waitUntil, so the audit row comes after
 await governance.grant(env, actorOf(ctx), { subjectKind: 'principal', subjectId, roleId, scopeId, reason });
 ```
 
 `createGovernance` holds every write on who may do what: grants and their end, eligible
 grants and activations, roles, groups, scopes, overrides, requests, approvals and
-reviews. Each reads the actor's standing from their session, writes the rows,
-refreshes affected sessions (`invalidate`, or `invalidateTenant` after a group, role or tree
-change) and writes an audit row, refusals too, with the policy hash. Rows name what they
-touched: `role`, `person`, `group`, the grant's `name` (`Clerk for ann@example.com`), and a
-role's changes with permissions `added` and `removed`.
+reviews. Each reads the actor's standing from the session, writes, refreshes affected
+sessions (`invalidate`, or `invalidateTenant` after a group, role or tree change) and audits,
+refusals too, with the policy hash. A row names what it touched: `role`, `person`, `group`, the
+grant's `name` (`Clerk for ann@example.com`), a role's permissions `added` and `removed`.
 
 Every module audits through `recorded(options, actor, action, target, details, work, outcome?)`:
-it writes the row whatever happened. The work gets `note(facts)` for the
+a row whatever happened. The work gets `note(facts)` for the
 record's `name` and `changes` (`changesOf`, `@oltrem/core-audit`). A row over the audit's
 4 KB keeps its place but drops `changes`, `added` and `removed`, with `cut` saying so.
 
 | Rule | What it means | Refused with |
 |---|---|---|
-| You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there. The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited only below the actor's position, and by one who manages roles and outranks it wherever it is given; the Owner role is the Vendor's to edit and is never deleted. Refusals name permission and place. | `KIT-E-2007` |
-| Never for yourself | Nobody changes their own grants, overrides or groups; they ask for it. In a review one may keep one's own role (audited `own`), not remove it. | `KIT-E-2008` |
-| Taking away, only from people below | A deny, a section switched off, or a role or group that brings either, is for people below the actor at every role they hold; an Owner's is for another Owner or the Vendor (`standing.ts`). Nobody ends a group that takes from themselves. | `KIT-E-2007` |
-| A key ends with its maker's right | A person gives a key only powers they hold, and no end day after their own right to give it ends; one not chosen comes on that day (`right-lasts.ts`). | `KIT-E-2010` |
-| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default), another Owner's approval of the exact change when one is in force (the Vendor and a lone Owner never wait), every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on others, someone above all their roles. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
+| You grant only what you hold | A role goes to a person or group at a scope only if the actor holds `iam.bindings.manage` there (`iam.owners.manage` for Owner), the role sits below the actor's best position there (`rankAt`), and the actor holds every permission it carries there (the Vendor's own left out: a role hands them to nobody). The same holds for invitations, group members and API keys. `GET /roles` marks `mine` the roles the reader may give. A role is made or edited by one who manages roles and outranks it wherever it is given; the Owner role is the Vendor's to edit and is never deleted. Refusals name permission and place. | `KIT-E-2007` |
+| Never for yourself | Nobody changes their own grants, overrides or groups; they ask. In a review one may keep one's own role (audited `own`), not end it. | `KIT-E-2008` |
+| Taking away, only from people below | A deny, a section switched off, or a role or group that brings either, is for people below the actor at every role they hold; an Owner's for another Owner or the Vendor (`standing.ts`). Nobody ends one that takes from themselves. | `KIT-E-2007` |
+| A key ends with its maker's right | A person gives a key only powers they hold, ending no later than their own right to give it (the default end; `right-lasts.ts`). | `KIT-E-2010` |
+| Overrides by floor | No floor: allowed or denied by whoever may give there and holds it. Owner floor: allowed only by an Owner or the Vendor, to a named non-Owner, with an end date (`iam.grant_days` by default) and, when in force, another Owner's approval of the exact change (never for the Vendor or a lone Owner), every Owner told; denied only to an Owner. Vendor floor: allowed and ended by the Vendor alone, never denied. An override on an Owner is the Vendor's or another Owner's; on others, someone above all their roles. An Owner's `iam.*` permissions are denied by the Vendor alone (two Owners can never strip each other). | `KIT-E-2007` |
 | No role twice at one place | A role already held there the same way, in force. | `KIT-E-2010` |
-| Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0 (default) none. A given end is at most a year away; `expiresAt: null` is none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
+| Grants last until ended | `iam.grant_days` (`GRANT_DAYS_SETTING`, an Owner's) sets a default end, 1 to 366 days; 0 (default) none. A given end is within a year; `expiresAt: null` is none. An *eligible* grant (allow only) is activated for 1 to 12 hours (4 by default) with a reason, as a linked grant. | |
 | A second person for Owners, if wanted | `iam.owner_second_person` (the Vendor's, off by default): when on, making or ending an Owner needs another holder's approval of the exact change (hashed) within the hour, spent once. `secondPerson` capabilities use the same (`requestApproval`, `decideApproval`, `useApproval`). The Vendor is never asked. | `KIT-E-2011`, `KIT-E-2012` |
-| The last Owner stays | Only active people with an open-ended Owner grant at the root count, via groups too. The last is never ended (but by the Vendor before handover), its group never removed or emptied. | `KIT-E-2009` |
-| Requests | A person asks for a role at a scope with a reason; it waits a week; whoever could grant it decides, granting it or another role they could give, until a date or with none, with a note, and may take that back within the hour (`undoRequest` ends the grant). The requester may withdraw. | |
-| Reviews | `openReview` lists every grant under a scope, due in two weeks, with its last use (an audited change, or a sign-in if the role only reads). Someone above marks each; `keepRestOfReview` keeps the rest, or only those used within 90 days (`IN_USE_DAYS`). `closeReview` refuses while one the closer may answer is undecided, ends the removed and tells up to five people (`TOLD_AT_ONCE`). Never an Owner. `GET /reviews/:id` (`review-read.ts`) names each subject (an API key by its name) and marks `yours`, `mayKeep`, `mayRemove`. | `KIT-E-2013` |
-| Groups and scopes | Only someone who could make each of a group's grants adds or removes a member, or the group. The tree is the Owners' (`iam.scopes.manage`): four levels, the root stays, nothing with grants in its past is deleted. | `KIT-E-2010` |
+| The last Owner stays | Active people with an open-ended Owner grant at the root count, via groups too. The last never ends (but by the Vendor before handover), nor is its group removed or emptied. | `KIT-E-2009` |
+| Requests | A person asks for a role at a scope with a reason; it waits a week. Whoever could grant it grants it or another role they could give, with or without an end date and a note, or refuses, and may take that back within the hour (`undoRequest`). The requester may withdraw. | |
+| Reviews | `openReview` lists every grant under a scope, due in two weeks, with its last use (an audited change, or a sign-in if the role only reads). Someone above marks each; `keepRestOfReview` keeps the rest, or those used within 90 days (`IN_USE_DAYS`). `closeReview` refuses while one the closer may answer is undecided, ends the removed and tells up to five people (`TOLD_AT_ONCE`). Never an Owner. `GET /reviews/:id` (`review-read.ts`) names each subject (an API key by its name) and marks `yours`, `mayKeep`, `mayRemove`. | `KIT-E-2013` |
+| Groups and scopes | Who could make each of a group's grants adds or removes a member, or the group. The tree is the Owners' (`iam.scopes.manage`): four levels, the root stays, nothing with grants in its past is deleted. | `KIT-E-2010` |
 
-`KIT-E-2010` ("That cannot be done") also covers an unknown role, scope or person, a date out of
-range, or a thing in use, its detail saying what to change.
-Before the company exists each write is refused.
+`KIT-E-2010` also covers an unknown role, scope or person, a date out of range or a thing in use;
+its detail says what to change. Before the company exists each write is refused.
 
 ## The Vendor and the handover
 

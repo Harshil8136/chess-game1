@@ -122,11 +122,11 @@ An item with a `page` links back to it. `POST /google-calendar/events` and the a
 ### Supabase and Airtable, for the data part
 
 `/data/connect/supabase` and `/data/connect/airtable` offer the sign-in to `data.manage` at the
-company once the relay is set; starting it without that is refused before the trip. The answer is
+company once the relay is set; without that it is refused before the trip. The answer is
 never saved on the way back: it is held sealed under the KEK in a second 10-minute cookie
-(`__Secure-oltrem_connect_trip_held`, HttpOnly, Path=/connect), and the page asks "Connect <project>?".
-Only **Connect** (`POST /api/connect/oneclick/held` with `use`) opens it, while the person still
-holds `data.manage`, and saves it through `POST /api/data/connections` (fresh sign-in).
+(`__Host-oltrem_connect_trip_held`, HttpOnly), and the page asks "Connect <project>?".
+Only **Connect** (`POST /api/connect/oneclick/held` with `use`, not from a browser) opens it,
+if the person holds `data.manage`, and saves it through `POST /api/data/connections` (fresh sign-in).
 Afterwards the cookie keeps only `made.<id>`, so Back or a second press opens that connection
 ("already connected", also on `KIT-E-4104`).
 

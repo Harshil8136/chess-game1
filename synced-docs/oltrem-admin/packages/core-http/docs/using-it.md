@@ -110,7 +110,7 @@ needs `confirmed`. A route's `mails` holds a key's `mail` limits and asks (`rout
 On the owner's computer, `localDoor: { enabled(env), page? }` stands in for Access when
 `enabled(env)` (the template passes `!env.ACCESS_AUD`) and the host is `localhost`, `127.0.0.1` or
 `[::1]` and carries no `cf-ray` (one that does came through Cloudflare); elsewhere it answers 404
-and its cookie is no identity.
+and its cookie is no identity. A deploy builds it out.
 
 | Route | What it does |
 |---|---|
@@ -118,8 +118,8 @@ and its cookie is no identity.
 | `POST /local/sign-in` | Takes `email`, sets `oltrem_local` (HttpOnly, SameSite=Strict), 303 to `next` |
 | `POST /local/sign-out` | Clears it, 303 to sign-in |
 
-Its identity is `door: 'local'` with no audience, accepted only for this door. A page without an
-identity goes to sign-in, an API call gets 401. Access's record, when present, wins.
+Its identity, `door: 'local'`, has no audience and is taken at this door only. A page without one
+goes to sign-in, an API call gets 401. Access's record, when present, wins.
 
 ## The three handlers
 

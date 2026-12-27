@@ -153,5 +153,5 @@ portal page) and an optional `end(ctx, email)` answering how many it ended. It a
 the account off, then calls each `end`; a part without one is listed to close by hand. A module
 whose rows name the person takes `leftWith` (iam): its rows at the places the reader manages.
 
-**`outboundFetch`** calls a typed-in address: https, a public name, no redirects, time and size caps.
+**`outboundFetch`** calls a typed address: https on 443 or `ports`, a public name, no redirects, capped.
 A fixed service's host goes on `KIT_HOSTS` (`allowed-hosts.ts`), a test asks for it; any other `fetch` first takes `allowTyped(url)`.

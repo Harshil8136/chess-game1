@@ -74,7 +74,7 @@ A press with no signal waits (`data-hold`), the strip goes on to its next state 
 ## Shop tablet
 
 `/hooks/timeclock/tablet` is outside the sign-in: a browser is connected once with a code (ten
-minutes) and keeps a secret of its own, for one place. A name and four digits give 90 seconds
+minutes) and keeps a secret of its own, for one place. A name and six digits (four for an older code) give 90 seconds
 (`src/tablet.ts`): clock in, out, break, the steps of `work` and its checks, each done as that person with no
 more than they hold (`atTablet` of iam; the audit names the tablet). The code gives the turn a token of
 its own (a `__Host-` cookie, its hash on the tablet's row) that every press needs. Five wrong codes rest a name for

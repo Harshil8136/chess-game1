@@ -109,8 +109,8 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
   answers it beside today's, so the key's page says Up to date or Old list.
   Unknown, revoked or ended: 401; a call it may not make: 403 naming the permission its role
   lacks. Its page warns where levels or Send pass its role.
-- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown, or renews the app's last used one (`renew`): its settings stay, extra rights only when ticked, its old connection ends when the code is traded (at once when it was paused). Another account, ticked, adds `<App> 2` (`keyNameOf`); the
-  app holds `oat_` (an hour) and `ort_` (once; a used one is kept until its year is over, so an old one sent again ends the key's sign-ins, as does one sent again at once from another network or program), hashed; a used code is kept as long, so a second use ends what came of it; one Allow lasts a year (`APP_CHAIN_DAYS`) at most; unfinished after `KEY_SIGN_IN_GRACE_MS`,
+- **AI apps sign in** (`0107`, `src/app-sign-in.ts`): Allow makes a key of its own, secret never shown, or renews the app's last used one (`renew`): its settings stay, extra rights when ticked, its old connection ends when the code is traded (at once if paused). Another account, ticked, adds `<App> 2` (`keyNameOf`); the
+  app holds `oat_` (an hour) and `ort_` (once; sent again within 30 s by the same app, network and program, its pair unused, it answers that pair, `app-resend.ts`; any other second use ends the key's sign-ins, for its year), hashed; a used code is kept as long, so a second use ends what came of it; one Allow lasts a year (`APP_CHAIN_DAYS`) at most; unfinished after `KEY_SIGN_IN_GRACE_MS`,
   not counted in `KEYS_MAX`. Return addresses are each app's own (`callbackOf`); Gemini's web
   app only on Google's per-person relay form (`/r/` and `/a/` on the relay, its sandbox and test: six at once, so up to 8 return addresses); Le Chat, Grok and Perplexity by their one
   address each, its id also taken from a Basic header. Connect an AI app on the

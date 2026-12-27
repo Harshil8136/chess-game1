@@ -230,6 +230,10 @@ Each kit file's integrity hash is in `kit.json`.
 | `0376_stock_low_name.sql` | `@oltrem/stock` |
 | `0377_principals_index.sql` | `@oltrem/core-config` |
 | `0378_clients_security_log.sql` | `@oltrem/clients` |
+| `0379_bookings_report.sql` | `@oltrem/bookings` |
+| `0380_customers_links.sql` | `@oltrem/customers` |
+| `0381_quotes_sent_on.sql` | `@oltrem/quotes` |
+| `0382_customers_created.sql` | `@oltrem/customers` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |

@@ -17,25 +17,24 @@ const iam = createIam<Env>({ bindings: (env) => ({ kv: env.CACHE, db: env.DB }),
 const app = createApp<Env>({ modules: [iam.module, ...others], startup: iam.startup, session: iam.sessions.hook, authorize: iam.sessions.authorize });
 ```
 
-`createIam` builds the sessions, governance and handover on one set of bindings, with the startup
-hook and the manifest. **Startup:** the mounted modules' marks are worked out while the Worker
+**Startup:** the mounted modules' marks are worked out while the Worker
 loads (`iam.startup.prepare`); on the first request past the door, a module whose declaration is
 new or changed has its capabilities registered, added to every Owner role, each tenant's policy
-version moved and the index replaced. A seen version costs one read. IAM's own capabilities sit on
-plane `0`, so a new client's registry fills itself.
+version moved and the index replaced. A seen version costs one read. IAM's sit on plane `0`.
 
-JSON routes under `/api/iam`, plus core-module's `GET /home`, `GET /todo` and `GET /report`. Each
-names the capability the pipeline checks; the function behind it checks the rest (standing, own
+Under `/api/iam`, JSON; also core-module's `GET /home`, `GET /todo` and `GET /report`. The pipeline checks the capability; the function the rest (standing, own
 grants, second person, fresh sign-in). Bodies and queries are schema-checked (`KIT-E-0422`); lists
-take `limit` (50, at most 200) and `offset`; rows are camel case, flags booleans, no hash.
+take `limit` (50, at most 200) and `offset`; rows camel case, flags booleans, no hash.
 Create `201`, change or end `204`, read `200`.
 
 | Routes | Capability | What they do |
 |---|---|---|
-| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may`, `?reach=1` what I may do in each part; my sign-ins; end some, or `others` (`iam.device-end`) |
-| `PUT /me/second-step` | `iam.self`, a person’s page | Ask me for a second sign-in step, or stop (`iam.second-step`); my state is `secondStep` in `GET /me/devices` (care-on-the-tick.md, the door) |
+| `GET /me`, `GET /me/devices`, `DELETE /me/devices/:id` | `iam.self` | My session and map, with `may`, `?reach=1` what I may do in each part; my sign-ins; end some or `others` with no new sign-in, as a lost phone must close at once (`iam.device-end`) |
+| `GET`, `PUT /me/second-step`, `DELETE …/methods/:id`, `POST …/codes` | `iam.self`, a person’s page | My second step (`iam.second-step`), its methods and backup codes; I am emailed of a removal and of new codes; no codes until the portal's key may reset (`second_step_right`, which the fleet writes) |
+| `GET /second-step`, `GET`, `PUT /principals/:id/second-step`, `POST …/reset`, `PUT /sign-in-services` | `iam.self`, then `users.manage` | Who is asked; remove a person's methods, in every portal of the same Cloudflare account; Google, GitHub sign-in |
+| `POST /hooks/iam/back-in`, `/back-in/help` | public | A backup code or a call for help, from the locked out (`back-in.ts`); the Vendor, or whoever has nobody else to tell, is emailed the steps at Cloudflare |
 | `GET /me/keep` | `iam.self`, a person’s page (`Sec-Fetch-Site`) | `{ key, until }` for the browser's sealed copies (`keep.ts`): another for each sign-in and policy version; 503 without the KEK |
-| `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `ACCESS_SIGN_OUT` |
+| `POST /me/sign-out` | `iam.self` | Ends this sign-in (`iam.sign-out`), then 303 to `ACCESS_SIGN_OUT`, and with `?to=` back to that page |
 | `POST /me/sign-out-everywhere` | `iam.self` | Ends every sign-in of mine (`iam.sign-out-everywhere`), then the same 303 |
 | `POST /me/sign-ins/report` | `iam.self` | Ends all my sign-ins, hands `reported` a `SignInReport` in the same step (`iam.sign-in-reported`), then the 303; the template raises a critical alert (`signInReportAlert`) |
 | `GET /me/grants`, `POST /me/grants/:id/activate` | `iam.self` | My grants; start an eligible one |
@@ -68,26 +67,24 @@ Create `201`, change or end `204`, read `200`.
 | `GET /setup-people` | `iam.bindings.manage` | People named at setup with no account or invitation (`owner`, `staff`, `team`) |
 | `POST /invitations/accept`, `/mine`, `/ask-again` | any identity | Take the grant (with the link's token, or the newest for the signed-in address); read the newest waiting or run-out one, never its token; ask its sender (else the Owners) for another, told once a day |
 
-**Exceptions.** The last three are `access: 'identity'`: no session or capability, since the person
-has no account; the body is validated and same-origin applies. Accepting without a token is safe
-because Access proved the address (`KIT-E-2016`); nothing waiting is `KIT-E-2015`. The incident and
-window routes name `iam.self`: the handover decides by the mode.
+**Exceptions.** The `/invitations/…` three under `any identity` are `access: 'identity'`: no account
+yet; validated, same-origin. Accepting without a token is safe:
+Access proved the address (`KIT-E-2016`); nothing waiting is `KIT-E-2015`. Incident and window routes: the handover decides by the mode.
 
-Reads are not audited; every write is. The registry behind `GET /capabilities` and "See it as" is
-read once per isolate. A switched-off module's capabilities (`off`) stay registered but leave those
+Writes are audited, reads not. `GET /capabilities` and "See it as" read the registry once per
+isolate. A switched-off module's capabilities (`off`) stay registered but leave those
 two lists, and `PATCH /roles/:id` keeps the ones a role holds (`test/parts.test.ts`).
 
 ## Permission names
 
-Every permission reads `<area>.<thing>.<verb>`: the area named like its sidebar section, the verb
-one of `read`, `edit`, `delete`, `manage`, `request`, `approve`, `send`, `export`, `share`, `run`.
+`<area>.<thing>.<verb>`: the area as its sidebar section, the verb of `read`, `edit`, `delete`, `manage`, `request`, `approve`, `send`, `export`, `share`, `run`.
 Stored ids never change: `src/aliases.ts` maps the older ones (`ALIASES`, `nameOf`, `idOf`),
 `GET /capabilities` carries `name`, and Policy JSON accepts either. The client template's screens
 test refuses a new permission named otherwise (`NAME_PATTERN`). Tests: `test/aliases.test.ts`.
 
 ## Tables
 
-In the ledger `oltrem_migrations`, all additive, idempotent:
+Ledger `oltrem_migrations`, additive and idempotent:
 
 | Migration | Adds |
 |---|---|

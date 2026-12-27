@@ -188,8 +188,8 @@ planned; as KEK. Source: plan section 9.1.
 
 planned; Cloudflare, the client's own account; account-owned, not a person's. Source: as BACKUP_PUBLIC_KEY.
 
-- May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (the edge rule, added by the fleet); Account, Access: Audit Logs Read (sign-in copy, added by the fleet; reads the whole account); With Mail: DNS, Email Routing (fleet.md, step 7)
-- Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy
+- May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (edge rule); Account, Access: Audit Logs Read (sign-in copy; reads all of it); Account, Access: Users Write (second-step reset); With Mail: DNS, Email Routing (fleet.md, step 7)
+- Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy; second-step resets
 - Stored in: as ACCESS_AUD
 - Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
 - Why: The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.

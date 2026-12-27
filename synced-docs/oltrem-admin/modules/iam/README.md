@@ -1,6 +1,6 @@
 # @oltrem/iam
 
-Permissions for a client Worker: who may do what, where, as data a client's Owners manage themselves.
+Permissions for a client Worker: who may do what, where, as data its Owners manage.
 `createIam` builds it all: the tables, the capability registry the modules fill when the Worker
 starts, the compiler from grants to one small map, the check, the sessions that carry it, the
 governed writes (each refused unless the actor could stand behind it), the handover from the Vendor
@@ -10,8 +10,6 @@ gives one row by its id, or refuses), `placesFor` a person's places with what th
 has now, and `RecordStep` is a step a module offers it.
 
 ## Contents
-
-This README is split by section, so each part can be read whole.
 
 | Part | Sections |
 |---|---|

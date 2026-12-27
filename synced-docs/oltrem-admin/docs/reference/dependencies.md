@@ -10,7 +10,7 @@ sources: [config/dependencies.registry.json, pnpm-workspace.yaml]
 
 # Dependencies: every third-party package and why
 
-> **In plain words.** This page lists every outside package the kit depends on, the one version it is pinned to, which part uses it and why it exists. A new dependency needs a reason and the owner's yes; `pnpm verify` refuses one without a row here, one not pinned in the catalog, and a row nothing uses.
+> **In plain words.** This page lists every outside package the kit depends on, the one version it is pinned to, which part uses it and why it exists. A new one needs a reason and the owner's yes; `pnpm verify` refuses one with no row here or no catalog pin, and a row nothing uses. All they pull in: [the SBOM](sbom.cdx.json).
 
 **Where things stand:** 30 tools (used only to build, check or test) and 6 runtime packages (shipped inside a Worker).
 

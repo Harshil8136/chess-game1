@@ -67,37 +67,39 @@ which then offers the release before. Selected twice for one release, it goes ba
    server error on it (its open `error.` alerts; resolving one there ends the wait); a new portal
    too. The run then brings `github.release` forward, so waiting clients go about 35 min later;
    three such runs in a row (`fleet_waits`) are red. Release now skips the wait, not the verify.
-4. **Once a day for clients** (the owner's pick): a client released less than 20 hours ago says `waiting` and when it is due (`fleet_released_at`). Test portals get every run; Release now releases every client, in waves (step 0).
+4. **Once a day for clients**: a client released in the last 20 hours says `waiting` and when due (`fleet_released_at`). Test portals get every run; Release now releases every client, in waves (step 0).
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
-   is released to bind it; the old secret goes once no data key names it (`fleetKek`). `npm run deploy` too.
-6. **Skips what is current**: a fingerprint of `packages`, `modules`, `vendor`, `templates/client`,
+   is released to bind it; the old secret goes once unused (`fleetKek`). `npm run deploy` too.
+6. **Skips what is current**: a hash of `packages`, `modules`, `vendor`, `templates/client`,
    the lockfile and the choices is kept after a good update; a docs-only push updates nobody.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
    the database is never stepped back. Each write leaves an Audit log row
    (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls in 10 s
-   to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives the portal's key Zone WAF Edit for
-   `oltrem_keys` (oltrem_meta `edge`) and Access: Audit Logs Read (`access_log`); with Mail ticked,
+   to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives its key Zone WAF Edit for
+   `oltrem_keys` (oltrem_meta `edge`), Access: Audit Logs Read (`access_log`) and Users Write (`second_step_right`); with Mail ticked,
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
    It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
-   left alone when somebody designed it or it serves other apps too (Cloudflare's own aside); a failure is only a note.
-   Were any other sign-in setting to move, all is put back.
+   only the footer (`/back-in`) if designed, nothing if it serves other apps (Cloudflare's aside); a failure is a note.
+   If another sign-in setting moves, all is put back.
+   It keeps the account's sign-in length at 24 h where all Access apps are the kit's, and tells of
+   TLS under 1.2 (`fleet-door-checks.ts`).
    The door asks Owners for a second step (`door-second-step.ts`) and takes a portal's allowed places
-   (`door-places.ts`), in an unchanged run too when either changed.
+   (`door-places.ts`) and `iam.sign_in_with`, in an unchanged run too on a change.
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
-   setting (a set value is kept); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
-   are rewritten when the portal list changes (`relay_mark`). It counts only in the test portal's account; unread, every door keeps its logins.
-   A verified kit first makes the relay's spare sign-in key when one of the two is missing;
+   setting (a set one stays); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
+   are rewritten when the portal list changes (`relay_mark`). Only in the test portal's account; unread, doors keep their logins.
+   A verified kit first makes a missing spare sign-in key of the relay;
    new relay code is deployed (`relay_kit`), reads `/ready`, and steps back if a service is lost.
 9. **Links the brand CDN** alike, same account: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
 10. **Says how it went**: the accounts reached, then a line per portal (`updated`, `unchanged`,
-   `late`, `off`, `held`, `failed`) with its steps. Red when a portal failed or was held, a door or Vendor
-   could not be set, none was found, or a client the last run reached is gone (`fleet_known`), or a fleet key ends within 7 days (said from 30); a failure is a Deployments row and, with the GitHub token, an issue
+   `late`, `off`, `held`, `failed`) with its steps. Red when a portal failed or held, a door or Vendor
+   could not be set, none was found, a client of the last run is gone (`fleet_known`), or a fleet key ends within 7 days (said from 30); a failure is a Deployments row and, with the GitHub token, an issue
    `Fleet: <worker> did not update`, closed when a run leaves it current.
 
-11. **Reads every portal for Client portals** (`fleet-view.ts`): one read-only query each, five at once,
+11. **Reads every portal for Client portals** (`fleet-view.ts`): a read-only query each, five at once,
    60 s in all: counts, states and dates, 7 days of the kit's own errors (title and code, never the message), and its use
-   (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan is written to the client's `settings.plan_stop`. Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; that one a day old, with Release every 6 hours on, raises `fleet.stopped`). The first run switches `clients.watch` on there; an off stays off.
+   (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan is written to the client's `settings.plan_stop`. Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; a day old with Release every 6 hours on, it raises `fleet.stopped`). The first run switches `clients.watch` on; an off stays.
    Then each portal's new security events are copied there and older copies checked against its log (`fleet-security-log.ts`); a failure is only a note.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.

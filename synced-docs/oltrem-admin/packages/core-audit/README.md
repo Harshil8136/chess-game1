@@ -48,10 +48,10 @@ A request's rows get what the pipeline noted (a module's own fact wins): `ip`, `
 
 A request the same-origin check stops and a signed-in person's 429 (`hourly`) are one row a caller,
 kind and hour, held by the row's id.
-Rows are written for every change (not a call marked `asRead`: a preview), a read refused outside a
-page's render, a file handed over, a read marked `audited` (PCI DSS 10.2.1.3) and every API key call.
+Rows are written for every change (not a call marked `asRead`: a preview), a refused read (in a
+page's render only a record's, once a day), a file handed over, a read marked `audited` (PCI DSS 10.2.1.3) and every API key call.
 A page of a section closed to a person is `<module>.open-page` (core-http `pageRefused`; `daily`: one row a person, page and UTC day,
-held by its id, so neither a second copy of the Worker nor a retry adds one).
+held by its id, so no copy or retry adds one).
 Reads and a known caller's refusals are held back so a stolen key cannot spend a day's writes (`src/share.ts`):
 the same one is quiet for `SAME_READ_QUIET_MS` (10 minutes), a caller writes `READ_ROWS_A_MINUTE` (10)
 an isolate, outside refusals `OUTSIDE_ROWS_A_MINUTE` (5) and `OUTSIDE_ROWS_A_DAY` (200, then hourly); waits count as `notLoggedBefore`. Changes, downloads, faults and the key door's
@@ -94,7 +94,7 @@ const audit = createAuditModule<Env>({
 | `GET /map?since=&until=&step=` | `audit.read` at the company | Counts by actor, class and `step` minutes: 8 `lanes`, then `more`; folds by their hour |
 | `GET /entry?seq=` | `audit.read` at the company | One row, the sign-in's around it, `browser`'s days, `day` (their entries a minute), `record`'s others, `proof` |
 | `GET /mine`, `/section?module=`, each `/entry` | `audit.self` | The same: one's own rows; a managed section's |
-| `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes since `at` (`SINCE_DAYS` 7 back at most), by action, the first `SINCE_KINDS` (6) with counts and the total; one grouped read; extra `audit.since`, off at first |
+| `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes since `at` (`SINCE_DAYS` 7 back at most), by action, the first `SINCE_KINDS` (6) with counts and the total, of the newest `SINCE_LOOKED` (1,000) changes; `cut` says there are more; extra `audit.since`, off at first |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |
 | `GET /export?since=&until=` | `audit.export` ("Download the audit log") at the company | Whole UTC days, `EXPORT_MAX` (10,000) rows, `format=csv\|json`, `addresses=1` keeps each IP (off: dropped, network and place stay); streamed in batches of 500; one `audit.export` row; over `BIG_DOWNLOAD` (1,000) rows `audit.big-download` fails |
 
