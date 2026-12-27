@@ -52,8 +52,8 @@ Under `/api/jobs`:
 | `GET /:id/check` | `jobs.read` | What waits, as `waiting`, running nothing; `KIT-E-0404` without a check |
 | `POST /:id/run-now` | `jobs.run` | Runs it in the request under the tick's lease (`busy` while held), schedule kept; answers outcome, time, queries |
 | `POST /:id/run` | `jobs.run` | Due now: the next tick runs it |
-| `POST /:id/pause`, `/resume` | `jobs.manage` | `for` `1h`, `1d` or `7d`, else until resumed (the first tick past the end resumes it) |
-| `POST /pause-all`, `/resume-all` | `jobs.manage` | Every running job paused (`paused`), or every paused one resumed (`resumed`), each audited alone |
+| `POST /:id/pause`, `/resume` | `jobs.manage` | `for` `1h`, `1d` or `7d`, else until resumed; `KIT-E-4202` for a job `always` on |
+| `POST /pause-all`, `/resume-all` | `jobs.manage` | Every other running job paused, or every paused one resumed, each audited alone |
 
 Each takes an optional `note` (`NOTE_LENGTH` 200, longer refused) kept in the audit row. A run is
 refused with `KIT-E-4201` (block `4200`–`4299`) while its part is off. Audited: `jobs.run-now` (with

@@ -29,26 +29,25 @@ allowedScopes(access, index, 'rooms.read');         // for WHERE scope_id IN (..
 **The audience** is the secret `ACCESS_AUD` (`ACCESS_AUD_RECIPE`): `worker` (`WORKER_AUDIENCE`,
 set by `npm run deploy`) when Access stands on the Worker, or a hostname application's tag that
 `ctx.access.aud` must equal. Only an identity the runtime vouched for (`ctx.access`, never a
-header) or the local door gets in; anything else is `wrongAudience`. Read per request, so the
-Worker file loads in Node; an empty tag refuses everyone (`KIT-E-0401`).
+header) or the local door gets in; an empty tag refuses everyone (`KIT-E-0401`).
 
 **The record.** Access keeps its own cookie; the kit sets none. Each request reads one KV record,
 `sess:<email>` (`SESSION_PREFIX`): the compiled map with the locations' names (for `locationsOf`), its expiry (a day after compiling), the
 sign-ins and `prefs` (the person's choices and saved views, so pages read none from D1; `GET /me?holds=` answers which routes' checks pass). It recompiles and writes once when the record is missing, a day old, past `refreshAt` (a
 grant started or ended), or the tenant's policy version moved (checked at most every
 `recheckSeconds`, 300, per person; at once if behind the isolate's). No active account is `KIT-E-2005`. Nothing writes per request
-(KV allows 1,000 writes a day), and one record read serves all of a page's API calls in that
-isolate; calls arriving together share one read and one compile, and a due version check runs
-beside the read. A write in the isolate makes the next call read again. KV takes one write a
-second per key: a request whose write gets 429 goes on; `invalidate` retries once, then moves the
-policy version.
+(KV allows 1,000 writes a day); one record read serves all of a page's API calls in that isolate,
+and a due version check runs beside it. A write in the isolate makes the next call read again. KV
+takes one write a second per key: a request that gets 429 goes on; `invalidate` retries once, then
+moves the policy version.
 
 **Devices.** A device is one Access sign-in, keyed by its `iat`. Its first request adds it (one
 write; the 10 latest kept, `DEVICE_LIMIT`). `revokeDevice` ends one (`KIT-E-2006` until a new
 sign-in), `revokeAll` ends all (`sessions_ended_at`), `setDeviceEnd` sets an end (30 days at most).
 The database keeps each end first (`sign_ins_ended`, 31 days), so a record lost, or written back
-by a request under way, lets none in again. An ended sign-in's record is kept a day. A record KV had no writes left for stays
-in memory (`session-memory.ts`).
+by a request under way, lets none in again. A record is kept while Access lets its newest sign-in in; one KV had no writes left for
+stays in memory (`session-memory.ts`). A sign-in not used for 12 hours ends (`idle.ts`, audited `iam.sign-in-unused`):
+`usedAt` is right to two hours; what a page asks by itself (`x-ui-live`) is no use.
 
 **Blocks.** An account with `blocked_until` ahead or `is_active = 0` is `KIT-E-2017` with the time.
 A block or switch off writes `signed_out_at`, moves the policy version and removes the record; the
@@ -81,29 +80,28 @@ empty, `{reason, country, ip, asn, network, idp}`: `reason` is `no account`, `de
 hourly per address; `no account` rows at most `REFUSED_PER_HOUR` (20) an hour in all, so made-up
 addresses never hide an account that is here. Every sign-in row keeps `ip`, `asn`, `network`
 (`networkOf`) and `idp` (`onetimepin`, `oidc` = the relay's Google or GitHub, `cloudflare`) from `ctx.access`. Comparisons and refused
-rows are kept whatever the extras say (Users' Signed in today reads them); the extras switch only
-the email and the warning.
+rows are kept whatever the extras say; those switch only the email and the warning.
 
 **Sign-ins at the relay** (`src/relay-note.ts`): `POST /hooks/iam/relay-note` keeps the connect
 relay's note of each Google or GitHub sign-in (`idp`), refused too, as an `iam.relay-sign-in` row
 (`reason` from `RELAY_REASONS`, `relay` back or token, `ip`, `country`, `network`), only when its
 HMAC-SHA256 under oltrem_meta `door.google`'s hash checks and it is at most 2 minutes old. Refusals
-fold an hour per address, reason and network address (`RELAY_REFUSED_PER_HOUR`, 60 in all, those
-that name nobody counted apart), or per reason at the code step; a replayed sign-in is kept once. A
+fold an hour per address, reason and network address (`RELAY_REFUSED_PER_HOUR`, 60, those that
+name nobody apart), or per reason at the code step; a replayed one is kept once. A
 GitHub one keeps the account's number (`github`); another account bringing the same address is
 `otherAccount`, and System status alerts on it (the sign-in goes on: GitHub checks an address once).
 
 **The authorizer** fails closed without a session, then asks `holdsAnywhere` (the root or any scope
-with a grant; the handler narrows); a `company: true` route asks the root alone. For a
+with a grant; the handler narrows); a `company: true` route, the root alone. For a
 `freshSignIn` or `secondPerson` capability it first re-reads the policy version (shared within the
 request), so a revoke reaches a dangerous action at once. An allow on `freshSignIn` then needs a
 sign-in within `freshMinutes`, else `KIT-E-2004`, except for the Vendor. The window is
 `iam.fresh_sign_in_minutes` (`FRESH_SIGN_IN_SETTING`, the Vendor's, 0 to 1,440); **0, the default,
-asks nobody**. A route that reveals a secret checks `session.fresh` itself
-(`IAM_ERRORS.FRESH_SIGN_IN_NEEDED`), and a page meeting `KIT-E-2004` offers to sign in again.
+asks nobody**. A route that reveals a secret checks `session.fresh` itself,
+and a page meeting `KIT-E-2004` offers to sign in again.
 
 `iam.self` (`SELF`) is the authorizer's alone: every account holds it by having a session, no role
-carries it, and the function behind each route decides the rest. Any `<module>.self` reads the same
+carries it, and the function behind each route decides the rest; so for any `<module>.self`
 (`SELF_SUFFIX`).
 
 **Making a change visible.** `invalidateTenant(env, tenantId)` moves the policy version, seen at

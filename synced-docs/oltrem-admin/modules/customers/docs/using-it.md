@@ -54,7 +54,7 @@ sequenceDiagram
 | Eight digits drawn evenly, kept as the SHA-256 of its row id and itself | A database copy shows no code |
 | `codeMinutes` (10), once; a right one ends all; tried only in the browser that asked, each try counted before it is compared; `tries` (5) wrong end it (`customers.code-burned`); `wrongANetwork` (20) an hour | No guessing |
 | `perAddress` (6) codes an hour, 4 by one network; `perNetwork` (30) an hour by the network's hash (IPv6 by /64); `perMinute` (10) rows for no-code requests, in memory | No flooded mailbox, no sweeping. A stranger on two networks can use up an address's six codes, so no new one is sent to it for up to an hour; a code already sent still works, and a signed-in browser stays in |
-| 32 bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30), kept as its SHA-256, marked used at most hourly; signing in again in a browser ends the sign-in it had | No script reads it, a copy opens nothing |
+| 32 bytes in `__Host-oltrem_customer` (`Secure`, `HttpOnly`, `SameSite=Lax`, `sessionDays` 30, 7 unused), kept as its SHA-256, marked used at most hourly; signing in again in a browser ends the sign-in it had | No script reads it, a copy opens nothing |
 | Ends after 30 days, on sign out, sign out of other devices, switched off, or staff ending sign-ins | A lost phone is closed from either side |
 
 Each sign-in is audited `customers.sign-in` by `customers.door`.

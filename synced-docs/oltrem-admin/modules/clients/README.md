@@ -25,8 +25,8 @@ and cost. Nothing goes out, slows or stops without a press.
 
 Past an amount the client goes on and is charged, or its AI and bulk email wait until the 1st;
 everything else always goes on (`src/stops.ts`, `client_stops`). The fleet writes the choice into the
-client's portal (`settings.plan_stop`), which holds itself to it. The figures come from the fleet's last run (docs/reference/fleet.md, step 11) in
-`oltrem_meta`: `fleet_client:*`, `fleet_run`; typed ones in `client_costs`, `client_levels`, `client_prices` and `client_bills` (bills, last notice, and the contact, which a privacy request finds).
+client's portal (`settings.plan_stop`), which holds itself to it. The fleet's figures (docs/reference/fleet.md, step 11) are `fleet_client:*` and `fleet_run` in `oltrem_meta`;
+its copy of each portal's security events is `clients_security_log` (90 days: person ids, no name or email). Typed figures in `client_costs`, `client_levels`, `client_prices` and `client_bills` (bills, last notice, and the contact, which a privacy request finds).
 
 ## The job
 

@@ -23,7 +23,7 @@ the core's `KIT-E-0401`; a missing grant, request, approval, review or invitatio
 | `KIT-E-2003` | A bad scope tree (over four levels, a loop, two roots) |
 | `KIT-E-2004` | A dangerous action without a fresh sign-in |
 | `KIT-E-2005` | An address the door let in with no active account here |
-| `KIT-E-2006` | A sign-in that was ended (by hand, by its end time, by a block or switch off) |
+| `KIT-E-2006` | A sign-in that was ended (by hand, by its end time, unused for 12 hours, by a block or switch off) |
 | `KIT-E-2007` | A change beyond the actor's standing |
 | `KIT-E-2008` | A change to one's own access |
 | `KIT-E-2009` | Ending the last Owner |

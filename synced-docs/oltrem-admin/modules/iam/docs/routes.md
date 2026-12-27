@@ -51,7 +51,7 @@ Create `201`, change or end `204`, read `200`.
 | `POST /people/many` | `iam.bindings.manage` | Up to 50 people in one batch: roles, groups, ends, `like`; an answer each, never Owners (`people-many.ts`) |
 | `GET /counts` | `iam.self` | How many of each thing; mine to see only |
 | `GET /pages/:module/people` | `iam.read` | Who opens a page, and why |
-| `POST /people/shut-out` | `iam.bindings.manage` | Bars an address; an older backup restored forgets it |
+| `POST /people/shut-out`, `DELETE …/:id` | `iam.bindings.manage` | Bars an address (an older backup forgets it); undo |
 | `GET /reviews/:id/export` | `iam.reviews.export` | A review as CSV (audited; `?probe=1`) |
 | `GET`, `PUT /sections` | `iam.read`, `iam.sections.manage` | Sections off for a role, group or person (`through`: from their groups, roles; no `subjectId`: all of a kind, `bySubject`); never your own ([record](https://github.com/Harshil8136/oltrem-docs/blob/main/records/2026-12-07-sections-off.md)) |
 | `/keys` (list, make, read, change, delete), `/keys/:id/roll`, `/stop-old`, `/access`, `/pause`, `/resume`, `/remove`, `/tools`, `POST /keys/pause`, `/keys/bulk` (an end day for 6 at most), `GET /sign-in/ask`, `POST /sign-in/allow` | `iam.keys.manage` | API keys, AI sign-in ([care-on-the-tick](care-on-the-tick.md#api-keys)); `/remove` deactivates |
