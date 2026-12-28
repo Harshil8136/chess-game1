@@ -10,7 +10,9 @@ sources: [config/tokens.registry.json]
 
 # Token registry: every credential by name
 
-Every token, key and secret, by name only; no value is ever in the repository. Reuse or widen a row before adding one (R-05); `pnpm verify` refuses a secret name without a row.
+Every token, key and secret, by name only; never a value. Reuse or widen a row before adding one (R-05); `pnpm verify` refuses a secret name without a row.
+
+A secret changes only by replacement, at least yearly.
 
 **Where things stand:** 5 active, 27 planned, 1 provided per run (nothing stored), 0 retired. Rows are the vendor's unless they name an owner; "as X" means the same as row X.
 
@@ -71,7 +73,7 @@ planned; Cloudflare, the client's own Cloudflare account; one token per client. 
 - May do: Account: Workers Scripts, D1, Workers KV Storage, Workers R2 Storage, Account Secrets Store, Queues, AI Gateway: Edit
 - Used by: as CLOUDFLARE_ACCOUNT_ID
 - Stored in: as CLOUDFLARE_ACCOUNT_ID
-- Rotation: a new token from the same template, replace the repository secret, delete the old; yearly, or at once if exposed
+- Rotation: a new token from the same template, replace the repository secret, delete the old, or at once if exposed
 - Why: GitHub Actions runs the gate and the deploy in that account; made by hand, since a token cannot make a token.
 
 ## CONSOLE_SIGNING_KEY
@@ -101,7 +103,7 @@ planned; as DISCORD_CLIENT_ID. Source: as DISCORD_CLIENT_ID.
 - May do: exchanges a sign-in code for what webhook.incoming gives, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: a new secret in Discord's developer settings, set on the relay, the old one revoked; yearly or if exposed
+- Rotation: a new secret in Discord's developer settings, set on the relay, the old one revoked; or if exposed
 - Why: as DISCORD_CLIENT_ID
 
 ## GITHUB_CLIENT_ID
@@ -191,7 +193,7 @@ planned; Cloudflare, the client's own account; account-owned, not a person's. So
 - May do: Account, D1: Edit (database export); Account, Account Analytics: Read (Status's budgets); Zone, Zone WAF: Edit on its own zone (edge rule); Account, Access: Audit Logs Read (sign-in copy; reads all of it); Account, Access: Users Write (second-step reset); With Mail: DNS, Email Routing (fleet.md, step 7)
 - Used by: the nightly database export; the backup's Time Travel bookmark; Status's measure job; the edge rule for Blocked and Flagged keys; the hourly Access sign-in copy; second-step resets
 - Stored in: as ACCESS_AUD
-- Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted; yearly
+- Rotation: a new token, same scopes (npm run deploy's form), set by wrangler secret put, the old deleted
 - Why: The export, budgets, edge rule and sign-in copy need an account token; the only token in a Worker.
 
 ## OLTREM_FLEET_GITHUB_TOKEN
@@ -221,7 +223,7 @@ planned; Cloudflare, the Vendor's own login. Source: as OLTREM_FLEET_GITHUB_TOKE
 - May do: Account: Account API Tokens, Access Apps and Policies, Access Organizations, Identity Providers, and Groups: Edit; Zone: Zone WAF: Edit
 - Used by: oltrem fleet: a portal's key, door, zone rules
 - Stored in: a build secret of oltrem-fleet
-- Rotation: a new token, replace the secret; yearly
+- Rotation: a new token, replace the secret
 - Why: Widest right, kept apart.
 
 ## OLTREM_FLEET_TOKEN
@@ -341,5 +343,5 @@ planned; as SUPABASE_CLIENT_ID. Source: as SUPABASE_CLIENT_ID.
 - May do: exchanges a sign-in code for what projects:read and secrets:read give, for this app only
 - Used by: as DISCORD_CLIENT_ID
 - Stored in: as DISCORD_CLIENT_ID
-- Rotation: a new secret in the Supabase app, set on the relay; yearly or if exposed
+- Rotation: a new secret in the Supabase app, set on the relay; or if exposed
 - Why: as SUPABASE_CLIENT_ID

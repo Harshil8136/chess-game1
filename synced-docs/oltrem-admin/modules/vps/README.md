@@ -31,7 +31,7 @@ again itself.
   id, and a signature over the method, the address, the actor and the id (HMAC-SHA-256 with
   `vps.console_key`, good for a minute). The console answers nothing unsigned.
 - **From where**: a change or a live connection starts on the portal's own page.
-- **How long**: each call says its sign-in is good for 170 s more (`until`); after a sign-out the server
+- **How long**: each call says its sign-in is good for 130 s more (`until`); after a sign-out the server
   closes an open terminal, log or screen by then.
 - **What is kept**: each change, one audit row, `vps.change`, in the console's own words; readings and the
   keys typed in an open terminal are not (the server keeps its own record of those).

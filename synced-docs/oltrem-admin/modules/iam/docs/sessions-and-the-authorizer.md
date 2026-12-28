@@ -12,15 +12,9 @@ sources: [modules/iam/src/sessions.ts, device.ts, care.ts]
 
 ## Sessions and the authorizer
 
+`createSessions({ bindings, audience })` gives `createApp` its `session` (`hook`) and `authorize`:
+
 ```ts
-import { asSession, createSessions } from '@oltrem/iam';
-
-const sessions = createSessions<Env>({
-  bindings: (env) => ({ kv: env.CACHE, db: env.DB }),
-  audience: (env) => env.ACCESS_AUD, // read on each request
-});
-const app = createApp<Env>({ modules, session: sessions.hook, authorize: sessions.authorize });
-
 const { access } = asSession(ctx.session);       // in a handler
 can(access, index, 'rooms.cancel', input.scopeId);  // at the scope at hand
 allowedScopes(access, index, 'rooms.read');         // for WHERE scope_id IN (...)

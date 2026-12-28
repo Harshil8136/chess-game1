@@ -27,6 +27,7 @@ page sideways.
 | Sign-in methods | You: make codes; `/back-in` takes one |
 | Files | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md) |
 | The CRM | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md) |
+| CRM lists, 27 Dec | Find, tick, a cell, the menu |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |
 | The flows fixed on 15 November | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-flows.md) |
 | Reports | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-reports.md) |
@@ -37,7 +38,7 @@ page sideways.
 
 ## Passed
 
-None yet. A line moves here with the date it passed and the phone it was run on.
+None yet. A line moves here with its date and phone.
 
 ## Failed, to fix
 

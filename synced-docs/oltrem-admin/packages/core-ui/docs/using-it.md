@@ -33,3 +33,6 @@ page), so a caller never passes a class that fights a primitive's; looks are `cv
 `.claude/skills/preact-ui`.
 
 A page outside the sign-in: `publicDocument`; `setCompany` gives it its look.
+
+No address or message in a URL (V14.2.1): `prefill` and `addHref` put them after `#`;
+`/ui/prefill.js` fills the form.

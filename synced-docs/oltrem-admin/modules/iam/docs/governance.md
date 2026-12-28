@@ -12,18 +12,7 @@ sources: [modules/iam/src/governance.ts, handover.ts, module.ts]
 
 ## Governance
 
-```ts
-import { createGovernance } from '@oltrem/iam';
-
-const governance = createGovernance<Env>({
-  bindings: (env) => ({ kv: env.CACHE, db: env.DB }),
-  sessions,
-});
-// actorOf(ctx): the session, the request id and waitUntil, so the audit row comes after
-await governance.grant(env, actorOf(ctx), { subjectKind: 'principal', subjectId, roleId, scopeId, reason });
-```
-
-`createGovernance` holds every write on who may do what: grants and their end, eligible
+`createGovernance({ bindings, sessions })` holds every write on who may do what: grants and their end, eligible
 grants and activations, roles, groups, scopes, overrides, requests, approvals and
 reviews. Each reads the actor's standing from the session, writes, refreshes affected
 sessions (`invalidate`, or `invalidateTenant` after a group, role or tree change) and audits,
@@ -55,15 +44,7 @@ its detail says what to change. Before the company exists each write is refused.
 
 ## The Vendor and the handover
 
-```ts
-import { createHandover } from '@oltrem/iam';
-
-const handover = createHandover<Env>({ bindings: (env) => ({ kv: env.CACHE, db: env.DB }), sessions, audience: (env) => env.ACCESS_AUD });
-const { invitation } = await handover.createTenant(env, actor, { name, ownerEmail }); // as the Vendor
-await handover.acceptInvitation(env, ctx.identity, token, ctx.requestId); // or null: the newest for that address
-```
-
-**The Vendor** exists before the company: tenant-less, every capability and floor, its address set
+(`createHandover`, `src/handover.ts`.) **The Vendor** exists before the company: tenant-less, every capability and floor, its address set
 at setup. It alone creates the company, one per portal (`KIT-E-2014`), with its root scope, the
 **Owner role** at position `0` (every capability but the Vendor's) and an invitation to the first
 Owner. It holds no role, group or override; the company decides how it may enter.

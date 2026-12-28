@@ -23,7 +23,7 @@ Only a push that changes `verified.json`, a merge train's stamp, builds (step 4'
 save build minutes:
 
 - **Every 6 hours** the test portal's job `github.release` calls the deploy hook
-  (`OLTREM_FLEET_HOOK`, kept in its `fleet_hook` by every run). A run
+  (`OLTREM_FLEET_HOOK`, handed over as `fleet_hook`, sealed there). A run
   with nothing new updates nobody.
 - **Release now** (the test portal's Deployments page, `github.release.run`, the Vendor only)
   marks `fleet_release_asked` and calls the hook; that run releases every client in waves and
@@ -86,6 +86,8 @@ which then offers the release before. Selected twice for one release, it goes ba
    TLS under 1.2 (`fleet-door-checks.ts`).
    The door asks Owners for a second step (`door-second-step.ts`) and takes a portal's allowed places
    (`door-places.ts`) and `iam.sign_in_with`, in an unchanged run too on a change.
+   The portal's key unlike [the registry](tokens.md), or old, is said in the run's notes
+   (`fleet-key-rights.ts`).
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
    setting (a set one stays); the relay's `RELAY_PORTALS` and each team's `note:<team>:<host>`
    are rewritten when the portal list changes (`relay_mark`). Only in the test portal's account; unread, doors keep their logins.
@@ -124,7 +126,7 @@ The keys live only in Cloudflare's build secrets.
    Vendor cannot open stays on `npm run deploy` by hand.
 2. **Have a test portal**: `npm run deploy` from `templates/client`, in your own account.
 3. **Make two fleet keys** under My Profile, API Tokens, Custom token (an account's own page reaches one account only). Both: Account Resources the accounts with portals, or
-   All (the fleet acts only on portals and `oltrem-relay`); Zone Resources All zones; TTL at least a year.
+   All (the fleet acts only on portals and `oltrem-relay`); Zone Resources All zones; TTL a year.
    - **`OLTREM_FLEET_UPDATE_TOKEN`**, used by every update: Account: Workers Scripts Edit, D1
      Edit, Workers KV Storage Edit, Workers R2 Storage Edit, Queues Edit, Account Secrets Store
      Edit (binds and moves a portal's master key), Account Settings Read. Zone: Workers Routes

@@ -94,10 +94,10 @@ draft, reported to Health.
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Owed to you, Late, Due soon, Open, Paid this month (its weeks unfold); **New invoice**; rows by how they stand, accepted quotes among them, each with its next step, opening in place; a find box (Enter looks through all), a Filter, saved views; each state its true count. `?email=`: one customer's |
-| `/invoices/statement?email=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
+| `/invoices` | Owed to you, Late, Due soon, Open, Paid this month (its weeks unfold); **New invoice**; rows by how they stand, accepted quotes among them, each with its next step, opening in place; a find box (Enter looks through all), a Filter, saved views; each state its true count. `?of=<invoice id>` (or an older link's `?email=`): one customer's |
+| `/invoices/statement?of=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
 | `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). Those two take any days; all three have a CSV. **Gone quiet**: who ordered three times or more in two years, then nothing for twice their usual time (`src/quiet.ts`), a message ready. **For the accountant**: a period's CSVs and those of bills and expenses as one ZIP (`/ui/books.js`) |
-| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `?email=` the customer |
+| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `#email=` the customer |
 | `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, closed and read only once opened (a draft is open); beside it What happened: what is still to make (`jobOf`), then the last lines |
 
 The account page lists "Your invoices" and how to pay; the title opens the printable page, **Download PDF** the file.
@@ -148,7 +148,7 @@ Module parts: search (number, title or address), related (a client's invoices by
 invoice to a person). `store.csv(env, session)` gives the viewable invoices, newest 500, for
 the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).
 
-CRM sync: `/invoices/new?email=&deal=&company=&contact=` keeps the records; the `event` hook tells its timeline of sent, resent, reminded, paid and void.
+CRM sync: `/invoices/new?deal=&company=&contact=#email=` keeps the records; the `event` hook tells its timeline of sent, resent, reminded, paid and void.
 
 Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.remind`, `.statement`, `.pay`, `.settle`, `.unpay`, `.credit`, `.refund`, `.correct`, `.void`, `.export`.
 

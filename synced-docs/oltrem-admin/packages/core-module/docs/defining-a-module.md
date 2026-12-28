@@ -47,6 +47,7 @@ export const notes = defineModule({
 | A route path starts with `/` and has a summary; an `action` (its audit verb) is lower case, digits and dashes | `KIT-E-1006` |
 | Every route names a capability `<module>.<name>` of its own module | `KIT-E-1001`, `KIT-E-1006` |
 | A POST, PUT or PATCH route has a body schema | `KIT-E-1002` |
+| A GET that takes query values declares them in its `schema`; files still reading one by hand are listed in `scripts/query-reads.test.mjs`, which only shrinks | that test |
 | An `access: 'identity'` route is POST and names no capability | `KIT-E-1006` |
 | Capabilities and a whole-number bit plane come together | `KIT-E-1006` |
 | A capability is `<module>.<name>`, declared once, with a class, an English label and a known floor | `KIT-E-1006` |

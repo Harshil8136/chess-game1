@@ -27,6 +27,7 @@ const apiKey = await envelope.open(wrapped, sealed, { tenant, row: instanceId })
 | `needsRewrap(wrapped)` | true when the data key was wrapped by a key-encryption key that is not the current one |
 | `rewrap(wrapped)` | the same data key wrapped by the current key-encryption key |
 | `masterKey(stored, secret, failed?)` | the KEK as the envelope takes it (a promise is fine): the Secrets Store value first, the Worker secret beside it while a portal moves, two keys at most; an unreadable store falls back to the secret and tells `failed` |
+| `purposeKeys(kek, purpose)` | a text key for one job (HKDF), for a part that must not hold the master key; `masterKeyMacs` checks what was signed with it before |
 
 **Where the KEK lives** (the owner's pick): in the account's Cloudflare Secrets Store,
 bound as `KEK_STORE`, where a change shows in the account's audit log and a person who may deploy

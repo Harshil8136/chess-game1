@@ -12,15 +12,16 @@ sources: [modules/iam/src/care.ts, todo.ts, handover.ts, keys.ts, idempotency.ts
 
 ## Care on the tick
 
-Four rules (`src/care.ts`). `iam.unusual` always runs; the others are extras on the Features page,
-of which sign-in alerts start on.
+The rules of `src/care.ts`; all but `iam.unusual` and `iam.sign-in-door` are extras on the Features page
+(sign-in alerts start on).
 
 | Kind | Id | What it does |
 |---|---|---|
-| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), keyed `iam.expiring:<grant>:<end>` (once per end date). Not group grants. 200 a run; a refused message fails the run after the rest, and the next run sends it. |
+| Job, daily | `iam.expiring` | Emails each person whose own grant ends within 7 days (`EXPIRY_NOTICE_DAYS`), once per end date. Not group grants. 200 a run; a refused message is sent by the next. |
 | Health check, `access` | `iam.reviews` | Warns when an open access review is overdue, or none was opened for 90 days (`REVIEW_EVERY_DAYS`). |
 | Email, at sign-in | `iam.sign-in-alerts` | A new or unusual sign-in emails the person after the answer: the browser (`deviceName`), the country, the time in the sign-in's zone and UTC, and a link to one's sign-ins (`MY_SIGN_INS`) to **Report a sign-in** (`POST /me/sign-ins/report`: signs them out everywhere and tells whoever looks after access). Keyed `iam.sign-in:<person>:<device>`. |
 | Health check, `access`, hourly | `iam.unusual` | Over 7 days, warns on two countries within an hour, or 10 or more refusals for addresses with no account (`REFUSED_WARN`). Fails (an alert) when, in the last hour, a deactivated or blocked account tried again, or one network address was refused for `SPRAY_FAIL` (5) different accounts; warns on a wrong Google sign-in secret, which anyone can send. |
+| Health check, `access`, daily | `iam.sign-in-door` | Warns: most of a week's Access logins (3 or more) have no sign-in, or a day's method is `not told`. |
 
 **The Access sign-in copy** (`iam.access-log`, hourly, `src/access-log.ts`, every portal): logins
 Cloudflare Access kept for the portal's address (24 hours on the free plan, `accessLoginsFor`) with
@@ -28,8 +29,7 @@ no `iam.sign-in` row near them become `iam.access-sign-in` rows (refused unless 
 active), folded with `times`, at most `ACCESS_ROWS` (50) a run, the rest counted (`more`). Logins
 under 10 minutes old wait; cursor oltrem_meta `access_log_seen`. Without `access_log` it sleeps a day.
 
-Without `mail`, nothing is sent. With `iam.expiring` and `iam.reviews` off, Home's Needs you tells
-whoever looks after access instead.
+With `iam.expiring` and `iam.reviews` off, Needs you tells whoever looks after access instead.
 
 **The main-inbox line.** The sign-in alert, the invitation and the alerts module's emails end with
 `mainInbox(origin)`: how to keep them out of Gmail's Updates (`<portal>/notifications/told#primary`).
@@ -39,26 +39,23 @@ decide, reviews with grants they may keep or remove, their own grants ending wit
 may renew (`standingAt`); for
 `iam.bindings.manage`, "An access review is due" when none is open for 90 days and someone else
 holds a grant; for `iam.keys.manage`, keys ending within 7 days or unused for 90
-(`KEY_IDLE_DAYS`). `waitingFor` counts with the same rules the decisions check (never one's own
-request), so nobody is sent to a decision the API would refuse.
+(`KEY_IDLE_DAYS`). `waitingFor` counts by the rules the decisions check.
 
 ## The door, and who gets in
 
 Cloudflare Access stands on the Worker (`ACCESS_AUD` `worker`). `npm run deploy` sets it once with
 Cloudflare's `cf` (`@oltrem/cli` `src/door.ts`); the Worker holds no key that could change it. The
-door sends anyone a code by email (One-time PIN, a policy for everyone) and leaves the customers'
-pages, webhooks, health check and styles open. Anyone may so take one of the 50 Zero Trust seats
-for a month, seeing nothing.
+door sends anyone a code by email (One-time PIN) and leaves the customers' pages, webhooks, health
+check and styles open. Anyone may so take one of the 50 Zero Trust seats for a month, seeing nothing.
 
 **A second step.** A policy before that one names who is also asked for an authenticator app, a
 passkey or a security key, once a week a device: Owners (any kind of grant) and the Vendor always,
 everyone when `iam.second_step` says so, others by their choice on the page You (`second-step.ts`).
 The fleet writes it at each update and within a day of a change (`@oltrem/cli`
-`src/door-second-step.ts`; both keep theirs in `oltrem_meta` `second_step`). Whoever it misses comes
-in by the policy for everyone, so an old list locks nobody out. People add one in the account's App
+`src/door-second-step.ts`; both keep theirs in `oltrem_meta` `second_step`). An old list locks nobody out: the policy for everyone follows. People add one in the account's App
 Launcher, which the door first opens to them, keeping what is set (`door-access.ts`); one that
-denies, needs approval or asks a step is left, and nobody is asked. **A lost phone:** the Vendor
-deletes the old one in Zero Trust (Team & Resources, Users, MFA devices).
+denies, needs approval or asks a step is left, and nobody is asked. **A lost phone:** a
+backup code at `/back-in`, or Reset on Users, Sign-in methods.
 
 **Allowed places** (`src/places.ts`, off at first): with `iam.places_mode` on, each request of a
 person must come from a country or address in `iam.places`, else `KIT-E-2020` and a refused
@@ -71,7 +68,7 @@ policy first on the door that blocks everywhere else, the Vendor excepted (`@olt
 
 Who gets in is this module's list. A sign-in with no active account is refused with `KIT-E-2005`
 ("No account here"), except accepting an invitation (`POST /invitations/accept`,
-`/invitations/mine`) and a person named at setup. People come and go on the Users page alone.
+`/invitations/mine`) and a person named at setup.
 
 **The people named at setup.** Deploy step 2 writes `iam.setup_people` (`SETUP_PEOPLE_SETTING`,
 lines `address owner|staff|team|vendor`; passed through `createIam({ settings })`). Each **gets in
@@ -82,8 +79,6 @@ there is a company (the Vendor makes it), an Owner after the handover, and anyon
 Vendor may enter at any time (`always`). A waiting invitation is accepted as one; a switched-off
 account stays off.
 
-The Users page can invite them all in one press (`GET /setup-people`).
-
 ## API keys
 
 Another system calls `/hooks/api/...` with a key (`src/keys.ts`; core-http's `keys`), made under
@@ -92,7 +87,7 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
 - **What a key is.** A service account (kind `service`, ends with its owner) given its role by the grant rules
   (`forKey`; else `KIT-E-2018`): never more than its maker may give, **never Owner**. `okey_` shows
   once; only its SHA-256 is kept (an HMAC, `h2:`, with `KEY_PEPPER`). No device, sign-in row or alert; last use at most hourly; 20 a
-  company (`KEYS_MAX`).
+  company (`KEYS_MAX`). A kept row (a minute) is asked anew before a change.
 - **Limits and controls** (migrations `0090`, `0105`, `0106`): calls a minute (1 to 120, `KEY_RANGES`; slower
   counts `weight` times), addresses (`KEY_ADDRESSES_MAX`), start, read only, a level a section
   (`id:view` reads, `id:edit` no DELETE, bare `id` all its role allows; `levelOf`; a new key starts at its role, levels under "Narrow what this key can do"), note, pause
@@ -142,9 +137,7 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
   the list. Revoke, rotate and delete end its AI sign-ins.
   `GET /keys/:id?activity=1` adds its last `KEY_HISTORY_ROWS` audit rows.
-- **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited
-  (`iam.key-made`, `-changed`, `-rolled`, `-paused`, `-resumed`, `-revoked`, `-deleted`);
-  addresses are counted, never written. `@oltrem/core-health` counts its calls.
+- **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited (`iam.key-*`); addresses are counted, never written. `@oltrem/core-health` counts its calls.
 
 **Idempotency-Key** (`src/idempotency.ts`, `iam.idempotency`): first answers kept in
 `iam_idempotency`, sealed under the KEK for their own row, a day (`hold:` ids a week), pruned with `iam_app_tokens` by the daily `iam.tidy`.

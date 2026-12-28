@@ -67,7 +67,7 @@ failover. Activating needs a credential; a suggestion is never activated by itse
 Secret fields are sealed together under the tenant's data key to the instance's row (a copy on
 another row refuses to open); other fields are config in the clear. `registry.open(env, tenant,
 id)` hands them to an adapter for one request; a failed open is audited `providers.open`, never
-with the value. The seal also holds:
+with the value. `registry.vault` seals another part's secret too. The seal also holds:
 
 - `HOOK_FIELD`: the report address's token, made at the first paste and kept.
 - `ORIGIN_FIELD`: the host the key was saved for (`originOf`: base URL host, SMTP host or endpoint

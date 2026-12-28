@@ -57,7 +57,7 @@ Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a per
 
 | Path | Shows |
 |---|---|
-| `/quotes` | **New quote**; Drafts, Waiting, Accepted, Declined with sums, and from 5 answers how many say yes; rows by how they stand, one button each, opening in place. `?email=` shows one customer's |
+| `/quotes` | **New quote**; Drafts, Waiting, Accepted, Declined with sums, and from 5 answers how many say yes; rows by how they stand, one button each, opening in place. `?of=<quote id>` (or an older link's `?email=`) shows one customer's |
 | `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft**, or **Send**, which saves and asks on the quote |
 | `/quotes/:id` | Head: client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken; under More while signed online); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, closed and read only once opened (a draft is open), the questions to answer, what it costs and leaves with `quotes.costs.edit`; beside it What happened: each step still to come says **Make it** (`jobOf`), then the last lines |
 | `/quotes/:id/change` | The editor, for a draft |
@@ -95,7 +95,7 @@ The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one i
 | `POST /quotes/:id/accept-for`, `/decline-for` | `quotes.make` at its place, `ai: ask` | A person records the customer's answer to a sent quote, even past its last day: `name` (to accept, 100), `po` (60), `picked` (indexes of the optional lines taken) |
 | `POST /quotes/:id/sign`, `/unsign`; `GET /signer` | `quotes.make` at its place, `sign` `ai: ask` | Sends a sent quote, in date, to sign online (`name`, 100; `message`, 1,000), or calls it off; `/signer` names the connected service or null |
 
-Module parts: search, related (by email, `deal=`, `company=` or `contact=`; `each=1`: the open one of each of 50 addresses), asked (emailed questions), Needs you (accepted lately, an emailed yes), Reports (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?email=`).
+Module parts: search, related (by email, `deal=`, `company=` or `contact=`; `each=1`: the open one of each of 50 addresses), asked (emailed questions), Needs you (accepted lately, an emailed yes), Reports (sent, accepted, value, win rate) and the privacy answer (linking `/quotes?of=`).
 
 Letters (`src/emails.ts`): beside `text`, a customer's message carries `letter` (core-module `letter.ts`), which the email module draws. **Accept this quote** opens a reply already written; Mail's `replied` hook hands the reply to `mailReplied` (`src/heard.ts`), which keeps a proven yes to the version that is out (told by the mail key, else the subject’s `v2`) in `heard` (`0303`). The quote then shows it with **Mark it accepted**; nothing changes before that press.
 
@@ -111,7 +111,7 @@ Questions: `POST /quotes/:id/questions` and `.../:qid/answer` (`quotes.make`, ow
 
 Traveler: where the client passes `traveler` (manufacturing is mounted), `GET /quotes/:id/traveler` makes an accepted quote's PDF (as the PDF's rights): a page for each counted line with its details and steps from the Process detail (`PdfOptions.sheets`), no costs.
 
-CRM sync: `/quotes/new?email=&deal=&company=&contact=&product=` fills the pickers, and a deal its name, first line and email (checked on save). Find a customer also reads `GET /customers/past`, here and in invoices. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
+CRM sync: `/quotes/new?deal=&company=&contact=&product=#email=` fills the pickers, and a deal its name, first line and email (checked on save). Find a customer also reads `GET /customers/past`, here and in invoices. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
 
 Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.revise`, `.unrevise`, `.withdraw`, `.template`, `.question`, `.answer`, and `quotes.accept` or `.decline` (the customers' door; `by: staff` when a person records it).
 

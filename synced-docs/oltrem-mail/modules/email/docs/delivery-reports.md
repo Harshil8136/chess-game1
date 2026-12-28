@@ -14,7 +14,7 @@ sources: [modules/email/src/email/, reports.ts, lists.ts]
 
 Each email instance has a public address, `POST /hooks/email/<instance>/<token>`, let through by
 the client's Access door. The token is made when the key is first pasted, sealed with it and kept
-across new keys. A report is checked in this order (2026-12-20): the SHA-256 of the token against the one kept in the
+across new keys. A report is checked in this order: the SHA-256 of the token against the one kept in the
 instance's plain config (`_hook_sha256`), before the credential is read or decrypted; then the
 credential is opened and the token compared in constant time (one with no hash
 yet, as after a new key, keeps it then);
@@ -22,25 +22,24 @@ then the provider's signature (`@oltrem/providers`). Brevo, Mailjet and SMTP2GO 
 the request carries an `Authorization` header, basic (the password) or bearer, it must hold the
 token too (they are registered so); an address with neither keeps working. Postmark's password is its
 signature: the token, or one typed at both ends. Brevo's published sending ranges
-are not checked: the codebase holds no list. Mailtrap signs only the body, so a caught report
+are not checked. Mailtrap signs only the body, so a caught report
 verifies for ever: an `event_id` seen in the last 24 hours is dropped (the last 1,000, per isolate;
-no KV, which mail never writes, M-3), so the replay of a bounce is not a second record. An SNS
+no KV, which mail never writes, M-3). An SNS
 subscription is confirmed at the AWS address the verified message names. SendGrid's suffixed ids
 match by prefix; an event the provider's map does not name is counted as ignored.
 
-Each report is one write on its message, which keeps milestones, not a row per event:
+One write a report on its message, no event rows:
 
 - **The outcome:** delivered, deferred, bounced or refused, with its time, the provider's words
   (`reason`) and `permanent` (1 for good). One for good is never replaced.
-- **The kind of bounce (2026-12-11):** not stored; `bounceKind` (`src/bounce.ts`) reads it from the
+- **The kind of bounce:** not stored; `bounceKind` (`src/bounce.ts`) reads it from the
   stored outcome, `permanent` and `reason`, and Write's delivery story says it in words. The
   status code decides first (`5.7.x` or any policy, spam or reputation words: **blocked**;
   `4.x.x` or `5.2.x`, a full mailbox, a busy server: **soft**; `5.1.x`, an address that does not
   exist: **hard**), then the words, then `permanent`. Only `permanent` still decides the
-  do-not-mail list (a bounce or refusal for good, or three soft bounces in 30 days), so the kind
-  changes no behaviour.
+  do-not-mail list (a bounce or refusal for good, or three soft bounces in 30 days).
 - **The first times:** the first open by a person, by a machine (Brevo's `proxy_open`, Apple's
-  proxy, never counted as a reader), the first click, the spam report and the unsubscribe.
+  proxy, not a reader), the first click, the spam report and the unsubscribe.
 
 | Answer | When |
 | --- | --- |
@@ -64,7 +63,7 @@ Each report is one write on its message, which keeps milestones, not a row per e
 
 A report lists only an address its message went to, so a forged one bars nobody. One naming nobody
 means the single recipient; on a message to several it lists nobody (Resend and SES name only
-recipients). An unsubscribe or a spam report stops marketing only (2026-12-20): invoices, bookings, quotes and sign-in mail still go, and the person's `email_consent` row is withdrawn (with a log line). Only a hard bounce lists every message. A refusal for policy or reputation (5.7.x) lists nobody and raises an alert. A message with every
+recipients). An unsubscribe or a spam report stops marketing only: invoices, bookings, quotes and sign-in mail still go, and the person's `email_consent` row is withdrawn (with a log line). Only a hard bounce lists every message. A refusal for policy or reputation (5.7.x) lists nobody and raises an alert. A message with every
 address barred fails at once with the reason; with some, the rest are sent and `last_error` notes
 it. Callers mark bulk mail with `bulk: true`.
 
@@ -87,9 +86,8 @@ Two failures in a row open a problem (`@oltrem/core-health`). Sending never wait
 
 After the keep period (`email.keep_months`, 13) `email.anonymise` (hourly while more wait, or
 monthly; 500 rows a run, from the mark in the file `mail/state/anonymise.json` on) replaces the
-addresses in a finished message's `recipients`, `last_error` and `reason` with `hmac:<32 hex>`, an HMAC-SHA-256 of the lower-case address under the key the client
-already gives the providers (`hashKey` option, no new secret). Without that key it keeps every
-address. A message not mailed for the do-not-mail list says how many people and why, never who, and
+addresses in a finished message's `recipients`, `last_error` and `reason` with `hmac:v2:<32 hex>`, an HMAC-SHA-256 of the lower-case address under `hashKey` (below; none,
+and it keeps every address). A message not mailed for the do-not-mail list says how many people and why, never who, and
 a mailbox's `problem` holds no outside sender's address. `email_written` (Sent's text)
 and the daily counts are not part of this yet.
 
@@ -104,3 +102,6 @@ an email's files go within the hour of its deletion.
 - The domain calls follow Resend's and Brevo's references, untested against live accounts;
   Resend's "domain is not verified" words are matched as documented.
 - A client's generated Modules page lists routes, not public hooks.
+
+`hashKey`: the client's key for these, preference links and sign-up IPs alone (marked `v2`;
+`oldHashes` checks links sent before).

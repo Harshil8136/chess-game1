@@ -28,6 +28,6 @@ This README is split by section, so each part can be read whole.
 | [saved-templates](docs/saved-templates.md) | Saved templates; Saved lists |
 | [bulk-mails-pipe](docs/bulk-mails-pipe.md) | Bulk mail's pipe; the allowance; Ready to send |
 | [email-settings](docs/email-settings.md) | The Email settings page: sections, the setup checklist, how an add-on adds a section |
-| [routes](docs/routes.md) | Every route, by area |
+| [routes](docs/routes.md) | Every route, by area; health, warm-up, tables, settings |
 | [delivery-reports](docs/delivery-reports.md) | Delivery reports; do-not-mail; health; personal data |
 | [tables-and-the-error-codes](docs/tables-and-the-error-codes.md) | The tables and the error codes |

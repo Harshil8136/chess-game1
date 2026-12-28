@@ -35,6 +35,7 @@ and a contact from `quotes.business_details` (or Invoices', or `campaigns.busine
 `campaigns.footer` line and the unsubscribe link; its page links the preference page and withdraws or resumes consent. `gate.ts` is the
 check Schedule and Send now run on the server; its hard items must pass. List-Unsubscribe
 carries the link and a `mailto:` (sender's address, subject "unsubscribe"; Mail acts on DMARC pass).
+Sealed secrets (`secrets`) and links with a key version are read; the next release writes them.
 
 **Welcome emails (2026-12-22, `welcome.ts`).** `welcome: { form, days }` (`PATCH /campaigns/:id`) on a
 draft without a list: once started it goes to each person who confirms on that sign-up form (`''`:

@@ -60,6 +60,9 @@ successful GET asking `immutable`; a thrown `KitError` is a problem.
 | `limiter` | The `LIMITS` binding, 60 calls per module per address: past it 429 `KIT-E-0429`, `Retry-After: 60`; no address or a failing binding lets the call in |
 | `metrics` | The `METRICS` Analytics Engine dataset (`oltrem_requests`): one point per answer, blobs route as declared (`other` when none), method, status; doubles time, status, 14 to 16 D1's ms, trips, overloads (`reads.ts`); index the path's first part; a key's call adds subject, address, place (the caller's, via the door). Failed writes ignored |
 
+**Token links** (accepted), `/hooks/`: automations, bookings, connect wall, quotes, files, invoices,
+receiving, survey, fieldjobs.
+
 ## API keys
 
 With `keys` (`iam.keys.verify`), another system calls `/hooks/api/<module><path>` (`KEY_PATH`)
