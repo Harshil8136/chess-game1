@@ -1,0 +1,229 @@
+{
+  "run": "20261228T131834Z-0cd33a",
+  "startedAt": "2026-12-28T13:18:45.219Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "205ab51ff96c045655d613a8f167bec81752953f",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 221,
+        "wasSuiteSeconds": 306,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 9647,
+            "was": 9736
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 7124,
+            "was": 6919
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5947,
+            "was": 5779
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2279,
+            "was": 2178
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1692,
+            "was": 1720
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1570,
+            "was": 1541
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1229,
+            "was": 1258
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 912,
+            "was": 839
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 687,
+            "was": 649
+          },
+          {
+            "file": "modules/mail/test/forwarding.test.ts",
+            "ms": 631
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1352,
+            "was": 1323
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 908,
+            "was": 902
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 657,
+            "was": 614
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 575,
+            "was": 532
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 562,
+            "was": 544
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 535,
+            "was": 536
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 533,
+            "was": 545
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 529,
+            "was": 533
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 444,
+            "was": 527
+          },
+          {
+            "test": "modules/mail/test/team.test.ts › a team mailbox shares its new conversations out (2026-12-22) in turn, a sender stays with who had them, a form does not; a leaver is passed over quietly",
+            "ms": 331,
+            "was": 355
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "e9ea254ad576df84970a0be2cd45f37519e9133d",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 2875,
+        "wasSuiteSeconds": 2850,
+        "files": [
+          {
+            "file": "templates/client/test/junk-query.test.ts",
+            "ms": 118874,
+            "was": 131536
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 96252,
+            "was": 119363
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 95379,
+            "was": 90896
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 88269,
+            "was": 127596
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 82604,
+            "was": 84484
+          },
+          {
+            "file": "packages/screens/test/nav.test.ts",
+            "ms": 79009,
+            "was": 66510
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 73535,
+            "was": 63381
+          },
+          {
+            "file": "packages/screens/test/ai-way.test.ts",
+            "ms": 71822,
+            "was": 57997
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 69001,
+            "was": 66928
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 61700,
+            "was": 68978
+          }
+        ],
+        "tests": [
+          {
+            "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+            "ms": 118874,
+            "was": 131536
+          },
+          {
+            "test": "templates/client/test/proto-words-two.test.ts › no route faults or is marked by __proto__, constructor, prototype (2 of 3)",
+            "ms": 45418,
+            "was": 43882
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 45167,
+            "was": 68083
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 38042,
+            "was": 31229
+          },
+          {
+            "test": "templates/client/test/proto-words-one.test.ts › no route faults or is marked by __proto__, constructor, prototype (1 of 3)",
+            "ms": 36813,
+            "was": 25265
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 35443,
+            "was": 32113
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no layout of the menu, long or short, leaves a blank where a group stands",
+            "ms": 29252
+          },
+          {
+            "test": "templates/client/test/vendor-portal.test.ts › a client's portal holds none of it, for the Vendor too; the Vendor's own has it",
+            "ms": 25998,
+            "was": 34627
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 25714,
+            "was": 28356
+          },
+          {
+            "test": "packages/screens/test/css.test.ts › the stylesheet, the script and their versions are fresh (pnpm ui:build)",
+            "ms": 23053
+          }
+        ]
+      }
+    }
+  ]
+}
