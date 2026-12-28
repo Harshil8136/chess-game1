@@ -2,38 +2,51 @@
 title: "@oltrem/email: the Email settings page"
 status: living
 owner: vendor
-last_verified: 2026-12-26
+last_verified: 2026-12-28
 sources: [modules/email/src/settings-page.tsx, modules/email/src/settings-sections.ts, modules/email/src/settings-frame.tsx, modules/mail/src/settings-sections.ts]
 ---
 
 # @oltrem/email: the Email settings page
 
-> Part of [the @oltrem/email README](../README.md). Phase 4 of the email rebuild: one page, `/email/settings`.
+> Part of [the @oltrem/email README](../README.md). One page, `/email/settings`.
 
 Every page under it wears one frame (`inSettings`, `src/settings-frame.tsx`): a row of the
 settings' parts, this one marked, the page's own button at its end. An add-on puts its pages there
 with `addSettingsParts`. On the first page, until it is done, "Setup: N of 6 done".
 
-| Section | Anchor | What it holds |
+On the left (on a phone, on top) stands what a customer sees: the sending name and address as an
+email, followed as they are typed (`/ui/ems.js`), who sends it, and if inboxes trust its domain. The
+parts stand beside it, their names in the margin and one line between two of them:
+
+| Part | Anchor | What it holds |
 |---|---|---|
-| Sending services | `#services` | One row for each connected service: name, role tag (Main for the active one, Backup for a failover), status word. A row opens the Email services page |
-| Domains and addresses | `#domains` | The sending domains with their state, and the settings `email.from_address`, `email.from_name`, `email.undo_seconds`, each with its own Save |
-| Mailboxes and forwarding | `#mailboxes` | Only when the mail add-on is in the Worker: each mailbox with its address, who reads it, its copy and auto-reply; a forwarding copy to Gmail warns that Gmail may refuse forwarded spam |
-| Rules and blocking | `#rules` | Only with the mail add-on: the rules, the blocked senders and the labels rules put on; editing stays on the mailboxes page |
-| Campaign defaults | `#campaigns` | Every setting of the campaigns module, from the kit's settings list |
-| AI helpers | `#ai` | Each helper a switch, off and disabled, "Coming soon", with the caps (50 calls a day for the portal, 10 for each person). Nothing is saved and nothing runs |
+| Who your email comes from | `#from` | `email.from_address`, `email.from_name`, `email.undo_seconds` |
+| Sending services | `#services` | One row for each connected service: name, role tag (Main for the active one, Backup for a failover), sent today, status word |
+| Domains | `#domains` | The sending domains with their state and how many checks pass |
+| Mailboxes and forwarding | `#mailboxes` | Only with the mail add-on: each mailbox, who reads it, its copy and auto-reply |
+| Rules and blocking | `#rules` | Only with the mail add-on: the rules, blocked senders and rule labels; changed on the mailboxes page |
+| Limits | `#limits` | `email.hourly_limit`, `email.keep_months` |
+| Campaign defaults | `#campaigns` | Every setting of the campaigns module |
+
+## Saving
+
+One Save floats at the bottom centre: the kit's `SaveLine` with `/ui/sl.js` and
+`/ui/lf.js`. Each setting is a form of its own (`k:<key>` its type, `v:<key>` its value), so Save
+sends only what changed, Undo sends the old value back, and a refused value stays marked with its
+reason. Its post is answered in JSON when it carries `x-oltrem-part`, with a page without scripts.
 
 ## The checklist
 
 Computed, never stored (`setupSteps`): a service is active; every sending domain passes; a sending
 address is set; every domain's replies check passes; `quotes.business_details` holds a street and
-a city; every domain's DMARC check passes with the policy quarantine or reject. A state the page
+a city; every domain's DMARC check passes with the policy quarantine or reject. A state it
 could not read counts as not done. The band is gone when all six are.
 
 ## What it reads
 
-Two requests: `GET /api/email/health` (the services and each domain's stored checks, no provider or
-DNS asked) and `GET /api/settings/values` (the kit's settings, once). A setting saves through
+Three requests: `GET /api/email/health` (the services and each domain's stored checks, no provider or
+DNS asked), `GET /api/settings/values` (the kit's settings, once) and `GET /api/email/usage` (sent
+today). A setting saves through
 `PUT /api/settings/values/:key`, one write for each change, only for keys of `email.` and
 `campaigns.`. A row a person may not change shows disabled with "Contact your administrator".
 

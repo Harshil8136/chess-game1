@@ -24,7 +24,8 @@ page sideways.
 | Apps and Ask AI | [list](phone-tests-apps.md) |
 | Email and Mail | [list](phone-tests-email.md) |
 | Users and access | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-users.md) |
-| Sign-in methods | You: make codes; `/back-in` takes one |
+| Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
+| AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the star in the header changes, Cancel puts it back |
 | Files | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md) |
 | The CRM | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md) |
 | CRM lists, 27 Dec | Find, tick, a cell, the menu |

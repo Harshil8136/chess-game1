@@ -23,3 +23,5 @@ P3356 to P3364 are in the first archived list too.
 | P4738 | The same page as somebody who is not an Owner, then Turn on | "Starts soon" |
 | P4739 | Settings, Features, Audit log; then Status | No switch for the daily seal or unusual sign-ins; both checks are on Status |
 | P4740 | Settings, search `allowed`: countries and addresses `CA`, then Watch only | Status, Allowed places, says who would have been refused |
+| P4745 | Settings, All settings: change two, Save, Undo | One Save bar at the foot names both; a refused one is marked on its row |
+| P4746 | Files, Settings: More on Largest upload, move the slider | The sample follows; nothing is saved until Save |
