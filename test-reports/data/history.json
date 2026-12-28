@@ -1,5 +1,16 @@
 [
   {
+    "run": "20261228T202042Z-f89397",
+    "startedAt": "2026-12-28T20:20:52.607Z",
+    "verdict": "warn",
+    "seconds": 11386,
+    "repos": [
+      "oltrem-mail",
+      "oltrem-admin"
+    ],
+    "path": "runs/2026-12-28/20261228T202042Z-f89397.md"
+  },
+  {
     "run": "20261228T131834Z-0cd33a",
     "startedAt": "2026-12-28T13:18:45.219Z",
     "verdict": "fail",

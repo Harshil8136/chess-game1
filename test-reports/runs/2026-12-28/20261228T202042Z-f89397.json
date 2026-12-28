@@ -1,0 +1,3721 @@
+{
+  "v": 1,
+  "run": "20261228T202042Z-f89397",
+  "image": "localhost/vps-job-code-tests:67",
+  "startedAt": "2026-12-28T20:20:52.607Z",
+  "finishedAt": "2026-12-28T23:30:38.958Z",
+  "seconds": 11386,
+  "verdict": "warn",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "205ab51ff96c045655d613a8f167bec81752953f",
+      "committedAt": "2026-12-28T10:14:47Z",
+      "subject": "Email on a phone: small presses take a finger, and choices open the portal's own list",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 38,
+          "plain": "All 10 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 0 s |\n| identifiers | passed | 1 s |\n| deps | passed | 0 s |\n| docs | passed | 0 s |\n| format | passed | 17 s |\n| lint | passed | 13 s |\n| typecheck | passed | 6 s |\n| manifest | passed | 1 s |\n| tests | passed | 0 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "pass",
+          "seconds": 257,
+          "plain": "No secret in any commit, no package with a known hole, no risky code pattern.",
+          "detail": "No secret in any commit, no package with a known hole, no risky code pattern.",
+          "findings": [],
+          "read": [
+            {
+              "why": "Preact escapes what is written into an attribute or the page; these are addresses of the portal's own. (run d11493, read 2026-12-27).",
+              "count": 6,
+              "what": [
+                "modules/email/src/templates-page.tsx"
+              ]
+            },
+            {
+              "why": "A module's page answers redirect(path), and the one place in the kit that sends it lets a page lead only to its own portal (as in the kit's own list; run d11493 review, 2026-12-27).",
+              "count": 4,
+              "what": [
+                "modules/email/src/audience-page.tsx",
+                "modules/email/src/lists-page.tsx",
+                "modules/email/src/write-page.tsx"
+              ]
+            },
+            {
+              "why": "The names of the tags looked for are written in the code; the report's text is only what is searched. (run d11493, read 2026-12-27).",
+              "count": 3,
+              "what": [
+                "modules/email/src/dmarc.ts"
+              ]
+            },
+            {
+              "why": "Preact escapes what is written into an attribute or the page; these are the sender's name and address as text, and a link of the page itself (run 219b8d, read 2026-12-28).",
+              "count": 2,
+              "what": [
+                "modules/campaigns/src/classic.tsx"
+              ]
+            },
+            {
+              "why": "The words put into the pattern are the code's own fixed list, never a person's text. (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/email/src/score/scan.ts",
+                "modules/email/src/senders.ts"
+              ]
+            },
+            {
+              "why": "Compares a word with 'test'; nothing secret. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/campaigns/src/campaigns.ts"
+              ]
+            },
+            {
+              "why": "`passed` is a piece of a database question about letters that passed on, no password (run d11493 review, 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/email/src/email/jobs.ts"
+              ]
+            },
+            {
+              "why": "Preact escapes what is written into an attribute or the page; this is an address of the portal's own. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/email/src/lists-page.tsx"
+              ]
+            },
+            {
+              "why": "The fixed word 'portal', no user's name. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/email/src/reports.ts"
+              ]
+            },
+            {
+              "why": "Both the address and the words of the link go through escaped() first. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/email/src/write-put.tsx"
+              ]
+            },
+            {
+              "why": "The two names put into the pattern are the code's own; what the browser sent is only what is searched. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/mail/src/inbox-pages.tsx"
+              ]
+            },
+            {
+              "why": "The letter's frame has no address of its own to name (it is drawn from text), and it says only its height, a number. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/mail/src/reader/height.js"
+              ]
+            },
+            {
+              "why": "The sender is compared with the letter's own frame, and only a number is taken, held between two limits. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/mail/src/reader/reader.js"
+              ]
+            },
+            {
+              "why": "A check of this repository's own files, with its own list; it never runs in a portal. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "scripts/lib/identifiers.mjs"
+              ]
+            },
+            {
+              "why": "The words of a link are cut at 4,000 characters before they are read, and it runs in the reader's own browser (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/mail/src/reader/reader.js"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scanners",
+          "title": "Outside scanners",
+          "status": "pass",
+          "seconds": 15,
+          "plain": "Trivy found no package hole, no risky setting in 2 file(s) it read and no licence to check.",
+          "detail": "Trivy found no package hole, no risky setting in 2 file(s) it read and no licence to check.",
+          "findings": []
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 536,
+          "plain": "All 1244 tests passed in one round.",
+          "detail": "1244 tests, 1 round with no internet (only the computer's own addresses), in the usual order (536 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order | 1244 | 0 | 0 | 306 s |\n| 2 | on another day: the evening of 31 December in Toronto, when UTC is on the next year | 1244 | 0 | 0 | 229 s |\n\n**Test times** (median over the rounds): the suite took 306 s a round, 221 s in the last run.\n\n| Slowest files | ms | Change |\n| --- | ---: | ---: |\n| `modules/campaigns/test/campaigns.test.ts` | 9,980 | +333 ms |\n| `modules/email/test/senders.test.ts` | 7,124 | +0 ms |\n| `modules/mail/test/inbox.test.ts` | 5,747 | -200 ms |\n| `modules/email/test/email.test.ts` | 2,258 | -21 ms |\n| `modules/email/test/routes.test.ts` | 1,713 | +21 ms |\n| `modules/email/test/health-page.test.ts` | 1,540 | -30 ms |\n| `modules/mail/test/team.test.ts` | 1,226 | -3 ms |\n| `modules/mail/test/people.test.ts` | 861 | -51 ms |\n| `modules/email/test/mail-screen.test.ts` | 717 | new |\n| `modules/email/test/lists.test.ts` | 666 | -21 ms |\n\n| Slowest tests | ms | Change |\n| --- | ---: | ---: |\n| modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached | 1,371 | +19 ms |\n| modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step | 957 | +49 ms |\n| modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise | 651 | -6 ms |\n| modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning | 564 | -11 ms |\n| modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link | 548 | -14 ms |\n| modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there | 545 | +12 ms |\n| modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another | 535 | +0 ms |\n| modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one | 534 | +5 ms |\n| modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked | 413 | -31 ms |\n| modules/mail/test/team.test.ts › a team mailbox shares its new conversations out (2026-12-22) in turn, a sender stays with who had them, a form does not; a leaver is passed over quietly | 369 | +38 ms |",
+          "findings": [],
+          "roundsSummary": {
+            "tests": 1244,
+            "rounds": 1,
+            "broken": 0,
+            "flaky": 0,
+            "strays": 0,
+            "clock": 0,
+            "netLookups": 0,
+            "roundRows": [
+              {
+                "n": 1,
+                "kind": "usual order",
+                "passed": 1244,
+                "failed": 0,
+                "errors": 0,
+                "seconds": 306,
+                "timedOut": false
+              },
+              {
+                "n": 2,
+                "kind": "on another day: the evening of 31 December in Toronto, when UTC is on the next year",
+                "passed": 1244,
+                "failed": 0,
+                "errors": 0,
+                "seconds": 229,
+                "timedOut": false
+              }
+            ]
+          },
+          "ledger": {
+            "rounds": 1,
+            "suiteSeconds": 306,
+            "wasSuiteSeconds": 221,
+            "files": [
+              {
+                "file": "modules/campaigns/test/campaigns.test.ts",
+                "ms": 9980,
+                "was": 9647
+              },
+              {
+                "file": "modules/email/test/senders.test.ts",
+                "ms": 7124,
+                "was": 7124
+              },
+              {
+                "file": "modules/mail/test/inbox.test.ts",
+                "ms": 5747,
+                "was": 5947
+              },
+              {
+                "file": "modules/email/test/email.test.ts",
+                "ms": 2258,
+                "was": 2279
+              },
+              {
+                "file": "modules/email/test/routes.test.ts",
+                "ms": 1713,
+                "was": 1692
+              },
+              {
+                "file": "modules/email/test/health-page.test.ts",
+                "ms": 1540,
+                "was": 1570
+              },
+              {
+                "file": "modules/mail/test/team.test.ts",
+                "ms": 1226,
+                "was": 1229
+              },
+              {
+                "file": "modules/mail/test/people.test.ts",
+                "ms": 861,
+                "was": 912
+              },
+              {
+                "file": "modules/email/test/mail-screen.test.ts",
+                "ms": 717
+              },
+              {
+                "file": "modules/email/test/lists.test.ts",
+                "ms": 666,
+                "was": 687
+              }
+            ],
+            "tests": [
+              {
+                "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+                "ms": 1371,
+                "was": 1352
+              },
+              {
+                "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+                "ms": 957,
+                "was": 908
+              },
+              {
+                "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+                "ms": 651,
+                "was": 657
+              },
+              {
+                "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+                "ms": 564,
+                "was": 575
+              },
+              {
+                "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+                "ms": 548,
+                "was": 562
+              },
+              {
+                "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+                "ms": 545,
+                "was": 533
+              },
+              {
+                "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+                "ms": 535,
+                "was": 535
+              },
+              {
+                "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+                "ms": 534,
+                "was": 529
+              },
+              {
+                "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+                "ms": 413,
+                "was": 444
+              },
+              {
+                "test": "modules/mail/test/team.test.ts › a team mailbox shares its new conversations out (2026-12-22) in turn, a sender stays with who had them, a form does not; a leaver is passed over quietly",
+                "ms": 369,
+                "was": 331
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "8bbc4e8b793b63304ad778922577b50a1709b017",
+      "committedAt": "2026-12-28T20:14:20Z",
+      "subject": "Stamp the verified kit",
+      "suites": [
+        {
+          "id": "verify",
+          "title": "Verify gates",
+          "status": "pass",
+          "seconds": 818,
+          "plain": "All 17 of the usual checks pass on the newest code.",
+          "detail": "| Gate | Result | Time |\n| --- | --- | --- |\n| agents | passed | 0 s |\n| tokens | passed | 2 s |\n| identifiers | passed | 12 s |\n| risks | passed | 3 s |\n| dupes | passed | 3 s |\n| shape | passed | 10 s |\n| colours | passed | 1 s |\n| ratchets | passed | 2 s |\n| deps | passed | 0 s |\n| docs | passed | 2 s |\n| format | passed | 145 s |\n| lint | passed | 106 s |\n| typecheck | passed | 160 s |\n| build | passed | 5 s |\n| manifest | passed | 1 s |\n| size | passed | 63 s |\n| tests | passed | 213 s |",
+          "findings": []
+        },
+        {
+          "id": "security",
+          "title": "Security scans",
+          "status": "warn",
+          "seconds": 2814,
+          "plain": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "risky-code",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "read": [
+            {
+              "why": "A page's text goes through Preact, which escapes it; markup is put in raw only with dangerouslySetInnerHTML, which its own rule names (7 places, each a drawing or JSON with < written out). The template strings this rule sees are addresses and class names (run 2e9310 review).",
+              "count": 70,
+              "what": [
+                "modules/ai/src/pages-chat.tsx",
+                "modules/automations/src/builder.tsx",
+                "modules/crm/src/next-step.tsx",
+                "modules/crm/src/product-page.tsx",
+                "modules/crm/src/team-one.tsx",
+                "modules/crm/src/weeks-page.tsx"
+              ]
+            },
+            {
+              "why": "A module's page answers redirect(path), and one place in the kit (packages/screens/src/screens.tsx) sends it: since code-tests/0014 that place lets a page lead only to its own portal. The kit's risks gate refuses c.redirect in a module (run a8e533 review, 2026-12-23).",
+              "count": 33,
+              "what": [
+                "modules/announcements/src/pages.tsx",
+                "modules/assets/src/service-page.tsx",
+                "modules/checklists/src/set-up.tsx",
+                "modules/crm/src/new-people.tsx",
+                "modules/fieldjobs/src/day-page.tsx",
+                "modules/files/src/pages-asks.tsx"
+              ]
+            },
+            {
+              "why": "Preact escapes JSX text and attributes; these are fetch URLs and hrefs with constant bases and encoded ids (run 5a583c review).",
+              "count": 28,
+              "what": [
+                "modules/announcements/src/pages.tsx",
+                "modules/approvals/src/pages.tsx",
+                "modules/assets/src/pages.tsx",
+                "modules/bookings/src/pages.tsx",
+                "modules/customers/src/pages.tsx",
+                "modules/data/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "A made-up value in a test fixture (rk_test_ dummies, the age test key and known vector, hex dummies); run 5a583c review.",
+              "count": 11,
+              "what": [
+                "modules/invoices/test/payments.test.ts",
+                "packages/core-http/test/app.test.ts",
+                "packages/core-crypto/test/age.test.ts",
+                "modules/providers/test/definitions.test.ts",
+                "packages/core-audit/test/audit.test.ts",
+                "packages/screens/test/audit-log.test.ts"
+              ]
+            },
+            {
+              "why": "Plain sqlite3, not SQLAlchemy: only the names of tables and columns are joined in, through quoted(), which doubles the quote mark; every value is bound (runs 19737b, e53571 and c107d5 review; the eighth, a count of what was looked for, read 2026-12-27).",
+              "count": 8,
+              "what": [
+                "modules/server/agent/peek.py"
+              ]
+            },
+            {
+              "why": "A variable, environment or file name, prose or a redaction pattern: no secret value (run 5a583c review).",
+              "count": 7,
+              "what": [
+                "modules/automations/src/incoming.ts",
+                "modules/providers/src/webhooks/verify.ts",
+                "packages/cli/src/deploy.ts",
+                "packages/cli/src/docs.ts",
+                "packages/cli/src/operations.ts",
+                "packages/cli/src/setup-page.ts"
+              ]
+            },
+            {
+              "why": "JSX href/action attributes whose API paths are built with encodeURIComponent and escaped by Preact; no HTML strings (codebase review of run 060325, kit b2b2b8a, 2026-12-17).",
+              "count": 6,
+              "what": [
+                "modules/files/src/pages.tsx",
+                "modules/receiving/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "Every redirect goes through safeNext/portalPath or is built from internal ids; the API probe's 9 bypass payloads got 0 off-site redirects (run 5a583c review).",
+              "count": 6,
+              "what": [
+                "modules/connect/src/pages.tsx",
+                "modules/data/src/pages.tsx",
+                "packages/core-http/src/app.ts"
+              ]
+            },
+            {
+              "why": "Preact escapes the page; the nonce is random (run 814c0c review, 2026-12-26).",
+              "count": 4,
+              "what": [
+                "packages/screens/src/calendar-wall-link.tsx",
+                "packages/screens/src/shop-tablet.tsx"
+              ]
+            },
+            {
+              "why": "The page's own data in the reader's own browser (run 814c0c review, 2026-12-26).",
+              "count": 4,
+              "what": [
+                "packages/screens/src/client/drop.js",
+                "packages/screens/src/client/flow.js",
+                "packages/screens/src/client/lists-new.js",
+                "packages/screens/src/client/look.js"
+              ]
+            },
+            {
+              "why": "Tooling, not portal code: the local test lab's runner, never shipped in a portal (codebase review of run 060325, 2026-12-17).",
+              "count": 3,
+              "what": [
+                "tools/test-lab/run-lab.mjs"
+              ]
+            },
+            {
+              "why": "Base64 the kit has just made itself, which can hold at most two equals signs, only at its end (run d11493, read 2026-12-27).",
+              "count": 3,
+              "what": [
+                "packages/core-crypto/src/age.ts",
+                "packages/core-crypto/src/bytes.ts",
+                "packages/screens/src/people.tsx"
+              ]
+            },
+            {
+              "why": "The brand CDN address setting, whose own rule allows an https host of 253 characters and a port (run d11493, read 2026-12-27).",
+              "count": 3,
+              "what": [
+                "packages/screens/src/brand.ts",
+                "packages/screens/src/branding.tsx",
+                "packages/screens/src/palettes.ts"
+              ]
+            },
+            {
+              "why": "The nonce is a random id made for the answer; the name beside it is escaped (run 814c0c review, 2026-12-26).",
+              "count": 2,
+              "what": [
+                "modules/files/src/ask-page.ts"
+              ]
+            },
+            {
+              "why": "readPath only reads (current[key]), never assigns; the path comes from an admin-written provider definition. (run 40887d review)",
+              "count": 2,
+              "what": [
+                "modules/providers/src/adapters/jsonpath.ts"
+              ]
+            },
+            {
+              "why": "Runs only patterns that passed slowPattern() when saved (nested, alternated and crowded repeats refused); 12 ReDoS probes refused in VPS round 11 review on kit dc71093. Large bounded repeats ({1,200} x3) sent to the kit as C29 (run 267135 review).",
+              "count": 2,
+              "what": [
+                "modules/providers/src/slow-pattern.ts"
+              ]
+            },
+            {
+              "why": "The tool's own fixed keys (run 814c0c review, 2026-12-26).",
+              "count": 2,
+              "what": [
+                "packages/cli/src/template-sync.ts"
+              ]
+            },
+            {
+              "why": "The page's own state with a fixed set of fields, in the reader's own browser; nothing of it is sent as a right. (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/screens/src/client/anq.js"
+              ]
+            },
+            {
+              "why": "Constant icon table, and the frame Preact already rendered and escaped (run 5a583c review).",
+              "count": 2,
+              "what": [
+                "packages/screens/src/icons.tsx",
+                "packages/screens/src/layout.tsx"
+              ]
+            },
+            {
+              "why": "The way back is HOME (/bookings) or a thing's own page with its id encoded; what the form sent only ever follows it as ?day= or ?done= (read line by line, run a7d030, 2026-12-22).",
+              "count": 2,
+              "what": [
+                "modules/bookings/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "Always /crm/today, a constant; the new activity's id is encoded and the step is a key of STEPS (read line by line, run a7d030, 2026-12-22).",
+              "count": 2,
+              "what": [
+                "modules/crm/src/quiet-day.tsx"
+              ]
+            },
+            {
+              "why": "Compares the fixed words of a link's kind, not its signature (run 814c0c review, 2026-12-26).",
+              "count": 2,
+              "what": [
+                "modules/invoices/src/pay-link.ts"
+              ]
+            },
+            {
+              "why": "The path starts at the module's own home (/quotes or /invoices) and ends in the record's id; the one place that sends it lets a page lead only to its own portal (run 2e9310 review).",
+              "count": 2,
+              "what": [
+                "packages/core-module/src/document-pages.ts"
+              ]
+            },
+            {
+              "why": "The person's question, which the ask route's schema limits to 4,000 characters (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/ai/src/look-first.ts",
+                "modules/ai/src/quick.ts"
+              ]
+            },
+            {
+              "why": "A sentence of a check's saved message, cut to 400 characters before it is stored, or its own summary (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-health/src/health.ts",
+                "packages/screens/src/health-board.tsx"
+              ]
+            },
+            {
+              "why": "A piece of a customer's message, which is cut to its first 3,000 characters before any of it is read (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-ui/src/message-parts.ts"
+              ]
+            },
+            {
+              "why": "The typed line is cut to 1,000 characters as it is read from the page's address (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/fieldjobs/src/typed-job.ts"
+              ]
+            },
+            {
+              "why": "KEYS_SECRET_JS_VERSION is the version hash of the browser script keys-secret.js, not a secret (the lab's scan of 1b02381b, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/generated/versions.ts"
+              ]
+            },
+            {
+              "why": "The redaction test's own made-up line, curl -u bob:zz9 (run a7d030 review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/agent_test.go"
+              ]
+            },
+            {
+              "why": "The name of a migration file, 0224_expenses_receipt_key.sql: no value on the line (run a7d030 review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/expenses/src/module.ts"
+              ]
+            },
+            {
+              "why": "The redaction test's own made-up line, the four letters MIIB between the PEM marks (run a7d030 review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/agent_test.go"
+              ]
+            },
+            {
+              "why": "The words of a rate limit header (a hundred calls a minute), not a key (trial of train 91, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-http/test/key-pipeline.test.ts"
+              ]
+            },
+            {
+              "why": "npm installs nothing in this repository: packageManager is pnpm@10.28.0 with minimumReleaseAge 10080 (7 days, the owner's pick) in pnpm-workspace.yaml; .npmrc only quiets npm's banners for the npx that fetches the pinned pnpm (kit codebase review, run 1758bd).",
+              "count": 1,
+              "what": [
+                ".npmrc"
+              ]
+            },
+            {
+              "why": "fieldPaths only builds path strings and never assigns; keys are filtered to ^[A-Za-z0-9_-]{1,40}$ and valueAt uses Object.hasOwn. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "modules/automations/src/incoming.ts"
+              ]
+            },
+            {
+              "why": "Strips '%' from a Matomo figure before turning it into a number; not an escape, the output is a number. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "modules/connect/src/web.ts"
+              ]
+            },
+            {
+              "why": "Copies the record's own fixed fields (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/repeat.ts"
+              ]
+            },
+            {
+              "why": "Preact escapes JSX text and attributes; these are fetch URLs and hrefs with constant bases and encoded ids (run 5a583c review). Run 060325: SaveToDrive what={`invoices:${id}`} and TextLink href={`${HOME}/${q(x.repeatOf)}`}, the same kind (quote suite thread).",
+              "count": 1,
+              "what": [
+                "modules/invoices/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "lookup() only walks the scope to read a value; no writes. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "modules/providers/src/adapters/template.ts"
+              ]
+            },
+            {
+              "why": "Compile check only (new RegExp in try/catch), never run against input; pattern capped at 200 characters. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "modules/providers/src/definition.ts"
+              ]
+            },
+            {
+              "why": "The pattern is the provider definition's own, on 500 characters at most (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/providers/src/split-fields.ts"
+              ]
+            },
+            {
+              "why": "Preact escapes JSX text and attributes; these are fetch URLs and hrefs with constant bases and encoded ids (run 5a583c review). Run 060325: SaveToDrive what={`quotes:${id}`}, the same kind (quote suite thread).",
+              "count": 1,
+              "what": [
+                "modules/quotes/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "The one runner of changing commands: no shell, a fixed PATH and environment; each caller names the program itself, or it is an owner's script whose name, owner and rights scriptFile checked (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/actions.go"
+              ]
+            },
+            {
+              "why": "No shell reads a value from outside: the program is docker or podman, fixed in the code, the arguments are a list, the container's id comes from the engine's own list and must match its exact shape, and the script is fixed text (read by the security thread, 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/box.go"
+              ]
+            },
+            {
+              "why": "feed() runs an engine's own program (psql, mysql, docker and the like) with a list of arguments; in a container it runs one script written in the agent, and the program and its arguments are that script's parameters, never its text (run a8e533 review, 2026-12-23).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/db.go"
+              ]
+            },
+            {
+              "why": "The certificate is verified right after; only its date is read before that (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/health.go"
+              ]
+            },
+            {
+              "why": "Starts the agent's own file at its install path with the fixed word run; no shell (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/install.go"
+              ]
+            },
+            {
+              "why": "The one runner of reading commands: no shell; each caller names the program itself (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/inventory.go"
+              ]
+            },
+            {
+              "why": "Only spreads the wait before reconnecting; the nonce and mask use crypto/rand (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/link.go"
+              ]
+            },
+            {
+              "why": "The WebSocket handshake's accept header is SHA-1 by its standard (RFC 6455), not a secret (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/link.go"
+              ]
+            },
+            {
+              "why": "MinVersion is set to TLS 1.2 a few lines below (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/link.go"
+              ]
+            },
+            {
+              "why": "The map is filled just before (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/people.go"
+              ]
+            },
+            {
+              "why": "What is unpacked is counted and stopped at the disk space that is free; past it the restore is refused. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/sqliteback.go"
+              ]
+            },
+            {
+              "why": "The Terminal's job: the login shell of the named system account, from the account list, never from the request (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/term.go"
+              ]
+            },
+            {
+              "why": "The one shared runner: no shell, constant program names, and every name from the portal matches a pattern that cannot start with a dash and is checked against what is on the server (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/units.go"
+              ]
+            },
+            {
+              "why": "Runs the file it just downloaded with the fixed word selftest, only after its SHA-256 matched the pinned one (run 4ef9df review, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/server/agent/update.go"
+              ]
+            },
+            {
+              "why": "Developer CLI on the developer's machine; the value is a module folder name from their own repository. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/cli/src/client-modules.ts"
+              ]
+            },
+            {
+              "why": "Developer CLI; the value is the client name the developer types for their own worker lookup. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/cli/src/fleet-install.ts"
+              ]
+            },
+            {
+              "why": "Cosmetic: turns a tab into a space for terminal output; not a security escape. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/cli/src/main.ts"
+              ]
+            },
+            {
+              "why": "Developer CLI; the value is a hard-coded binding name. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/cli/src/release.ts"
+              ]
+            },
+            {
+              "why": "A fixed list of the kit's own routes (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/mcp-ask.ts"
+              ]
+            },
+            {
+              "why": "Built from route paths declared in code (:name -> [^/]+); only the tested path comes from the request. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/mcp.ts"
+              ]
+            },
+            {
+              "why": "The only part put into the pattern is a currency already checked to be three letters, and the text is cut at 100 characters. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/money.ts"
+              ]
+            },
+            {
+              "why": "Built from the constant PHRASES table, not from input; space-delimited, unambiguous. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/screens/src/audit-words.ts"
+              ]
+            },
+            {
+              "why": "document.write of the server's own same-origin text/html answer to the person's form POST. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/screens/src/client/frame.js"
+              ]
+            },
+            {
+              "why": "Steps along sibling elements with a fixed name (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/client/moves.js"
+              ]
+            },
+            {
+              "why": "The value is the links to the kit's own style sheets, built from its own names. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/layout.tsx"
+              ]
+            },
+            {
+              "why": "The page's own JSON with < escaped (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/parts.tsx"
+              ]
+            },
+            {
+              "why": "Built from module page routes declared in code (:x -> [^/]+); linear. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "packages/screens/src/screens.tsx"
+              ]
+            },
+            {
+              "why": "Repository build script; the term passes through escape() and comes from the repo's own config. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "scripts/lib/identifiers.mjs"
+              ]
+            },
+            {
+              "why": "Local dev script; the key is a literal from the script, read from the developer's own wrangler.jsonc. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "templates/client/scripts/dev.mjs"
+              ]
+            },
+            {
+              "why": "Local script; the name is regex-escaped on the line before. (run 40887d review)",
+              "count": 1,
+              "what": [
+                "templates/client/scripts/share.mjs"
+              ]
+            },
+            {
+              "why": "A fixed text with one placeholder (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "templates/client/src/mail-move.ts"
+              ]
+            },
+            {
+              "why": "Compares a hash of the public price list, not a secret (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/refresh.ts"
+              ]
+            },
+            {
+              "why": "An old ?view= address goes to one of three constants of this module (YOURS, RETIRED, THINGS) (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/assets/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "PASS_NOTE is the public note on a rule that lets a visitor pass for a day, no password (read by the security thread, 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/connect/src/edge-pass-rules.ts"
+              ]
+            },
+            {
+              "why": "A merged record's page: a constant path with the id the API answered, encoded (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/next-step.tsx"
+              ]
+            },
+            {
+              "why": "The connection's own page: a constant path with its id encoded (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/data/src/connect-page.tsx"
+              ]
+            },
+            {
+              "why": "The new draft's own page: /quotes and the id the API answered, encoded (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/quotes/src/ai-card.tsx"
+              ]
+            },
+            {
+              "why": "The page's own path from hereOf (the path the route matched) or /tasks; what was sent goes through URLSearchParams (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/tasks/src/pages.tsx"
+              ]
+            },
+            {
+              "why": "`at` is the page's own path from hereOf or /tasks, passed by the pages; what was sent goes through URLSearchParams (read line by line, run a7d030, 2026-12-22).",
+              "count": 1,
+              "what": [
+                "modules/tasks/src/panel.tsx"
+              ]
+            },
+            {
+              "why": "USERS_VERSION = '0.1.0': the rule matched the word users (run 5a583c review).",
+              "count": 1,
+              "what": [
+                "modules/users/src/module.ts"
+              ]
+            },
+            {
+              "why": "ACCESS_USERS_RIGHT is the name of a right at Cloudflare, no username (run 219b8d, read 2026-12-28).",
+              "count": 1,
+              "what": [
+                "packages/cli/src/fleet-key.ts"
+              ]
+            },
+            {
+              "why": "A page asked for over plain http is sent on to the same address with https: only the protocol is changed, and Cloudflare brings only the portal's own names here (read by the security thread, 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/https-only.ts"
+              ]
+            },
+            {
+              "why": "The pattern is built from the kit's own route table (:params become [^/]+), never from a request (run 5a583c review).",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/mcp.ts"
+              ]
+            },
+            {
+              "why": "setTimeout at :859 is given a function, never a string: no eval (run 060325 review, kit ff83b54).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/client/files.js"
+              ]
+            },
+            {
+              "why": "The CSS property userSelect, not a name (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/client/ticks.js"
+              ]
+            },
+            {
+              "why": "A 303 redirect to backTo()'s same-site path with no body echoing input (run 060325 review, kit ff83b54).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/look-save.ts"
+              ]
+            },
+            {
+              "why": "The redirect goes through backTo(), which keeps only a same-site path (one leading slash, no // or \\\\, no quotes or angle brackets) and else '/' (run 060325 review, kit ff83b54).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/look-save.ts"
+              ]
+            },
+            {
+              "why": "Tooling, not portal code: sha1 is a content hash for finding duplicate files, not a security use (codebase review of run 060325, 2026-12-17).",
+              "count": 1,
+              "what": [
+                "scripts/lib/dupes.mjs"
+              ]
+            },
+            {
+              "why": "The name of a file, no value (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "scripts/test-lab.test.mjs"
+              ]
+            },
+            {
+              "why": "Only makes the name of a file (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "scripts/visual-qa/matrices.mjs"
+              ]
+            },
+            {
+              "why": "Each line is cut to 100 characters before the pattern sees it (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "modules/estimating/src/cuts.ts"
+              ]
+            },
+            {
+              "why": "A model's short label made from its id, which the price file limits to 120 characters and a portal's own lists to 200 (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/families.ts"
+              ]
+            },
+            {
+              "why": "The head of a page the portal has just drawn itself, a few kilobytes, whose tags are all closed. What a person typed stands in it with < written as &lt;, so nobody can open one (run f90a79, read 2026-12-28).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/phone-nav.tsx"
+              ]
+            },
+            {
+              "why": "A clock time the kit formats itself from a timestamp, only a few characters long (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/pages-chat.tsx"
+              ]
+            },
+            {
+              "why": "The person's question with spaces collapsed, limited to 4,000 characters by the ask route's schema (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/point.ts"
+              ]
+            },
+            {
+              "why": "The brand CDN address setting, whose schema allows only https, a host of 253 characters and a port (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/refresh.ts"
+              ]
+            },
+            {
+              "why": "The portal's own public address, built from the PUBLIC_HOST host name the deployment sets (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/alerts/src/alerts.ts"
+              ]
+            },
+            {
+              "why": "Outside text for a website report, cut to 1,000 characters before this pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/analytics/src/report-rules.ts"
+              ]
+            },
+            {
+              "why": "A wait step's until text, which the flow schema limits to 200 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/automations/src/expr.ts"
+              ]
+            },
+            {
+              "why": "The subject, title and email text of the kit's own built-in automation templates (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/automations/src/starts.tsx"
+              ]
+            },
+            {
+              "why": "A week's month and day that the kit formats itself, a few words long (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/bookings/src/public-look.ts"
+              ]
+            },
+            {
+              "why": "A visited page's address, cut to 1,000 characters on the line before the pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/connect/src/web-visit-lines.ts"
+              ]
+            },
+            {
+              "why": "The consent box's link, typed by staff and refused over 300 characters by the route's schema (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/consent/src/box.ts"
+              ]
+            },
+            {
+              "why": "A company's stored domain or website, each refused over 200 characters when saved (plus an added https://) (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/about.tsx"
+              ]
+            },
+            {
+              "why": "A mail sender's name, cut to 200 characters when the message arrives (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/case-open.ts"
+              ]
+            },
+            {
+              "why": "A cell of a file or rows a signed-in person imports: up to 1 MB, once per press (pulled contacts are cut to 200) (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/import-fields.ts"
+              ]
+            },
+            {
+              "why": "The full-name cell of a file or rows a signed-in person imports: up to 1 MB (more in their own browser's paste) (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/import-people.ts"
+              ]
+            },
+            {
+              "why": "A web domain asked about, refused over 200 characters by the route's schema (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/import-routes.ts"
+              ]
+            },
+            {
+              "why": "A cell of rows a signed-in person pastes; it runs in their own browser and the paste has no length limit (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/paste-plan.ts"
+              ]
+            },
+            {
+              "why": "What is left of a pasted signature, cut to 2,000 characters just before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/paste-rest.ts"
+              ]
+            },
+            {
+              "why": "Part of an earlier project's stored name, which is refused over 200 characters when saved (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/plan-like.ts"
+              ]
+            },
+            {
+              "why": "A line of the price list a signed-in person pastes; only the 64 MB page form cap limits it, once per press (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/price-words.ts"
+              ]
+            },
+            {
+              "why": "A phone number, at most 100 characters from the route and 40 from a phone or text service (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/search-words.ts"
+              ]
+            },
+            {
+              "why": "A stored long-text value of a record, refused over 4,000 characters when saved (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/value.tsx"
+              ]
+            },
+            {
+              "why": "A web domain, refused over 200 characters by textOf on the line before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/values.ts"
+              ]
+            },
+            {
+              "why": "A date; the normal field stops at 40 characters, but the unchecked `was` value lets a signed-in writer send 1 MB (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/values.ts"
+              ]
+            },
+            {
+              "why": "A sign-in service's issuer address typed by staff, refused over 500 characters by the schema (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/customers/src/services.ts"
+              ]
+            },
+            {
+              "why": "A pasted connection string, refused over 4,000 characters before this is called (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/data/src/detect.ts"
+              ]
+            },
+            {
+              "why": "The host part of a pasted address, inside a paste refused over 4,000 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/data/src/detect.ts"
+              ]
+            },
+            {
+              "why": "A binary cell from the connected database, as large as the server sends; base64 has '=' only at its end, so it stays linear (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/data/src/dialects/libsql.ts"
+              ]
+            },
+            {
+              "why": "A number a signed-in editor types into a database row, refused over 10,000 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/data/src/dialects/libsql.ts"
+              ]
+            },
+            {
+              "why": "A failed connection check's words: the kit's own, with any text from the service cut to 200 or 300 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/data/src/one-things.tsx"
+              ]
+            },
+            {
+              "why": "The first sentence of a form answer, cut to 61 characters right before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/estimating/src/asked.ts"
+              ]
+            },
+            {
+              "why": "The rest of one cut-list line that was already cut to 100 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/estimating/src/cuts.ts"
+              ]
+            },
+            {
+              "why": "Nothing in the kit calls sizeTyped, only its test does, so no outside text reaches it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/estimating/src/words.ts"
+              ]
+            },
+            {
+              "why": "The first line of a form answer, cut to 59 characters right before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/fieldjobs/src/asked.ts"
+              ]
+            },
+            {
+              "why": "A provider's endpoint template, at most 200 characters, with the filled values percent-encoded so they add no slash (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/files/src/stores.ts"
+              ]
+            },
+            {
+              "why": "A form's 'what happens next' step written by staff, refused over 120 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/forms/src/public-form.ts"
+              ]
+            },
+            {
+              "why": "A cell of the bank file a signed-in person uploads, up to the 500,000 byte file limit, once per upload (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/moneyahead/src/bank-file.ts"
+              ]
+            },
+            {
+              "why": "An invoice number or a supplier's bill number, the latter refused over 100 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/moneyahead/src/match.ts"
+              ]
+            },
+            {
+              "why": "Base64 the kit's own code has just made, which holds at most two '=' and only at its end (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/providers/src/adapters/encoding.ts"
+              ]
+            },
+            {
+              "why": "An email address, refused over 254 characters in the same condition before the pattern is tried (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/providers/src/adapters/message.ts"
+              ]
+            },
+            {
+              "why": "A message tag, cut to 64 characters on the line before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/providers/src/adapters/message.ts"
+              ]
+            },
+            {
+              "why": "A server name or address a signed-in person with rights types into a page form; only the 64 MB form cap limits it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/server/src/doors.ts"
+              ]
+            },
+            {
+              "why": "A shipment's stored address, refused over 500 characters or 8 lines when it is saved (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/shipping/src/emails.ts"
+              ]
+            },
+            {
+              "why": "Base64 the kit's own code makes from a signature or the actor, with '=' only at its end (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/vps/src/console.ts"
+              ]
+            },
+            {
+              "why": "A search result's text, cut to 320 characters right before the pattern (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/wiki/src/answer.ts"
+              ]
+            },
+            {
+              "why": "A stored question to colleagues, cut or refused at 150 characters when it is asked (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/wiki/src/ask-view.tsx"
+              ]
+            },
+            {
+              "why": "A line of the admin's 'Same words' setting; the regex still runs past the 200 limit, so only the 1 MB body cap holds (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/wiki/src/same-words.ts"
+              ]
+            },
+            {
+              "why": "A wiki page's text from a signed-in writer, refused over 50,000 characters, trimmed once per save (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/wiki/src/wiki.ts"
+              ]
+            },
+            {
+              "why": "The lowest-value box of a check, posted by a signed-in person; the server does not cut it before reading it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/workorders/src/check-words.ts"
+              ]
+            },
+            {
+              "why": "A measured value typed in the person's own browser, in a box limited to 16 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/workorders/src/check-words.ts"
+              ]
+            },
+            {
+              "why": "The owner address in the client's own configuration file, written at setup and never sent by a visitor or a service (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-config/src/client.ts"
+              ]
+            },
+            {
+              "why": "The column list in SQLite's own query plan for one of the kit's statements, written by the kit and the database (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-health/src/care.ts"
+              ]
+            },
+            {
+              "why": "A heavy read statement the kit itself wrote, with values bound apart, so it holds no long run of spaces (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-health/src/care.ts"
+              ]
+            },
+            {
+              "why": "A check's saved message, cut to 400 characters before it is stored, or the check's own short summary (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-health/src/health.ts"
+              ]
+            },
+            {
+              "why": "The first 90 characters of that sentence, cut just before the pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-health/src/health.ts"
+              ]
+            },
+            {
+              "why": "The remainder of a percentage written as four digits (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/document.ts"
+              ]
+            },
+            {
+              "why": "The customer box of a list's filter, cut to 80 characters as it is read from the address (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/list-filter.ts"
+              ]
+            },
+            {
+              "why": "An address whose length is checked to be at most 254 characters before the pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/list-filter.ts"
+              ]
+            },
+            {
+              "why": "The host of an address set up by a signed-in person, such as a web-read step; a step's text is bounded only by its 64 KB flow (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/outbound.ts"
+              ]
+            },
+            {
+              "why": "The name or address on a document, kept in fields limited to 200 characters for a name and 320 for an address (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/doc-page.tsx"
+              ]
+            },
+            {
+              "why": "The title of a first-day start: the kit's words or a document's customer name or address, at most 320 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/first-day.tsx"
+              ]
+            },
+            {
+              "why": "A word of a task or search line a signed-in person sends; the server does not cut it, whatever the box's own limit (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-line.ts"
+              ]
+            },
+            {
+              "why": "The title left from a task or search line a signed-in person sends; the server does not cut it first (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-line.ts"
+              ]
+            },
+            {
+              "why": "The title typed in the Ask dialog, read in the person's own browser from a box limited to 200 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-line.ts"
+              ]
+            },
+            {
+              "why": "A part of a typed or pasted order line from a signed-in person; the receiving page's server does not cut the lines (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-orders.ts"
+              ]
+            },
+            {
+              "why": "A line of typed or pasted orders from a signed-in person; the receiving page's server does not cut it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-orders.ts"
+              ]
+            },
+            {
+              "why": "A line of work to make, cut to 2,000 characters for a work order or 1,000 for an estimate, or a built-in example (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/typed-work.ts"
+              ]
+            },
+            {
+              "why": "The first 40 characters of a check's summary, cut just before the pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/alerts-month.tsx"
+              ]
+            },
+            {
+              "why": "An alert's title, made of the kit's own words and names cut to 320 characters or less by their fields (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/alerts.tsx"
+              ]
+            },
+            {
+              "why": "A route path declared in the kit's own modules (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/api-keys.tsx"
+              ]
+            },
+            {
+              "why": "One value of an audit entry's details, which are refused over 4,096 bytes in all (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/audit-facts.tsx"
+              ]
+            },
+            {
+              "why": "A portal address the Vendor types or has in the page's address; nothing cuts it, so a posted form can exceed 4,000 characters (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/branding.tsx"
+              ]
+            },
+            {
+              "why": "A word of a new calendar entry from a signed-in person; the box stops at 200 characters but the server does not cut it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/calendar-add.tsx"
+              ]
+            },
+            {
+              "why": "The rest of a new calendar entry from a signed-in person; the box stops at 200 characters but the server does not cut it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/calendar-add.tsx"
+              ]
+            },
+            {
+              "why": "A time or a span of times the kit itself has just formatted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/calendar-hours.tsx"
+              ]
+            },
+            {
+              "why": "A clock time the kit itself has just formatted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/calendar-parts.tsx"
+              ]
+            },
+            {
+              "why": "A step's text written by a signed-in person who builds automations, bounded by the 64 KB flow and read on each view (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/connection-does.tsx"
+              ]
+            },
+            {
+              "why": "A line of a check's saved message, cut to 400 characters before it is stored, or its own summary (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/health-board.tsx"
+              ]
+            },
+            {
+              "why": "The first 240 characters or fewer of a check's sentence, cut just before the pattern runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/health-board.tsx"
+              ]
+            },
+            {
+              "why": "A notification's subject, cut to 200 characters, or a line of its text, cut to 2,000, as they were stored (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/notify-page.tsx"
+              ]
+            },
+            {
+              "why": "The path of the page a signed-in person asked for, limited only by the 16 KB limit on a web address (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/page-layouts.ts"
+              ]
+            },
+            {
+              "why": "A cell of an invite list or a file of at most 128 KB, uploaded by a signed-in person who may invite, read once per press (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/invite-lists.ts"
+              ]
+            },
+            {
+              "why": "A provider's test answer, which every adapter cuts to 200 characters before it is returned (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/provider-setup.tsx"
+              ]
+            },
+            {
+              "why": "It runs only in the kit's own tests, on the lines of an error's stack; no portal holds it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "config/db-sweep.ts"
+              ]
+            },
+            {
+              "why": "Each run of spaces is made one space just before the pattern, and only a run of spaces makes it slow (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/as-meant.ts"
+              ]
+            },
+            {
+              "why": "Only a block under 200 characters is put to the pattern; the length is asked first, on the same line (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/check.ts"
+              ]
+            },
+            {
+              "why": "What is asked for is cut to 200 characters before it is read, as in how_to beside it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/route-tool.ts"
+              ]
+            },
+            {
+              "why": "The setting is refused past 1,000 characters before the pattern is asked (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/alerts/src/emailing.ts"
+              ]
+            },
+            {
+              "why": "A guest's address past 320 characters is refused before the pattern is asked (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/connect/src/gcal-events.ts"
+              ]
+            },
+            {
+              "why": "The title of an error the kit itself names, from a client portal's daily report, read on the Vendor's own page (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/clients/src/health-page.tsx"
+              ]
+            },
+            {
+              "why": "Two sizes the portal has just written itself, such as 4.6 GB of 8.0 GB (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/server/src/ui.tsx"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scanners",
+          "title": "Outside scanners",
+          "status": "pass",
+          "seconds": 15,
+          "plain": "Trivy found no package hole, no risky setting in 3 file(s) it read and no licence to check.",
+          "detail": "Trivy found no package hole, no risky setting in 3 file(s) it read and no licence to check.",
+          "findings": []
+        },
+        {
+          "id": "live",
+          "title": "Live attacks and load",
+          "status": "pass",
+          "seconds": 634,
+          "plain": "No attack found a way in. Load: 5,400 requests at up to 20 readers at once, 95 of 100 within 389 ms, 0 server error(s).",
+          "detail": "No attack found a way in. Load: 5,400 requests at up to 20 readers at once, 95 of 100 within 389 ms, 0 server error(s).",
+          "findings": [],
+          "read": [
+            {
+              "why": "Scripts run from the portal's own files only. Colours and sizes are written into the page, a customer's pictures and some sign-ins and payments are at other https addresses, so styles, pictures and forms are open that far (run 814c0c review, 2026-12-26).",
+              "count": 3,
+              "what": [
+                "zap 10055"
+              ]
+            },
+            {
+              "why": "No token is needed: a change is taken only from the portal's own address, which the forged-form check of the API suite tries on every route (run 814c0c review, 2026-12-26).",
+              "count": 1,
+              "what": [
+                "zap 10202"
+              ]
+            }
+          ],
+          "load": {
+            "requests": 5400,
+            "rps": 67.4,
+            "users": 20,
+            "med": 69,
+            "p90": 240,
+            "p95": 389,
+            "p99": 1038,
+            "max": 1175,
+            "serverErrors": 0,
+            "errorRate": 0,
+            "routes": [
+              {
+                "path": "/",
+                "med": 614,
+                "p95": 1124,
+                "max": 1175,
+                "rows": 10786
+              },
+              {
+                "path": "/api/expenses/claims",
+                "med": 166,
+                "p95": 368,
+                "max": 1168,
+                "rows": 484
+              },
+              {
+                "path": "/api/approvals/requests",
+                "med": 163,
+                "p95": 303,
+                "max": 998,
+                "rows": 457
+              },
+              {
+                "path": "/api/stock/items",
+                "med": 111,
+                "p95": 219,
+                "max": 488,
+                "rows": 4030
+              },
+              {
+                "path": "/api/staffdocs/docs",
+                "med": 74,
+                "p95": 204,
+                "max": 480,
+                "rows": 783
+              },
+              {
+                "path": "/api/announcements/posts",
+                "med": 106,
+                "p95": 192,
+                "max": 702,
+                "rows": 2688
+              },
+              {
+                "path": "/api/forms/forms",
+                "med": 71,
+                "p95": 166,
+                "max": 278,
+                "rows": 3055
+              },
+              {
+                "path": "/api/wiki/pages",
+                "med": 69,
+                "p95": 152,
+                "max": 204,
+                "rows": 13
+              },
+              {
+                "path": "/api/bookings/resources",
+                "med": 54,
+                "p95": 142,
+                "max": 398,
+                "rows": 199
+              },
+              {
+                "path": "/api/iam/me",
+                "med": 36,
+                "p95": 127,
+                "max": 192,
+                "rows": 0
+              },
+              {
+                "path": "/api/tasks/tasks",
+                "med": 64,
+                "p95": 125,
+                "max": 285,
+                "rows": 436
+              },
+              {
+                "path": "/api/files/places",
+                "med": 53,
+                "p95": 108,
+                "max": 194,
+                "rows": 13
+              },
+              {
+                "path": "/api/records/lists",
+                "med": 48,
+                "p95": 101,
+                "max": 188,
+                "rows": 1006
+              },
+              {
+                "path": "/api/customers/people",
+                "med": 51,
+                "p95": 96,
+                "max": 243,
+                "rows": 811
+              },
+              {
+                "path": "/api/users/people",
+                "med": 46,
+                "p95": 81,
+                "max": 190,
+                "rows": 505
+              }
+            ]
+          }
+        },
+        {
+          "id": "use",
+          "title": "Every part used",
+          "status": "pass",
+          "seconds": 527,
+          "plain": "1217 of 1696 routes and 48 of 48 chains of work ran through, and nothing broke.",
+          "detail": "1217 of 1696 routes and 48 of 48 chains of work ran through, and nothing broke.",
+          "findings": [],
+          "use": {
+            "iam": [
+              75,
+              99
+            ],
+            "users": [
+              32,
+              38
+            ],
+            "customers": [
+              15,
+              19
+            ],
+            "records": [
+              21,
+              21
+            ],
+            "forms": [
+              16,
+              21
+            ],
+            "files": [
+              54,
+              76
+            ],
+            "tasks": [
+              25,
+              29
+            ],
+            "approvals": [
+              18,
+              20
+            ],
+            "announcements": [
+              11,
+              11
+            ],
+            "wiki": [
+              27,
+              29
+            ],
+            "stock": [
+              16,
+              17
+            ],
+            "staffdocs": [
+              19,
+              26
+            ],
+            "bookings": [
+              26,
+              29
+            ],
+            "expenses": [
+              20,
+              24
+            ],
+            "assets": [
+              15,
+              22
+            ],
+            "timeclock": [
+              22,
+              25
+            ],
+            "shifts": [
+              19,
+              20
+            ],
+            "timeoff": [
+              18,
+              18
+            ],
+            "quotes": [
+              40,
+              48
+            ],
+            "invoices": [
+              49,
+              62
+            ],
+            "shipping": [
+              15,
+              15
+            ],
+            "receiving": [
+              33,
+              51
+            ],
+            "crm": [
+              151,
+              191
+            ],
+            "automations": [
+              22,
+              35
+            ],
+            "analytics": [
+              10,
+              21
+            ],
+            "goals": [
+              10,
+              10
+            ],
+            "moneyahead": [
+              11,
+              16
+            ],
+            "jobcosts": [
+              5,
+              7
+            ],
+            "survey": [
+              4,
+              7
+            ],
+            "consent": [
+              5,
+              19
+            ],
+            "fieldjobs": [
+              41,
+              48
+            ],
+            "estimating": [
+              10,
+              19
+            ],
+            "workorders": [
+              18,
+              32
+            ],
+            "checklists": [
+              13,
+              16
+            ],
+            "plans": [
+              14,
+              17
+            ],
+            "privacy": [
+              8,
+              8
+            ],
+            "server": [
+              28,
+              48
+            ],
+            "ai": [
+              31,
+              47
+            ],
+            "providers": [
+              18,
+              25
+            ],
+            "data": [
+              13,
+              49
+            ],
+            "email": [
+              69,
+              87
+            ],
+            "campaigns": [
+              33,
+              44
+            ],
+            "mail": [
+              34,
+              67
+            ],
+            "backup": [
+              7,
+              14
+            ],
+            "github": [
+              4,
+              7
+            ],
+            "developer": [
+              14,
+              15
+            ],
+            "jobs": [
+              4,
+              10
+            ],
+            "connect": [
+              15,
+              31
+            ],
+            "settings": [
+              5,
+              14
+            ],
+            "look": [
+              2,
+              5
+            ],
+            "alerts": [
+              13,
+              13
+            ],
+            "audit": [
+              12,
+              14
+            ],
+            "health": [
+              7,
+              10
+            ]
+          }
+        },
+        {
+          "id": "api",
+          "title": "API and webhooks",
+          "status": "pass",
+          "seconds": 107,
+          "plain": "All 1696 routes and 69 hooks refuse what they should and survive hostile input.",
+          "detail": "All 1696 routes and 69 hooks refuse what they should and survive hostile input.",
+          "findings": []
+        },
+        {
+          "id": "guards",
+          "title": "Rights and tricks",
+          "status": "pass",
+          "seconds": 574,
+          "plain": "Held: every right is refused once taken out, access taken away ends at once, a tricked AI could do no harm, dangerous files ran nothing, work cut halfway came back whole and once, the rules that must always hold held, nobody came in who should not, work pressed many times at once counted once, every answer keeps to the same rules, the log holds what it must and no secret, dangerous mail ran nothing.",
+          "detail": "Held: every right is refused once taken out, access taken away ends at once, a tricked AI could do no harm, dangerous files ran nothing, work cut halfway came back whole and once, the rules that must always hold held, nobody came in who should not, work pressed many times at once counted once, every answer keeps to the same rules, the log holds what it must and no secret, dangerous mail ran nothing.",
+          "findings": []
+        },
+        {
+          "id": "keys",
+          "title": "Key storm",
+          "status": "pass",
+          "seconds": 616,
+          "plain": "167,651 calls with 238 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "detail": "167,651 calls with 238 keys: every kind let in or refused as it should be, no wrong key got in, nothing broke.",
+          "findings": []
+        },
+        {
+          "id": "pages",
+          "title": "Phone and computer pages",
+          "status": "pass",
+          "seconds": 792,
+          "plain": "All 80 pages open on a phone and a computer with no accessibility problem, no error and nothing wider than the screen.",
+          "detail": "80 pages, each at phone (390 px) and computer (1366 px) size; phone screenshots in shots/.\nTabs open at once: phone 8, computer 4 (each size starts with 3 and adds one every 5 s while the run stays under 70% of its memory and 85% of its processor).\nBrowser console: 220 kinds of page opened, 735 menus, pop-ups and side panels pressed (also with Ask AI open; 9 could not be pressed), 186 links followed inside the page; everything Chrome says is kept, its warnings and grey notes too.\nDatabase queries per page, the most first (the free plan allows 50 a request): /timeclock 7, /people 6, /providers 6, / 5, /fieldjobs/new 5, /jobcosts 5, /email/write 4, /expenses/yours 4, /shipping/new 4, /approvals 4.\n\nRead by a person and right as they are, so not counted as findings: 2.\n\n- target-size (serious, 1 place(s)): All touch targets must be 24px large, or leave sufficient space at input[name=\"q\"]. On a phone the search is a round button of 44 by 44 px, the field's own label; the field opens to its full width when pressed, and is 2 px wide only until then (read 2026-12-28).\n- target-size (serious, 1 place(s)): All touch targets must be 24px large, or leave sufficient space at li[data-id=\"seed-t-5\"] > .ui-conv-star[action=\"/email?intent=star\"][method=\"post\"] > button[aria-label=\"Star\"][data-mail-star=\"true\"][type=\"submit\"]. The star is 32 by 40 px; the round Compose button floats over the last row on the screen until the list is scrolled, and the page keeps room below it (run d11493, read 2026-12-27).",
+          "findings": [],
+          "read": [
+            {
+              "why": "On a phone the search is a round button of 44 by 44 px, the field's own label; the field opens to its full width when pressed, and is 2 px wide only until then (read 2026-12-28).",
+              "count": 1,
+              "what": [
+                "target-size (serious, 1 place(s)): All touch targets must be 24px large, or leave sufficient space at input[name=\"q\"]"
+              ]
+            },
+            {
+              "why": "The star is 32 by 40 px; the round Compose button floats over the last row on the screen until the list is scrolled, and the page keeps room below it (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "target-size (serious, 1 place(s)): All touch targets must be 24px large, or leave sufficient space at li[data-id=\"seed-t-5\"] > .ui-conv-star[action=\"/email?intent=star\"][method=\"post\"] > button[aria-label=\"Star\"][data-mail-star=\"true\"][type=\"submit\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chrome",
+          "title": "Used in Chrome",
+          "status": "pass",
+          "seconds": 1063,
+          "plain": "Pressed 380 buttons and links on 28 pages in Chrome: 0 did nothing, 0 broke.",
+          "detail": "Pressed 380 buttons and links on 28 pages in Chrome: 0 did nothing, 0 broke.",
+          "findings": []
+        },
+        {
+          "id": "visual",
+          "title": "Visual check",
+          "status": "warn",
+          "seconds": 1827,
+          "plain": "12 pages at two sizes, light and dark: 0 page(s) that did not open, 0 medium and 3 low finding(s) (sideways scroll, cut text, accessibility, small tap targets, machine dates), each counted once.",
+          "detail": "12 pages with local test data, each at 390 and 1440 px in light and dark, pop-ups opened: 80 pictures. Pictures of the pages with a finding and findings.json are in visual/.\n\nTwo parts the capture saw closed in round 9, asked before and after it:\n\n```text\n[code tests] before the capture, as vendor@example.com: GET /automations 200\n[code tests] before the capture, as vendor@example.com: GET /connect 303\n[code tests] before the capture, as vendor@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":4,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"descriptio\n[code tests] before the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1798491483\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":\"fc4a2964-ed98-49c1-806e-634c59d03581\",\"policyVersion\":29,\"vendorAccess\":\"always\",\"owner\":false,\"root\":\"84de82ab-83da-49ab-9f01-788093864479\",\"parent\":{\"84de82ab-83da-49ab-9f01-788093864479\":null,\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"84de82ab-83da-49ab-9f01-788093864479\"},\"scopes\":{},\"rank\":{},\"refreshAt\":\"2026-12-29T00:37:19.981Z\",\"names\":{\"84de82ab-83da-49ab-9f01-788093864479\":\"Code tests\",\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"Real use name 12404480\"},\"compiledAt\":\"2026-12-28T20:44:59.446Z\",\"hash\":\"sha256-vz/RWbk3QLt5H9hZeP2gdZRk9iqmVe2DfkUB6E0H95M=\"},\"signedInAt\":\"2026-12-28T20:58:03.000Z\",\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0}}\",\"place\":{\"country\":\"CA\",\"ip\":\"127.0.0.1\"},\"hidden\":[],\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"declare\":false,\"keys\":true,\"sections\":true}}\n[code tests] before the capture, as owner@example.com: GET /automations 200\n[code tests] before the capture, as owner@example.com: GET /connect 303\n[code tests] before the capture, as owner@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":4,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"descriptio\n[code tests] before the capture, as owner@example.com: GET /api/iam/me 200 {\"principalId\":\"815968e4-25ce-43b9-9a22-6e606dfa303e\",\"email\":\"owner@example.com\",\"deviceId\":\"1798491483\",\"access\":{\"v\":1,\"principalId\":\"815968e4-25ce-43b9-9a22-6e606dfa303e\",\"kind\":\"person\",\"tenantId\":\"fc4a2964-ed98-49c1-806e-634c59d03581\",\"policyVersion\":29,\"vendorAccess\":\"always\",\"owner\":true,\"root\":\"84de82ab-83da-49ab-9f01-788093864479\",\"parent\":{\"84de82ab-83da-49ab-9f01-788093864479\":null,\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"84de82ab-83da-49ab-9f01-788093864479\"},\"scopes\":{\"84de82ab-83da-49ab-9f01-788093864479\":{\"allow\":{\"ai\":\"0x3fff\",\"alerts\":\"0x7\",\"analytics\":\"0x3\",\"announcements\":\"0x3\",\"approvals\":\"0x3\",\"assets\":\"0x3\",\"audit\":\"0xf\",\"automations\":\"0x3f\",\"backup\":\"0x7\",\"bookings\":\"0x3\",\"campaigns\":\"0x1f\",\"checklists\":\"0x7\",\"connect\":\"0xf\",\"consent\":\"0x7\",\"crm\":\"0xfff\",\"customers\":\"0xf\",\"data\":\"0x7f\",\"developer\":\"0x3\",\"email\":\"0xfff\",\"estimating\":\"0x7\",\"expenses\":\"0x7\",\"fieldjobs\":\"0x3\",\"files\":\"0x3f\",\"forms\":\"0x1f\",\"goals\":\"0x3\",\"iam\":\"0x77f\",\"invoices\":\"0x7\",\"jobcosts\":\"0x7\",\"look\":\"0x1f\",\"mail\":\"0xff\",\"menu\":\"0xf\",\"moneyahead\":\"0x3\",\"plans\":\"0x7\",\"privacy\":\"0x3\",\"providers\":\"0x3\",\"quotes\":\"0xf\",\"receiving\":\"0xf\",\"records\":\"0x3f\",\"server\":\"0x5ff\",\"settings\":\"0x7\",\"shifts\":\"0x3\",\"shipping\":\"0x3\",\"staffdocs\":\"0x3\",\"stock\":\"0x3\",\"survey\":\"0x3\",\"tasks\":\"0x3\",\"timeclock\":\"0x7\",\"timeoff\":\"0x3\",\"users\":\"0x7\",\"wiki\":\"0x3\",\"workorders\":\"0x7\"},\"deny\":{}}},\"rank\":{\"84de82ab-83da-49ab-9f01-788093864479\":0},\"refreshAt\":null,\"roles\":[\"Owner\"],\"names\":{\"84de82ab-83da-49ab-9f01-788093864479\":\"Code tests\",\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"Real use name 12404480\"},\"compiledAt\":\"2026-12-28T20:40:04.084Z\",\"hash\":\"sha256-D3H9Tqta0JcvDeaGn3p+t5fVIQfK1yAjC7FLGi8+R9Y=\"},\"signedInAt\":\"2026-12-28T20:58:03.000Z\",\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0},\\\"saved\\\":{\\\"/crm/contacts\\\":[{\\\"id\\\":\\\"8a3d67aa-d4b9-4aee-9584-deceb7cc8954\\\",\\\"name\\\":\\\"Mine 12402674\\\",\\\"query\\\":\\\"status=client\\\"}]}}\",\"place\":{\"country\":\"CA\",\"ip\":\"127.0.0.1\"},\"hidden\":[\"github\",\"jobs\",\"brand\",\"health\"],\"may\":{\"read\":\n[code tests] after the capture, as vendor@example.com: GET /automations 200\n[code tests] after the capture, as vendor@example.com: GET /connect 303\n[code tests] after the capture, as vendor@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":4,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"descriptio\n[code tests] after the capture, as vendor@example.com: GET /api/iam/me 200 {\"principalId\":\"vendor\",\"email\":\"vendor@example.com\",\"deviceId\":\"1798491744\",\"access\":{\"v\":1,\"principalId\":\"vendor\",\"kind\":\"vendor\",\"tenantId\":\"fc4a2964-ed98-49c1-806e-634c59d03581\",\"policyVersion\":30,\"vendorAccess\":\"always\",\"owner\":false,\"root\":\"84de82ab-83da-49ab-9f01-788093864479\",\"parent\":{\"84de82ab-83da-49ab-9f01-788093864479\":null,\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"84de82ab-83da-49ab-9f01-788093864479\"},\"scopes\":{},\"rank\":{},\"refreshAt\":\"2026-12-29T00:37:19.981Z\",\"names\":{\"84de82ab-83da-49ab-9f01-788093864479\":\"Code tests\",\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"Real use name 12404480\"},\"compiledAt\":\"2026-12-28T21:02:24.342Z\",\"hash\":\"sha256-bEkd37R2huqCm5ldNt1ZqHHFokpLbtFwGneVuX+JwPg=\"},\"signedInAt\":\"2026-12-28T21:02:24.000Z\",\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0}}\",\"place\":{\"country\":\"CA\",\"ip\":\"127.0.0.1\"},\"hidden\":[],\"may\":{\"read\":true,\"give\":true,\"roles\":true,\"groups\":true,\"places\":true,\"vendor\":true,\"declare\":false,\"keys\":true,\"sections\":true}}\n[code tests] after the capture, as owner@example.com: GET /automations 200\n[code tests] after the capture, as owner@example.com: GET /connect 303\n[code tests] after the capture, as owner@example.com: GET /api/settings/parts 200 {\"items\":[{\"id\":\"iam\",\"label\":\"Access\",\"description\":\"Roles, groups and locations: who may do what, and where.\",\"core\":true,\"requires\":[],\"neededBy\":[],\"on\":true,\"jobs\":3,\"checks\":4,\"features\":[{\"id\":\"iam.expiring\",\"label\":\"Ending access emails\",\"description\":\"Emails each person whose access ends within the week.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.expiring\"]},{\"id\":\"iam.reviews\",\"label\":\"Access review reminder\",\"description\":\"Status warns when an access review is overdue.\",\"on\":true,\"startsOff\":true,\"skips\":[\"iam.reviews\"]},{\"id\":\"iam.sign-in-alerts\",\"label\":\"Sign-in alerts\",\"descriptio\n[code tests] after the capture, as owner@example.com: GET /api/iam/me 200 {\"principalId\":\"815968e4-25ce-43b9-9a22-6e606dfa303e\",\"email\":\"owner@example.com\",\"deviceId\":\"1798491744\",\"access\":{\"v\":1,\"principalId\":\"815968e4-25ce-43b9-9a22-6e606dfa303e\",\"kind\":\"person\",\"tenantId\":\"fc4a2964-ed98-49c1-806e-634c59d03581\",\"policyVersion\":30,\"vendorAccess\":\"always\",\"owner\":true,\"root\":\"84de82ab-83da-49ab-9f01-788093864479\",\"parent\":{\"84de82ab-83da-49ab-9f01-788093864479\":null,\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"84de82ab-83da-49ab-9f01-788093864479\"},\"scopes\":{\"84de82ab-83da-49ab-9f01-788093864479\":{\"allow\":{\"ai\":\"0x3fff\",\"alerts\":\"0x7\",\"analytics\":\"0x3\",\"announcements\":\"0x3\",\"approvals\":\"0x3\",\"assets\":\"0x3\",\"audit\":\"0xf\",\"automations\":\"0x3f\",\"backup\":\"0x7\",\"bookings\":\"0x3\",\"campaigns\":\"0x1f\",\"checklists\":\"0x7\",\"connect\":\"0xf\",\"consent\":\"0x7\",\"crm\":\"0xfff\",\"customers\":\"0xf\",\"data\":\"0x7f\",\"developer\":\"0x3\",\"email\":\"0xfff\",\"estimating\":\"0x7\",\"expenses\":\"0x7\",\"fieldjobs\":\"0x3\",\"files\":\"0x3f\",\"forms\":\"0x1f\",\"goals\":\"0x3\",\"iam\":\"0x77f\",\"invoices\":\"0x7\",\"jobcosts\":\"0x7\",\"look\":\"0x1f\",\"mail\":\"0xff\",\"menu\":\"0xf\",\"moneyahead\":\"0x3\",\"plans\":\"0x7\",\"privacy\":\"0x3\",\"providers\":\"0x3\",\"quotes\":\"0xf\",\"receiving\":\"0xf\",\"records\":\"0x3f\",\"server\":\"0x5ff\",\"settings\":\"0x7\",\"shifts\":\"0x3\",\"shipping\":\"0x3\",\"staffdocs\":\"0x3\",\"stock\":\"0x3\",\"survey\":\"0x3\",\"tasks\":\"0x3\",\"timeclock\":\"0x7\",\"timeoff\":\"0x3\",\"users\":\"0x7\",\"wiki\":\"0x3\",\"workorders\":\"0x7\"},\"deny\":{}}},\"rank\":{\"84de82ab-83da-49ab-9f01-788093864479\":0},\"refreshAt\":null,\"roles\":[\"Owner\"],\"names\":{\"84de82ab-83da-49ab-9f01-788093864479\":\"Code tests\",\"4a9870e4-2fc3-4638-aa26-c0e592fd6687\":\"Real use name 12404480\"},\"compiledAt\":\"2026-12-28T20:58:23.167Z\",\"hash\":\"sha256-zNExjmeQxihL61CvFbkT9P5RtXHU1HR2iYU41qfKSWw=\"},\"signedInAt\":\"2026-12-28T21:02:24.000Z\",\"prefs\":\"{\\\"prefs\\\":{\\\"v\\\":0},\\\"saved\\\":{\\\"/crm/contacts\\\":[{\\\"id\\\":\\\"8a3d67aa-d4b9-4aee-9584-deceb7cc8954\\\",\\\"name\\\":\\\"Mine 12402674\\\",\\\"query\\\":\\\"status=client\\\"}]}}\",\"place\":{\"country\":\"CA\",\"ip\":\"127.0.0.1\"},\"hidden\":[\"github\",\"jobs\",\"brand\",\"health\"],\"may\":{\"read\":\n[code tests] parts switched on or off so far in this run (audit settings.parts): 4\n  2026-12-28T20:36:23.948Z owner@example.com ok {\"agent\":\"node\",\"asn\":31898,\"botScore\":1,\"browser\":\"A Node.js program\",\"city\":\"Toronto\",\"colo\":\"YYZ\",\"country\":\"CA\",\"ip\":\"127.0.0.1\",\"network\":\"Oracle Corporation\",\"off\":[],\"print\":\"kXrN3V1eY97B\",\"region\":\"Ontario\",\"session\":\"1798490183\",\"switchedOff\":[],\"switchedOn\":[\"forms\",\"wiki\",\"stock\",\"staffdo\n  2026-12-28T20:37:19.817Z owner@example.com ok {\"agent\":\"node\",\"asn\":31898,\"botScore\":1,\"browser\":\"A Node.js program\",\"city\":\"Toronto\",\"colo\":\"YYZ\",\"country\":\"CA\",\"ip\":\"127.0.0.1\",\"network\":\"Oracle Corporation\",\"off\":[],\"print\":\"kXrN3V1eY97B\",\"region\":\"Ontario\",\"session\":\"1798490239\",\"switchedOff\":[],\"switchedOn\":[],\"tls\":\"TLSv1.3\",\"version\":2,\"\n  2026-12-28T20:44:54.688Z owner@example.com ok {\"agent\":\"node\",\"asn\":31898,\"botScore\":1,\"browser\":\"A Node.js program\",\"city\":\"Toronto\",\"colo\":\"YYZ\",\"country\":\"CA\",\"ip\":\"127.0.0.1\",\"network\":\"Oracle Corporation\",\"off\":[],\"print\":\"kXrN3V1eY97B\",\"region\":\"Ontario\",\"session\":\"1798490694\",\"switchedOff\":[],\"switchedOn\":[],\"tls\":\"TLSv1.3\",\"version\":8,\"\n  2026-12-28T20:58:03.821Z owner@example.com ok {\"agent\":\"node\",\"asn\":31898,\"botScore\":1,\"browser\":\"A Node.js program\",\"city\":\"Toronto\",\"colo\":\"YYZ\",\"country\":\"CA\",\"ip\":\"127.0.0.1\",\"network\":\"Oracle Corporation\",\"off\":[],\"print\":\"kXrN3V1eY97B\",\"region\":\"Ontario\",\"session\":\"1798491483\",\"switchedOff\":[],\"switchedOn\":[],\"tls\":\"TLSv1.3\",\"version\":9,\"\n[code tests] audit rows the capture made, by action, person and outcome: 13\n  3 × iam.sign-in by owner@example.com (ok)\n  2 × alerts.raise by alerts (ok)\n  2 × audit.read by owner@example.com (ok)\n  2 × iam.sign-in by vendor@example.com (ok)\n  1 × iam.sign-in-moved by owner@example.com (ok)\n  1 × server.alert-raised by server (ok)\n  1 × server.alerts by owner@example.com (ok)\n  1 × server.watch by owner@example.com (ok)\n```\n\n| Severity | Kind | Where on the page | What | Pages |\n| --- | --- | --- | --- | --- |\n| low | tab-slow | /crm/clients | 655 ms alone | /crm/contacts (1440-light) |\n| low | tab-slow | /crm/today | 642 ms alone | /crm/deals (1440-light) |\n| low | tab-slow | /access | 678 ms alone | /people (1440-light) |\n\nRead by a person and right as they are, so not counted as findings: 16.\n\n- 4 times: big-box-little-in-it section.ui-th-strip.ui-hm-figs \"Owed to you\nCAD 1,698.75\nOpen\nNone late\n\", big-box-little-in-it section.ui-th-strip.ui-rt-figs \"Open pipeline, CAD\n554,354\n27 deals\nWon \", big-box-little-in-it section.ui-th-strip.ui-fls-strip \"Room used\n503 B\nof 10 GB used\nIn this fo\", big-box-little-in-it section.ui-th-strip \"Drafts, CAD\n6,751.50\n9 quotes\nWaiting\n85\". The strip of totals with its small pictures, 140 px high: the look the owner picked in round 123 (read 2026-12-27).\n- 3 times: action-wrapped div.ui-th-cell \"Paid\nCAD 2,125.00\nOpen\", action-wrapped div.ui-th-cell \"Who can open these\nBy role\nSee who\", action-wrapped div.ui-th-cell \"Paid in December\n2,125.00\". The figures of a strip stand in as many rows as a phone needs, each with its own name: no button left its line (read 2026-12-28).\n- 3 times: heading-under-body h2 \"Owed to you\", heading-under-body h2 \"Open pipeline, CAD\", heading-under-body h2 \"Files from others\". The names of a strip's figures stand in 12 px under a figure of 20 px: the look the owner picked in round 123, on every page with a strip (read 2026-12-28).\n- big-box-little-in-it section.ui-th-strip.ui-hm-figs \"Owed to you\nCAD 1,698.75\nOpen\nOpen deals\". Five figures, each with its own small chart and link; the charts carry what a count of characters does not see (Polish visuals, 27 Dec 2026).\n- big-box-little-in-it div.ui-xt-list \"5 open tasks are yours\n2 past due, 1 due\". Ask AI's first three suggestions, one under the other, each a row to press of 44 px or more (Polish visuals, 27 Dec 2026).\n- big-box-little-in-it section \"Where from\nWho\nThe portal (Alerts) · aut\". Three facts in the rows every record's side panel uses (run d11493, read 2026-12-27).\n- sparse-rows ul \"HW\nhannah.whitfield@example.com 1\n\nNot r\". Each row is a line of columns: state, bar, amount, button; the room between them keeps them in line (Polish visuals, 27 Dec 2026).\n- content-starts-low h2#users-everyone-h \"Everyone 3\". What stands above the list is the answer itself: how many people, how many need a look, three figures that open their pages, and the search (Polish visuals, 27 Dec 2026).\n- heading-under-body h2 \"AI access\". The names of a strip's switches stand in 12 px under the switch: the look the owner picked in round 123, on every page with a strip (read 2026-12-28).",
+          "findings": [
+            {
+              "kind": "visual-tab-slow",
+              "severity": "low",
+              "id": "tab-slow /crm/clients",
+              "what": "tab-slow /crm/clients: 655 ms alone",
+              "where": [
+                "/crm/contacts (1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-tab-slow",
+              "severity": "low",
+              "id": "tab-slow /crm/today",
+              "what": "tab-slow /crm/today: 642 ms alone",
+              "where": [
+                "/crm/deals (1440-light)"
+              ]
+            },
+            {
+              "kind": "visual-tab-slow",
+              "severity": "low",
+              "id": "tab-slow /access",
+              "what": "tab-slow /access: 678 ms alone",
+              "where": [
+                "/people (1440-light)"
+              ]
+            }
+          ],
+          "read": [
+            {
+              "why": "The strip of totals with its small pictures, 140 px high: the look the owner picked in round 123 (read 2026-12-27).",
+              "count": 4,
+              "what": [
+                "big-box-little-in-it section.ui-th-strip.ui-hm-figs \"Owed to you\nCAD 1,698.75\nOpen\nNone late\n\"",
+                "big-box-little-in-it section.ui-th-strip.ui-rt-figs \"Open pipeline, CAD\n554,354\n27 deals\nWon \"",
+                "big-box-little-in-it section.ui-th-strip.ui-fls-strip \"Room used\n503 B\nof 10 GB used\nIn this fo\"",
+                "big-box-little-in-it section.ui-th-strip \"Drafts, CAD\n6,751.50\n9 quotes\nWaiting\n85\""
+              ]
+            },
+            {
+              "why": "The figures of a strip stand in as many rows as a phone needs, each with its own name: no button left its line (read 2026-12-28).",
+              "count": 3,
+              "what": [
+                "action-wrapped div.ui-th-cell \"Paid\nCAD 2,125.00\nOpen\"",
+                "action-wrapped div.ui-th-cell \"Who can open these\nBy role\nSee who\"",
+                "action-wrapped div.ui-th-cell \"Paid in December\n2,125.00\""
+              ]
+            },
+            {
+              "why": "The names of a strip's figures stand in 12 px under a figure of 20 px: the look the owner picked in round 123, on every page with a strip (read 2026-12-28).",
+              "count": 3,
+              "what": [
+                "heading-under-body h2 \"Owed to you\"",
+                "heading-under-body h2 \"Open pipeline, CAD\"",
+                "heading-under-body h2 \"Files from others\""
+              ]
+            },
+            {
+              "why": "Five figures, each with its own small chart and link; the charts carry what a count of characters does not see (Polish visuals, 27 Dec 2026).",
+              "count": 1,
+              "what": [
+                "big-box-little-in-it section.ui-th-strip.ui-hm-figs \"Owed to you\nCAD 1,698.75\nOpen\nOpen deals\""
+              ]
+            },
+            {
+              "why": "Ask AI's first three suggestions, one under the other, each a row to press of 44 px or more (Polish visuals, 27 Dec 2026).",
+              "count": 1,
+              "what": [
+                "big-box-little-in-it div.ui-xt-list \"5 open tasks are yours\n2 past due, 1 due\""
+              ]
+            },
+            {
+              "why": "Three facts in the rows every record's side panel uses (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "big-box-little-in-it section \"Where from\nWho\nThe portal (Alerts) · aut\""
+              ]
+            },
+            {
+              "why": "Each row is a line of columns: state, bar, amount, button; the room between them keeps them in line (Polish visuals, 27 Dec 2026).",
+              "count": 1,
+              "what": [
+                "sparse-rows ul \"HW\nhannah.whitfield@example.com 1\n\nNot r\""
+              ]
+            },
+            {
+              "why": "What stands above the list is the answer itself: how many people, how many need a look, three figures that open their pages, and the search (Polish visuals, 27 Dec 2026).",
+              "count": 1,
+              "what": [
+                "content-starts-low h2#users-everyone-h \"Everyone 3\""
+              ]
+            },
+            {
+              "why": "The names of a strip's switches stand in 12 px under the switch: the look the owner picked in round 123, on every page with a strip (read 2026-12-28).",
+              "count": 1,
+              "what": [
+                "heading-under-body h2 \"AI access\""
+              ]
+            }
+          ]
+        },
+        {
+          "id": "browser",
+          "title": "Browser security",
+          "status": "pass",
+          "seconds": 792,
+          "plain": "All 80 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "detail": "All 80 pages send a strict page policy and headers, keep sign-in cookies away from scripts, leave no key in the browser and call no other site.",
+          "findings": []
+        },
+        {
+          "id": "queries",
+          "title": "Slow queries",
+          "status": "pass",
+          "seconds": 1,
+          "plain": "Every query uses an index, or reads a small table. 236 tables.",
+          "detail": "Every query uses an index, or reads a small table. 236 tables.",
+          "findings": [],
+          "tables": [
+            "ai_acts",
+            "ai_calls",
+            "ai_convs",
+            "ai_errors",
+            "ai_gaps",
+            "ai_knowledge",
+            "ai_knowledge_fts",
+            "ai_knowledge_use",
+            "ai_meter",
+            "ai_people",
+            "ai_prompts",
+            "analytics_daily",
+            "analytics_hours",
+            "analytics_people",
+            "announcements_posts",
+            "announcements_reads",
+            "approvals_requests",
+            "assets_items",
+            "assets_moves",
+            "assets_service",
+            "assets_serviced",
+            "automations",
+            "automations_runs",
+            "automations_versions",
+            "backup_runs",
+            "bookings_items",
+            "bookings_resources",
+            "bookings_waiting",
+            "campaigns",
+            "campaigns_recipients",
+            "checklists_answers",
+            "checklists_days",
+            "checklists_lists",
+            "clients_security_log",
+            "connect_links",
+            "consent_daily",
+            "consent_records",
+            "consent_sites",
+            "consent_wordings",
+            "crm_activities",
+            "crm_arrivals",
+            "crm_bin",
+            "crm_cases",
+            "crm_companies",
+            "crm_contacts",
+            "crm_deals",
+            "crm_emails",
+            "crm_field_values",
+            "crm_fields",
+            "crm_files",
+            "crm_follows",
+            "crm_here",
+            "crm_links",
+            "crm_owner_counts",
+            "crm_pipelines",
+            "crm_product_prices",
+            "crm_products",
+            "crm_projects",
+            "crm_search",
+            "crm_stages",
+            "crm_timeline",
+            "customers_codes",
+            "customers_links",
+            "customers_people",
+            "customers_services",
+            "customers_sessions",
+            "developer_deliveries",
+            "developer_webhooks",
+            "email_consent",
+            "email_consent_log",
+            "email_daily",
+            "email_domains",
+            "email_donotmail",
+            "email_file_links",
+            "email_files",
+            "email_groups",
+            "email_kind_senders",
+            "email_list_left",
+            "email_list_members",
+            "email_lists",
+            "email_mail_servers",
+            "email_messages",
+            "email_senders",
+            "email_signup_forms",
+            "email_signup_pending",
+            "email_softbounces",
+            "email_template_versions",
+            "email_templates",
+            "email_written",
+            "estimating_defaults",
+            "estimating_estimates",
+            "estimating_rates",
+            "expenses_claims",
+            "fieldjobs_job_units",
+            "fieldjobs_jobs",
+            "fieldjobs_lines",
+            "fieldjobs_lists",
+            "fieldjobs_photos",
+            "fieldjobs_steps",
+            "fieldjobs_units",
+            "files_access",
+            "files_asks",
+            "files_items",
+            "files_remarks",
+            "files_room",
+            "files_shares",
+            "files_stars",
+            "files_uploads",
+            "files_versions",
+            "forms_entries",
+            "forms_forms",
+            "forms_notes",
+            "github_runs",
+            "goals",
+            "goals_figures",
+            "goals_points",
+            "iam_access_requests",
+            "iam_api_keys",
+            "iam_app_tokens",
+            "iam_approvals",
+            "iam_bindings",
+            "iam_capabilities",
+            "iam_group_members",
+            "iam_groups",
+            "iam_idempotency",
+            "iam_invitations",
+            "iam_modules",
+            "iam_overrides",
+            "iam_principals",
+            "iam_review_items",
+            "iam_reviews",
+            "iam_role_caps",
+            "iam_roles",
+            "iam_scopes",
+            "iam_section_offs",
+            "iam_tenants",
+            "invoices_books",
+            "invoices_invoices",
+            "invoices_pages",
+            "invoices_payments",
+            "jobcosts_rates",
+            "jobcosts_rows",
+            "mail_aliases",
+            "mail_blocked",
+            "mail_cloudflare",
+            "mail_cloudflare_addresses",
+            "mail_forward_domains",
+            "mail_labels",
+            "mail_mailboxes",
+            "mail_messages",
+            "mail_notes",
+            "mail_rules",
+            "mail_search",
+            "mail_senders",
+            "mail_store",
+            "mail_threads",
+            "moneyahead_balances",
+            "moneyahead_files",
+            "moneyahead_lines",
+            "moneyahead_payments",
+            "oltrem_ai_migrations",
+            "oltrem_alerts",
+            "oltrem_audit_day",
+            "oltrem_audit_fold",
+            "oltrem_audit_log",
+            "oltrem_audit_reads",
+            "oltrem_audit_seals",
+            "oltrem_budgets",
+            "oltrem_find",
+            "oltrem_health",
+            "oltrem_jobs",
+            "oltrem_log_files",
+            "oltrem_log_left",
+            "oltrem_mail_migrations",
+            "oltrem_meta",
+            "oltrem_migrations",
+            "oltrem_outbox",
+            "oltrem_settings",
+            "oltrem_settings_history",
+            "plans_bills",
+            "plans_members",
+            "plans_plans",
+            "plans_visits",
+            "privacy_requests",
+            "providers_definitions",
+            "providers_instances",
+            "providers_keys",
+            "providers_work",
+            "quotes_quotes",
+            "receiving_bill_lines",
+            "receiving_bill_payments",
+            "receiving_bills",
+            "receiving_items",
+            "receiving_orders",
+            "records_fields",
+            "records_items",
+            "records_lists",
+            "records_trash",
+            "server_access",
+            "server_commands",
+            "server_copies",
+            "server_history",
+            "server_hosts",
+            "server_scripts",
+            "server_tasks",
+            "server_terms",
+            "shifts_items",
+            "shipping_shipments",
+            "staff_docs",
+            "staffdocs_cells",
+            "staffdocs_onboarding",
+            "staffdocs_steps",
+            "stock_items",
+            "stock_moves",
+            "survey_asks",
+            "tasks_comments",
+            "tasks_items",
+            "timeclock_codes",
+            "timeclock_entries",
+            "timeclock_tablets",
+            "timeoff_holidays",
+            "timeoff_requests",
+            "timeoff_weeks",
+            "users_notifications",
+            "users_notify_choices",
+            "users_profiles",
+            "users_views",
+            "wiki_asks",
+            "wiki_pages",
+            "wiki_reads",
+            "wiki_versions",
+            "workorders_areas",
+            "workorders_measures",
+            "workorders_orders",
+            "workorders_runs",
+            "workorders_steps"
+          ],
+          "read": [
+            {
+              "why": "SQLite's own look for what the address made, before an Owner lets a shut-out address go: a press now and then, on tables a company holds hundreds of rows in; an index would cost a write for every row (trial of train 91, read 2026-12-27).",
+              "count": 4,
+              "what": [
+                "modules/iam/src/shut-out.ts:78 assets_moves",
+                "modules/iam/src/shut-out.ts:78 bookings_resources",
+                "modules/iam/src/shut-out.ts:78 iam_access_requests",
+                "modules/iam/src/shut-out.ts:78 iam_approvals"
+              ]
+            },
+            {
+              "why": "The storage check compares every file kept with the bucket, by hand; an index would cost a written row for each version saved (run d11493, read 2026-12-27).",
+              "count": 3,
+              "what": [
+                "modules/files/src/drive.ts:2487 files_versions",
+                "modules/files/src/drive.ts:3354 files_versions",
+                "modules/files/src/drive.ts:930 files_versions"
+              ]
+            },
+            {
+              "why": "The job needs every goal that is not archived, and a company has a few dozen (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/goals/src/refresh.ts:50 goals",
+                "modules/goals/src/refresh.ts:94 goals"
+              ]
+            },
+            {
+              "why": "Every module is needed, one row each, and only when a new version starts for the first time (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/iam/src/capabilities.ts:152 iam_modules",
+                "modules/iam/src/capabilities.ts:291 iam_modules"
+              ]
+            },
+            {
+              "why": "Every live server is needed, a handful of rows (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/server/src/store-jobs.ts:96 server_hosts",
+                "modules/server/src/watch.ts:493 server_hosts"
+              ]
+            },
+            {
+              "why": "Every budget is needed, a few dozen rows (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-health/src/budgets.ts:410 oltrem_budgets",
+                "packages/core-health/src/budgets.ts:421 oltrem_budgets"
+              ]
+            },
+            {
+              "why": "It reads the newest entries by the primary key and stops at 300, and only when a person presses Try it out (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/automations/src/rows.ts:356 oltrem_audit_log"
+              ]
+            },
+            {
+              "why": "The condition added while it runs is the company and a span of days, which is the start of the primary key (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/consent/src/read.ts:431 consent_daily"
+              ]
+            },
+            {
+              "why": "It fills the search index from every product, once in a portal's life (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/crm/src/crm.ts:638 crm_products"
+              ]
+            },
+            {
+              "why": "The clean-up once a day, which stops at its limit; an index would cost a written row at each sign-in (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/customers/src/module.ts:386 customers_sessions"
+              ]
+            },
+            {
+              "why": "It starts at the entry the person names (the primary key), stops at a limit, and runs only when a person presses Send again (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/developer/src/webhooks.ts:780 oltrem_audit_log"
+              ]
+            },
+            {
+              "why": "Both conditions use the index fieldjobs_jobs_invoice; the second is added while it runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/fieldjobs/src/invoice.ts:156 fieldjobs_jobs"
+              ]
+            },
+            {
+              "why": "The list to choose from needs every group of the company, 200 at most (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/files/src/drive.ts:2148 iam_groups"
+              ]
+            },
+            {
+              "why": "The table holds one row a company and one total (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/files/src/drive.ts:3415 files_room"
+              ]
+            },
+            {
+              "why": "Every permission is needed, one row each, and only when a new version starts for the first time (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/capabilities.ts:159 iam_capabilities"
+              ]
+            },
+            {
+              "why": "It runs once, when a release renames a permission; an index would cost a written row at each change of a role (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/capabilities.ts:238 iam_role_caps"
+              ]
+            },
+            {
+              "why": "Only when a person moves a location to another, a few times in a portal's life; an index would cost a written row for each right given (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/scope-move.ts:219 iam_bindings"
+              ]
+            },
+            {
+              "why": "Each caller adds a condition that uses the index invoices_pages_invoice or invoices_pages_due (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/invoices/src/pay-pages.ts:89 invoices_pages"
+              ]
+            },
+            {
+              "why": "The condition added while it runs uses the index plans_bills_waiting (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/plans/src/parts.ts:44 plans_bills"
+              ]
+            },
+            {
+              "why": "Read only when a person deletes an empty list by hand, and the trash is emptied by itself (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/records/src/records.ts:596 records_trash"
+              ]
+            },
+            {
+              "why": "Both sides use the index timeclock_entries_invoice; the second is added while it runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/timeclock/src/bill.ts:138 timeclock_entries"
+              ]
+            },
+            {
+              "why": "Every check is needed, a few dozen rows (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-health/src/health.ts:329 oltrem_health"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cpu",
+          "title": "Server time per page",
+          "status": "pass",
+          "seconds": 67,
+          "plain": "2 page(s) over 10 ms here, measured one by one and explained; every other page is under it, none slower since last night. Costliest: /providers 15.5 ms, /audit 11.5 ms, /calendar 10.0 ms.",
+          "detail": "Fastest of 7 rounds on this server (ARM, local database stand-in). Cloudflare's free plan stops a request after 10 ms of CPU: a page over it here is the one to measure on Cloudflare first.\n\n| Page | ms | last run | Free-plan limit |\n| --- | ---: | ---: | --- |\n| /providers | 15.5 | 11.5 | ⚠️ over 10 ms |\n| /audit | 11.5 | 11.6 | ⚠️ over 10 ms |\n| /calendar | 10.0 | 8.8 | near |\n| /health | 9.7 | 9.4 | near |\n| /look | 9.6 | 10.0 | near |\n| / | 8.3 | 7.8 | near |\n| /github | 7.9 | 7.0 | near |\n| /backup | 7.8 | 8.2 | near |\n| /customers | 6.8 | 4.9 | ✅ |\n| /notifications | 6.5 | 6.6 | ✅ |\n| /records | 6.3 | 6.3 | ✅ |\n| /tasks | 6.2 | 5.9 | ✅ |\n| /approvals | 6.2 | 5.8 | ✅ |\n| /ai | 6.1 | 6.2 | ✅ |\n| /files | 6.1 | 5.3 | ✅ |\n| /shipping | 6.1 | 5.8 | ✅ |\n| /access | 6.0 | 6.3 | ✅ |\n| /expenses | 5.8 | 6.3 | ✅ |\n| /timeclock | 5.8 | 4.5 | ✅ |\n| /email | 5.8 | 5.8 | ✅ |\n| /bookings | 5.7 | 5.5 | ✅ |\n| /assets | 5.7 | 5.3 | ✅ |\n| /alerts | 5.7 | 6.9 | ✅ |\n| /quotes | 5.6 | 5.3 | ✅ |\n| /shifts | 5.6 | 4.0 | ✅ |\n| /jobs | 5.6 | 5.3 | ✅ |\n| /data | 5.5 | 5.9 | ✅ |\n| /automations | 5.5 | 5.7 | ✅ |\n| /analytics | 5.5 | 5.9 | ✅ |\n| /privacy | 5.3 | 5.7 | ✅ |\n| /campaigns | 5.2 | 5.6 | ✅ |\n| /people | 4.8 | 6.2 | ✅ |\n| /announcements | 4.6 | 5.7 | ✅ |\n| /invoices | 4.6 | 5.9 | ✅ |\n| /receiving | 4.1 | 5.9 | ✅ |\n| /timeoff | 3.9 | 6.0 | ✅ |\n| /developer | 1.6 | 5.6 | ✅ |\n| /settings | 0.8 | 1.1 | ✅ |\n\nRead by a person and right as they are, so not counted as findings: 2.\n\n- /providers. It draws the whole list of 143 services, 270 KB; the time is spread over the rows and nothing in it stands out. Cloudflare stopped none of about 12,600 requests recorded in three days (Cut Cloudflare usage, 28 Dec 2026).\n- /audit. Close to the pages beside it, and nothing in it stands out. Cloudflare stopped none of about 12,600 requests recorded in three days (Cut Cloudflare usage, 28 Dec 2026).",
+          "findings": [],
+          "cpu": [
+            {
+              "path": "/providers",
+              "ms": 15.5,
+              "median": 19.8,
+              "slower": true
+            },
+            {
+              "path": "/audit",
+              "ms": 11.5,
+              "median": 12.5
+            },
+            {
+              "path": "/calendar",
+              "ms": 10,
+              "median": 11.5
+            },
+            {
+              "path": "/health",
+              "ms": 9.7,
+              "median": 11.1
+            },
+            {
+              "path": "/look",
+              "ms": 9.6,
+              "median": 11
+            },
+            {
+              "path": "/",
+              "ms": 8.3,
+              "median": 9.2
+            },
+            {
+              "path": "/github",
+              "ms": 7.9,
+              "median": 8.9
+            },
+            {
+              "path": "/backup",
+              "ms": 7.8,
+              "median": 9
+            },
+            {
+              "path": "/customers",
+              "ms": 6.8,
+              "median": 7.8,
+              "slower": true
+            },
+            {
+              "path": "/notifications",
+              "ms": 6.5,
+              "median": 7.6
+            },
+            {
+              "path": "/records",
+              "ms": 6.3,
+              "median": 6.8
+            },
+            {
+              "path": "/tasks",
+              "ms": 6.2,
+              "median": 7
+            },
+            {
+              "path": "/approvals",
+              "ms": 6.2,
+              "median": 6.5
+            },
+            {
+              "path": "/ai",
+              "ms": 6.1,
+              "median": 6.6
+            },
+            {
+              "path": "/files",
+              "ms": 6.1,
+              "median": 6.5
+            },
+            {
+              "path": "/shipping",
+              "ms": 6.1,
+              "median": 6.5
+            },
+            {
+              "path": "/access",
+              "ms": 6,
+              "median": 6.7
+            },
+            {
+              "path": "/expenses",
+              "ms": 5.8,
+              "median": 6.5
+            },
+            {
+              "path": "/timeclock",
+              "ms": 5.8,
+              "median": 6.2
+            },
+            {
+              "path": "/email",
+              "ms": 5.8,
+              "median": 6.3
+            },
+            {
+              "path": "/bookings",
+              "ms": 5.7,
+              "median": 7
+            },
+            {
+              "path": "/assets",
+              "ms": 5.7,
+              "median": 5.9
+            },
+            {
+              "path": "/alerts",
+              "ms": 5.7,
+              "median": 6.8
+            },
+            {
+              "path": "/quotes",
+              "ms": 5.6,
+              "median": 6.9
+            },
+            {
+              "path": "/shifts",
+              "ms": 5.6,
+              "median": 6.4,
+              "slower": true
+            },
+            {
+              "path": "/jobs",
+              "ms": 5.6,
+              "median": 6.1
+            },
+            {
+              "path": "/data",
+              "ms": 5.5,
+              "median": 6.4
+            },
+            {
+              "path": "/automations",
+              "ms": 5.5,
+              "median": 5.8
+            },
+            {
+              "path": "/analytics",
+              "ms": 5.5,
+              "median": 6.3
+            },
+            {
+              "path": "/privacy",
+              "ms": 5.3,
+              "median": 6.3
+            },
+            {
+              "path": "/campaigns",
+              "ms": 5.2,
+              "median": 6.7
+            },
+            {
+              "path": "/people",
+              "ms": 4.8,
+              "median": 7.2
+            },
+            {
+              "path": "/announcements",
+              "ms": 4.6,
+              "median": 6.2
+            },
+            {
+              "path": "/invoices",
+              "ms": 4.6,
+              "median": 6.7
+            },
+            {
+              "path": "/receiving",
+              "ms": 4.1,
+              "median": 6.8
+            },
+            {
+              "path": "/timeoff",
+              "ms": 3.9,
+              "median": 6.4
+            },
+            {
+              "path": "/developer",
+              "ms": 1.6,
+              "median": 5.9
+            },
+            {
+              "path": "/settings",
+              "ms": 0.8,
+              "median": 1.3
+            }
+          ],
+          "read": [
+            {
+              "why": "It draws the whole list of 143 services, 270 KB; the time is spread over the rows and nothing in it stands out. Cloudflare stopped none of about 12,600 requests recorded in three days (Cut Cloudflare usage, 28 Dec 2026).",
+              "count": 1,
+              "what": [
+                "/providers"
+              ]
+            },
+            {
+              "why": "Close to the pages beside it, and nothing in it stands out. Cloudflare stopped none of about 12,600 requests recorded in three days (Cut Cloudflare usage, 28 Dec 2026).",
+              "count": 1,
+              "what": [
+                "/audit"
+              ]
+            }
+          ],
+          "cpuSummary": {
+            "pages": 38,
+            "over10ms": 2,
+            "slower": 0,
+            "maxMs": 15.5
+          }
+        },
+        {
+          "id": "scale",
+          "title": "Big data and memory",
+          "status": "pass",
+          "seconds": 1071,
+          "plain": "With 1,461,983 more rows every page stays under 10 ms, and the Worker's memory stays at 72.5 MB of 128 over 7,809 page loads.",
+          "detail": "With 1,461,983 more rows every page stays under 10 ms, and the Worker's memory stays at 72.5 MB of 128 over 7,809 page loads.",
+          "findings": [],
+          "read": [
+            {
+              "why": "Free words over the whole audit log, asked only by a person who searches it; an index of its words would cost a written row or more for every entry of the portal (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "api /api/audit/entries (typing)"
+              ]
+            },
+            {
+              "why": "The same free words, over one's own entries (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "api /api/audit/mine (typing)"
+              ]
+            },
+            {
+              "why": "65 MB before the first page: most of it is the Worker's own code and texts, and it is back at 67 MB after 1,108 pages. From 96 MB on it is a finding again, as is any growth (trial of train 91, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "memory-near-limit"
+              ]
+            },
+            {
+              "why": "It reads at most 2,908 rows; the time is the search joining the many different made-up words that begin with \"seed-1\". Ordinary words take 1 to 27 ms (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "stress api /api/crm/products"
+              ]
+            }
+          ],
+          "cpu": [
+            {
+              "path": "/",
+              "ms": 8,
+              "median": 8.1
+            }
+          ],
+          "reads": {
+            "/": 9733,
+            "/quotes/new": 1326,
+            "/records/new": 1013,
+            "/invoices/new": 4877,
+            "/announcements/write": 1283,
+            "/customers (search)": 1623,
+            "/stock": 4036,
+            "/stock (search)": 5570,
+            "/forms/new": 3061,
+            "/people/invite": 1808,
+            "/access": 1419,
+            "/automations/new": 1322,
+            "/calendar/month": 8101,
+            "/calendar": 1006,
+            "/calendar/day": 1006,
+            "/calendar/mine": 1006,
+            "/crm/clients": 9170,
+            "/forms": 3065,
+            "/crm/contacts": 1240,
+            "/crm/contacts (search)": 1744,
+            "/crm/companies": 1193,
+            "/crm/companies (search)": 1746,
+            "/crm/deals": 2300,
+            "/crm/deals (search)": 2192,
+            "/crm/today": 5949,
+            "/quotes": 4031,
+            "/quotes (search)": 4031,
+            "/invoices": 7042,
+            "/invoices (search)": 4288,
+            "/records": 1043,
+            "/announcements": 2694,
+            "/announcements (search)": 2694,
+            "/announcements/past": 5576,
+            "/announcements/past (search)": 5576,
+            "/analytics/services": 5595,
+            "/access/decisions": 2242,
+            "/access/vendor": 3831,
+            "/providers?view=browse": 3410,
+            "/automations": 1337,
+            "/audit": 8496,
+            "/forms/:id?view=new": 2907,
+            "/forms/:id?view=new (search)": 2907,
+            "/announcements/:id": 1286,
+            "/campaigns/seed-c3": 1225,
+            "/invoices?view=overdue": 3247,
+            "/invoices?view=overdue (search)": 3247,
+            "/access/reviews/:id": 2299,
+            "/quotes?view=accepted": 3597,
+            "/quotes?view=accepted (search)": 3597,
+            "/crm/companies?view=clients": 1955,
+            "/audit (search)": 3855,
+            "/crm/reports": 9725,
+            "api /api/customers/people": 1617,
+            "api /api/customers/people (typing)": 1611,
+            "api /api/customers/people (word)": 1617,
+            "api /api/wiki/live": 3372,
+            "api /api/stock/items": 5564,
+            "api /api/stock/items (typing)": 2031,
+            "api /api/stock/items (word)": 7663,
+            "api /api/quotes/quotes": 2032,
+            "api /api/quotes/quotes (typing)": 2038,
+            "api /api/quotes/quotes (word)": 2032,
+            "api /api/invoices/invoices": 2163,
+            "api /api/invoices/invoices (typing)": 2157,
+            "api /api/invoices/invoices (word)": 2163,
+            "api /api/receiving/prices": 3010,
+            "api /api/receiving/prices (typing)": 3010,
+            "api /api/crm/board": 2218,
+            "api /api/crm/board (typing)": 2219,
+            "api /api/crm/companies": 1608,
+            "api /api/crm/companies/export": 1010,
+            "api /api/crm/companies/board": 7643,
+            "api /api/crm/companies/board (typing)": 7430,
+            "api /api/crm/contacts": 1608,
+            "api /api/crm/contacts/export": 1008,
+            "api /api/crm/contacts/board": 7643,
+            "api /api/crm/contacts/board (typing)": 7430,
+            "api /api/crm/find": 3064,
+            "api /api/crm/deals": 1657,
+            "api /api/crm/deals/export": 1409,
+            "api /api/crm/deals/export (typing)": 1408,
+            "api /api/crm/activities": 1608,
+            "api /api/crm/activities/export": 1006,
+            "api /api/crm/cases/board": 1550,
+            "api /api/audit/entries (typing)": 20949,
+            "api /api/audit/mine (typing)": 15682,
+            "api /api/crm/due": 1702,
+            "api /api/receiving/items?view=all": 2463,
+            "api /api/crm/companies?view=clients": 1013,
+            "api /api/crm/deal-figures": 1008,
+            "api /api/crm/feed/deals": 2029,
+            "api /api/crm/feed/activities": 1002
+          },
+          "scaleSummary": {
+            "rowsAdded": 1461983,
+            "sizeBeforeMb": 13,
+            "sizeAfterMb": 1058,
+            "tablesGrown": [
+              {
+                "table": "oltrem_audit_log",
+                "before": 5321,
+                "after": 101099
+              },
+              {
+                "table": "records_items",
+                "before": 2,
+                "after": 20000
+              },
+              {
+                "table": "forms_entries",
+                "before": 203,
+                "after": 20097
+              },
+              {
+                "table": "files_items",
+                "before": 13,
+                "after": 16961
+              },
+              {
+                "table": "automations_runs",
+                "before": 1,
+                "after": 20000
+              },
+              {
+                "table": "analytics_people",
+                "before": 3,
+                "after": 20001
+              },
+              {
+                "table": "tasks_items",
+                "before": 30,
+                "after": 20010
+              },
+              {
+                "table": "announcements_posts",
+                "before": 4,
+                "after": 20000
+              },
+              {
+                "table": "bookings_items",
+                "before": 7,
+                "after": 20006
+              },
+              {
+                "table": "assets_items",
+                "before": 5,
+                "after": 20000
+              },
+              {
+                "table": "customers_people",
+                "before": 27,
+                "after": 20007
+              },
+              {
+                "table": "shifts_items",
+                "before": 5,
+                "after": 20000
+              }
+            ],
+            "purge": {
+              "records": 1600,
+              "runs": 4,
+              "ok": true
+            },
+            "stress": {
+              "rowsAdded": 4000004,
+              "sizeBeforeMb": 1059,
+              "sizeAfterMb": 5536,
+              "pages": 102
+            }
+          },
+          "memory": {
+            "startMb": 67.2,
+            "endMb": 66.9,
+            "peakMb": 72.5,
+            "perThousandMb": -0.27,
+            "restedMb": 66.8,
+            "findings": [
+              {
+                "kind": "memory-near-limit",
+                "severity": "medium",
+                "what": "The Worker's memory reached 72.5 MB, 57% of Cloudflare's 128 MB an isolate."
+              }
+            ],
+            "requests": 7809
+          }
+        },
+        {
+          "id": "fit",
+          "title": "D1 and Cloudflare fit",
+          "status": "pass",
+          "seconds": 233,
+          "plain": "Everything D1 and Cloudflare publish as a limit or a suggestion holds.",
+          "detail": "Everything D1 and Cloudflare publish as a limit or a suggestion holds.",
+          "findings": [],
+          "read": [
+            {
+              "why": "A link to iam_scopes with no index starting with it, kept on purpose: deleting a location is a rare Owner step, allowed only for an unused one, so an index on every child table would cost a write on each insert for a one-off read.",
+              "count": 13,
+              "what": [
+                "approvals_requests.scope_id",
+                "expenses_claims.scope_id",
+                "iam_access_requests.scope_id",
+                "iam_approvals.scope_id",
+                "iam_invitations.scope_id",
+                "iam_reviews.scope_id"
+              ]
+            },
+            {
+              "why": "People are not deleted (run d11493, read 2026-12-27).",
+              "count": 4,
+              "what": [
+                "assets_moves.person fk",
+                "bookings_resources.host_id fk",
+                "iam_access_requests.principal_id fk",
+                "iam_approvals.requester_id fk"
+              ]
+            },
+            {
+              "why": "The names of countries or languages in the portal's one language, made once: the same for everybody. (run d11493, read 2026-12-27).",
+              "count": 4,
+              "what": [
+                "packages/core-module/src/business.ts:169 isolate-state",
+                "modules/analytics/src/google.tsx:466 isolate-state",
+                "modules/analytics/src/world-map.tsx:11 isolate-state",
+                "modules/iam/src/care.ts:175 isolate-state"
+              ]
+            },
+            {
+              "why": "The owner decided on 3 December that quotes and invoices stay two parts, so that a change to one never changes the other (run d11493, read 2026-12-27).",
+              "count": 3,
+              "what": [
+                "modules/invoices/src/pages.tsx:109 duplicate",
+                "modules/invoices/src/invoices.ts:797 duplicate",
+                "modules/invoices/src/invoices.ts:471 duplicate"
+              ]
+            },
+            {
+              "why": "One span of minutes, by the primary key (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-audit/src/fold.ts:321 d1-big-write",
+                "packages/core-audit/src/fold.ts:322 d1-big-write"
+              ]
+            },
+            {
+              "why": "One day, by the primary key; the other: the entries of one day just archived, between two numbers of the primary key (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-audit/src/log-archive.ts:99 d1-big-write",
+                "packages/core-audit/src/log-archive.ts:126 d1-big-write"
+              ]
+            },
+            {
+              "why": "One file, by the primary key; the other: one month, by its index (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-audit/src/log-months.ts:83 d1-big-write",
+                "packages/core-audit/src/log-months.ts:113 d1-big-write"
+              ]
+            },
+            {
+              "why": "Once, right after a restore; everything still waiting must be stopped (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "templates/client/src/restore-rules.ts:162 d1-big-write",
+                "templates/client/src/restore-rules.ts:172 d1-big-write"
+              ]
+            },
+            {
+              "why": "Roles are not deleted (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "iam_access_requests.role_id fk",
+                "iam_invitations.role_id fk"
+              ]
+            },
+            {
+              "why": "A setting of the whole portal, and an isolate serves one portal: the same for everybody in it. (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "packages/core-module/src/region.ts:22 isolate-state",
+                "packages/core-ui/src/public-page.ts:26 isolate-state"
+              ]
+            },
+            {
+              "why": "Two parts that declare alike routes through one shared helper: each names its own rights and fields, and only the shape is the same (run d11493, read 2026-12-27).",
+              "count": 2,
+              "what": [
+                "modules/approvals/src/module.ts:364 duplicate",
+                "modules/approvals/src/module.ts:326 duplicate"
+              ]
+            },
+            {
+              "why": "Once, right after a restore; every email still waiting must be stopped (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/cli/src/restore-mail.ts:21 d1-big-write"
+              ]
+            },
+            {
+              "why": "It names one day, the start of the primary key (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/analytics/src/analytics.ts:363 d1-big-write"
+              ]
+            },
+            {
+              "why": "By the index automations_runs_at, once a day, so only a day's old runs (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/automations/src/rows.ts:49 d1-big-write"
+              ]
+            },
+            {
+              "why": "By the index backup_runs_finished, a few rows (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/backup/src/failed.ts:12 d1-big-write"
+              ]
+            },
+            {
+              "why": "One person's bookings, by the index bookings_items_person (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/bookings/src/days.ts:281 d1-big-write"
+              ]
+            },
+            {
+              "why": "A portal has a few keys, and it runs once a day (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/keys.ts:1608 d1-big-write"
+              ]
+            },
+            {
+              "why": "The beginning of four queries, each with its week or its person after it; it never runs alone (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/shifts/src/rows.ts:49 d1-unbounded"
+              ]
+            },
+            {
+              "why": "Each of the four callers adds WHERE id = ?1, so it is one shift (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/shifts/src/swaps.ts:74 d1-big-write"
+              ]
+            },
+            {
+              "why": "One order's rows, by the indexes on its order and step (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/workorders/src/orders.ts:267 d1-big-write"
+              ]
+            },
+            {
+              "why": "People are switched off, not deleted, so an index would only cost a written row at each change (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "announcements_reads.principal_id fk"
+              ]
+            },
+            {
+              "why": "What was given is ended, not deleted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "iam_review_items.binding_id fk"
+              ]
+            },
+            {
+              "why": "Permissions are not deleted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "iam_role_caps.capability_id fk"
+              ]
+            },
+            {
+              "why": "What is needed is not deleted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "staffdocs_cells.need_id fk"
+              ]
+            },
+            {
+              "why": "Steps are not deleted (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "staffdocs_onboarding.step_id fk"
+              ]
+            },
+            {
+              "why": "A trace keeps each request's address, and the private links sent to customers (a quote, a booking, a shared file) open by theirs; the reason stands beside the setting (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "observability.traces"
+              ]
+            },
+            {
+              "why": "The runtime's own library, loaded once. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-crypto/src/age.ts:15 isolate-state"
+              ]
+            },
+            {
+              "why": "People's second sign-in step is kept by Cloudflare Access, which has no binding: only its API answers (trial of train 92, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/access-users.ts:6 cf-rest-api"
+              ]
+            },
+            {
+              "why": "GitHub's public keys, kept a day. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-http/src/secret-scanning.ts:27 isolate-state"
+              ]
+            },
+            {
+              "why": "Names of servers the portal may call, shared by everybody and capped at 500; nothing of a person (trial of train 91, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/allowed-hosts.ts:61 isolate-state"
+              ]
+            },
+            {
+              "why": "The list of servers the portal may call names Cloudflare's: its set-up pages need that API, and no binding does what they do (trial of train 91, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-module/src/allowed-hosts.ts:15 cf-rest-api"
+              ]
+            },
+            {
+              "why": "A running number that keeps two drawings on a page apart; it says nothing of anybody. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/ai-mark.tsx:8 isolate-state"
+              ]
+            },
+            {
+              "why": "How the portal writes numbers and days, from its own language and time zone: the same for everybody in it. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/core-ui/src/words.ts:39 isolate-state"
+              ]
+            },
+            {
+              "why": "The list of the kit's error codes, built once from the code. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "packages/screens/src/error-catalog.ts:10 isolate-state"
+              ]
+            },
+            {
+              "why": "The list of AI models and their prices, ten minutes: the same for everybody. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/ai/src/models.ts:153 isolate-state"
+              ]
+            },
+            {
+              "why": "Whether the portal's language writes a 12-hour clock: the same for everybody in it. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/bookings/src/when.ts:20 isolate-state"
+              ]
+            },
+            {
+              "why": "The hour the count of answers belongs to; the counts are of addresses, in memory only and dropped each hour. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/consent/src/receive.ts:150 isolate-state"
+              ]
+            },
+            {
+              "why": "What each role may do at one version of the rules; who holds which role is not in it, and a new version reads it again. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/held.ts:42 isolate-state"
+              ]
+            },
+            {
+              "why": "The time the open counts of the API keys began, so they are written together. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/key-counts.ts:13 isolate-state"
+              ]
+            },
+            {
+              "why": "The permissions of each role, kept by company and by the number that moves with every change of rights, and read again when it moved (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/iam/src/role-caps.ts:6 isolate-state"
+              ]
+            },
+            {
+              "why": "It is accepted to say 'gone' and closed in the next line, so nothing stays open; the live view itself does hibernate (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "modules/server/src/viewer.ts:80 do-websocket"
+              ]
+            },
+            {
+              "why": "Which analytics services the portal has connected, 20 seconds: the same for everybody in it. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "templates/client/src/analytics-services.ts:5 isolate-state"
+              ]
+            },
+            {
+              "why": "The portal's own settings (its name, look, menu and parts); a person's own choices are read with the person. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "templates/client/src/index.ts:331 isolate-state"
+              ]
+            },
+            {
+              "why": "The portal's logo for emails, ten minutes. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "templates/client/src/mail-look.ts:28 isolate-state"
+              ]
+            },
+            {
+              "why": "Which of the portal's databases holds its mail: one answer for the whole portal. (run d11493, read 2026-12-27).",
+              "count": 1,
+              "what": [
+                "templates/client/src/mail-store.ts:23 isolate-state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "audit",
+          "title": "Code audit",
+          "status": "pass",
+          "seconds": 300,
+          "plain": "Health 91 of 100. 0 new things since the last audit, 2 gone.",
+          "detail": "Health 91 of 100. 0 new things since the last audit, 2 gone.",
+          "findings": []
+        },
+        {
+          "id": "tests",
+          "title": "Test rounds",
+          "status": "pass",
+          "seconds": 3418,
+          "plain": "All 12525 tests passed in one round. 1 of them fails on a slow computer.",
+          "detail": "12525 tests, 1 round with no internet (only the computer's own addresses), in the usual order (3418 s).\n\n| Round | How | Passed | Failed | Errors outside tests | Time |\n| --- | --- | ---: | ---: | ---: | ---: |\n| 1 | usual order, beside the slowed browser | 12529 | 0 | 0 | 3085 s |\n| 12 | browser tests, 6 times slower, beside the usual order | 2108 | 8 | 0 | 2656 s |\n| 13 | the slowed tests that failed, alone (the machine's load 2.7 on 4 processors) | 43 | 1 | 0 | 330 s |\n\n**Fail on a slow computer** (they wait a fixed time, not for the thing itself)\n\n- packages/screens/test/find.test.ts › before a word: the own pages of the menu, and a client opened last as a search finds them: fails with the browser 6 times slower: page.waitForFunction: Timeout 30000ms exceeded.\n**Test times** (median over the rounds): the suite took 2871 s a round, 2875 s in the last run.\n\n| Slowest files | ms | Change |\n| --- | ---: | ---: |\n| `templates/client/test/junk-query.test.ts` | 105,153 | -13,721 ms |\n| `packages/cli/test/docs.test.ts` | 102,114 | +13,845 ms |\n| `packages/cli/test/client-modules.test.ts` | 99,187 | +2,935 ms |\n| `packages/screens/test/ai-panel-fit.test.ts` | 92,060 | -3,319 ms |\n| `templates/client/test/screens.test.ts` | 82,694 | +90 ms |\n| `packages/screens/test/ai-way.test.ts` | 71,530 | -292 ms |\n| `packages/screens/test/nav.test.ts` | 65,946 | -13,063 ms |\n| `packages/screens/test/ai-flow.test.ts` | 62,308 | +608 ms |\n| `packages/cli/test/upgrade.test.ts` | 60,887 | -12,648 ms |\n| `packages/cli/test/new-module.test.ts` | 59,565 | -9,436 ms |\n\n| Slowest tests | ms | Change |\n| --- | ---: | ---: |\n| templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query | 105,153 | -13,721 ms |\n| packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes | 48,550 | +3,383 ms |\n| templates/client/test/proto-words-two.test.ts › no route faults or is marked by __proto__, constructor, prototype (2 of 3) | 41,950 | -3,468 ms |\n| templates/client/test/proto-words-one.test.ts › no route faults or is marked by __proto__, constructor, prototype (1 of 3) | 30,982 | -5,831 ms |\n| packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails | 30,580 | -4,863 ms |\n| packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes | 30,263 | -7,779 ms |\n| packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped | 29,473 | new |\n| templates/client/test/proto-words-three.test.ts › no route faults or is marked by __proto__, constructor, prototype (3 of 3) | 28,673 | new |\n| packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled | 23,144 | -2,570 ms |\n| packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused | 20,822 | new |",
+          "findings": [
+            {
+              "kind": "slow-test",
+              "id": "packages/screens/test/find.test.ts › before a word: the own pages of the menu, and a client opened last as a search finds them",
+              "severity": "low",
+              "what": "packages/screens/test/find.test.ts › before a word: the own pages of the menu, and a client opened last as a search finds them: fails with the browser 6 times slower: page.waitForFunction: Timeout 30000ms exceeded."
+            }
+          ],
+          "roundsSummary": {
+            "tests": 12525,
+            "rounds": 1,
+            "broken": 0,
+            "flaky": 0,
+            "strays": 0,
+            "clock": 0,
+            "netLookups": 0,
+            "roundRows": [
+              {
+                "n": 1,
+                "kind": "usual order, beside the slowed browser",
+                "passed": 12529,
+                "failed": 0,
+                "errors": 0,
+                "seconds": 3085,
+                "timedOut": false
+              },
+              {
+                "n": 12,
+                "kind": "browser tests, 6 times slower, beside the usual order",
+                "passed": 2108,
+                "failed": 8,
+                "errors": 0,
+                "seconds": 2656,
+                "timedOut": false
+              },
+              {
+                "n": 13,
+                "kind": "the slowed tests that failed, alone (the machine's load 2.7 on 4 processors)",
+                "passed": 43,
+                "failed": 1,
+                "errors": 0,
+                "seconds": 330,
+                "timedOut": false
+              }
+            ]
+          },
+          "ledger": {
+            "rounds": 2,
+            "suiteSeconds": 2871,
+            "wasSuiteSeconds": 2875,
+            "files": [
+              {
+                "file": "templates/client/test/junk-query.test.ts",
+                "ms": 105153,
+                "was": 118874
+              },
+              {
+                "file": "packages/cli/test/docs.test.ts",
+                "ms": 102114,
+                "was": 88269
+              },
+              {
+                "file": "packages/cli/test/client-modules.test.ts",
+                "ms": 99187,
+                "was": 96252
+              },
+              {
+                "file": "packages/screens/test/ai-panel-fit.test.ts",
+                "ms": 92060,
+                "was": 95379
+              },
+              {
+                "file": "templates/client/test/screens.test.ts",
+                "ms": 82694,
+                "was": 82604
+              },
+              {
+                "file": "packages/screens/test/ai-way.test.ts",
+                "ms": 71530,
+                "was": 71822
+              },
+              {
+                "file": "packages/screens/test/nav.test.ts",
+                "ms": 65946,
+                "was": 79009
+              },
+              {
+                "file": "packages/screens/test/ai-flow.test.ts",
+                "ms": 62308,
+                "was": 61700
+              },
+              {
+                "file": "packages/cli/test/upgrade.test.ts",
+                "ms": 60887,
+                "was": 73535
+              },
+              {
+                "file": "packages/cli/test/new-module.test.ts",
+                "ms": 59565,
+                "was": 69001
+              }
+            ],
+            "tests": [
+              {
+                "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+                "ms": 105153,
+                "was": 118874
+              },
+              {
+                "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+                "ms": 48550,
+                "was": 45167
+              },
+              {
+                "test": "templates/client/test/proto-words-two.test.ts › no route faults or is marked by __proto__, constructor, prototype (2 of 3)",
+                "ms": 41950,
+                "was": 45418
+              },
+              {
+                "test": "templates/client/test/proto-words-one.test.ts › no route faults or is marked by __proto__, constructor, prototype (1 of 3)",
+                "ms": 30982,
+                "was": 36813
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+                "ms": 30580,
+                "was": 35443
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+                "ms": 30263,
+                "was": 38042
+              },
+              {
+                "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+                "ms": 29473
+              },
+              {
+                "test": "templates/client/test/proto-words-three.test.ts › no route faults or is marked by __proto__, constructor, prototype (3 of 3)",
+                "ms": 28673
+              },
+              {
+                "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+                "ms": 23144,
+                "was": 25714
+              },
+              {
+                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a kit module's name, a bad name, a folder with no manifest, an id that is not the folder's and a hand-edited module list are refused",
+                "ms": 20822
+              }
+            ]
+          }
+        },
+        {
+          "id": "standard",
+          "title": "Security standard",
+          "status": "warn",
+          "seconds": 1,
+          "plain": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "detail": "Look at: 1 low. The detail stays on the server's Code tests page (security findings are never published).",
+          "findings": [
+            {
+              "kind": "standard-gap",
+              "severity": "low",
+              "private": true
+            }
+          ],
+          "standardSummary": {
+            "edition": "OWASP ASVS 5.0.0",
+            "levels": [
+              {
+                "level": 1,
+                "of": 61,
+                "met": 59,
+                "tested": 52
+              },
+              {
+                "level": 2,
+                "of": 150,
+                "met": 138,
+                "tested": 119
+              },
+              {
+                "level": 3,
+                "of": 92,
+                "met": 0,
+                "tested": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "choice": {
+    "once": true,
+    "repos": [
+      "oltrem-admin"
+    ],
+    "kinds": null
+  },
+  "access": {
+    "keys": [
+      "HARSHIL",
+      "MADAGASCAR"
+    ],
+    "repos": {
+      "Harshil8136/oltrem-mail": "HARSHIL",
+      "Harshil8136/oltrem-admin": "HARSHIL",
+      "Harshil8136/oltrem-docs": "HARSHIL"
+    }
+  },
+  "tools": [
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "from": "image",
+      "note": ""
+    },
+    {
+      "tool": "osv-scanner",
+      "version": "2.8.0",
+      "from": "image",
+      "note": "the canary's version is not newer than the image's"
+    },
+    {
+      "tool": "semgrep",
+      "version": "1.190.0",
+      "from": "image",
+      "note": "the canary's version is not newer than the image's"
+    },
+    {
+      "tool": "zizmor",
+      "version": "1.33.1",
+      "from": "image",
+      "note": ""
+    }
+  ],
+  "standards": {
+    "editions": {
+      "top10": "OWASP Top 10 2025",
+      "api": "OWASP API Security Top 10 2023",
+      "cwe": "CWE Top 25 2025",
+      "asvs": "OWASP ASVS 5.0.0"
+    },
+    "counts": {
+      "top10": {
+        "covered": 10,
+        "of": 10,
+        "na": 0
+      },
+      "api": {
+        "covered": 9,
+        "of": 10,
+        "na": 0
+      },
+      "cwe": {
+        "covered": 18,
+        "of": 18,
+        "na": 7
+      },
+      "asvs": {
+        "sections": 80,
+        "sectionsCovered": 42,
+        "requirements": 345,
+        "inCoveredSections": 209,
+        "of": 328,
+        "na": 17
+      }
+    },
+    "notes": [],
+    "markdown": ""
+  }
+}
