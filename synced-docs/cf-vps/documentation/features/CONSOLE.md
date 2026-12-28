@@ -104,8 +104,9 @@ it. `?job=<name>` opens a job; `?run=<job>/<run>` opens a run.
 
 **Sales** (private: `features/SALES-BOT.md`). Who answered, then today's companies one at a time: why, the
 message, its form, number or map, and Next company. Beside them the week's numbers against the mark where
-research holds, the owner's own dates by day or town, and the follow-ups that fall due. A dry run, a blocked
-job or a report that cannot be read is said plainly.
+research holds, the owner's own dates by day or town, and the follow-ups that fall due. Two closed lists name
+the new shops the run added (or would add) and the ones it passed over, with the reason, so its choices can
+be checked. A dry run, a blocked job or a report that cannot be read is said plainly.
 
 **Restore tests** ([RESTORE-TESTS](RESTORE-TESTS.md)). Which copy is proven, or the running test step by step;
 what was checked; each tested copy with its score and a dot a step, opening its report; and the test lab.
