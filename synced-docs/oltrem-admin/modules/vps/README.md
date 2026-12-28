@@ -20,8 +20,7 @@ Under `/api/vps`, bit plane 56, one capability, `vps.use`, with the Vendor's flo
 
 `/server-console` is the console, edge to edge under the portal's bar and in the portal's own colours
 and font. It writes the page it is on into the address (`?at=jobs`), so a reload opens that page
-again. Before a change that matters it asks for a sign-in of the last 10 minutes and offers Sign in
-again itself.
+again. Whoever holds a permission there may use it: nobody is asked to sign in again.
 
 ## The door (`src/console.ts`)
 

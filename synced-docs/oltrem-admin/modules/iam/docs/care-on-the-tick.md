@@ -60,7 +60,7 @@ backup code at `/back-in`, or Reset on Users, Sign-in methods.
 **Allowed places** (`src/places.ts`, off at first): with `iam.places_mode` on, each request of a
 person must come from a country or address in `iam.places`, else `KIT-E-2020` and a refused
 `iam.sign-in` row, but never the Vendor. API keys and AI apps keep their own limits; public forms,
-hooks and customer links have none. Saving asks a person signed in within 30 minutes and
+hooks and customer links have none. Saving asks a person and
 refuses a list that shuts them out (`guard`). Watching, the check `iam.places` names the sign-ins of
 30 days it would refuse. A restore keeps today's list. `door` is on, and the fleet also puts a
 policy first on the door that blocks everywhere else, the Vendor excepted (`@oltrem/cli`

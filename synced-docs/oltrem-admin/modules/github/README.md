@@ -61,7 +61,7 @@ version and the commit. A newer kit says how it arrives: the fleet, or
 `pnpm exec oltrem upgrade` and `npm run deploy` in a repository kept out of it.
 
 `github.release` calls the fleet's build every 6 hours (setting `github.auto_release`).
-The build's link rests sealed (`github.fleet_hook`); the fleet's plain row stays one release beside it.
+The build's link rests sealed (`github.fleet_hook`); the plain row the fleet hands it over in goes at the next run, once the sealed one opens.
 
 Reports older than a year (`RUNS_KEPT_DAYS`) go to the log archive, never the newest
 of a repository.

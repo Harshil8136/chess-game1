@@ -120,7 +120,7 @@ Under `/api/backup`.
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |
 | `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
 | `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days; `open`, how far back one may go; with `day` and `time` (company clock) `plan`: what it would undo |
-| `POST /restore` | `backup.restore.run`, a fresh sign-in | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
+| `POST /restore` | `backup.restore.run` | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now |
 
 Home's card says how long ago the newest copy started and how it ended, or a quiet Off while the

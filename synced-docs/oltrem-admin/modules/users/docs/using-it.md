@@ -103,7 +103,7 @@ search (a module part, `users.read`) finds people by address or name.
 |---|---|---|
 | `GET /people`, `GET /people/:id` | `users.read` | The directory (`q`, `kind`, `active`, `state`, `role`, `counts`), one person |
 | `POST /people/:id/deactivate`, `/reactivate`, `/block`, `/unblock`, `/sign-out` | `users.manage` | As above; `sign-out` answers `{ ended }`; `POST /people/many` blocks or signs out up to 50, an answer each |
-| `GET /people/:id/sessions`, `DELETE` and `PATCH /people/:id/sessions/:device` | `users.manage` | Sessions, end one, set its end time |
+| `GET /people/:id/sessions`, `DELETE` and `PATCH /people/:id/sessions/:device` | `users.manage` | Sessions (at one location: of those below you), end one, set its end |
 | `PATCH /people/:id/profile` | `users.manage` | Another's profile |
 | `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins` | `users.manage` at the company | As above |
 | `POST /people/:id/sign-ins/:device/ask`, `/fine` | `users.manage` at the company | Asks "Was this you?" (Notifications, email); marks it fine |

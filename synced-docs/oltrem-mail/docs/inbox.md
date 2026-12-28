@@ -125,7 +125,7 @@ copies it, without a grant and without managing it, until they leave; then those
 mailboxes there read what it kept. Mail to no mailbox can be kept in a chosen one; a
 team mailbox may copy each message to a verified address. Daily the job makes the zone's missing
 rules again, and turns the catch-all on only while that mailbox is chosen.
-A person's mail goes by default to their own sign-in address, not kept in the portal: Cloudflare verifies it first by an emailed link; until then mail stays here. They, or whoever manages it, may choose the inbox or both.
+A person's mail stays in the portal by default. They, or whoever manages it, may choose their own address or both; only that makes Cloudflare email them a link to confirm it.
 
 ## 7. Working as a team
 
