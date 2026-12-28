@@ -20,7 +20,7 @@ Mail never builds its own of these.
 | Need | From the kit | The rule |
 |---|---|---|
 | Sign-in and sessions | `@oltrem/iam` | every page and `/api/*` route goes through the kit's pipeline: identity, then the CSRF check on a change; only `/hooks/<module>/` is public, mounted before identity |
-| Permissions | `@oltrem/iam` | each module declares its capabilities on its own bit plane, checked by the kit's check; the Owner and Vendor floors, roles, grants and fresh sign-in are the kit's |
+| Permissions | `@oltrem/iam` | each module declares its capabilities on its own bit plane, checked by the kit's check; the Owner and Vendor floors, roles and grants are the kit's |
 | Audit trail and logs | `@oltrem/core-audit`, the kit's alerts | every change is audited through the kit's wrapper; mail keeps no log store of its own |
 | Settings | `@oltrem/core-config` | settings are rows in the client's database, never new variables (R-09) |
 | Sending and jobs | `@oltrem/core-outbox`, `@oltrem/core-module` | a message leaves through the outbox, with the kit's lease per message key; scheduled work is a job the kit's tick runs. A job that polls declares `idle` and answers `'idle'` when it found nothing (a slower pace), and the write that gives it work calls `wakeJobs`; `Outbox.prune` removes finished sends, which `email.outbox` calls; the tests take `@oltrem/core-jobs` for the jobs' table |

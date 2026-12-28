@@ -50,9 +50,9 @@ was found and the fix. `GET /ready` answers it; Write and the provider pages sho
 | Everyday email lands in the inbox | | every service tracks always (`alwaysTracks`: Brevo, Sender), so Promotions; the fix names one that does not. `settled`: never rechecked |
 
 `email.ready` asks each service hourly; **Check again** (`POST /ready/check`) asks now and checks
-the From domain. While a check fails and its facts (`checkedAt`) are over `SELF_CHECK_MS` (two
-minutes) old, `GET /ready` and `GET /write` check again after answering (`checking: true`); Write's
-panel rereads every 30 s, every 6 s while checking. A definition's `probe.ready` names what the
+the From domain. While a check fails and its facts (`checkedAt`) are over 2 minutes old
+(`SELF_CHECK_MS`), `GET /ready` and `GET /write` check again after answering, once in that time
+(`checking: true`); Write's panel rereads every 30 s, or 6 s then. A definition's `probe.ready` names what the
 answer must hold for the account to send (Brevo's `relay.enabled`).
 
 The portal does a step itself where it can: with a service connected, a missing From address or an

@@ -12,8 +12,8 @@ sources: [modules/providers/src/module.ts, adapters/]
 
 ## Routes
 
-Under `/api/providers`, on bit plane 2: `providers.read`, `providers.manage` (admin, fresh sign-in;
-instances and their keys) and `providers.definitions` (admin, fresh sign-in, the Vendor's floor: no
+Under `/api/providers`, on bit plane 2: `providers.read`, `providers.manage` (admin;
+instances and their keys) and `providers.definitions` (admin, the Vendor's floor: no
 role carries it, since a definition says where a key is sent). Write routes are read at the company.
 
 | Route | Needs | What it does |

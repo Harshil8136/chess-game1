@@ -23,7 +23,7 @@ new or changed has its capabilities registered, added to every Owner role, each 
 version moved and the index replaced. A seen version costs one read. IAM's sit on plane `0`.
 
 Under `/api/iam`, JSON; also core-module's `GET /home`, `GET /todo` and `GET /report`. The pipeline checks the capability; the function the rest (standing, own
-grants, second person, fresh sign-in). Bodies and queries are schema-checked (`KIT-E-0422`); lists
+grants, second person). Bodies and queries are schema-checked (`KIT-E-0422`); lists
 take `limit` (50, at most 200) and `offset`; rows camel case, flags booleans, no hash.
 Create `201`, change or end `204`, read `200`.
 

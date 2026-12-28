@@ -42,7 +42,7 @@ Ten capabilities on bit plane 34, held anywhere in the company: `crm.read` (ever
 and field), `crm.edit` (add, change, log, text), `crm.delete` (move to the bin, put
 back), `crm.manage` (pipelines, stages, custom fields, products), `crm.money.read` (see deal amounts
 and totals), `crm.money.edit` (change them), `crm.owner.edit` (reassign), `crm.bin.delete` (remove
-from the bin for good; Owner floor) and `crm.export` (download a list, fresh sign-in, once the Owner
+from the bin for good; Owner floor) and `crm.export` (download a list, once the Owner
 sets its window).
 `crm.others.read` (`joins` read) is deals owned by others: without it lists, board, search, a
 record's links, Today, Team, the bin and files show only deals they own, another's is not found, and
@@ -129,7 +129,7 @@ A record shows what the other parts hold for its people (`related`), a deal and 
 
 All under `/api/crm`; the manifest lists each with its summary (`/schema` tells AI apps the
 fields and conditions). Each object has its list, `export`, `bulk` and `/undo/:id` (`crm.bulk.edit`), `/:id` and links; `POST /contacts/import`, `/companies/import`, `GET /last-import`: `crm.import.edit`; `POST /alike` (who of 200 is here): `crm.read`.
-`GET /feed/:object` (`crm.export`), for Power BI and Excel: deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (`Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals` unless the fresh sign-in window is on.
+`GET /feed/:object` (`crm.export`), for Power BI and Excel: deals, companies, contacts or activities, 1,000 a page by id, CSV or `?format=json`, `?after=` (`Link` header, JSON `next`). A key reads it at `/hooks/api/crm/feed/deals`.
 AI apps ask first for bulk, Undo, restore, import and any change to fields, pipelines or stages;
 `createCrm({ ai })` adds Summarise and Suggest a next step to contact and deal pages (`POST /contacts|deals/:id/ai/summarise|next-step`, `GET /ai/state`) for `crm.read` with `ai.assistant.run`, from the timeline that person sees; Plan the follow-up (`/ai/follow-up`, `call-plan.ts`, for `crm.edit`) reads the newest call, meeting or note into tasks to tick and an email for Write; a case's reply box, Draft with AI (`/cases/:id/ai/draft`). All only proposed.
 The AI guide offers `find_contacts`, `add_contact`, `find_deals` and `log_crm_activity`.

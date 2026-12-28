@@ -23,7 +23,7 @@ having refused mail that fails its sender's DMARC policy or comes from blocklist
 2. The stream is split with `tee()`: one side goes whole to R2 as `mail/inbox/<id>.eml` through a
    `FixedLengthStream` (R2 needs the length); the other keeps the first 128 KB (`PARSE_BYTES`) for
    postal-mime and is cancelled. A larger message is marked `has_unparsed_attachments`.
-3. A blocked sender is dropped and counted; rules and the spam threshold apply; a Message-ID seen
+3. A blocked sender is dropped and counted; rules and the spam score (8) apply, only a rule's spam is not copied on; a Message-ID seen
    before is kept once. One batch writes the message, thread and search words.
 4. Kept whole or not at all: a failed batch takes the stored copy back and rethrows, so the sender's
    server tries again (or the forwarding address takes it).

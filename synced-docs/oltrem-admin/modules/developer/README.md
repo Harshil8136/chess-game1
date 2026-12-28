@@ -18,7 +18,7 @@ const modules = [iam.module, /* ... */ withPages(developer.module, developerPage
 It returns `webhooks` and the manifest, stands on IAM and the KEK secret, and adds no binding,
 secret or variable. Two capabilities on bit plane 14, both read at the company (a webhook is sent
 every place's changes): `developer.read` (webhooks, deliveries, the reference) and
-`developer.manage` (add, change, test, remove; a fresh sign-in).
+`developer.manage` (add, change, test, remove).
 
 ## Webhooks
 

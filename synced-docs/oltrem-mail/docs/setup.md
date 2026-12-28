@@ -184,7 +184,7 @@ how that reader treated the sender before. The portal keeps marketing signs off 
 | `List-Unsubscribe` and an unsubscribe footer | Only on campaigns, which need both and land in Promotions, not spam |
 | A campaign that reads as an advert | Sent as a letter; its preview names each sign (offer in the subject, capitals, rows of !, many links, a design, a newsletter From name) |
 | An everyday email that reads as an offer | Write asks once, naming each sign and any dead link (`#`, yourwebsite.com) |
-| One address for campaigns and everyday mail | The campaign page warns: Gmail files it under Promotions |
+| One address for campaigns and everyday mail | A campaign starts only from an address of its own; one press adds it |
 | Campaign tracking | Off: a campaign asks the provider not to track unless its **Track opens and clicks** switch (Pace) is on; Resend follows the domain's switch |
 | Short links, mostly-picture emails, a fake `Re:`/`Fwd:`, a subject over 90 characters | Named on Write (links, pictures) and the campaign preview (all four) |
 | A link whose words show one site and go to another | Write says it: filters read it as phishing |

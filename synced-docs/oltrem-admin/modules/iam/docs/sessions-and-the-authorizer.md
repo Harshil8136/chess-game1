@@ -87,12 +87,9 @@ GitHub one keeps the account's number (`github`); another account bringing the s
 
 **The authorizer** fails closed without a session, then asks `holdsAnywhere` (the root or any scope
 with a grant; the handler narrows); a `company: true` route, the root alone. For a
-`freshSignIn` or `secondPerson` capability it first re-reads the policy version (shared within the
-request), so a revoke reaches a dangerous action at once. An allow on `freshSignIn` then needs a
-sign-in within `freshMinutes`, else `KIT-E-2004`, except for the Vendor. The window is
-`iam.fresh_sign_in_minutes` (`FRESH_SIGN_IN_SETTING`, the Vendor's, 0 to 1,440); **0, the default,
-asks nobody**. A route that reveals a secret checks `session.fresh` itself,
-and a page meeting `KIT-E-2004` offers to sign in again.
+`recheck` or `secondPerson` capability it first re-reads the policy version (shared within the
+request), so a revoke reaches a dangerous action at once. **Nobody is ever asked to sign in again**
+for an action (the owner's choice, 28 Dec 2026); the column keeps its old name, `fresh_sign_in`.
 
 `iam.self` (`SELF`) is the authorizer's alone: every account holds it by having a session, no role
 carries it, and the function behind each route decides the rest; so for any `<module>.self`

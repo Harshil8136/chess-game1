@@ -36,7 +36,7 @@ A switched-off module's source offers and opens nothing. One-click uses the KEK 
 | `connect.share` (operate, bit plane 31) | Make a spreadsheet link; taken away, the person's sheet links open nothing |
 | `connect.analytics.manage` (admin, company) | Connect, check, re-key and remove the website analytics apps |
 | `connect.links.manage` (admin, company) | See everyone's links on `/connect/links` and delete any (audited `connect.end` with whose it was) |
-| `connect.wall.manage` (admin, company, fresh sign-in) | Make and switch off the wall screen's link |
+| `connect.wall.manage` (admin, company) | Make and switch off the wall screen's link |
 
 A chat alert or automation needs `developer.manage`, checked by the Developer module.
 
@@ -126,7 +126,7 @@ company once the relay is set; without that it is refused before the trip. The a
 never saved on the way back: it is held sealed under the KEK in a second 10-minute cookie
 (`__Host-oltrem_connect_trip_held`, HttpOnly), and the page asks "Connect <project>?".
 Only **Connect** (`POST /api/connect/oneclick/held` with `use`, not from a browser) opens it,
-if the person holds `data.manage`, and saves it through `POST /api/data/connections` (fresh sign-in).
+if the person holds `data.manage`, and saves it through `POST /api/data/connections`.
 Afterwards the cookie keeps only `made.<id>`, so Back or a second press opens that connection
 ("already connected", also on `KIT-E-4104`).
 

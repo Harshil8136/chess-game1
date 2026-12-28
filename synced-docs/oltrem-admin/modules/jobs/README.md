@@ -23,7 +23,7 @@ It stands on IAM and the scheduler's `list`, `runSoon`, `runNow`, `setPaused` an
 
 Three capabilities on bit plane 33, read at the company: `jobs.read` (every view, **Check for
 work**), `jobs.run` (**Run now**, **Run soon**, Status's **Check again now**) and `jobs.manage`
-(admin, fresh sign-in: **Pause** for an hour, a day, a week or until resumed, **Resume**). All three
+(admin: **Pause** for an hour, a day, a week or until resumed, **Resume**). All three
 are the Vendor's, who may lend one to a person. Missing buttons are explained once, in words; a job's
 **Access** tab lists the three.
 

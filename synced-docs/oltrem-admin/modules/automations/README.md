@@ -20,8 +20,8 @@ const modules = [iam.module, /* ... */ withPages(automations.module, automations
 ```
 
 It reaches email, alerts, tasks and announcements only through the actions handed in. `bindings` may hand in `jobs` (the one Workflow). Bit plane 15, at the company:
-`automations.read`, `.manage` (publish, switch; fresh sign-in), and split from it
-`.edit`, `.test.run`, `.run` (fresh sign-in), `.runs.read`.
+`automations.read`, `.manage` (publish, switch), and split from it
+`.edit`, `.test.run`, `.run`, `.runs.read`.
 
 ## An automation
 

@@ -4,8 +4,8 @@ Linux servers run from the portal by an agent that calls out over HTTPS (no open
 sessions, switched off (`src/switch.ts`, `KIT-E-4604`) until an API key alone runs them. Plane 37, errors `4601` to `4607`. Wire it with `createServer({ index, bindings, link, alerts })`.
 
 Capabilities, all Vendor floor (granted per person, never by a role): `server.read`,
-`server.operate`, `server.claude`, `server.admin` (connect, rename, remove; fresh sign-in),
-`server.inspect`, `server.logs`, `server.power` (Terminal, Files, end a process, restart; fresh sign-in),
+`server.operate`, `server.claude`, `server.admin` (connect, rename, remove),
+`server.inspect`, `server.logs`, `server.power` (Terminal, Files, end a process, restart),
 and on top of it `server.root` (work as root or an account equal to it), `server.database`, `server.web`, `server.apps` and
 `server.doors` (firewall and ordinary accounts; the rest needs `server.root` too).
 
@@ -65,7 +65,7 @@ switched on, sends each database's newest backup to `POST /hooks/server/copy` in
 What each task is called: `src/task-words.ts`; what was done, in words: `src/acts.ts`.
 
 Live view (agent 2.1): `GET /hosts/:id/live` goes into the `ServerLink`, which has the agent `watch` only while a browser does: `server.inspect` or
-`server.logs` (fresh sign-in). `parts` (2.18, `agent/parts.go`): why it is slow or full. Log lines and answers are masked on the server (`agent/mask.go`).
+`server.logs`. `parts` (2.18, `agent/parts.go`): why it is slow or full. Log lines and answers are masked on the server (`agent/mask.go`).
 
 Graphs (`src/lanes.tsx`): 30 days kept; the last hour comes from the link. `server.watch` (5
 minutes) raises and clears one alert per server and kind, and checks up to 20 websites a run.

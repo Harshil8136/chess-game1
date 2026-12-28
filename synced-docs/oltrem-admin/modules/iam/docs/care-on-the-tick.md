@@ -111,7 +111,7 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
   address each, its id also taken from a Basic header. Connect an AI app on the
   keys page (screens `AiConnect`, `?open=ai-connect`) gives each app's steps. Allow is a plain post (`data-reload`).
 - **Powers** (`0109`, `src/key-powers.ts`): people and keys locked until `people` or `keys` is
-  ticked (compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
+  ticked, whatever its role holds: that only reads them (`lockedFor`; compile adds `KEY_POWER_CAPS`); a key gives only its own; `send` skips a yes.
 - **Mail limits** (`0113`, `mail` JSON): recipients per email (`KEY_MAIL_PEOPLE`) and emails a day
   (`KEY_MAIL_SENDS`), on `KeyIdentity.mail` for a route's `mails`; `keys.mailed` counts one in a
   guarded `UPDATE`. An app's sign-in takes `APP_MAIL_PEOPLE` and `APP_MAIL_SENDS` (200, 5).
@@ -137,7 +137,7 @@ API keys (`POST /keys`: name, role, location, end: 90 days if left out, `null` n
   ask `governance.mayGive`. Revoke (`DELETE`) ends it; Delete (`/remove`) takes an ended key off
   the list. Revoke, rotate and delete end its AI sign-ins.
   `GET /keys/:id?activity=1` adds its last `KEY_HISTORY_ROWS` audit rows.
-- **Rules.** `iam.keys.manage` (`floor: 'owner'`, `freshSignIn`). Every change is audited (`iam.key-*`); addresses are counted, never written. `@oltrem/core-health` counts its calls.
+- **Rules.** `iam.keys.manage` (`floor: 'owner'`, `recheck`). Every change is audited (`iam.key-*`); addresses are counted, never written. `@oltrem/core-health` counts its calls.
 
 **Idempotency-Key** (`src/idempotency.ts`, `iam.idempotency`): first answers kept in
 `iam_idempotency`, sealed under the KEK for their own row, a day (`hold:` ids a week), pruned with `iam_app_tokens` by the daily `iam.tidy`.

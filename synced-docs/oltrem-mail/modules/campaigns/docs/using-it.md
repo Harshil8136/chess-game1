@@ -46,8 +46,8 @@ person may not read is not found):
 | --- | --- | --- |
 | `campaigns.read` | read | See campaigns and figures |
 | `campaigns.write` | operate | Drafts, message, template, people, files, a test to oneself |
-| `campaigns.send` | admin, fresh sign-in | Start, pause, resume, cancel, pace, unclear people; the do-not-mail list when held at the company |
-| `campaigns.approve` | admin, fresh sign-in | Answer someone else's large send |
+| `campaigns.send` | admin, read again at each use | Start, pause, resume, cancel, pace, unclear people; the do-not-mail list when held at the company |
+| `campaigns.approve` | admin, read again at each use | Answer someone else's large send |
 | `campaigns.run` | operate | **Run now** |
 
 The sender must be one the person may use for bulk mail (`email.senders.use` at its place, on a

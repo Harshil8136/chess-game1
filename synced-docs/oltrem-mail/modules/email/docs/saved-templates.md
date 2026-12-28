@@ -53,7 +53,7 @@ The people bulk mail goes to, on Campaigns, Audience (`/campaigns?tab=audience`;
 | Cleaner lists | A likely typo of a big service (`gmial.com`) or a fake ending (`.con`) is corrected and named (`likelyDomain`, `src/clean.ts`; `fix=0`: kept). Shared inboxes (`info@`) are marked and mailed; no-reply ones left out. The job `email.servers` looks up each new domain's mail servers, 5 a run, again after 30 days (`SERVERS_FRESH_MS`); a domain with none or a null MX marks its people `unreachable`. |
 | Finding and tidying | By address start or name, 50 a page; **Remove** asks first; forget an address on every list; archive, restore or delete a list |
 | A refused paste | Keeps what was typed (`KIT-E-1514`) |
-| Downloading | A CSV with merge fields, reason and do-not-mail flag, with `email.lists.export` and a fresh sign-in; audited |
+| Downloading | A CSV with merge fields, reason and do-not-mail flag, with `email.lists.export`; audited |
 
 `createEmail(...).lists.people` hands a send its people a page at a time. Audited:
 `email.list-add`, `-update` (with `changes`), `-import`, `-remove-person`, `-forget`, `-archive`,

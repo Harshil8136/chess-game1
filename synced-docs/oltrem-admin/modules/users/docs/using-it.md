@@ -33,7 +33,7 @@ const app = createApp<Env>({
 ## Capabilities
 
 Bit plane `1`, both in every Owner role: `users.read` (the directory) and `users.manage`
-(switching, blocking, sessions, others' profiles; fresh sign-in).
+(switching, blocking, sessions, others' profiles).
 
 ## The directory and the profile
 
@@ -108,7 +108,7 @@ search (a module part, `users.read`) finds people by address or name.
 | `GET /signed-in`, `POST /sign-out-everyone`, `GET /sign-ins` | `users.manage` at the company | As above |
 | `POST /people/:id/sign-ins/:device/ask`, `/fine` | `users.manage` at the company | Asks "Was this you?" (Notifications, email); marks it fine |
 | `POST /me/sign-ins/:device/mine` | `users.self` | The person's yes; one from that same browser is said as such |
-| `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage, fresh sign-in |
+| `GET /export`, `GET /sign-ins/export` (`probe=1` asks only) | `users.export` at the company | The downloads; joins manage |
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
 | `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is kept a minute in memory; `?fresh=true` reads it again |
 | `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`): one write, `v` up, session copy and `__Host-oltrem_prefs` cookie set; a beacon sends it 2 s after a press |

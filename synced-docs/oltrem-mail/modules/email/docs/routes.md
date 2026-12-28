@@ -11,9 +11,7 @@ sources: [modules/email/src/email/, templates.ts, lists.ts, written.ts]
 > Part of [the @oltrem/email README](../README.md). The public hooks (delivery reports, attached
 > files) are in [Delivery reports](delivery-reports.md) and [Write, continued](write-2.md).
 
-Under `/api/email`, through IAM's sessions and check. A fresh sign-in is asked only by
-`email.lists.export` and `GET /instances/:id/hook` (never of the Vendor); the page shows **Confirm
-it's you** in place (the list page asks `GET /lists/:id/download/ready` first). The templates' and
+Under `/api/email`, through IAM's sessions and check. The templates' and
 lists' capabilities are held at the company. `email.write.code` is an `operate` capability that
 migration `1017` gives every role holding `email.senders.use`, and it counts wherever held
 (`holdsAnywhere`).
@@ -41,7 +39,7 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 | `POST /canary` | `email.manage` (company) | A test through one instance (`instanceId`) to `to` or oneself; kept as its last probe; audited `email.canary` |
 | `GET /connect` | `email.manage` | Setup's start: `{ from, name, example, providers, domains }` |
 | `POST /connect` | `email.manage` and `providers.manage` (company) | [The simple provider card](senders-and-sending-domains.md#the-simple-provider-card) in one press |
-| `GET /instances/:id/hook` | `email.manage` (company) | The delivery-report address with its token; fresh sign-in (`KIT-E-2004`), audited `email.hook` |
+| `GET /instances/:id/hook` | `email.manage` (company) | The delivery-report address with its token; audited `email.hook` |
 | `POST /instances/:id/reports` | `email.manage` (company) | Registers that address by API (docs/setup.md, section 3); audited `email.reports` |
 | `DELETE /instances/:id/reports` | `email.manage` (company) | Removes this instance's address at the provider; audited `email.reports-remove` |
 
@@ -119,7 +117,6 @@ All need `email.senders.use` ([Write](write.md)).
 | `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
 | `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |
 | `DELETE /lists/:id` | `email.lists.write` | Delete it and its people |
-| `GET /lists/:id/download/ready` | `email.lists.export` | `{ ready: true }`, or `KIT-E-2004` for a fresh sign-in |
 | `GET /lists/:id/download` | `email.lists.export` | The CSV; audited |
 
 ## Score and limits

@@ -106,7 +106,7 @@ Bit plane `26`, across the company. A customer holds none: the door is all they 
 | `customers.view` | See and search customers and their sign-ins; see the services, never secrets |
 | `customers.manage` | Add, change name and note, switch off and on, end sign-ins, email the link |
 | `customers.import.edit` | Import from a spreadsheet |
-| `customers.services` (admin, fresh sign-in) | Connect, switch and remove sign-in services |
+| `customers.services` (admin) | Connect, switch and remove sign-in services |
 
 ## The pages
 

@@ -21,7 +21,7 @@ export const notes = defineModule({
   bitPlane: 7, // given once by the registry
   capabilities: [
     { id: 'notes.read', class: 'read', label: { en: 'See notes' } },
-    { id: 'notes.write', class: 'operate', label: { en: 'Write notes' }, freshSignIn: true },
+    { id: 'notes.write', class: 'operate', label: { en: 'Write notes' }, recheck: true },
   ],
   api: [{ method: 'POST', path: '/', capability: 'notes.write', schema: NoteInput, summary: 'Create a note',
           handler: async ({ input, identity, env }) => Response.json(await create(env, identity, input), { status: 201 }) }],
@@ -80,7 +80,7 @@ mode), the validated input, path parameters, request id and `waitUntil`.
 ## Capabilities
 
 `bitPlane` and `capabilities` (id, class `read`, `operate` or `admin`, label, and `floor`,
-`freshSignIn`, `secondPerson`) are data on the manifest. `@oltrem/iam` registers them at start
+`recheck`, `secondPerson`) are data on the manifest. `@oltrem/iam` registers them at start
 under a version it has not seen, so a change bumps the version; a client's `oltrem docs --check`
 refuses a change under the same version. A module may declare none in an own-account client.
 `<module>.self` is held by every account, for routes about one's own things.

@@ -70,7 +70,7 @@ A pasted `pat…` token is never renewed. Renewals are not audited; the sign-in 
 
 ## Editing
 
-Off until a manager turns it on (`data.manage`, fresh sign-in), kept as the `edits`
+Off until a manager turns it on (`data.manage`), kept as the `edits`
 option; a key for another host drops it and the kept changes. Supabase writes too; kept changes end at 30 days. The key must then write. Refusals: a
 read-only key (`KIT-E-4107`), a value the database refused (`KIT-E-4108`), else
 `KIT-E-4101`.

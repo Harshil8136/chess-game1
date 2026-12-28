@@ -31,7 +31,7 @@ export const ROOMS = defineCapabilities({
   bitPlane: 7, // assigned once by the registry; two modules never share one
   capabilities: [
     { id: 'rooms.read', class: 'read', label: { en: 'See rooms', es: 'Ver habitaciones' } },
-    { id: 'rooms.cancel', class: 'operate', label: { en: 'Cancel a booking' }, freshSignIn: true },
+    { id: 'rooms.cancel', class: 'operate', label: { en: 'Cancel a booking' }, recheck: true },
     { id: 'rooms.export', class: 'admin', floor: 'owner', label: { en: 'Export every booking' } },
   ],
 });
@@ -43,7 +43,8 @@ export const ROOMS = defineCapabilities({
 | `class` | `read`, `operate` or `admin`: how the screens group it |
 | `label` | a few words a person reads, in English at least |
 | `floor` | `owner`: the Owner role, or given by an Owner or the Vendor to a named person for a set time; `vendor`: the Vendor's alone |
-| `freshSignIn`, `secondPerson` | the route runs those gates after an allow |
+| `recheck` | the right is read again at each use, so one taken away stops at once |
+| `secondPerson` | the route runs that gate after an allow |
 | `joins` | another capability of the module, declared before it: when this one is new to the registry it also joins every role holding that one, so a right split out of one already held changes nothing on the day it ships (the CRM's money and owner rights, 2026-12-05) |
 
 `defineCapabilities` refuses a bad declaration when the module loads (`KIT-E-2001`). A module
@@ -67,7 +68,7 @@ the check read the same index. `createIam(...).index` hands that one to the othe
 ```ts
 const index = await loadCapabilityIndex(env.DB);
 const access = await compileAccess(env.DB, principalId, index); // at sign-in, and on a change
-const decision = can(access, index, 'rooms.cancel', scopeId); // { allowed, reason, freshSignIn, secondPerson }
+const decision = can(access, index, 'rooms.cancel', scopeId); // { allowed, reason, secondPerson }
 const scopes = allowedScopes(access, index, 'rooms.read'); // the places, as a list
 const place = scopedQuery(session, index, 'rooms.read', { column: 'r.scope_id', start: 2 }); // .sql, .binds
 ```

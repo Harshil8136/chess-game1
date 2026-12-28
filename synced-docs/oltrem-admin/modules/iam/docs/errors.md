@@ -18,7 +18,6 @@ missing grant, request, approval, review or invitation `KIT-E-0404`.
 | `KIT-E-2001` | A bad capability list |
 | `KIT-E-2002` | An unknown or inactive account |
 | `KIT-E-2003` | A bad scope tree (over four levels, a loop, two roots) |
-| `KIT-E-2004` | A dangerous action without a fresh sign-in |
 | `KIT-E-2005` | An address the door let in with no active account here |
 | `KIT-E-2006` | A sign-in that was ended (by hand, by its end time, unused for 12 hours, by a block or switch off) |
 | `KIT-E-2007` | A change beyond the actor's standing |

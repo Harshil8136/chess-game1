@@ -27,8 +27,8 @@ Six capabilities on plane `12`, joining every Owner role at start:
 | `files.write` | Upload, make folders, rename, move within the place, trash, restore |
 | `files.share` | Make and end links |
 | `files.access` (alias `files.access.manage`) | Change who has access, and see everything at the place |
-| `files.purge` | Delete from the trash for good (fresh sign-in) |
-| `files.limits.manage` | Set room on Files, Limits, for the company (fresh sign-in) |
+| `files.purge` | Delete from the trash for good |
+| `files.limits.manage` | Set room on Files, Limits, for the company |
 
 An item sits at one place (an IAM scope). A role there or above decides; a role elsewhere gives
 nothing. The route checks the capability somewhere; the drive checks it at the item's place. An
