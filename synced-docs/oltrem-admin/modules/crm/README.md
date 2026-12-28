@@ -73,7 +73,8 @@ Removing moves a record to the bin (`crm_bin`: a copy with its links and timelin
 linked records are refused (`4308`). Put back, links return where the other end remains; a taken
 address is refused (`4305`). Erased, its timeline, files, followers and notes only on it
 go too. The privacy answer finds the bin. Merging (`merge.ts`: contacts, companies, cases) moves
-what points at a duplicate (`twins.ts` finds) and bins it; Put back undoes it.
+what points at a duplicate (`twins.ts` finds, 100 of a name or site at a time) and bins it; Put
+back undoes it.
 
 The standard details are `DETAILS` in `src/types.ts` (0119), the statuses `STATUSES`.
 Last contacted and next activity are kept from activities. A won deal makes
