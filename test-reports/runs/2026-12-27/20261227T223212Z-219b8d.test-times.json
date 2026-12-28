@@ -1,0 +1,224 @@
+{
+  "run": "20261227T223212Z-219b8d",
+  "startedAt": "2026-12-27T22:32:22.788Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "7d9ee7968d5fa022d34abbcd9d305be14be023ac",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 218,
+        "wasSuiteSeconds": 289,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 9676,
+            "was": 9577
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 7284,
+            "was": 7246
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5713,
+            "was": 5536
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2334,
+            "was": 2404
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1945,
+            "was": 1840
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1763,
+            "was": 1691
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1313,
+            "was": 1277
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 893,
+            "was": 865
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 768,
+            "was": 661
+          },
+          {
+            "file": "modules/mail/test/forwarding.test.ts",
+            "ms": 685
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1401,
+            "was": 1356
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 970,
+            "was": 979
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 622,
+            "was": 620
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 561,
+            "was": 550
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 538,
+            "was": 533
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 537,
+            "was": 545
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 535,
+            "was": 535
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 534,
+            "was": 532
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 418,
+            "was": 423
+          },
+          {
+            "test": "modules/mail/test/team.test.ts › a team mailbox shares its new conversations out (2026-12-22) in turn, a sender stays with who had them, a form does not; a leaver is passed over quietly",
+            "ms": 358,
+            "was": 373
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "cd865ff54495a98ec7fc827e6c57ece33b5812f2",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 2098,
+        "wasSuiteSeconds": 2014,
+        "files": [
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 74601,
+            "was": 71762
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 70358,
+            "was": 68403
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 67510,
+            "was": 57297
+          },
+          {
+            "file": "templates/client/test/drawing-told.test.ts",
+            "ms": 60462
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 54705,
+            "was": 51957
+          },
+          {
+            "file": "templates/client/test/junk-query.test.ts",
+            "ms": 53644,
+            "was": 51690
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 52707,
+            "was": 52661
+          },
+          {
+            "file": "packages/cli/test/new-module.test.ts",
+            "ms": 51466,
+            "was": 48016
+          },
+          {
+            "file": "packages/cli/test/upgrade.test.ts",
+            "ms": 50810,
+            "was": 47098
+          },
+          {
+            "file": "packages/screens/test/ai-way.test.ts",
+            "ms": 49043
+          }
+        ],
+        "tests": [
+          {
+            "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+            "ms": 53644,
+            "was": 51690
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 36739,
+            "was": 35623
+          },
+          {
+            "test": "templates/client/test/half-sent-two.test.ts › an email leaves, though the file before left one half sent",
+            "ms": 30581
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 25771,
+            "was": 23712
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 25011,
+            "was": 23355
+          },
+          {
+            "test": "templates/client/test/jobs-mail.test.ts › each job that emails many people keeps to the database limit and tells everybody once",
+            "ms": 21358
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › a thread of twelve: all are told, a few by email, inside the database limit",
+            "ms": 20139
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › a client asked for a yes is emailed, and so are their copy and whoever asked",
+            "ms": 20054
+          },
+          {
+            "test": "templates/client/test/drawing-told.test.ts › whoever put the version up is emailed and told, and no error is kept",
+            "ms": 20046
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 19415,
+            "was": 19876
+          }
+        ]
+      }
+    }
+  ]
+}

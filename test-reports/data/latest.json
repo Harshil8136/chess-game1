@@ -1,34 +1,26 @@
 {
   "v": 1,
-  "run": "20261227T181312Z-dbda53",
-  "startedAt": "2026-12-27T18:13:22.848Z",
+  "run": "20261227T223212Z-219b8d",
+  "startedAt": "2026-12-27T22:32:22.788Z",
   "verdict": "fail",
   "seconds": 12604,
-  "image": "localhost/vps-job-code-tests:62",
-  "kinds": [
-    "checks",
-    "security",
-    "rounds",
-    "pages",
-    "api",
-    "speed",
-    "lab"
-  ],
+  "image": "localhost/vps-job-code-tests:64",
+  "kinds": null,
   "repos": [
     {
       "name": "oltrem-mail",
-      "commit": "4d621b2",
+      "commit": "7d9ee79",
       "tested": true,
       "suites": [
         {
           "id": "verify",
           "status": "pass",
-          "seconds": 38
+          "seconds": 39
         },
         {
           "id": "security",
           "status": "warn",
-          "seconds": 224
+          "seconds": 217
         },
         {
           "id": "scanners",
@@ -38,113 +30,112 @@
         {
           "id": "tests",
           "status": "warn",
-          "seconds": 588,
+          "seconds": 524,
           "ledger": {
             "rounds": 1,
-            "suiteSeconds": 289,
-            "wasSuiteSeconds": 278,
+            "suiteSeconds": 218,
+            "wasSuiteSeconds": 289,
             "files": [
               {
                 "file": "modules/campaigns/test/campaigns.test.ts",
-                "ms": 9577,
-                "was": 9233
+                "ms": 9676,
+                "was": 9577
               },
               {
                 "file": "modules/email/test/senders.test.ts",
-                "ms": 7246,
-                "was": 7230
+                "ms": 7284,
+                "was": 7246
               },
               {
                 "file": "modules/mail/test/inbox.test.ts",
-                "ms": 5536,
-                "was": 5169
+                "ms": 5713,
+                "was": 5536
               },
               {
                 "file": "modules/email/test/email.test.ts",
-                "ms": 2404,
-                "was": 2297
+                "ms": 2334,
+                "was": 2404
               },
               {
                 "file": "modules/email/test/health-page.test.ts",
-                "ms": 1840,
-                "was": 1732
+                "ms": 1945,
+                "was": 1840
               },
               {
                 "file": "modules/email/test/routes.test.ts",
-                "ms": 1691,
-                "was": 1675
+                "ms": 1763,
+                "was": 1691
               },
               {
                 "file": "modules/mail/test/team.test.ts",
-                "ms": 1277,
-                "was": 1082
+                "ms": 1313,
+                "was": 1277
               },
               {
                 "file": "modules/mail/test/people.test.ts",
-                "ms": 865,
-                "was": 755
-              },
-              {
-                "file": "modules/email/test/mail-screen.test.ts",
-                "ms": 679,
-                "was": 603
+                "ms": 893,
+                "was": 865
               },
               {
                 "file": "modules/email/test/lists.test.ts",
-                "ms": 661,
-                "was": 639
+                "ms": 768,
+                "was": 661
+              },
+              {
+                "file": "modules/mail/test/forwarding.test.ts",
+                "ms": 685
               }
             ],
             "tests": [
               {
                 "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
-                "ms": 1356,
-                "was": 1365
+                "ms": 1401,
+                "was": 1356
               },
               {
                 "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
-                "ms": 979,
-                "was": 990
+                "ms": 970,
+                "was": 979
               },
               {
                 "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
-                "ms": 620,
-                "was": 603
+                "ms": 622,
+                "was": 620
               },
               {
                 "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
-                "ms": 550,
-                "was": 543
+                "ms": 561,
+                "was": 550
+              },
+              {
+                "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+                "ms": 538,
+                "was": 533
               },
               {
                 "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
-                "ms": 545,
-                "was": 512
+                "ms": 537,
+                "was": 545
               },
               {
                 "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
                 "ms": 535,
-                "was": 537
-              },
-              {
-                "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
-                "ms": 533,
                 "was": 535
               },
               {
                 "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
-                "ms": 532,
-                "was": 537
+                "ms": 534,
+                "was": 532
               },
               {
                 "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
-                "ms": 423,
-                "was": 410
+                "ms": 418,
+                "was": 423
               },
               {
                 "test": "modules/mail/test/team.test.ts › a team mailbox shares its new conversations out (2026-12-22) in turn, a sender stays with who had them, a form does not; a leaver is passed over quietly",
-                "ms": 373,
-                "was": 318
+                "ms": 358,
+                "was": 373
               }
             ]
           }
@@ -153,73 +144,72 @@
     },
     {
       "name": "oltrem-admin",
-      "commit": "d071d88",
+      "commit": "cd865ff",
       "tested": true,
       "suites": [
         {
           "id": "verify",
           "status": "pass",
-          "seconds": 792
+          "seconds": 790
         },
         {
           "id": "security",
           "status": "warn",
-          "seconds": 3394
+          "seconds": 3385
         },
         {
           "id": "scanners",
           "status": "pass",
-          "seconds": 16
+          "seconds": 14
         },
         {
           "id": "live",
           "status": "pass",
-          "seconds": 628
+          "seconds": 948
         },
         {
           "id": "use",
           "status": "pass",
-          "seconds": 553
+          "seconds": 546
         },
         {
           "id": "api",
           "status": "pass",
-          "seconds": 106
+          "seconds": 107
         },
         {
           "id": "guards",
-          "status": "fail",
-          "seconds": 587
+          "status": "pass",
+          "seconds": 578
         },
         {
           "id": "keys",
           "status": "pass",
-          "seconds": 1398
+          "seconds": 1414
         },
         {
           "id": "pages",
           "status": "warn",
-          "seconds": 712
+          "seconds": 759
         },
         {
           "id": "chrome",
           "status": "warn",
-          "seconds": 1064,
+          "seconds": 1056,
           "chromeLooks": {
             "v": 1,
             "ids": [
-              "ImHUUUHLLb",
+              "1wTlaT0SQN",
               "_PUWvHegh_",
+              "7QAq1ycbmn",
+              "ImHUUUHLLb",
               "bBkfjCRTnk",
               "-o03bK6x-Y"
             ],
             "left": [
-              "qbxtJOr13H",
-              "pV4BRh1Vrv",
               "jRYxthZ7DY",
               "nzR4RUj0J8",
               "nLvIDtxDQV",
-              "loYyraxvYd",
               "EC0hazeUGE",
               "oBBBldwgZM",
               "TpaV1FzO1S",
@@ -254,113 +244,116 @@
               "Jk5-17uqkG",
               "yLHMtY-Boe",
               "vY7Jc6iypc",
-              "il7asoJjJE",
-              "M5wle_rfli",
-              "vcJTXX-Ey3",
-              "FpmQCe50Dx",
-              "AZUBXrzGBS",
-              "TAtsrFVmMg",
-              "cLbNr05ZSY",
-              "kd3XtHM39w",
-              "nW6MSXOCFH",
-              "9m9zM8MaV1",
-              "JuJeNfkEp8",
-              "LnMaKpjiYe",
-              "wLXDhUQRUo",
-              "9Kp55CmvPE"
+              "IIL52fBzja",
+              "EhphEMXqWG",
+              "2Wak93I5q2",
+              "Jmusfnoi7D",
+              "_fM9_aG8dV",
+              "mJnbvwmzxE",
+              "Q1bv5f3W3a",
+              "Y8EoAsd1lR",
+              "QLWis8ffpF",
+              "1Gt6H5I3lc",
+              "iZWAgnMtz_",
+              "MATOk_fk7P",
+              "d5lONv6YRy",
+              "dt-nZirz-5",
+              "VvcG2yvsyl",
+              "lE3Slu61yM",
+              "71MVAyx-Lo"
             ],
             "looks": {
               "tfEYmCZgzJ": "eeeeeefffffffffffffffeeefffeeeeeefffffffffffffffeffeeeeeefffffffffffffffeeeeeeffffffffffffffffffefffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffbddeeeffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
               "_tqZhBdGI9": "eeeeeefffffffffffffffeeeffffeffffffffffffffffffffffefffffffffffeeefffddddeeffffffffffffffffffeeeeeeffffffffffffffffffeeeeeeffffffffffffffffffeeeeeefffffffffffffffffffffeeefffffffffffffffffffffeeeeeeffffffffffffffffffdddfffffffffefffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
               "nF5m2h6DfH": "eeeeeefffffffffffffffeeeeeeeeefffffffffeeeeeefffeeeffffffeeefffefffffffffffeeeffffeeeeeffffffeeeefffffeeeffffffeeeffffffeeefffeeefffffffffffffffeeeeeeeeeffffffeeeffffffeeeeeeeeefffffffffeeefffeeeffffffffffffeeeffffffdddeeeeeeffffefdddffffffeeeeeeeeeffffffeeeffffffeeeeeeeeeffffffeeeffffff",
-              "dZztCXdkdi": "eeeeeefffffffffffffffeeefffefefffffffffffffffffffffffffffffffffffffffadcfffeeefffffffffffffffeeeeeeeeeffffffffffffffffffeeeeeeffffffffffffffffffdeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
-              "yYornHm5o-": "eeeeeeffffffffffffbddeeefffeeefffffffffefeeeeefffffffeffffffffffffefefffffffffffffffffffffffffffeffffffffffffffffeeddfffeeefffffffffffffffeedfffeeefffffffffffffffeedfffeeeffffffffffffffeedcfffdddfffffffffffffffffefffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
               "ORXahDhgu0": "eeeeeefffffffffffffffeeefffdddfffffffffffffffffffffcddfffffffffffffffffffffdeefffffffffffffffeeeefffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffcddfffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
+              "dZztCXdkdi": "eeeeeefffffffffffffffeeefffefefffffffffffffffffffffffffffffffffffffffadcfffeeefffffffffffffffeeeeeeeeeffffffffffffffffffeeeeeeffffffffffffffffffdeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
               "sWUbTwm_04": "eeeeeeffffffffffffbddeeefffeeefeefffffffffcddfffeeeffffeefffffffffdeefffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdedfffffffffffffffffffffeeefffeeefffffffffffffffeeefffffffffffffffffffff",
+              "yYornHm5o-": "eeeeeeffffffffffffbddeeefffeeefffffffffefeeeeefffffffeffffffffffffeeefffffffffffffffffffffffffffeffffffffffffffffefedfffeeeffffffffffffffffedfffeeefffffffffffffffeedfffeeeffffffffffffffeedcfffdddfffffffffffffffffefffdddfffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffff",
               "oxml9Urchf": "eeeeeefffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeeefffffffffffeeefffeeeeeeffffffffffffffffffdddfffffffffffffffffffffeeecddffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "oVziWAA1c2": "eeeffffffffffffffffffeeefffffffffffffffffffffffffffeeeeeeffffffffffffffffffeeeeeeeeeffffffffffffffffffeeeeeeffffffffffffeeeeeeffffffffffffffffffdddffffffffffffffffffdeedeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "1frSU722WD": "eeeeeefffffffffffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffeeefffffffffeeeffffffeeeffffffffffffdddffffffeeeeeefffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "w5DeiC8w2E": "eeeeeeffffffffffff9cceeefffffffffffffffffffffffffffeeffffffffffeeefffffffffaccfffffffffcddffffffeeeeffffffffffffffffffffeeeefffffffffffeeeffffffeeeeeefffffffffeeeffffffeeeaccffffffeffcddffffffdddfffffffffffffffffffffeeeffffffffffffffffffffffffaccfffffffffcddffffffeeeeffffffffffffffffffff",
               "IFUZz-Zhzu": "eeeeeefffffffffffffffeeefffffffffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffffffffffffffeeeeeeffffffffffffffffffdddbddffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "vxvGfbUqBS": "eeeeeefffffffffffffffeeeffffeffffffffffffffffffffffefffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffeeeeeeffffffffffffffffffeeedddfffffffffffffffeeeeeeeeefffffffffffffffeeeddddddeeeffffffffffffffffffeeefffffffffefffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "w5DeiC8w2E": "eeeeeeffffffffffff9cceeefffffffffffffffffffffffffffeeffffffffffeeefffffffffaccfffffffffcddffffffeeeeffffffffffffffffffffeeeefffffffffffeeeffffffeeeeeefffffffffeeeffffffeeeaccffffffeffcddffffffdddfffffffffffffffffffffeeeffffffffffffffffffffffffaccfffffffffcddffffffeeeeffffffffffffffffffff",
               "0X4CzjvAMu": "eeefffffffffffffffeffeeefffffffffffffffffffffffffffffffffeeefffeeefffffffffffffffdeefffeeeffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "vxvGfbUqBS": "eeeeeefffffffffffffffeeeffffeffffffffffffffffffffffefffffffffffeeefffeeedeeffffffffffffffffffeeefffffffffffffffffffffeeeeeeffffffffffffffffffeeeeeefffffffffffffffeeeeeeeeefffffffffffffffeeeddddddeeeffffffffffffffffffeeefffffffffefffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "2M5NVOavAo": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeefffffffffeeefffffffffffffffffffffeeefffffffffeeeffffffffffffffffffeeefffffffffcddfffffffffeeefffffffffeeefffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "lVK3gKKpVD": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "PZGLrO-Mbb": "eeeeeeeeefffffffff9cceeefffeeeeeefffffffffffffffeffeefeeefffffffffffffffeeeeeeddddeeeeefffeeeffffffeeeeeeeeeeeefffeeefffeeeeeeeeeeeeeeefffeeefffeeeeeeeeeeeeefffffeeefffeeeeeeeeeeeeeeefffeeefffdddeeeeeeeeeefffffeeefffeeeeeeeffeffeffeffeeeffffffeeeeeeeeeeeefffeeefffeeeeeeeeeeeeeeefffeeefff",
-              "jcOSAx7BCb": "eeeeeeffffffffffff9cceeefffeeefffffffffffffffffffffeeefffeeffffffffffffffffffffffeeefffffffffffffffffffffdeeffffffffffffeeeefeffffffffffffffffffdddeefffffffffffffffffffdeeeeeffffffffffffffffffdddfffffffffffffffffffffeeeffffffffffffffffffffffffeefffffffffffffffffffeeeeefffffffffffffffffff",
-              "ar1_H4IRlq": "eeeeeeffffffffffffbddeeefffeeeeeeeeeeeeeeeeefeeefffeeeeeeeeeeeedddeefeeeffffffeeeeeeeeeeeefffeeefffffffffeeeffffffffffffeeefffffffffffffffefffffeeeeefeeeeeefefeeefefeeedddeeeeeeeeefefeeeeefeeedddfffeeeeeeffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "lVK3gKKpVD": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeefffffffffffffffdeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "PZGLrO-Mbb": "eeeeeeeeefffffffff9cceeefffeeeeeefffffffffffffffeffeeeeeefffffffffffffffeeeeeeddddeeeeefffeeeffffffeeeeeeeeeeeefffeeefffeeeeeeeeeeeeeeefffeeefffeeeeeeeeeeeeefffffeeefffeeeeeeeeeeeeeeefffeeefffdddeeeeeeeeeefffffeeefffeeeeeeeffeffeffeffeeeffffffeefeeeeeeeeefffeeefffeeeeeeeeeeeeeeefffeeefff",
               "UWQSbCXDGu": "eeeeeeffffffffffffeffeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "ar1_H4IRlq": "eeeeeeffffffffffffbddeeefffeeeeeeeeeeeeeeeefeeeefffeeeeeeeeeeeedddeeeeeeffffffeeeeeeeeeeeefffeeefffffffffeeeffffffffffffeeeeffffffffffffffffffffeeeeefeeeeeeeffeeefeeeeedddeeeeeeeeefefeeefefeeedddfffeeeeeeffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "jcOSAx7BCb": "eeeeeeffffffffffff9cceeefffeeefffffffffffffffffffffeeefffeeffffffffffffffffffffffeeefffffffffffffffffffffdeeffffffffffffeeeefeffffffffffffffffffdddeefffffffffffffffffffdeeeeeffffffffffffffffffdddfffffffffffffffffffffeeeffffffffffffffffffffffffeefffffffffffffffffffeeeeefffffffffffffffffff",
               "X2ky5U1DaR": "eeeeeefffffffffffffffeeeffffffffffffffffffffffffffffffeeefffeeefffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffeeeffffffffffeefffffffffdddfffffffffeeefffffffffeeefffffffffeddfffffffffdddffffffffffeefffffffffeeeffffffffffeefffffffffffffffffffffeeefffffffffeeefffffffffeeefffffffff",
-              "8cDtEJGYiv": "eeeeeeffffffffffffbddeeefffeeefffffffffffffffcddfffffffffffffffffffffffffffffffffffffffffffffffffffeeefffeeeffffffeeefffeeeeeeffffffffffffffffffdddeeeffffffeeeefeffffffdeeeeeeeefffdedfffeeeeeedddeeeeeefffdeeefefffeeeeeeffffffffffffffffffffffffeeeffffffeeeffffffeeeeeeeeeffffffdeeefeeeeeee",
-              "zshQ6PlOE5": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeefffffffffffefffffffffffffffffffffffdeefffffffffffffffffffffeeefffeeefffffffffffffffeeefffdddeeeffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffcddfffffffffeeefffffffffffffffffffff",
               "M-bNyMGZqk": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeeeeeffffffffffffacceffffffffffffffffffffeffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "zshQ6PlOE5": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeefffffffffffefffffffffffffffffffffffdeefffffffffffffffffffffeeefffeeefffffffffffffffeeefffdddeeeffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffcddfffffffffeeefffffffffffffffffffff",
+              "8cDtEJGYiv": "eeeeeeffffffffffffbddeeefffeeefffffffffffffffcddfffffffffffffffffffffffffffffffffffffffffffffffffffeeefffeeeffffffeeefffeeeeeeffffffffffffffffffdddeeeffffffeeeefeffffffdeeeeeeeefffdedfffeeeeeedddeeeeeefffdeeefefffeeeeeeffffffffffffffffffffffffeeeffffffeeeffffffeeeeeeeeeffffffdeeefeeeeeee",
               "CXa6ZjM0ZS": "eeeeeefffffffffffffffeeefffbcceeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "I9A0mf4DKR": "eeeeeefffffffffffffffeeeffffffeffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeeeeefffffffffffffffeeeeeeffffffffffffffffffdddfffffffffffffffffffffeeecddffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "I9A0mf4DKR": "eeeeeefffffffffffffffeeeffffffeffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeeeeefffffffffffffffeeeeeeffffffffffffffffffdddeeeffffffffffffffffffeeecddffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "Ffeg1FYstQ": "eeeeeefffffffffffffffeeefffeeeeeefffffffffffffffeffeeeeeefffffffffffffffeeeeeeffffffffffffffffffffffffffffffffffffffffffeeefffffffffefffffffffffeeefffffffffdeefffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "efPo7Y4DLU": "eeeeeefffffffffffffffeeefffeeefffffffffffffffffffffeeeeeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddeeeffffffffffffffffffdeeeeeffffffffffffffffffdddeeeffffffffffffffffffeeeeeefffffffffffffffffffffbddffffffffffffffffffeeedeeffffffffffffffffff",
               "6JvHWmg3aX": "eeeeeefffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffeeefffffffffeeeeeeffffffffffffffffffdddbddffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "hqAYaJg_2y": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffeeeeeeffffffffffffffffffdddeeeffffffffffffffffffdee9ccffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "ey2gKOaEzL": "eeeeeefffffffffffffffeeeffffffeeeffffffffffffffffffeeefffffffffffffffffffffeeeeeefffffffffffffffffffffffffffffffffffffffeeeeeeffffffffffffffffffdddfffffffffffffffffffffeeefffffffffdeefffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "efPo7Y4DLU": "eeeeeefffffffffffffffeeefffeeefffffffffffffffffffffeeeeeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddeeeffffffffffffffffffdeeeeeffffffffffffffffffdddeeeffffffffffffffffffeeeeeefffffffffffffffffffffbddffffffffffffffffffeeedeeffffffffffffffffff",
+              "sgvVlsLefv": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffbccfffeeeeeefffffffffeeeeeefffeeeffffffffffffdddffffffeeefffffffffeeeeeefffeeeeeeffffffffffffefffffdddfffffffffffffffdfffffdeefffffffffffffffefffffdddfffffffffffffffffffffeeeffffffffffffffffffeeeffffffffffffffffffffffffeeefffffffffffffffffffff",
               "l8WmFkZrry": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeefffffffffeeefffffffffffffffeeeeeeeeeeeeffffffeeeffffffffffffffffffeeeeeeffffffffffffffffffdddfffffffffffffffffffffdeeeeeeeefffffffffffffffdddeffffffffffffffffffffeee9ccffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "gSYgixAv0q": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeefffeeefffffffffffffffffffffeeeeeeeeeeeeffffffeeeffffffffffffffffffeeeeeeffffffffffffffffffddddeeefffffffffffffffffdeecddffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "es-aG6i7IF": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeefffffffffffffffffffffeeeffffffeeefffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeeceeffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "sgvVlsLefv": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffbccfffeeeeeefffffffffeeeeeefffeeeffffffffffffdddffffffeeefffffffffeeeeeefffeeeeeeffffffffffffefffffdddfffffffffffffffdfffffdeefffffffffffffffefffffdddfffffffffffffffffffffeeeffffffffffffffffffeeeffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "pKl19UjPXB": "eeeeeefffeeeffffffacceeefffeeeeeeeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "hWuS2hr-OA": "eeeeeefffffffffffffffeeefffffffffffffffffffffffffffeeefffffffffffffffffffffeeeeeeffffffffffffffffffeeeeeefffffffffffffffeeeeeeeeeeeeeeefffffffffeeeeeeffffffffffffffffffeeeeeeeeeeeeffffffffffffdddeeeffffffffffffffffffdddeeeffffffffffffeeefffffffefffffffffffffeeefffeeefffffffffffffffeee9cc",
+              "es-aG6i7IF": "eeeeeeeeeffffffffffffeeefffeeeeeeffffffdddeeeeeffffeeeeeeffffffeeeeeeeeefffeffeeeefffffeeefffffffffffffffffffffeeeffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "pKl19UjPXB": "eeeeeeffffffffffffeffffffffeeeffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "9ZifP0cC6R": "eeeeeeffffffffffffeffeeefffeeedddeeeeeecddedeeeefffeeeeeeeeeeeededeeeeeefffffffefffffffeeeffffffffffffffffffffffffffffffeeefffeeeffffffeffffffffeeefffeeefffffffffffffffeeeeeefffeeeffffffffffffdddffffffeeeffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "iyELFzoB4j": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeefeeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "fZdJ2cDfdy": "eeeeeefffffffffffffffeeefffeeefffffffffffffffcddfffeeeffffeeffffffeefcddfffeeefffffffffeeefffffffffeefffffffffffffffffffeeeeeefffeeeffffffeeeeeeeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "juWwMCxjDS": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeefffeeefffeeefffffffffeeefffeeefffeeefffeeefffeeefffeeeeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "l4hOjZUzAE": "eeeeeefffffffffffffffeeeffffffeeeffffffffffffffffffeeeeeeeeeeeefffffffffffffffeeeeeeeeeeeeeeeeeefffeeeffffffffffffffffffeeedeeffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "R37co1cMMc": "eeeeeefffffffffffffffeeeffffffffffffffffffffffffffffffffffffcddfffffffffffffffffffffefffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "juWwMCxjDS": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeefffeeefffeeefffffffffeeefffeeefffeeefffeeefffeeefffeeeeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "JtuZktR9JZ": "eeeeeefffffffffbddfffeeeffffeeffffffffffffeeefffeffeeefffeeeeeeeeeeeeeffeeefeffffffffffffffffaccffffffffffffffffffffffffeeeeeeeeeffeffffffffffffeeeeeeeeeffefffffffffeeeeeefffeeefffffffffffffffdddfffeeefffffffffffffffeeeeeeffffffffffffffffffffffeeffffffffffffffffffeeefffffffffffffffffffff",
               "e7dUXQWI4r": "eeeeeefffffffffffffffeeeefffffffffffffffffeeebddefefffffffffffffffdddeeeffffffffffffffffffefffffffffffffffffffffffffffffeeefffffffffffffffffffffeeeffffffffffffeffffffffeeeffffffffffffeeeffffffddddeedefdefffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "CpXzW0aYAC": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeefffffffffffffffffffffffffffffffffffffff8bbeeefffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "USCkaIhpOI": "eeeeeeffffffffffffefeeeefffdddeeeeeeeeefffeeeffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeffffffffffffeeefffeeefffffffffffffffdddfffeeefffffffffffffffeeefffeeeeeeffffffffffffdddffffeffffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffeeefffefffffffffffffffff",
               "K-VDldI-x4": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeefffffffffffffffeeefffeeefffffffffffffffbdcffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "CpXzW0aYAC": "eeeeeefffffffffffffffeeefffeeeeeeffffffffffffffffffeeeeeeeeefffffffffffffffffffffffffffffffffffffff8bbeeefffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "80V5jk_7Qt": "eeeeeefffffffffffffffeeefffdeeeeeefffffffffffffffffeeeeeefffeeefffffffffffffffffffffeeefffffffffffffffffffffefffffffffffeeefffffffffbdcfffffffffdddfffeeefffffffffffffffdeeeeeeeefffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "USCkaIhpOI": "eeeeeeffffffffffffefeeeefffdddeeeeeeeeefffeeeffffffeeeffffffffffffffffffdeefffffffffffffffffffffffffffeeeeeeffffffffffffeeefffeeefffffffffffffffeeefffeeefffffffffffffffeeefffeeeeeeffffffffffffdddffffeffffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffeeefffefffffffffffffffff",
               "T2K6NcuD_o": "eeeeeeffffffffffffbdceeefffffffffffffffffffffffffffeeefffefffffffffffffffffeeefffefffffffffffffffffeeefffeffffffffffffffeeeeeefffeffffffffffffffdddeeefffeffffffffffffffeeeeeefffeffffffffffffffdddeeefffeffffffffffffffeeeeeefffffffffffffffffffffeeeffffffffffffffffffeeeeeefffeffffffffffffff",
-              "wmqQihPLZ8": "eeeeeeffffffffffffbddeeefffffffffffffffffffffffffffeffffffffffffffffffffffffffeeeffffffffffffffffffeffeeefffeffeeeeeefffeeefffeeefffefffffeeefffdddfffeeefffffffffefffffeeefffeeefffffffffefffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffefffffffffffffffffeeefffeeefffffffffefefff",
               "xU6uG9CuDr": "eeeeeeffffffffffffbddeeefffeeefffffffffeeefffffffffeeefeeffffffffffffffffffeffeeeeeeeefeeeeeefffffffffeeeeeefffeffffffffeeefffeeeeeeffeeefffffffdddfffeeeeeefffeefffffffeeefffeeeeeefeeeeeffffffdddfffeeefffffffffffffffeeefffdeeeeeeffeeeeeefffffffffeeeeeefffeeeffffffeeefffeeeeeeffeeeeffffff",
-              "hH5oVSACS2": "eeeeeeffffffffffffacceeefffeeefffffffffeeefffffffffeffeeeeeeeffeeeeeefffffffffeeeeeeffffffffffffffffffeeeeeeeffeeeffffffeeefffeeeeeefffeeeffffffdddfffeeeeeeeefeeeefffffeeefffeeeeeeffffffffffffdddeffeeeeeeeeeeeeeeefffeeefffffffffffffffffffffffffffffffffeffeffffffffeeefffffffffffffffffffff",
+              "wmqQihPLZ8": "eeeeeeffffffffffffbddeeefffffffffffffffffffffffffffeffffffffffffffffffffffffffeeefffffffffeeeffffffeffeeefffeffeeeeeefffeeefffeeefffefffffeeefffdddfffeeefffffffffefefffeeefffeeefffffffffefffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffefffffffffffffffffeeefffeeefffffffffefefff",
               "Q-V3G8-Rhf": "eeeeeeffffffffffffacceeefffeeeeeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "hH5oVSACS2": "eeeeeeffffffffffffacceeefffeeefffffffffeeefffffffffeffeeeeeeeffeeeeeefffffffffeeeeeeffffffffffffffffffeeeeeeeffeeeffffffeeefffeeeeeefffeeeffffffdddfffeeeeeeeefeeeefffffeeefffeeeeeeffffffffffffdddeffeeeeeeeeeeeeeeefffeeefffffffffffffffffffffffffffffffffeffeffffffffeeefffffffffffffffffffff",
               "LIwFvFCKia": "eeeeeefffffffffffffffeeefffeeeffffffffffffdeefffffffffffffffffffffeeefffffffffefffffffffffffffffffffffeffefeffffffffffffeeeeeeffffffffffffffffffdddcedffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "MbgmSarO3F": "eeeeeeeffffffffffffffeeefffeeeeefeffeffffffffceefffeeeeefffffffffffffdeeffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "hMKjc_odZd": "eeeeeeffffffffffffdeeeeefffdeeeffeeefffeeeeeeffffffeefefffffeeeeeefffffffffeefffffffeeeffffffffffffeeffffffffffeefdeefffeeeeffffffffffffffaccfffdddeffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeeeffffffffffffffffffff",
-              "jKP_tH1947": "eeeeeefffffffffffffffeeefffdeedeeffffffffffffffffffeffefffffffffffffffffffffffffffffeeeffffffffffffeeeffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "BAZliMZXE1": "eeeeeeffffffffffffeffffffffeeeffffffffffffffffffffffffeeefffffffffffffffffffffeeeffffffffffffeeeffffffeeefffffffffffffffeeefffeeefffffffffffffffdddfffeeefffffffffffffffdeefffeeefffffffffffffffdddfffeeefffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffeeefffeeefffffffffffffff",
               "dl4NwM1wJV": "eeeeeeffffffffffffdeeeeeffffeeeeefffffffffffffffffffffeeeffffffffffffffffffffffeefffffffffffffffffffffeeefffffffffffffffeeefffeeefffffffffffffffdddffffeefffffffffffffffeeefffeddfffffffffffffffdddfffffffffffffffffffffeeefffeeeffffffffffffffffffffffeefffffffffffffffeeefffeeefffffffffffffff",
+              "BAZliMZXE1": "eeeeeeffffffffffffeffffffffeeeffffffffffffffffffffffffeeefffffffffffffffffffffeeeffffffffffffeeeffffffeeefffffffffffffffeeefffeeefffffffffffffffdddfffeeefffffffffffffffdeefffeeefffffffffffffffdddfffeeefffffffffffffffeeefffeeefffffffffffffffffffffeeefffffffffffffffeeefffeeefffffffffffffff",
+              "jKP_tH1947": "eeeeeefffffffffffffffeeefffdeedeeffffffffffffffffffeffefffffffffffffffffffffffffffffeeeffffffffffffeeeffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdeefffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "lNb4jxqWjI": "eeeeeeffffffffffffeeeeeefffffffffffffffffffffffffffffffffeeeeeeeeefffffffffeefeffeeeeeeeeeeeffffffffffeefeeeeeeeeeeeefffeeeffffffffffeeeeeffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "Qqa6oiY8Oe": "eeeeeefffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffffffffccccccfffffffffffffffffffffffffffffffffffffffeeeffffffffffffeefffffffeeeeeefffffffffddfeefeffeeefffcdfcdffffdeeffffffbccffffffffffffddefffeeeeeeffffffffffffddefffeeeffffffffffffffffffffffffeeefffffffffffffffffffff",
               "IP8fgIieXS": "eeeeeeeeffffffffffacceeefffffffffffffffffffffffffffeefefefffefeeeefffffffffeeeffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "Qqa6oiY8Oe": "eeeeeefffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffffffffccccccfffffffffffffffffffffffffffffffffffffffeeeffffffffffffeefffffffeeeeeefffffffffddfeefeffeeefffcdfcdffffdeeffffffbccffffffffffffddefffeeeeeeffffffffffffddefffeeeffffffffffffffffffffffffeeefffffffffffffffffffff",
               "GtpuswSI5c": "eeeeeefffffffffffffffffffffffeffffffffffffffffffffffffeefffffffffffffefeffffffeeeffffffffffffeffffffffeefffffffffffffeffeeefffeeeffffffffffffeffeeefffeeeffffffffffffeffdddfffeeeffffffffffffeffdddfffeeeffffffffffffeffeeefffeefffffffffffffeffffffffeefffffffffffffeffeeefffddeffefffffffffeff",
               "l7LFwuXjUx": "eeeeeefffffffffffffffeeefffeeefffffffffffffffffffffeeeeeeffffffffffffffffffeeeffffffffffffeeeffffffeeefffeeefffeeeeeefffeeedeeeffffffffeeeffffffeeecddefffffffffffffffffeeefffffffffffffffffffffbccfffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "Gm2Iun7FlT": "eeeeeefffffffffdeeeeeeeefffeefeeeffffffffffffffffffeeeeeeffffffffffffffffffeeeeeeeeefffffffffffffffeeeeeefffffffffffffffeeeeeeeeeeeeffffffffffffeeeeeeeeeeeeeeefffffffffeeeeeeeeeeeeffffffffffffbcceeeeeeeeeffffffffffffeeeeeeeeeeeeeeeffffffffffffeeeffffffffffffffffffeeeeeeeeefffffffffffffff",
               "KJm1cLs82d": "eeeeeefffffffffffffffeeefffdedeeeeeeeeeeeeeeeeeefffeeeeeefffeeeeeefffffffffeeeeefffffffffffffcddffffffffffffffffffffffffeeeffffeffffffffffffffffeeefffeeffffffffffffffffeeeeeefeeffffffddeffffffdddfffeeefffffffffffffffdddeeeeeeffffffffffffffffffeeeffffffffffffffffffeeefffffffffffffffffffff",
-              "yolUdq9anF": "eeeeeeffffffffffffeffeeefffeeeffffffeeefffeeeffffffeeefffffffffffffffffffffeeefffffffffffffffaccfffeeeeeefffffffffffffffeeefffeeefffffffffffffffeeeeeeeeeffffffedfffffffeeefffeeeffffffeefffffffbccfffedefffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
-              "bWv4cFC_6N": "eeeeeeffffffffffffeeeeeefffeeeeeefffffffffceeffffffeeeeeeeeeffffffdeeffffffefffffcddddddeddedcddfffffffffeeeeffeffeffeeeeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "bWv4cFC_6N": "eeeeeeeeefffffffffeffeeefffeeefffeeeeeeeeeeefffffffeeefffffffeeeeeeefffffffffffffeeefffffffffffffffffffffeeeffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffeeefffffffffffffffffffffdddfffffffffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
+              "yolUdq9anF": "eeeeeeffffffffffffeffeeefffeeeffffffeeefffeeeffffffeeefffffffffffffffffffffeeefffffffffffffffbdcfffeeeeeefffffffffffffffeeefffeeefffffffffffffffeeeeeeeeeffffffedfffffffeeefffeeeffffffeefffffffbccfffedefffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "Lw7NWwX_Bs": "eeeeeefffffffffffffffeeefffdeedeeefffffffffffffffffdeeeeeeffdddffffffffffffeeeeeefffeeeeeefffffffffeeeeeeefeefffffffffffeeeeffeeefffffffffffffffeeeeffffffffffffffffffffeeeeeeeeefffffffffffffffdddeefeeefffffffffffffffdddfffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffff",
               "L-mQlbqkx2": "eeeeeefffffffffffffffeeefffdedeeeeedeedeedeefeeffffeeeffffeefeefeefeffeffffffffffffffffffffffaccffffffeeeffffffffffffceeeeefffeffffffffffffffdfeeeefffefeffffffffffffdfeeeefffffffffffffffffffffdddfffeeefffffffffffffffdddfffeeeffffffffffffffffffffffeefffffffffffffffeeeeeeffffffffffffffffff",
+              "3t9ga7Wk7m": "fffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffeeeeeeffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeffffffffffffeeeeeefffffffffffffff9cb",
               "9q_mNLCeoB": "fffffffffffffffffffeffffffffffffffffeffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeeefffeeeeeeeeeeeeeeeeeeffffffffffffeeeeeeeeeeeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeefffffffffffffffffffffffffffffffffffffffffffffffffff",
               "aE6EkOyfGd": "fffffffffffffffffffefffffffeeeffffffffffffffffffeeeeeeeeefffdddffffffffffffffffffffffeeeeeeeefffefffffffffffeffeeeeeefffeeeeeeeeefffeeefeeffeffffffffffffaddffffffffffffeeedddedceeeeeefffffffffeffeeeeeeeeeeeeeeefffffffffeeeeeeeeeeeeeeeeeeffffffeeeeeeeeeffffffffffffffeeeeeeeeeeeeeeeeffffff",
-              "3t9ga7Wk7m": "fffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffeeefffffffffeeeeeeffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeffffffffffffeeeeeefffffffffffffff9cb",
               "2Hxj7T4O5O": "fffffffffffffffffffeffffefffffffffffffffffffffffffffffddddddeeefffffffffffffffffffffffffffffffffeeeddddddfffffffffffffffeeedddeeefffffffffffffffeeeeeedddeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-              "zgbQBphAoz": "fffffffffffffffffffeffffeffeeeffffffffffffffffffccc9aacccfffffffffffffff9cb6a96aa7aa7aa6aa6aa9ccfffeeeffffffffffffffffffeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
               "-oBJtsQrG3": "fffeeefeeffffffffffefffffeefeeabb9bb9bbdddfeefeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-              "JoBlmnr2e2": "fffeeeffffff9bbffffeffffeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeedddeffeffeffeffeffeffcddccccdccdcddddeedffdeeeeeeddeedfffffffffffffeeeeeeeeeeeffffffffffffffeeeeddddddeeefffffffffffefeeeddeedeedfeefffffffff",
-              "fHuriO4YSU": "fffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffeeeddddddddddddeeeeeefffffffffffffffffffffffffffffffffeeefffeeeffffffffffffeeeffffffeeeffffffeeefffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeffffffffffffbdd9cb9cb9ccacc9cb9cbbddffffffffffffffffffffffff",
-              "WeE8CIjKNo": "fffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffeeedddddddddddddddeeefffffffffffffffffffffffffffffffffffffffffffffffffffcddbddeeefffeeefffeeefffeeeeeeffffffffffffffffffffffffffffffeeefffffffffeeeeeeeeeffffffffffffffffffeeeffffffffffffffffffeffdeeffffffffffffffffff"
+              "JoBlmnr2e2": "fffeeeffffff9bbffffeffffeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeedddeffeffeffeffeffeffcddccccdccdcddddeedffdeeeeeeedeedeeefffffffffffeeeeeeeeeeffffffffffffffeeeeddddddfffffffffffffffeeeeddeedeedfeefffffffff",
+              "zgbQBphAoz": "fffffffffffffffffffeffffeffeeeffffffffffffffffffddd888cccfffffffffffffff9cb6a96aa7aa7aa6aa6aa9ccfffeeeffffffffffffffffffeeeeeefffffffffffffffffffffffffffffffffffffffffffffeeefffffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "WeE8CIjKNo": "fffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffeeedddddddddddddddeeefffffffffffffffffffffffffffffffffffffffffffffffffffcddbddeeefffeeefffeeefffeeeeeeffffffffffffffffffffffffffffffeeefffffffffeeeeeeeeeffffffffffffffffffeeeffffffffffffffffffeffdeeffffffffffffffffff",
+              "T5Cwa8S4XG": "fffffffffffffffffffefffffffffffffeeefffffffffffffffffffffeeeeeeffffffffffffeeeeeefffffffffeeeffffffeeeeeefffffffffffffffffffffffffffeeefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeedddeeeffffffffffffeeeeeeeeeeeefff9bb6a98bbfffffffffffffff"
             }
           }
         },
         {
           "id": "visual",
           "status": "warn",
-          "seconds": 291
+          "seconds": 300
         },
         {
           "id": "browser",
           "status": "pass",
-          "seconds": 712
+          "seconds": 759
         },
         {
           "id": "queries",
@@ -370,198 +363,200 @@
         {
           "id": "cpu",
           "status": "warn",
-          "seconds": 66,
+          "seconds": 67,
           "cpu": [
             {
               "path": "/providers",
-              "ms": 15.9,
-              "median": 19,
-              "slower": true
+              "ms": 16.3,
+              "median": 20.4
             },
             {
               "path": "/audit",
-              "ms": 10.5,
-              "median": 11.4
+              "ms": 12,
+              "median": 12.6
             },
             {
               "path": "/calendar",
-              "ms": 10.2,
-              "median": 11.3
-            },
-            {
-              "path": "/look",
-              "ms": 10.1,
-              "median": 11.4
+              "ms": 9.6,
+              "median": 10.9
             },
             {
               "path": "/health",
-              "ms": 9.5,
-              "median": 10.7
+              "ms": 9,
+              "median": 10.9
             },
             {
-              "path": "/github",
-              "ms": 8,
-              "median": 8.7,
+              "path": "/look",
+              "ms": 8.9,
+              "median": 10.3
+            },
+            {
+              "path": "/",
+              "ms": 8.6,
+              "median": 9.7,
               "slower": true
             },
             {
-              "path": "/backup",
-              "ms": 7.9,
-              "median": 8.7
-            },
-            {
               "path": "/customers",
-              "ms": 7.1,
-              "median": 7.4
+              "ms": 7,
+              "median": 7.8
             },
             {
-              "path": "/notifications",
-              "ms": 6.6,
-              "median": 7
+              "path": "/backup",
+              "ms": 6.8,
+              "median": 9
             },
             {
-              "path": "/alerts",
+              "path": "/announcements",
               "ms": 6.2,
-              "median": 6.4
-            },
-            {
-              "path": "/data",
-              "ms": 6.2,
-              "median": 6.4
-            },
-            {
-              "path": "/records",
-              "ms": 6.1,
               "median": 6.4
             },
             {
               "path": "/people",
-              "ms": 6,
-              "median": 6.7
+              "ms": 6.2,
+              "median": 7.4
             },
             {
-              "path": "/bookings",
-              "ms": 6,
-              "median": 6.5
-            },
-            {
-              "path": "/ai",
-              "ms": 6,
-              "median": 6.7
+              "path": "/receiving",
+              "ms": 6.1,
+              "median": 6.6
             },
             {
               "path": "/privacy",
-              "ms": 5.9,
-              "median": 6.3
-            },
-            {
-              "path": "/email",
-              "ms": 5.7,
-              "median": 6.5
+              "ms": 6,
+              "median": 6.9
             },
             {
               "path": "/approvals",
-              "ms": 5.7,
-              "median": 6.1
+              "ms": 6,
+              "median": 6.5
             },
             {
               "path": "/shipping",
-              "ms": 5.7,
-              "median": 6.4
+              "ms": 5.9,
+              "median": 6.8
             },
             {
-              "path": "/expenses",
-              "ms": 5.5,
+              "path": "/timeclock",
+              "ms": 5.9,
+              "median": 6.7,
+              "slower": true
+            },
+            {
+              "path": "/automations",
+              "ms": 5.9,
+              "median": 6.5
+            },
+            {
+              "path": "/jobs",
+              "ms": 5.8,
               "median": 6.1
             },
             {
-              "path": "/developer",
-              "ms": 5.5,
-              "median": 6.7
+              "path": "/timeoff",
+              "ms": 5.8,
+              "median": 6.3,
+              "slower": true
+            },
+            {
+              "path": "/files",
+              "ms": 5.8,
+              "median": 6.2
+            },
+            {
+              "path": "/alerts",
+              "ms": 5.7,
+              "median": 7.2
+            },
+            {
+              "path": "/notifications",
+              "ms": 5.7,
+              "median": 7.1
+            },
+            {
+              "path": "/invoices",
+              "ms": 5.7,
+              "median": 6.8
+            },
+            {
+              "path": "/expenses",
+              "ms": 5.6,
+              "median": 6.4
             },
             {
               "path": "/analytics",
-              "ms": 5.4,
-              "median": 5.9
+              "ms": 5.6,
+              "median": 5.8
             },
             {
-              "path": "/announcements",
-              "ms": 5.4,
-              "median": 6
+              "path": "/github",
+              "ms": 5.5,
+              "median": 8.2
             },
             {
-              "path": "/access",
+              "path": "/bookings",
               "ms": 5.4,
               "median": 6.9
             },
             {
-              "path": "/receiving",
-              "ms": 5.3,
+              "path": "/quotes",
+              "ms": 5.4,
               "median": 6.8
             },
             {
-              "path": "/files",
+              "path": "/assets",
               "ms": 5.3,
-              "median": 6.2
+              "median": 6.3,
+              "slower": true
             },
             {
-              "path": "/automations",
+              "path": "/data",
               "ms": 5.3,
-              "median": 6
-            },
-            {
-              "path": "/quotes",
-              "ms": 5.2,
-              "median": 7.5
-            },
-            {
-              "path": "/campaigns",
-              "ms": 5.1,
-              "median": 5.9
-            },
-            {
-              "path": "/jobs",
-              "ms": 5.1,
-              "median": 5.6
-            },
-            {
-              "path": "/invoices",
-              "ms": 5.1,
-              "median": 6.4
-            },
-            {
-              "path": "/tasks",
-              "ms": 5.1,
               "median": 6.5
             },
             {
-              "path": "/",
-              "ms": 4.6,
-              "median": 9.9
+              "path": "/ai",
+              "ms": 5,
+              "median": 6.7
+            },
+            {
+              "path": "/access",
+              "ms": 5,
+              "median": 6.2
+            },
+            {
+              "path": "/tasks",
+              "ms": 5,
+              "median": 6.2
             },
             {
               "path": "/shifts",
-              "ms": 4.6,
-              "median": 6.1
+              "ms": 5,
+              "median": 6.3
             },
             {
-              "path": "/timeclock",
-              "ms": 4.3,
+              "path": "/email",
+              "ms": 4.9,
+              "median": 5.7
+            },
+            {
+              "path": "/records",
+              "ms": 4.8,
+              "median": 6.4
+            },
+            {
+              "path": "/campaigns",
+              "ms": 4.6,
               "median": 6
             },
             {
-              "path": "/assets",
-              "ms": 4,
-              "median": 5.9
-            },
-            {
-              "path": "/timeoff",
-              "ms": 4,
-              "median": 6.1
+              "path": "/developer",
+              "ms": 3.7,
+              "median": 6.3
             },
             {
               "path": "/settings",
-              "ms": 1.1,
+              "ms": 1.2,
               "median": 1.3
             }
           ]
@@ -569,101 +564,105 @@
         {
           "id": "scale",
           "status": "warn",
-          "seconds": 1068,
+          "seconds": 1073,
           "cpu": [
             {
               "path": "/",
-              "ms": 8.6,
-              "median": 9
+              "ms": 7.3,
+              "median": 8.2
             }
           ],
           "reads": {
-            "/": 28646,
+            "/": 25024,
             "/quotes/new": 1326,
             "/records/new": 1103,
-            "/timeoff?view=ask": 1449,
+            "/timeoff?view=ask": 1417,
             "/invoices/new": 5160,
-            "/announcements/write": 3323,
+            "/announcements/write": 3243,
             "/customers (search)": 1623,
-            "/stock": 5092,
-            "/stock (search)": 3848,
-            "/forms/new": 3241,
-            "/people/invite": 3367,
-            "/access/keys/new": 1199,
-            "/automations/new": 1740,
-            "/calendar/month": 9086,
-            "/calendar": 2983,
-            "/calendar/day": 2983,
-            "/calendar/mine": 2983,
+            "/stock": 5093,
+            "/stock (search)": 3849,
+            "/forms/new": 3240,
+            "/fieldjobs/new": 1696,
+            "/people/invite": 3378,
+            "/access": 2595,
+            "/access (search)": 2138,
+            "/access/keys/new": 1183,
+            "/automations/new": 1736,
+            "/calendar/month": 8438,
+            "/calendar": 2335,
+            "/calendar/day": 2335,
+            "/calendar/mine": 2335,
             "/crm/clients": 9162,
-            "/forms": 3245,
+            "/forms": 3244,
             "/crm/contacts": 1240,
             "/crm/contacts (search)": 1744,
             "/crm/companies": 1193,
             "/crm/companies (search)": 1746,
             "/crm/deals": 2300,
             "/crm/deals (search)": 2192,
-            "/crm/today": 5946,
+            "/crm/today": 6557,
             "/quotes": 4031,
             "/quotes (search)": 4031,
-            "/invoices": 7371,
-            "/invoices (search)": 4557,
-            "/records": 1353,
-            "/records (search)": 1353,
-            "/announcements": 4536,
-            "/announcements (search)": 4536,
-            "/announcements/past": 6236,
-            "/announcements/past (search)": 6236,
-            "/staffdocs": 1627,
-            "/staffdocs/starting": 1592,
-            "/analytics/services": 24022,
-            "/settings/home": 1358,
-            "/settings/home (search)": 1358,
-            "/people": 1978,
-            "/people (search)": 1521,
-            "/access": 3339,
-            "/people/places": 2050,
-            "/access/decisions": 1395,
-            "/access/vendor": 5858,
-            "/providers": 1385,
-            "/providers (search)": 1385,
-            "/providers?view=browse": 3284,
-            "/access/keys": 1400,
-            "/automations": 1755,
-            "/audit": 9787,
-            "/access/mine": 9678,
-            "/forms/:id?view=new": 3352,
-            "/forms/:id?view=new (search)": 3352,
-            "/campaigns/seed-c3": 1311,
-            "/invoices?view=overdue": 3509,
-            "/invoices?view=overdue (search)": 3509,
-            "/stock?view=low": 6603,
-            "/stock?view=low (search)": 3603,
-            "/staffdocs/check": 1632,
-            "/staffdocs/list?view=due": 1670,
-            "/staffdocs/list?view=due (search)": 1670,
-            "/goals/:id": 66531,
+            "/invoices": 7370,
+            "/invoices (search)": 4556,
+            "/records": 1354,
+            "/records (search)": 1354,
+            "/announcements": 4455,
+            "/announcements (search)": 4455,
+            "/announcements/past": 6156,
+            "/announcements/past (search)": 6156,
+            "/staffdocs": 1595,
+            "/staffdocs/starting": 1560,
+            "/analytics/services": 5744,
+            "/settings/home": 1327,
+            "/settings/home (search)": 1327,
+            "/people": 1716,
+            "/people (search)": 1716,
+            "/people/places": 2102,
+            "/people/places (search)": 2102,
+            "/access/decisions": 3015,
+            "/people/sign-in": 8487,
+            "/people/sign-in (search)": 8487,
+            "/access/vendor": 5784,
+            "/providers": 1100,
+            "/providers (search)": 1100,
+            "/providers?view=browse": 3532,
+            "/access/keys": 1368,
+            "/automations": 1751,
+            "/audit": 8809,
+            "/access/mine": 1142,
+            "/forms/:id?view=new": 3334,
+            "/forms/:id?view=new (search)": 3334,
+            "/campaigns/seed-c3": 1300,
+            "/invoices?view=overdue": 3508,
+            "/invoices?view=overdue (search)": 3508,
+            "/stock?view=low": 6604,
+            "/stock?view=low (search)": 3604,
+            "/staffdocs/check": 1600,
+            "/staffdocs/list?view=due": 1638,
+            "/staffdocs/list?view=due (search)": 1638,
+            "/goals/:id": 7153,
+            "/access/reviews/:id": 3060,
             "/quotes?view=accepted": 3537,
             "/quotes?view=accepted (search)": 3537,
-            "/announcements/:id": 3329,
+            "/announcements/:id": 3248,
             "/crm/companies?view=clients": 2006,
-            "/audit (search)": 5878,
+            "/audit (search)": 5802,
             "/crm/reports": 9719,
-            "/announcements/removed": 2118,
-            "/announcements/removed (search)": 2118,
-            "api /api/iam/people": 1316,
-            "api /api/users/people": 1320,
-            "api /api/users/people (typing)": 1985,
+            "api /api/iam/people": 1284,
+            "api /api/users/people": 1288,
+            "api /api/users/people (typing)": 1937,
             "api /api/customers/people": 1617,
             "api /api/customers/people (typing)": 1611,
             "api /api/customers/people (word)": 1617,
-            "api /api/stock/items": 3842,
-            "api /api/stock/items (typing)": 3087,
-            "api /api/stock/items (word)": 5941,
-            "api /api/staffdocs/docs": 1745,
-            "api /api/staffdocs/docs (typing)": 1714,
-            "api /api/staffdocs/board": 1621,
-            "api /api/staffdocs/board (typing)": 1621,
+            "api /api/stock/items": 3843,
+            "api /api/stock/items (typing)": 3088,
+            "api /api/stock/items (word)": 5942,
+            "api /api/staffdocs/docs": 1713,
+            "api /api/staffdocs/docs (typing)": 1682,
+            "api /api/staffdocs/board": 1589,
+            "api /api/staffdocs/board (typing)": 1589,
             "api /api/quotes/quotes": 2024,
             "api /api/quotes/quotes (typing)": 2034,
             "api /api/quotes/quotes (word)": 2024,
@@ -689,176 +688,35 @@
             "api /api/crm/activities": 1608,
             "api /api/crm/activities/export": 1006,
             "api /api/crm/cases/board": 1550,
-            "api /api/audit/entries (typing)": 21826,
-            "api /api/audit/mine (typing)": 15027,
-            "api /api/crm/due": 1704,
+            "api /api/audit/entries (typing)": 29498,
+            "api /api/audit/mine (typing)": 22655,
+            "api /api/crm/due": 2104,
             "api /api/receiving/items?view=all": 2248,
             "api /api/crm/companies?view=clients": 1013,
             "api /api/crm/deal-figures": 1008,
             "api /api/crm/feed/deals": 2028,
             "api /api/crm/feed/activities": 1002,
-            "api /api/iam/todo": 1485,
-            "api /api/announcements/todo": 1111,
+            "api /api/iam/todo": 1510,
             "api /api/stock/todo": 1253,
-            "api /api/staffdocs/onboarding": 1590
+            "api /api/staffdocs/onboarding": 1558
           }
         },
         {
           "id": "fit",
           "status": "pass",
-          "seconds": 234
-        },
-        {
-          "id": "mutants",
-          "status": "warn",
-          "seconds": 443
-        },
-        {
-          "id": "tests",
-          "status": "fail",
-          "seconds": 3389,
-          "ledger": {
-            "rounds": 2,
-            "suiteSeconds": 2014,
-            "wasSuiteSeconds": 1758,
-            "files": [
-              {
-                "file": "packages/cli/test/client-modules.test.ts",
-                "ms": 71762,
-                "was": 63517
-              },
-              {
-                "file": "packages/cli/test/docs.test.ts",
-                "ms": 68403,
-                "was": 62881
-              },
-              {
-                "file": "packages/screens/test/ai-panel-fit.test.ts",
-                "ms": 57297,
-                "was": 52153
-              },
-              {
-                "file": "packages/screens/test/ai-flow.test.ts",
-                "ms": 52661,
-                "was": 40197
-              },
-              {
-                "file": "templates/client/test/screens.test.ts",
-                "ms": 51957,
-                "was": 53306
-              },
-              {
-                "file": "templates/client/test/junk-query.test.ts",
-                "ms": 51690,
-                "was": 51436
-              },
-              {
-                "file": "packages/cli/test/new-module.test.ts",
-                "ms": 48016,
-                "was": 43683
-              },
-              {
-                "file": "packages/cli/test/upgrade.test.ts",
-                "ms": 47098,
-                "was": 45363
-              },
-              {
-                "file": "packages/screens/test/ai-sees.test.ts",
-                "ms": 46277
-              },
-              {
-                "file": "packages/screens/test/nav.test.ts",
-                "ms": 44289,
-                "was": 37865
-              }
-            ],
-            "tests": [
-              {
-                "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
-                "ms": 51690,
-                "was": 51436
-              },
-              {
-                "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
-                "ms": 35623,
-                "was": 31852
-              },
-              {
-                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
-                "ms": 23712,
-                "was": 22291
-              },
-              {
-                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
-                "ms": 23355,
-                "was": 23036
-              },
-              {
-                "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
-                "ms": 19876,
-                "was": 18577
-              },
-              {
-                "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
-                "ms": 19114,
-                "was": 18039
-              },
-              {
-                "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
-                "ms": 17074,
-                "was": 16215
-              },
-              {
-                "test": "packages/screens/test/people-script.test.ts › one Save takes twenty people: with more it says so and sends nothing",
-                "ms": 13574,
-                "was": 12136
-              },
-              {
-                "test": "packages/screens/test/ai-flow.test.ts › a request becomes an automation: asked, practised, switched on (1280 px)",
-                "ms": 12691
-              },
-              {
-                "test": "packages/cli/test/client-modules.test.ts › oltrem check modules a migration not named for a module, or missing from its manifest, is refused",
-                "ms": 12424
-              }
-            ]
-          }
-        },
-        {
-          "id": "standard",
-          "status": "warn",
-          "seconds": 1
+          "seconds": 233
         },
         {
           "id": "audit",
-          "status": "warn",
-          "seconds": 297,
-          "run": "20261226T111627Z-62198c",
-          "commit": "beb8b94359e9aaf1bc4d152e4a18cbe6f8c5cc7c",
+          "status": "fail",
+          "seconds": 298,
+          "run": "20261227T223212Z-219b8d",
+          "commit": "cd865ff54495a98ec7fc827e6c57ece33b5812f2",
           "auditIds": [
-            "0d2be96b0b41",
-            "041e6af72d73",
-            "02e98950fa93",
-            "03893d5d5026",
-            "0646a5768bb5",
-            "00ad1b6c7f1f",
-            "0b8987fb4d9d",
-            "00d1f8db5daf",
-            "00c86fc0ae40",
-            "0435cd6731eb",
-            "09821561e80e",
-            "0e3ed6708b9c",
-            "0cac8bd400cc",
-            "0c52202e3e95",
-            "0f5a188e6295",
-            "0c18f2e781c7",
-            "074462c44af9",
             "077fd4327ccc",
             "033040cfda4a",
             "01b7a1f58b0e",
             "0126202b4038",
-            "0f4764107f95",
-            "05e68b4bc999",
             "06678573dc61",
             "07ccffb8a610",
             "075f2984e9ed",
@@ -868,15 +726,12 @@
             "099c3cd0379c",
             "0690bafe6a79",
             "05b8ba42856e",
-            "0becb76b61ed",
             "0b48ab066845",
             "0837cffcfc3a",
-            "06055591cb47",
             "0ef98ffea8b2",
             "0e545c691d67",
             "00f559d804b8",
-            "0c2b958b1c9b",
-            "03372b1dbd12",
+            "063b4af2f0c2",
             "00e9085adfed",
             "0c8038b50b90",
             "038b9257156e",
@@ -885,12 +740,10 @@
             "068e1e679cbd",
             "0a67e303901e",
             "05374002f686",
-            "0609fe340be3",
             "08abbb1c1288",
             "0ded1ebaf8ed",
             "0613a78c360d",
             "046bf32ce491",
-            "01348d0cac7a",
             "0e525449720b",
             "0d4228024b9f",
             "0e55be583c75",
@@ -898,8 +751,6 @@
             "00a713341fc6",
             "02f273122d19",
             "0da8f9d0811b",
-            "067832770326",
-            "05d7a17dd51e",
             "0c855d71b247",
             "034fe200bdee",
             "0aec94556ee1",
@@ -913,164 +764,35 @@
             "06106d4ce7ea",
             "02840c24855f",
             "01511dc968b0",
-            "1db91d83971a",
-            "19df6c7aeae7",
-            "177c3c6624ad",
-            "1eba1356ffa2",
-            "1c82f14e44df",
-            "15fa559cffc7",
-            "127a92b0e99f",
-            "154e7fa625b4",
-            "1120cf7578ca",
-            "1237fa86ab8e",
-            "1b10456dcd22",
-            "14ea5864699c",
-            "13cdb5a9d994",
-            "167eaf60d392",
-            "1658a28d365a",
-            "1aad9da4ef5b",
-            "1d3cc97e3ad0",
-            "168ce2f6d2c6",
-            "157ef02e6cf9",
-            "1a90c58d02ca",
-            "173a7c214c1f",
-            "14c52a961654",
-            "17df65e15a94",
-            "14a11389cba6",
-            "101288b9867f",
-            "19d766803326",
-            "194a8c1ad69d",
-            "15c90924595c",
-            "1ba8b60877b3",
-            "15a398f43605",
-            "12ee262607c6",
-            "1db76b839c72",
-            "11783d99d7f4",
-            "13c9cde56c59",
-            "1180ebb94cc2",
-            "1c5ac186b657",
-            "1ad19e4a6a67",
-            "14c1fd90c716",
-            "2394208e4459",
-            "2d3cc25231a2",
-            "2b24577a8c4b",
-            "29593676d634",
-            "26bf9d744f9c",
-            "2db8fad19b2e",
-            "2f6fe850cb89",
-            "2c7235aa65ce",
-            "271d70baa942",
-            "2ead6d1c7f18",
-            "2128aa717bfd",
-            "2f4e271e1b52",
-            "2d882db244d0",
-            "220558cb74dd",
-            "2f9bf292112c",
-            "25a60d21b1fb",
-            "2fa7c2cafcdc",
-            "2d7f13ecaa01",
-            "2cd17f68ef02",
-            "22b6670cb762",
-            "29245b11f21a",
-            "25c2e5545014",
-            "207314dcee93",
-            "2a19dd4cfeba",
-            "2ac6d077305e",
-            "29ef5c789d34",
-            "24485df3e87a",
-            "224db1bfaf89",
-            "2b7972d65a54",
-            "2d4996646bf3",
-            "2a9c81b3081c",
-            "2613c1920a9e",
-            "24b238c1aafa",
-            "2cf643ed405a",
-            "2bc5f8fe2c7b",
-            "2d827341bad8",
-            "23b5e8c0af5b",
-            "2322caad32f8",
-            "2bffdd81419b",
-            "2645947dbdb4",
-            "225de7aed5df",
-            "25b729f2d8d1",
-            "2bbc5b936255",
-            "22f49dc0f964",
-            "2a79eacaac48",
-            "27d7471dde8e",
-            "24c96654c730",
-            "2e6f137912b0",
-            "24c36bb24d9e",
-            "237a9561dd02",
-            "29176945bd12",
-            "2f77d77d5d0f",
-            "2aad77a06201",
-            "2240672350b3",
-            "2a2d7cccad88",
-            "200162734444",
-            "23d38a32a82b",
-            "246492a4432e",
-            "25a0cf613b7c",
-            "275455dd3326",
-            "26f58591fd6f",
-            "2f027843eb83",
-            "2c4313bac239",
-            "2302d60582e4",
-            "226f38973c1c",
-            "2607d8546b58",
-            "2871ce837afb",
-            "24ea47edfd9a",
-            "249fc265722c",
-            "20dce2f9ab5e",
-            "2148ac7db8e5",
-            "20eb50ab9fe2",
-            "219fed9bd472",
-            "254d1377cd38",
-            "21b19dbe1a55",
-            "205191288c17",
-            "22a9c2643a07",
-            "2da346aaffc1",
-            "258c6f3e9bdc",
-            "27cdf97d99b0",
-            "36dc2027d3a2",
-            "334e530ea9a0",
-            "33fe7f4db694",
-            "3fc4d83b79ee",
-            "3efd86256f2b",
-            "3309362f4221",
-            "371f240382c2",
-            "36282690f296",
-            "3c447e529d5c",
-            "3f7f143c3bc4",
-            "3c9e1d91e394",
-            "3dad524ef9b3",
-            "3fdb27e64c46",
-            "3ec3b09accff",
-            "3927faaeacd7",
-            "3b1dbc38f65e",
-            "3f658a2fb852",
-            "3d5f3f6326f6",
-            "367d3637cc7a",
-            "30a1213cfc69",
-            "3f6d1ff37076",
-            "37502e374523",
-            "380b047f19fc",
-            "30b09f303ee3",
-            "3f74c0e76bdd",
-            "3498c09f6291",
-            "3c8a724580c8",
-            "3c7a2889534b",
-            "32b423bc4dd4",
-            "3b4598d60508",
-            "38dd5d2c45c9",
-            "3bc87853c4c6",
-            "3be2c8a6a507",
-            "323f0952211e",
-            "336f4b7c0d37",
-            "363d7419f0b5",
-            "3b3c38cc7262",
-            "3f7a84afed28",
-            "3c0a4b1b6925",
+            "1abdb9fb0eeb",
+            "1631a11e6cca",
+            "1edacafeabc4",
+            "23dd0284b7dd",
+            "263b399948f8",
+            "2f153238edf0",
+            "2df3d15d9133",
+            "276df78e4c85",
+            "2ab3cab0883d",
+            "2a6d65222e6a",
+            "2ddf81b6e062",
+            "2c8b52b85da4",
+            "313952a536ea",
+            "324d2b37f3ba",
+            "320de0bbce00",
+            "3b164b3ee6cb",
+            "33e198ccd24b",
+            "3450a2bf5ea0",
+            "324e00c1f04d",
+            "3ec587e387a0",
+            "315d371a8553",
+            "397f09fac211",
+            "38dbac46dc22",
+            "341eaf1eb686",
+            "3e9e9abcf1d6",
+            "31974ce454fb",
+            "3b18a1c313b6",
             "540a017a3a8d",
+            "544cd10f35ed",
             "5aa11f100373",
             "553ac425f463",
             "5d3f66c1250f",
@@ -1099,7 +821,6 @@
             "5a5d0f2a0668",
             "505bd429a778",
             "5753d35ee60b",
-            "5f2ec375b67e",
             "50f745d1fb92",
             "5a5cd6f5f0bb",
             "5fdc9e293f16",
@@ -1119,34 +840,38 @@
             "5df30234bcbf",
             "59039c091c12",
             "57d5d2318225",
+            "53975792bde7",
             "5a3a754342fc",
             "5e0ac7cc6d4b",
             "594bd6da1d13",
-            "53975792bde7",
+            "5f6978a1959a",
             "5d2f8a23a28e",
             "58e6451d9e71",
             "5cd1d446878d",
-            "5d9e9ec1bb0d",
             "55bb762c427f",
             "55bbcb240e24",
+            "57b0e2fde96a",
             "5e2811a46f0a",
             "512ec1267b03",
             "52bcd54e89f8",
             "54779291dc0c",
-            "57b0e2fde96a",
+            "5c5d52e2484a",
+            "56250224b4e5",
+            "512b4e8214fc",
             "5942942e4896",
             "5a49c071eb30",
             "5794c11169b9",
             "50f2b64e24c5",
             "53d53236f5ad",
             "56d45cab66b9",
-            "5c5d52e2484a",
-            "57eea50f0ca8",
-            "56250224b4e5",
+            "51e34110e528",
+            "5107dd3c9b49",
             "5a8d2614f036",
             "528107e2f5d6",
-            "53a262371b0b",
             "52f7bcbf0567",
+            "53a262371b0b",
+            "5ac6da2b59ca",
+            "59100be2a49a",
             "5f731d2fdd58",
             "5b3301c0cef2",
             "5f2c5cbda12b",
@@ -1162,16 +887,12 @@
             "5108acaed7f3",
             "5fbe7c1af88a",
             "58af60423585",
-            "642707149d3e",
-            "6fe770810990",
-            "6d82433e04a6",
-            "6f663d7fbb9d",
-            "6940d5798e96",
-            "6b8d1e6f8998",
+            "6a033bc0f955",
+            "6039f963da7a",
             "743c2336e11f"
           ],
           "auditSummary": {
-            "health": 90,
+            "health": 91,
             "phases": [
               {
                 "id": "sql",
@@ -1210,8 +931,124 @@
                 "ran": true
               }
             ]
-          },
-          "carried": true
+          }
+        },
+        {
+          "id": "mutants",
+          "status": "warn",
+          "seconds": 807
+        },
+        {
+          "id": "tests",
+          "status": "fail",
+          "seconds": 2472,
+          "ledger": {
+            "rounds": 2,
+            "suiteSeconds": 2098,
+            "wasSuiteSeconds": 2014,
+            "files": [
+              {
+                "file": "packages/cli/test/client-modules.test.ts",
+                "ms": 74601,
+                "was": 71762
+              },
+              {
+                "file": "packages/cli/test/docs.test.ts",
+                "ms": 70358,
+                "was": 68403
+              },
+              {
+                "file": "packages/screens/test/ai-panel-fit.test.ts",
+                "ms": 67510,
+                "was": 57297
+              },
+              {
+                "file": "templates/client/test/drawing-told.test.ts",
+                "ms": 60462
+              },
+              {
+                "file": "templates/client/test/screens.test.ts",
+                "ms": 54705,
+                "was": 51957
+              },
+              {
+                "file": "templates/client/test/junk-query.test.ts",
+                "ms": 53644,
+                "was": 51690
+              },
+              {
+                "file": "packages/screens/test/ai-flow.test.ts",
+                "ms": 52707,
+                "was": 52661
+              },
+              {
+                "file": "packages/cli/test/new-module.test.ts",
+                "ms": 51466,
+                "was": 48016
+              },
+              {
+                "file": "packages/cli/test/upgrade.test.ts",
+                "ms": 50810,
+                "was": 47098
+              },
+              {
+                "file": "packages/screens/test/ai-way.test.ts",
+                "ms": 49043
+              }
+            ],
+            "tests": [
+              {
+                "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+                "ms": 53644,
+                "was": 51690
+              },
+              {
+                "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+                "ms": 36739,
+                "was": 35623
+              },
+              {
+                "test": "templates/client/test/half-sent-two.test.ts › an email leaves, though the file before left one half sent",
+                "ms": 30581
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+                "ms": 25771,
+                "was": 23712
+              },
+              {
+                "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+                "ms": 25011,
+                "was": 23355
+              },
+              {
+                "test": "templates/client/test/jobs-mail.test.ts › each job that emails many people keeps to the database limit and tells everybody once",
+                "ms": 21358
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › a thread of twelve: all are told, a few by email, inside the database limit",
+                "ms": 20139
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › a client asked for a yes is emailed, and so are their copy and whoever asked",
+                "ms": 20054
+              },
+              {
+                "test": "templates/client/test/drawing-told.test.ts › whoever put the version up is emailed and told, and no error is kept",
+                "ms": 20046
+              },
+              {
+                "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+                "ms": 19415,
+                "was": 19876
+              }
+            ]
+          }
+        },
+        {
+          "id": "standard",
+          "status": "warn",
+          "seconds": 1
         }
       ]
     }
