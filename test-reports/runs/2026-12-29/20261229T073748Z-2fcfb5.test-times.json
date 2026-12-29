@@ -1,0 +1,129 @@
+{
+  "run": "20261229T073748Z-2fcfb5",
+  "startedAt": "2026-12-29T07:37:59.062Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "205ab51ff96c045655d613a8f167bec81752953f",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 299,
+        "wasSuiteSeconds": 306,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 10127,
+            "was": 9980
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 6939,
+            "was": 7124
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5607,
+            "was": 5747
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2264,
+            "was": 2258
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1682,
+            "was": 1713
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1511,
+            "was": 1540
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1197,
+            "was": 1226
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 870,
+            "was": 861
+          },
+          {
+            "file": "modules/email/test/mail-screen.test.ts",
+            "ms": 716,
+            "was": 717
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 674,
+            "was": 666
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1338,
+            "was": 1371
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 968,
+            "was": 957
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 656,
+            "was": 651
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 556,
+            "was": 564
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 541,
+            "was": 548
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 535,
+            "was": 534
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 535,
+            "was": 535
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 533,
+            "was": 545
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 455,
+            "was": 413
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine a welcome email goes to each person who confirms on its form, some days after, once, and waits between them",
+            "ms": 338
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "8bbc4e8b793b63304ad778922577b50a1709b017",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 5100,
+        "wasSuiteSeconds": 2871,
+        "files": [],
+        "tests": []
+      }
+    }
+  ]
+}
