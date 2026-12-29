@@ -22,7 +22,7 @@ link rows ended a month ago. The Trash shows its size, the next deletion and **E
 
 | Path | Shows |
 |---|---|
-| `/files` | The list, and beside it the panel (a sheet below 952 px): the folder, or the item picked (one read of `/details`). A second press or Enter opens the item's page. Drop or paste to upload, drag into folders. **Undo** after a trash |
+| `/files` | The list. Pressing a file opens the shared side panel over it (below); a second press or Enter opens its page; a folder opens as a folder. Drop or paste to upload, drag into folders. **Undo** after a trash |
 | `/files?show=held`, `shared`, `starred`, `recent` | Held files at the person's locations, with why; Shared with me; Starred; Recent |
 | `/files?show=access` (`ends=soon`, `ends=ended`) | The access review |
 | `/files?show=links` | Open links and customer shares the person made or may end |
@@ -38,6 +38,8 @@ folders first, in the places the person's roles reach, never in the trash (nor i
 
 ## The list and its panel
 
-`files.js` fills the panel's two `<template>`s (`Pane`) from the row, then from the read. A ZIP's
-names come from one range read of its tail each time (`src/zip.ts`, no D1). With nothing
-picked it says what the folder holds and the room used.
+The panel is the portal's one side panel (`PeekPanel`, as the audit log's). Its contents are
+`/files/:id` asked with `x-oltrem-peek` (`PeekFile`): one read of `/details`, which is not an
+opening. It gives Download, Share, Star, or Restore in the Trash, and closes when its file is
+trashed or moved from the list. A ZIP's names come from one range read of its tail
+(`src/zip.ts`, no D1). An old `?item=` address goes to the file's page.

@@ -23,7 +23,7 @@ or variable.
 | `timeZone` | The company's zone for the week of hours (UTC without it) |
 | `web` | The website reports from the Apps page (`WebReport`, `src/types.ts`); the page's call hands in the company's clock and `waitUntil` |
 | `webApps`, `webApp`, `webLive` | The apps with their logos; one app's full view (its report, its kind, the apps to move between) and its right now; null for an app that is not the company's |
-| `webRecordings` | One PostHog app's recordings: figures, the latest 50 visits, one visit's steps; null for another app |
+| `webRecordings` | One PostHog app's recordings: figures, the latest 50 visits, one visit's steps and whether it was recorded; null for another app |
 | `webList` | One app's list (`of`); null for an app without it |
 | `webPass` | Lets one visitor Cloudflare stopped through for a day, or stops it |
 | `webReplay` | One PostHog recording for the player; null for any other app |
@@ -140,6 +140,8 @@ draws, with `src/visit-body.tsx` for the shared pages. Without Integrations (`co
   button.
 - A page the service has not allowed names the permission, with the way to Settings for who may;
   any other failure is said with its fix, a kept copy with its age.
+- A goal is the funnel's last step or, without steps, any event of the website's own; the funnel
+  page then shows likely steps and says so. A set-up check is never counted.
 - Visitors are never named and no address or email is shown. A visit plays in the page, and a
   heatmap's page is drawn from one on a press (`/ui/replay.js`).
 
