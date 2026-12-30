@@ -8,12 +8,11 @@ sources: [the records under oltrem-docs records/ from 2026-10-21 to 2026-11-03, 
 
 # Phone tests owed
 
-> **In plain words.** What is still owed on a real phone, by page. A passed line moves to "Passed"
-> with its date; a failed one becomes a fix. A change adds its line in the same commit.
+> **In plain words.** What is owed on a real phone, by page. A passed line moves to "Passed"
+> with its date; a failed one is fixed. A change adds its line in the same commit.
 
-**How to run them.** On one portal, open each page on the phone (light and dark if you can). A
-line passes when you see what it says, with nothing cut off, overlapping or scrolling the whole
-page sideways.
+**How to run them.** Open each page on the phone (light and dark). It passes when you
+see what it says, with nothing cut off, overlapping, jumping or scrolling the page sideways.
 
 ## Owed
 
@@ -26,9 +25,12 @@ page sideways.
 | Users and access | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-users.md) |
 | Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
 | AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the star in the header changes, Cancel puts it back |
+| What stays put | Files: a row's menu; Cases: its figures; invoices |
 | Files | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md) |
 | The CRM | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md) |
 | CRM lists, 27 Dec | Find, tick, a cell, the menu |
+| Services, 29 Dec | Settings, Integrations: open a service, back; Pause, Undo. Add a service: a group, a mark, back; search "resnd" |
+| API keys, 29 Dec | Open a key, back; change one answer under Control; Activity; New key to the end, then Revoke |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |
 | The flows fixed on 15 November | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-flows.md) |
 | Reports | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-reports.md) |

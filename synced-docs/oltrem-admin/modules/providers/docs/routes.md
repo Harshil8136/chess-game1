@@ -26,7 +26,7 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `GET /instances/:id/key` | manage, at the company | The Key tab's facts: the last four characters (key of 12 or more) and who added it (null if unlogged); tail shown is audited |
 | `POST /instances` | manage | Sets one up from a definition, a label and every listed field; `201` |
 | `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one (a database error stops the save, never dropping it); a suggestion becomes confirmed |
-| `POST /instances/:id/activate`, `/disable` | manage | This one sends (the old active one becomes the first failover); out of the order |
+| `POST /instances/:id/activate`, `/disable` | manage | This one sends, the old one is the first failover, or out (`out`); out of order |
 | `POST /definitions/:id/test` | manage | Fields not yet kept, tried with the provider: the probe's answer; nothing stored |
 | `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long, its words and the last 24 results kept, audited `providers.probe` |
 | `POST /instances/:id/do` | manage | One [text, task or person](work.md) by hand, once per `key` (`KIT-E-1412` when the service did not do it) |

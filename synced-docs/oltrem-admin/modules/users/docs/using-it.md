@@ -112,13 +112,12 @@ search (a module part, `users.read`) finds people by address or name.
 | `GET`, `PATCH /me/profile` | `users.self` | My own |
 | `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is kept a minute in memory; `?fresh=true` reads it again |
 | `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`): one write, `v` up, session copy and `__Host-oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
-| `GET`, `POST /me/seen` | `users.self` | When I last marked Home's What changed as seen (`{ at }`); mark now (204) |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
 | `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |
 | `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | Mark one read, new again (`read: false`) or put off (`later`, a week at most); or all read |
 | `GET`, `PUT /me/notifications/choices` | `users.self` | How each module tells me; another module or channel is 422 |
 | `GET`, `PUT /me/notifications/times` | `users.self` | When my emails wait: `quiet`, `daily`, `zone` |
 
-Module parts: Home's Users card (active and deactivated) and Get started's "Invite your team"
+Module parts: the team on Home and Get started's "Invite your team"
 (done once a second person is active or an in-date invitation waits; the handover's invitation does
 not count).

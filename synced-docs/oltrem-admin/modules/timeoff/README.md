@@ -78,4 +78,4 @@ capability `KIT-E-0403`.
 
 Not built: hours; days by person or role, or carried over.
 
-Home: `off`, who has approved time off in the next seven days, and `today`, the person's own.
+On Home (`picture`): who is off, what waits, or one's days left.

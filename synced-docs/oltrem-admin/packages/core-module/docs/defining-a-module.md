@@ -114,18 +114,14 @@ the body unread and reads `request` under its own limit, checking the declared l
 
 ## Home and search
 
-**`home`**: one figure, or a list of them: an `id` (needed when more than one), a `rank`, a title, a
-capability and a `read(env, { session, period })` answering `value`, an optional `note` and a state
-(`ok`, `attention`, `failing`, `unknown`, or `off`: a quiet "Off", not counted). It adds
-`GET /api/<module>/home` (a list: `/home/<id>`) under that capability; `?period=today|7d|month|quarter`
-reaches `period`. `group` is `'business'` (a tile on Home) or `'health'` (the default, a part of the
-health line). `read` sees who asks, so a card counts only what that person may read. A tile adds
-`series` (days, values, `prev`) and `trend` (use `flow`, `periodOf`, `windowOf`, `bars`,
-`changeNote`); `list: 'week' | 'side'` with `rows` feeds This week or a list of the newest (`weekWidget` builds
-the week from a store's `calendar`). A `todo` item may carry `action` or
-up to two `actions` (a label, an `/api/` path, an optional `body` and `capability`): Home draws them
-as buttons, for people who hold the capability. A module with its own `GET /home` is refused
-(`KIT-E-1005`).
+**`picture`**: what the part draws on Home: a title, a capability, `none` (words for an empty
+part), an optional `add` link and `read(env, { session })` answering numbers (`PictureAnswer`). It
+adds `GET /api/<module>/picture`. **`home`**: one figure or a list (`id`, `rank`, title,
+capability, `read(env, { session, period })` answering `value`, `note`, `state`), at `GET
+/api/<module>/home[/<id>]`. Home reads only those outside `group: 'business'`, as health rows for
+`settings.manage`. A `todo` item may carry up to two `actions` (a label, an `/api/` path, an
+optional `body` and `capability`): Home draws them as buttons, for people who hold the capability.
+A module with its own `GET /home` is refused (`KIT-E-1005`).
 
 **`search`**: a title, a capability and `find(words, ctx)` answering hits (title, optional note, a
 portal page). It adds `GET /api/<module>/search?q=`: under two letters finds nothing, a hit outside

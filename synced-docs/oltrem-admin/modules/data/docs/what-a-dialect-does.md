@@ -77,6 +77,7 @@ The 41xx block (`src/errors.ts`); a page request that cannot be met as asked is 
 | `KIT-E-4106` | 409 | Editing is off |
 | `KIT-E-4107` | 409 | The key may only read |
 | `KIT-E-4108` | 422 | The database did not take a value (its words in the detail) |
+| `KIT-E-4109` | 409 | The saved key cannot be one of the service's, or names another address: nothing was asked |
 
 ## Not built yet
 

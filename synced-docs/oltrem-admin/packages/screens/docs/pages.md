@@ -3,7 +3,7 @@ title: "@oltrem/screens: the pages, Home to forms"
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [packages/screens/src/screens.tsx, start.tsx, look-page.tsx, looks.ts, parts.tsx, section-settings.tsx, records.tsx, forms.tsx]
+sources: [packages/screens/src/screens.tsx, home-route.tsx, start.tsx, look-page.tsx, looks.ts, parts.tsx, section-settings.tsx, records.tsx, forms.tsx]
 ---
 
 # @oltrem/screens: the pages, Home to forms
@@ -14,7 +14,7 @@ sources: [packages/screens/src/screens.tsx, start.tsx, look-page.tsx, looks.ts, 
 
 | Path | Shows | Reads |
 | --- | --- | --- |
-| `/` | The Vendor before a company exists: the company form, its first Owner the one setup named (`GET /api/iam/setup-people`). Anyone else: Home built from the parts that are on, never an empty box (`HomeBody`). Head: greeting, one sentence, period chips (`?period=`, 7 days by default). Up to four figures with their bars and at most one invitation (the pencil picks, kept in the person's prefs `tiles`); Needs you with up to two buttons a row, shown only if the person holds the capability (`/do/needs-you`); This week, seven days to press (`?day=`); up to two lists of the newest; What changed (`audit.since`, `POST /do/seen`). While steps are open, the setup card (`SetupCard`: the next one opens in place; `POST /do/get-started`; Hide). A new portal (`firstDay`: under two figures and three steps done) leads with the steps, then things to start (`StartsBox`) | `/api/iam/me`, then each module's `onboarding`, `todo` and its figures `GET /api/<module>/home[/<id>]?period=` together; `/api/users/me/seen`, `/api/audit/since?at=`, `POST /api/users/me/prefs` |
+| `/` | Before a company exists, the Vendor's company form (its first Owner the one setup named, `GET /api/iam/setup-people`). Else Home (`home-route.tsx`), a frame: `/ui/home.js` draws one answer, `GET /home/model`, kept sealed in the browser (`keep.js`), asked once a visit (ETag; 304 when unchanged). Three looks (button left of Ask AI): The day, Rings and pictures, and Your place (`home-place*.js`), a room for each module in four views: The plan, By hand, The street, The model. Or Automatic: Your place in the first days, The day if over 3 timed things are ahead, else Rings, as first shown that day. Where the rooms stand is kept in this browser, by person. The look and the wall are kept in the person's choices (`views.home`, `wall`). Presses: `/do/needs-you`, `/do/get-started` | `/api/iam/me`, each part's `picture`, `todo`, `onboarding`; `/api/audit/newest`, `since` |
 | Any module page, `/records`, `/forms` | Before the company exists: the company form (the Vendor) or "This portal has no company yet"; the portal's own pages still open | `/api/iam/me`, `/api/iam/setup-people` |
 | `/search?as=json&q=` | The palette's JSON after a 250 ms pause, two letters on: sections (name, line, `keywords`), settings, roles, locations, then each module that searches as the person. Each `NAV` entry's `actions` show under Actions (five before typing); `?open=<id>` opens a page's dialog once | each `/api/<module>/search` |
 | `/look` | **Appearance**, five tabs (AI, `?tab=ai`, is core-ui's `AiLookForm`, also drawn at `/ai/settings?show=look`, saved by `POST /do/nav`): own picks show at once, kept on Save; for everyone waits in a bar until Publish (`PUT /api/settings/look/…`, `look.lock` for a Lock); the Menu tab saves `PUT /api/settings/menu`. `GET /look/logo-colours`, `/look/mine`, `/look/of/:id` (Users); `/ui/look.js`, `/ui/look.css` | `/api/iam/me?holds=` |

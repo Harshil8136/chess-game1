@@ -73,7 +73,7 @@ the service the company connected. The time is held 40 minutes (`held_until`), s
 and an invoice of the same id, paid, with no tax. Not paid: `bookings.holds` asks that service once more, then lets it go; paid too late, it is booked
 if still free, else the host is told to pay it back. No refund is made by itself.
 
-**Home figures.** `booked` (today's, "N this month") and `today` (one's own by time); own only without Others.
+**On Home** (`picture`): today's bookings.
 
 ## Pages and routes
 

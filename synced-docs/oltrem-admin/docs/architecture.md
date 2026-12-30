@@ -106,7 +106,7 @@ build and never a deploy. Its fields:
 | `jobs`, `flows`, `health`, `eventTypes` | its background work, above | the scheduler, the Workflow, the health runner, the queue |
 | `migrations` | its SQL files, numbered in the kit's one series | `oltrem migrations sync` and `apply` |
 | `settings`, `errors`, `secrets` | its typed settings, its error codes, its key recipes | the Settings page, the error reference, `oltrem doctor` |
-| `home` | its card on Home | the screens |
+| `picture` | its part of Home, for people: an API key reads the lists | the screens |
 | `pages` | its own screens and sidebar sections, joined from a separate JSX entry with `withPages` | the screens |
 
 A module's README is the authority on it: its routes, tables, settings and errors. The

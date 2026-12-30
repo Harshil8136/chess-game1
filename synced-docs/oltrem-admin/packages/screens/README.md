@@ -1,6 +1,6 @@
 # @oltrem/screens
 
-The screens of a client portal: a home page with a card per mounted module, a page per module,
+The screens of a client portal: a home page, a page per module,
 the two first-run forms (the Vendor creates the company, the first Owner accepts), and the forms
 for people and access. They are rendered on the server with Preact inside the client's Worker,
 behind the same door as the API, and work with no script, so a page works on a phone before

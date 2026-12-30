@@ -95,6 +95,7 @@ const audit = createAuditModule<Env>({
 | `GET /entry?seq=` | `audit.read` at the company | One row, the sign-in's around it, `browser`'s days, `day` (their entries a minute), `record`'s others, `proof` |
 | `GET /mine`, `/section?module=`, each `/entry` | `audit.self` | The same: one's own rows; a managed section's |
 | `GET /since?at=` | `audit.read` at the company | Home's What changed: others' changes since `at` (`SINCE_DAYS` 7 back at most), by action, the first `SINCE_KINDS` (6) with counts and the total, of the newest `SINCE_LOOKED` (1,000) changes; `cut` says there are more; extra `audit.since`, off at first |
+| `GET /newest` | `audit.self` | The random id of the newest change (not a reading, sign-in or own look), for Home's ETag |
 | `GET /seals` | `audit.read` at the company | The newest 30 seals and whether each holds |
 | `GET /export?since=&until=` | `audit.export` ("Download the audit log") at the company | Whole UTC days, `EXPORT_MAX` (10,000) rows, `format=csv\|json`, `addresses=1` keeps each IP (off: dropped, network and place stay); streamed in batches of 500; one `audit.export` row; over `BIG_DOWNLOAD` (1,000) rows `audit.big-download` fails |
 

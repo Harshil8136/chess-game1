@@ -49,7 +49,7 @@ Papers: `/quotes/papers`, the setting `quotes.papers` (core-module `paper-texts.
 
 Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a percent (0.01-100) and one condition (a minimum subtotal, a CRM company, a minimum line quantity). The editor adds the best match as a discount until changed; saved quotes are never held to them; `GET /quotes/:id` gives `matchedRule` (core-module `matchRule`).
 
-**Home figure.** `home:` is `waiting` (sent quotes, "N run out this week").
+**On Home** (`picture`): quotes out, and quotes sent by day.
 
 **Story line.** `story:` gives Quoted and Agreed (`story.ts`); "usually 2" is the median of the last answers, from 5 on.
 

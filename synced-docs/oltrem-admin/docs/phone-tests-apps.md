@@ -11,6 +11,4 @@ sources: [oltrem-docs records/2026-12-02-ai-apps-sign-in.md; modules/connect/REA
 > **In plain words.** Phone tests still owed on Admin, Integrations, Apps. A passed or failed
 > line moves to [Phone tests owed](phone-tests.md) with the date.
 
-Owed from before 2026-12-03 (chat alert, analytics and AI apps, API keys, the checkup), the 3 December hub and AI rounds A to C, automations of 20 December: [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-apps.md).
-
-P4720, P4721, Ask AI (P4730 to P4737) and the services of 23 December: the same list.
+Up to 23 December (P4720, P4721, Ask AI, the services): [the archived list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-apps.md).

@@ -60,8 +60,8 @@ wrapping row: the head and commands share the first line, search and filters sid
 it, so content starts in the top fifth.
 
 **Classes the screens wear.** `main.ui-page` carries its group's `data-hue` (a soft wash, picked
-chips, table heads, hovers). Search: `ui-gs` (`/ui/find.css`). Home: `ui-recent`,
-`ui-home-grid`, `ui-home-col`, `ui-glance` > `ui-glance-row`, `ui-head-bell`. Lists:
+chips, table heads, hovers). Search: `ui-gs` (`/ui/find.css`). Home: `ui-hw`
+(its sheets `/ui/home-*.css`). Lists:
 `ui-rlist` > `ui-rrow` (`-name`, `-perms`, `-held`, `-go`), `ui-mlist` > `ui-mrow` (`-name`,
 `-text`, `-needs`, `-box`, `ui-mrow-warn`), `ui-spec` (`-group`, `-head`, `-row`,
 `-needs`), `ui-presets`, `ui-role-top`, `ui-role-note`, `ui-role-tools`. Cards: `ui-tgrid` (16.5

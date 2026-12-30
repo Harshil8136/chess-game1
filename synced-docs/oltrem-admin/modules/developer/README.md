@@ -1,7 +1,7 @@
 # @oltrem/developer
 
 The portal's changes sent to the company's other services as they happen (**Webhooks**), and the
-portal's API described from the code that runs it (**API reference**), under **Developer** in the
+portal's API described from the code that runs it (**API reference**), under **Integrations** in the
 sidebar. Scheduled jobs are their own part: [Scheduled jobs](../jobs/README.md).
 
 ## Using it

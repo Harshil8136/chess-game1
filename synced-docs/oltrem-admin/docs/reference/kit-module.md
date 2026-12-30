@@ -54,8 +54,8 @@ Rules the gates hold the module to:
 - A download is written with `csvFile` of `@oltrem/core-module`, which quotes every cell and keeps
   what people typed from running as a spreadsheet formula; times on the company's clock come from
   `@oltrem/core-config`.
-- A page is one invocation, and the kit keeps it to 50 database queries (a `batch` is one). Home
-  calls every module's `todo` and `home` on each view. Reads started in the same turn go as one
+- A page is one invocation, and the kit keeps it to 50 database queries (a `batch` is one). Home's
+  model calls every module's `picture` and `todo`. Reads started in the same turn go as one
   batch, the same read once (`groupReads`); awaited one after another each costs a query: start
   them together, ask one statement for a figure and its `todo`, and give `locationsOf` the
   `session.access`: it then asks nothing. A page's many changes go with `sendAll`, never a loop.

@@ -112,7 +112,7 @@ parts: Home's card (open, critical), Needs you, Get started (done once someone i
 Reports' "Watched for you" (found, fixed, open; also emailed Mondays).
 Needs you (`alerts.manage`) lists open alerts, at most `TODO_ALERTS` (5): untaken ones first,
 critical first, then taken ones (noted "Taken by you" or "Taken by someone else", no Assign to me) until resolved;
-each with its "What to do:" line and one press: its `fix` (an API route), else Assign to me. `FOLD_AT` (3) untaken of one kind fold into one row.
+each with its "What to do:" line and one press: its `fix` (an API route), else Assign to me. `FOLD_AT` (2) untaken of one kind are one row with See alerts; one's own sign-ins stay a row with its answers.
 
 ## The table
 

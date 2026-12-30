@@ -25,3 +25,7 @@ P3356 to P3364 are in the first archived list too.
 | P4740 | Settings, search `allowed`: countries and addresses `CA`, then Watch only | Status, Allowed places, says who would have been refused |
 | P4745 | Settings, All settings: change two, Save, Undo | One Save bar at the foot names both; a refused one is marked on its row |
 | P4746 | Files, Settings: More on Largest upload, move the slider | The sample follows; nothing is saved until Save |
+| P4747 | Home, leave and come back; then the button left of Ask AI | It stands at once; the other look comes and is kept |
+| P4748 | Home, Rings and pictures: hide a picture, reload | It stays hidden; a press in Needs you says what was done; New lists what you may add |
+| P4749 | Home, Your place, each of the four views: move about, open a room, full screen, back | The room's facts show; the page still scrolls under a finger on the picture's numbers; back closes full screen |
+| P4750 | Home, Your place, Arrange: hide a room, Undo, reload | That room only goes and comes back; the arrangement is kept in this browser |

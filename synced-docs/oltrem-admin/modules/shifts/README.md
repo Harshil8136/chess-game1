@@ -57,4 +57,4 @@ link). Every change is audited, refusals too.
 Errors are block `37xx` (`src/errors.ts`).
 
 Not built: one shift for another in one press; breaks and planned against clocked hours.
-Home's Today list holds the person's own published shifts of the day.
+Home draws who works today, or one's own published shifts.

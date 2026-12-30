@@ -16,4 +16,4 @@ This README is split by section, so each part can be read whole.
 | [trash](docs/trash.md) | The trash; The pages; Search |
 | [routes](docs/routes.md) | The routes; Tables; Settings; Errors |
 
-**Home figure**: `added`, the files changed in the period, of the newest it read (`+`: there are more).
+**On Home** (`picture`): files changed this week, and storage.

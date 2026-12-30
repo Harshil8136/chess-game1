@@ -17,7 +17,7 @@ sources: [modules/users/src/errors.ts, views.ts, notifications.ts, migrations, t
 | `0007_users.sql` | `users_profiles` (`principal_id`, `display_name`, `locale`, `updated_at`); the account is IAM's `iam_principals` |
 | `0055_users_views.sql` | `users_views` (`id`, `principal_id`, `path`, `name`, `query`, `created_at`; one name per person and page): an address and its filters, never rows, so opening runs the page's own check; `VIEWS_PER_PAGE` (12) checked in the write; not audited |
 | `0056_users_notifications.sql` | `users_notifications` (`id`, `principal_id`, `module`, `subject`, `body`, `link`, `key`, `created_at`, `read_at`; one key per person, indexed newest, unread, age) and `users_notify_choices` (no row is both) |
-| `0070_users_seen.sql` | `users_profiles.seen_at`, written only on Mark as seen (a profile row made on the first press), so a prefetched page marks nothing |
+| `0070_users_seen.sql` | `users_profiles.seen_at`, no longer read or written: Home keeps the time in the browser |
 | `0127_users_look.sql` | `users_profiles.look`; empty is the portal's |
 | `0181_users_prefs.sql` | `users_profiles.prefs` (`oltrem.prefs/1`) and `unread` (the bell's counter, backfilled) |
 | `0256_users_morning.sql` | `users_profiles.tell` (when emails wait; empty: quiet at night) and `users_notifications.hold` (when the email goes, indexed); people of before keep theirs at once |

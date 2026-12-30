@@ -13,4 +13,4 @@ service accounts are `@oltrem/iam`'s.
 | [using-it](docs/using-it.md) | Using it; capabilities; the profile; the switch, blocks and sessions; sign-ins and downloads; notifications; personal data; the routes |
 | [tables](docs/tables.md) | Tables; errors; not built yet |
 
-**Home figure**: `team` (people with an account; not while one is alone). `prefs.tiles`: up to four `module.figure` ids Home shows first.
+**On Home** (`picture`): the team, and who was here today.

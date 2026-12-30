@@ -86,7 +86,7 @@ and moves `repeat_next` on in one batch, guarded on the date it read; a missed r
 `repeat_until`, or voided, it stops. With `send` the copy goes through Send; one that cannot stays a
 draft, reported to Health.
 
-**Home figures.** `home:` is `due` (owed in the largest currency, "N late") and `sales` (the period's payments by day received, less refunds).
+**On Home** (`picture`): what is not paid, late or due, and money paid by day.
 
 **Story line.** `story:` gives Invoiced and Paid (`story.ts`), less credits and refunds.
 

@@ -36,7 +36,7 @@ An edition is a list of modules mounted in the client's Worker; nothing else cha
 | **Work** | `records`, `forms`, `files`, `tasks`, `approvals`, `announcements`, `wiki`, `stock`, `staffdocs`, `bookings`, `timeoff`, `expenses`, `assets`, `timeclock`, `shifts`, `quotes`, `invoices`, `manufacturing`, `shipping`, `receiving`, `crm`, `customers`, `automations`, `analytics`, `goals`, `survey`, `fieldjobs`, `moneyahead`, `checklists`, `jobcosts`, `plans`, `workorders`, `estimating`, `connect` |
 | **Admin** | `data` (connected databases), `server` (Linux servers), API keys (`iam`) |
 | **Messages** | `providers`, and from Oltrem Mail (packed in `vendor/mail/`) `email`, `campaigns`, `mail` |
-| **Developer** | `developer` (webhooks, the API reference) |
+| **Webhooks** | `developer` (webhooks, the API reference) |
 | **Website** | `consent` (visitors' privacy choices); later the public site shell, content, SEO |
 
 ## State
