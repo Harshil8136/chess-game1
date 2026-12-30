@@ -97,7 +97,7 @@ page gives that one step as a tap in the Cloudflare dashboard (setup.md section 
 Routing Rules, Edit is also what makes each mailbox's rule; without it a mailbox says the
 dashboard step and the `mail.soon` job tries again.
 
-The inbox gives the kit three things to show: a Home figure (unread conversations), a search
+The inbox gives the kit three things to show: its part of Home (who waits for an answer), a search
 section (mail by its words) and a privacy search (messages from an address). Its health check
 and its hourly job are both `mail.inbox`; a second job, `mail.soon`, runs every five minutes while
 any of this is on a short clock, hourly otherwise (snoozed conversations whose time came, addresses
@@ -105,8 +105,7 @@ waiting for their verify link, rules not made yet, and forwarding's waiting addr
 domain a run). Forwarding (bundle F) adds the health check `mail.forwarding`, the page
 `/email/settings/forwarding` (the old `/email/forwarding` answers 301) and nothing the kit wires:
 aliases to several people reach the same `email` handler, and `receive` hands them on before the
-inbox. The Home figure counts the inbox's unread conversations, not Updates or Snoozed. The
-Allowance page may read `GET /api/mail/inbox/usage` for the inbox's share of the database and the
+inbox. The Allowance page may read `GET /api/mail/inbox/usage` for the inbox's share of the database and the
 bucket.
 
 The reader script is served by the public hook `GET /hooks/mail/reader/<version>/<file>`. Its
