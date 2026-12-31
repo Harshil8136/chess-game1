@@ -1,0 +1,226 @@
+{
+  "run": "20261231T073010Z-bfba99",
+  "startedAt": "2026-12-31T07:30:21.166Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "36d0669b8209033a1ad70e9ae825d46fe57b4a0d",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 299,
+        "wasSuiteSeconds": 300,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 9767,
+            "was": 9575
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 6944,
+            "was": 7009
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5817,
+            "was": 5709
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2225,
+            "was": 2234
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1686,
+            "was": 1681
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1505,
+            "was": 1461
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1152,
+            "was": 1135
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 824,
+            "was": 844
+          },
+          {
+            "file": "modules/email/test/mail-screen.test.ts",
+            "ms": 798,
+            "was": 784
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 696,
+            "was": 646
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1311,
+            "was": 1363
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 948,
+            "was": 951
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 635,
+            "was": 634
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 567,
+            "was": 556
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 538,
+            "was": 534
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 531,
+            "was": 531
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 528,
+            "was": 552
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 527,
+            "was": 548
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 423,
+            "was": 432
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine a welcome email goes to each person who confirms on its form, some days after, once, and waits between them",
+            "ms": 340
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "ece027f8facedde6c83ebeb65d81b5b0613624ed",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 3030,
+        "wasSuiteSeconds": 3596,
+        "files": [
+          {
+            "file": "packages/screens/test/keys-script.test.ts",
+            "ms": 174473,
+            "was": 228383
+          },
+          {
+            "file": "packages/screens/test/home-looks.test.ts",
+            "ms": 97354,
+            "was": 123646
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 77658,
+            "was": 92572
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 75026,
+            "was": 92339
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 69148,
+            "was": 87014
+          },
+          {
+            "file": "packages/screens/test/home-stage.test.ts",
+            "ms": 64935,
+            "was": 86071
+          },
+          {
+            "file": "packages/screens/test/home-panes.test.ts",
+            "ms": 62314
+          },
+          {
+            "file": "packages/screens/test/home-river.test.ts",
+            "ms": 59810,
+            "was": 79872
+          },
+          {
+            "file": "packages/screens/test/ai-flow.test.ts",
+            "ms": 56849
+          },
+          {
+            "file": "templates/client/test/screens.test.ts",
+            "ms": 56021
+          }
+        ],
+        "tests": [
+          {
+            "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+            "ms": 51832,
+            "was": 61619
+          },
+          {
+            "test": "packages/screens/test/restyle.test.ts › when an element is added, only what it touches is styled again",
+            "ms": 45504,
+            "was": 52562
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 34388,
+            "was": 45126
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 27586,
+            "was": 25883
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 25048,
+            "was": 24846
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 23049,
+            "was": 22292
+          },
+          {
+            "test": "packages/screens/test/wait.test.ts › one the portal cannot save is tried three times, slower each time, and stops only itself",
+            "ms": 19238
+          },
+          {
+            "test": "templates/client/test/proto-words-three.test.ts › no route faults or is marked by __proto__, constructor, prototype (3 of 3)",
+            "ms": 18812,
+            "was": 20473
+          },
+          {
+            "test": "templates/client/test/proto-words-one.test.ts › no route faults or is marked by __proto__, constructor, prototype (1 of 3)",
+            "ms": 18682
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 18533,
+            "was": 22304
+          }
+        ]
+      }
+    }
+  ]
+}
