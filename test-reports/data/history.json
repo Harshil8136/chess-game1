@@ -1,5 +1,16 @@
 [
   {
+    "run": "20261231T031249Z-a0d721",
+    "startedAt": "2026-12-31T03:13:00.274Z",
+    "verdict": "fail",
+    "seconds": 11306,
+    "repos": [
+      "oltrem-mail",
+      "oltrem-admin"
+    ],
+    "path": "runs/2026-12-31/20261231T031249Z-a0d721.md"
+  },
+  {
     "run": "20261230T105833Z-009a78",
     "startedAt": "2026-12-30T10:58:44.265Z",
     "verdict": "fail",
@@ -615,15 +626,5 @@
       "oltrem-admin"
     ],
     "path": "runs/2026-12-06/20261206T114639Z-e9195d.md"
-  },
-  {
-    "run": "20261206T100825Z-3c0844",
-    "startedAt": "2026-12-06T10:08:35.632Z",
-    "verdict": "warn",
-    "seconds": 5620,
-    "repos": [
-      "oltrem-admin"
-    ],
-    "path": "runs/2026-12-06/20261206T100825Z-3c0844.md"
   }
 ]

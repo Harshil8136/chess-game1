@@ -1,0 +1,220 @@
+{
+  "run": "20261231T031249Z-a0d721",
+  "startedAt": "2026-12-31T03:13:00.274Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "36d0669b8209033a1ad70e9ae825d46fe57b4a0d",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 300,
+        "wasSuiteSeconds": 302,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 9575,
+            "was": 9726
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 7009,
+            "was": 7022
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5709,
+            "was": 5879
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2234,
+            "was": 2182
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1681,
+            "was": 1742
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1461,
+            "was": 1542
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1135,
+            "was": 1218
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 844,
+            "was": 797
+          },
+          {
+            "file": "modules/email/test/mail-screen.test.ts",
+            "ms": 784,
+            "was": 807
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 646
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1363,
+            "was": 1371
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 951,
+            "was": 914
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 634,
+            "was": 618
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 556,
+            "was": 559
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 552,
+            "was": 542
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 548,
+            "was": 526
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 534,
+            "was": 537
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 531,
+            "was": 536
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 432,
+            "was": 513
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the plan’s month cut in the middle at the plan’s amount, and on the 1st the rest goes, nobody twice",
+            "ms": 339
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "949c8d7b6f3677ae5205c79fc27a03ec85504ae5",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 3596,
+        "wasSuiteSeconds": 4025,
+        "files": [
+          {
+            "file": "packages/screens/test/keys-script.test.ts",
+            "ms": 228383,
+            "was": 267323
+          },
+          {
+            "file": "packages/screens/test/home-looks.test.ts",
+            "ms": 123646,
+            "was": 120947
+          },
+          {
+            "file": "packages/screens/test/users-script.test.ts",
+            "ms": 98432
+          },
+          {
+            "file": "packages/cli/test/client-modules.test.ts",
+            "ms": 92572,
+            "was": 188230
+          },
+          {
+            "file": "packages/screens/test/ai-panel-fit.test.ts",
+            "ms": 92339
+          },
+          {
+            "file": "packages/cli/test/docs.test.ts",
+            "ms": 87014,
+            "was": 85310
+          },
+          {
+            "file": "packages/screens/test/home-stage.test.ts",
+            "ms": 86071,
+            "was": 86427
+          },
+          {
+            "file": "packages/screens/test/panel-phone.test.ts",
+            "ms": 84642
+          },
+          {
+            "file": "packages/screens/test/home-river.test.ts",
+            "ms": 79872,
+            "was": 75264
+          },
+          {
+            "file": "packages/screens/test/ai-way.test.ts",
+            "ms": 66988
+          }
+        ],
+        "tests": [
+          {
+            "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+            "ms": 61619,
+            "was": 86230
+          },
+          {
+            "test": "packages/screens/test/restyle.test.ts › when an element is added, only what it touches is styled again",
+            "ms": 52562,
+            "was": 42988
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Key recipes page and CF-SEC-02 a mounted module's recipe is listed, and the Worker's required secrets must be exactly the recipes",
+            "ms": 45126,
+            "was": 42874
+          },
+          {
+            "test": "packages/screens/test/panel-phone.test.ts › a swipe that starts on a button or a link turns and presses nothing; a tap still presses",
+            "ms": 31937
+          },
+          {
+            "test": "packages/screens/test/users-script.test.ts › Here now: two countries are drawn when the row opens, and one browser is signed out",
+            "ms": 29661
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade checks first, then records the kit versions; a second run has no notes",
+            "ms": 25883
+          },
+          {
+            "test": "packages/cli/test/upgrade.test.ts › oltrem upgrade writes nothing while a check fails",
+            "ms": 24846
+          },
+          {
+            "test": "packages/cli/test/docs.test.ts › the Modules page a capability change under the same version is refused until the version is bumped",
+            "ms": 22304
+          },
+          {
+            "test": "packages/screens/test/nav.test.ts › no row of the menu fades or is covered, however short the window and wherever it is scrolled",
+            "ms": 22292,
+            "was": 27088
+          },
+          {
+            "test": "templates/client/test/proto-words-three.test.ts › no route faults or is marked by __proto__, constructor, prototype (3 of 3)",
+            "ms": 20473
+          }
+        ]
+      }
+    }
+  ]
+}
