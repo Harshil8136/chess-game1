@@ -204,7 +204,7 @@ logs, live readings) is checked once, when it opens. So where the portal says un
 is known good, the agent closes that sign-in's live connections once the time passes
 (`agent/src/sign-ins.ts`):
 
-- The portal puts `until` (unix seconds, about three minutes ahead) beside `signedInAt` in the actor
+- The portal puts `until` (unix seconds, 130 seconds ahead) beside `signedInAt` in the actor
   header, on every call. The Worker signs both on to the agent. A malformed one is `bad_actor`.
 - Every later call with the same sign-in moves the time on, ten minutes ahead at most. While
   something live is open the console makes one small call a minute (`stillHere` in `src/ui/api.ts`).
