@@ -106,7 +106,7 @@ which then offers the release before. Selected twice for one release, it goes ba
 The client adds the Vendor as Super Administrator and a card. The next run (the 6-hour clock, Release now, or Retry)
 installs only the accounts `OLTREM_FLEET_NEW` lists, one line each: `account id | client name |
 Vendor email` (the portal is named after the client, `acme-portal`; a name another portal has gets a
-number, `acme-2-portal`). `account id | skip` is only a note. A line ending in `| second` installs beside a portal the account has. R2 must be on; a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would (workers.dev address, master key, the portal's own key, database, deploy, health check, Vendor, alerts, backup settings, Access door); a stopped run carries on (one missing `fleet_install_done` is finished next run), and each release keeps the door.
+number, `acme-2-portal`). `account id | skip` is only a note. A line ending in `| second` installs beside a portal the account has. R2 must be on; a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would (workers.dev address, master key, the portal's own key, database, deploy, health check, Vendor, alerts, backup settings, the whole Access door); a stopped run carries on (one missing `fleet_install_done` is finished next run), and each release keeps the door.
 
 - **The client's account needs a card on file**, or R2 stays off.
 - **The backup key is the Vendor's**: after the first sign-in, Backups, Download the backup key,
