@@ -53,20 +53,21 @@ give up), `stop`, `note`, and `ai` (below). A step retries, skips, stops or take
 Values are `{{path | formatter}}` over `event`, `record`, `automation`, `company`, `sN`, `item`,
 `error` (`src/expr.ts`, no eval); the builder shows each by name, `[Customer’s name, first word]`. `record` is what the event is about: the `facts` its module gives,
 read anew by each step that names it. Publishing asks for its own read permission,
-and so do an event's details past its name and place, or a webhook step (`audit.read` where no part covers
-the event). `*`, and a recorded action no part covers and no list offers, ask it always.
+as do an event’s details past its name and place, or a webhook step (`audit.read` where no part covers
+the event). `*`, and a recorded action no part covers and no list offers, always ask it.
 
-A draft is saved whole (64 KB, `ifMatch`). Publishing, making one or switching it on checks it (`lint`,
+A draft saves whole (64 KB, `ifMatch`). Publishing, making or switching one on checks it (`lint`,
 and that the person holds each action's `capability`) and writes a version that never changes; Restore
-makes an old one the draft. A practice run sends and changes nothing and skips waits.
+makes an old one the draft. Practice sends nothing, skips waits.
 
 A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
-other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, a run
-switched off or deleted stops. The tick wakes runs waiting for an audited action (on its target or one of its `targets`), 10 a tick, from its
-own place (`automations.wake`, held at a failed send), while any run is under way, also of a version published over. Run by hand, one goes on though it is off. The daily prune ends as Failed 10
+other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, one
+switched off or deleted stops. The tick wakes runs awaiting audited actions (on its target or one of its `targets`), 10 a tick, from its
+own place (`automations.wake`, held at a failed send), while any run is under way, even of a replaced version. Run by hand, one goes on while off. The daily prune fails 10
 left behind. Five failed runs in a row switch it off
-(`pausedReason`) and raise an alert. One made before flows is version 0.
-An alert an automation raised starts none (`alerts.raise`), so two cannot set each other off.
+(`pausedReason`) and raise an alert. Pre-flow ones: version 0.
+A switched-off part’s step (AI too) fails saying so, uncounted, unretried.
+An automation's alert starts none (`alerts.raise`): no loops.
 
 ## Steps that change a record
 

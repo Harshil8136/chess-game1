@@ -15,19 +15,13 @@ sources: [modules/connect/src/web.ts, oneclick.ts, module.ts, types.ts, mcp.ts]
 Each connection is a providers instance of kind `analytics` (`src/definitions/analytics.ts`): its
 key sealed by the registry, its address built only from pinned fields.
 `src/web.ts` reads each app into one `WebReport`: visitors, visits, page views, bounce share, average visit, the window
-before, each day, top pages, sources, countries, devices, browsers, events and people on the site
-now. A report may also hold events, goals, errors, stuck taps and recordings among its figures; entry
-and exit pages, regions, cities, systems and campaigns among its lists; visits by
-weekday and hour on the company's clock (`hours`, `zone`); kinds of source with their bounce and
-visit length (`channels`); page speed per device at 3 visits in 4 (`speed`); pages where visitors
-got stuck (`trouble`); right now (`now`); and the app's own page for each part (`links`). PostHog
-adds five recordings, the five errors met most (`issues`), a `funnel`, its `notes` on the whole site and the days before (`previousDaily`).
+before, each day, the top lists and people on the site now. Where the app gives them it also holds visits by
+weekday and hour on the company's clock (`hours`, `zone`), kinds of source (`channels`), page speed
+per device at 3 visits in 4 (`speed`), pages where visitors got stuck (`trouble`), and the app's own page for
+each part (`links`). PostHog adds recordings, `issues`, a `funnel`, `notes` and `previousDaily`.
 
-**PostHog** is asked four HogQL questions, two at a time:
-the figures (which must answer), where visitors came from, where they are and what they use with
-the hours, then speed, stuck taps, right now, recordings, errors and the funnel. Its recordings (`src/web-visits.ts`) are two more: the latest `RECORDINGS_MAX` (50) visits of the window, each joined with its
-events and narrowed by `show` or `only`; and one visit's first 200 events (`VISIT_ID` checks its
-id) told as steps, a stuck or repeated tap folded into the tap it marks. A funnel step is
+**PostHog** is asked four HogQL questions, two at a time; only the figures must answer. Its recordings (`src/web-visits.ts`) are two more: the latest `RECORDINGS_MAX` (50) visits of the window,
+narrowed by `show` or `only`; and one visit's first 200 events told as steps, a stuck or repeated tap folded into the tap it marks. A funnel step is
 a page path (a trailing `*` takes every page under it) or an event name (`WEB_STEP`, no quote), kept on the connection as the providers option `steps` and counted
 with `windowFunnel` (each step within a day of the one before).
 
@@ -52,56 +46,46 @@ than Remove leaves its rule at Cloudflare: the job fails once and names it, to d
 
 **The other six apps** fill the same parts where their APIs allow (the table below). A report's
 calls are shared: `WEB_CALLS` (40 of the 50 a request may make) split evenly between the
-apps (`how.calls`). A part it does not know (400, 404) is left out; other failures are named in `missing`. All but Cloudflare give places, systems and campaigns. Hours on the app's own clock (Plausible, Google
-Analytics, Fathom) carry no `zone`. Each part links the app's own report (`links`).
+apps (`how.calls`). A part it does not know (400, 404) is left out; other failures are named in `missing`. Hours on the app's own clock carry no `zone`.
 
-| App | Asked through | Other parts | Not given |
-|---|---|---|---|
-| PostHog | Four HogQL questions, `POST /api/projects/<id>/query/` (Query Read key) | All of them, with recordings, errors and the funnel | Goals (its events stand in) |
-| Plausible | Stats API v2, `POST /api/v2/query`, 10 calls, then one per part | Channels, hours (site's clock), entry and exit pages, right now | Speed, stuck taps, minutes |
-| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`) | Channels, hours (company clock), entry and exit pages, right now with minutes | Speed, stuck taps |
-| Cloudflare Web Analytics | GraphQL `rum*AdaptiveGroups` (Account Analytics Read); the domain's `httpRequests*`, `firewallEventsAdaptive`, `dnsAnalytics*`, `emailRouting*` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Hours (company clock), systems, speed (microseconds), right now with minutes, what the domain has `worth` a look, and pages of its own | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
-| Google Analytics 4 | Data API batches and realtime reports, a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Channels, hours (property's clock), landing pages, goals (`keyEvents`), right now with minutes | Exit pages, speed; its built-in events and `(not set)` left out |
-| Matomo | One `API.getBulkRequest` POST, the token in the body; a part switched off leaves only itself out | Channels, entry and exit pages, goals | Visitors over a range unless turned on, hours, speed, right now |
-| Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours over 7 days or less (site's clock), entry and exit pages, right now | Visits apart from visitors, events, channels, speed |
+| App | Asked through | Not given |
+|---|---|---|
+| PostHog | Four HogQL questions, `POST /api/projects/<id>/query/` (Query Read key) | Goals (its events stand in) |
+| Plausible | Stats API v2, `POST /api/v2/query`, 10 calls, then one per part | Speed, stuck taps, minutes |
+| Umami | `stats`, `pageviews`, `metrics`, `active`, then `metrics/expanded`, `sessions/weekly` (Cloud under `api.umami.is/v1`) | Speed, stuck taps |
+| Cloudflare Web Analytics | GraphQL `rum*AdaptiveGroups` (Account Analytics Read); the domain's `httpRequests*`, `firewallEventsAdaptive`, `dnsAnalytics*`, `emailRouting*` (Zone Read, Zone Analytics Read); `turnstileAdaptiveGroups` | Visitors (from Web Analytics), bounce, average visit, events, channels, places below country |
+| Google Analytics 4 | Data API batches and realtime reports, a token for the service account's JSON key signed in the Worker (`analytics.readonly`; the account a Viewer) | Exit pages, speed; its built-in events and `(not set)` left out |
+| Matomo | One `API.getBulkRequest` POST, the token in the body; a part switched off leaves only itself out | Visitors over a range unless turned on, hours, speed, right now |
+| Fathom | `/aggregations`, `/current_visitors?detailed=true`: nine calls, `FATHOM_AT_ONCE` (5) at a time, then one per part | Hours past 7 days, visits apart from visitors, events, channels, speed |
 
 An answer past `ANSWER_MAX` (2 MB) is refused. A report is kept in the Cache API: fresh for `WEB_CACHE_SECONDS` (10
 minutes), then shown while a new one is read, for `WEB_KEEP_SECONDS` (a day); with no
 answer it comes with `kept` (why).
 `connect.web(env, tenantId, days, how)` (`WEB_DAYS`: 7, 30, 90; `how`: the company's `zone`, `waitUntil`) answers at most `WEB_MAX` (4) connections.
-`connect.webApps(env, tenantId)` lists them;
-`connect.webApp(env, tenantId, id, days, how)` answers one with every call of the request
-(`WEB_CALLS`), its kind (`service`) and the apps to move between;
-`connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only), and
-`connect.webReplay(env, tenantId, id, visit, run?)` one recording for the player: its blocks (at
-most `REPLAY_BLOCKS`), or with `run` (at most `REPLAY_RUN`) PostHog's answer. `connect.webList(env, tenantId, id,
-{days, of})` (`web.list`) is one HogQL question for `events` (by day, beside the days before, `EVENTS_MAX` 100) and for `visitors`
+`connect.webApps` lists them; `connect.webApp` answers one with every call of the request
+(`WEB_CALLS`), `connect.webLive` its right now, `connect.webRecordings` its recordings (PostHog only) and
+`connect.webReplay` one recording for the player. `connect.webList` (`web.list`) is one HogQL question for `events` and for `visitors`
 (the latest 50, the 20 who came most); it asks for no name, address or email. For Cloudflare it is `protection`
 (`src/protect.ts`): settings beside the free plan's advice and the Security Center scan, read live;
 `connect.webProtect` turns one on, never `websiteOnly` ones on the portal's zone. The routes mount only with `registry`.
 
 **A service's own pages** (`connect.webSheet`, `src/sheet.ts`): `SHEETS_OF` names them for each
-service. Each answers figures
-and blocks, at most three queries at once, kept as a report is. Surveys, flags, experiments, dashboards, alerts,
+service. Surveys, flags, experiments, dashboards, alerts,
 error states, emailed reports and notes each need one more permission, optional at the
 sign-in; a refusal names it in `needs`, and `posthog-access.ts` asks each for one row (Settings, never kept). Errors (`src/posthog-health.ts`) are
 counted from the events. What came with an event
 (`src/posthog-events.ts`) leaves out what may name a person, or that only one sent. `connect.webAct` (`src/posthog-acts.ts`) changes one
 thing and drops its kept copies. Cloudflare's Web Analytics questions leave robots out. What changed, Pages,
-Campaigns, one goal and Broken links are one reading (`visit-service.ts`; its shapes, PostHog's too, in `visit-reads.ts`):
-a service (`<service>-pages.ts`) says what it `knows` and answers `read`. Broken links come from the 404 page: Plausible's
-`404` goal (never counted as one), Matomo's `404/URL` title, for Google a title with 404 or "not found". Fathom gives hours for a week at most, and events one by one (10).
+Campaigns, one goal and Broken links are one reading (`visit-service.ts`):
+a service (`<service>-pages.ts`) says what it `knows` and answers `read`. Broken links come from the 404 page.
 
-| Route (`/api/connect`) | |
+| Route (`/api/connect`; the generated API reference lists all) | |
 |---|---|
 | `GET /analytics` | The apps, fields, steps, `signIn` where set up, and connections with their last check |
 | `POST /analytics` | Connect one (`definitionId`, `fields`, `label`), then a first check; the same site twice is `KIT-E-0422`; typed tokens, or a key for a sign-in-only app, are refused |
-| `GET /analytics/:id` | Its open fields, its last check |
-| `GET /analytics/:id/report?days=` | Its report (7 by default) |
 | `POST /analytics/:id/credential` | A new key or field (left out keeps what is saved), checked at once; a signed-in connection's site changes only with a key |
 | `POST /analytics/:id/check` | The last day; again within 30 s, the last answer |
 | `POST /analytics/:id/steps` | PostHog's funnel: two to five `steps`, or none to remove it; another app or one step is `KIT-E-0422` |
-| `DELETE /analytics/:id` | The connection and its sealed key |
 | `POST /analytics/signin` | After signing in: `held` and `site`; saves, checks, answers `{id, again, check}` |
 
 `GET /links` also answers `analytics` in the same D1 batch. Home's Needs you lists failing connections for
@@ -126,16 +110,11 @@ window ("Use a key instead"). PostHog needs no app registered (its client id is 
 renewed at `mcp.cloudflare.com/token`. The sites are each account's Web Analytics sites (up to 4
 accounts).
 
-1. **Continue with <app>** posts `/connect/start`; the person allows access (read; optional
-   changes for PostHog and Cloudflare).
-2. **The sites.** The portal checks the tokens (a lifetime past a day is kept as a day), then reads PostHog in the
-   token's region (`region`, else US then EU; only a 401 tries the other) by what the
-   person allowed: chosen projects each by its own address
-   (`/api/projects/<id>/`, a list is refused for them), a whole organization by its list
-   (`/api/organizations/<id>/projects/`), everything by `/api/projects/`; or Google's GA4
-   properties (`accountSummaries`): at most `SITES_MAX` (12).
-3. **The site.** Tokens and sites wait in a sealed 10-minute row (`HELD_ROW`), opened on the server
-   by `/analytics/signin`: at once for the only site or the one signed in again for, else on Connect.
+1. **Continue with <app>**: the person allows access (read; optional changes for PostHog and Cloudflare).
+2. **The sites.** The portal checks the tokens (a lifetime past a day is kept as a day), then reads what
+   the person allowed: PostHog's projects in the token's region (only a 401 tries the other), or Google's
+   GA4 properties: at most `SITES_MAX` (12).
+3. **The site.** Tokens and sites wait in a sealed 10-minute row (`HELD_ROW`) until one is chosen.
 4. **Saved** as a new connection, the one signed in again, or that site's, its tokens replacing a
    key (`setCredential` with `replace`); then a first check.
 

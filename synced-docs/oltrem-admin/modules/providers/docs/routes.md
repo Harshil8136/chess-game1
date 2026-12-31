@@ -28,7 +28,8 @@ role carries it, since a definition says where a key is sent). Write routes are 
 | `POST /instances/:id/credential` | manage | The fields again; a secret left out keeps the stored one (a database error stops the save, never dropping it); a suggestion becomes confirmed |
 | `POST /instances/:id/activate`, `/disable` | manage | This one sends, the old one is the first failover, or out (`out`); out of order |
 | `POST /definitions/:id/test` | manage | Fields not yet kept, tried with the provider: the probe's answer; nothing stored |
-| `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; ok, when, how long, its words and the last 24 results kept, audited `providers.probe` |
+| `POST /instances/:id/probe` | manage | Reaches the provider with the sealed key; keeps ok, when, how long, its words, the last 24; audited `providers.probe` |
+| `POST /instances/:id/check` | manage | Quiet: once in 5 min, 4 s; audited on a flip |
 | `POST /instances/:id/do` | manage | One [text, task or person](work.md) by hand, once per `key` (`KIT-E-1412` when the service did not do it) |
 | `GET /instances/:id/work`, `DELETE …/work/:work` | read; manage | What it was lately asked to do, without numbers or addresses; take out one that waits for the key |
 | `GET /checkup` | read | Every connection of every kind not suggested or off: last check, `sunset`, `deprecated`, `fixed`, `noKey`; a failing one's `mend` fields; never a key. `probe=1` reads nothing |
@@ -42,15 +43,15 @@ is `KIT-E-1403` naming it.
 ## Renewing a sign-in
 
 `renewSignIn({ url, form, waitMs, fetch })` posts the refresh token to a service or the connect
-relay and reads either's names for the answer: `tokens`, `nothing` (no answer), `refusal` (status
+relay and reads either: `tokens`, `nothing` (no answer), `refusal` (status
 and OAuth `error` code) or `odd`. Email settings, the Website board, Google Calendar, Airtable and
-Supabase use it, and each says its own refusal in its own words; Gmail through the relay
+Supabase use it, each saying its refusal its way; Gmail through the relay
 (`createProviders({ relay })`).
 
 ## The adapters
 
 `createEmailAdapter({ fetch?, connect?, now? })` gives one `send(opened, message)` and one
-`probe(opened)` for every email definition, by transport, so the email module never names a
+`probe(opened)` for every email definition, by transport: the email module never names a
 provider.
 
 | Part | What it does |

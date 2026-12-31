@@ -151,4 +151,4 @@ the account off, then calls each `end`; a part without one is listed to close by
 whose rows name the person takes `leftWith` (iam): its rows at the places the reader manages.
 
 **`outboundFetch`** calls a typed address: https on 443 or `ports`, a public name, no redirects, capped.
-A fixed service's host goes on `KIT_HOSTS` (`allowed-hosts.ts`), a test asks for it; any other `fetch` first takes `allowTyped(url)`.
+A fixed service's host goes on `KIT_HOSTS` (`allowed-hosts.ts`), a test asks; any other `fetch` without `allowTyped(url)` is refused.

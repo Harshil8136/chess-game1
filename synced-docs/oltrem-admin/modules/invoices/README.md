@@ -48,7 +48,8 @@ Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes
 | Due date | Today to `dueDays` (365) ahead |
 | How to pay | `note` (2,000) until paid |
 | State | `STATES`: draft, sent (Unpaid), paid, void |
-| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: less than all stays sent, shown as Partially paid. Undo needs a reason. A booking's deposit makes its invoice once paid (`src/deposits.ts`). A Stripe refund is a row below 0; the state stays |
+| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: less than all stays sent, shown as Partially paid. Undo needs a reason; a paid deposit makes its booking's invoice (`src/deposits.ts`). A Stripe refund is a row below 0, the state kept |
+| Once | Sent twice, records once; refused, keeps its key (`src/once.ts`) |
 
 Only a draft changes or is sent (one past its day is changed first); only a sent one is paid; one
 with a payment is never voided.
@@ -64,9 +65,9 @@ pay and a link. By job, while on: 3 days before the due date and the day after, 
 with `_later` 7, 14 and 30 days late; 10 a run, hourly while more wait, up to 3 days behind. Never
 within 3 days of the last (`reminded_at`, `0229`), nor right after sending.
 
-**Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered by its place
-on the invoice; Record payment emails one unless unticked. A statement, when asked: open
-invoices, ages, 90 days of payments, only what the person sees.
+**Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered
+on the invoice, emailed unless unticked. Statement: open
+invoices, ages, 90 days of payments.
 
 **Putting a sent invoice right** (`src/credits.ts`, `copies.ts`, `0237`). **Correct**, while
 nothing is paid: a draft copy says which one it replaces; sent, it voids that one and takes its repeat and

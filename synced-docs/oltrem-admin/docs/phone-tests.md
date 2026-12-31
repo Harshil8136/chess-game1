@@ -26,11 +26,15 @@ see what it says, with nothing cut off, overlapping, jumping or scrolling the pa
 | Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
 | AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the star in the header changes, Cancel puts it back |
 | What stays put | Files: a row's menu; Cases: its figures; invoices |
+| Title menu | Invoices: press the name; pick Quotes |
 | Files | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-files.md) |
 | The CRM | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-crm.md) |
 | CRM lists, 27 Dec | Find, tick, a cell, the menu |
-| Services, 29 Dec | Settings, Integrations: open a service, back; Pause, Undo. Add a service: a group, a mark, back; search "resnd" |
+| Website, 30 Dec | Switch Website on; connect a site; change an item and a picture; Publish; see it there |
+| Services | Integrations: open a service, back; Pause, Undo. Add a service: a group, a mark, back; search "resnd" |
 | API keys, 29 Dec | Open a key, back; change one answer under Control; Activity; New key to the end, then Revoke |
+| Part off | Switch a feature off; open its API key; New key |
+| Side panels | Contacts: open one, its company, back; a note stays through a save |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |
 | The flows fixed on 15 November | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-flows.md) |
 | Reports | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-reports.md) |

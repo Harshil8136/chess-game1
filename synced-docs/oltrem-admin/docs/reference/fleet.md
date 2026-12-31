@@ -10,12 +10,11 @@ sources: [packages/cli/src/fleet.ts; packages/cli/src/fleet-release.ts; packages
 
 > **In plain words.** Every 6 hours the test portal starts one build in the Vendor's account: the
 > test portal first, then each client due (once a day) with tested code the test portal has run a
-> while. Release now releases every portal at once. Each update saves a restore point, migrates,
+> while. Each update saves a restore point, migrates,
 > deploys, checks the portal answers, and steps back when it does not.
 
-No client repository and no GitHub Actions minutes are needed: the kit is connected once, to the
-Vendor's account, and reaches the clients' accounts with the keys. It uses the Vendor's free build
-minutes (3,000 a month, 20 a build); a portal takes one to two.
+The kit is connected once, to the Vendor's account, and reaches the clients' accounts with the keys.
+It uses the Vendor's free build minutes (3,000 a month, 20 a build); a portal takes one to two.
 
 ## When it runs (2026-12-21)
 
@@ -28,8 +27,7 @@ save build minutes:
 - **Release now** (the test portal's Deployments page, `github.release.run`, the Vendor only)
   marks `fleet_release_asked` and calls the hook; that run releases every client in waves and
   clears the mark.
-- The Vendor setting **Release every 6 hours** pauses the clock. A push of 20+ commits, or of
-  none, still builds.
+- The Vendor setting **Release every 6 hours** pauses the clock.
 
 ## Take back a release (2026-12-23)
 
@@ -41,11 +39,9 @@ reads `/healthz`, writes `fleet.back` in the audit log and lists the older build
 which then offers the release before. Selected twice for one release, it goes back once.
 
 - **No data changes**: migrations only add, so the version before runs on the newer database.
-  Restoring data is Backups' work.
 - **The kit is held** (`fleet_back_kit`) from every portal until main has another, or Release now.
 - **What stops it**: Cloudflare refuses a version from before a change of Durable Object classes, and
-  the approval check stops a build whose newest commit is not approved. Both are said; the fix is a
-  new release.
+  the approval check stops a build whose newest commit is not approved. The fix is a new release.
 - **Test portal unreachable**: Cloudflare, Workers, `<worker>`, Deployments, Roll back does one portal.
 
 ## What one run does
@@ -59,19 +55,19 @@ which then offers the release before. Selected twice for one release, it goes ba
    `CLIENT_ID` `<worker>`.
 2. **Reads each portal's choices**: the `build_choices` row of its `oltrem_meta`, written by every
    `npm run deploy`; for an older portal, its running Worker's `PUBLIC_HOST` and Mail binding. The
-   Vendor's ticks on Features count over it: `build_addons`, and `build_mail` for Oltrem Mail. The
-   Vendor's own portal has `clients` and `vps` too, and the server console when that Worker runs in its account.
+   Vendor's ticks on Features win: `build_addons`, `build_mail`. The Vendor's own portal has `clients`
+   and `vps` too, and the server console when that Worker runs there.
 3. **Test portals first**: the Workers in `OLTREM_FLEET_FIRST`. If one fails or is not found, no
    client is touched. Clients get only a kit `pnpm verify` passed (`verified.json`, from
    `scripts/stamp-verified.mjs`), once a test portal has run it 30 min, answers and met no new
    server error on it (its open `error.` alerts; resolving one there ends the wait); a new portal
    too. The run then brings `github.release` forward, so waiting clients go about 35 min later;
    three such runs in a row (`fleet_waits`) are red. Release now skips the wait, not the verify.
-4. **Once a day for clients**: a client released in the last 20 hours says `waiting` and when due (`fleet_released_at`). Test portals get every run; Release now releases every client, in waves (step 0).
+4. **Once a day for clients**: one released in the last 20 hours says `waiting` and when due (`fleet_released_at`). Test portals get every run.
 5. **Moves a master key nobody holds**: a portal on the `KEK` Worker secret gets a new stored key and
    is released to bind it; the old secret goes once unused (`fleetKek`). `npm run deploy` too.
 6. **Skips what is current**: a hash of `packages`, `modules`, `vendor`, `templates/client`,
-   the lockfile and the choices is kept after a good update; a docs-only push updates nobody.
+   the lockfile and the choices is kept after a good update.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
    the database is never stepped back. Each write leaves an Audit log row
@@ -81,10 +77,9 @@ which then offers the release before. Selected twice for one release, it goes ba
    also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
    It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
    only the footer (`/back-in`) if designed, nothing if it serves other apps (Cloudflare's aside); a failure is a note.
-   If another sign-in setting moves, all is put back.
    It keeps the account's sign-in length at 24 h where all Access apps are the kit's, and tells of
    TLS under 1.2 (`fleet-door-checks.ts`).
-   The door asks Owners for a second step (`door-second-step.ts`) and takes a portal's allowed places
+   The door asks Owners for a second step (`door-second-step.ts`), takes the allowed places
    (`door-places.ts`) and `iam.sign_in_with`, in an unchanged run too on a change.
    The portal's key unlike [the registry](tokens.md), or old, is said in the run's notes
    (`fleet-key-rights.ts`).
@@ -111,12 +106,14 @@ which then offers the release before. Selected twice for one release, it goes ba
 The client adds the Vendor as Super Administrator and a card. The next run (the 6-hour clock, Release now, or Retry)
 installs only the accounts `OLTREM_FLEET_NEW` lists, one line each: `account id | client name |
 Vendor email` (the portal is named after the client, `acme-portal`; a name another portal has gets a
-number, `acme-2-portal`). `account id | skip` is only a note. R2 must be on; a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would (workers.dev address, master key, the portal's own key, database, deploy, health check, Vendor, alerts, backup settings, Access door); a stopped run carries on (one missing `fleet_install_done` is finished next run), and each release keeps the door.
+number, `acme-2-portal`). `account id | skip` is only a note. A line ending in `| second` installs beside a portal the account has. R2 must be on; a Zero Trust organization is made when missing. Then it installs as `npm run deploy` would (workers.dev address, master key, the portal's own key, database, deploy, health check, Vendor, alerts, backup settings, Access door); a stopped run carries on (one missing `fleet_install_done` is finished next run), and each release keeps the door.
 
 - **The client's account needs a card on file**, or R2 stays off.
 - **The backup key is the Vendor's**: after the first sign-in, Backups, Download the backup key,
   the only way to open a copy.
 - **One Builds connection only**: never one inside a client's account.
+- **Two portals in one account** share its daily limits, usage figures, 10 databases, sign-in page (it then names no
+  company, its address and the workers.dev one stay the first's) and second steps, and each one's key opens every database there: only for clients who may see each other's data.
 
 ## The one-time setup
 

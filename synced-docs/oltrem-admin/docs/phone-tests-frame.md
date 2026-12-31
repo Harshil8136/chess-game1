@@ -32,3 +32,6 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 | P4754 | Home, Balanced, Panes: open a pane, turn the phone | It stays open |
 | P4755 | Home, Balanced, Front page: press a small story | It leads; the old lead takes its place |
 | P4756 | Home, the look button: Automatic, then the button again | It says what it shows and why, the same all day |
+| P4757 | Open a record, a link inside twice, Back | One record back each time, then closed |
+| P4758 | Type a note there, then Back, X or swipe down | "Discard what you typed?" first |
+| P4759 | Two records in, Open as a page, then Back twice | The list, then the page before |

@@ -62,16 +62,19 @@ inside a request, or not come over Cloudflare, are not counted; a failing limite
 
 ## The inner call
 
-The screens render a page by calling the API inside its request (Home: about 25). The app
-exposes `INNER_CALL` (`Symbol.for('oltrem.core-http.inner-call')`), an `InnerCall(outer,
-request)` the screens' `api` uses. It reuses the outer identity and parts off, makes a
-fresh request id, and skips headers and the same-origin check (its answer stays in the Worker);
-part off, session hook (`edge`: the browser's request, however deep the call), capability, schema,
-handler and `onChange` run as on their own request.
+Pages call the API within their request through `INNER_CALL`
+(`Symbol.for('oltrem.core-http.inner-call')`): the outer identity and parts off, a fresh request
+id, no headers or same-origin check. Part off, session hook (`edge`: the browser's request),
+capability, schema, handler and `onChange` run as on its own request.
 It falls back to the whole pipeline with no identity, before startup ends, to another origin, or
 outside `/api/`.
 
+## A part that is off
+
+`src/part-gone.ts`: members and keys get 409 `KIT-E-0441` (404 for a part not
+here, and for a page's own read); no sign-in 401; a public address 503, `Retry-After`,
+`offCalled`.
+
 ## The router
 
-Hono's trie router takes routes as added at load; the default builds two routers on an isolate's
-first request (about 10 ms of CPU).
+A trie router (the default: two).
