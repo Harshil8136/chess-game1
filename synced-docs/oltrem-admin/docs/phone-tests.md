@@ -25,7 +25,9 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | Users and access | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-users.md) |
 | Alerts | Each look: open a fault; Back. I'm on it, Undo. Close, pick why, Undo. Older |
 | Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
+| AI, Work | Find a chat, open it, Back; ask, open another before it answers; Yes; Take back |
 | AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the star in the header changes, Cancel puts it back |
+| Moves | A client, a user, New quote: open (also from Home): one Back, swipe; bell |
 | What stays put | Cases: its figures; invoices |
 | Announcements | A side one leads; read, post: Undo |
 | Staff documents | Each look: late, Ask, Undo; check a photo; your own |
@@ -39,8 +41,11 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | Automations, 30 Dec | Switch one off, Undo; open; Run now |
 | Companies | Three ways; a cell, Undo; Back |
 | Deals | Its five views; move a deal, Undo; type one |
+| Adding | Type a line, add, Undo |
+| A CRM record | Open a company, a person on it, Back |
 | Audit log, 31 Dec | Its three ways: a strand, a mark |
 | Approvals, 31 Dec | Each look: approve, Undo; decline; + asks |
+| Today | Say how a call went; Undo |
 | Projects | Each view; change one, Undo |
 | Sales reports | Switch; a bar, Back |
 | Cases | Take it, Undo; open, Back |
@@ -60,6 +65,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | API keys, 29 Dec | Open a key, press a gate, change it; switch to rows; New key to the end, then Revoke |
 | Search, 30 Dec | An invoice: its buttons |
 | Part off | Switch a feature off; open its API key; New key |
+| An automation, 31 Dec | Open a step by Ask AI, a run; Practice run; Restore, then Undo |
 | Side panels | Contacts: open one, its company, back; a note stays through a save |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |
 | The flows fixed on 15 November | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-flows.md) |

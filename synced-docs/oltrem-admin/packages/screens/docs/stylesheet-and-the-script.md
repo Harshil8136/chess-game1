@@ -14,20 +14,21 @@ sources: [packages/screens/src; packages/screens/test; templates/client/test/scr
 
 | File | What it is |
 |---|---|
-| `/ui/app.css` | The one stylesheet, compiled by Tailwind from `@oltrem/core-ui`'s theme and the classes of the pages, primitives and every module's `src/*.tsx`, under the size `test/css.test.ts` allows. A colour with an opacity (`bg-primary/10`) is written once, as its `color-mix()` |
-| `/ui/app.js` | The orb's engine and the frame's script (`src/client/frame.js`), shrunk by esbuild; the build checks each part still compiles |
+| `/ui/app.css` | The one stylesheet, compiled by Tailwind from `@oltrem/core-ui`'s theme and the classes of the pages, primitives and every module's `src/*.tsx`, under the size `test/css.test.ts` allows. |
+| `/ui/app.js` | The orb's engine and the frame's script (`src/client/frame.js`), shrunk by esbuild |
 | The other scripts and sheets | Page-only. **A new script** is a file in `src/client/` no other one imports; the page writes `src="/ui/<name>.js"`. **A new sheet** is a line in `scripts/page-sheets.mjs`: its classes, taken by no other, linked where the HTML names one. Then its budget (`config/size-budget.json`) and `pnpm ui:build` |
+| `/ui/seen.js` | Keeps, as attributes, what the sheets ask of the whole page: the build (`scripts/seen.mjs`) rewrites `:root:has(.x)`, which costs a restyle of the page at every small change. Measuring right after a change: `oltremSeen()` first. After a `:has()`, name the last part, not `> *` |
 | `/ui/replay.js` | The recording player (`src/client/replay.js`): rrweb's Replayer (MIT, its notice at the top) bundled alone, fetched when Play is pressed |
-| `/ui/inter.woff2` | Inter Variable, Latin letters only (SIL Open Font License 1.1, its notice in the generated file), from `@fontsource-variable/inter` at build time, its `@font-face` at the top of the stylesheet, preloaded under `APP_FONT_VERSION`, `font-display: swap`; a brand font comes first |
+| `/ui/inter.woff2` | Inter Variable, Latin letters only (SIL Open Font License 1.1, its notice in the generated file), from `@fontsource-variable/inter` at build time, its `@font-face` at the top of the stylesheet, preloaded; a brand font comes first |
 | `/ui/figtree.woff2` | Figtree (the same licence), Ask AI's own letters: its `@font-face` is in `ai-panel.css`, so only a browser that opened the panel fetches it |
 | `/theme/<v>.css` | The portal's theme file (feature hues, charts, dim and black dark styles), public, `immutable` for a year; an unknown `v` gets the current file uncached. The head keeps about 1 KB of core variables inline |
 | `/ui/mark/:file` | The icon, named by its contents, kept for good, with its own type and `nosniff`; anything else is 404 |
 
 **Served by the Worker, never as static assets.** They are strings in `src/generated/assets.ts`,
-served by `publicRoutes` before the door, cached for good under the version (`versions.ts`) the
-build and the layout write into each address, so never by hand; fetched every time without it. A Worker with static assets runs behind
-Cloudflare's asset router, which does not hand it the Access sign-in, so every page would refuse
-everyone with `KIT-E-0401`; `oltrem deploy` and `oltrem upgrade` take an `assets` line out, and the
+served by `publicRoutes` before the door and cached for good under the version (`versions.ts`)
+the build and the layout write into each address. Behind Cloudflare's
+asset router the Access sign-in is not handed on, so every page would refuse everyone with
+`KIT-E-0401`; `oltrem deploy` and `oltrem upgrade` take an `assets` line out, and the
 deploy refuses any other. After changing a class or the script, run `pnpm ui:build`; a test fails
 while a committed file differs from the build. Never edit the generated files (R-06).
 
@@ -37,5 +38,4 @@ while a committed file differs from the build. Never edit the generated files (R
   delivery-report address and the client's own definitions are API only.
 - **The kit's pages from manifests**: a module's pages mount from its manifest; the kit's first
   pages are still the fixed list in `src/layout.tsx`.
-- **Astro**: the plan names it; these are Preact components with no second build.
 - **Spanish**: English only until the i18n fields exist.

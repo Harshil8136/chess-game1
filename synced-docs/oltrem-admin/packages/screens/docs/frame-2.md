@@ -18,7 +18,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
 - **Your account**, at the foot: initials, name and role, and a menu with it,
   Appearance (`/look`), theme icons, Sign out. The theme posts `theme` and `back` to
   `POST /do/theme` (`__Host-oltrem_theme` cookie, `data-theme`).
-- **Around the page.** `moves.js` puts the page's colour in the `theme-color` tags and the
+- **Around the page.** `moves-late.js` puts its colour in the `theme-color` tags and the
   `__Host-oltrem_bar` cookie, read by `/site.webmanifest`: Android paints an app's
   gesture strip so.
 - **On a phone**, (`phone-nav.tsx`) a top bar: Menu, Back inside a section, the page's name, the
@@ -48,7 +48,7 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 | A refused form | Keeps the address it was sent from. On a refusal (`data-refused`) the script refills it by field name (not hidden, file or password), reopens its dialog and puts the reason at its top. |
 | A sign-in that ended | `/ui/hold.js` wraps `fetch`: a change met by a 401 asks for the sign-in and goes again; with no answer never (it may have arrived). Words typed in a post form are kept a week, sealed with `/me/keep`'s `hold` key, under "Left unfinished" (`ui-hd`). Sign-out empties it. |
 | No connection | `data-hold="New task"` on a form or its button: with no answer it is kept, sealed (`/ui/wait.js`, 20 MB, a week), and goes by itself under its first id; other forms say why. Never on mail, money, approvals, rights or a delete. A redirect with `already=Maya` says who was first. |
-| Motion | The moves (`/ui/moves.js`, `ui-mv`), 280 to 400 ms, bars and head still: a row or its panel (`ui-peek`) grows into its record and closes back; a tab passes its way; other pages rise 10 px; a row a form took off folds, Undo opens it. The marked tab, segment or section carries `.ui-mark`, which glides. None under reduced motion. |
+| Motion | The moves (`/ui/moves.js`), 160 to 240 ms, bars still: a record lies over its list; its one way back (`ui-mv-edge`) leads where it was opened from; a tab slides its way; rows close up. A press ends a move and counts (`moves-press.js`). Reduced motion, or over 2,000 elements: at once. A list sets `--solo` where only one fits. |
 | Focus and scroll | Focus moves to the new heading or to a form's errors. A change back to the same page keeps its scroll and brings its outcome into view. A link to `#section` is the browser's own. |
 | Fetch ahead | The page under the pointer is fetched a moment ahead. `data-preload` (Email's folders) fetches its links when idle, 16 at most; `data-preload-skip` opts out; nothing on data saver. |
 | Pages kept in memory | Each opened page stays in the tab's memory for 15 minutes, 40 at most, never on disk. It shows at once; past a minute it is fetched again and swapped in unless the person has tapped, typed or opened a dialog. Any change sent (but `/do/side`, `/do/theme`) or a failure forgets them all. |

@@ -40,9 +40,9 @@ Light and dark share names; dark follows `prefers-color-scheme` unless `<html da
 otherwise. Every text-on-colour pair reads at 4.5:1 in both (tested). Dialogs, popovers, toasts use
 the top layer; only the frame has a z-index.
 
-**Motion.** Pages change by the moves (`/ui/moves.js`: frame-2.md); the marked tab glides on a `ui-mark`;
+**Motion.** Pages change by the moves (frame-2.md); the marked tab glides;
 nothing slides in by itself; no `backdrop-filter`. Groups fold through a `0fr`
-grid track, drawers slide, a dialog grows in from 96% and rises 10 px (`@starting-style`), folds
+grid track, drawers slide, a dialog comes from below (`@starting-style`), folds
 drop in (`ui-unfold`), buttons press to 97%. None runs under reduced motion.
 
 **Motion kit** (`/ui/motion.css` and `/ui/motion.js`, linked in every page's head by `page-head.ts`, so

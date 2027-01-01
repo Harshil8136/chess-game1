@@ -85,6 +85,7 @@ details masked unless personal access is on and held. Nothing is saved.
 | `0329`, `0341` | `files_remarks`; `version`, then `changes`, on `files_items` and `files_versions` |
 | `0330` | `files_asks`; `files_remarks.ask_id` |
 | `0331`, `0339` | `files_items.job`; `files_versions.pages` |
+| `0387` | indexes for a search by name, held files and restricted ones |
 
 ## Settings
 

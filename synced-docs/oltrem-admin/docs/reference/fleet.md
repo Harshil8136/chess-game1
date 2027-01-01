@@ -70,11 +70,11 @@ which then offers the release before. Selected twice for one release, it goes ba
    the lockfile and the choices is kept after a good update.
 7. **Updates the rest**: copies the client template to `.fleet/`, writes the choices (with its
    add-ons) and runs `oltrem release` (restore point, migrations, deploy, health check, step back);
-   the database is never stepped back. Each write leaves an Audit log row
-   (actor Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls in 10 s
-   to open paths but `/ui`, the sign-in service's too in its own zone, a client's rule kept), gives its key Zone WAF Edit for
+   the database is never stepped back. Each write is in the Audit log
+   (Fleet). On a portal's own address it keeps the zone rule `oltrem_hooks` (30 calls in 10 s
+   to open paths but `/ui`, the sign-in service's too in its zone, a client's rule or sites added by hand kept), gives its key Zone WAF Edit for
    `oltrem_keys` (oltrem_meta `edge`), Access: Audit Logs Read (`access_log`) and Users Write (`second_step_right`); with Mail ticked,
-   also Email Routing Addresses Edit, and DNS and Email Routing Rules Edit on its own domain alone.
+   also Email Routing Addresses Edit, DNS and Email Routing Rules Edit on its own domain alone.
    It gives Cloudflare's sign-in page the portal's look (name, colours, logo; `sign_in_look`),
    only the footer (`/back-in`) if designed, nothing if it serves other apps (Cloudflare's aside); a failure is a note.
    It keeps the account's sign-in length at 24 h where all Access apps are the kit's, and tells of

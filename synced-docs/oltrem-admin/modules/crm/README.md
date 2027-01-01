@@ -44,10 +44,10 @@ back), `crm.manage` (pipelines, stages, custom fields, products), `crm.money.rea
 and totals), `crm.money.edit` (change them), `crm.owner.edit` (reassign), `crm.bin.delete` (remove
 from the bin for good; Owner floor) and `crm.export` (download a list, once the Owner
 sets its window).
-`crm.others.read` (`joins` read) is deals owned by others: without it lists, board, search, a
-record's links, Today, Team, the bin and files show only deals they own, another's is not found, and
-the deal tiles, reports and feed are refused. Activities on those deals alone, and their names on
-cases and projects, are hidden. Without `crm.money.read` every amount is null (timeline, CSV, custom
+`crm.others.read` (`joins` read) is deals owned by others: without it lists, board, search,
+links, Today, Team, the bin and files show only one's own, another's is not found, and deal
+tiles, reports and feed are refused. Hidden: activities on those deals alone, their names on
+cases and projects, colleagues' addresses. Without `crm.money.read` every amount is null (timeline, CSV, custom
 money fields), and no list sorts or filters by one. A key without money: the same, but writes.
 
 ## The objects
@@ -105,12 +105,12 @@ but the actor through `send`. A note may mention up to
 | `/crm/cases` | Burning ropes (`/models/cases`); lists as deals |
 | `/crm/clients` | Overview tab: tiles, all jobs, What needs you (`/overview`) |
 | `/crm/contacts`, `/companies` | Three ways of one answer (`/models/clients`): **table** by need, warmth, address book. A list's address: **Table** (`?layout=table`, `&sort=&dir=`), **Board**; views, search, **Paste rows** (`paste-in.tsx`, `paste-plan.ts`), **Add** (empty: `first-form.tsx`) |
-| `/crm/:object/:id` | The facts strip; three columns: About (empties folded), the middle's **Overview** (pinned entry, composer, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (unlink under "…", Portal access **Invite**); phone and panel `?tab=`; **Follow**, **Call**, **Email**, **More** (a follow-up plan) |
-| `/crm/today` | **List** (`/due?list=1`): late band (3 alike: one line), figures, directions, a visit ended on its page (`visit.tsx`), day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
+| `/crm/:object/:id` | Company, contact, deal: sheets (`/models/record`). With `?tab=`, and cases, projects: facts; About, **Overview** (pin, composer, Brief, **Upcoming**, Email) / **Activity** / **History** (`&only=`), Related (unlink, **Invite**); **Follow**, **Call**, **Email**, **More** (a follow-up plan) |
+| `/crm/today` | One run (`today-ways.tsx`, `/models/today`), one key each; `?layout=list`: late band, figures, day by hour (0188), visits (`visit.tsx`); **Board** by day |
 | `/crm/team`, `/:who` | A square per record; `?share=` draws nobody's work first (`crm.edit`) |
 | `/crm/reports` | Bars or river; `?days=`/`?view=tables`: tones, choices (600 open, 600 closed read), five figures, won/lost, rates, months (12), activities (7 days); CSV ×4 (`?days=30\|365`) |
 | `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Undo**, a day |
-| `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back; a project too from a finished one's steps (`project-like.tsx`) |
+| `/crm/:object/new` | Typed line (`adding-page.tsx`); whole form at `?layout=form`, project from earlier one (`project-like.tsx`) |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
 `/crm/bin` (`?q=`, `?kind=`): this week's first; tick, **Put back** (Undo) or **Delete now**.
