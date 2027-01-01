@@ -1,0 +1,129 @@
+{
+  "run": "20270101T073817Z-849864",
+  "startedAt": "2027-01-01T07:38:28.388Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "6deddd3c73c6858764bfffb333c0c0ff7f88d6f4",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 347,
+        "wasSuiteSeconds": 345,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 10259,
+            "was": 10049
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 7187,
+            "was": 7097
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5934,
+            "was": 5913
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2223,
+            "was": 2116
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1690,
+            "was": 1685
+          },
+          {
+            "file": "modules/email/test/in-step.test.ts",
+            "ms": 1608,
+            "was": 1606
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1566,
+            "was": 1529
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1242,
+            "was": 1199
+          },
+          {
+            "file": "modules/mail/test/inbox-model.test.ts",
+            "ms": 1150,
+            "was": 1193
+          },
+          {
+            "file": "modules/email/test/lists.test.ts",
+            "ms": 856
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1429,
+            "was": 1392
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 891,
+            "was": 889
+          },
+          {
+            "test": "modules/mail/test/inbox-cost.test.ts › over 5,000 conversations the mark reads no more than the counts stop at",
+            "ms": 693,
+            "was": 706
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 635,
+            "was": 638
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 614,
+            "was": 603
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 581,
+            "was": 531
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 535,
+            "was": 535
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 532,
+            "was": 532
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 528,
+            "was": 526
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 437,
+            "was": 522
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "af8cbf832f2a2d4e0bcebec13b2090b93c050a66",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 4537,
+        "wasSuiteSeconds": 4052,
+        "files": [],
+        "tests": []
+      }
+    }
+  ]
+}
