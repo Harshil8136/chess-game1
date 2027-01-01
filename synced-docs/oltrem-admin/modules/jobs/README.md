@@ -22,7 +22,7 @@ const scheduler = createScheduler<Env>({ bindings: (env) => ({ db: env.DB }), mo
 It stands on IAM and the scheduler's `list`, `runSoon`, `runNow`, `setPaused` and `standDown`.
 
 Three capabilities on bit plane 33, read at the company: `jobs.read` (every view, **Check for
-work**), `jobs.run` (**Run now**, **Run soon**, Status's **Check again now**) and `jobs.manage`
+work**), `jobs.run` (**Run now**, **Run soon**, Status's **Check all**) and `jobs.manage`
 (admin: **Pause** for an hour, a day, a week or until resumed, **Resume**). All three
 are the Vendor's, who may lend one to a person. Missing buttons are explained once, in words; a job's
 **Access** tab lists the three.
@@ -46,7 +46,7 @@ Under `/api/jobs`:
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /` | `jobs.read` | Every job (part, name, schedule, idle pace, last run, 24 hours, paused until or off, has a check), the flows, `standDown`, the server's time, whether the person may run and pause |
+| `GET /` | `jobs.read` | Every job (part, name, `state`, schedule, idle pace, last run, 24 hours, paused until or off, has a check), the flows, `standDown`, the server's time, whether the person may run and pause |
 | `GET /history` | `jobs.read` | The newest 50 changes by hand, from the audit log |
 | `GET /:id` | `jobs.read` | One job and its newest `ACTIVITY_ROWS` (20) changes |
 | `GET /:id/check` | `jobs.read` | What waits, as `waiting`, running nothing; `KIT-E-0404` without a check |

@@ -43,7 +43,7 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   second; `data-count="tick"` each minute.
 - **Notifications**: a bell at the right of the head and in the phone's bar, with the unread
   figure (to "99+"). One indexed read a page.
-  The bell's panel (`notify-panel`) is filled from `/notifications`. What waits comes first, then by day.
+  Its panel (`notify-panel`) shows `/notifications` by `/ui/notify.js`, fetched on hover or press.
   A kind in `ANSWERS` is answered on its row; in `WORDS`, with words under it.
   `/notifications/:id` marks it read and opens its page, so its links are `data-no-prefetch`.
 - **Keep portal emails in your main inbox** (`#primary` on `/notifications`, while email names a
@@ -61,9 +61,10 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   press (or a pause of the pointer), closes on Escape or a press outside, and moves by the arrow
   keys. A star fills Your pages (`prefs.stars`, 40; `settings.pinned`); until the first, the six opened most (a day's usual six on day one); `resolveMenu` lays `settings.menu` and `prefs.menu` over the pages; `/ui/side.js` holds the keys. The sidebar (tinted `--ui-side`): an arrow that
   closes it, the mark, Search, Home, the groups and who is signed in; rows 36 px (44 px on touch).
-  Search (or `Ctrl K`, `⌘K`, "/") opens `dialog#go-palette`, filled by `/ui/find.js`. Rules, not
-  AI, read the words (`src/find-read.ts`): "call Amelia Friday 2 pm" makes a task, with Undo. Then matches in `template[data-go]` (`GoList`: a page's `actions` and `theirs`), in
-  `/search?as=json`, and Ask AI. `>` is orders only, `#` records only.
+  `Ctrl K` or "/" opens `dialog#go-palette` (`/ui/find.js`, `find-side.js`, `find-more.js`;
+  sends ask first). Rules read the words (`find-read.ts`): "call
+  Amelia Friday 2 pm" makes a task. Also `GoList`, `/search?as=json` and Ask AI. `>`
+  orders, `#` records.
 - **Undo after a save** (`just-saved.ts`): what an Undo puts back rides in the address, so the button
   is drawn only at the address this browser's own save led to (a hash in the `oltrem_saved` cookie,
   5 min). Drawn with `UndoToast`, or ask `savedHere(c)`.

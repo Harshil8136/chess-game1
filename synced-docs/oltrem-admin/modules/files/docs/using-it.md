@@ -14,8 +14,7 @@ sources: [modules/files/src/module.ts, drive.ts, stores.ts]
 
 `templates/client/src/index.ts` mounts it: `withPages(createFiles<Env>({ bindings, config, send }).module, pages)`.
 Its pages come from
-`@oltrem/files/pages`, checked against the DOM by `tsconfig.pages.json`; `src/pages.public.d.ts` is
-what a Worker-typed client sees.
+`@oltrem/files/pages`.
 
 ## Who may do what: the place of a file
 

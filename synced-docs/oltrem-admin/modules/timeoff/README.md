@@ -47,9 +47,9 @@ United States and Mexico federal; no weekend day is moved, no Mexican election d
 ## Pages and routes
 
 `/timeoff`: whoever decides gets a card per waiting request, with what an answer changes (shifts
-that need someone, who else is off, days left), Approve and Decline; then five weeks of who is off.
-An answer moves only its card, bar and counts (`data-glide`), with Undo. **Ask** (`?view=ask`, the page itself for who only asks) picks days with two
-presses, each a link, counted by the server. `?view=holidays`; `/timeoff/:id`.
+to fill, who else is off, days left), Approve and Decline; then five weeks of absences.
+An answer moves only its card and counts, with Undo. **Ask** (`?view=ask`, the page itself for who only asks) picks days with two
+presses, each a link, counted by the server. `?view=holidays`; `/timeoff/:id`. `src/model.ts`: Time views.
 
 | Route | Needs | What it does |
 |---|---|---|

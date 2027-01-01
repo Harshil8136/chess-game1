@@ -37,7 +37,7 @@ an Owner or the Vendor may when nobody else who is on manages it (`self: true` i
 | `/timeclock/tablets` | **Shop tablet**: a place's tablets and who has a code there |
 | `/timeclock/:id` | Who, where, day, times; **Fix the times** (or **Clock them out**) for a manager who did not work it; on one's own, with Tasks on, "Something wrong? Say what it should be" |
 
-Every route is under `/api/timeclock`, its words in `src/module.ts`; those with a rule of their own:
+Routes under `/api/timeclock` (words in `src/module.ts`; `src/model.ts` feeds the Time views):
 
 | Route | Needs | What it does |
 |---|---|---|

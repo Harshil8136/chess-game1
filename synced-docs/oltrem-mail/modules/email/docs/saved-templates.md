@@ -13,11 +13,10 @@ sources: [modules/email/src/templates.ts, design.ts, sanitize.ts, lists.ts, peop
 ## Saved templates
 
 Letters and designs the company builds on Email, Designs (Campaigns' Designs tab, `/campaigns?tab=designs`; `/email/templates` answers 301), kept in D1 (unlike
-the typed templates, which are code). A row filters them (all, for Write, for campaigns, with code,
-archived); one opens to Edit, Preview (phone, desktop, dark) and Versions.
+the typed templates, which are code). Ways Wall and Way of a client (`src/templates-ways.tsx`); one opens to Edit, Preview (phone, desktop, dark) and Versions.
 
 - **Where used** (`uses`, migration `0054`): `everyday` (Write), `bulk` (campaigns) or `both`; a
-  campaign refuses a Write-only one. A design's `purpose` (newsletter, offer, onboarding, sales; migration `1036`) is the Designs chips. A **letter** is a quick reply (shared, or `personal`: only its author sees it, migration `1033`, `owner`): subject and words with Write's
+  campaign refuses a Write-only one. A design's `purpose` (newsletter, offer, onboarding, sales; migration `1036`) are found by its search. A **letter** is a quick reply (shared, or `personal`: only its author sees it, migration `1033`, `owner`): subject and words with Write's
   marks. A **design** for Write has a **message** block (or `{{message}}` in pasted HTML) where
   Write's words go; checks warn when a campaign design has one; Write-only designs carry no campaign footer. Write counts uses (`used_count`, `used_at`), most used first.
 - **Code.** A code block (HTML, cleaned like pasted HTML) is added or changed only with
@@ -51,7 +50,7 @@ The people bulk mail goes to, on Campaigns, Audience (`/campaigns?tab=audience`;
 | What an import says | Added, updated, repeated and refused, the first 20 refused, how many are on the do-not-mail list, the merge fields |
 | The do-not-mail list | Read at every send; such a person stays, shown as never mailed with why. Counts are at most 15 minutes old |
 | Cleaner lists | A likely typo of a big service (`gmial.com`) or a fake ending (`.con`) is corrected and named (`likelyDomain`, `src/clean.ts`; `fix=0`: kept). Shared inboxes (`info@`) are marked and mailed; no-reply ones left out. The job `email.servers` looks up each new domain's mail servers, 5 a run, again after 30 days (`SERVERS_FRESH_MS`); a domain with none or a null MX marks its people `unreachable`. |
-| Finding and tidying | By address start or name, 50 a page; **Remove** asks first; forget an address on every list; archive, restore or delete a list |
+| Finding and tidying | By address start or name, 50 a page; **Remove** gives Undo; forget an address on every list (its noes stay); archive, restore or delete a list |
 | A refused paste | Keeps what was typed (`KIT-E-1514`) |
 | Downloading | A CSV with merge fields, reason and do-not-mail flag, with `email.lists.export`; audited |
 

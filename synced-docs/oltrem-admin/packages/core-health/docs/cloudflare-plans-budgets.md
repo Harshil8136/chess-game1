@@ -117,7 +117,7 @@ isolate:
 
 - `GET /api/health/requests`: the last day by hour (requests, 500s, 95th percentile, the same of
   the wait for D1, answers that met it overloaded) and the five slowest routes, never an address.
-- `GET /api/health/requests/key/:subject`: one key's calls over seven days by day (refused or
-  failed) and the latest 50 one by one.
+- `GET /api/health/requests/key/:subject`: one key's calls over seven days by day, and the latest 50.
+- `keyRequestRoutes`: every key's calls, mounted by IAM under `iam.keys.manage`.
 
 Without `budgets`, both answer empty with why; a refused query says it in Cloudflare's words. Key reads avoid `IN` (it answers 422).

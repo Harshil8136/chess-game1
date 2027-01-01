@@ -84,7 +84,7 @@ Messages before the newest fold behind a count. The **client card** (`client-car
 request, shows each module's own `related` answer. With it comes the **band** (`step.ts` reads the
 newest message by the kit's fixed rules, `step-take.ts` runs the module's own form, its Undo and
 its draft in the reply); unsure: no band. The list's rows show the open record and that step
-(`links.ts`, `?part=links`: one read a module). The **sender check** (`src/sender-check.ts`), a line
+(`links.ts`, `?part=links`, JSON: one read a module). The **sender check** (`src/sender-check.ts`), a line
 above the newest message, is red for a failed DMARC, a portal or company name on a foreign address,
 or a domain that only looks like the company's or one written to lately; amber for a first or an
 unproven one; green for Verified. A link whose words are another host's address gets a red line.

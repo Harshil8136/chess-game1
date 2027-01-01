@@ -3,7 +3,7 @@ title: "@oltrem/users: using it, the switch, sign-ins, notifications, the routes
 status: living
 owner: vendor
 last_verified: 2026-11-26
-sources: [modules/users/src/module.ts, people.ts, notifications.ts, views.ts]
+sources: [modules/users/src/module.ts, people.ts, notifications.ts, notice-state.ts]
 ---
 
 # @oltrem/users: using it, the switch, sign-ins, notifications, the routes
@@ -73,28 +73,28 @@ For `users.manage` at the company:
 | `GET /signed-in` | The last 24 hours' sign-ins by person, from the audit log (`SIGNED_IN_ROWS` 500, `REFUSED_ROWS` 50): browser, country, `new` or `unusual`, `endedAt`, then the refused ones (`refusedDays` 1 to 14). Each person has `seen` (half hours, from IAM), each sign-in its `answer`, each refusal the near miss `like`. A browser open since yesterday is not listed; `probe=1`: only whether the caller may |
 | `POST /sign-out-everyone` | An Owner or the Vendor (else `KIT-E-2104`): `signed_out_at` on every other active person, one policy move: refused within five minutes, not the Vendor or service accounts; audited |
 | `GET /sign-ins` | The audit log's sign-ins (90 days), `SIGN_INS_PAGE` (50) a page by `before`; `outcome`, `q` |
-| `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and of 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, cells through `csvCell`; audited `users.export`, `users.export-sign-ins` |
+| `GET /export`, `GET /sign-ins/export?days=` | CSV of the users, and 1 to `EXPORT_DAYS` (90, default 30) days of sign-ins, `EXPORT_ROWS` (5,000) each, by `csvCell`; audited `users.export`, `users.export-sign-ins` |
 
 ## Notifications
 
-What a module tells a person lands in their Notifications, by email, or both (`NOTIFY_CHANNELS`:
-`both`, `portal`, `email`, `off`; both until chosen). Through
-`notifications.deliver(db, notice)`: one read, one batch, and it answers
-the addresses to email (never a key's `.invalid` account). A row keeps the subject, up to `NOTIFICATION_TEXT_MAX` (2,000) characters and the last
-portal path in the text (never another site), else the module's first page; one event key per
-person. `createUsers({ notifies })` names the modules listed for choosing (`always`: never off).
-With `zone` on the notice and `createUsers({ mail })`, an email may wait (`heldUntil`): the quiet
-hours or 8 a.m. for one a day, on the person's clock, never for `always` or `now` (approvals);
-`users.morning-emails` sends what waited, less what was read since, as one.
-An item's `kind` is its key's first part; `createUsers({ states })` gives a kind its `about`: the
-id and how it stands now, so it is answered in its row. Pages of
-`NOTIFICATIONS_PAGE` (30) by a cursor; the bell counts to `UNREAD_CAP` plus one (100) in one indexed
-read; `users.notifications-prune` removes rows past `NOTIFICATION_DAYS` (90). Personal: not audited.
+What a module tells a person, or the Vendor, lands here, by email, or both (`NOTIFY_CHANNELS`:
+`both`, the default, `portal`, `email`, `off`). `notifications.deliver(db, notice)`: one read, one
+batch, answering the addresses to email. A row keeps the subject, `NOTIFICATION_TEXT_MAX` (2,000)
+characters and the text's last portal path, else the module's first page; one key per person.
+`createUsers({ notifies })` names the modules to choose for (`always`: never off).
+With `zone` and `createUsers({ mail })`, an email may wait (`heldUntil`): quiet hours, or 8 a.m. if
+daily, never the Vendor's, `always` or `now`; `users.morning-emails` sends what is unread, as one.
+An item's `kind` is its key's first part. `createUsers({ states })` gives a kind the `sql` of its
+state and facts (what the reader may see now, by `places`) and of what is `waiting`: first,
+up to `WAITING_MAX` (50). With `ask` whoever may answer sees it untold (`notice-untold.ts`);
+its row is written once they open, mark or answer it. Put off: `later`.
+Pages of `NOTIFICATIONS_PAGE` (30); the bell counts to 100;
+`users.notifications-prune` drops them past `NOTIFICATION_DAYS` (90). Not audited.
 
 ## Personal data and search
 
 A privacy request gets the account (address, name, language, on or off, made), every role with
-place, effect and days, and each notification's module, subject, day and read state. The portal's
+place, effect and days, and each notification's module, subject, day and if read. The portal's
 search (a module part, `users.read`) finds people by address or name.
 
 ## The routes
@@ -113,9 +113,9 @@ search (a module part, `users.read`) finds people by address or name.
 | `GET /me/frame` | `users.self` | The frame's read: `{ unread, look, prefs }`; `unread` is kept a minute in memory; `?fresh=true` reads it again |
 | `POST /me/prefs` | `users.self` | My choices (`oltrem.prefs/1`): one write, `v` up, session copy and `__Host-oltrem_prefs` cookie set; a beacon sends it 2 s after a press |
 | `GET /me/views?path=`, `POST /me/views`, `DELETE /me/views/:id` | `users.self` | My saved views of a page; the same name replaces |
-| `GET /me/notifications?before=&unread=`, `GET /me/notifications/unread` | `users.self` | My notifications with the unread count and cursor; the bell |
-| `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | Mark one read, new again (`read: false`) or put off (`later`, a week at most); or all read |
-| `GET`, `PUT /me/notifications/choices` | `users.self` | How each module tells me; another module or channel is 422 |
+| `GET /me/notifications?before=&unread=&module=&also=`, `GET /me/notifications/unread` | `users.self` | `waiting`, `items`, my `modules`, unread; the bell |
+| `POST /me/notifications/:id/read`, `POST /me/notifications/read` | `users.self` | One read, new (`read: false`) or put off (`later`, a week at most); all (or a `module`) but `questions` |
+| `GET`, `PUT /me/notifications/choices` | `users.self` | How each module tells me; else 422 |
 | `GET`, `PUT /me/notifications/times` | `users.self` | When my emails wait: `quiet`, `daily`, `zone` |
 
 Module parts: the team on Home and Get started's "Invite your team"

@@ -1,8 +1,7 @@
 # @oltrem/forms
 
-Forms for the company's website (contact, quote requests, feedback, sign-ups, any other), designed
-with no code, pasted onto the website, and an inbox where answers are taken, answered and tracked.
-Nothing in it knows one kind of business from another. Shown as Website forms; off at first.
+Forms for a company website, designed with no code, pasted onto it, and an inbox where answers
+are taken, answered and tracked. It knows no kind of business. Shown as Website forms; off at first.
 
 ## Using it
 
@@ -11,16 +10,14 @@ const forms = createForms<Env>({ bindings, send: (env, message) => sendEmail(env
 const modules = [iam.module, forms.module /* , ... */];
 ```
 
-It returns `store` and the manifest; it stands on IAM. `send` is the email module's (`forms.message`);
-without it no email goes out. `onAnswer(env, answer)` is called after each public answer is saved
+It returns `store` and the manifest, on IAM. `send` is the email module's (`forms.message`); without it no email goes out. `onAnswer(env, answer)` is called after each public answer is saved
 (`tenantId`, `formId`, `formName`, `entryId`, `at`, `answers`, `came`), out of the sender's wait, errors to
 `report`; the portal joins forms to other parts there (the client template feeds the CRM).
 
 Four capabilities on bit plane 11, read at the form's place (an IAM scope; a role there or above
 decides, as for `@oltrem/records`): `forms.read` (a form and its answers), `forms.handle` (take,
 mark, note, reply), `forms.remove` (answers) and `forms.design` (make, change, new address, remove
-with answers). A form the person may not see is `KIT-E-0404`; one whose place was removed belongs
-to the company.
+with answers). A form whose place was removed belongs to the company.
 
 ## The public address
 
@@ -28,7 +25,7 @@ to the company.
 questions, each fault said under its field; inside a website (`Sec-Fetch-Dest: iframe`) the card
 alone, always light. It is the one page other https sites may frame (`framed`), it reads no session
 and tells the page around it only its height. A website posts to the same address, before sign-in. The key is 16 random
-letters and digits, replaced on demand (the old one then stops). The portal's door must let `hooks`
+letters and digits, replaceable. The portal's door must let `hooks`
 through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/limits.ts`.
 
 | Check | What happens |
@@ -41,7 +38,7 @@ through; `npm run deploy` prints that step. Limits are `LIMITS` in `src/limits.t
 | The pace | `burst` (5) from one sender in `burstMinutes` (10), `daily` (500) answers or `dailyText` (5 million characters) for the form, one answer at most `answer` (40,000), then `429` (`KIT-E-2305`). The sender is a one-way digest of its network (an IPv6 address by its /64); the address is not kept |
 | The answer | A browser gets the page again (what to fix, everything typed kept; or thanks, with the form's own words and up to 3 `steps`) or the form's page after sending; a script asking for JSON gets `{ "ok": true }` or the problem, from any website |
 
-The people a form names (`notify`, 5 addresses) are emailed a link to the inbox, never what was
+A form's `notify` addresses (5) are emailed a link to the inbox, never what was
 sent, once per form in `notifyMinutes` (15). With `copy` on (off at first) the sender gets their own
 words back: one a day to an address, never when a link or a phone number was typed, never a file.
 
@@ -52,9 +49,8 @@ words back: one a day to an address, never when a link or a phone number was typ
 (`files` 5 an answer) go through the `files` option to the portal's Files, at the form's place in
 Website forms / the form's name, checked as any upload; the answer keeps each file's id,
 name and size, and why any was not kept, and is kept either way. Without `files` a file field
-takes nothing and is never needed. Removing an answer can move them to Files' Trash. A field's id comes from its name (`Your
-name` is `your_name`). `fields` (20) a form, `forms` (50) a company (`KIT-E-2302`); names unique
-(`KIT-E-2303`). A removed field stops being asked; old answers keep every value with the name the
+takes nothing and is never needed. Removing an answer can move them to Files' Trash. A field's id is from its name (`your_name`). `fields` (20) a form, `forms` (50) a company (`KIT-E-2302`); names unique
+(`KIT-E-2303`). A removed field is asked no more; old answers keep each value with the name the
 sender saw.
 
 ## The inbox
@@ -76,16 +72,17 @@ sender saw.
 place, a typed question's kind guessed from its words, each change saved at once and never over
 somebody else's (`seen`). `/forms/:id/online` (`forms-online.tsx`): five website makers, own code or
 none, each with its steps; a frame of the form's page or the plain code; a QR code; a test answer. One answer's page (`forms-answer.tsx`):
-what they sent and the replies, its status, who has it, **Make a quote**, **Add a task**. The list has the switch of the ready-made automation `enquiry-draft` (`forms-self.tsx`); with it on, leave `crm.form_answers` off `quote`, or each enquiry gets two drafts.
+what they sent and the replies, its status, who has it, **Make a quote**, **Add a task**. The list switches the ready-made automation `enquiry-draft`; with it on, leave `crm.form_answers` off `quote`, or each enquiry gets two drafts. `/forms` has two ways: `forms-answers` (by question) and `forms-line` (longest first).
 
 ## The routes
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /forms` | `forms.read` | The visible forms with new and total answers, the places where one may be made, and `reply` (newest 2,000 of 30 days: `answers`, `replied`, `medianMinutes`, `withinHour` %, `waiting`), one line above the list |
+| `GET /forms` | `forms.read` | The visible forms with new and total answers, the places where one may be made, and `reply` (newest 2,000 of 30 days: `answers`, `replied`, `medianMinutes`, `withinHour` %, `waiting`) |
 | `POST /forms`, `PATCH /forms/:id`, `DELETE /forms/:id`, `POST /forms/:id/key` | `forms.design` | Make (with starting fields); change name, line, place, open, words or page after sending, who is told (`seen`: refused when changed since, `KIT-E-2306`); remove with answers; new address |
 | `POST /forms/:id/test` | `forms.design` | An answer made up here, status `test`: in All alone for a day, counted, exported and told nowhere |
 | `POST /forms/:id/fields`, `DELETE /forms/:id/fields/:field`, `POST …/:field/move` | `forms.design` | Add at the end, remove, move up or down |
+| `GET /page`, `/page/stamp`, `/forms/:id/answered` | `forms.read` | What the ways draw, its stamp, a form’s answers by question; closed to AI apps and keys |
 | `PUT /forms/:id/fields` | `forms.design` | The whole list, in order; a field sent with its `id` keeps it. Answers `ids`, `updatedAt` |
 | `GET /forms/:id`, `/entries` (`view`, `mine`, `q`, `limit`, `offset`), `/entries/:entry` | `forms.read` | The form (with `botcheck`, the site key), its answers with counts and `waiting`, one with its notes, the CSV; `usually`: the middle of the last 30 replies' minutes |
 | `POST /forms/:id/entries/:entry/read` | `forms.read` | `{ read: true }` (or no body) or `false`; 204 |

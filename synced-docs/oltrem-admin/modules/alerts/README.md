@@ -64,21 +64,20 @@ after 90 days (`ALERT_LOG`). Waiting and resolved alerts are read through partia
 
 ## The Alerts page
 
-`packages/screens/src/alerts.tsx` (address, views), `alerts-inbox.tsx` (open rows),
-`alerts-month.tsx` (sentence, 30 days, checks), `alerts-panel.tsx`. Alerts with one cause are one row
-(`causesOf`, `partOf`; sign-ins together), critical first, then the newest.
+`packages/screens`: `alerts.tsx` (address, ways), `alerts-model.ts` (the one answer at
+`/alerts/model`), `client/alerts-*.js`. Alerts with one cause are one story (`causesOf`).
 
 | Part | What it does |
 |---|---|
-| The sentence | Causes that need you and right away, the oldest’s age, closed in 30 days |
-| Open now | A row a cause: what to do, the `fix` (else its page) and **I’m on it**, people by name; one filled button. “N alerts” opens a cause in place (`?in=`), with **Resolve all N** (or Delete all N), at most 100 ids to `POST /bulk` |
-| Filter | Search, the views (`?show=`), `?kind=`, warnings (`?sev=`) |
-| The last 30 days | A line a part with alerts, open bars ending today; quiet parts in one line. A press opens the alert. More closed than listed: `/alerts/month` once |
-| What is checked | The health checks of the parts the person may see (option `checks`), by a name of two to four words that opens the sentence, failing ones marked. **Check now** (`health.read` and manage) runs `health.run` |
-| An alert (`?g=`) | A panel: what was seen, what to do, the times, note, the six reasons (`RESOLUTIONS`), mute 1, 7 or 30 days; under More the fingerprint, copy and Delete (`alerts.delete`) |
+| The ring | The second look: a piece a check, what fails steps out; `?see=` is what is open |
+| Stories | A fault on a line of time, what to do, its press, **I’m on it** (Undo lets go of one’s own only), Close, Mute, a note |
+| The list | Search, filters, pick several; **Show older** pages closed ones by time and id |
+| The last 30 days | A line a part, a bar a fault |
+| Checks | Those of the parts the person may see; **Check all now** (`health.read` and manage) |
+| `/alerts/e/:id` | All of one alert, at the side or on its own page; Delete (`alerts.delete`) |
 
-A mute belongs to the key: a new alert under it is listed, not emailed, and a waiting one is
-dropped; Unmute ends it for the key.
+A mute is the key’s: a new alert under it is listed, not emailed, and a waiting one is
+dropped; Unmute ends it for the key. `?g=`, `?show=`, `?kind=`, `?sev=`, `?q=` and `?in=` lead in both.
 
 ## Settings and routes
 
@@ -98,14 +97,14 @@ holds `health.read`; one whose page is a server's, to who may open it.
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /items` | `alerts.read` | Open alerts last seen first and the latest resolved (`limit` `RECENT` 30, at most 100; `before` pages; `more`), with `manage` and `remove`; `emailing` for managers; `checks=1` adds `checks`, `checkNow` |
-| `GET /month` | `alerts.read` | Open alerts and those closed in 30 days, at most `MONTH_MOST` 200 |
-| `POST /items/:id/acknowledge`, `/release` | `alerts.manage` | Take an open, untaken alert, or let one go; else 404 |
+| `GET /items` | `alerts.read` | Open alerts last seen first, 100 at most (`moreOpen`), and the latest resolved (`limit` 30, at most 200; `before` and `beforeId` page; `more`), or one by `id`, with `manage`, `remove`; `emailing` for managers; `checks=1` adds `checks`, `checkNow` |
+| `GET /stamp` | `alerts.read` | `{ stamp }`: other once anything `/items` shows changes, repeats too |
+| `POST /items/:id/acknowledge`, `/release` | `alerts.manage` | Take an open, untaken alert, or let one go (`mine`: only one's own); else 404 |
 | `POST /items/:id/resolve` | `alerts.manage` | Resolve any open alert (`reason`, words), keeping `resolvedBy` (and as taker when nobody was) |
 | `POST /items/:id/note` | `alerts.manage` | `{ note }`, `NOTE_MAX` 500, with who and when; empty clears |
 | `POST /items/:id/mute` | `alerts.manage` | `{ days }` 1, 7, 30; 0 unmutes the key |
 | `POST /items/:id/delete` | `alerts.delete` | A resolved alert for good; an open one is 404 |
-| `POST /bulk` | `alerts.manage` | `{ action, ids }`: `acknowledge`, `resolve` or `delete` (resolved, `alerts.delete`), `BULK_MAX` 100; one audit entry; answers `done` |
+| `POST /bulk` | `alerts.manage` | `{ action, ids }`: `acknowledge`, `release` (`mine`), `mute` (`days`), `resolve` or `delete` (resolved, `alerts.delete`), `BULK_MAX` 100; one audit entry; answers `done` |
 
 Each is audited (`alerts.acknowledge`, `.release`, `.resolve`, `.note`, `.mute`, `.delete`). Module
 parts: Home's card (open, critical), Needs you, Get started (done once someone is named), and

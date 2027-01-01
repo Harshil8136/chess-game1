@@ -15,7 +15,7 @@ sources: [modules/email/src/reports.ts, email/, pages.tsx, replies.ts, senders.t
 
 `POST /instances/:id/reports` registers `/hooks/email/<id>/<token>` at the provider for the events
 its definition reads (`src/reports.ts`): Resend's webhooks (the signing secret sealed on the
-instance), Brevo's, Postmark's (each stream; its password sealed first), SMTP2GO's, and Mailjet's
+instance; with its block events), Brevo's (transactional, and campaign unsubscribes), Postmark's (each stream; its password sealed first), SMTP2GO's, and Mailjet's
 event callbacks, leaving an event another address gets alone; again changes nothing that is right. `DELETE` takes away only
 this instance's addresses. Other providers answer that it is set up by hand, the address shown on
 Email services. These, the hook address, `/release` and `/canary` need `email.manage` at the company
@@ -27,7 +27,7 @@ Audited: `email.domain-add`, `-check`, `-confirm`, `-remove`, `email.domains-dis
 ## Replies
 
 Each sender address must also receive the answers (`src/replies.ts`, the owner's rule of 2026-12-12:
-checked for every portal and address, never fixed per client). The check keeps one line per address
+checked for every portal and address). The check keeps one line per address
 in its domain's `checks`, `record: "replies"`, `name: <address>`, so it needs no table. It never
 changes the domain's state, its Gmail, Yahoo and Outlook line or the stuck and slipped warnings.
 
@@ -52,24 +52,22 @@ resolved once replies arrive or the address is removed.
 Only the daily job, **Check again** and an added address fix: `checkNow(env, tenant, domain, false)`,
 which Ready to send calls while a page is read, only reads (2026-12-20), so a GET adds no rule.
 
-**When.** The daily domain check, **Check again**, and when an address is added (`add`, `addOwn`:
-`SenderView.replies` comes back with it). The job reads Cloudflare for `REPLY_READS_PER_RUN` (2)
+**When.** The daily domain check, **Check again** and an added address. The job reads Cloudflare for `REPLY_READS_PER_RUN` (2)
 domains a run and never in a domain's first day (only the MX); the others keep their last lines
 until their next daily check, which keeps the run inside Workers Free's outside-call budget.
 
-**Shown.** Ready to send's "Replies can reach you" (a warning that never stops mail, so Write lists
-it under what is worth a look), Deliverability (its band says Needs attention, never Not ready), the
-Addresses page's checks, and the `email.domains` health warning.
+**Shown** as a warning that never stops mail: Ready to send's "Replies can reach you",
+Deliverability, the Addresses page and the `email.domains` health check.
 
 ## The Addresses page
 
 Email settings, Addresses (`/email/settings/addresses`; the old `/email/senders` answers 301; `sendersPage`, from `@oltrem/email/pages`), opened under the Email
 set's **Settings** tab (`/settings/section/email`, `nav.under`) with Setup and the Mail add-on's
-pages. One path: connect a service, then the portal reads its domains and addresses (by itself
+pages. Connect a service and the portal reads its domains and addresses (by itself
 with no domain yet, or **Sync with provider**). The empty state names the next step; someone who
 may only send sees a plain list. The head has **Sync with provider** and **Add a domain**.
 
-A sideways row of views (`?view=`), each with its count (domains "1 of 2" until all verified):
+A sideways row of views (`?view=`), each with its count:
 
 | View | What it holds |
 | --- | --- |

@@ -2,8 +2,8 @@
 
 Someone asks for a yes and someone else gives it or not ("A new laptop for the front desk"). A
 request belongs to a place, whose roles decide who asks and who answers. Nobody answers their own
-(save an Owner or the Vendor alone there); an answer is final and a no says why. Deciders see what
-waits on Home; the asker is emailed the answer. An automation can follow each step, or ask and wait
+(save an Owner or the Vendor alone there); an answer is final, a no says why. Deciders see it on
+Home and in the bell; the asker is told. An automation can follow a step, or ask and wait
 for the answer (`approvals.steps`; the person who published it is the asker).
 
 ## Using it
@@ -38,7 +38,7 @@ declines: `answer` refuses a key's account.
 
 **Rules** (`approvals.rules`, set on Settings, `/approvals/rules`, by someone who decides at the
 company's top place): a type (or any) at or over an amount names one person; the highest amount met
-wins; the row keeps `decider`. The page draws them as steps (`ladder.ts`), one press each. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
+wins; the row keeps `decider`. Only they, or their stand-in (`approvals.stand_ins`, each sets their own, until
 a day), answer it, and must still decide at the place (`KIT-E-3003`); an Owner or the Vendor may
 answer in their place (the row says `inPlaceOf`), so a decider away or gone never leaves one stuck.
 `approvals.tell_deciders` (section Settings, off) emails them on a new request; its link opens the
@@ -49,10 +49,10 @@ stand-in, is emailed once on the day a request is needed, once the day after, an
 after asking when it has no day; one that waits for a reply is skipped.
 
 **Asking from a record.** A quote, an invoice and a deal have **Ask for approval** under More:
-`askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask dialog filled in (type
+`askApprovalPath` (`@oltrem/core-module`) opens `/approvals` with the Ask panel filled in (type
 other, title, amount, currency, link back); each field is checked again, and someone who may not
-ask is told to contact their administrator. A receiving item on order asks as a purchase, with its
-vendor. On a request, **Ask again** opens the dialog filled from it, and the asker's **Change it**
+ask is told so. A receiving item on order asks as a purchase, with its
+vendor. On a request, **Ask again** opens the form filled from it, and the asker's **Change it**
 (while it waits) asks the changed one first, then withdraws the old (`replaces`); one answered
 meanwhile stays.
 
@@ -78,15 +78,17 @@ Limits are `LIMITS` in `src/approvals.ts`.
 
 | Path | Shows |
 |---|---|
-| `/approvals` | For you, From you, Answered; search and Filter kept across them. A colour and a mark for each type, the pressed one beside them (`?ask=<id>`; on a computer the first by itself): who and how much, why, **is this usual?** in one green or amber line with the amounts it stands on (`usual.tsx` over `know.ts`: the last one alike or the usual discount, this type this month, the vendor this year; rules, never AI; no history, no line), then **Approve**, **Decline** and **Ask**. One press answers: the next opens, the counts follow, and the answer is sent when its Undo has run out or the page is left (`/ui/approvals.js`; without it, or for a right's length, asked once more). A no is one press on a reason, or own words. An AI app's change shows each old value struck, read as the person who answers. With under 700 px of room a request stands in the list's place. From you: three steps a request, with whom and how soon they usually answer (`usualOf`, from 5 answers), a question answered on the row. **Ask for approval** reads the day and the price off its one line and says who it goes to. Ticked rows are approved together |
+| `/approvals` | One answer (`GET /board`, `page-model.ts`) the browser keeps sealed, drawn in ways that share every press (`approvals-way.js`): **the path**, **the desk** or **sentences**. Views, search, filter and sort are kept in the address. **Approve** is one press, sent when its Undo runs out or the page is left; an AI change opens first. `?ask=<id>` opens a request in the side panel. **Ask for approval** opens `/approvals/ask` there. |
+| `/approvals/ask` | The Ask form alone, for the side panel, filled from the address, or by `?change=` or `?again=<id>` |
 | `/approvals/rules` | **Settings**, for people who decide: a line of steps for each type (press one to pick who, with Undo), an amount to try, **While you are away** (the last day from their time off), the two emails |
-| `/approvals/:id` | The same with what happened and a comment; an AI change's fields, the raw call under Technical details; a right's length; Change it, Ask again, Withdraw it under More |
+| `/approvals/:id` | Who and how much, why, **is this usual?** (`usual.tsx` over `know.ts`: the last one alike or the usual discount, this type this month, the vendor this year; rules, never AI), then **Approve** (one press, `approvals.js`), **Decline** with a reason and **Ask**; what happened and a comment; an AI change's fields, the raw call under Technical details; Change it, Ask again, Withdraw it under More |
 
 | Route | Needs | What it does |
 |---|---|---|
-| `GET /requests` (`view` `VIEWS`: waiting, mine, answered; `q`, `who`, `from`, `to`) | `approvals.self` | `listed` (100) from `scanned` (500), narrowed, with places and counts (not narrowed); by default waiting for a decider, else their own |
+| `GET /requests` (`view` `VIEWS`: waiting, mine, answered; `q`, `who`, `from`, `to`) | `approvals.self` | `listed` (100) from `scanned` (500), narrowed, with places and counts; by default waiting for a decider, else their own |
+| `GET /board` (`before`) | `approvals.self` | All the page draws in one answer (`page-model.ts`, capped with `more`); `before`: older answers |
 | `POST /requests` | `approvals.ask` at the place | Asks |
-| `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do and `change` (an AI change read back) |
+| `GET /requests/:id` | `approvals.self`, asker or decider | One, with what the person may do and `change` |
 | `POST /requests/:id/answer` | `approvals.decide` at its place (one's own as above) | Approve or decline, a no with its note; the asker emailed unless their own |
 | `GET /rights?cap=`, `POST /rights` (`cap`, `days` 30m, 120m, 1, 7 or 0, `why`, `chat`) | `approvals.self` | A request for one right (`rights.ts`), as Ask AI fills it: a yes gives it through IAM for the days the answerer picks, only what they hold; one on the Vendor's floor only beside another of its module; never by bulk |
 | `works` (`src/works.ts`, no route) | `approvals.ask` | A part files a request whose yes does its work, as who says it, taken back if the yes fails: `automations.publish`. Answered on its page, never by bulk |

@@ -29,10 +29,10 @@ Limits are `LIMITS` in `src/base.ts`.
 | When | 15 minutes to `minutes` (1,440) in steps of 15 (pages offer `LENGTHS`), up to `ahead` (365) days. A skipped time lands an hour later, a repeated one takes the first |
 | What for, who | `title` (120); the booker, seen by anyone who may book there |
 
-A booking is written only when no other of the resource covers its time, in the same statement
-(`KIT-E-3101`), and not when `busy` names a reason (the booker's synced Google Calendar, `3103`).
-`meet` (0123) keeps a Google Meet tick, offered when `meetTick` says so. Bookings are cancelled,
-never deleted; an own cancel is taken back within ten minutes, a client's never; a resource is removed only with nothing booked from now on (`3102`), its past kept.
+Written only when no other of the resource covers its time, in one statement (`KIT-E-3101`), and not
+when `busy` names a reason (the booker's Google Calendar, `3103`). `meet` (0123) keeps a Meet tick
+(`meetTick`). Cancelled, never deleted; an own cancel is taken back within ten minutes, a client's
+never; a resource is removed only with none to come (`3102`), past kept.
 
 ## The public booking page
 
@@ -58,8 +58,7 @@ After a booking: `send` mails the guest (`src/letters.ts`: booked, moved, tomorr
 Google busy times; a staff cancel mails the guest, or says to tell them. A page never saved
 is ready to switch on, whoever opens it as host.
 
-**The reminder** (`src/remind.ts`, 0310), off until **Reminder the day before** is on under Features: from
-9 to 19 the day before, each client who booked before today gets one letter for each start
+**The reminder** (`src/remind.ts`, 0310), off until **Reminder the day before** is on under Features: from 9 to 19 the day before, each client who booked before today gets one letter for each start
 (`reminded_for`), with a link of its own; its hash joins `remind_hashes`, so older links go on working.
 
 **The waiting list** (`src/waiting.ts`, 0312), off for a page until **Waiting list on full days** is chosen: a full
@@ -73,8 +72,7 @@ the service the company connected. The time is held 40 minutes (`held_until`), s
 and an invoice of the same id, paid, with no tax. Not paid: `bookings.holds` asks that service once more, then lets it go; paid too late, it is booked
 if still free, else the host is told to pay it back. No refund is made by itself.
 
-**On Home** (`picture`): today's bookings.
-
+**On Home** (`picture`): today’s.
 ## Pages and routes
 
 | Path | Shows |
@@ -97,13 +95,13 @@ if still free, else the host is told to pay it back. No refund is made by itself
 | `DELETE /bookings/:id`, `DELETE .../series` | `bookings.book`, booker or manager | Cancels one not ended; with `series` the later ones of it too, and `restore` brings back what went together |
 | `GET`, `PUT /resources/:id/public`, `POST .../public/key` | `bookings.manage` | The public page's settings; save (on needs title, hours, host); a new key |
 
-Also search, Reports under Work (made, hours, cancelled, busiest) and `store.calendar` (own
-bookings, 200, for `@oltrem/connect`). Audited, refusals too: `bookings.add`, `.change`, `.remove`, `.book`, `.move`, `.cancel`, `.restore`, `.public`, `.public-key`.
+`readBookingsModel` (`src/model.ts`): five weeks from `day`'s week and one either side, 1,500 (`more`).
+Also search, Reports under Work and `store.calendar` (own bookings, 200, for `@oltrem/connect`). Audited, refusals too: `bookings.add`, `.change`, `.remove`, `.book`, `.move`, `.cancel`, `.restore`, `.public`, `.public-key`.
 
 ## Tables and errors
 
 Migrations `0029`, `0176` and `0250` (above): `bookings_resources` (place, name, notes, who added, removed) and `bookings_items`
-(resource, what for, from and to in UTC, booker, canceller). Block `31xx`: `KIT-E-3101` already
-booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above; `3108` not ready to switch on), `3109` broken or away, `3110` some days of a repeat taken. Bad input is `KIT-E-0422`, no capability `KIT-E-0403`.
+(resource, what for, times in UTC, booker, canceller). Block `31xx`: `KIT-E-3101` already
+booked, `3102` bookings to come, `3103` busy in Google, `3104` to `3108` (public page, above), `3109` broken or away, `3110` repeat days taken, `3112` changed since. Bad input `KIT-E-0422`, no capability `KIT-E-0403`.
 
-Not built: a yes before a booking; reminders.
+Not built: approval first.

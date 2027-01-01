@@ -25,10 +25,14 @@ empty), Subject as the heading (**Send separately** once two are in), the messag
 paper clip (or drop or paste a file, `data-drop-file`), the template picker, Preview,
 Ready to send, and **More** (Save draft, Save as template, Words or HTML for `email.write.code`, the
 marks). Ctrl or Cmd with Enter sends. On a phone it fills the screen, Send is its plane, the tools scroll, formatting hides
-behind **Aa** and the portal's bar hides; on a computer it is one centred column. **Another address** in From opens a dialog for `email.senders.add` or
+behind **Aa** and the portal's bar hides; from 900 px what is known of the person stands beside the letter, under it (folded) on a phone. **Another address** in From opens a dialog for `email.senders.add` or
 `email.senders.manage` ([Senders](senders-and-sending-domains.md#senders-and-sending-domains)).
 An empty message offers four starts (follow up, thanks, a time, a payment). **Put in** (`write-put.tsx`)
-adds, read as the person, a quote's PDF or a file attached, and times or a form as links.
+adds, read as the person, a quote's or invoice's PDF or a file attached, times or a form as links.
+**Beside the letter** (`client/write.js`), for one address in To: owed and open quote, invoices,
+next visit, last email sent, each from that part's own route, which refuses by itself. Offers under
+the letter press Put in where the words ask for it; with Ask AI (not in the pop-up) they hand it
+Shorter, Friendlier, In Spanish or Write it for me, undone there.
 A link may start a new email with `?to=`, `?subject=`, `?body=` (`startFrom`, capped).
 
 **The composer** (`RichBox`, `rich-box.tsx`, shared with signatures): text size and colour, marks,

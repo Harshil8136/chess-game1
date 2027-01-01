@@ -2,7 +2,7 @@
 title: "@oltrem/files: routes, tables, settings, errors"
 status: living
 owner: vendor
-last_verified: 2026-12-09
+last_verified: 2026-12-31
 sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 ---
 
@@ -16,6 +16,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | Routes | Capability | What they do |
 |---|---|---|
 | `GET /places` | `files.read` | The places the person may see, with files and bytes |
+| `GET /home`, `/columns/:id` (a folder, a place, `starred`, `recent`, `fix`), `/find?q=` | `files.read` | The Files page: places, room, what needs a look; a column, each item with what stands on it and what the person may do; names found, 100 at most |
 | `GET /todo` | `files.read` | Needs you: a room past the warning share |
 | `GET /report?days=&to=` | `files.limits.manage` at the company | Reports' Services section: added, own storage against room |
 | `GET /items` (`scope`, `folder`, `trash=1`) | `files.read` | A folder or the trash, with what the person may do and the trash's days |
@@ -28,7 +29,7 @@ sources: [modules/files/src/module.ts, errors.ts, modules/files/migrations]
 | `GET /shared` | `files.read` | What Manage access gives the person |
 | `GET /starred`, `GET /recent`, `PUT /items/:id/star` (`on`) | `files.read` | Starred, recent, star |
 | `GET /items/:id/details`, `PUT`/`GET …/thumb` | `files.read`, `files.write` | Side panel in one batch (ETag, 304, moves with links and access); a small copy (WebP) |
-| `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version (content as body); an old one back |
+| `POST /items/:id/versions`, `POST /items/:id/versions/:version/restore` | `files.write`, Change on the file | A new version; an old one back |
 | `GET`/`POST …/remarks` (`page`, `x`, `y`, `said`, `line`), `POST /remarks/:id/answers`, `PUT /remarks/:id` (`done`), `DELETE /remarks/:id` | `files.read`; `files.write`, Change on the file | Remarks; the author takes back one nobody answered |
 | `GET`/`POST …/asks` (`name`, `email`, `words`, `send`), `POST /asks/:id/remind`, `GET /asks/:id/page` | `files.read`; `files.share`, Edit on the file | A client's yes; the link is shown once; the page as they see it |
 | `PUT /items/:id/pages` (`version`, `of`, `sizes`), `GET /items/:id/pages/:n` | `files.write`, Change on the file; `files.read` | A PDF's drawn pages, once a version; one page |
@@ -53,7 +54,7 @@ Hooks: `GET /hooks/files/s/:token` is a link's page, `POST` sends the file (`pas
 `-copy`, `-update`, `-access-grant`, `-access-remove`, `-restrict`, `-trash`, `-restore`,
 `-purge`, `-share`, `-share-revoke`, `-release`, `-version`, `-version-restore`, `-job`; the system's
 `files.share-download`, `-share-look`, `-share-locked`, `-request-upload`, `-trash-empty`, `-room-reconciled`.
-Staff downloads and previews too, except picture previews and later video parts.
+Staff downloads and previews too, as `GET`, except picture previews and later video parts.
 
 The check `files.storage` warns
 every 6 hours past 8 GB of the bucket's free 10 GB, which backups share.

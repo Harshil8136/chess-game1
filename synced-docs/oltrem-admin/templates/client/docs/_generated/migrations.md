@@ -236,6 +236,8 @@ Each kit file's integrity hash is in `kit.json`.
 | `0382_customers_created.sql` | `@oltrem/customers` |
 | `0383_crm_companies_contacted.sql` | `@oltrem/crm` |
 | `0384_website.sql` | `@oltrem/website` |
+| `0385_invoices_promised.sql` | `@oltrem/invoices` |
+| `0386_tasks_length.sql` | `@oltrem/tasks` |
 | `1023_email_baseline.sql` | `@oltrem/email` |
 | `1024_campaigns_baseline.sql` | `@oltrem/campaigns` |
 | `1025_mail_baseline.sql` | `@oltrem/mail` |
@@ -267,6 +269,9 @@ Each kit file's integrity hash is in `kit.json`.
 | `1051_email_group_sentence.sql` | `@oltrem/email` |
 | `1052_campaigns_asked_design.sql` | `@oltrem/campaigns` |
 | `1053_email_sender_card.sql` | `@oltrem/email` |
+| `1054_email_blocksync.sql` | `@oltrem/email` |
+| `1055_mail_person.sql` | `@oltrem/mail` |
+| `1056_mail_waits.sql` | `@oltrem/mail` |
 
 | This client's migration |
 |---|

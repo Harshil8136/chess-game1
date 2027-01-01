@@ -14,7 +14,7 @@ sources: [modules/files/src/drive.ts, kinds.ts, safety.ts, module.ts, pages.tsx]
 
 - **Names.** One line, at most 120 characters, no slashes or control characters, unique in a
   folder whatever the case (trash aside). A name with direction marks, or ending with a dot, is
-  refused (it can hide its real ending). Folders go 8 deep; nothing moves into itself. A taken
+  refused. Folders go 8 deep; nothing moves into itself. A taken
   upload name is numbered (`report (2).pdf`); a taken folder name is refused.
 - **Upload.** `POST /uploads` takes the file as the body, its type from the content type and its
   name, place and folder from the query. A known length streams to the bucket; otherwise it is
@@ -68,12 +68,11 @@ of an answer, its author of Done, never the one who acts: active people who may 
 **A PDF's pages** (`src/drive-pictures.ts`, `/ui/pdf.js`). A Worker cannot draw a PDF, so the first
 Remark, Ask for a yes or Compare draws it in that person's browser: 20 pages at most, 2,000 px, 20 MB
 together, kept as one object beside the version (`files_versions.pages` holds the sizes), once, counted
-as room and gone with it. The server checks that each page is a WebP or JPEG. Remarks and the client's
-page then name the page.
+as room and gone with it. The server checks that each page is a WebP or JPEG.
 
 **Two versions side by side** (`src/pages-two.tsx`, `/ui/two.js`; `?with=2`), page by page: **Slide**, **On
 top**, **Blink** (once a second, every three with reduced motion). What changed is what a person wrote
-with the new version or after; the portal looks for no differences itself. A held version is left out.
+with the new version or after. A held version is left out.
 
 **A client's yes** (`src/asks.ts`, `src/ask-answers.ts`). **Ask for a yes** (`files.share`) makes a link
 of 14 days to one version of a picture or PDF (`files_shares`, with a row in `files_asks` that stays when the
@@ -103,7 +102,7 @@ audited `files.room-set` (`files.limits.manage`).
 
 A link hands one file to anyone holding it for 1 to 30 days, optionally for a number of downloads;
 shown once, kept only as a SHA-256. Opening `/hooks/files/s/<token>` shows a page (who shared it,
-their `note`, the file, until when) and counts nothing, so a mail scanner uses nothing up; its
+their `note`, the file, until when) and counts nothing; its
 **Download** button posts, sends the file and counts one (audited `files.share-download`). **Look at
 it first** opens a PDF or picture in place, uncounted, on a link with no limit and no passcode
 (`files.share-look`). It ends at its day, at its downloads, by hand, or when the file is trashed or

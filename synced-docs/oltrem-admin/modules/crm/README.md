@@ -62,7 +62,7 @@ Standard objects are typed tables. Limits: `LIMITS` in `src/limits.ts`.
 | Deal | Name, amount (smallest unit), currency, close date, stage, company, owner; likely amount, stalled; where its job stands |
 | Activity | Kind (`ACTIVITY_KINDS`), subject, notes, when, due, done; on up to 20 records; a task may repeat (`repeat.ts`: done, the next is made) |
 | Case | A client's request: subject, status (`CASE_STATUSES`), priority, channel, company, contact, deal, owner; first-answer and solve targets (`CASE_TARGETS`) in business hours (`CASE_HOURS`; set on create and priority change), `dueAt` the next; a call, meeting or email answers it; mail to a `crm.case_mailboxes` address opens one per thread (sender made a contact; no robots, 5 a day each); the client's next mail opens it again, and an answer to a case with no thread joins it (`case-open.ts`); its emails show whole, read from Mail; a reply stays in their conversation (`case-mail.tsx`); snoozed until a day (`wake_on`) it is under Waiting, not Open; quick replies are Email's; the client's other cases beside it, one merged in as a duplicate (`client-cases.ts`); views and counts: `/overview?of=cases`; a client sees theirs on their account page (subject, date, `CASE_CUSTOMER_WORDS`) |
-| Project | Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client (none: Internal), deal (linked both ways), owner, start and due days; late past due while open; tasks are task activities; `plan`: stages, milestones, quoted hours, and steps that move each other (`plan-steps.ts`, `plan-moves.tsx`, `/ui/crm-plan.js`); hours logged; `/copy` starts another; **Board**; **Timeline**: 8 weeks, who is needed when (`plan-weeks.ts`); its owner is asked at most two things a day on Home (`plan-asks.ts`, `/later`) |
+| Project | Its page: three views (`/models/projects`). Work for a client or ourselves: name, status (`PROJECT_STATUSES`; Done or Cancelled set `doneAt`), client (none: Internal), deal, owner, start and due days; late past due; tasks are activities; `plan`: stages, milestones, quoted hours, and steps that move each other (`plan-steps.ts`, `plan-moves.tsx`, `/ui/crm-plan.js`); hours logged; `/copy`; **Board**; **Timeline**: 8 weeks (`plan-weeks.ts`); Home asks its owner ≤2 a day (`plan-asks.ts`, `/later`) |
 | Pipeline | Up to 20 stages in order, each with a chance (0 to 100), won, lost or open, and the days before a deal is stalled (`STALL_DAYS`, 14) |
 
 Links join any two records, kept once a pair (the lower object first) and read from both ends,
@@ -101,19 +101,20 @@ but the actor through `send`. A note may mention up to
 
 | Path | Shows |
 |---|---|
-| `/crm/deals` | Deal tiles (`/deal-figures`; money right; 5 minutes). **Table**, **Board** (`?layout=board`: 20 a lane, closed 90 days; drag or Move; phone: stage chips, one lane, `?lane=`), **Calendar** (`?month=`: 3 a day, **+N more**, **No close date (N)**; phone agenda) |
+| `/crm/deals` | Five views of one read (`/models/deals`): **Things first**, river, board, days, lines. Lists: **Table** (`?layout=table`), **Board** (20 a lane, closed 90 days; `?lane=`), **Calendar** (`?month=`) |
+| `/crm/cases` | Burning ropes (`/models/cases`); lists as deals |
 | `/crm/clients` | Overview tab: tiles, all jobs, What needs you (`/overview`) |
-| `/crm/contacts`, `/companies` | **Table** (name fixed; a head sorts, `&sort=&dir=`; late rows tinted; cells change in the row) or **Board** by status; views, search, **Paste rows** or Ctrl V (`paste-in.tsx`; `paste-plan.ts` decides, only the unclear is asked), **Add** (an empty list: its form on the page, `first-form.tsx`) |
+| `/crm/contacts`, `/companies` | Three ways of one answer (`/models/clients`): **table** by need, warmth, address book. A list's address: **Table** (`?layout=table`, `&sort=&dir=`), **Board**; views, search, **Paste rows** (`paste-in.tsx`, `paste-plan.ts`), **Add** (empty: `first-form.tsx`) |
 | `/crm/:object/:id` | The facts strip; three columns: About (empties folded), the middle's **Overview** (pinned entry, composer, Brief, **Upcoming**, Email) / **Activity** (logged) / **History** (`&only=`), Related (unlink under "…", Portal access **Invite**); phone and panel `?tab=`; **Follow**, **Call**, **Email**, **More** (a follow-up plan) |
 | `/crm/today` | **List** (`/due?list=1`): late band (3 alike: one line), figures, directions, a visit ended on its page (`visit.tsx`), day by hour on the portal's clock (0188), **Done**, **Log a call**; **Board**: work by day |
-| `/crm/team`, `/:who` | A square a record by person, late, off until; `?share=` draws nobody's work on the rows of `crm.edit` first |
-| `/crm/reports` | Bars by tone, lying if a name would be cut; views by choice (first pipeline; 600 open and 600 closed deals read); five figures; won/lost, win rate, won by month (12), activities (7 days) as unseen tables; CSV ×4 (`?days=30\|365`) |
+| `/crm/team`, `/:who` | A square per record; `?share=` draws nobody's work first (`crm.edit`) |
+| `/crm/reports` | Bars or river; `?days=`/`?view=tables`: tones, choices (600 open, 600 closed read), five figures, won/lost, rates, months (12), activities (7 days); CSV ×4 (`?days=30\|365`) |
 | `/crm/contacts/import` | Rights first; one page for a file, pasted rows or a connected service (`pull.ts`): columns (`import-sheet.ts`), who is new, here or out (**Mend**), then **Import**; **Undo**, a day |
-| `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back; a project also from a finished one's steps (`project-like.tsx`) |
+| `/crm/:object/new` | A related panel's **+ Add**: company filled in, linked back; a project too from a finished one's steps (`project-like.tsx`) |
 | `/crm/fields` | Your fields on the record changed last: rename on the spot, drag or arrow keys (`PUT /fields/order`), a type pressed or dropped in, "…" (look 0187, **Remove**), Undo; built-in, removed ones; buttons for `crm.manage` |
 
-`/crm/bin` (`?q=`, `?kind=`): what goes this week first; tick, **Put back** (Undo) or **Delete now**.
-**Download CSV** (`crm.export`): 1,000 a page. Counts stop at 1,001 (`COUNT_CAP`).
+`/crm/bin` (`?q=`, `?kind=`): this week's first; tick, **Put back** (Undo) or **Delete now**.
+**Download CSV** (`crm.export`): 1,000 a page. Counts stop at 1,001.
 
 Every list has **Filter**: up to 12 rules as chips above the table, All or Any, `?filter=`; each
 field kind has its conditions (`OPS_FOR`), dates in the portal's zone. **Columns** (`?cols=`) and ticks:
@@ -121,7 +122,7 @@ the bar sets stage (lost: why), owner, close date, status or lifecycle, up to `B
 **Undo** lasts 15 minutes. Bulk, Undo, restore and remove wait (`4307`) under 10,000 free writes
 left, other saves under 2,000. Search and "contains" fit D1's 50-byte `LIKE`.
 
-**Add** asks few fields; **More details** the rest; text about them fills the rows (`/ui/crm-new.js`), a deal's line too (`crm-deal.js`, `GET /pace`), a known name is named (`GET /same`), a known email filled in (`into`); type to find records
+**Add** asks few; **More details** the rest; text about them fills the rows (`/ui/crm-new.js`), a deal's line too (`crm-deal.js`, `GET /pace`), a known name is named (`GET /same`), a known email filled in (`into`); type to find records
 (`RecordPicker`). `count=0` skips a list's total; past 2,000 rows, `after=` takes the last page's `next`. A list opens records in a panel (`peek.tsx`; rows: `peek-rows.tsx`; its next step is typed there: `client/nx.js`).
 A record shows what the other parts hold for its people (`related`), a deal and its project by the deal's id too; each Add opens a new quote or invoice for them.
 `store.docEvent` writes a quote's or invoice's step as one done activity (deal, else contact, company or address): **email** when one went, else **note**. `store.dealWon` (off by default) wins a deal when a customer accepts its quote, the total as its amount in the same currency, unless the won stage asks for more. Both skip below the write floor and never throw.

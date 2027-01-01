@@ -1,8 +1,8 @@
 # @oltrem/shifts
 
 Who works when at each place. A planner drafts a week, each shift with a person or left open, and
-publishes it: everyone on it is emailed their shifts. People see their own on the phone and take
-open ones. `@oltrem/timeclock` records the hours worked.
+publishes it: everyone on it is emailed their shifts. Open ones are taken on
+the phone. `@oltrem/timeclock` records hours.
 
 ## Using it
 
@@ -25,13 +25,13 @@ remove, publish, drafts included). Everyone sees their own published shifts.
 | One shift at a time a person, checked in the statement that writes it (`KIT-E-3701`) | Two planners cannot double-book someone |
 | Given to a person of the company who is on, by address (`KIT-E-3703`), or left open | Nobody is put on a shift they cannot see |
 | An open published shift not yet started is taken once, by someone who sees the place and is free (`KIT-E-3702`) | The first to take it has it, with no clash |
-| Publishing emails each person their week's shifts there, from the queue (without `queue`, in the request, which a large week outgrows); a change emails who works it now and who no longer does; removal emails who worked it | Nobody learns of a change by surprise |
+| Publishing emails each person their week's shifts there, from the queue (no `queue`: in the request, which a large week outgrows); a change emails who works it and who no longer does; removal, who worked it | No surprise changes |
 | **Copy last week** makes drafts at the same clock times, leaving out one that exists or whose person is busy or off, in one statement | One tap, across daylight saving; copying twice does nothing |
 | Planning over approved time off needs `anyway` (`KIT-E-3704`); why is never shown | A yes, not a slip |
 | Who took a shift may give it back until it starts, by the audit log | An undo, not a swap |
 | Whoever works a published shift may offer it; it stays theirs until a colleague has it. Who worked there within 35 days, sees the schedule and is free is told (`told` 30) | Nobody is left without a person, nor mailed for nothing |
 | One person asks; a planner answers, unless the setting is off or the asker plans there (`KIT-E-3705` once it is over). Other times or another person end the offer | A swap is seen before it is one |
-| A failed email is reported and never undoes the change | The schedule stays right when mail is down |
+| A failed email is reported and never undoes the change | Mail down, schedule right |
 
 ## Pages and routes
 
@@ -43,9 +43,10 @@ remove, publish, drafts included). Everyone sees their own published shifts.
 Routes, each with its words in `src/module.ts` and `src/swap-routes.ts`: `GET /shifts` (`view`
 `VIEWS`, `week` any day in it; `listed` 500), `/shifts/:id`, `/week`, `/people` (200); `POST /shifts`
 (`label` 100, `note` 500), `/shifts/:id` with `/remove`, `/take`, `/untake`, `/offer` (`offer` 200),
-`/cover`, `/answer` and `/withdraw`, `/publish`, `/copy` and `/start`.
+`/cover`, `/answer` and `/withdraw`, `/publish`, `/copy` and `/start`; `PUT /needs` (people a turn
+needs, 12). `src/model.ts` feeds the Time views.
 
-Module parts: Needs you (swaps to answer, drafts and open shifts in the next `ahead` 14 days where the person plans),
+Module parts: Needs you (swaps, drafts and open shifts in the next `ahead` 14 days, for planners),
 the privacy answer (every shift given to a person), and `store.calendar(env, session, from, to)`
 (own published shifts, `calendar` 200, titled `Shift: <label>`, for `@oltrem/connect`'s calendar
 link). Every change is audited, refusals too.
@@ -57,4 +58,4 @@ link). Every change is audited, refusals too.
 Errors are block `37xx` (`src/errors.ts`).
 
 Not built: one shift for another in one press; breaks and planned against clocked hours.
-Home draws who works today, or one's own published shifts.
+Home draws who works today, or one's own shifts.

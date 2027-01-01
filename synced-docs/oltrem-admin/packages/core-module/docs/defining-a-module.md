@@ -104,13 +104,19 @@ the body unread and reads `request` under its own limit, checking the declared l
   keeps where it stopped when its rows do not say.
 - **Flows:** work too long for the tick, with a `schedule` of five UTC cron fields (`isCron`) or
   started by `startFlow`; the client's one Workflow runs it (`createFlows`). Each
-  `step.do(name, callback)` retries alone and keeps its result; code outside a step runs again on
-  resume; `step.sleep` and `step.sleepUntil(name, at)` cost no CPU and no step;
+  `step.do(name, callback)` retries alone and keeps its result; code outside runs again on resume;
+  `step.sleep` and `step.sleepUntil(name, at)` cost no CPU;
   `step.waitForEvent(name, { type, timeout })` waits for `sendFlowEvent` and throws on the timeout.
 - **Health:** an id, a lane, a summary, `run` answering `ok`, `warn` or `fail`, and `every` (15
   minutes, `CHECK_EVERY`). `@oltrem/core-health` runs them on the tick, keeps the last result and
   opens a problem after two failures in a row. An optional `fix` (a label and an API path) is the
   one press the problem's alert offers on Home's Needs you.
+
+## A page seen in several ways
+
+A page's **`model`** (`{ version, stamp?, read }`) is one answer at `GET <page>/model`, sealed in the
+browser and asked again by its tag. The page answers `KeptPage` with `look: <WaysSwitch>` (core-ui);
+each way is a script on that answer (`client/kept-page.js`).
 
 ## Home and search
 
@@ -118,14 +124,14 @@ the body unread and reads `request` under its own limit, checking the declared l
 part), an optional `add` link and `read(env, { session })` answering numbers (`PictureAnswer`). It
 adds `GET /api/<module>/picture`. **`home`**: one figure or a list (`id`, `rank`, title,
 capability, `read(env, { session, period })` answering `value`, `note`, `state`), at `GET
-/api/<module>/home[/<id>]`. Home reads only those outside `group: 'business'`, as health rows for
-`settings.manage`. A `todo` item may carry up to two `actions` (a label, an `/api/` path, an
-optional `body` and `capability`): Home draws them as buttons, for people who hold the capability.
+/api/<module>/home[/<id>]`. Home reads only health rows (no `group: 'business'`), for
+`settings.manage`. A `todo` item carries at most two `actions` (a label, an `/api/` path,
+`body`, `capability`): Home's buttons for those who hold it.
 A module with its own `GET /home` is refused (`KIT-E-1005`).
 
 **`search`**: a title, a capability and `find(words, ctx)` answering hits (title, optional note, a
-portal page). It adds `GET /api/<module>/search?q=`: under two letters finds nothing, a hit outside
-the portal is dropped, at most `SEARCH_HITS` (8). `find` reads the session from `ctx`, so it answers
+portal page, `state`, `amount`, `due`, `who`). It adds `GET /api/<module>/search?q=`: two letters or more, hits
+inside the portal only, at most `SEARCH_HITS` (8). `find` reads the session from `ctx` and answers
 only what the person may see; `containing(words)` is the escaped `LIKE` pattern.
 
 ```ts

@@ -18,48 +18,49 @@ migration `1017` gives every role holding `email.senders.use`, and it counts whe
 
 ## Messages, usage and readiness
 
-| Route | Capability | What it does |
-| --- | --- | --- |
-| `GET /messages?status=` | `email.read` | The newest 50 messages: to whom, through which instance, what became of each |
-| `GET /stats` | `email.read` | 14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way) |
-| `GET /home` | `email.read` | The Home card: the last 24 hours sent, waiting and failed, through `email_messages_created` (migration `1018`) |
-| `GET /report?days=&to=` | `email.read` | The Reports page's Email tab: sent and failed against the period before, a line a day; delivered, opened, bounced and refused once reports came in; each integration's messages; the most soft-bounced addresses (`email_softbounces`) |
-| `GET /quick-replies` | `email.senders.use` | `{ items: [{ id, name, body, personal }] }`: the letters the person may use, shared and own |
-| `POST /written/:id/files/copy` | `email.write` | `{ from }`: copies a sent email's files onto the author's draft |
-| `GET /primary` | `email.self` | Who the portal's own mail comes from: `{ name, from, addresses, domains }`, at most 50, for the Notifications page's Gmail filter and contact card |
-| `POST /primary/test` | `email.self` | A plain untracked test from the main address (`email.primary-test`), keyed by person and minute (`duplicate: true`) |
-| `GET /usage/brief` | `email.read` | The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit |
-| `GET /usage` | `email.read` | Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month, from `email_daily` |
-| `GET /health` | `email.read` | Deliverability (2026-12-11), the page `/email/deliverability`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 UTC days from `email_daily` (about 7 rows for each service, not every message), the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS |
-| `GET /inbox-check` (`subject`, `body`, `html=1`) | `email.read` | What in the words would file it under Promotions or spam: `{ signs, dead, masked, noAlt, advice, score, band, fixes }`; reads and sends nothing; AI action `check_inbox_placement` |
-| `POST /score` (message, `kind`, `fromEmail`, `full`) | `email.read` | The inbox-placement score, 0 to 100 (see [Score](#score-and-limits)): `{ score, band, fixes, checks, cap, caps, blocked, notChecked }`. Fast by default (content, links, HTML; no read); `full: true` adds the From domain's stored checks and the 30-day rollup. No provider, no DNS, no write |
-| `GET /ready` | `email.read` | [Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer |
-| `POST /ready/check` | `email.manage` | Each service asked with its key, the From domain checked, then the readiness |
-| `POST /release` | `email.manage` (company) | Held messages released, the first ten sent now, the rest by `email.release` |
-| `POST /canary` | `email.manage` (company) | A test through one instance (`instanceId`) to `to` or oneself; kept as its last probe; audited `email.canary` |
-| `GET /connect` | `email.manage` | Setup's start: `{ from, name, example, providers, domains }` |
-| `POST /connect` | `email.manage` and `providers.manage` (company) | [The simple provider card](senders-and-sending-domains.md#the-simple-provider-card) in one press |
-| `GET /instances/:id/hook` | `email.manage` (company) | The delivery-report address with its token; audited `email.hook` |
-| `POST /instances/:id/reports` | `email.manage` (company) | Registers that address by API (docs/setup.md, section 3); audited `email.reports` |
-| `DELETE /instances/:id/reports` | `email.manage` (company) | Removes this instance's address at the provider; audited `email.reports-remove` |
+|Route|Capability|What it does|
+|---|---|---|
+|`GET /messages?status=`|`email.read`|The newest 50 messages: to whom, through which instance, what became of each|
+|`GET /stats`|`email.read`|14 UTC days, a row each: left, on the way, problems, and delivered, opened, clicked; Activity's figures, from `email_daily` (and the few messages still on their way)|
+|`GET /home`|`email.read`|The Home card: the last 24 hours sent, waiting and failed|
+|`GET /report?days=&to=`|`email.read`|The Reports page's Email tab: sent and failed against the period before, a line a day; delivered, opened, bounced and refused once reports came in; each integration's messages; the most soft-bounced addresses (`email_softbounces`)|
+|`GET /quick-replies`|`email.senders.use`|`{ items: [{ id, name, body, personal }] }`: the letters the person may use, shared and own|
+|`POST /written/:id/files/copy`|`email.write`|`{ from }`: copies a sent email's files onto the author's draft|
+|`GET /primary`|`email.self`|Who the portal's own mail comes from: `{ name, from, addresses, domains }`, at most 50, for the Notifications page's Gmail filter and contact card|
+|`POST /primary/test`|`email.self`|A plain untracked test from the main address (`email.primary-test`), keyed by person and minute (`duplicate: true`)|
+|`GET /usage/brief`|`email.read`|The pane's Sending gauge `{ used, limit, window }` from the kept allowances; null with no limit|
+|`GET /usage`|`email.read`|Each instance: the provider's used and left, the tightest window, and the portal's own count today, this week and month, from `email_daily`|
+|`GET /health`|`email.read`|The page `/email/deliverability`: `{ since, reputation: { sent, bounced, complained }, domains, services }`; the last 7 UTC days from `email_daily` (about 7 rows for each service, not every message), the stored domain checks, and whether each sending service always tracks; asks no provider and no DNS|
+|`GET /inbox-check` (`subject`, `body`, `html=1`)|`email.read`|What in the words would file it under Promotions or spam: `{ signs, dead, masked, noAlt, advice, score, band, fixes }`; reads and sends nothing; AI action `check_inbox_placement`|
+|`POST /score` (message, `kind`, `fromEmail`, `full`)|`email.read`|The inbox-placement score, 0 to 100 (see [Score](#score-and-limits)): `{ score, band, fixes, checks, cap, caps, blocked, notChecked }`. Fast by default (content, links, HTML; no read); `full: true` adds the From domain's stored checks and the 30-day rollup. No provider, no DNS, no write|
+|`GET /ready`|`email.read`|[Ready to send](bulk-mails-pipe.md#ready-to-send): `{ ready, checks, checkedAt, checking? }`; facts over two minutes old on a failing check are asked again after the answer|
+|`POST /ready/check`|`email.manage`|Each service asked with its key, the From domain checked, then the readiness|
+|`POST /release`|`email.manage` (company)|Held messages released, the first ten sent now, the rest by `email.release`|
+|`POST /canary`|`email.manage` (company)|A test through one instance (`instanceId`) to `to` or oneself; kept as its last probe; audited `email.canary`|
+|`GET /in-step`|`email.manage`|A line a service: do-not-mail last in step, in and out, the last refusal|
+|`GET /connect`|`email.manage`|Setup's start: `{ from, name, example, providers, domains }`|
+|`POST /connect`|`email.manage` and `providers.manage` (company)|[The simple provider card](senders-and-sending-domains.md#the-simple-provider-card) in one press|
+|`GET /instances/:id/hook`|`email.manage` (company)|The delivery-report address with its token; audited `email.hook`|
+|`POST /instances/:id/reports`|`email.manage` (company)|Registers that address by API (docs/setup.md, section 3); audited `email.reports`|
+|`DELETE /instances/:id/reports`|`email.manage` (company)|Removes this instance's address at the provider; audited `email.reports-remove`|
 
 ## Write
 
 All need `email.senders.use` ([Write](write.md)).
 
-| Route | What it does |
-| --- | --- |
-| `GET /write` | Page data: usable addresses, `addFrom`, company clock, Ready to send, templates (fields, message place, `locked`), `code`, `saveTemplate`, `recent`, `files: { maxBytes, max }`; reads start together |
-| `GET /people?q=` | To's search, 8: recent, colleagues, `customers.view`, `crm.read` contacts |
-| `POST /write` | Send (`senderId`, `to`, `cc`, `bcc`, `subject`, `body`, `draftId`, `later`, `templateId`, `templateVersion`, `fields`, `format`, `thread`) after the Undo wait or at `later`; audited |
-| `POST /written` | Save a draft (or over `id`), checked as a send |
-| `GET /written?state=` | Own emails in that state, the last 100, with `delivery` and `undoUntil` |
-| `GET /written/:id` | One, with `delivery` and `files` |
-| `GET /written/:id/preview` | As sent, under a policy that runs nothing |
-| `POST /written/:id/files?name=` | Attach the body: 201 `{ id, name, size, type }`; `KIT-E-1512` kind or size, `KIT-E-1511` not a draft |
-| `DELETE /written/:id/files/:fileId` | Take a file off |
-| `POST /written/:id/undo` | Back to a draft while scheduled or queued (`KIT-E-1511` when too late) |
-| `DELETE /written/:id` | Delete a draft |
+|Route|What it does|
+|---|---|
+|`GET /write`|Page data: usable addresses, `addFrom`, company clock, Ready to send, templates (fields, message place, `locked`), `code`, `saveTemplate`, `recent`, `files: { maxBytes, max }`; reads start together|
+|`GET /people?q=`|To's search, 8: recent, colleagues, `customers.view`, `crm.read` contacts|
+|`POST /write`|Send (`senderId`, `to`, `cc`, `bcc`, `subject`, `body`, `draftId`, `later`, `templateId`, `templateVersion`, `fields`, `format`, `thread`) after the Undo wait or at `later`; audited|
+|`POST /written`|Save a draft (or over `id`), checked as a send|
+|`GET /written?state=`|Own emails in that state, the last 100, with `delivery` and `undoUntil`|
+|`GET /written/:id`|One, with `delivery` and `files`|
+|`GET /written/:id/preview`|As sent, under a policy that runs nothing|
+|`POST /written/:id/files?name=`|Attach the body: 201 `{ id, name, size, type }`; `KIT-E-1512` kind or size, `KIT-E-1511` not a draft|
+|`DELETE /written/:id/files/:fileId`|Take a file off|
+|`POST /written/:id/undo`|Back to a draft while scheduled or queued (`KIT-E-1511` when too late)|
+|`DELETE /written/:id`|Delete a draft|
 
 ## Domains, senders and kinds
 
@@ -91,6 +92,7 @@ All need `email.senders.use` ([Write](write.md)).
 | Route | Capability | What it does |
 | --- | --- | --- |
 | `GET /templates?archived=&use=` | `email.templates.read` | Newest change first; `use=bulk` or `everyday` |
+| `GET /templates-stamp` | `email.templates.read` | A word that changes when templates do |
 | `POST /templates` | `email.templates.write` | New (`name`, `kind`, `style`, `uses`, `subject`, `body`, a bulk one's `heading`, or all of it as a `design` of blocks) |
 | `GET /templates/:id?version=` | `email.templates.read` | With checks, merge fields and versions |
 | `PATCH /templates/:id` | `email.templates.write` | Save fields with the `version` edited; code needs `.html` |
@@ -102,22 +104,24 @@ All need `email.senders.use` ([Write](write.md)).
 
 ## Saved lists
 
-| Route | Capability | What it does |
-| --- | --- | --- |
-| `GET /lists?archived=` | `email.lists.read` | Lists with counts, and what the person may do |
-| `POST /lists` | `email.lists.write` | New, empty (`name`, `description`) |
-| `POST /lists/forget` | `email.lists.write` | An address off every list |
-| `GET /lists/sample` | `email.lists.write` | `list-sample.csv`, two example rows |
-| `GET /lists/:id?q=&after=` | `email.lists.read` | Counts, last import's reason, 50 people |
-| `PATCH /lists/:id` | `email.lists.write` | Name or description |
-| `POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=` | `email.lists.write` | From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; also `shared` (info@ and its kind, emailed) and `noServer` (people at a domain found to take no mail) |
-| `POST /lists/:id/people` (`from`, `stage`, `consent`, `note`, `preview`) | `email.lists.write` | Add CRM contacts (needs `crm.read`) or Customers people (`customers.view`), all or one stage, 5,000 at most, through the client's `listSources`; people marked not to be contacted stay out (`leftOut`) |
-| `GET /lists/:id/values?field=` | `email.lists.read` | What its people have in a field, most common first (100), with counts |
-| `GET /lists/:id/suggestions` | `email.lists.write` | People the person emailed lately, not on the list, up to `SUGGESTED`; `sources`: where else they may add from |
-| `DELETE /lists/:id/people/:email` | `email.lists.write` | One person off |
-| `POST /lists/:id/archive` | `email.lists.write` | Archive or bring back |
-| `DELETE /lists/:id` | `email.lists.write` | Delete it and its people |
-| `GET /lists/:id/download` | `email.lists.export` | The CSV; audited |
+|Route|Capability|What it does|
+|---|---|---|
+|`GET /lists?archived=`|`email.lists.read`|Lists with counts, and what the person may do|
+|`POST /lists`|`email.lists.write`|New, empty (`name`, `description`)|
+|`POST /lists/forget`|`email.lists.write`|An address off every list|
+|`GET /lists/sample`|`email.lists.write`|`list-sample.csv`, 2 rows|
+|`GET /lists/:id?q=&after=`|`email.lists.read`|Counts, last import's reason, 50 people|
+|`PATCH /lists/:id`|`email.lists.write`|Name or description|
+|`POST /lists/:id/import?mode=&consent=&note=&source=&typed=&preview=`|`email.lists.write`|From a CSV or typed addresses, adding or replacing; `preview=1` writes nothing and answers 200 with the counts (new, already on the list, on the do-not-mail list, skipped) and the first five rows; `shared` (info@ and such), `noServer` (domains taking no mail)|
+|`POST /lists/:id/person`|`email.lists.write`|One person, with where they said yes|
+|`POST /lists/:id/people` (`from`, `stage`, `consent`, `note`, `preview`)|`email.lists.write`|Add CRM (`crm.read`) or Customers (`customers.view`) people, all or one stage, 5,000 at most, via `listSources`; do-not-contact stay out (`leftOut`)|
+|`GET /lists/:id/values?field=`|`email.lists.read`|What its people have in a field, most common first (100), with counts|
+|`GET /lists/:id/suggestions`|`email.lists.write`|People the person emailed lately, not on the list, up to `SUGGESTED`; `sources`: where else they may add from|
+|`DELETE /lists/:id/people/:email`|`email.lists.write`|One person off; answers the row|
+|`POST /lists/:id/people/:email/back`|`email.lists.write`|Undo in the hour, that very row (hash in the log), never if forgotten|
+|`POST /lists/:id/archive`|`email.lists.write`|Archive or bring back|
+|`DELETE /lists/:id`|`email.lists.write`|Delete it and its people|
+|`GET /lists/:id/download`|`email.lists.export`|CSV; audited|
 
 ## Score and limits
 
@@ -127,17 +131,19 @@ All need `email.senders.use` ([Write](write.md)).
 
 ## Audience (Campaigns › Audience)
 
-| Route | Capability | What |
+|Route|Capability|What|
 |---|---|---|
-| `GET /audience?chip=&rule=&q=&after=` | `email.lists.read` | Groups with counts (at most 1,000; saved on a press), 50 people by chip (all, may, ends, dnm), group or address start |
-| `POST /audience/counts` | `email.lists.read` | Count again |
-| `POST /audience/groups`, `DELETE /audience/groups/:id` | `email.lists.write` | A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic), `topic`, `days` (within; below zero, before) and `ending`; named by itself without a `name` (the same choices answer the one there, `already`). Built-in ones stay |
-| `GET /audience/count` | `email.lists.read` | How many a group would hold now, some names, who is left out and why; nothing is kept |
-| `POST /audience/people` | `email.lists.write` | `asked` true records express consent, false none; a withdrawal is left alone |
-| `GET`, `POST /audience/forms`, `POST /audience/forms/:id/active` | read, write, write | Signup forms: topics, wording, open or closed |
-| `GET /look` | `email.manage` | The look, each signature drawn, the choices, what is missing |
-| `GET /views` | `email.manage` | What customers get: each letter's standard words and the company's own |
-| `GET /views/:id/preview` | `email.manage` | One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one; `look.*` (`SAMPLES`) and `email.look`'s fields try a look |
-| `POST /views/:id/test` | `email.manage` | The letter to oneself, subject `Sample:`; audited `email.sample` |
+|`GET /audience?chip=&rule=&q=&after=`|`email.lists.read`|Groups with counts (at most 1,000; saved on a press), 50 people by chip (all, may, ends, dnm), group or address start|
+|`POST /audience/counts`|`email.lists.read`|Count again|
+|`POST /audience/groups`, `DELETE /audience/groups/:id`|`email.lists.write`|A group that updates itself: `rule` (may_market, customers, asked, ends_soon, topic), `topic`, `days` (within; below zero, before) and `ending`; named by itself without a `name` (the same choices answer the one there, `already`). Built-in ones stay|
+|`GET /audience/count`|`email.lists.read`|How many a group would hold now, some names, who is left out and why; nothing is kept|
+|`POST /audience/people`|`email.lists.write`|`asked` true records express consent, false none; a withdrawal is left alone|
+|`GET /audience/everyone`|`email.lists.read`|Everyone here, 500 a page (`q`, `list`, `after`); groups, forms|
+|`GET /audience-stamp`|`email.lists.read`|Changes when people or lists do|
+|`GET`, `POST /audience/forms`, `POST /audience/forms/:id/active`|read, write, write|Signup forms: topics, wording, open or closed|
+|`GET /look`|`email.manage`|The look, each signature drawn, the choices, what is missing|
+|`GET /views`|`email.manage`|What customers get: each letter's standard words and the company's own|
+|`GET /views/:id/preview`|`email.manage`|One with invented data on a page that runs nothing; `own=1` with `title`, `say`, `end` tries words, `dark=1` the dark one; `look.*` (`SAMPLES`) and `email.look`'s fields try a look|
+|`POST /views/:id/test`|`email.manage`|The letter to oneself, subject `Sample:`; audited `email.sample`|
 
 Public hooks under `/hooks/email`: `/f/:formId` (dropped: a filled hidden field, a post under 2 s or with no time; 5 sign-ups per address hash and 30 per company an hour, one conditional insert, no KV; one journalled `email.signup-confirm`, never bulk), `/confirm/:token` (GET asks, POST records `express` by `double_opt_in` with the wording, hashed IP and time; one use, 7 days, kept as a hash) and `/p/:token` (the preference page, HMAC link: topics, leave all marketing, mail me again after their own withdrawal only). They need `hashKey` and wear the company's look (`mailPage`; unsubscribe too). `/line/<colour>-<colour>.gif` (`-<height>`: standing), `/logo/<file>` and `/flag/<country>.png` are the look's pictures, cached for good. Optional `contacts(env, tenantId, q, limit)` lists people for "No consent" rows.

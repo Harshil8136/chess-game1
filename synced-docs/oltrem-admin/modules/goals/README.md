@@ -26,13 +26,13 @@ shown only to who may set goals and see the report it is in.
 | Part | What it is |
 |---|---|
 | Figures | `goals_figures` holds the latest value of every figure a module reports |
-| Refresh | `POST /api/goals/refresh` reads every report; the job `goals.refresh` (every 6 hours) the modules live goals use, and every report a day after someone who sets goals opened the page (`oltrem_meta` `goals.full`). Each saves the figures, today's point of each live goal and the month's days before it when the report counts by day; points go after 400 days |
+| Refresh | `POST /api/goals/refresh` reads every report; the job `goals.refresh` (every 6 hours) those of live goals, as the page asks (`due`) after a change (3 minutes apart at least), and all a day after a goal setter's visit (`oltrem_meta` `goals.full`). Each saves the figures, each live goal's point of today and of earlier days when its report counts by day; points go after 400 days |
 | Pace | `value / day of month * days in month` for money, counts and bytes; a share or days as it is |
 | State | Behind: pace under 90% of a target to reach, or over 110% of one to stay under (`good = 'down'`). Ahead: at or past it. Otherwise on track |
-| What gets you there | `GET /goals/:id/brings`: up to three open invoices or quotes, from the module's report (`brings`), for who sees that report. `/ui/goals.js` tries them in the picture, nothing is sent |
+| What gets you there | `GET /goals/:id/brings`: up to three open invoices or quotes, from the module's report (`brings`), for who sees that report. The page tries them in the picture, nothing is sent |
 | Needs you | For who manages goals: each goal behind after day 10 of the month |
 | Audit | `goals.create`, `.edit`, `.archive`, `.unarchive` |
 
-With no goal yet the page offers up to six figures (`GET /first`), each with a target. A goal draws two months, or six on request (`?past=1`). A figure's `before` is the same days a month ago.
+The page keeps one answer (`src/page-model.ts`; with no live goal, what `GET /first` offers) and draws it three ways (`goals-*.js` in core screens). A figure's `before` is the same days a month ago.
 
 Tables `goals`, `goals_figures` and `goals_points` come from `migrations/0198_goals.sql`.

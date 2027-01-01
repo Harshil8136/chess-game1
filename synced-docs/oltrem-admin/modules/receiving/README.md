@@ -9,7 +9,7 @@ a line changed meanwhile stays on the way. What is missing stays a line with no 
 one's own, 5 minutes, while nothing changed. The slip (JPEG, PNG) is kept once with all that came
 in; `/receiving/in` finds the order of one that waits (`PUT /slips/waiting`, 7 days, 20 a person). What was ordered already goes in
 one a line (`POST /orders`, 100 at most). A supplier new to the CRM is added there.
-**Arrived**, **Not right** (held, failed or reported): lists with saved views and Filter.
+**Arrived**, **Not right** (held, failed or reported): filtered lists. Page read: `model.ts`.
 `receiving.costs.edit` sees landed cost; Scan fills boxes.
 
 `receiving.steps`: an automation orders an item again, as last time. A press is heard once

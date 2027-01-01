@@ -2,8 +2,8 @@
 title: "@oltrem/files: the trash, the pages, search"
 status: living
 owner: vendor
-last_verified: 2026-12-09
-sources: [modules/files/src/drive.ts, pages.tsx, module.ts]
+last_verified: 2026-12-31
+sources: [modules/files/src/drive.ts, page-model.ts, pages.tsx, module.ts]
 ---
 
 # @oltrem/files: the trash, the pages, search
@@ -16,14 +16,14 @@ The trash hides an item and ends its links; each row says its days left. Restore
 folder (or the top of its place when that is gone), numbered on a clash. Only a trashed item
 is deleted for good (`KIT-E-2404`), with its contents, content and links. The daily job
 `files.empty-trash` deletes what has stayed past `files.trash_days` (30), 100 a run, then removes
-link rows ended a month ago. The Trash shows its size, the next deletion and **Empty trash now**. An Owner's **Check storage** lists bucket objects no row names, and rows without content.
+link rows ended a month ago. An Owner's **Check storage** lists bucket objects no row names, and rows without content.
 
 ## The pages
 
 | Path | Shows |
 |---|---|
-| `/files` | The list. Pressing a file opens the shared side panel over it (below); a second press or Enter opens its page; a folder opens as a folder. Drop or paste to upload, drag into folders. **Undo** after a trash |
-| `/files?show=held`, `shared`, `starred`, `recent` | Held files at the person's locations, with why; Shared with me; Starred; Recent |
+| `/files` (`place`, `folder`, `item`, `q`; `show=starred`, `recent`, `fix`) | The columns (below). `fix`: held files and links that stopped, for who manages the place |
+| `/files?show=held`, `shared` | Held files at the person's locations, with why; Shared with me |
 | `/files?show=access` (`ends=soon`, `ends=ended`) | The access review |
 | `/files?show=links` | Open links and customer shares the person made or may end |
 | `/files?show=jobs` (`only=yes`, `remarks`) | **By job**: a card a CRM job, each file with who is asked for a yes or its open remarks; its own job wins over its folder's. The newest 60 files and those on a job or waiting, 200 at most. A yes is told on the job's story line |
@@ -36,10 +36,15 @@ link rows ended a month ago. The Trash shows its size, the next deletion and **E
 The portal's search (`GET /api/files/search?q=`, `files.read`) finds files and folders by name,
 folders first, in the places the person's roles reach, never in the trash (nor in a trashed folder, as in Recent and Starred) or inside a file.
 
-## The list and its panel
+## The columns and the side panel
 
-The panel is the portal's one side panel (`PeekPanel`, as the audit log's). Its contents are
-`/files/:id` asked with `x-oltrem-peek` (`PeekFile`): one read of `/details`, which is not an
-opening. It gives Download, Share, Star, or Restore in the Trash, and closes when its file is
-trashed or moved from the list. A ZIP's names come from one range read of its tail
-(`src/zip.ts`, no D1). An old `?item=` address goes to the file's page.
+Each folder opens beside the one it is in and the open file stands large next to them: a picture, a
+PDF's pages, a CSV, a ZIP, words. Drop, paste, drag into a folder; a move, name or trash has **Undo**.
+
+The browser keeps one sealed answer a column (`/files/in/:id/model`, from `src/page-model.ts`: six D1
+reads at most) and asks only whether it holds. A picture is never in it: each is
+asked for with today's rights. `client/files-*.js` draw it; `files.js` uploads.
+
+**Details** opens the one side panel (`PeekPanel`): `/files/:id` asked with `x-oltrem-peek`,
+one read of `/details`, which is not an opening. `?all=1` puts the page's own cards in it: links,
+access, versions, activity. `?item=` with no place goes to the file's page.

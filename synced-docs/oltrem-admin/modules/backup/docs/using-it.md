@@ -2,7 +2,7 @@
 title: "@oltrem/backup: using it, a run, routes, health, the drill"
 status: living
 owner: vendor
-last_verified: 2026-12-26
+last_verified: 2026-12-30
 sources: [modules/backup/src/backup.ts, cloudflare.ts]
 ---
 
@@ -37,8 +37,7 @@ const backup = createBackup<Env>({
 const flows = createFlows({ modules: [iam.module, backup.module] });
 ```
 
-Mount `backup.module` beside IAM. The tick starts due flows (`flows.startDue`), `backup.export` at
-`DEFAULT_SCHEDULE` (`0 3 * * *`) unless `schedule` says otherwise. The age format needs the
+The tick starts `backup.export` at `DEFAULT_SCHEDULE` (`0 3 * * *`) unless `schedule` says otherwise. The age format needs the
 `nodejs_compat` flag.
 
 ## What a run does
@@ -56,8 +55,7 @@ Mount `backup.module` beside IAM. The tick starts due flows (`flows.startDue`), 
 | `record the failure` | `failed` with code, detail and what was copied; the error goes on to the flow runner, which reports it once |
 | `clear the alerts` | After an ok database copy, `cleared(env, parts)` resolves the alerts failed runs opened (the template's: errors of `flow backup.export`, unless files are ticked and this run skipped them); a failing clear never fails the run |
 
-While running, `step` says where it is in words and `beat` when; the page refreshes every five
-seconds. A beat older than 30 minutes is closed as failed by the next run. Only a run that copied
+While running, `step` says where it is and `beat` when. A beat older than 30 minutes is closed as failed by the next run. Only a run that copied
 the database counts as a copy (for `backup.fresh`, Home, Get started, the drill).
 
 **A search index.** Cloudflare refuses a database with a virtual table (Mail's FTS5 `mail_search`)
@@ -81,7 +79,7 @@ are, only new or changed ones, into `backups/files/`. The second copy outside do
 ## The files
 
 A file is copied as it is (already in the bucket) to `backups/files/<key>~<etag>`, so a changed file
-is a new copy. Only what is not copied whole yet is copied; each read pins the etag and each copy is
+is a new copy. Each read pins the etag and each copy is
 checked by size and checksum (by size for a multipart upload, counted). A file changed mid-run is
 left for later. Nothing under `backups/` or the data module's `data/changes/` and
 `data/counts/` (`NOT_COPIED`) is
@@ -115,11 +113,12 @@ Under `/api/backup`.
 | `GET /runs/:id/copy` | `backup.restore.run` at the company | One night's copy, locked (`?part=ai` or `mail`: that database's); audited `backup.download` |
 | `POST /runs/:id/tested` | `backup.restore.run` at the company | What Test a copy found: `{ copies: [{ part, opened, bytes, tables, rows }] }`, kept as a `drill` run, audited `backup.tested`. Not for an AI assistant |
 | `GET /target` | `backup.run`, the Vendor | This portal's account and database, found with its Cloudflare key |
+| `GET /page` | `backup.read` | The Backups page's one answer: each part for who may see it |
 | `GET /status` | `backup.read` | `ready` and what is missing, nightly on and its schedule, `choice`, the run now |
 | `GET /outside` | `backup.run` | With `outside`: `chosen` and the connections to pick |
 | `POST /runs` | `backup.run` at the company | `{ parts }` or the ticked choice: none `KIT-E-1606`, database without its setup `KIT-E-1601` (files alone need nothing), running `KIT-E-1603`; else `202 { id }`, audited `backup.run` |
 | `POST /key` | `backup.run`, a Vendor | Only while no key is set (else `KIT-E-1607`; not a Vendor `KIT-E-1608`): makes an age key pair, keeps the public half through `keyStore`, audited `backup.key`, and answers `{ publicKey, file }`, the file holding the private key, `no-store`. Never offered to an AI assistant |
-| `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days; `open`, how far back one may go; with `day` and `time` (company clock) `plan`: what it would undo |
+| `GET /restore` | `backup.restore.run` | `last`, the last restore of the seven days; `open`, how far back one may go; with `day` and `time` `plan`: what it would undo |
 | `POST /restore` | `backup.restore.run` | `{ day, time }` or `{ undo: true }`: every database taken back, audited `backup.restore`; a closed moment `KIT-E-1609`, not completed `KIT-E-1610`. Never offered to an AI assistant |
 | `GET /time-travel` | `backup.read` | The bookmark now |
 
@@ -141,9 +140,9 @@ the newest of each kind and outcome. Copies go after 90 days by the bucket's rul
 
 ## Restoring the portal
 
-An Owner or the Vendor picks a moment on the Backups page's line (seven days to the minute, a bar a
-night for ninety; on a phone the card has one button and More) or types it (`restore.ts`). The first press
-only says what it would undo: changes, people, those to access. The second, after a typed word:
+An Owner or the Vendor stands on a minute of the Backups page's days (`/backup?day=&time=`, company
+clock) or types one. The next page says what a return undoes: audit entries, so an import is one and
+a look none; people; those to access. Then, only with the typed word, which the server checks too:
 
 1. reads in one batch what must survive it: `restore.rules.keep`
    (papers a client has, payments, form and survey answers, sent mail and campaigns, who
@@ -153,19 +152,19 @@ only says what it would undo: changes, people, those to access. The second, afte
    hours billed and days to repeat stay), at most `KEEP_MAX` rows each, and the audit entries since,
    in `logs/restores/`;
 2. takes each database back with Cloudflare's Time Travel, email's and AI's first, the main last;
-3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends again what had ended,
+3. puts the kept rows back, stops what was waiting to go (`rules.hold`), ends what had ended,
    and runs SQLite's check.
 
 A failure takes back whatever had moved: it ends whole or not at all. The bookmarks before stand in
-`oltrem_meta` `last_restore` from before anything moves, so one cut off halfway has its Undo too,
+`oltrem_meta` `last_restore` from before anything moves, so one cut off halfway has its Undo,
 for seven days. The moment is open from
 seven days ago, the last migration or email's move into its own database, whichever is later.
-Files are not touched. For older days: the encrypted copy, by the drill's steps.
+Files stay. Older days: the encrypted copy, by the drill’s steps.
 
 ## Testing a copy
 
-The page asks **What happened?** (`?for=change|file|portal|test`): steps and a tool for each. **Test a copy**, its fourth case, opens the newest copies in the browser with the key file,
-which never leaves it (`/ui/backup-open.js`), checks each piece and counts tables and rows.
+**Test this copy**, in the copy's side panel, opens it in the browser with the key file, which never
+leaves it (`/ui/backup-open.js`), checks each piece and counts tables and rows.
 
 `oltrem backup drill --key <file>`, from a signed-in wrangler, also loads them into a scratch
 database, finds every table and row there and deletes it. Both record a `drill` row.

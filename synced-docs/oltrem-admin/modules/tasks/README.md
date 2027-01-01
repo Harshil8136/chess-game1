@@ -28,20 +28,21 @@ emailed. No binding, secret or variable.
 
 Two capabilities on bit plane 18, read at the task's place: `tasks.read` (see tasks; mark done or
 reopen one given to them) and `tasks.manage` (make, give, change, mark done, remove). A task is
-given only to someone who is on and holds `tasks.read` there, by their access at that moment
+given only to someone switched on who holds `tasks.read` there, by their access then
 (`KIT-E-2901`); anyone may give one to themselves, the Vendor included, but nobody else gives one to
 the Vendor.
 
 ## A task
 
-Limits are `LIMITS` in `src/tasks.ts`.
+Limits: `LIMITS` in `src/tasks.ts`.
 
 | Part | What it is |
 |---|---|
 | Title, notes | `title` (200), `notes` (4,000) |
-| Place | Fixed once made |
+| Place | Fixed |
 | Assigned to | One person who may see it there, or nobody yet |
-| Due on | A day or none; Past due and Due today read in UTC |
+| Due on | A day or none, with an optional time; Past due and Due today read in UTC |
+| Length | `minutes`, 5 to 1440, or none |
 | Done | By whom and when; it can be reopened |
 | Stage | Open: To do or In progress, its board column |
 | Steps | Up to 50 inside a task, one level, ticked by whoever may finish it; never on lists, board, Needs you or Reports |
@@ -65,7 +66,7 @@ A task made from an email keeps `source_key` `outside:…`: its words are a stra
 | `?view=open&layout=list`, `?view=done` | One row a task; with two or more ticked, a bar: **Mark done**, **Remove** (confirmed) |
 | `/tasks?layout=board` | To do, In progress, Done (newest 10). Drag or **Move to**; into Done is done, out of it reopens |
 | `/tasks?layout=calendar&month=2026-12` | A month grid by due day, "+N more" past 3; a list on a phone |
-| `/tasks/:id` | The panel of the list, alone: day, person, repeat and state picked in place; notes; **Steps**; comments; who made and did it. **Mark done** or **Open it again**; under More, change its title or notes, or remove it |
+| `/tasks/:id` | The panel of the list, alone: day, person, repeat and state picked in place; notes; **Steps**; comments; who made and did it. **Mark done** or **Open it again**; under More, change it or remove it |
 
 | Route | Needs | What it does |
 |---|---|---|
@@ -73,9 +74,9 @@ A task made from an email keeps `source_key` `outside:…`: its words are a stra
 | `POST /tasks` | `tasks.manage` at the place | Makes a task |
 | `GET /people` | `tasks.manage` somewhere | `me` first, then people who are on, `people` (200) |
 | `GET /tasks/:id` | `tasks.read` at its place | One, with what the person may do |
-| `PATCH /tasks/:id` | `tasks.manage` at its place | Title, notes, due day, assignee, repeat |
+| `PATCH /tasks/:id` | `tasks.manage` at its place | Title, notes, day, time, length, assignee, repeat, `seen` |
 | `POST /tasks/:id/done` | `tasks.read`, and manages it or is its assignee (a step: its task's) | Done, or open again; a repeating task makes its next one in the same batch and answers its day (`next`); done by another already: `by`; `undo: true` with `done: false` takes that one back while nobody touched it |
-| `POST /days` (`days`: `id`, `dueOn`) | `tasks.manage` at every one's place | Moves up to `listed` tasks to a day each, all or none |
+| `POST /days` (`days`: `id`, `dueOn`, `dueTime`, `seen`) | `tasks.manage` at every one's place | Up to `listed` tasks, a day each, all or none |
 | `GET /clear` | `tasks.read` | What the person finished on each of 14 days; up to 3 open tasks nobody has where they manage |
 | `GET /board` (`view`, `place`) | `tasks.read` | The columns, and whether each card may be moved |
 | `GET /month` (`view`, `place`, `month`) | `tasks.read` | Open tasks due in the month, `month` (300) at most |
@@ -92,8 +93,9 @@ day, who did most), and `store.calendar(env, session, from, to)` (own open tasks
 `store.make(env, tenantId, { title, notes?, assignee?, dueInDays?, key })` makes a task at the
 company once per `key`, so a retried run makes one.
 
-Audited, refusals too: `tasks.create`, `.update`, `.done`, `.reopen`, `.comment`, `.remove`, `.stage`, `.step`, `.repeat`; a bulk
-press writes one row per task with `bulk: true`, in the batch of its change.
+Changes are audited (`tasks.*`), refusals too.
+
+`readTasksModel` and `tasksStamp` (`src/model.ts`) feed the views.
 
 ## AI: Break it down
 
@@ -103,7 +105,7 @@ With the AI add-on built (feature `tasks`, writer slot) **Break it down** propos
 
 Migrations `0026` (`tasks_items`: place, title, notes, assignee, due day, state, maker, doer, the
 automation run's key) and `0030` (`tasks_comments`: task, writer and their address then, text,
-when) and `0178` (board, steps, repeat), `0208` (done by when). Done, a repeating task makes its next one (same fields, steps open, due a period on; the 31st returns after a short month, `0283`), once: its id comes from the task it follows, so two presses, or done, opened again and done, make no second one. Block `29xx`: `KIT-E-2901` cannot be given to that person; bad input is `KIT-E-0422`, no
+when), `0178` (board, steps, repeat), `0208` (done by when), `0386` (time, length). Done, a repeating task makes its next one (same fields, steps open, due a period on; the 31st returns after a short month, `0283`), once: its id comes from the task it follows, so two presses or a redo make no second one. Block `29xx`: `KIT-E-2901` may not be given to them, `KIT-E-2902` stale `seen`; bad input is `KIT-E-0422`, no
 capability `KIT-E-0403`.
 
-Not built: files on a task; a task given to a group.
+No files or groups.

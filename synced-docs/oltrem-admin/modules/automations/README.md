@@ -1,6 +1,6 @@
 # @oltrem/automations
 
-The portal acts on its own: one trigger and a flow of steps; every time it acts is a run.
+One trigger and a flow of steps; each time is a run.
 
 ## Using it
 
@@ -19,7 +19,7 @@ const automations = createAutomations<Env>({
 const modules = [iam.module, /* ... */ withPages(automations.module, automationsPages)];
 ```
 
-It reaches email, alerts, tasks and announcements only through the actions handed in. `bindings` may hand in `jobs` (the one Workflow). Bit plane 15, at the company:
+It reaches other parts only through the actions handed in. `bindings` may hand in `jobs`. Bit plane 15, at the company:
 `automations.read`, `.manage` (publish, switch), and split from it
 `.edit`, `.test.run`, `.run`, `.runs.read`.
 
@@ -60,6 +60,8 @@ A draft saves whole (64 KB, `ifMatch`). Publishing, making or switching one on c
 and that the person holds each action's `capability`) and writes a version that never changes; Restore
 makes an old one the draft. Practice sends nothing, skips waits.
 
+`skipped` with a `phase` is shown `waiting`.
+
 A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
 other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, one
 switched off or deleted stops. The tick wakes runs awaiting audited actions (on its target or one of its `targets`), 10 a tick, from its
@@ -81,7 +83,7 @@ draws each from its `look`, fills in `start` and `from`, and offers what it `giv
 - The audit row names the automation (`details.automation`) and the ids that led to it (`chain`): its own
   changes never set it off, and one in the chain, or a fourth in a row, is skipped and says so. What it
   wrote is marked `outside`: a form may have filled it, and Ask AI then asks before each change.
-- `waitfor` with `approvals.answer` goes on at a yes or a no; `{{sN.data.answer}}` is `yes` or `no`.
+- `waitfor` with `approvals.answer` goes on at yes, no or withdrawn; `{{sN.data.answer}}` is `yes`, `no` or `withdrawn`.
 
 ## How it runs
 
@@ -96,8 +98,8 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 | Path | Shows |
 |---|---|
 | `GET /ready?use=&with=` | The ready-made ones a connected service can do (`templates-apps.ts`), each switched on through that connection by `POST /ready/:id` as an automation of its own |
-| `/automations` | Cards, Table or Board, each with its state, step map and last run; with none yet, the ready-made ones |
-| `/automations/new` | **Sets** by what they do (`src/sets.ts`): read, tick, switch on together; or one by kind of work (`src/templates.ts`), with its runs in 30 days had it been on; one that writes to you asks the address |
+| `/automations` | A thread from trigger to deed (`/ui/aw.js`); a press opens one |
+| `/automations/new` | **Sets** (`src/sets.ts`): tick, switch on together; or one by kind of work (`src/templates.ts`), with its runs had it been on; it asks your address if needed |
 | `/automations/attention` | Failed in 7 days, waiting over 30, switched off, each with its next step |
 | `/automations/:id` | The builder, what is missing, who may change it, 50 runs; the webhook URL for a manager |
 
@@ -105,6 +107,7 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 |---|---|---|
 | `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs (`?about=1`: what each was about, for who may read it) |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
+| `GET /wires?q=&open=` | read | The list, runs of 30 days up to 50 |
 | `GET /using?connection=` | read | The automations with a step through one connection, and what that step is given |
 | `GET /starts` | read | What the reader may do; each event's count on the last 30 days |
 | `GET /attention`, `GET /todo` | runs.read | What needs a person; Home's to-do |
@@ -139,7 +142,7 @@ step, with no retry. In the builder: `POST /ai/describe` (drafted as `/plan` is,
 
 ## Built from a request
 
-Ask AI's card and connected AI apps build one in three calls; the first two save nothing.
+Ask AI and connected AI apps build one in three calls; two save nothing.
 
 - `POST /plan` (`ask`, `said`, `from`) drafts it (`ai-flow.ts`), from the ready-made one closest (`nearest.ts`), and mends its form (`tidy.ts`: what follows `approvals.ask` waits for the yes). A rule on a state the record never has is asked again, then left open (`left-out.ts`). No start fits: the log's own (`recorded.ts`), then it asks.
 - `POST /plan/check` looks at any flow, no AI: `says` (a sentence a step, `says.ts`), `questions`, `missing` (a service, right, setting or part), `issues`, whom it `reaches`; with `practise`, each email word for word.

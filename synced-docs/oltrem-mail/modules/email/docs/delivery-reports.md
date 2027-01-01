@@ -22,11 +22,11 @@ then the provider's signature (`@oltrem/providers`). Brevo, Mailjet and SMTP2GO 
 the request carries an `Authorization` header, basic (the password) or bearer, it must hold the
 token too (they are registered so); an address with neither keeps working. Postmark's password is its
 signature: the token, or one typed at both ends. Brevo's published sending ranges
-are not checked. Mailtrap signs only the body, so a caught report
+go unchecked. Mailtrap signs only the body, so a caught report
 verifies for ever: an `event_id` seen in the last 24 hours is dropped (the last 1,000, per isolate;
 no KV, which mail never writes, M-3). An SNS
 subscription is confirmed at the AWS address the verified message names. SendGrid's suffixed ids
-match by prefix; an event the provider's map does not name is counted as ignored.
+match by prefix; an unnamed event counts as ignored.
 
 One write a report on its message, no event rows:
 
@@ -67,8 +67,27 @@ recipients). An unsubscribe or a spam report stops marketing only: invoices, boo
 address barred fails at once with the reason; with some, the rest are sent and `last_error` notes
 it. Callers mark bulk mail with `bulk: true`.
 
-Leaving one saved list is a mark in `email_list_left`, not this list: the person stays, shown as
-never mailed with "left this list" (`LEFT_WORD`), and an import does not bring them back.
+Leaving one saved list is a mark in `email_list_left`, not this list; an import keeps it.
+
+## Do not mail, in step with Resend and Brevo
+
+`src/in-step.ts`; on by `email.block_sync`; sends no mail, only tightens.
+
+| Way | Resend | Brevo |
+| --- | --- | --- |
+| In, webhook | `suppression.added`, `.removed`, `contact.updated` | marketing `unsubscribed` |
+| In, list, 100 a run, daily | `GET /suppressions` | `GET /v3/smtp/blockedContacts` |
+| Out, all mail | `POST /suppressions/batch/add` | `emailBlacklisted`, existing contacts |
+| Out, bulk | `unsubscribed`, existing contacts | the same |
+| Removed here | batch remove, origin `manual` only | `emailBlacklisted: false`, not if they withdrew |
+
+`email_blocksync` (what each service holds) stops echoes. A removal there marks our row "Lifted at
+Resend". Out only after one full read of the list; only our own changes are taken back; our senders
+and mailboxes are never barred. Not done: a Brevo transactional block (no add call found), `contactUpdated` (names no
+block), `contactDeleted`.
+
+Checked 31 Dec 2026 in <https://resend.com/docs/> (suppressions, contacts, their webhooks, key
+permissions) and <https://developers.brevo.com/> (blocked contacts, contacts, webhooks).
 
 ## Health
 
@@ -80,7 +99,7 @@ never mailed with "left this list" (`LEFT_WORD`), and an import does not bring t
 | `email.kinds` | a kind's pick was removed or is bulk-only | |
 | `email.ready` | a [Ready to send](bulk-mails-pipe.md#ready-to-send) check may cost mail | one stops every email |
 
-Two failures in a row open a problem (`@oltrem/core-health`). Sending never waits on `email.quota`.
+Two failures in a row open a problem. Sending never waits on `email.quota`.
 
 ## Personal data
 
@@ -99,9 +118,7 @@ an email's files go within the hour of its deletion.
 
 ## Not built yet
 
-- The domain calls follow Resend's and Brevo's references, untested against live accounts;
-  Resend's "domain is not verified" words are matched as documented.
-- A client's generated Modules page lists routes, not public hooks.
+Resend's and Brevo's calls are untested against live accounts.
 
 `hashKey`: the client's key for these, preference links and sign-up IPs alone (marked `v2`;
 `oldHashes` checks links sent before).

@@ -1,16 +1,14 @@
 # @oltrem/stock
 
 Items on hand at a place, whose roles decide who sees and changes them. A
-quantity changes only by a move (in, out, a count, a transfer), and every move is kept. At its reorder
-point an item waits in Needs you. An add-on, off on a new portal.
+quantity changes only by a move and every move is kept. At its reorder
+point an item waits in Needs you. Add-on.
 
 ## Using it
 
-`createStock({ index, bindings })` returns `store` and the manifest. Two capabilities on bit plane 43, read at the item's place: `stock.read` (see
-items and moves, search) and `stock.edit` (add, change, move, archive).
-
-A cut list says so under the table (`more`). With no item yet, who may add gets a table to type or
-paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once), Products or a CSV. `GET`/`PATCH /cells`: on hand by SKU, for a grid elsewhere.
+`createStock({ index, bindings })` returns `store` and the manifest. Capabilities (bit plane 43), at the item's place: `stock.read` (see items, moves, search) and `stock.edit` (add, change, move, archive).
+`readStockModel` reads in six D1 statements; on the way: 500 names, low and out first.
+A cut list says so (`more`). With no item yet, adders get a table to type or paste into (`GET /start`, `POST /rows`: up to 50, all or none, twice adds once), Products or CSV. `GET`/`PATCH /cells`: on hand by SKU, for grids elsewhere.
 
 ## An item
 
@@ -42,7 +40,7 @@ A **count** sets on hand to what was found; a match is kept as "Checked".
 | `/stock?view=count` | **Count**: a location's items one at a time with large keys (`stock.js`), kept in the browser until the end lists what differs and saves it (`POST /counts`, 200 at once); what moved meanwhile is asked for again |
 | `/stock/:id` | Its facts; a form to record In or Out with a note; **Transfer** and **Count** in dialogs; its recent moves; **Edit**, **Archive** (confirmed); on an archived one, Restore |
 
-Routes are under `/api/stock` (`src/module.ts` lists them, `src/types.ts` their shapes): reading needs
+Routes are under `/api/stock` (`src/module.ts`, shapes in `src/types.ts`): reading needs
 `stock.read`, every write `stock.edit` at the item's place, a transfer at both. Caps: `scanned` 1,000 items, `found` 100, `moves` 50, `used` 2,000.
 
 Needs you lists the items at or below their reorder point, not on the way, for who changes stock there; search finds names and SKUs. Every change is audited; `stock.low` once when an item falls to its

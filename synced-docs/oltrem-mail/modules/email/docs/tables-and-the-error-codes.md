@@ -36,6 +36,8 @@ sources: [modules/email/migrations, modules/email/src/errors.ts]
 | `1017` | `email.write.code` for every role that may send; access versions bumped |
 | `1018` | `email_messages_created`, for Home's card |
 | `1021` | `email_messages_moving` in place of the status index: only `leased`, `retrying`, `waiting` rows, read with the same words (`MOVING`) so SQLite uses it |
+| `1054` | `email_blocksync`: what each service holds of do-not-mail |
+| `1055` | Thread index |
 
 Forgetting an address removes its marks; deleting a list removes the list's.
 

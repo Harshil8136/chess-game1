@@ -1,8 +1,7 @@
 # @oltrem/invoices
 
 What the company bills its customers. Staff make a draft at a place (blank or from an accepted
-quote) and send it to any valid address: the customer gets an email with a private link to the PDF,
-no sign-in; one with portal access also sees it on `/account`. Staff record each payment; with
+quote) and send it to any valid address: an email with a private link to the PDF, no sign-in; one with portal access also sees it on `/account`. Staff record each payment; with
 Stripe connected the customer can pay by card. Past its day it is overdue, also in Needs you.
 
 ## Using it
@@ -11,7 +10,7 @@ Stripe connected the customer can pay by card. Past its day it is overdue, also 
 const invoices = createInvoices<Env>({
   bindings: (env) => ({ db: env.DB }),
   config: settingsFor, // invoices.currency
-  timeZone: clock, // the company clock (regionOf, timeZoneFor)
+  timeZone: clock, // the company clock
   isCustomer: async (env, tenantId, address) =>
     (await customers.store.customerByEmail(env, address))?.tenantId === tenantId,
   send: (env, m) => email.send(env, /* template INVOICE_MESSAGE.id, to m.to, messageKey m.key */),
@@ -21,22 +20,21 @@ const modules = [iam.module, customers.module, /* ... */ withPages(invoices.modu
 
 | Option | Without it |
 |---|---|
-| `send` | Nobody is emailed; a sent invoice still waits on the account page. A `waiting` status (no email service yet) is said with a link to Email settings |
+| `send` | Nobody is emailed; a sent invoice still waits on the account page. `waiting` (no email service yet) is said with a link to Email settings |
 | `isCustomer` | Emails keep their account line |
-| `bindings().bucket` | The client's `FILES`. A PDF is made each time; with it a sent one is kept (`invoices/pdf/<tenant>/<invoice>/v<version>.pdf`), written on send before the email (a failed write fails it) |
+| `bindings().bucket` | The client's `FILES`. Without it a PDF is made each time; with it a sent one is kept (`invoices/pdf/<tenant>/<invoice>/v<version>.pdf`), written before the email (a failed write fails it) |
 | `payments` | No online payments |
 | `links` | Without it a link id is refused; the template passes the quotes' and the CRM's `exists` |
 | The quotes module | The new form starts blank; with it, it offers accepted quotes not billed yet, and `quoteSteps` lets an automation make the draft of one, or bill and email the first part (`POST /of-quote/deposit`), due in `DEPOSIT_DAYS` and never twice |
 
-Three capabilities on bit plane 29, read at the invoice's place: `invoices.view` (the invoices, lines
-and history), `invoices.make` (make, change, send, email again, record or undo a payment, void) and
-`invoices.others.read` (invoices made by others; `joins` view). Without it a person sees only
-invoices they made or prepared; another's is not found (indexes `0158`). The customer holds none.
+Three capabilities on bit plane 29, read at the invoice's place: `invoices.view`, `invoices.make`
+(make, change, send, email again, record or undo a payment, void) and `invoices.others.read` (`joins`
+view): without it a person finds only invoices they made or prepared (indexes `0158`).
 
 ## An invoice
 
 Limits are `LIMITS` in `src/invoices.ts`. The paper and PDF are the standard paper of Business details (`/quotes/business`), fed by the `business` and `billTo` options; its default terms set a new invoice's due date.
-Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes invoices company-wide; `GET /business/own` is 404 with Quotes on. The texts are the Papers page's (`texts`, `0291`), here at `/invoices/papers`.
+Without Quotes: `/invoices/business` (`src/business.ts`), for whoever makes invoices company-wide; `GET /business/own` is 404 with Quotes on. The texts are the Papers page's (`texts`, `0291`), here at `/invoices/papers`.
 
 | Part | What it is |
 |---|---|
@@ -48,7 +46,7 @@ Without Quotes it is `/invoices/business` (`src/business.ts`), for whoever makes
 | Due date | Today to `dueDays` (365) ahead |
 | How to pay | `note` (2,000) until paid |
 | State | `STATES`: draft, sent (Unpaid), paid, void |
-| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: less than all stays sent, shown as Partially paid. Undo needs a reason; a paid deposit makes its booking's invoice (`src/deposits.ts`). A Stripe refund is a row below 0, the state kept |
+| Payments | Rows of `invoices_payments` (`src/payments.ts`, `0226`), never deleted: amount (at most the balance due), method, day (today or before), reference, note. `paid_amount` is set from them in the same batch: less than all stays sent, shown as Partially paid. Undo needs a reason; a credit a refund needs stays. A paid deposit makes its booking's invoice (`src/deposits.ts`). A Stripe refund is a row below 0, the state kept |
 | Once | Sent twice, records once; refused, keeps its key (`src/once.ts`) |
 
 Only a draft changes or is sent (one past its day is changed first); only a sent one is paid; one
@@ -63,7 +61,8 @@ with a payment is never voided.
 **Reminders** (`src/reminders.ts`). By hand: **Remind** shows the words, then emails them with how to
 pay and a link. By job, while on: 3 days before the due date and the day after, and
 with `_later` 7, 14 and 30 days late; 10 a run, hourly while more wait, up to 3 days behind. Never
-within 3 days of the last (`reminded_at`, `0229`), nor right after sending.
+within 3 days of the last (`reminded_at`, `0229`), nor right after sending. A day the customer promised
+(`promised_on`, `0385`) holds them back until it has passed; unpaid then, one goes out.
 
 **Receipts and statements** (`src/statement.ts`). Each payment has a receipt PDF, numbered
 on the invoice, emailed unless unticked. Statement: open
@@ -83,8 +82,8 @@ place in the currency, never one that bills a quote, corrects or repeats. `joinD
 
 **Repeating invoices** (`0174`): `repeat_every`, `repeat_next`, `repeat_until`,
 `repeat_send`, `repeat_day` (`0282`), and `repeat_of` on a copy. The daily job `invoices.repeats` (25 a run) inserts the copy
-and moves `repeat_next` on in one batch, guarded on the date it read; a missed run makes one copy. Past
-`repeat_until`, or voided, it stops. With `send` the copy goes through Send; one that cannot stays a
+and moves `repeat_next` on in one batch, guarded on the date it read; a missed run makes one copy. It stops past
+`repeat_until`, or voided. With `send` the copy goes through Send; one that cannot stays a
 draft, reported to Health.
 
 **On Home** (`picture`): what is not paid, late or due, and money paid by day.
@@ -95,22 +94,22 @@ draft, reported to Health.
 
 | Path | Shows |
 |---|---|
-| `/invoices` | Owed to you, Late, Due soon, Open, Paid this month (its weeks unfold); **New invoice**; rows by how they stand, accepted quotes among them, each with its next step, opening in place; a find box (Enter looks through all), a Filter, saved views; each state its true count. `?of=<invoice id>` (or an older link's `?email=`): one customer's |
-| `/invoices/statement?of=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you and an invoice's More |
-| `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, each tax on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). Those two take any days; all three have a CSV. **Gone quiet**: who ordered three times or more in two years, then nothing for twice their usual time (`src/quiet.ts`), a message ready. **For the accountant**: a period's CSVs and those of bills and expenses as one ZIP (`/ui/books.js`) |
-| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines (typing finds products), Discount, Shipping, Tax, **Payment terms** and due date, title, notes, **More options**; the foot: Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `#email=` the customer |
-| `/invoices/:id` | Head: client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, closed and read only once opened (a draft is open); beside it What happened: what is still to make (`jobOf`), then the last lines |
+| `/invoices` | One answer (`GET /invoices/model`, `src/paid-model.ts`) drawn three ways: the desk and its round, the chart, one line each (`paid-*.js`). Bank money on no invoice yet (`src/paid-bank.ts`, if they may see it): one press. `?as=table`: the list, Filter, saved views. `?of=<invoice id>` (or an older link's `?email=`): one customer's |
+| `/invoices/statement?of=` | One customer's statement: **Email it** (words first), **Record payment**, **PDF**; from Who owes you |
+| `/invoices/money` | **Who owes you**: one bar by age that filters, each customer's invoices, paid in place; when nobody owes, the last payment. **Payments**: by method and week, less refunds. **Sales tax**: by quarter, on invoices sent, not void, less the tax on supplier bills and expenses (`src/tax-view.tsx`; not in USD). Each has a CSV. **Gone quiet**: three orders or more in two years, then nothing for twice their usual time (`src/quiet.ts`), a message ready. **For the accountant**: a period's CSVs and those of bills and expenses as one ZIP (`/ui/books.js`) |
+| `/invoices/new`, `/invoices/:id/change` | The editor: customer (a CRM search), lines, Discount, Shipping, Tax, **Payment terms**, title, notes, **More options**; Total, Preview, **Save draft**, **Send** (saves, then asks). `?quote=` fills from an accepted quote with its purchase order, `&part=<n>` bills one payment part (the parts come to the quote to the cent); `#email=` the customer |
+| `/invoices/:id` | Client, what is left, state, the next step (Send, **Remind** once late, else Record payment), PDF, More. The paper, read once opened (a draft is open); What happened: what is still to make (`jobOf`), the last lines |
 
-The account page lists "Your invoices" and how to pay; the title opens the printable page, **Download PDF** the file.
+The account page lists "Your invoices" and how to pay.
 
 ## The private PDF link
 
 The email carries `Download the PDF: <origin>/hooks/invoices/pdf/<id>.<secret>`, no
-sign-in. The secret is 32 random bytes; only its SHA-256 and the end of the link (`link_hash`,
-`link_until`, migration `0161`) are kept, and the secret is never logged or audited. The public GET
+sign-in. The secret is 32 random bytes; only its SHA-256 and the link's end (`link_hash`,
+`link_until`, `0161`) are kept, never the secret, nor in a log. The public GET
 streams the PDF as it was sent (`?credit=N`: that credit note), compared in constant time, and answers a bare 404 for a
 wrong token, an ended link or a void invoice. It ends after 180 days; a resend ends every
-link before it; reminders and receipts add their own (`link_more`). Never cached, indexed or passed on.
+link before it; reminders and receipts add their own (`link_more`). Never cached.
 
 ## Online payments and accounting
 
@@ -120,7 +119,7 @@ See [services.md](docs/services.md).
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`, `by=next`) | `invoices.view` | `listed` (100) from `scanned` (500) rows (`from`/`to` move that window, a whole `customer` address skips it; `window.full` when words narrowed a full one), with places, counts, currency, sums, `money`, `weeks` |
+| `GET /invoices` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`, `by=next` or `desk`) | `invoices.view` | `listed` (100) from `scanned` (500) rows (`from`/`to` move that window, a whole `customer` address skips it; `window.full` when words narrowed a full one), with places, counts, currency, sums, `money`, `weeks` |
 | `POST /invoices` | `invoices.make` at the place | Makes a draft |
 | `GET /invoices/billed` | `invoices.view` | Invoices not void, the newest 500, so pages tell a billed quote; `quote=` one quote's, with what is paid and owed |
 | `GET /invoices/:id` | `invoices.view` at its place | One, and whether the reader makes invoices there |
@@ -128,7 +127,8 @@ See [services.md](docs/services.md).
 | `GET /invoices/:id/pdf` | `invoices.view` at its place | A PDF (`paperPdf`): a draft made now, DRAFT across it; a sent invoice the copy kept at send, as sent |
 | `GET /invoices/:id/paper` | `invoices.view` at its place | The printable page: no script or image, not cached; a draft is marked |
 | `POST /invoices/:id` | `invoices.make` at its place | Changes a draft; a field left out is kept, one empty clears. `PATCH` changes a part, as a quote's, with `dueOn` (`amend.ts`) |
-| `POST /invoices/:id/send`, `/resend`, `/remind`, `/pay` | `invoices.make` at its place | Sends a draft (`message`, `email: false` as quotes), emails a sent one again, reminds (`message`), records a payment (`amount` left out: the whole balance; `receipt`; `part` when some stays due); each answers `told` and `waiting` |
+| `POST /invoices/:id/send`, `/resend`, `/remind`, `/pay` | `invoices.make` at its place | Sends a draft (`message`, `email: false` as quotes), emails a sent one again, reminds (`message`), records a payment (`amount` left out: the whole balance; `due`: refused when no longer that; `receipt`; `part`); each answers `told` and `waiting` |
+| `POST /invoices/:id/promise` | `invoices.make` at its place | Notes the `day` they said they pay, within a year, or `null`; tells nobody |
 | `POST /invoices/:id/payments/:payment/undo` | `invoices.make` at its place | Undoes a payment, with `reason` |
 | `POST /invoices/:id/credit`, `/refund`, `/correct` | `invoices.make` at its place | The steps above: `amount`, `reason`, `tell`; `amount`, `method`, `receivedOn`, `reference`, `note`; correct answers the draft's `id` |
 | `POST /statement/pay` | `invoices.make` at each | `email`, `currency`, `amount` and as `/pay` |
@@ -147,11 +147,11 @@ See [services.md](docs/services.md).
 Module parts: search (number, title or address), related (a client's invoices by email or by `deal=`, `company=`, `contact=`; `each=1` as Quotes; sums by email only), asked (their payment), Needs you
 (overdue, at places the person makes invoices), Reports under Money, and the privacy answer (each
 invoice to a person). `store.csv(env, session)` gives the viewable invoices, newest 500, for
-the spreadsheet link of `@oltrem/connect` (it holds customers' addresses).
+the spreadsheet link of `@oltrem/connect`.
 
-CRM sync: `/invoices/new?deal=&company=&contact=#email=` keeps the records; the `event` hook tells its timeline of sent, resent, reminded, paid and void.
+CRM sync: `/invoices/new?deal=&company=&contact=#email=` keeps the records; the `event` hook tells its timeline.
 
-Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.remind`, `.statement`, `.pay`, `.settle`, `.unpay`, `.credit`, `.refund`, `.correct`, `.void`, `.export`.
+Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.remind`, `.promise`, `.statement`, `.pay`, `.settle`, `.unpay`, `.credit`, `.refund`, `.correct`, `.void`, `.export`.
 
 ## Tables and errors
 
@@ -160,8 +160,9 @@ Audited, refusals too: `invoices.create`, `.change`, `.send`, `.resend`, `.remin
 | `0042` | `invoices_invoices`: one row an invoice, lines as JSON; the number unique in the company |
 | `0151` | Links, words, discounts, taxes, schedule, `subtotal`, `tax_total`, `version` |
 | `0229` | `reminded_at`, `reminded_n`, `link_more` |
+| `0385` | `promised_on`, indexed |
 | `0237` | `credit_number`, `credit_tax` on a payment; `credited`, `replaces`, `replaces_no` |
 
-Block `39xx`: `KIT-E-3901` the invoice can no longer change that way, `KIT-E-3902` retired, `KIT-E-3903` the quote or part is billed. Bad input is `KIT-E-0422`, no capability `0403`, not there `0404`.
+Block `39xx`: `KIT-E-3901` no such change now, `3902` retired, `3903` quote or part billed, `3905` new balance. Bad input `KIT-E-0422`, no right `0403`, not there `0404`.
 
 Not built: disputes, an e-invoice (CFDI).

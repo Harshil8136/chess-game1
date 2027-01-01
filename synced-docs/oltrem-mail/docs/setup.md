@@ -79,23 +79,17 @@ never the raw `EmailMessage`; the binding is `"send_email": [{ "name": "EMAIL" }
 ## 3. Delivery reports, registered by themselves
 
 The Sent timeline, the do-not-mail list and the bulk self-pause (0.1% complaints, 5% bounces) need
-provider reports, so once a domain checks out it registers for delivered, bounced,
-complained and opened:
+provider reports, so once a domain checks out the portal registers its own address at Resend,
+Brevo, Mailjet, Postmark and SMTP2GO
+([how](../modules/email/docs/senders-and-sending-domains-2.md)); the others take the kit's guided
+manual step. A report is checked by signature or token
+([details](../modules/email/docs/delivery-reports.md)).
 
-| Provider | Registered by | A report checked by |
-|---|---|---|
-| Resend | its webhook API, which returns a signing secret | the signature (Standard Webhooks) |
-| Brevo | its webhook API, transactional events | the long random token in the address |
-| Mailjet | its event callback API, one call per event | the token in the address |
-| Postmark | its webhook API, each stream | the token as its password, sealed first |
-| SMTP2GO | its webhook API; key with Webhooks | the token, as a bearer header too |
-| The others | the kit's guided manual step | the kit's six signature schemes |
-
-- **The address** is `/hooks/email/<provider instance>/<token>`, one per instance.
 - **The secret** is sealed under the kit's KEK, not a Worker secret, so it has no registry row (R-05).
 - **Limits:** Resend's webhook API needs a full-access key (else the manual step); Mailjet's
   "sent" means accepted; "opened" overcounts (Apple Mail), so it decides nothing.
-- **Removing a provider** removes its webhook (audited).
+- **Do not mail** is kept in step with Resend and Brevo once switched on. An older registration gets the new events
+  by registering again.
 
 ## 4. A backup provider, and the SPF limit
 
@@ -207,25 +201,14 @@ paste-only, as the Cloudflare route only adds records.
 
 ### 6.1 The portal's own notices: Updates, and the one sure way to Primary
 
-Gmail files sign-in notices and alerts under Updates. The one sure way to Primary is the
-reader's own filter, which the portal makes for each person: `GET /api/email/primary` names the
-main and sender addresses; the Notifications page turns them into a Gmail filter file and a contact
-card, with steps for Gmail and Outlook and **Send me a test** (`POST /api/email/primary/test`); the
-kit's invitation, sign-in and alert emails end with a line pointing there. Each person does it once;
-no sender can set a reader's filter.
+Gmail files sign-in notices and alerts under Updates; only a reader's filter moves them. The
+Notifications page gives each person a Gmail filter file and a contact card made from
+`GET /api/email/primary`, with steps and **Send me a test** (`POST /api/email/primary/test`); the
+kit's invitation, sign-in and alert emails point there.
 
 ## 7. Replies must arrive
 
-A portal that sends as `hello@example.com` must receive the answers. On 12 December one sent as an
-address its domain's Email Routing had no rule for, and every reply bounced (550 5.1.1). Each sender
-address now has a **Replies** line in its domain's check, Ready to send, Deliverability and Compose.
-
-- **MX.** No MX, or the null MX (RFC 7505), fails. Another host's MX passes on the MX alone.
-- **Cloudflare's MX:** with the Mail add-on's key the zone is read once: Email Routing on and an
-  enabled rule for that exact address (or catch-all) to a verified destination or the Worker, else
-  it fails. Rules that cannot be read warn, never fail.
-- **The fix:** one literal rule for the address, to the verified destination most rules forward to,
-  else (a live mailbox holds it) the Worker. Never a change or delete, Routing on or off, or MX.
-  Audited `email.replies-fix`. Otherwise a critical alert names the steps, a day apart at most.
-
-It never stops mail; it runs daily, on **Check again** and on a new address ([details](../modules/email/docs/senders-and-sending-domains-2.md)).
+A portal that sends as `hello@example.com` must receive the answers, so each sender address has a
+**Replies** line in its domain's check, Ready to send, Deliverability and Compose. It never stops
+mail; a fixable address gets one rule added, never a change or delete
+([details](../modules/email/docs/senders-and-sending-domains-2.md)).

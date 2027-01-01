@@ -57,13 +57,13 @@ Discount rules (`quotes.discount_rules`, 20 at most; none is off): a name, a per
 
 | Path | Shows |
 |---|---|
-| `/quotes` | **New quote**; Drafts, Waiting, Accepted, Declined with sums, and from 5 answers how many say yes; rows by how they stand, one button each, opening in place. `?of=<quote id>` (or an older link's `?email=`) shows one customer's |
-| `/quotes/new` | The shared editor (`DocEditor`): as invoices, with Valid until; **Save draft**, or **Send**, which saves and asks on the quote |
-| `/quotes/:id` | Head: client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken; under More while signed online); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, closed and read only once opened (a draft is open), the questions to answer, what it costs and leaves with `quotes.costs.edit`; beside it What happened: each step still to come says **Make it** (`jobOf`), then the last lines |
+| `/quotes` | One answer (`GET /quotes/model`, `src/follow-model.ts`: whose move each is and why) drawn four ways, kept as on `/invoices`: the desk, whose move, the road, the flow (`follow-*.js` in screens). `?as=table`: the list. `?of=<quote id>` (or `?email=`): one customer's |
+| `/quotes/new` | The shared editor: as invoices, with Valid until |
+| `/quotes/:id` | Client, total, last day, state, the next step, PDF, More. Send (or **Mark as sent** with no email service); **Mark as accepted** (name, purchase order number, the optional lines taken; under More while signed online); **Make the invoice** (`/invoices/new?quote=<id>`), with a schedule the first part not billed (`&part=<n>`); then **Open invoice N**. The paper, read once opened (a draft is open), the questions to answer, what it costs and leaves with `quotes.costs.edit`; What happened: what is still to make (`jobOf`), the last lines |
 | `/quotes/:id/change` | The editor, for a draft |
 | `/quotes/settings` | What a new quote starts with: line details, tax, valid days, Follow-up emails, Discount rules |
 
-The account page lists "Your quotes" with **Accept the quote** and **Decline** while open; once sent and not withdrawn the title opens the printable page, beside **Download PDF**.
+The account page lists "Your quotes" with **Accept the quote** and **Decline** while open; once sent and not withdrawn, the printable page and **Download PDF**.
 
 ## Draft with AI
 
@@ -75,13 +75,13 @@ Automations' step `quotes.draft` (`src/step.ts`) drafts from an AI list or `3 x 
 
 Customers are almost never signed in, so the email carries `Download the PDF: <origin>/hooks/quotes/pdf/<id>.<secret>`. It works as an invoice's (`@oltrem/invoices`, The private PDF link; `0160`), and ends 30 days after the quote's last day.
 
-The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one it adds presets, live totals and a preview. Pasted sheet rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept a week and offered back.
+The editor (`DocEditor`, `/ui/doc-editor.js`) posts without a script; with one: presets, live totals, a preview. Pasted rows become lines; Enter goes to the next line, Ctrl+S saves; unsaved typing is kept a week. `doc-ways.js` draws it as On the paper, Type it, or Pick and build (`write-*.js`).
 
 ## The routes
 
 | Route | Needs | What it answers |
 |---|---|---|
-| `GET /quotes` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`, `by=next`) | `quotes.view` | As `GET /invoices`, with `stages` and `answers` |
+| `GET /quotes` (`view`, `email`, `q`, `from`, `to`, `customer`, `min`, `max`, `by=next` or `desk`) | `quotes.view` | As `GET /invoices`, with `stages` and `answers`; `desk` adds questions, versions, follow-ups (`src/follow-desk.ts`) |
 | `POST /quotes` | `quotes.make` at the place | Makes a draft |
 | `GET /quotes/:id` | `quotes.view` at its place | One, with whether the reader makes quotes there |
 | `GET /quotes/:id/paper` | `quotes.view` at its place | The printable page, stamped with its state |
@@ -99,19 +99,19 @@ Module parts: search, related (by email, `deal=`, `company=` or `contact=`; `eac
 
 Letters (`src/emails.ts`): beside `text`, a customer's message carries `letter` (core-module `letter.ts`), which the email module draws. **Accept this quote** opens a reply already written; Mail's `replied` hook hands the reply to `mailReplied` (`src/heard.ts`), which keeps a proven yes to the version that is out (told by the mail key, else the subject’s `v2`) in `heard` (`0303`). The quote then shows it with **Mark it accepted**; nothing changes before that press.
 
-Signed online (`src/signing.ts`, `0323`): the service an Owner connected under Integrations (`signing`) emails the customer. The request is written before it is asked, so two presses send one; with no clear answer it is `asking`, and never sent again by itself. Job `quotes.signing` (15 min, 5 a run; asks less often as days pass) reads each: signed, the quote is accepted, also past its last day, and the signed copy is its PDF; turned down, run out or undelivered, it waits in Needs you. Revised or answered here, it is called off there; signed before that, the copy is kept and the maker told.
+Signed online (`src/signing.ts`, `0323`): the service an Owner connected under Integrations (`signing`) emails the customer. It is written before it is asked, so two presses send one; with no clear answer: `asking`, never sent again by itself. Job `quotes.signing` (15 min, 5 a run; asks less often as days pass) reads each: signed, the quote is accepted, also past its last day, and the signed copy is its PDF; turned down, run out or undelivered, it waits in Needs you. Revised or answered here, it is called off there; signed before that, the copy is kept.
 
-Follow-ups (off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (`0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`; the editor's row and company tick need `quotes.make`. Job `quotes.follow-ups` emails a sent, valid quote's customer once per rule day, 100 a run, until they say yes.
+Follow-ups (off by default): rule `off`, `3`, `3,7` or `7,14` (days after sending), from the quote's `follow_up` (`0153`), else `quotes.follow_up_companies` (500 at most), else `quotes.follow_up`; the editor's row needs `quotes.make`. Job `quotes.follow-ups` emails a sent, valid quote's customer once per rule day, 100 a run, until they say yes.
 
-Costs: a line may carry `cost` (smallest units, in the lines JSON). Quotes only: invoices drop it (`checkedDocument` `withCost`). Without `quotes.costs.edit` at the place, every answer drops it, a body that sets one is refused `403`, and a save keeps each stored line's cost by the same text and `productId` (`carryCosts`); a renamed line loses it. The paper, PDF, emails, door, export and traveler never print it. With it, the editor shows a Cost box and a Margin. `QuotePlace` and `QuoteView` carry `canCost`.
+Costs: a line may carry `cost` (smallest units, in the lines JSON). Quotes only: invoices drop it (`checkedDocument` `withCost`). Without `quotes.costs.edit` at the place, every answer drops it, a body that sets one is refused `403`, and a save keeps each stored line's cost by the same text and `productId` (`carryCosts`); a renamed line loses it. Nothing a customer gets prints it. With it, the editor shows Cost and Margin. `QuotePlace` and `QuoteView` carry `canCost`.
 
 Templates: **Save as template** copies a quote into `quotes_quotes` with `template = 1` (`0170`, index `quotes_quotes_templates`), a number below zero and no customer; every other read adds `template = 0`. Routes (`quotes.make`, own-only, 100 at most): `POST /quotes/:id/template`, `GET /templates`, `GET`/`POST /templates/:id` (rename), `/remove`, `/make`. Pages: `/quotes/templates`, New quote (`?template=<id>`).
 
 Questions: `POST /quotes/:id/questions` and `.../:qid/answer` (`quotes.make`, own-only) write `quotes.question` and `quotes.answer` rows of the audit log.
 
-Traveler: where the client passes `traveler` (manufacturing is mounted), `GET /quotes/:id/traveler` makes an accepted quote's PDF (as the PDF's rights): a page for each counted line with its details and steps from the Process detail (`PdfOptions.sheets`), no costs.
+Traveler: where the client passes `traveler` (manufacturing is mounted), `GET /quotes/:id/traveler` makes an accepted quote's PDF: a page for each counted line with its details and steps from the Process detail (`PdfOptions.sheets`), no costs.
 
-CRM sync: `/quotes/new?deal=&company=&contact=&product=#email=` fills the pickers, and a deal its name, first line and email (checked on save). Find a customer also reads `GET /customers/past`, here and in invoices. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
+CRM sync: `/quotes/new?deal=&company=&contact=&product=#email=` fills the pickers, and a deal its name, first line and email (checked on save). Find also reads `GET /customers/past`. An accepted quote offers Mark the deal won. The `event` hook tells the CRM's timeline of sent, resent, accepted, declined and withdrawn; `quotes.accept_wins` (off) also calls `won` on an acceptance.
 
 Audited, refusals too: `quotes.create`, `.change`, `.send`, `.resend`, `.revise`, `.unrevise`, `.withdraw`, `.template`, `.question`, `.answer`, and `quotes.accept` or `.decline` (the customers' door; `by: staff` when a person records it).
 
