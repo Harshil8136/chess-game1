@@ -103,7 +103,7 @@ one key) has a **Keys** section: a key is written once, never shown again, and k
 it. `?job=<name>` opens a job; `?run=<job>/<run>` opens a run.
 
 **Sales** (private: `features/SALES-BOT.md`). Who answered, then today's companies one at a time: why, the
-message, its form, number or map, and Next company. Beside them the week's numbers against the mark where
+message, its form, ready email, number or map, and Next company. Beside them the week's numbers against the mark where
 research holds, the owner's own dates by day or town, and the follow-ups that fall due. Two closed lists name
 the new shops the run added (or would add) and the ones it passed over, with the reason, so its choices can
 be checked. A dry run, a blocked job or a report that cannot be read is said plainly.
