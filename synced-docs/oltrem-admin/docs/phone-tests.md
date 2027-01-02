@@ -26,7 +26,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | Alerts | Each look: open a fault; Back. I'm on it, Undo. Close, pick why, Undo. Older |
 | Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
 | AI, Work | Find a chat, open it, Back; ask, open another before it answers; Yes; Take back |
-| AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the star in the header changes, Cancel puts it back |
+| AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the header's star changes, Cancel. Button: logo only, Save |
 | Moves | A client, a user, New quote: open (also from Home): one Back, swipe; bell |
 | What stays put | Cases: its figures; invoices |
 | Announcements | A side one leads; read, post: Undo |

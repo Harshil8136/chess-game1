@@ -9,20 +9,26 @@ sources: [the plan, sections 4.1, 14.3 and 15.7; .changeset/config.json; scripts
 # Versions and release notes
 
 > **In plain words.** Every change to a kit package carries a short note for the people who use
-> it. When the kit is released, a portal's Deployments page shows the notes it had not had yet,
-> and each package gets its new version number.
+> it. Each release gets its number from those notes, and a portal's Deployments
+> page shows the number and the notes it had not had yet.
+
+## The release's number
+
+`scripts/stamp-verified.mjs` gives it with a green check's stamp, in `verified.json`: the last
+number, raised by the notes added since (a major note the first part, a minor the middle, else the
+last). The same kit keeps its number. The fleet writes it on the release's row.
 
 ## The versions
 
 | Packages | How they are versioned |
 |---|---|
-| `@oltrem/core-*` | together, one version for all of them: the kit's version, which the GitHub module reads from `@oltrem/core-http` |
+| `@oltrem/core-*` | together, one version for all of them, raised only for a registry |
 | each module under `modules/` | on its own |
 | `@oltrem/cli` | on its own |
 | `@oltrem/screens` | on its own |
 | the client and module templates | never released; `oltrem setup` and `oltrem new module` copy them |
 
-What each kind of change is (plan 14.3):
+Each kind of change (plan 14.3):
 
 | Bump | When |
 |---|---|
@@ -30,7 +36,6 @@ What each kind of change is (plan 14.3):
 | minor | a new module or a new feature |
 | patch | a fix |
 
-A module that depends on a core package that moves is bumped by a patch with it.
 `.changeset/config.json` holds these rules.
 
 ## Writing the note
@@ -52,16 +57,11 @@ it: `engines.node`, and in its `oltrem` field the lowest wrangler and the earlie
 and the client template's date, so they move together. `oltrem upgrade` checks a client against
 them.
 
-## Releasing
-
-`pnpm changeset version` turns the waiting notes into version bumps and deletes them; git keeps
-their words. Then `pnpm changeset status` shows no package to bump.
-
 ## How a client repository gets the kit
 
 Each client has its own private repository, made with `oltrem new client` (`packages/cli/README.md`).
 Nothing of the kit is published: every package stays `private`. The repository carries the kit
-itself instead, in its `kit/` folder:
+in its `kit/` folder:
 
 1. Each kit package builds its `src/` to JavaScript and declarations in `dist/`
    (`scripts/package.mjs`). Node does not strip types from files under `node_modules`, and

@@ -29,11 +29,11 @@ on main, whatever happened before it:
 ## What a report holds
 
 One row per run attempt in `github_runs`: the repository, the commit, the branch, the outcome
-(`success`, `failure` or `cancelled`), the kit version installed (that of `@oltrem/core-http`), the
-newest published, the link to the run, and when it was reported. A version the run
-could not learn is kept as unknown, never guessed; the same attempt again replaces its row.
-`npm run deploy` and the fleet write the same row after their health check: the ref is
-`npm run deploy` or `fleet`, with no repository or link.
+(`success`, `failure` or `cancelled`), the kit version installed (that of `@oltrem/core-http`; the
+fleet: [the release's number](../../docs/release.md)), the newest published, the link to the run,
+and when. A version the run could not learn is unknown, never guessed; the same attempt again
+replaces its row. `npm run deploy` and the fleet write it after their health check, the ref
+`npm run deploy` or `fleet`, no repository or link.
 
 **What is new**: with a release the fleet keeps the kit's release notes (`.changeset/`) the portal
 had not had, less the sentences that name code, in `oltrem_meta` (`release_notes:<run>`, the last 60
@@ -55,9 +55,8 @@ Under `/api/github`, through the IAM module's sessions and check.
 ## Health
 
 `github.deploy`, in the `release` lane: **fail** when the newest run did not succeed, with the
-run's link (fleet: its build log); **warn** when a newer kit is
-published than production runs, and before any run is reported; **ok** otherwise, with the kit
-version and the commit. A newer kit says how it arrives: the fleet, or
+run's link (fleet: its build log); **warn** when a newer kit is out, and before any run is
+reported; **ok** otherwise, with the kit version and the commit. A newer kit says how it arrives: the fleet, or
 `pnpm exec oltrem upgrade` and `npm run deploy` in a repository kept out of it.
 
 `github.release` calls the fleet's build every 6 hours (setting `github.auto_release`).
@@ -73,5 +72,5 @@ of a repository.
 
 ## The table
 
-`github_runs` (migration `0013_github.sql`), as above, with an index on `reported_at`. The
+`github_runs`, as above; `0389` gave the releases since 22 December 2026 their numbers. The
 module's errors are `KIT-E-1701` to `KIT-E-1703`.
