@@ -116,7 +116,8 @@ the body unread and reads `request` under its own limit, checking the declared l
 
 A page's **`model`** (`{ version, stamp?, read }`) is one answer at `GET <page>/model`, sealed in the
 browser and asked again by its tag. The page answers `KeptPage` with `look: <WaysSwitch>` (core-ui);
-each way is a script on that answer (`client/kept-page.js`).
+each way is a script on that answer (`client/kept-page.js`). Add its row to
+`client/kept-asks.js`, for a press.
 
 ## Home and search
 

@@ -3,7 +3,7 @@ title: "Phone tests owed"
 status: living
 owner: vendor
 last_verified: 2026-11-03
-sources: [the records under oltrem-docs records/ from 2026-10-21 to 2026-11-03, their "not verified" lines; the verification log]
+sources: [oltrem-docs records/; the verification log]
 ---
 
 # Phone tests owed

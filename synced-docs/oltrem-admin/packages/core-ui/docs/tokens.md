@@ -25,7 +25,7 @@ are reset (`bg-blue-500` does not exist; tested).
 | Shadows, motion | `sm`, `md`; `fast` 120 ms, `base` 200 ms, one `ease-out` |
 | Group colours | `--ui-hue-blue`, `green`, `amber`, `rose`, `cyan`, `violet`, `teal`, `slate`, 3:1 in every mode; `data-hue` sets an element's `--hue` |
 | Surfaces | `ui-canvas` (the page), `ui-glass` (a bar), `ui-page` (the content a page change moves, a size container for `@xl:`; full width, gutter 16, 24 (1024 px), 32 px (1536 px); `data-kind` form 64 rem, door 40 rem), `ui-head` (`-row`, `-text`, `-tools`, `-tile`, `-set`), `ui-crumbs`. Below 1024 px a `data-bar` head drops its tile and line under `ui-phone-bar` |
-| The frame | `ui-frame` (`data-side` open or closed), `ui-side` (`-head`, `-search`, `-nav`, `-group`, `-row`, `-foot`, `-me`, `-menu`, `-tip`), `ui-wait`, `ui-orb`; 18 px icons, a 64 px rail when closed |
+| The frame | `ui-frame` (`data-side` open or closed), `ui-side` (`-head`, `-search`, `-nav`, `-group`, `-row`, `-foot`, `-me`, `-menu`, `-tip`), `ui-orb`, `ui-orbs`; 18 px icons, a 64 px rail when closed |
 
 **Colours from a seed.** `deriveTokens(seed, mode)` (`src/derive.ts`) is the one path that writes
 colour tokens: light, `deep`, `dim`, `black` from two colours. The

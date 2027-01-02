@@ -31,10 +31,10 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   context, where `MailShell` leaves its folders (`SideMenuData`), then the head, then `PageMenu`
   under it. Its colours: `--ui-side`, `--side-*`.
 - **What waits** (`side-wait.tsx`): a count also sits on the row that opens its list (`page`).
-  Where a browser lacks `commandfor` (Safari before 26.2, Samsung Internet, Firefox before 144) the
+  Where a browser lacks `commandfor` (Safari before 26.2, Firefox before 144) the
   script does what the button asks and closes a `closedby="any"` dialog on a press outside.
-- **The first page of a fresh copy.** `createScreens` draws the frame once while the Worker loads
-  (`warmFrame`), so the first request finds it compiled.
+- **The first page of a fresh copy.** `createScreens` draws the frame once as the Worker loads
+  (`warmFrame`).
 
 ## No reloads
 
@@ -45,19 +45,19 @@ portal link, a search, a filter or a form's change in place: it fetches the next
 | Behaviour | How |
 |---|---|
 | How a trip ended | A page shows `?trip=` once: on a load or a swap the script drops it from the address (`replaceState`), so a reload or Back never repeats it. |
-| A refused form | Keeps the address it was sent from. On a refusal (`data-refused`) the script refills it by field name (not hidden, file or password), reopens its dialog and puts the reason at its top. |
-| A sign-in that ended | `/ui/hold.js` wraps `fetch`: a change met by a 401 asks for the sign-in and goes again; with no answer never (it may have arrived). Words typed in a post form are kept a week, sealed with `/me/keep`'s `hold` key, under "Left unfinished" (`ui-hd`). Sign-out empties it. |
+| A refused form | Keeps the address it was sent from. Refused (`data-refused`), the script refills it by field name (not hidden, file or password), reopens its dialog and puts the reason at its top. |
+| A sign-in that ended | `/ui/hold.js` wraps `fetch`: a change met by a 401 asks for the sign-in and goes again; with no answer never (it may have arrived). Words typed in a post form are kept a week, sealed (`/me/keep`'s `hold` key), under "Left unfinished" (`ui-hd`), till a sign-out. |
 | No connection | `data-hold="New task"` on a form or its button: with no answer it is kept, sealed (`/ui/wait.js`, 20 MB, a week), and goes by itself under its first id; other forms say why. Never on mail, money, approvals, rights or a delete. A redirect with `already=Maya` says who was first. |
-| Motion | The moves (`/ui/moves.js`), 160 to 240 ms, bars still: a record lies over its list; its one way back (`ui-mv-edge`) leads where it was opened from; a tab slides its way; rows close up. A press ends a move and counts (`moves-press.js`). Reduced motion, or over 2,000 elements: at once. A list sets `--solo` where only one fits. |
-| Focus and scroll | Focus moves to the new heading or to a form's errors. A change back to the same page keeps its scroll and brings its outcome into view. A link to `#section` is the browser's own. |
-| Fetch ahead | The page under the pointer is fetched a moment ahead. `data-preload` (Email's folders) fetches its links when idle, 16 at most; `data-preload-skip` opts out; nothing on data saver. |
-| Pages kept in memory | Each opened page stays in the tab's memory for 15 minutes, 40 at most, never on disk. It shows at once; past a minute it is fetched again and swapped in unless the person has tapped, typed or opened a dialog. Any change sent (but `/do/side`, `/do/theme`) or a failure forgets them all. |
-| Marked once shown | `data-seen` naming an `/api/…/read` address sends it an empty JSON POST once the page is shown, never when only fetched ahead or kept. |
-| Loading | The loading orb (`oltremOrb`) in a round chip at the top, and in a form's button while it sends; after 150 ms the page dims (`data-loading`). One still frame under reduced motion. |
+| Motion | The moves (`/ui/moves.js`), 160 to 240 ms, bars still: a record lies over its list; its way back (`ui-mv-edge`) leads where it was opened; a tab slides its way; rows close up. A press ends a move and counts (`moves-press.js`). Reduced motion, or over 2,000 elements: at once. A list sets `--solo` where only one fits. |
+| Focus and scroll | Focus moves to the new heading or to a form's errors. A change on the same page keeps its scroll and shows its outcome. A `#section` link is the browser's. |
+| Fetch ahead | The page under the pointer is fetched. `data-preload` (Email's folders) fetches its links when idle, 16 at most; `data-preload-skip` opts out; nothing on data saver. |
+| Pages kept in memory | Each opened page stays in the tab's memory for 15 minutes, 40 at most, never on disk. Shown at once; past a minute asked again and swapped in unless one has tapped, typed or opened a dialog. A change sent (but `/do/side`, `/do/theme`) or a failure forgets all. |
+| Marked once shown | `data-seen` naming an `/api/…/read` address gets an empty JSON POST once the page is shown, not when fetched ahead or kept. |
+| Waiting | One orb at a time (`/ui/orbs.js`), its move by lot: after 250 ms beside the head's name, in a tab's icon or a side panel's mark; after 120 ms over a button's words; large on an empty first page. Words at 3 s, Try again at 8. The page dims after 450 ms (`data-loading`). |
 | A change shown at once | A form or button with `data-optimistic` changes its row (`data-optimistic-row`) or the ticked rows before sending: `hide`, `set:<name>`, `unset:<name>`, `toggle:<name>` (with `aria-pressed` and `data-optimistic-label`). No answer puts them back and says so. |
 | Small helpers | `data-copy` copies a value. `data-fill` (a field's id) puts its `data-value` there. |
 | Lists to filter | `data-filter` hides the `data-filter-item` rows and emptied `data-filter-group`s of the element it names, and shows its `data-filter-empty` line when none match; the control starts `hidden` with `data-enhance`. |
-| Script errors | An uncaught error goes to `/do/browser-error`, once per kind, three a page; a kind opens an Alerts warning once in 10 minutes. |
+| Script errors | An uncaught error goes to `/do/browser-error`, once a kind, three a page; a kind warns in Alerts once in 10 minutes. |
 
 ## The page alone
 
