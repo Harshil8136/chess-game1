@@ -1,0 +1,230 @@
+{
+  "run": "20270102T073448Z-f8be3f",
+  "startedAt": "2027-01-02T07:34:58.874Z",
+  "repos": [
+    {
+      "name": "oltrem-mail",
+      "commit": "46c01fb9339950092d988aefeeb1622917715603",
+      "ledger": {
+        "rounds": 1,
+        "suiteSeconds": 244,
+        "wasSuiteSeconds": 345,
+        "files": [
+          {
+            "file": "modules/campaigns/test/campaigns.test.ts",
+            "ms": 10006,
+            "was": 10061
+          },
+          {
+            "file": "modules/email/test/senders.test.ts",
+            "ms": 6985,
+            "was": 7172
+          },
+          {
+            "file": "modules/mail/test/inbox.test.ts",
+            "ms": 5691,
+            "was": 6025
+          },
+          {
+            "file": "modules/email/test/email.test.ts",
+            "ms": 2167,
+            "was": 2145
+          },
+          {
+            "file": "modules/email/test/routes.test.ts",
+            "ms": 1675,
+            "was": 1698
+          },
+          {
+            "file": "modules/email/test/in-step.test.ts",
+            "ms": 1638,
+            "was": 1585
+          },
+          {
+            "file": "modules/email/test/health-page.test.ts",
+            "ms": 1589,
+            "was": 1548
+          },
+          {
+            "file": "modules/mail/test/team.test.ts",
+            "ms": 1195,
+            "was": 1224
+          },
+          {
+            "file": "modules/mail/test/inbox-model.test.ts",
+            "ms": 1134,
+            "was": 1105
+          },
+          {
+            "file": "modules/mail/test/people.test.ts",
+            "ms": 787
+          }
+        ],
+        "tests": [
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes a file over 10 MB goes as a link to download in the email, good for thirty days, never attached",
+            "ms": 1363,
+            "was": 1402
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › what an email costs the database (phase 3, speed) an email to fifty people, one copy each, stays inside an invocation at every step",
+            "ms": 900,
+            "was": 890
+          },
+          {
+            "test": "modules/mail/test/inbox-cost.test.ts › over 5,000 conversations the mark reads no more than the counts stop at",
+            "ms": 698,
+            "was": 729
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine days between campaigns: who had one lately is left out of the next, unless that campaign says otherwise",
+            "ms": 633,
+            "was": 631
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the engine an email on a date goes to each person of a list so many days before it, once, from nine in the morning",
+            "ms": 550,
+            "was": 539
+          },
+          {
+            "test": "modules/email/test/senders.test.ts › an email a person writes through a service that takes a file only inside the email, it is read at the send, and one past its size goes as a link",
+            "ms": 545,
+            "was": 614
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by a delivery cut short on a route that knows no key is not asked again there",
+            "ms": 535,
+            "was": 534
+          },
+          {
+            "test": "modules/email/test/routes.test.ts › the routes a message leaves by the route is written on the message before the call, so a delivery cut short after its yes is never sent through another",
+            "ms": 535,
+            "was": 536
+          },
+          {
+            "test": "modules/email/test/email.test.ts › what did not land is sent again once a provider took the message, a database that cannot record it never sends it through the next one",
+            "ms": 534,
+            "was": 530
+          },
+          {
+            "test": "modules/campaigns/test/campaigns.test.ts › the builder, the list and the results (build 2026-12-20, section 5) the A/B test: the group is sent first, the winner is the subject with more clicks, a tie goes to A, and consent is still checked",
+            "ms": 459,
+            "was": 501
+          }
+        ]
+      }
+    },
+    {
+      "name": "oltrem-admin",
+      "commit": "3bb6c665279e607b5e1f75960feca888e852f5f0",
+      "ledger": {
+        "rounds": 2,
+        "suiteSeconds": 1652,
+        "wasSuiteSeconds": 1883,
+        "files": [
+          {
+            "file": "packages/screens/test/goals-ways.test.ts",
+            "ms": 258283,
+            "was": 304540
+          },
+          {
+            "file": "packages/screens/test/system-ways.test.ts",
+            "ms": 222729,
+            "was": 228291
+          },
+          {
+            "file": "packages/screens/test/alerts-ways.test.ts",
+            "ms": 206158,
+            "was": 206391
+          },
+          {
+            "file": "packages/screens/test/approvals-ways.test.ts",
+            "ms": 177750,
+            "was": 179457
+          },
+          {
+            "file": "packages/screens/test/keys-script.test.ts",
+            "ms": 154440,
+            "was": 153120
+          },
+          {
+            "file": "packages/screens/test/adding-line.test.ts",
+            "ms": 143307,
+            "was": 145134
+          },
+          {
+            "file": "packages/screens/test/ai-grow.test.ts",
+            "ms": 134339,
+            "was": 132945
+          },
+          {
+            "file": "packages/screens/test/moves.test.ts",
+            "ms": 132390,
+            "was": 122185
+          },
+          {
+            "file": "packages/screens/test/portals-ways.test.ts",
+            "ms": 127602,
+            "was": 126504
+          },
+          {
+            "file": "packages/screens/test/wiki-ways.test.ts",
+            "ms": 116802
+          }
+        ],
+        "tests": [
+          {
+            "test": "packages/screens/test/alerts-ways.test.ts › alerts-story draws every state of the page at any width, and leaves nothing behind",
+            "ms": 124202,
+            "was": 125153
+          },
+          {
+            "test": "packages/screens/test/alerts-ways.test.ts › alerts-ring draws every state of the page at any width, and leaves nothing behind",
+            "ms": 75782,
+            "was": 75003
+          },
+          {
+            "test": "templates/client/test/junk-query.test.ts › no GET without an id answers a fault to junk in its query",
+            "ms": 56760,
+            "was": 57420
+          },
+          {
+            "test": "packages/screens/test/portals-ways.test.ts › every way takes every state of the answer, at 1440 px",
+            "ms": 49649,
+            "was": 47401
+          },
+          {
+            "test": "packages/screens/test/portals-ways.test.ts › every way takes every state of the answer, at 320 px",
+            "ms": 47474,
+            "was": 47004
+          },
+          {
+            "test": "packages/screens/test/approvals-ways.test.ts › approvals-desk draws every state of the page, in every view and width, and leaves nothing behind",
+            "ms": 41118,
+            "was": 41460
+          },
+          {
+            "test": "packages/screens/test/papers-ways.test.ts › papers-year draws every state of the answer, wide and narrow",
+            "ms": 40239,
+            "was": 40322
+          },
+          {
+            "test": "packages/screens/test/approvals-ways.test.ts › approvals-path draws every state of the page, in every view and width, and leaves nothing behind",
+            "ms": 40108,
+            "was": 40773
+          },
+          {
+            "test": "packages/screens/test/approvals-ways.test.ts › approvals-sentences draws every state of the page, in every view and width, and leaves nothing behind",
+            "ms": 38621,
+            "was": 41636
+          },
+          {
+            "test": "packages/screens/test/backups-ways.test.ts › every way takes every state of the answer, on a computer",
+            "ms": 37668,
+            "was": 38934
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3,12 +3,13 @@
 Every night our own server takes the newest code, tests it for hours (every check, every page on a phone and a computer, the time each page costs the server, and the whole test suite again and again in random order) and writes the result here.
 
 > [!CAUTION]
-> **Latest, 2027-01-01: something is broken.** [Read the report](runs/2027-01-01/20270101T214216Z-b9a384.md)
+> **Latest, 2027-01-02: something is broken.** [Read the report](runs/2027-01-02/20270102T073448Z-f8be3f.md)
 
 ## Recent runs
 
 | Date | Result | Repositories | Minutes | Report |
 | --- | --- | --- | --- | --- |
+| 2027-01-02 07:34 UTC | ❌ something is broken | oltrem-mail, oltrem-admin | 181 | [f8be3f](runs/2027-01-02/20270102T073448Z-f8be3f.md) |
 | 2027-01-01 21:42 UTC | ❌ something is broken | oltrem-mail, oltrem-admin | 198 | [b9a384](runs/2027-01-01/20270101T214216Z-b9a384.md) |
 | 2027-01-01 07:38 UTC | ❌ something is broken | oltrem-mail, oltrem-admin | 210 | [849864](runs/2027-01-01/20270101T073817Z-849864.md) |
 | 2027-01-01 03:22 UTC | ❌ something is broken | oltrem-mail, oltrem-admin | 210 | [290686](runs/2027-01-01/20270101T032214Z-290686.md) |
@@ -68,6 +69,5 @@ Every night our own server takes the newest code, tests it for hours (every chec
 | 2026-12-07 00:12 UTC | ⚠️ passed, with things to look at | oltrem-admin | 114 | [479c24](runs/2026-12-07/20261207T001210Z-479c24.md) |
 | 2026-12-06 22:18 UTC | ⚠️ passed, with things to look at | oltrem-admin | 111 | [267135](runs/2026-12-06/20261206T221752Z-267135.md) |
 | 2026-12-06 20:25 UTC | ⚠️ passed, with things to look at | oltrem-admin | 110 | [1758bd](runs/2026-12-06/20261206T202517Z-1758bd.md) |
-| 2026-12-06 18:28 UTC | ⚠️ passed, with things to look at | oltrem-admin | 116 | [a3ae87](runs/2026-12-06/20261206T182806Z-a3ae87.md) |
 
 <sub>Written by the server's code_tests job (cf-vps). `data/latest.json` holds the last run's numbers.</sub>
