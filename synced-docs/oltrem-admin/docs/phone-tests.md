@@ -38,7 +38,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | New quote | Type a line, change the view |
 | Invoices, 30 Dec | The desk: go through one late; the chart: drag to Paid, Undo; a bank payment: Record, Undo; change the way, close, open |
 | The bell | Answer on a row, Undo; its menu; How you are told |
-| Automations, 30 Dec | Switch one off, Undo; open; Run now |
+| Automations, 2 Jan | Switch one off, Undo; open; Run now; Share with every portal, Undo; New: From Oltrem |
 | Companies | Three ways; a cell, Undo; Back |
 | Deals | Its five views; move a deal, Undo; type one |
 | Adding | Type a line, add, Undo |
@@ -65,7 +65,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | API keys, 29 Dec | Open a key, press a gate, change it; switch to rows; New key to the end, then Revoke |
 | Search, 30 Dec | An invoice: its buttons |
 | Part off | Switch a feature off; open its API key; New key |
-| An automation, 31 Dec | Open a step by Ask AI, a run; Practice run; Restore, then Undo |
+| An automation, 2 Jan | Open a step by Ask AI, a run; Practice run; Restore, then Undo; Settings: owners; add Change something in the portal; retry a failed run |
 | Side panels | Contacts: open one, its company, back; a note stays through a save |
 | Connected data | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-data.md) |
 | The flows fixed on 15 November | [list](https://github.com/Harshil8136/oltrem-docs/blob/main/phone-tests/phone-tests-flows.md) |

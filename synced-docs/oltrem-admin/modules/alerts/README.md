@@ -20,6 +20,7 @@ await alerts.raise(env, {
   detail: 'The newest backup is 3 days old.',
   todo: 'Open Backups and press Back up now.',
   page: { label: 'Open Backups', href: '/backups' },
+  also: ['kim@example.com'], // who looks after it, emailed once beside the recipients
 });
 await alerts.resolve(env, 'health.backup.fresh');
 ```

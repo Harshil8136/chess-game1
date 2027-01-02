@@ -11,7 +11,6 @@ const automations = createAutomations<Env>({
     emailAction(email, ALERT_NOTICE.id), // and alertAction, taskAction, announceAction,
     chatAction(connections, chatApps), // webhookAction
     ...approvals.steps, // steps that change a record, offered by their module
-    // a client's own: defineAction({ … })
   ],
   timeZone: clock, // the company's (UTC when left out)
   kek: (env) => env.KEK, // seals each webhook URL and signing secret
@@ -19,7 +18,7 @@ const automations = createAutomations<Env>({
 const modules = [iam.module, /* ... */ withPages(automations.module, automationsPages)];
 ```
 
-It reaches other parts only through these actions. `bindings` may hand in `jobs`. Bit plane 15, at the company:
+Bit plane 15, at the company:
 `automations.read`, `.manage` (publish, switch), and split from it
 `.edit`, `.test.run`, `.run`, `.runs.read`.
 
@@ -57,33 +56,30 @@ as do an event’s details past its name and place, or a webhook step (`audit.re
 the event). `*`, and a recorded action no part covers and no list offers, always ask it.
 
 A draft saves whole (64 KB, `ifMatch`); live words again are none. An unsent save stays
-in its tab. With no run to see, the newest record or first list stands there.
-Publishing, making or switching one on checks it (`lint`,
+in its tab. Publishing, making or switching one on checks it (`lint`,
 and that the person holds each action's `capability`) and writes a version that never changes; Restore
 makes an old one the draft.
-
-`skipped` with a `phase` is shown `waiting`.
 
 A flow with no wait, loop or AI and at most 24 action calls (tries counted) runs in the tick; any
 other in the Workflow (`automations.flow`), each action keyed `<run key>.<step>`. After a wait, one
 switched off or deleted stops. The tick wakes runs awaiting audited actions (on its target or one of its `targets`), 10 a tick, from its
-own place (`automations.wake`, held at a failed send), while any run is under way, even of a replaced version. Run by hand, one goes on while off. The daily prune fails 10
-left behind. Five failed runs in a row switch it off
-(`pausedReason`) and raise an alert. Old ones: version 0.
-A switched-off part’s step (AI too) fails saying so once.
-Its alert starts none.
+own place (`automations.wake`, held at a failed send), while any run is under way, even of a replaced version. Run by hand, one goes on while off. Five failed runs in a row switch it off
+(`pausedReason`) and raise an alert, its `owners` emailed too; they may edit it. Old ones: version 0.
+A switched-off part’s step (AI too) fails saying so once. 
 
 ## Steps that change a record
 
 A module offers its own as `steps` (`RecordStep`, `@oltrem/iam`).
 `listStep` makes one that only reads: `invoices.list`, `quotes.list`, `tasks.list` (500 read, 50 named). The builder draws each from `look`, fills `start`, offers `gives` later.
 
-- It acts as the person who published the version, with their rights at that moment (`actAs`).
-  Without the right, the step fails with their name; once they cannot sign in, every step does.
+- It acts as its publisher, with their rights at that moment (`actAs`): without them, the step fails.
 - Its record's id comes from the run's key, so a step tried again makes no second.
 - The audit row names the automation (`details.automation`) and the ids that led to it (`chain`): its own
   changes never set it off, and one in the chain, or a fourth in a row, is skipped and says so. What it
   wrote is marked `outside`: a form may have filled it, and Ask AI then asks before each change.
+- `portal.change` (the template's `portal-step.ts`) makes any change a section offers AI apps through
+  its own route, as the publisher held to one role (`asRole`, never the Owner's): never one that emails,
+  deletes, changes people or asks first (`jobChanges`, core-http). `email.list-add` adds to a mailing list.
 - `waitfor` with `approvals.answer` goes on at yes, no or withdrawn; `{{sN.data.answer}}` is `yes`, `no` or `withdrawn`.
 
 ## How it runs
@@ -91,8 +87,8 @@ A module offers its own as `steps` (`RecordStep`, `@oltrem/iam`).
 `automations.run`, every 5 minutes while one is on, reads `readPerTick` (100) audit
 rows after `oltrem_meta` `automations.seq` (refused rows and its own set nothing off), runs each
 match, `runsPerTick` (20) a tick, the last hour's runs counted once per automation (one that does not fit waits), then the due schedules (next
-time written first). With none on it moves to the log's end and sleeps (`'idle'`, 6 h); switching
-one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing. Each run is a row of `automations_runs` and the system's `automations.run` audit row; runs past 30 days go to the log archive (`RUN_LOG`).
+time written first). With none on it sleeps (`'idle'`, 6 h) until
+one is switched on; with schedules only, to the next. Past `perHour` (60), or 500 a day (an alert too), one skipped run says so; the rest writes nothing. Each run is a row of `automations_runs` and the system's `automations.run` audit row; runs past 30 days go to the log archive (`RUN_LOG`).
 
 ## Pages and routes
 
@@ -100,26 +96,21 @@ one on wakes it. With schedules only, it sleeps to the next (6 h at most). Past 
 |---|---|
 | `GET /ready?use=&with=` | Ready-made ones a connected service can do (`templates-apps.ts`); `POST /ready/:id` switches one on |
 | `/automations` | A thread from trigger to deed (`/ui/aw.js`); a press opens one |
-| `/automations/new` | **Sets** (`src/sets.ts`): tick, switch on together; or one by kind of work (`src/templates.ts`), with its runs had it been on; it asks your address if needed |
-| `/automations/attention` | Failed in 7 days, waiting over 30, switched off; what to do |
+| `/automations/new` | **Sets** (`src/sets.ts`): tick, switch on together; or one by kind of work (`src/templates.ts`), with its runs had it been on; it asks your address if needed; **From Oltrem**, what the Vendor shares (`src/from-oltrem.ts`) |
 | `/automations/:id` | Its map, what is missing, who may change it, 50 runs, the webhook URL |
 
 | Route | Needs | What it does |
 |---|---|---|
 | `GET /actions`, `/automations`, `/automations/:id` | `automations.read` | The actions; automations; one with its runs (`?about=1`: what each was about, if allowed) |
 | `GET /automations/:id/flow`, `/find?q=`, `/automations/:id/export` | read | Builder's view; find by name or steps; the flow as a file |
-| `GET /wires?q=&open=` | read | The list, runs of 30 days up to 50 |
-| `GET /using?connection=` | read | The automations with a step through one connection, what it is given |
-| `GET /starts` | read | What the reader may do; each event's count on the last 30 days |
-| `GET /attention`, `GET /todo` | runs.read | What needs a person |
-| `GET /automations/:id/threads?run=` | runs.read | The map's last six runs; whom for, if the reader may open it |
 | `POST /drafts`, `PUT /automations/:id/draft`, `POST /automations/:id/copy` | edit | A draft; save it (`editors`, if named, or a manager; `page`: its number and count, so its newest save wins); a copy |
 | `POST /plan`, `POST /plan/check`, `GET /kit` | edit (`/plan` and AI) | Below |
 | `POST /built` | edit; `on: true` manage | Below |
 | `POST /automations/:id/test` | test.run | Practice, nothing sent; `run`: its data, right |
 | `.../publish`, `.../restore/:version` | manage | Publish; restore, answering the draft (`ifMatch`, its time as opened, refuses one saved since) |
-| `POST /automations`, `PATCH /automations/:id` (and `editors`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
-| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run`, and what each step needs | Run now; a failed run again under its key, once at a time (steps that worked are not redone), or a call (asked first unless it failed) |
+| `POST /automations`, `PATCH /automations/:id` (and `editors`, `owners`), `DELETE /automations/:id`, `POST /automations/:id/address`, `GET /people` | `automations.manage` | Make, change, delete, a new webhook URL; people to name |
+| `PUT /automations/:id/shared` | the Vendor, in their own portal | Share it with every portal, no addresses, links or connections in it; the fleet copies it |
+| `POST /automations/:id/run`, `.../runs/:run/replay` | `automations.run`, and what each step needs | Run now; a failed run from its failed step, under its key, once at a time (what the others gave is kept), or a call (asked first unless it failed) |
 | Hook `POST /hooks/automations/:token` | the token (and signature) | 202; duplicate 200; 401, 404, 409 off, 413, 429 |
 
 Audited:

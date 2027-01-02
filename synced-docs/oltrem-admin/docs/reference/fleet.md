@@ -97,7 +97,8 @@ which then offers the release before. Selected twice for one release, it goes ba
 11. **Reads every portal for Client portals** (`fleet-view.ts`): a read-only query each, five at once,
    60 s in all: counts, states and dates, 7 days of the kit's own errors (title and code, never the message), and its use
    (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan is written to the client's `settings.plan_stop`. Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; a day old with Release every 6 hours on, it raises `fleet.stopped`). The first run switches `clients.watch` on; an off stays.
-   Then each portal's new security events are copied there and older copies checked against its log (`fleet-security-log.ts`); a failure is only a note.
+   Oltrem's own automation templates are copied to each portal (`fleet-templates.ts`).
+   Then each portal's new security events are copied there and older copies checked against its log (`fleet-security-log.ts`); a failure of either is only a note.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 
