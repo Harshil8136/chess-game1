@@ -32,3 +32,4 @@ Rows to 14 December and P2391 to P2451: [the archived list](https://github.com/H
 | P4763 | Ask AI; close it by X, a swipe, a tap outside | Star beside the bell |
 | P4764 | New sign-in: Deals, Tasks | No white |
 | P4765 | Slow network: a menu row, a tab, Save | One orb, each at its place |
+| P4766 | Ask AI: lock, Read only, "add a task"; "what did I ask last week?"; a chart's Full screen | Nothing added; old chats; the numbers |

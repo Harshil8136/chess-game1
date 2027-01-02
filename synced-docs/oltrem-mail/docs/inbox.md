@@ -76,7 +76,7 @@ is refused ("Mailbox full") with a critical alert; nothing kept is deleted (the 
 - **Height:** the frame posts its height to the page, which believes only the frame it made and
   clamps it; a frame opens at its last known height (localStorage, 200 messages). Images and tables get `max-width: 100%`.
 - **Trust:** SPF, DKIM and DMARC only from Cloudflare's own `Authentication-Results`, and only
-  when it sits above every `Received` header (else the result is unknown).
+  when it sits above every `Received` but Cloudflare's own (else unknown).
 
 ## 4b. The reading pane
 

@@ -131,6 +131,8 @@ with no `get` or an incomplete nav entry are refused.
   `./pages` exported with one export named `pages`, a `tsconfig.pages.json`, two pragma lines.
 - **Helpers** from `@oltrem/core-module/pages`: `field(form, name)`, `redirect(to)`,
   `refused(title, detail?)` (the 422 `KIT-E-0422` shown above a form).
+- **Connecting a service.** A page whose result names `service` (`id`, `title`, its `press`) is
+  drawn in the panel beside Add a service; the id is its mark's.
 
 A route with `body: 'bytes'` (POST or PUT) takes the content as its body; its schema checks the
 query. `route(def)` keeps a route's own input type in the module's list.

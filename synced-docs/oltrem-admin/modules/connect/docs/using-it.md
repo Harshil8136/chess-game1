@@ -25,7 +25,7 @@ const connect = createConnect<Env>({
 ```
 
 A switched-off module's source offers and opens nothing. One-click uses the KEK and the setting
-`connect.relay`; empty, the cards offer the pasted link only. Routes sit under `/api/connect`; apps read `/hooks/connect/calendar/<secret>.ics` and
+`connect.relay`; empty, the panels offer the pasted link only. Routes sit under `/api/connect`; apps read `/hooks/connect/calendar/<secret>.ics` and
 `/hooks/connect/sheet/<secret>.csv`; a TV opens `/hooks/connect/wall/<secret>`.
 
 ## Who may do what

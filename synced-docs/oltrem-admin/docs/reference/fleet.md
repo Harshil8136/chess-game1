@@ -79,8 +79,8 @@ which then offers the release before. Selected twice for one release, it goes ba
    only the footer (`/back-in`) if designed, nothing if it serves other apps (Cloudflare's aside); a failure is a note.
    It keeps the account's sign-in length at 24 h where all Access apps are the kit's, and tells of
    TLS under 1.2 (`fleet-door-checks.ts`).
-   The door asks Owners for a second step (`door-second-step.ts`), takes the allowed places
-   (`door-places.ts`) and `iam.sign_in_with`, in an unchanged run too on a change.
+   The door asks Owners for a second step (`door-second-step.ts`; the App Launcher opens
+   to them alone), takes the allowed places (`door-places.ts`) and `iam.sign_in_with`, in an unchanged run too on a change.
    The portal's key unlike [the registry](tokens.md), or old, is said in the run's notes
    (`fleet-key-rights.ts`).
 8. **Links the sign-in service**: `oltrem-relay`'s own domain (else its workers.dev address, which may be off) fills each empty "Sign-in service"
@@ -89,16 +89,16 @@ which then offers the release before. Selected twice for one release, it goes ba
    A verified kit first makes a missing spare sign-in key of the relay;
    new relay code is deployed (`relay_kit`), reads `/ready`, and steps back if a service is lost.
 9. **Links the brand CDN** alike, same account: `oltrem-brand`'s domain fills each empty `settings.brand_cdn`.
-10. **Says how it went**: the accounts reached, then a line per portal (`updated`, `unchanged`,
+10. **Says how it went**: the accounts, a line a portal (`updated`, `unchanged`,
    `late`, `off`, `held`, `failed`) with its steps. Red when a portal failed or held, a door or Vendor
    could not be set, none was found, a client of the last run is gone (`fleet_known`), or a fleet key ends within 7 days (said from 30); a failure is a Deployments row and, with the GitHub token, an issue
    `Fleet: <worker> did not update`, closed when a run leaves it current.
 
 11. **Reads every portal for Client portals** (`fleet-view.ts`): a read-only query each, five at once,
    60 s in all: counts, states and dates, 7 days of the kit's own errors (title and code, never the message), and its use
-   (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan is written to the client's `settings.plan_stop`. Kept in the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; a day old with Release every 6 hours on, it raises `fleet.stopped`). The first run switches `clients.watch` on; an off stays.
+   (`fleet-usage.ts`: this month and the last by day, a total a month). A changed choice of what stops at the plan goes to its `settings.plan_stop`. In the test portal's `oltrem_meta` (`fleet_client:*`, `fleet_run`; a day old with Release every 6 hours on, it raises `fleet.stopped`). The first run switches `clients.watch` on; an off stays.
    Oltrem's own automation templates are copied to each portal (`fleet-templates.ts`).
-   Then each portal's new security events are copied there and older copies checked against its log (`fleet-security-log.ts`); a failure of either is only a note.
+   Then each portal's new security events are copied there and older copies checked against its log (`fleet-security-log.ts`); a failure is a note.
 
 **Kept out**: `autoUpdate` false in `build_choices`, or a repository with its own modules (`ownModules`), which stays on `npm run deploy`.
 

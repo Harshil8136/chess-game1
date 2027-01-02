@@ -87,4 +87,4 @@ sources: [packages/screens/src; split from packages/screens/README.md]
   sits under the entry its path starts with (`/email/sent/7` under Sent). With every kit module
   on, the sidebar holds 19 entries besides Home, in the five groups; `NAV` in `src/layout.tsx`
   lists every entry and its tabs, and Settings leads with its home (Settings, Features, Set up for
-  your business, All settings).
+  your business, Company).

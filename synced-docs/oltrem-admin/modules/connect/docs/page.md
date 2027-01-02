@@ -2,8 +2,8 @@
 title: "@oltrem/connect: the page, logos, logging, tables, errors, tests"
 status: living
 owner: vendor
-last_verified: 2026-11-28
-sources: [modules/connect/src/pages.tsx, brands.ts, module.ts, links.ts]
+last_verified: 2027-01-02
+sources: [modules/connect/src/pages.tsx, apps-set-up.tsx, apps-list.ts, brands.ts, module.ts, links.ts]
 ---
 
 # @oltrem/connect: the page, logos, logging, tables, errors, tests
@@ -12,26 +12,22 @@ sources: [modules/connect/src/pages.tsx, brands.ts, module.ts, links.ts]
 
 ## The page
 
-Every Connect is a pop-up on `/connect`. Connected lists what fails first, then what waits, then
-what works.
+A service connects in the panel beside Add a service (`/providers?view=browse`), at an address of
+its own; without Integrations, in the same panel alone. Connected lists what fails first, then
+what waits, then what works.
 
 | Path | Shows |
 |---|---|
-| `/connect` | The find box, the kinds, Connected, the cards by kind, "Any other app" |
-| `?show=chat` | Four chat cards: "Continue with Slack" when one-click is set, else the steps and the link; "Connect and send a test" |
-| `?show=calendar` | Google, Apple, Outlook, "Another calendar app" |
-| `?show=sheets` | Google Sheets and Excel: lists, forms and invoices, then "Create the sheet in Google" or "Create the link" |
-| `?show=automate` | Zapier, Make, n8n, "Any other app" |
-| `?show=data` | The data services (kind `data`), each a pop-up posted to `/data/connect/<id>` ("Continue with Supabase" or Airtable first where the relay is set), or its connection's page; "Any other database" posted to `/data/connect`. |
-| `?show=analytics` | The seven analytics apps, greyed without `connect.analytics.manage` |
-| `/connect/analytics/new/<app>` | What the pop-up posts to, also a page: steps, name and fields, "Continue with <app>" first. A refused key reopens the pop-up with what was typed, never the key |
-| `/connect/analytics/<id>` | Goes to that app's Settings in Analytics; without Analytics, the same card alone |
-| `/connect/links` | Everyone's links for `connect.links.manage`: the 200 most recently used, whose, health, Delete |
-| `/connect/back` | One-click's way back: to the row made, the new sheet, or why nothing was made; for Supabase "Pick a Supabase project" or "Connect <project>?", for Airtable "Connect Airtable?"; an analytics app opens in Analytics, `?confirm=1&p=<app>` asks which site only when there is a choice |
+| `/connect?view=apps` | Connected: each chat, automation, calendar and sheet link, Send test, Pause, Delete. A plain `/connect` goes to Add a service |
+| `/connect/apps/<app>` | One app's panel (`apps-set-up.tsx`): a chat, a flow or any other app by its link and the events; a calendar; a sheet. "Continue with <app>" first where one-click is set, `?key=1` the other way |
+| `/connect/analytics/new/<app>` | An analytics app's: a refused key comes back with what was typed, never the key |
+| `/connect/analytics/<id>` | Goes to that app's Settings in Analytics; without Analytics, its card alone |
+| `/connect/links` | Everyone's 200 most recent links (`connect.links.manage`): whose, health, Delete |
+| `/connect/back` | One-click's way back: to the app's panel, the new sheet, or why nothing was made; for Supabase a project to pick; for both data services "Connect …?"; an analytics app asks which site only when there is a choice |
 
 ## The logos
 
-The real logos in their own colours, drawn by core-ui's `ServiceLogo` from its one list of services
+The real logos, drawn by core-ui's `ServiceLogo` from its one list of services
 (`service-logo.tsx`; files in `packages/screens/logos/`, each with its source in `brand-marks.json`).
 A new service needs its file and both lines.
 

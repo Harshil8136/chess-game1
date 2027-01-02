@@ -26,6 +26,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | Alerts | Each look: open a fault; Back. I'm on it, Undo. Close, pick why, Undo. Older |
 | Sign-in | Settings, Sign-in: one press; the picture follows the switches. You: make codes; `/back-in` takes one |
 | AI, Work | Find a chat, open it, Back; ask, open another before it answers; Yes; Take back |
+| Settings, 2 Jan | Search "currency": it opens on Company, lit; change it, Save, Undo |
 | AI settings | Drag an area (hold, then move), swipe past one, Save, Undo. How AI looks: pick a mark, the header's star changes, Cancel. Button: logo only, Save |
 | Moves | A client, a user, New quote: open (also from Home): one Back, swipe; bell |
 | What stays put | Cases: its figures; invoices |
@@ -61,7 +62,7 @@ the line says, with nothing cut off, overlapping or scrolling sideways.
 | Surveys | Both views: open an answer, Back closes it |
 | Website forms | Both views: reply, a form menu, Try it |
 | Campaigns, Lists, Templates | One bar; Archive, Undo; a letter's switch |
-| Services | Open one, back; Pause, Undo. Add a service: a mark; "resnd"; switch, a job |
+| Services | Open one, back; Pause, Undo. Add a service: a mark of each kind (all in the panel); "resnd"; switch, a job |
 | API keys, 29 Dec | Open a key, press a gate, change it; switch to rows; New key to the end, then Revoke |
 | Search, 30 Dec | An invoice: its buttons |
 | Part off | Switch a feature off; open its API key; New key |

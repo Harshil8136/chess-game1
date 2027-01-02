@@ -100,7 +100,7 @@ Google about the 10 most read pages (`src/search-site.ts`) and keeps its answers
 ## Signing in with PostHog, Google Analytics or Cloudflare
 
 Through the same relay (entries `posthog`, `google-analytics`, `cloudflare`), the key in its own
-window ("Use a key instead"). PostHog needs no app registered (its client id is the relay's
+view ("Use a key instead"). PostHog needs no app registered (its client id is the relay's
 `/client/posthog`), so the portal renews itself; Google's is renewed through the relay's
 `/renew/<id>`, which adds the secret.
 

@@ -52,7 +52,7 @@ then no end (500); **End access** ends the ticked in one write, each audited `fi
 Each location keeps new files in the portal's bucket (`FILES`, 10 GB free, shared with backups) or
 the company's own S3-compatible bucket: Amazon S3, R2 in another account, Supabase Storage
 (projects joined under Data offered by name), or any endpoint. **Files, Storage**
-(`/files?show=storage`; changes are an Owner's) shows each service's steps. The key is a storage connection of
+(`/files?show=storage`; changes are an Owner's) lists them; `/files/connect/<service>` shows its steps in the panel of Add a service. The key is a storage connection of
 [`@oltrem/providers`](../../providers/README.md), sealed and sent only to its saved address.
 `@oltrem/files/stores` exports the S3 helpers alone, for a portal built without Files.
 
